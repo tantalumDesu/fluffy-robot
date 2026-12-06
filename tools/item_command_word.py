@@ -141,7 +141,7 @@ def _prune_week_uses(week_uses, now_seconds):
 def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_state=None,
                       caller_action=None, caller_provokes=None, daily_limit=None, day_id=None,
                       weekly_limit=None, now_seconds=None, charge_cost=None, uses_ever=None,
-                      proximity_exception_confirmed=False):
+                      proximity_exception_confirmed=False, window_days=None):
     """Describe a command-word activation without spending or writing anything.
 
     The timing policy comes from the transcribed family rules; the caller's
@@ -234,6 +234,12 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
         if item['state'].get('usesEverUsed', 0) >= limit:
             blockers.append('no-uses-remaining')
     week_uses_remaining = None
+    window_seconds = _WEEK_WINDOW_SECONDS
+    if window_days is not None:
+        if type(window_days) is not int or window_days < 1:
+            raise ValueError('A rolling-window length is a positive whole number of '
+                             'days from the item prose')
+        window_seconds = window_days * 86400
     if weekly_limit is not None:
         if type(weekly_limit) is not int or weekly_limit < 1:
             raise ValueError('A weekly use limit must be a positive whole number from the '
@@ -241,7 +247,8 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
         if type(now_seconds) is not int or now_seconds < 0:
             raise ValueError('A weekly-limit check needs the current campaign clock '
                              'position in game seconds')
-        live_uses = _prune_week_uses(_weekly_state(state['usage']), now_seconds)
+        live_uses = prune_window_uses(_weekly_state(state['usage']), now_seconds,
+                                      window_seconds)
         week_uses_remaining = weekly_limit - len(live_uses)
         if week_uses_remaining <= 0:
             blockers.append('no-weekly-uses-remaining')
@@ -249,14 +256,14 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
                 action=action, provokes=provokes, active=state['active'],
                 usage=dict(state['usage']), blockerIds=blockers,
                 weekUsesRemaining=week_uses_remaining,
-                weekWindowSeconds=_WEEK_WINDOW_SECONDS,
+                weekWindowSeconds=window_seconds,
                 source=policy['source'])
 
 
 def speak_command_word(core, inventory, encounter, actor_id, instance_id, *, attempt_id, power_id,
                        rage_state=None, caller_action=None, caller_provokes=None, daily_limit=None,
                        day_id=None, weekly_limit=None, toggle=None, charge_cost=None,
-                       uses_ever=None, proximity_exception_confirmed=False):
+                       uses_ever=None, proximity_exception_confirmed=False, window_days=None):
     """Commit a command-word activation: action, counters, and an idempotent receipt.
 
     `toggle` sets an on/off power to the caller-confirmed target state from the
@@ -276,7 +283,8 @@ def speak_command_word(core, inventory, encounter, actor_id, instance_id, *, att
                              daily_limit=daily_limit, day_id=day_id,
                              weekly_limit=weekly_limit, now_seconds=now_seconds,
                              charge_cost=charge_cost, uses_ever=uses_ever,
-                             proximity_exception_confirmed=proximity_exception_confirmed)
+                             proximity_exception_confirmed=proximity_exception_confirmed,
+                             window_days=window_days)
     if plan['blockerIds']:
         raise ValueError(', '.join(plan['blockerIds']))
     usage = dict(plan['usage'])
@@ -284,7 +292,8 @@ def speak_command_word(core, inventory, encounter, actor_id, instance_id, *, att
         # Rolling window: prune expired timestamps, then record this use's
         # clock position. Uses that have fully aged out no longer count.
         usage['weekUses'] = [dict(recorded) for recorded
-                             in _prune_week_uses(_weekly_state(plan['usage']), now_seconds)]
+                             in prune_window_uses(_weekly_state(plan['usage']), now_seconds,
+                                                  plan['weekWindowSeconds'])]
         usage['weekUses'].append(dict(gameSeconds=now_seconds))
         week_uses_remaining = weekly_limit - len(usage['weekUses'])
     if daily_limit is not None:

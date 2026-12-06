@@ -639,6 +639,7 @@ def link_wondrous(catalogue, items, lines, source, slug):
                             maintenanceSource=source(PROSE, line=line + 2)))
             if 'every other round' not in continuation:
                 raise ValueError('Review Talisman maintenance cadence')
+            item['resolution'] = 'supported-workflow'
         elif section == 'bag-of-holding':
             i, weight, limit, volume = bags[key.removeprefix('bag-of-holding-')]
             item.update(weightLb=weight, containerProfile=dict(
@@ -2373,6 +2374,417 @@ def link_wondrous_scrying(items, lines, source):
                              question='one short question',
                              about='a creature whose image is shown on its surface',
                              weeklyWindowDays=7)))
+
+
+def link_wondrous_oddballs(items, lines, source):
+    """Type the oddballs that ride existing machinery honestly.
+
+    Typed: the talisman of the sphere (its typed sphereControlProfile flips
+    the flag), the chaos diamond (four powers, each on a 1d4-times-per-day
+    pool the caller rolls; the nonchaotic negative level recorded), the
+    gauntlet of rust, the gloves of arrow snaring, the hand of the mage,
+    the helm of underwater action (the lens visual and the toggled air
+    globe), the orb of storms (control weather daily; storm of vengeance
+    on a rolling thirty-day window), the iron bands of binding, the rope
+    of entanglement, the scarab golembane, the phylactery of faithfulness,
+    the phylactery of undead turning, the periapt of wound closure, the
+    mattock and maul of the titans, the dimensional shackles (its own
+    shackle profile), the bracelet of friends (the charm machine), and the
+    deck of illusions (the draw machine over the verbatim 34-card table).
+    Passives ride passiveEffects records; world effects stay caller-side.
+    Canon: WONDROUS ITEMS.txt.
+    """
+    file = 'WONDROUS ITEMS.txt'
+
+    def entry(name, span=6):
+        prefix = name + ':'
+        line, = (i for i, row in enumerate(lines(file), 1) if row.startswith(prefix))
+        return line, ' '.join(lines(file)[line - 1:line + span])
+
+    def typed(key, name, *phrases, span=6):
+        item = items[key]
+        if item.get('resolution') != 'reference-only':
+            raise ValueError(f'Item already typed or stayed: {key}')
+        line, prose = entry(name, span=span)
+        for phrase in phrases:
+            if phrase not in prose:
+                raise ValueError(f'{key} source changed: missing {phrase!r}')
+        return item, line
+
+    def powers(item, line, *power_list, extra=None):
+        item['commandWordPowers'] = list(power_list)
+        if extra:
+            item.update(extra)
+        item['resolution'] = 'supported-workflow'
+
+    def passive(item, line, *effects):
+        item['passiveEffects'] = list(effects)
+        item['resolution'] = 'supported-workflow'
+
+    # --- chaos diamond: four powers, 1d4 uses per day, rolled secretly ---
+    item, line = typed('magic:wondrous:chaos-diamond', 'Chaos Diamond',
+                       'Confusion, lesser', 'Magic circle against law',
+                       'Word of chaos', 'Cloak of chaos',
+                       'Each power is usable 1d4 times per day',
+                       'A nonchaotic character who possesses a chaos diamond gains '
+                       'one negative level',
+                       'never results in actual level loss',
+                       'cannot be overcome in any way (including restoration spells)',
+                       span=10)
+    powers(item, line,
+           dict(id='confusion-lesser', action=None, activation='command word',
+                payload=dict(asSpell='confusion-lesser',
+                             dailyPool=dict(dice='1d4', per='day',
+                                            rolled='secretly by the DM, separately '
+                                                   'for each power'))),
+           dict(id='magic-circle-against-law', action=None, activation='command word',
+                payload=dict(asSpell='magic-circle-against-law',
+                             dailyPool=dict(dice='1d4', per='day',
+                                            rolled='secretly by the DM, separately '
+                                                   'for each power'))),
+           dict(id='word-of-chaos', action=None, activation='command word',
+                payload=dict(asSpell='word-of-chaos',
+                             dailyPool=dict(dice='1d4', per='day',
+                                            rolled='secretly by the DM, separately '
+                                                   'for each power'))),
+           dict(id='cloak-of-chaos', action=None, activation='command word',
+                payload=dict(asSpell='cloak-of-chaos',
+                             dailyPool=dict(dice='1d4', per='day',
+                                            rolled='secretly by the DM, separately '
+                                                   'for each power'))),
+           extra=dict(negativeLevel=dict(
+               text='A nonchaotic character who possesses a chaos '
+                                   'diamond gains one negative level',
+                              actualLevelLoss=False,
+                              removal='cannot be overcome in any way (including '
+                                      'restoration spells); remains while the '
+                                      'diamond is possessed',
+                              appliedBy='caller')))
+
+    # --- gauntlet of rust: the daily grasp, the continual protection ---
+    item, line = typed('magic:wondrous:gauntlet-of-rust', 'Gauntlet of Rust',
+                       'Once per day, it can affect an object as with the rusting '
+                       'grasp spell',
+                       'completely protects the wearer and her gear from rust '
+                       '(magical or otherwise)',
+                       'including the attack of a rust monster')
+    powers(item, line, dict(
+        id='rusting-grasp', action=None, activation='command word', dailyLimit=1,
+        payload=dict(asSpell='rusting-grasp',
+                     passive=dict(text='completely protects the wearer and her gear '
+                                       'from rust (magical or otherwise), including '
+                                       'the attack of a rust monster',
+                                  continual=True))))
+
+    # --- gloves of arrow snaring: snatch arrows twice a day ---
+    item, line = typed('magic:wondrous:gloves-of-arrow-snaring',
+                       'Gloves of Arrow Snaring',
+                       'Once snugly worn, these gloves seem to meld with the hands',
+                       'Twice per day, the wearer can act as if he had the Snatch '
+                       'Arrows feat, even if he does not meet the prerequisites',
+                       'Both gloves must be worn for the magic to be effective',
+                       'At least one hand must be free to take advantage of the magic')
+    powers(item, line, dict(
+        id='snatch-arrows', action=None, activation='command word', dailyLimit=2,
+        payload=dict(actsAs='the Snatch Arrows feat',
+                     prerequisitesWaived=True,
+                     requires=dict(bothGlovesWorn=True, oneHandFree=True))))
+
+    # --- hand of the mage: mage hand at will ---
+    item, line = typed('magic:wondrous:hand-of-the-mage', 'Hand of the Mage',
+                       'It allows the wearer to utilize the spell mage hand at will')
+    powers(item, line, dict(
+        id='mage-hand', action=None, activation='command word',
+        payload=dict(asSpell='mage-hand', atWill=True)))
+
+    # --- helm of underwater action: the lens visual, the toggled air globe ---
+    item, line = typed('magic:wondrous:helm-of-underwater-action',
+                       'Helm of Underwater Action',
+                       'Drawing the small lenses in compartments on either side into '
+                       'position before the wearer’s eyes activates the visual '
+                       'properties of the helm',
+                       'see five times farther than water and light conditions would '
+                       'allow for normal human vision',
+                       'creates a globe of air around the wearer’s head and maintains '
+                       'it until the command word is spoken again',
+                       'enabling her to breathe freely')
+    powers(item, line,
+           dict(id='position-lenses', action=None, activation='draw the lenses into '
+                                                              'position',
+                payload=dict(seeText='see five times farther than water and light '
+                                     'conditions would allow for normal human vision',
+                             obstructions='Weeds, obstructions, and the like block '
+                                          'vision in the usual manner')),
+           dict(id='air-globe', action=None, activation='command word', togglePower=True,
+                payload=dict(creates='a globe of air around the wearer’s head',
+                             maintainsUntil='the command word is spoken again',
+                             breatheFreely=True)))
+
+    # --- orb of storms: daily control weather, monthly storm of vengeance ---
+    item, line = typed('magic:wondrous:orb-of-storms', 'Orb of Storms',
+                       'Once per day she can call upon the orb to use a control '
+                       'weather spell',
+                       'Once per month, she can conjure a storm of vengeance',
+                       'continually protected by an endure elements effect')
+    powers(item, line,
+           dict(id='control-weather', action=None, activation='command word',
+                dailyLimit=1,
+                payload=dict(asSpell='control-weather')),
+           dict(id='storm-of-vengeance', action=None, activation='command word',
+                payload=dict(asSpell='storm-of-vengeance',
+                             cadence='once per month')))
+    passive(item, line, dict(
+        asSpell='endure-elements', continual=True,
+        text='The possessor of the orb is continually protected by an endure '
+             'elements effect'))
+
+    # --- iron bands of binding: the hurled capture ---
+    item, line = typed('magic:wondrous:iron-bands-of-binding',
+                       'Iron Bands of Binding',
+                       'the spherical iron device is hurled at an opponent',
+                       'the bands expand and then contract to bind the target '
+                       'creature on a successful ranged touch attack',
+                       'A single Large or smaller creature can be captured thus and '
+                       'held immobile until the command word is spoken to bring the '
+                       'bands into spherical form again',
+                       'break (and ruin) the bands with a DC 30 Strength check',
+                       'escape them with a DC 30 Escape Artist check',
+                       'Iron bands of binding are usable once per day')
+    powers(item, line, dict(
+        id='bind', action=None, activation='command word', dailyLimit=1,
+        payload=dict(capture=dict(rangedTouch=True, maxSize='Large'),
+                     holds='immobile',
+                     releasesWhen='the command word is spoken to bring the bands '
+                                  'into spherical form again',
+                     breakFree=dict(kind='Strength', dc=30, ruinsBands=True),
+                     escape=dict(skill='Escape Artist', dc=30),
+                     worldResolution='caller-side binding')))
+
+    # --- dimensional shackles: the anchor while bound ---
+    item, line = typed('magic:wondrous:dimensional-shackles',
+                       'Dimensional Shackles',
+                       'Any creature bound within them is affected as if a '
+                       'dimensional anchor spell were cast upon her (no save)',
+                       'They fit any Small to Large creature',
+                       'The DC to break or slip out of the shackles is 30')
+    item['shackleProfile'] = dict(
+        asSpell='dimensional-anchor', noSave=True, appliesWhile='a creature is bound '
+        'within them', fitsSizeIds=['small', 'medium', 'large'],
+        breakOrSlipDC=30,
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    # --- rope of entanglement: the lashing command, the rope body ---
+    item, line = typed('magic:wondrous:rope-of-entanglement',
+                       'Rope of Entanglement',
+                       'Upon command, the rope lashes forward 20 feet or upward 10 '
+                       'feet to entangle a victim',
+                       'break free with a DC 20 Strength check or a DC 20 Escape '
+                       'Artist check',
+                       'The rope has AC 22, 12 hit points, and hardness 10',
+                       'damage reduction 5/slashing',
+                       'repairs damage to itself at a rate of 1 point per 5 minutes',
+                       'if a rope of entanglement is severed (all 12 hit points lost '
+                       'to damage), it is destroyed')
+    powers(item, line, dict(
+        id='entangle', action=None, activation='command word',
+        payload=dict(lash=dict(forwardFt=20, upwardFt=10),
+                     breakFree=dict(strengthDC=20, escapeArtistDC=20),
+                     ropeBody=dict(armorClass=22, hitPoints=12, hardness=10,
+                                   damageReduction='5/slashing',
+                                   repairs=dict(points=1, per=dict(unit='minute',
+                                                                   amount=5)),
+                                   destroyedWhen='severed (all 12 hit points lost to '
+                                                 'damage)'),
+                     worldResolution='caller-side entangle')))
+
+    # --- scarab golembane: the detection, the DR bypass ---
+    item, line = typed('magic:wondrous:scarab-golembane', 'Scarab, Golembane',
+                       'enables its wearer to detect any golem within 60 feet',
+                       'he must concentrate (a standard action) in order for the '
+                       'detection to take place',
+                       'combat golems with weapons, unarmed attacks, or natural '
+                       'weapons as if those golems had no damage reduction')
+    powers(item, line, dict(
+        id='detect-golems', action='standard', activation='command word',
+        payload=dict(radiusFt=60, requiresConcentration=True, detects='any golem')))
+    passive(item, line, dict(
+        bypassesGolemDamageReduction=True,
+        withAttacks=['weapons', 'unarmed attacks', 'natural weapons']))
+
+    # --- phylactery of faithfulness: the alignment awareness ---
+    item, line = typed('magic:wondrous:phylactery-of-faithfulness',
+                       'Phylactery of Faithfulness',
+                       'aware of any action or item that could adversely affect his '
+                       'alignment and his standing with his deity, including magical '
+                       'effects',
+                       'prior to performing such an action or becoming associated '
+                       'with such an item if he takes a moment to contemplate the act')
+    passive(item, line, dict(
+        awareness='any action or item that could adversely affect his alignment and '
+                  'his standing with his deity, including magical effects',
+        timing='prior to performing such an action or becoming associated with such '
+               'an item, if he takes a moment to contemplate the act',
+        appliedBy='caller'))
+
+    # --- phylactery of undead turning: the turning level bonus ---
+    item, line = typed('magic:wondrous:phylactery-of-undead-turning',
+                       'Phylactery of Undead Turning',
+                       'allowing him to do so as if his class level were four levels '
+                       'higher than it actually is')
+    passive(item, line, dict(
+        turningLevelBonus=4,
+        requires='able to turn undead',
+        appliedBy='caller — the corpus carries no typed turning engine'))
+
+    # --- periapt of wound closure: the stabilization and healing facts ---
+    item, line = typed('magic:wondrous:periapt-of-wound-closure',
+                       'Periapt of Wound Closure',
+                       'automatically becomes stable if his hit points drop to '
+                       'between –1 and –9 inclusive',
+                       'doubles the wearer’s normal rate of healing or allows normal '
+                       'healing of wounds that would not do so normally',
+                       'Hit point damage that involves bleeding is negated',
+                       'still susceptible to damage from bleeding that causes '
+                       'Constitution loss, such as that dealt by a wounding weapon')
+    passive(item, line, dict(
+        autoStabilize=dict(hpRange=[-9, -1]),
+        healing=dict(doublesNormalRate=True,
+                     grantsNormalHealingWhereNotOtherwisePossible=True),
+        bleeding=dict(hitPointDamageNegated=True,
+                      constitutionLossStillApplies=True)))
+
+    # --- mattock and maul of the titans: the tool and weapon facts ---
+    item, line = typed('magic:wondrous:mattock-of-the-titans',
+                       'Mattock of the Titans',
+                       'Any creature of at least Huge size can use it to loosen or '
+                       'tumble earth or earthen ramparts (a 10-foot cube every 10 '
+                       'minutes)',
+                       'smashes rock (a 10-foot cube per hour)',
+                       'the equivalent of a Gargantuan +3 adamantine warhammer, '
+                       'dealing 4d6 points of base damage')
+    item['titanToolProfile'] = dict(
+        weaponEquivalent=dict(sizeId='gargantuan', enhancementBonus=3,
+                              material='adamantine', weapon='warhammer',
+                              baseDamage='4d6'),
+        digging=dict(earth=dict(cubeFt=10, per=dict(unit='minute', amount=10)),
+                     rock=dict(cubeFt=10, per=dict(unit='hour', amount=1)),
+                     wielderMinimumSizeId='huge'),
+        lengthFt=10, source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:maul-of-the-titans', 'Maul of the Titans',
+                       'the equivalent of a +3 greatclub and deals triple damage '
+                       'against inanimate objects',
+                       'the wielder must have a Strength of at least 18 to wield it '
+                       'properly',
+                       'takes a –4 penalty on attack rolls')
+    item['titanToolProfile'] = dict(
+        weaponEquivalent=dict(enhancementBonus=3, weapon='greatclub'),
+        tripleDamageAgainstInanimateObjects=True,
+        wielder=dict(minimumStrength=18,
+                     otherwiseAttackRollPenalty=-4),
+        lengthFt=8, source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    # --- bracelet of friends: the charm machine's profile ---
+    item, line = typed('magic:wondrous:bracelet-of-friends', 'Bracelet of Friends',
+                       'four charms upon it when created',
+                       'The owner may designate one person known to him to be keyed '
+                       'to one charm',
+                       'This designation takes a standard action, but once done it '
+                       'lasts forever or until changed',
+                       'When a charm is grasped and the name of the keyed individual '
+                       'is spoken, that person is called to the spot (a standard '
+                       'action) along with his or her gear',
+                       'as long as the owner and the called person are on the same '
+                       'plane',
+                       'The keyed individual knows who is calling',
+                       'the bracelet of friends only functions on willing travelers',
+                       'Once a charm is activated, it disappears',
+                       'Charms separated from the bracelet are worthless',
+                       'worth 25% less for each missing charm')
+    item['charmProfile'] = dict(
+        charmsCount=4, keying=dict(action='standard',
+                                   lastsText='lasts forever or until changed'),
+        calling=dict(action='standard', arrivesWithGear=True, samePlane=True,
+                     willingOnly=True),
+        knowsCallerText='the keyed individual knows who is calling',
+        separatedCharmsText='Charms separated from the bracelet are worthless',
+        missingCharmValue='worth 25% less for each missing charm',
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    # --- deck of illusions: the draw machine's verbatim 34-card table ---
+    item, line = typed('magic:wondrous:deck-of-illusions', 'Deck of Illusions',
+                       'A full deck consists of thirty-four cards',
+                       'a major image of a creature is formed',
+                       'The figment lasts until dispelled',
+                       'cannot move more than 30 feet away from where the card landed',
+                       'At all times it obeys the desires of the character who drew '
+                       'the card',
+                       'the card becomes blank and cannot be used again',
+                       'If the card is picked up, the illusion is automatically and '
+                       'instantly dispelled',
+                       span=44)
+    table = [
+        ('hearts-ace', 'Ace of hearts', 'IV. The Emperor', 'Red dragon'),
+        ('hearts-king', 'King of hearts', 'Knight of swords',
+         'Male human fighter and four guards'),
+        ('hearts-queen', 'Queen of hearts', 'Queen of staves', 'Female human wizard'),
+        ('hearts-jack', 'Jack of hearts', 'King of staves', 'Male human druid'),
+        ('hearts-ten', 'Ten of hearts', 'VII. The Chariot', 'Cloud giant'),
+        ('hearts-nine', 'Nine of hearts', 'Page of staves', 'Ettin'),
+        ('hearts-eight', 'Eight of hearts', 'Ace of cups', 'Bugbear'),
+        ('hearts-two', 'Two of hearts', 'Five of staves', 'Goblin'),
+        ('diamonds-ace', 'Ace of diamonds', 'III. The Empress', 'Glabrezu (demon)'),
+        ('diamonds-king', 'King of diamonds', 'Two of cups',
+         'Male elf wizard and female apprentice'),
+        ('diamonds-queen', 'Queen of diamonds', 'Queen of swords',
+         'Half-elf ranger (female)'),
+        ('diamonds-jack', 'Jack of diamonds', 'XIV. Temperance', 'Harpy'),
+        ('diamonds-ten', 'Ten of diamonds', 'Seven of staves',
+         'Male half-orc barbarian'),
+        ('diamonds-nine', 'Nine of diamonds', 'Four of pentacles', 'Ogre mage'),
+        ('diamonds-eight', 'Eight of diamonds', 'Ace of pentacles', 'Gnoll'),
+        ('diamonds-two', 'Two of diamonds', 'Six of pentacles', 'Kobold'),
+        ('spades-ace', 'Ace of spades', 'II. The High Priestess', 'Lich'),
+        ('spades-king', 'King of spades', 'Three of staves',
+         'Three male human clerics'),
+        ('spades-queen', 'Queen of spades', 'Four of cups', 'Medusa'),
+        ('spades-jack', 'Jack of spades', 'Knight of pentacles',
+         'Male dwarf paladin'),
+        ('spades-ten', 'Ten of spades', 'Seven of swords', 'Frost giant'),
+        ('spades-nine', 'Nine of spades', 'Three of swords', 'Troll'),
+        ('spades-eight', 'Eight of spades', 'Ace of swords', 'Hobgoblin'),
+        ('spades-two', 'Two of spades', 'Five of cups', 'Goblin'),
+        ('clubs-ace', 'Ace of clubs', 'VIII. Strength', 'Iron golem'),
+        ('clubs-king', 'King of clubs', 'Page of pentacles',
+         'Three male halfling rogues'),
+        ('clubs-queen', 'Queen of clubs', 'Ten of cups', 'Pixies'),
+        ('clubs-jack', 'Jack of clubs', 'Nine of pentacles', 'Female half-elf bard'),
+        ('clubs-ten', 'Ten of clubs', 'Nine of staves', 'Hill giant'),
+        ('clubs-nine', 'Nine of clubs', 'King of swords', 'Ogre'),
+        ('clubs-eight', 'Eight of clubs', 'Ace of staves', 'Orc'),
+        ('clubs-two', 'Two of clubs', 'Five of cups', 'Kobold'),
+        ('joker-owner', 'Joker', 'Two of pentacles', 'Illusion of deck’s owner'),
+        ('joker-owner-reversed', 'Joker', 'Two of staves',
+         'Illusion of deck’s owner (sex reversed)'),
+    ]
+    for phrase in (f'{row[1]}\t{row[2]}\t{row[3]}' for row in table):
+        if phrase not in open(file, encoding='utf-8').read().replace('\r\n', '\n'):
+            raise ValueError(f'Deck table source changed: missing {phrase!r}')
+    item['deckProfile'] = dict(
+        cardsCount=34,
+        cardsById={row[0]: dict(playingCard=row[1], tarotCard=row[2], creature=row[3])
+                   for row in table},
+        figment=dict(asSpell='major-image', lastsUntil='dispelled',
+                     leashRadiusFt=30,
+                     obeys='the character who drew the card',
+                     blankedWhen='dispelled, or the card is picked up (the illusion '
+                                 'dispels automatically and instantly)'),
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
 
 
 def link_wondrous_uniques(items, lines, source):

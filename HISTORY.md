@@ -1730,3 +1730,30 @@ self-closes after 24 hours, Int-12 notice — and the once-per-week legend-lore 
 rolling seven-day window) all stamp onto the command-word machine's pools (tools/
 test_storage_scrying.py, 14 tests). The thoughts, views, portals, and gruel stay caller-side.
 UNTYPED 63 → 57 (wondrous 44, artifacts 13). Suite 2165 OK. All --checks 0.
+
+## The oddball slice types: eighteen items, the tail reaches the artifacts' doorstep (2026-12-06)
+
+The reduction's fifth slice lands the oddballs. The talisman of the sphere flips on its typed
+sphereControlProfile — the sphere machinery (specific_cursed_items.py, artifacts.py) already
+consumed it; the flag was the only reference-only vestige. The command-word machine's rolling
+window generalizes to any day count (window_days): the orb of storms' storm of vengeance runs
+once per month on a rolling thirty days, while control weather keeps its daily pool. Stamps:
+the chaos diamond (four powers, each on a 1d4-times-per-day pool the DM rolls secretly per
+power, the nonchaotic negative level recorded as never-actual-loss and unrestorable), the
+gauntlet of rust (daily rusting grasp + continual rust protection), the gloves of arrow
+snaring (snatch arrows twice a day without prerequisites), the hand of the mage (mage hand at
+will), the helm of underwater action (the lens visual and the toggled air globe), the iron
+bands of binding (the hurled ranged-touch capture, DC 30 break-ruins and escape), the rope of
+entanglement (the 20-ft/10-ft lash, DC 20 break free, the rope's own AC/HP/hardness body),
+and the scarab golembane (the standard-action golem detection, the DR bypass). Profile and
+passive records: the dimensional shackles (dimensional anchor while bound, no save, break
+DC 30), the phylactery of faithfulness (the pre-action alignment awareness), the phylactery
+of undead turning (turning at +4 levels — the corpus carries no typed turning engine,
+recorded), the periapt of wound closure (auto-stabilize at −1..−9, doubled healing, bleeding
+HP negated with Con loss still applying), and the mattock/maul of the titans (weapon
+equivalences, digging rates, the Str-18 gate). Two small machines: the bracelet of friends
+(tools/bracelet_of_friends.py — key_charm, call_charm; the prose-pinned standard actions,
+the willing/same-plane confirmations, the keyed caller knowledge, the consumed charm) and
+the deck of illusions (tools/deck_of_illusions.py — draw_card, blank_card over the verbatim
+34-card table with its leashed, obedient figments). UNTYPED 57 → 39 (wondrous 26, artifacts
+13). Suite 2186 OK. All --checks 0.

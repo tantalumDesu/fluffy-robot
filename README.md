@@ -58,8 +58,8 @@ Potential direction, roughly in impact order:
   flagged 6-ft-by-9-ft carpet — a known mistake for this edition, per the owner's ruling — the
   caller-gated bracers, the flask and unguent consumption questions, the petrification gaze, and the
   artifacts' deliberate profiles); the reduction's first two slices (the elemental commanding
-  vessels, the consumables, the instruments, storage and scrying) bring it to 57 (44 wondrous, 13
-  artifacts). The full adjudication list with per-family notes lives in
+  vessels, the consumables, the instruments, storage and scrying, the oddballs) bring it to 39 (26
+  wondrous, 13 artifacts). The full adjudication list with per-family notes lives in
   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md), generated from those definitions.
 - **The feat-typing tail.** The spell catalog is fully typed (611 of 611); 85 of 127 feats carry no
   typed effects, and each family typed unlocks more sheet consumption (the `audit_core.py` count

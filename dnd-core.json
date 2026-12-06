@@ -253455,12 +253455,23 @@
         "name": "Hand of the mage",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 638
         },
-        "descriptionFamilyId": "hand-of-the-mage"
+        "descriptionFamilyId": "hand-of-the-mage",
+        "commandWordPowers": [
+          {
+            "id": "mage-hand",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "mage-hand",
+              "atWill": true
+            }
+          }
+        ]
       },
       "magic:wondrous:bracers-of-armor-1": {
         "id": "magic:wondrous:bracers-of-armor-1",
@@ -253542,12 +253553,19 @@
         "name": "Phylactery of faithfulness",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 954
         },
-        "descriptionFamilyId": "phylactery-of-faithfulness"
+        "descriptionFamilyId": "phylactery-of-faithfulness",
+        "passiveEffects": [
+          {
+            "awareness": "any action or item that could adversely affect his alignment and his standing with his deity, including magical effects",
+            "timing": "prior to performing such an action or becoming associated with such an item, if he takes a moment to contemplate the act",
+            "appliedBy": "caller"
+          }
+        ]
       },
       "magic:wondrous:salve-of-slipperiness": {
         "id": "magic:wondrous:salve-of-slipperiness",
@@ -254387,12 +254405,34 @@
         "name": "Scarab, golembane",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1107
         },
-        "descriptionFamilyId": "scarab-golembane"
+        "descriptionFamilyId": "scarab-golembane",
+        "commandWordPowers": [
+          {
+            "id": "detect-golems",
+            "action": "standard",
+            "activation": "command word",
+            "payload": {
+              "radiusFt": 60,
+              "requiresConcentration": true,
+              "detects": "any golem"
+            }
+          }
+        ],
+        "passiveEffects": [
+          {
+            "bypassesGolemDamageReduction": true,
+            "withAttacks": [
+              "weapons",
+              "unarmed attacks",
+              "natural weapons"
+            ]
+          }
+        ]
       },
       "magic:wondrous:necklace-of-fireballs-type-ii": {
         "id": "magic:wondrous:necklace-of-fireballs-type-ii",
@@ -254922,12 +254962,28 @@
         "name": "Gloves of arrow snaring",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 584
         },
-        "descriptionFamilyId": "gloves-of-arrow-snaring"
+        "descriptionFamilyId": "gloves-of-arrow-snaring",
+        "commandWordPowers": [
+          {
+            "id": "snatch-arrows",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 2,
+            "payload": {
+              "actsAs": "the Snatch Arrows feat",
+              "prerequisitesWaived": true,
+              "requires": {
+                "bothGlovesWorn": true,
+                "oneHandFree": true
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:gloves-of-dexterity-2": {
         "id": "magic:wondrous:gloves-of-dexterity-2",
@@ -256606,12 +256662,198 @@
         "name": "Deck of illusions",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 355
         },
-        "descriptionFamilyId": "deck-of-illusions"
+        "descriptionFamilyId": "deck-of-illusions",
+        "deckProfile": {
+          "cardsCount": 34,
+          "cardsById": {
+            "hearts-ace": {
+              "playingCard": "Ace of hearts",
+              "tarotCard": "IV. The Emperor",
+              "creature": "Red dragon"
+            },
+            "hearts-king": {
+              "playingCard": "King of hearts",
+              "tarotCard": "Knight of swords",
+              "creature": "Male human fighter and four guards"
+            },
+            "hearts-queen": {
+              "playingCard": "Queen of hearts",
+              "tarotCard": "Queen of staves",
+              "creature": "Female human wizard"
+            },
+            "hearts-jack": {
+              "playingCard": "Jack of hearts",
+              "tarotCard": "King of staves",
+              "creature": "Male human druid"
+            },
+            "hearts-ten": {
+              "playingCard": "Ten of hearts",
+              "tarotCard": "VII. The Chariot",
+              "creature": "Cloud giant"
+            },
+            "hearts-nine": {
+              "playingCard": "Nine of hearts",
+              "tarotCard": "Page of staves",
+              "creature": "Ettin"
+            },
+            "hearts-eight": {
+              "playingCard": "Eight of hearts",
+              "tarotCard": "Ace of cups",
+              "creature": "Bugbear"
+            },
+            "hearts-two": {
+              "playingCard": "Two of hearts",
+              "tarotCard": "Five of staves",
+              "creature": "Goblin"
+            },
+            "diamonds-ace": {
+              "playingCard": "Ace of diamonds",
+              "tarotCard": "III. The Empress",
+              "creature": "Glabrezu (demon)"
+            },
+            "diamonds-king": {
+              "playingCard": "King of diamonds",
+              "tarotCard": "Two of cups",
+              "creature": "Male elf wizard and female apprentice"
+            },
+            "diamonds-queen": {
+              "playingCard": "Queen of diamonds",
+              "tarotCard": "Queen of swords",
+              "creature": "Half-elf ranger (female)"
+            },
+            "diamonds-jack": {
+              "playingCard": "Jack of diamonds",
+              "tarotCard": "XIV. Temperance",
+              "creature": "Harpy"
+            },
+            "diamonds-ten": {
+              "playingCard": "Ten of diamonds",
+              "tarotCard": "Seven of staves",
+              "creature": "Male half-orc barbarian"
+            },
+            "diamonds-nine": {
+              "playingCard": "Nine of diamonds",
+              "tarotCard": "Four of pentacles",
+              "creature": "Ogre mage"
+            },
+            "diamonds-eight": {
+              "playingCard": "Eight of diamonds",
+              "tarotCard": "Ace of pentacles",
+              "creature": "Gnoll"
+            },
+            "diamonds-two": {
+              "playingCard": "Two of diamonds",
+              "tarotCard": "Six of pentacles",
+              "creature": "Kobold"
+            },
+            "spades-ace": {
+              "playingCard": "Ace of spades",
+              "tarotCard": "II. The High Priestess",
+              "creature": "Lich"
+            },
+            "spades-king": {
+              "playingCard": "King of spades",
+              "tarotCard": "Three of staves",
+              "creature": "Three male human clerics"
+            },
+            "spades-queen": {
+              "playingCard": "Queen of spades",
+              "tarotCard": "Four of cups",
+              "creature": "Medusa"
+            },
+            "spades-jack": {
+              "playingCard": "Jack of spades",
+              "tarotCard": "Knight of pentacles",
+              "creature": "Male dwarf paladin"
+            },
+            "spades-ten": {
+              "playingCard": "Ten of spades",
+              "tarotCard": "Seven of swords",
+              "creature": "Frost giant"
+            },
+            "spades-nine": {
+              "playingCard": "Nine of spades",
+              "tarotCard": "Three of swords",
+              "creature": "Troll"
+            },
+            "spades-eight": {
+              "playingCard": "Eight of spades",
+              "tarotCard": "Ace of swords",
+              "creature": "Hobgoblin"
+            },
+            "spades-two": {
+              "playingCard": "Two of spades",
+              "tarotCard": "Five of cups",
+              "creature": "Goblin"
+            },
+            "clubs-ace": {
+              "playingCard": "Ace of clubs",
+              "tarotCard": "VIII. Strength",
+              "creature": "Iron golem"
+            },
+            "clubs-king": {
+              "playingCard": "King of clubs",
+              "tarotCard": "Page of pentacles",
+              "creature": "Three male halfling rogues"
+            },
+            "clubs-queen": {
+              "playingCard": "Queen of clubs",
+              "tarotCard": "Ten of cups",
+              "creature": "Pixies"
+            },
+            "clubs-jack": {
+              "playingCard": "Jack of clubs",
+              "tarotCard": "Nine of pentacles",
+              "creature": "Female half-elf bard"
+            },
+            "clubs-ten": {
+              "playingCard": "Ten of clubs",
+              "tarotCard": "Nine of staves",
+              "creature": "Hill giant"
+            },
+            "clubs-nine": {
+              "playingCard": "Nine of clubs",
+              "tarotCard": "King of swords",
+              "creature": "Ogre"
+            },
+            "clubs-eight": {
+              "playingCard": "Eight of clubs",
+              "tarotCard": "Ace of staves",
+              "creature": "Orc"
+            },
+            "clubs-two": {
+              "playingCard": "Two of clubs",
+              "tarotCard": "Five of cups",
+              "creature": "Kobold"
+            },
+            "joker-owner": {
+              "playingCard": "Joker",
+              "tarotCard": "Two of pentacles",
+              "creature": "Illusion of deck’s owner"
+            },
+            "joker-owner-reversed": {
+              "playingCard": "Joker",
+              "tarotCard": "Two of staves",
+              "creature": "Illusion of deck’s owner (sex reversed)"
+            }
+          },
+          "figment": {
+            "asSpell": "major-image",
+            "lastsUntil": "dispelled",
+            "leashRadiusFt": 30,
+            "obeys": "the character who drew the card",
+            "blankedWhen": "dispelled, or the card is picked up (the illusion dispels automatically and instantly)"
+          },
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 355
+          }
+        }
       },
       "magic:wondrous:necklace-of-fireballs-type-vi": {
         "id": "magic:wondrous:necklace-of-fireballs-type-vi",
@@ -256914,7 +257156,7 @@
         "name": "Talisman of the sphere",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1180
@@ -257258,24 +257500,46 @@
         "name": "Phylactery of undead turning",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 958
         },
-        "descriptionFamilyId": "phylactery-of-undead-turning"
+        "descriptionFamilyId": "phylactery-of-undead-turning",
+        "passiveEffects": [
+          {
+            "turningLevelBonus": 4,
+            "requires": "able to turn undead",
+            "appliedBy": "caller — the corpus carries no typed turning engine"
+          }
+        ]
       },
       "magic:wondrous:gauntlet-of-rust": {
         "id": "magic:wondrous:gauntlet-of-rust",
         "name": "Gauntlet of rust",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 564
         },
-        "descriptionFamilyId": "gauntlet-of-rust"
+        "descriptionFamilyId": "gauntlet-of-rust",
+        "commandWordPowers": [
+          {
+            "id": "rusting-grasp",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 1,
+            "payload": {
+              "asSpell": "rusting-grasp",
+              "passive": {
+                "text": "completely protects the wearer and her gear from rust (magical or otherwise), including the attack of a rust monster",
+                "continual": true
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:boots-of-speed": {
         "id": "magic:wondrous:boots-of-speed",
@@ -257788,12 +258052,30 @@
         "name": "Periapt of wound closure",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 950
         },
-        "descriptionFamilyId": "periapt-of-wound-closure"
+        "descriptionFamilyId": "periapt-of-wound-closure",
+        "passiveEffects": [
+          {
+            "autoStabilize": {
+              "hpRange": [
+                -9,
+                -1
+              ]
+            },
+            "healing": {
+              "doublesNormalRate": true,
+              "grantsNormalHealingWhereNotOtherwisePossible": true
+            },
+            "bleeding": {
+              "hitPointDamageNegated": true,
+              "constitutionLossStillApplies": true
+            }
+          }
+        ]
       },
       "magic:wondrous:horn-of-the-tritons": {
         "id": "magic:wondrous:horn-of-the-tritons",
@@ -258403,12 +258685,32 @@
         "name": "Bracelet of friends",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 159
         },
-        "descriptionFamilyId": "bracelet-of-friends"
+        "descriptionFamilyId": "bracelet-of-friends",
+        "charmProfile": {
+          "charmsCount": 4,
+          "keying": {
+            "action": "standard",
+            "lastsText": "lasts forever or until changed"
+          },
+          "calling": {
+            "action": "standard",
+            "arrivesWithGear": true,
+            "samePlane": true,
+            "willingOnly": true
+          },
+          "knowsCallerText": "the keyed individual knows who is calling",
+          "separatedCharmsText": "Charms separated from the bracelet are worthless",
+          "missingCharmValue": "worth 25% less for each missing charm",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 159
+          }
+        }
       },
       "magic:wondrous:carpet-of-flying-5-ft-by-5-ft": {
         "id": "magic:wondrous:carpet-of-flying-5-ft-by-5-ft",
@@ -258726,12 +259028,44 @@
         "name": "Rope of entanglement",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1085
         },
-        "descriptionFamilyId": "rope-of-entanglement"
+        "descriptionFamilyId": "rope-of-entanglement",
+        "commandWordPowers": [
+          {
+            "id": "entangle",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "lash": {
+                "forwardFt": 20,
+                "upwardFt": 10
+              },
+              "breakFree": {
+                "strengthDC": 20,
+                "escapeArtistDC": 20
+              },
+              "ropeBody": {
+                "armorClass": 22,
+                "hitPoints": 12,
+                "hardness": 10,
+                "damageReduction": "5/slashing",
+                "repairs": {
+                  "points": 1,
+                  "per": {
+                    "unit": "minute",
+                    "amount": 5
+                  }
+                },
+                "destroyedWhen": "severed (all 12 hit points lost to damage)"
+              },
+              "worldResolution": "caller-side entangle"
+            }
+          }
+        ]
       },
       "magic:wondrous:golem-manual-stone": {
         "id": "magic:wondrous:golem-manual-stone",
@@ -258796,12 +259130,43 @@
         "name": "Mattock of the titans",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 866
         },
-        "descriptionFamilyId": "mattock-of-the-titans"
+        "descriptionFamilyId": "mattock-of-the-titans",
+        "titanToolProfile": {
+          "weaponEquivalent": {
+            "sizeId": "gargantuan",
+            "enhancementBonus": 3,
+            "material": "adamantine",
+            "weapon": "warhammer",
+            "baseDamage": "4d6"
+          },
+          "digging": {
+            "earth": {
+              "cubeFt": 10,
+              "per": {
+                "unit": "minute",
+                "amount": 10
+              }
+            },
+            "rock": {
+              "cubeFt": 10,
+              "per": {
+                "unit": "hour",
+                "amount": 1
+              }
+            },
+            "wielderMinimumSizeId": "huge"
+          },
+          "lengthFt": 10,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 866
+          }
+        }
       },
       "magic:wondrous:circlet-of-blasting-major": {
         "id": "magic:wondrous:circlet-of-blasting-major",
@@ -258917,12 +259282,34 @@
         "name": "Helm of underwater action",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 693
         },
-        "descriptionFamilyId": "helm-of-underwater-action"
+        "descriptionFamilyId": "helm-of-underwater-action",
+        "commandWordPowers": [
+          {
+            "id": "position-lenses",
+            "action": null,
+            "activation": "draw the lenses into position",
+            "payload": {
+              "seeText": "see five times farther than water and light conditions would allow for normal human vision",
+              "obstructions": "Weeds, obstructions, and the like block vision in the usual manner"
+            }
+          },
+          {
+            "id": "air-globe",
+            "action": null,
+            "activation": "command word",
+            "togglePower": true,
+            "payload": {
+              "creates": "a globe of air around the wearer’s head",
+              "maintainsUntil": "the command word is spoken again",
+              "breatheFreely": true
+            }
+          }
+        ]
       },
       "magic:wondrous:bracers-of-archery-greater": {
         "id": "magic:wondrous:bracers-of-archery-greater",
@@ -259028,12 +259415,28 @@
         "name": "Maul of the titans",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 870
         },
-        "descriptionFamilyId": "maul-of-the-titans"
+        "descriptionFamilyId": "maul-of-the-titans",
+        "titanToolProfile": {
+          "weaponEquivalent": {
+            "enhancementBonus": 3,
+            "weapon": "greatclub"
+          },
+          "tripleDamageAgainstInanimateObjects": true,
+          "wielder": {
+            "minimumStrength": 18,
+            "otherwiseAttackRollPenalty": -4
+          },
+          "lengthFt": 8,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 870
+          }
+        }
       },
       "magic:wondrous:strand-of-prayer-beads": {
         "id": "magic:wondrous:strand-of-prayer-beads",
@@ -259129,12 +259532,38 @@
         "name": "Iron bands of binding",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 791
         },
-        "descriptionFamilyId": "iron-bands-of-binding"
+        "descriptionFamilyId": "iron-bands-of-binding",
+        "commandWordPowers": [
+          {
+            "id": "bind",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 1,
+            "payload": {
+              "capture": {
+                "rangedTouch": true,
+                "maxSize": "Large"
+              },
+              "holds": "immobile",
+              "releasesWhen": "the command word is spoken to bring the bands into spherical form again",
+              "breakFree": {
+                "kind": "Strength",
+                "dc": 30,
+                "ruinsBands": true
+              },
+              "escape": {
+                "skill": "Escape Artist",
+                "dc": 30
+              },
+              "worldResolution": "caller-side binding"
+            }
+          }
+        ]
       },
       "magic:wondrous:cube-of-frost-resistance": {
         "id": "magic:wondrous:cube-of-frost-resistance",
@@ -259462,12 +259891,27 @@
         "name": "Dimensional shackles",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 400
         },
-        "descriptionFamilyId": "dimensional-shackles"
+        "descriptionFamilyId": "dimensional-shackles",
+        "shackleProfile": {
+          "asSpell": "dimensional-anchor",
+          "noSave": true,
+          "appliesWhile": "a creature is bound within them",
+          "fitsSizeIds": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "breakOrSlipDC": 30,
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 400
+          }
+        }
       },
       "magic:wondrous:figurine-of-wondrous-power-obsidian-steed": {
         "id": "magic:wondrous:figurine-of-wondrous-power-obsidian-steed",
@@ -260240,12 +260684,39 @@
         "name": "Orb of storms",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 924
         },
-        "descriptionFamilyId": "orb-of-storms"
+        "descriptionFamilyId": "orb-of-storms",
+        "commandWordPowers": [
+          {
+            "id": "control-weather",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 1,
+            "payload": {
+              "asSpell": "control-weather"
+            }
+          },
+          {
+            "id": "storm-of-vengeance",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "storm-of-vengeance",
+              "cadence": "once per month"
+            }
+          }
+        ],
+        "passiveEffects": [
+          {
+            "asSpell": "endure-elements",
+            "continual": true,
+            "text": "The possessor of the orb is continually protected by an endure elements effect"
+          }
+        ]
       },
       "magic:wondrous:boots-of-teleportation": {
         "id": "magic:wondrous:boots-of-teleportation",
@@ -262437,12 +262908,72 @@
         "name": "Chaos diamond",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 217
         },
-        "descriptionFamilyId": "chaos-diamond"
+        "descriptionFamilyId": "chaos-diamond",
+        "commandWordPowers": [
+          {
+            "id": "confusion-lesser",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "confusion-lesser",
+              "dailyPool": {
+                "dice": "1d4",
+                "per": "day",
+                "rolled": "secretly by the DM, separately for each power"
+              }
+            }
+          },
+          {
+            "id": "magic-circle-against-law",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "magic-circle-against-law",
+              "dailyPool": {
+                "dice": "1d4",
+                "per": "day",
+                "rolled": "secretly by the DM, separately for each power"
+              }
+            }
+          },
+          {
+            "id": "word-of-chaos",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "word-of-chaos",
+              "dailyPool": {
+                "dice": "1d4",
+                "per": "day",
+                "rolled": "secretly by the DM, separately for each power"
+              }
+            }
+          },
+          {
+            "id": "cloak-of-chaos",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "cloak-of-chaos",
+              "dailyPool": {
+                "dice": "1d4",
+                "per": "day",
+                "rolled": "secretly by the DM, separately for each power"
+              }
+            }
+          }
+        ],
+        "negativeLevel": {
+          "text": "A nonchaotic character who possesses a chaos diamond gains one negative level",
+          "actualLevelLoss": false,
+          "removal": "cannot be overcome in any way (including restoration spells); remains while the diamond is possessed",
+          "appliedBy": "caller"
+        }
       },
       "magic:wondrous:cubic-gate": {
         "id": "magic:wondrous:cubic-gate",
@@ -449306,6 +449837,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:hand-of-the-mage",
         "sourcePath": "/inventory/itemsById/magic:wondrous:hand-of-the-mage/source"
       },
+      "inventory.itemsById/magic:wondrous:hand-of-the-mage/commandWordPowers/mage-hand": {
+        "title": "Mage hand",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:hand-of-the-mage/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:hand-of-the-mage/commandWordPowers/mage-hand/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:hand-of-the-mage/commandWordPowers/0/payload"
+      },
       "inventory.itemsById/magic:wondrous:bracers-of-armor-1": {
         "title": "Bracers of armor +1",
         "kind": "reference",
@@ -449844,6 +450385,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:scarab-golembane",
         "sourcePath": "/inventory/itemsById/magic:wondrous:scarab-golembane/source"
       },
+      "inventory.itemsById/magic:wondrous:scarab-golembane/commandWordPowers/detect-golems": {
+        "title": "Detect golems",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:scarab-golembane/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:scarab-golembane/commandWordPowers/detect-golems/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:scarab-golembane/commandWordPowers/0/payload"
+      },
       "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-ii": {
         "title": "Necklace of fireballs type II",
         "kind": "reference",
@@ -450127,6 +450678,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:gloves-of-arrow-snaring",
         "sourcePath": "/inventory/itemsById/magic:wondrous:gloves-of-arrow-snaring/source"
+      },
+      "inventory.itemsById/magic:wondrous:gloves-of-arrow-snaring/commandWordPowers/snatch-arrows": {
+        "title": "Snatch arrows",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gloves-of-arrow-snaring/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:gloves-of-arrow-snaring/commandWordPowers/snatch-arrows/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gloves-of-arrow-snaring/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:gloves-of-arrow-snaring/commandWordPowers/snatch-arrows/payload/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gloves-of-arrow-snaring/commandWordPowers/0/payload/requires"
       },
       "inventory.itemsById/magic:wondrous:gloves-of-dexterity-2": {
         "title": "Gloves of Dexterity +2",
@@ -450918,6 +451484,192 @@
         "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions",
         "sourcePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/source"
       },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile": {
+        "title": "Deck profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById": {
+        "title": "Cards by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-ace": {
+        "title": "Hearts ace",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-ace"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-king": {
+        "title": "Hearts king",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-king"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-queen": {
+        "title": "Hearts queen",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-queen"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-jack": {
+        "title": "Hearts jack",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-jack"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-ten": {
+        "title": "Hearts ten",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-ten"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-nine": {
+        "title": "Hearts nine",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-nine"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-eight": {
+        "title": "Hearts eight",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-eight"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-two": {
+        "title": "Hearts two",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/hearts-two"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-ace": {
+        "title": "Diamonds ace",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-ace"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-king": {
+        "title": "Diamonds king",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-king"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-queen": {
+        "title": "Diamonds queen",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-queen"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-jack": {
+        "title": "Diamonds jack",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-jack"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-ten": {
+        "title": "Diamonds ten",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-ten"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-nine": {
+        "title": "Diamonds nine",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-nine"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-eight": {
+        "title": "Diamonds eight",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-eight"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-two": {
+        "title": "Diamonds two",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/diamonds-two"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-ace": {
+        "title": "Spades ace",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-ace"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-king": {
+        "title": "Spades king",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-king"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-queen": {
+        "title": "Spades queen",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-queen"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-jack": {
+        "title": "Spades jack",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-jack"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-ten": {
+        "title": "Spades ten",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-ten"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-nine": {
+        "title": "Spades nine",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-nine"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-eight": {
+        "title": "Spades eight",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-eight"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-two": {
+        "title": "Spades two",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/spades-two"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-ace": {
+        "title": "Clubs ace",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-ace"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-king": {
+        "title": "Clubs king",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-king"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-queen": {
+        "title": "Clubs queen",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-queen"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-jack": {
+        "title": "Clubs jack",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-jack"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-ten": {
+        "title": "Clubs ten",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-ten"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-nine": {
+        "title": "Clubs nine",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-nine"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-eight": {
+        "title": "Clubs eight",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-eight"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-two": {
+        "title": "Clubs two",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/clubs-two"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/joker-owner": {
+        "title": "Joker owner",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/joker-owner"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/joker-owner-reversed": {
+        "title": "Joker owner reversed",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/cardsById/joker-owner-reversed"
+      },
+      "inventory.itemsById/magic:wondrous:deck-of-illusions/deckProfile/figment": {
+        "title": "Figment",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:deck-of-illusions/deckProfile/figment"
+      },
       "inventory.itemsById/magic:wondrous:necklace-of-fireballs-type-vi": {
         "title": "Necklace of fireballs type VI",
         "kind": "reference",
@@ -451319,6 +452071,22 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:gauntlet-of-rust",
         "sourcePath": "/inventory/itemsById/magic:wondrous:gauntlet-of-rust/source"
+      },
+      "inventory.itemsById/magic:wondrous:gauntlet-of-rust/commandWordPowers/rusting-grasp": {
+        "title": "Rusting grasp",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gauntlet-of-rust/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:gauntlet-of-rust/commandWordPowers/rusting-grasp/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gauntlet-of-rust/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:gauntlet-of-rust/commandWordPowers/rusting-grasp/payload/passive": {
+        "title": "Passive",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:gauntlet-of-rust/commandWordPowers/0/payload/passive",
+        "textPath": "/inventory/itemsById/magic:wondrous:gauntlet-of-rust/commandWordPowers/0/payload/passive/text"
       },
       "inventory.itemsById/magic:wondrous:boots-of-speed": {
         "title": "Boots of speed",
@@ -451838,6 +452606,22 @@
         "corePath": "/inventory/itemsById/magic:wondrous:bracelet-of-friends",
         "sourcePath": "/inventory/itemsById/magic:wondrous:bracelet-of-friends/source"
       },
+      "inventory.itemsById/magic:wondrous:bracelet-of-friends/charmProfile": {
+        "title": "Charm profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bracelet-of-friends/charmProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:bracelet-of-friends/charmProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:bracelet-of-friends/charmProfile/keying": {
+        "title": "Keying",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bracelet-of-friends/charmProfile/keying"
+      },
+      "inventory.itemsById/magic:wondrous:bracelet-of-friends/charmProfile/calling": {
+        "title": "Calling",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:bracelet-of-friends/charmProfile/calling"
+      },
       "inventory.itemsById/magic:wondrous:carpet-of-flying-5-ft-by-5-ft": {
         "title": "Carpet of flying, 5 ft. by 5 ft.",
         "kind": "reference",
@@ -452045,6 +452829,41 @@
         "corePath": "/inventory/itemsById/magic:wondrous:rope-of-entanglement",
         "sourcePath": "/inventory/itemsById/magic:wondrous:rope-of-entanglement/source"
       },
+      "inventory.itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/entangle": {
+        "title": "Entangle",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/entangle/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/entangle/payload/lash": {
+        "title": "Lash",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/0/payload/lash"
+      },
+      "inventory.itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/entangle/payload/breakFree": {
+        "title": "Break free",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/0/payload/breakFree"
+      },
+      "inventory.itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/entangle/payload/ropeBody": {
+        "title": "Rope body",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/0/payload/ropeBody"
+      },
+      "inventory.itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/entangle/payload/ropeBody/repairs": {
+        "title": "Repairs",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/0/payload/ropeBody/repairs"
+      },
+      "inventory.itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/entangle/payload/ropeBody/repairs/per": {
+        "title": "Per",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:rope-of-entanglement/commandWordPowers/0/payload/ropeBody/repairs/per"
+      },
       "inventory.itemsById/magic:wondrous:golem-manual-stone": {
         "title": "Golem manual, stone",
         "kind": "reference",
@@ -452088,6 +452907,42 @@
         "corePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans",
         "sourcePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans/source"
       },
+      "inventory.itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile": {
+        "title": "Titan tool profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/weaponEquivalent": {
+        "title": "Weapon equivalent",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/weaponEquivalent"
+      },
+      "inventory.itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging": {
+        "title": "Digging",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging"
+      },
+      "inventory.itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging/earth": {
+        "title": "Earth",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging/earth"
+      },
+      "inventory.itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging/earth/per": {
+        "title": "Per",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging/earth/per"
+      },
+      "inventory.itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging/rock": {
+        "title": "Rock",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging/rock"
+      },
+      "inventory.itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging/rock/per": {
+        "title": "Per",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mattock-of-the-titans/titanToolProfile/digging/rock/per"
+      },
       "inventory.itemsById/magic:wondrous:circlet-of-blasting-major": {
         "title": "Circlet of blasting, major",
         "kind": "reference",
@@ -452117,6 +452972,26 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:helm-of-underwater-action",
         "sourcePath": "/inventory/itemsById/magic:wondrous:helm-of-underwater-action/source"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-underwater-action/commandWordPowers/position-lenses": {
+        "title": "Position lenses",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-underwater-action/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-underwater-action/commandWordPowers/position-lenses/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-underwater-action/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-underwater-action/commandWordPowers/air-globe": {
+        "title": "Air globe",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-underwater-action/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:helm-of-underwater-action/commandWordPowers/air-globe/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:helm-of-underwater-action/commandWordPowers/1/payload"
       },
       "inventory.itemsById/magic:wondrous:bracers-of-archery-greater": {
         "title": "Bracers of archery, greater",
@@ -452158,6 +453033,22 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:maul-of-the-titans",
         "sourcePath": "/inventory/itemsById/magic:wondrous:maul-of-the-titans/source"
+      },
+      "inventory.itemsById/magic:wondrous:maul-of-the-titans/titanToolProfile": {
+        "title": "Titan tool profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:maul-of-the-titans/titanToolProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:maul-of-the-titans/titanToolProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:maul-of-the-titans/titanToolProfile/weaponEquivalent": {
+        "title": "Weapon equivalent",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:maul-of-the-titans/titanToolProfile/weaponEquivalent"
+      },
+      "inventory.itemsById/magic:wondrous:maul-of-the-titans/titanToolProfile/wielder": {
+        "title": "Wielder",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:maul-of-the-titans/titanToolProfile/wielder"
       },
       "inventory.itemsById/magic:wondrous:strand-of-prayer-beads": {
         "title": "Strand of prayer beads",
@@ -452217,6 +453108,31 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:iron-bands-of-binding",
         "sourcePath": "/inventory/itemsById/magic:wondrous:iron-bands-of-binding/source"
+      },
+      "inventory.itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/bind": {
+        "title": "Bind",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/bind/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/bind/payload/capture": {
+        "title": "Capture",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/0/payload/capture"
+      },
+      "inventory.itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/bind/payload/breakFree": {
+        "title": "Break free",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/0/payload/breakFree"
+      },
+      "inventory.itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/bind/payload/escape": {
+        "title": "Escape",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:iron-bands-of-binding/commandWordPowers/0/payload/escape"
       },
       "inventory.itemsById/magic:wondrous:cube-of-frost-resistance": {
         "title": "Cube of frost resistance",
@@ -452480,6 +453396,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:dimensional-shackles",
         "sourcePath": "/inventory/itemsById/magic:wondrous:dimensional-shackles/source"
+      },
+      "inventory.itemsById/magic:wondrous:dimensional-shackles/shackleProfile": {
+        "title": "Shackle profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:dimensional-shackles/shackleProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:dimensional-shackles/shackleProfile/source"
       },
       "inventory.itemsById/magic:wondrous:figurine-of-wondrous-power-obsidian-steed": {
         "title": "Figurine of wondrous power, obsidian steed",
@@ -452782,6 +453704,26 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:orb-of-storms",
         "sourcePath": "/inventory/itemsById/magic:wondrous:orb-of-storms/source"
+      },
+      "inventory.itemsById/magic:wondrous:orb-of-storms/commandWordPowers/control-weather": {
+        "title": "Control weather",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:orb-of-storms/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:orb-of-storms/commandWordPowers/control-weather/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:orb-of-storms/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:orb-of-storms/commandWordPowers/storm-of-vengeance": {
+        "title": "Storm of vengeance",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:orb-of-storms/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:orb-of-storms/commandWordPowers/storm-of-vengeance/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:orb-of-storms/commandWordPowers/1/payload"
       },
       "inventory.itemsById/magic:wondrous:boots-of-teleportation": {
         "title": "Boots of teleportation",
@@ -454129,6 +455071,72 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond",
         "sourcePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/source"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/confusion-lesser": {
+        "title": "Confusion lesser",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/confusion-lesser/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/confusion-lesser/payload/dailyPool": {
+        "title": "Daily pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/0/payload/dailyPool"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/magic-circle-against-law": {
+        "title": "Magic circle against law",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/magic-circle-against-law/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/magic-circle-against-law/payload/dailyPool": {
+        "title": "Daily pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/1/payload/dailyPool"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/word-of-chaos": {
+        "title": "Word of chaos",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/2"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/word-of-chaos/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/word-of-chaos/payload/dailyPool": {
+        "title": "Daily pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/2/payload/dailyPool"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/cloak-of-chaos": {
+        "title": "Cloak of chaos",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/3"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/cloak-of-chaos/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/3/payload"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/commandWordPowers/cloak-of-chaos/payload/dailyPool": {
+        "title": "Daily pool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/commandWordPowers/3/payload/dailyPool"
+      },
+      "inventory.itemsById/magic:wondrous:chaos-diamond/negativeLevel": {
+        "title": "Negative level",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:chaos-diamond/negativeLevel",
+        "textPath": "/inventory/itemsById/magic:wondrous:chaos-diamond/negativeLevel/text"
       },
       "inventory.itemsById/magic:wondrous:cubic-gate": {
         "title": "Cubic gate",

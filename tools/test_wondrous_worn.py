@@ -131,9 +131,12 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # eversmoking bottle, robe of scintillating colors), and the
         # storage/scrying slice (glove of storing, blessed book,
         # sustaining spoon, medallion of thoughts, helm of telepathy,
-        # mirror of mental prowess).
-        self.assertEqual(len(reference), 44)
-        self.assertGreater(len(reference), 40, 'a large wondrous corpus remains prose-only by design')
+        # mirror of mental prowess), and the oddball slice (the talisman
+        # of the sphere flip, the chaos diamond, the gauntlet, gloves,
+        # hand, helm, orb, bands, rope, scarab, phylacteries, periapt,
+        # titans, shackles, bracelet, deck).
+        self.assertEqual(len(reference), 26)
+        self.assertGreater(len(reference), 20, 'a large wondrous corpus remains prose-only by design')
 
 
 if __name__ == '__main__':
