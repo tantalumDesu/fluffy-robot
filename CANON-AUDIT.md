@@ -31,8 +31,10 @@ spoon, medallion, helm, and mirror on the pooled activations), then its oddball 
 talisman of the sphere's flag flip; the chaos diamond, gauntlet, gloves, hand, helm, orb,
 iron bands, rope, and scarab on the pooled activations with the rolling window generalized
 to any day count; the shackles, phylacteries, periapt, and titans on profile and passive
-records; the bracelet and deck machines), dropping the tail to 39 entries (wondrous 26,
-artifacts 13).
+records; the bracelet and deck machines), then its wearable slice (the monk's belt and
+druid's vestment passives, the archery bracers, the darkskull emanation, the hand of glory
+and ring-gate profiles, the three eyes' gazes, the etherealness toggle, the lyre's songs,
+and the mask's strike), dropping the tail to 26 entries (wondrous 13, artifacts 13).
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
    to develop. Delivered since the last refresh: the form/template machinery and its remainder
@@ -55,8 +57,11 @@ artifacts 13).
    talisman of the sphere flip, the chaos diamond, gauntlet of rust, gloves of arrow
    snaring, hand of the mage, helm of underwater action, orb of storms, iron bands,
    rope of entanglement, scarab golembane, phylacteries, periapt, titans, shackles,
-   bracelet of friends, deck of illusions). The
-   remaining reference-only item tail is 39 entries (wondrous 26,
+   bracelet of friends, deck of illusions), and the wearable slice (the monk's belt, the
+   archery bracers, the darkskull, the druid's vestment, the hand of glory, the ring gates,
+   the eyes of charming/doom/petrification, the cloak of etherealness, the lyre of building,
+   the mask of the skull). The
+   remaining reference-only item tail is 26 entries (wondrous 13,
    artifacts 13 — every item family's recorded design need is now typed through the 2026-12-06
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —

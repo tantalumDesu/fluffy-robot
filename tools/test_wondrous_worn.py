@@ -95,17 +95,10 @@ class WornWondrousGrantsTest(unittest.TestCase):
         item = self.core['inventory']['itemsById']['magic:wondrous:robe-of-blending']
         self.assertNotIn('timedPower', item)
         self.assertNotIn('timedDose', item)
-        # Eyes of petrification keeps its recorded stay; the crystal balls
-        # typed on the scrying sensor machine (tools/crystal_ball.py) and the
-        # vibrant purple prism on the store/expend machine
-        # (tools/spell_storing.py).
-        state, key = self.carried('magic:wondrous:eyes-of-petrification')
-        self.assertEqual(self.core['inventory']['itemsById']
-                         ['magic:wondrous:eyes-of-petrification']['resolution'],
-                         'reference-only')
-        sheet = self.sheet(state)
-        plain = self.sheet(new_inventory())
-        self.assertEqual(sheet['saves']['fort'], plain['saves']['fort'])
+        # Eyes of petrification types on the command-word machine's daily
+        # pool (slice 5 of the reduction); the crystal balls typed on the
+        # scrying sensor machine (tools/crystal_ball.py) and the vibrant
+        # purple prism on the store/expend machine (tools/spell_storing.py).
 
     def test_wondrous_reference_count_tracks_typed_families(self):
         items = self.core['inventory']['itemsById']
@@ -131,12 +124,14 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # eversmoking bottle, robe of scintillating colors), and the
         # storage/scrying slice (glove of storing, blessed book,
         # sustaining spoon, medallion of thoughts, helm of telepathy,
-        # mirror of mental prowess), and the oddball slice (the talisman
+        # mirror of mental prowess), the oddball slice (the talisman
         # of the sphere flip, the chaos diamond, the gauntlet, gloves,
         # hand, helm, orb, bands, rope, scarab, phylacteries, periapt,
-        # titans, shackles, bracelet, deck).
-        self.assertEqual(len(reference), 26)
-        self.assertGreater(len(reference), 20, 'a large wondrous corpus remains prose-only by design')
+        # titans, shackles, bracelet, deck), and the wearable slice (the
+        # monk's belt, archery bracers, darkskull, druid's vestment, hand
+        # of glory, ring gates, the eyes, cloak, lyre, mask).
+        self.assertEqual(len(reference), 13)
+        self.assertGreater(len(reference), 10, 'a large wondrous corpus remains prose-only by design')
 
 
 if __name__ == '__main__':

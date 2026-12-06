@@ -2786,6 +2786,254 @@ def link_wondrous_oddballs(items, lines, source):
         source=source(PROSE, line=line))
     item['resolution'] = 'supported-workflow'
 
+    # --- slice 6: the wearables, lenses, and small instruments ---
+
+    item, line = typed('magic:wondrous:belt-monk-s', 'Belt, Monk’s',
+                       'The wearer’s AC and unarmed damage is treated as a monk of '
+                       'five levels higher',
+                       'If donned by a character with the Stunning Fist feat, the '
+                       'belt lets her make one additional stunning attack per day',
+                       'If the character is not a monk, she gains the AC and unarmed '
+                       'damage of a 5th-level monk',
+                       'This AC bonus functions just like the monk’s AC bonus')
+    passive(item, line, dict(
+        monkLevelEquivalence=5,
+        nonMonkText='If the character is not a monk, she gains the AC and unarmed '
+                    'damage of a 5th-level monk',
+        acBonusFunctionsAs='the monk’s AC bonus',
+        stunningFist=dict(extraPerDay=1, requiresFeat='Stunning Fist'),
+        appliedBy='caller — the sheet consumes the monk AC/unarmed-damage tables'))
+
+    item, line = typed('magic:wondrous:bracers-of-archery-greater',
+                       'Bracers of Archery, Greater',
+                       'empower the wearer to use any bow (not including crossbows) '
+                       'as if she were proficient in its use',
+                       'she gains a +2 competence bonus on attack rolls and a +1 '
+                       'competence bonus on damage rolls whenever using that type of '
+                       'bow',
+                       'Both bracers must be worn for the magic to be effective')
+    passive(item, line, dict(
+        bowProficiency=dict(grant='any bow (not including crossbows)',
+                            ifAlreadyProficient=dict(attackBonus=2, damageBonus=1,
+                                                     kind='competence')),
+        requiresBothBracers=True))
+
+    item, line = typed('magic:wondrous:bracers-of-archery-lesser',
+                       'Bracers of Archery, Lesser',
+                       'These wristbands function as greater bracers of archery',
+                       'except that they grant a +1 competence bonus on attack rolls '
+                       'and no bonus on damage rolls')
+    passive(item, line, dict(
+        bowProficiency=dict(grant='any bow (not including crossbows)',
+                            ifAlreadyProficient=dict(attackBonus=1, damageBonus=0,
+                                                     kind='competence')),
+        requiresBothBracers=True,
+        derivedFrom='magic:wondrous:bracers-of-archery-greater'))
+
+    item, line = typed('magic:wondrous:cloak-of-etherealness',
+                       'Cloak of Etherealness',
+                       'On command, the cloak makes its wearer ethereal (as the '
+                       'ethereal jaunt spell)',
+                       'The effect is dismissible',
+                       'The cloak works for a total of up to 10 minutes per day',
+                       'This duration need not be continuous')
+    powers(item, line, dict(
+        id='go-ethereal', action=None, activation='command word', togglePower=True,
+        dismissible=True, dailyLimit=10,
+        payload=dict(asSpell='ethereal-jaunt',
+                     poolNote='each minute of etherealness counts one use of the '
+                              'daily pool; need not be continuous')))
+
+    item, line = typed('magic:wondrous:darkskull', 'Darkskull',
+                       'the area around it is treated as though an unhallow spell had '
+                       'been cast with the skull as the touched point of origin',
+                       'except that no additional spell effect is tied or fixed to '
+                       'the darkskull')
+    passive(item, line, dict(
+        asSpell='unhallow', emanatesFrom='the skull wherever it goes',
+        noFixedSpellEffect=True,
+        worldResolution='caller-side area emanation'))
+
+    item, line = typed('magic:wondrous:eyes-of-charming', 'Eyes of Charming',
+                       'use charm person (one target per round) merely by meeting a '
+                       'target’s gaze',
+                       'Those failing a DC 16 Will save are charmed as per the spell',
+                       'If the wearer has only one lens, the DC of the saving throw '
+                       'is reduced to 10')
+    powers(item, line, dict(
+        id='charming-gaze', action=None, activation='command word',
+        payload=dict(asSpell='charm-person', targetsPerRound=1,
+                     save=dict(kind='Will', dc=16, mode='negates'),
+                     singleLens=dict(dc=10))))
+
+    item, line = typed('magic:wondrous:eyes-of-doom', 'Eyes of Doom',
+                       'cast doom upon those around him (one target per round) as a '
+                       'gaze attack, except that the wearer must take a standard '
+                       'action',
+                       'those merely looking at the wearer are not affected',
+                       'Those failing a DC 11 Will save are affected as by the doom '
+                       'spell',
+                       'If the wearer has only one lens, the DC of the saving throw '
+                       'is reduced to 10',
+                       'if the wearer has both lenses, he gains the additional power '
+                       'of a continual deathwatch effect and can use fear (Will DC 16 '
+                       'partial) as a normal gaze attack once per week')
+    powers(item, line,
+           dict(id='doom-gaze', action='standard', activation='command word',
+                payload=dict(asSpell='doom', targetsPerRound=1,
+                             gazeExcept='the wearer must take a standard action, and '
+                                        'those merely looking at the wearer are not '
+                                        'affected',
+                             save=dict(kind='Will', dc=11, mode='negates'),
+                             singleLens=dict(dc=10))),
+           dict(id='fear-gaze', action=None, activation='command word',
+                payload=dict(asSpell='fear',
+                             save=dict(kind='Will', dc=16, mode='partial'),
+                             requires='both lenses', gazeAttack=True,
+                             window=dict(days=7, text='once per week'))))
+    passive(item, line, dict(
+        asSpell='deathwatch', continual=True, requires='both lenses',
+        text='if the wearer has both lenses, he gains the additional power of a '
+             'continual deathwatch effect'))
+
+    item, line = typed('magic:wondrous:eyes-of-petrification',
+                       'Eyes of Petrification',
+                       'use a petrification gaze attack (Fortitude DC 19 negates) for '
+                       '10 rounds per day',
+                       'Both lenses must be worn for the magic to be effective')
+    powers(item, line, dict(
+        id='petrification-gaze', action=None, activation='command word', dailyLimit=10,
+        payload=dict(gazeAttack=True, requiresBothLenses=True,
+                     save=dict(kind='Fortitude', dc=19, mode='negates'),
+                     poolNote='each round of gazing counts one use of the daily pool',
+                     petrificationResolution='caller-side')))
+
+    item, line = typed('magic:wondrous:hand-of-glory', 'Hand of Glory',
+                       'If a magic ring is placed on one of the fingers of the hand, '
+                       'the wearer benefits from the ring as if wearing it herself',
+                       'it does not count against her two-ring limit',
+                       'The hand can wear only one ring at a time',
+                       'taking up space as a magic necklace would')
+    item['handOfGloryProfile'] = dict(
+        ringSlots=1,
+        ringBenefits='the wearer benefits from the ring as if wearing it herself',
+        ringLimitText='does not count against her two-ring limit',
+        occupiedSlot='the necklace space (as a magic necklace would)',
+        projectionNote='the sheet consumes the ring’s typed effects on the wearer; '
+                       'the custodial ring-in-finger placement stays caller-side',
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:lyre-of-building', 'Lyre of Building',
+                       'a single use of this lyre negates any attacks made against '
+                       'all inanimate construction (walls, roof, floor, and so on) '
+                       'within 300 feet',
+                       'This includes the effects of a horn of blasting, a '
+                       'disintegrate spell, or an attack from a ram or similar siege '
+                       'weapon',
+                       'The lyre can be used in this way once per day, with the '
+                       'protection lasting for 30 minutes',
+                       'Once a week its strings can be strummed so as to produce '
+                       'chords that magically construct buildings, mines, tunnels, '
+                       'ditches, or whatever',
+                       'equal to the work of 100 humans laboring for three days',
+                       'Each hour after the first, a character playing the lyre must '
+                       'make a DC 18 Perform (string instruments) check',
+                       'she must stop and cannot play the lyre again for this purpose '
+                       'until a week has passed',
+                       span=10)
+    powers(item, line,
+           dict(id='protection-song', action=None, activation='command word',
+                dailyLimit=1,
+                payload=dict(negates='any attacks made against all inanimate '
+                                     'construction within 300 feet',
+                             includes=['a horn of blasting', 'a disintegrate spell',
+                                       'an attack from a ram or similar siege weapon'],
+                             radiusFt=300,
+                             protection=dict(unit='minute', amount=30))),
+           dict(id='construction-strum', action=None, activation='command word',
+                payload=dict(constructs='buildings, mines, tunnels, ditches, or '
+                                        'whatever',
+                             work='the work of 100 humans laboring for three days in '
+                                  '30 minutes of playing',
+                             performCheck=dict(skill='Perform (string instruments)',
+                                               dc=18,
+                                               note='each hour after the first'),
+                             failure='she must stop and cannot play the lyre again '
+                                     'for this purpose until a week has passed',
+                             worldResolution='caller-side construction')))
+    item['commandWordPowers'][1]['weeklyWindowDays'] = 7
+
+    item, line = typed('magic:wondrous:mask-of-the-skull', 'Mask of the Skull',
+                       'Once per day, after it has been worn for at least 1 hour, the '
+                       'mask can be loosed to fly from the wearer’s face',
+                       'It travels up to 50 feet away from the wearer and attacks a '
+                       'target assigned to it',
+                       'makes a touch attack against the target based on the wearer’s '
+                       'base attack bonus',
+                       'the target must make a DC 20 Fortitude save or be struck '
+                       'dead, as if affected by a finger of death spell',
+                       'If the target succeeds on his saving throw, he nevertheless '
+                       'takes 3d6+13 points of damage',
+                       'After attacking (whether successful or not), the mask flies '
+                       'back to its user',
+                       'The mask has AC 16, 10 hit points, and hardness 6',
+                       span=8)
+    powers(item, line, dict(
+        id='fly-out-attack', action=None, activation='command word', dailyLimit=1,
+        payload=dict(requires='worn for at least 1 hour first',
+                     travelFt=50, target='assigned to it by the wearer',
+                     attack=dict(kind='touch', bonus='the wearer’s base attack bonus'),
+                     save=dict(kind='Fortitude', dc=20,
+                               mode='be struck dead, as if affected by a finger of '
+                                    'death spell'),
+                     savedEffect=dict(damage='3d6+13'),
+                     returns='After attacking (whether successful or not), the mask '
+                             'flies back to its user',
+                     maskBody=dict(armorClass=16, hitPoints=10, hardness=6),
+                     worldResolution='caller-side strike and save')))
+
+    item, line = typed('magic:wondrous:ring-gates', 'Ring Gates',
+                       'These always come in pairs—two iron rings, each about 18 '
+                       'inches in diameter',
+                       'The rings must be on the same plane of existence and within '
+                       '100 miles of each other to function',
+                       'Whatever is put through one ring comes out the other',
+                       'up to 100 pounds of material can be transferred each day',
+                       'A character can reach through to grab things near the other '
+                       'ring, or even stab a weapon through if so desired',
+                       'a character could stick his head through to look around',
+                       'A spellcaster could even cast a spell through a ring gate',
+                       'A Small character can make a DC 13 Escape Artist check to '
+                       'slip through',
+                       'Creatures of Tiny, Diminutive, or Fine size can pass through '
+                       'easily',
+                       'Each ring has a “entry side” and an “exit side,” both marked '
+                       'with appropriate symbols')
+    item['ringGateProfile'] = dict(
+        pair=True, diameterInches=18,
+        requires=dict(samePlane=True, withinMiles=100),
+        transfer=dict(poundsPerDay=100,
+                      notCounted='Objects only partially pushed through and then '
+                                 'retracted do not count'),
+        allows=['reach through to grab things near the other ring',
+                'stab a weapon through', 'stick a head through to look around',
+                'cast a spell through'],
+        passage=dict(small=dict(skill='Escape Artist', dc=13),
+                     passFreely=['Tiny', 'Diminutive', 'Fine']),
+        sides='each ring has an entry side and an exit side, both marked',
+        source=source(PROSE, line=line))
+    item['resolution'] = 'supported-workflow'
+
+    item, line = typed('magic:wondrous:vestment-druid-s', 'Vestment, Druid’s',
+                       'When this item is worn by a character with the wild shape '
+                       'ability, the character can use that ability one additional '
+                       'time each day')
+    passive(item, line, dict(
+        extraWildShapeUsesPerDay=1, requires='the wild shape ability',
+        appliedBy='caller — the wild shape engine consumes the extra use'))
+
+
 
 def link_wondrous_uniques(items, lines, source):
     """Type the command-word uniques and the continual-defense wearables.

@@ -1757,3 +1757,24 @@ the willing/same-plane confirmations, the keyed caller knowledge, the consumed c
 the deck of illusions (tools/deck_of_illusions.py — draw_card, blank_card over the verbatim
 34-card table with its leashed, obedient figments). UNTYPED 57 → 39 (wondrous 26, artifacts
 13). Suite 2186 OK. All --checks 0.
+
+## The wearable slice types: thirteen items, the wondrous tail reaches 13 (2026-12-06)
+
+The reduction's sixth slice lands the wearables and small instruments, leaving the wondrous
+tail at 13 — one artifact per remaining wondrous item. The passives: the monk's belt (AC and
+unarmed damage as a monk five levels higher, non-monks get 5th level, Stunning Fist +1/day),
+the greater and lesser archery bracers (any-bow proficiency; the already-proficient wearer
+gains +2/+1 and +1/0 competence, both bracers worn), the darkskull (the unhallow area
+emanation with no fixed spell effect), and the druid's vestment (+1 wild shape use per day).
+The profiles: the hand of glory (one ring finger benefiting as if worn, outside the two-ring
+limit, necklace space) and the ring gates (the pair's same-plane/100-mile gate, 100 lb per
+day, the escape-artist passage, the entry/exit sides). The pooled activations: the cloak of
+etherealness (the dismissible ethereal-jaunt toggle on a 10-minutes-per-day pool), the eyes
+of charming (charm person gaze, DC 16 or 10 with one lens), the eyes of doom (the doom gaze
+with its standard-action exception, the both-lenses continual deathwatch, and the fear gaze
+on a payload-recorded once-per-week window), the eyes of petrification (the Fortitude-DC 19
+gaze on a 10-rounds-per-day pool — the earlier recorded stay superseded), the lyre of
+building (the once-per-day protection song and the once-per-week construction strum with its
+DC 18 Perform gate), and the mask of the skull (the once-per-day fly-out after an hour worn,
+the finger-of-death save, the 3d6+13 saved effect, the mask's own body). UNTYPED 39 → 26
+(wondrous 13, artifacts 13). Suite 2200 OK. All --checks 0.

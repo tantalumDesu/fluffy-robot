@@ -254780,12 +254780,19 @@
         "name": "Vestment, druid’s",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 1210
         },
-        "descriptionFamilyId": "vestment-druid-s"
+        "descriptionFamilyId": "vestment-druid-s",
+        "passiveEffects": [
+          {
+            "extraWildShapeUsesPerDay": 1,
+            "requires": "the wild shape ability",
+            "appliedBy": "caller — the wild shape engine consumes the extra use"
+          }
+        ]
       },
       "magic:wondrous:figurine-of-wondrous-power-silver-raven": {
         "id": "magic:wondrous:figurine-of-wondrous-power-silver-raven",
@@ -255427,12 +255434,26 @@
         "name": "Bracers of archery, lesser",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 167
         },
-        "descriptionFamilyId": "bracers-of-archery-lesser"
+        "descriptionFamilyId": "bracers-of-archery-lesser",
+        "passiveEffects": [
+          {
+            "bowProficiency": {
+              "grant": "any bow (not including crossbows)",
+              "ifAlreadyProficient": {
+                "attackBonus": 1,
+                "damageBonus": 0,
+                "kind": "competence"
+              }
+            },
+            "requiresBothBracers": true,
+            "derivedFrom": "magic:wondrous:bracers-of-archery-greater"
+          }
+        ]
       },
       "magic:wondrous:ioun-stone-dusty-rose-prism": {
         "id": "magic:wondrous:ioun-stone-dusty-rose-prism",
@@ -256452,12 +256473,23 @@
         "name": "Hand of glory",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 632
         },
-        "descriptionFamilyId": "hand-of-glory"
+        "descriptionFamilyId": "hand-of-glory",
+        "handOfGloryProfile": {
+          "ringSlots": 1,
+          "ringBenefits": "the wearer benefits from the ring as if wearing it herself",
+          "ringLimitText": "does not count against her two-ring limit",
+          "occupiedSlot": "the necklace space (as a magic necklace would)",
+          "projectionNote": "the sheet consumes the ring’s typed effects on the wearer; the custodial ring-in-finger placement stays caller-side",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 632
+          }
+        }
       },
       "magic:wondrous:ioun-stone-deep-red-sphere": {
         "id": "magic:wondrous:ioun-stone-deep-red-sphere",
@@ -257722,12 +257754,24 @@
         "name": "Belt, monk’s",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 95
         },
-        "descriptionFamilyId": "belt-monk-s"
+        "descriptionFamilyId": "belt-monk-s",
+        "passiveEffects": [
+          {
+            "monkLevelEquivalence": 5,
+            "nonMonkText": "If the character is not a monk, she gains the AC and unarmed damage of a 5th-level monk",
+            "acBonusFunctionsAs": "the monk’s AC bonus",
+            "stunningFist": {
+              "extraPerDay": 1,
+              "requiresFeat": "Stunning Fist"
+            },
+            "appliedBy": "caller — the sheet consumes the monk AC/unarmed-damage tables"
+          }
+        ]
       },
       "magic:wondrous:gem-of-brightness": {
         "id": "magic:wondrous:gem-of-brightness",
@@ -257801,12 +257845,50 @@
         "name": "Lyre of building",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 828
         },
-        "descriptionFamilyId": "lyre-of-building"
+        "descriptionFamilyId": "lyre-of-building",
+        "commandWordPowers": [
+          {
+            "id": "protection-song",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 1,
+            "payload": {
+              "negates": "any attacks made against all inanimate construction within 300 feet",
+              "includes": [
+                "a horn of blasting",
+                "a disintegrate spell",
+                "an attack from a ram or similar siege weapon"
+              ],
+              "radiusFt": 300,
+              "protection": {
+                "unit": "minute",
+                "amount": 30
+              }
+            }
+          },
+          {
+            "id": "construction-strum",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "constructs": "buildings, mines, tunnels, ditches, or whatever",
+              "work": "the work of 100 humans laboring for three days in 30 minutes of playing",
+              "performCheck": {
+                "skill": "Perform (string instruments)",
+                "dc": 18,
+                "note": "each hour after the first"
+              },
+              "failure": "she must stop and cannot play the lyre again for this purpose until a week has passed",
+              "worldResolution": "caller-side construction"
+            },
+            "weeklyWindowDays": 7
+          }
+        ]
       },
       "magic:wondrous:cloak-of-arachnida": {
         "id": "magic:wondrous:cloak-of-arachnida",
@@ -259118,12 +259200,44 @@
         "name": "Mask of the skull",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 862
         },
-        "descriptionFamilyId": "mask-of-the-skull"
+        "descriptionFamilyId": "mask-of-the-skull",
+        "commandWordPowers": [
+          {
+            "id": "fly-out-attack",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 1,
+            "payload": {
+              "requires": "worn for at least 1 hour first",
+              "travelFt": 50,
+              "target": "assigned to it by the wearer",
+              "attack": {
+                "kind": "touch",
+                "bonus": "the wearer’s base attack bonus"
+              },
+              "save": {
+                "kind": "Fortitude",
+                "dc": 20,
+                "mode": "be struck dead, as if affected by a finger of death spell"
+              },
+              "savedEffect": {
+                "damage": "3d6+13"
+              },
+              "returns": "After attacking (whether successful or not), the mask flies back to its user",
+              "maskBody": {
+                "armorClass": 16,
+                "hitPoints": 10,
+                "hardness": 6
+              },
+              "worldResolution": "caller-side strike and save"
+            }
+          }
+        ]
       },
       "magic:wondrous:mattock-of-the-titans": {
         "id": "magic:wondrous:mattock-of-the-titans",
@@ -259316,12 +259430,25 @@
         "name": "Bracers of archery, greater",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 163
         },
-        "descriptionFamilyId": "bracers-of-archery-greater"
+        "descriptionFamilyId": "bracers-of-archery-greater",
+        "passiveEffects": [
+          {
+            "bowProficiency": {
+              "grant": "any bow (not including crossbows)",
+              "ifAlreadyProficient": {
+                "attackBonus": 2,
+                "damageBonus": 1,
+                "kind": "competence"
+              }
+            },
+            "requiresBothBracers": true
+          }
+        ]
       },
       "magic:wondrous:bracers-of-armor-5": {
         "id": "magic:wondrous:bracers-of-armor-5",
@@ -259385,12 +259512,59 @@
         "name": "Eyes of doom",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 488
         },
-        "descriptionFamilyId": "eyes-of-doom"
+        "descriptionFamilyId": "eyes-of-doom",
+        "commandWordPowers": [
+          {
+            "id": "doom-gaze",
+            "action": "standard",
+            "activation": "command word",
+            "payload": {
+              "asSpell": "doom",
+              "targetsPerRound": 1,
+              "gazeExcept": "the wearer must take a standard action, and those merely looking at the wearer are not affected",
+              "save": {
+                "kind": "Will",
+                "dc": 11,
+                "mode": "negates"
+              },
+              "singleLens": {
+                "dc": 10
+              }
+            }
+          },
+          {
+            "id": "fear-gaze",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "fear",
+              "save": {
+                "kind": "Will",
+                "dc": 16,
+                "mode": "partial"
+              },
+              "requires": "both lenses",
+              "gazeAttack": true,
+              "window": {
+                "days": 7,
+                "text": "once per week"
+              }
+            }
+          }
+        ],
+        "passiveEffects": [
+          {
+            "asSpell": "deathwatch",
+            "continual": true,
+            "requires": "both lenses",
+            "text": "if the wearer has both lenses, he gains the additional power of a continual deathwatch effect"
+          }
+        ]
       },
       "magic:wondrous:pearl-of-power-5th-level-spell": {
         "id": "magic:wondrous:pearl-of-power-5th-level-spell",
@@ -260601,12 +260775,46 @@
         "name": "Ring gates",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 992
         },
-        "descriptionFamilyId": "ring-gates"
+        "descriptionFamilyId": "ring-gates",
+        "ringGateProfile": {
+          "pair": true,
+          "diameterInches": 18,
+          "requires": {
+            "samePlane": true,
+            "withinMiles": 100
+          },
+          "transfer": {
+            "poundsPerDay": 100,
+            "notCounted": "Objects only partially pushed through and then retracted do not count"
+          },
+          "allows": [
+            "reach through to grab things near the other ring",
+            "stab a weapon through",
+            "stick a head through to look around",
+            "cast a spell through"
+          ],
+          "passage": {
+            "small": {
+              "skill": "Escape Artist",
+              "dc": 13
+            },
+            "passFreely": [
+              "Tiny",
+              "Diminutive",
+              "Fine"
+            ]
+          },
+          "sides": "each ring has an entry side and an exit side, both marked",
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 992
+          }
+        }
       },
       "magic:wondrous:crystal-ball": {
         "id": "magic:wondrous:crystal-ball",
@@ -261060,12 +261268,26 @@
         "name": "Cloak of etherealness",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 278
         },
-        "descriptionFamilyId": "cloak-of-etherealness"
+        "descriptionFamilyId": "cloak-of-etherealness",
+        "commandWordPowers": [
+          {
+            "id": "go-ethereal",
+            "action": null,
+            "activation": "command word",
+            "togglePower": true,
+            "dismissible": true,
+            "dailyLimit": 10,
+            "payload": {
+              "asSpell": "ethereal-jaunt",
+              "poolNote": "each minute of etherealness counts one use of the daily pool; need not be continuous"
+            }
+          }
+        ]
       },
       "magic:wondrous:instant-fortress": {
         "id": "magic:wondrous:instant-fortress",
@@ -261287,12 +261509,31 @@
         "name": "Eyes of charming",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 484
         },
-        "descriptionFamilyId": "eyes-of-charming"
+        "descriptionFamilyId": "eyes-of-charming",
+        "commandWordPowers": [
+          {
+            "id": "charming-gaze",
+            "action": null,
+            "activation": "command word",
+            "payload": {
+              "asSpell": "charm-person",
+              "targetsPerRound": 1,
+              "save": {
+                "kind": "Will",
+                "dc": 16,
+                "mode": "negates"
+              },
+              "singleLens": {
+                "dc": 10
+              }
+            }
+          }
+        ]
       },
       "magic:wondrous:robe-of-stars": {
         "id": "magic:wondrous:robe-of-stars",
@@ -261343,12 +261584,20 @@
         "name": "Darkskull",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 341
         },
-        "descriptionFamilyId": "darkskull"
+        "descriptionFamilyId": "darkskull",
+        "passiveEffects": [
+          {
+            "asSpell": "unhallow",
+            "emanatesFrom": "the skull wherever it goes",
+            "noFixedSpellEffect": true,
+            "worldResolution": "caller-side area emanation"
+          }
+        ]
       },
       "magic:wondrous:cube-of-force": {
         "id": "magic:wondrous:cube-of-force",
@@ -262165,12 +262414,31 @@
         "name": "Eyes of petrification",
         "kind": "magic-accessory",
         "family": "wondrous",
-        "resolution": "reference-only",
+        "resolution": "supported-workflow",
         "source": {
           "file": "WONDROUS ITEMS.txt",
           "line": 496
         },
-        "descriptionFamilyId": "eyes-of-petrification"
+        "descriptionFamilyId": "eyes-of-petrification",
+        "commandWordPowers": [
+          {
+            "id": "petrification-gaze",
+            "action": null,
+            "activation": "command word",
+            "dailyLimit": 10,
+            "payload": {
+              "gazeAttack": true,
+              "requiresBothLenses": true,
+              "save": {
+                "kind": "Fortitude",
+                "dc": 19,
+                "mode": "negates"
+              },
+              "poolNote": "each round of gazing counts one use of the daily pool",
+              "petrificationResolution": "caller-side"
+            }
+          }
+        ]
       },
       "magic:wondrous:bowl-of-commanding-water-elementals": {
         "id": "magic:wondrous:bowl-of-commanding-water-elementals",
@@ -451412,6 +451680,12 @@
         "corePath": "/inventory/itemsById/magic:wondrous:hand-of-glory",
         "sourcePath": "/inventory/itemsById/magic:wondrous:hand-of-glory/source"
       },
+      "inventory.itemsById/magic:wondrous:hand-of-glory/handOfGloryProfile": {
+        "title": "Hand of glory profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:hand-of-glory/handOfGloryProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:hand-of-glory/handOfGloryProfile/source"
+      },
       "inventory.itemsById/magic:wondrous:ioun-stone-deep-red-sphere": {
         "title": "Ioun stone, deep red sphere",
         "kind": "reference",
@@ -452284,6 +452558,36 @@
         "corePath": "/inventory/itemsById/magic:wondrous:lyre-of-building",
         "sourcePath": "/inventory/itemsById/magic:wondrous:lyre-of-building/source"
       },
+      "inventory.itemsById/magic:wondrous:lyre-of-building/commandWordPowers/protection-song": {
+        "title": "Protection song",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:lyre-of-building/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:lyre-of-building/commandWordPowers/protection-song/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:lyre-of-building/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:lyre-of-building/commandWordPowers/protection-song/payload/protection": {
+        "title": "Protection",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:lyre-of-building/commandWordPowers/0/payload/protection"
+      },
+      "inventory.itemsById/magic:wondrous:lyre-of-building/commandWordPowers/construction-strum": {
+        "title": "Construction strum",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:lyre-of-building/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:lyre-of-building/commandWordPowers/construction-strum/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:lyre-of-building/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:wondrous:lyre-of-building/commandWordPowers/construction-strum/payload/performCheck": {
+        "title": "Perform check",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:lyre-of-building/commandWordPowers/1/payload/performCheck"
+      },
       "inventory.itemsById/magic:wondrous:cloak-of-arachnida": {
         "title": "Cloak of arachnida",
         "kind": "reference",
@@ -452901,6 +453205,36 @@
         "corePath": "/inventory/itemsById/magic:wondrous:mask-of-the-skull",
         "sourcePath": "/inventory/itemsById/magic:wondrous:mask-of-the-skull/source"
       },
+      "inventory.itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/fly-out-attack": {
+        "title": "Fly out attack",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/fly-out-attack/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/fly-out-attack/payload/attack": {
+        "title": "Attack",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/0/payload/attack"
+      },
+      "inventory.itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/fly-out-attack/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/0/payload/save"
+      },
+      "inventory.itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/fly-out-attack/payload/savedEffect": {
+        "title": "Saved effect",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/0/payload/savedEffect"
+      },
+      "inventory.itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/fly-out-attack/payload/maskBody": {
+        "title": "Mask body",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:mask-of-the-skull/commandWordPowers/0/payload/maskBody"
+      },
       "inventory.itemsById/magic:wondrous:mattock-of-the-titans": {
         "title": "Mattock of the titans",
         "kind": "reference",
@@ -453016,6 +453350,47 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom",
         "sourcePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/source"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/doom-gaze": {
+        "title": "Doom gaze",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/doom-gaze/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/doom-gaze/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/0/payload/save"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/doom-gaze/payload/singleLens": {
+        "title": "Single lens",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/0/payload/singleLens"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/fear-gaze": {
+        "title": "Fear gaze",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/1"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/fear-gaze/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/fear-gaze/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/1/payload/save"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/fear-gaze/payload/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/1/payload/window",
+        "textPath": "/inventory/itemsById/magic:wondrous:eyes-of-doom/commandWordPowers/1/payload/window/text"
       },
       "inventory.itemsById/magic:wondrous:pearl-of-power-5th-level-spell": {
         "title": "Pearl of power, 5th-level spell",
@@ -453651,6 +454026,32 @@
         "corePath": "/inventory/itemsById/magic:wondrous:ring-gates",
         "sourcePath": "/inventory/itemsById/magic:wondrous:ring-gates/source"
       },
+      "inventory.itemsById/magic:wondrous:ring-gates/ringGateProfile": {
+        "title": "Ring gate profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ring-gates/ringGateProfile",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:ring-gates/ringGateProfile/source"
+      },
+      "inventory.itemsById/magic:wondrous:ring-gates/ringGateProfile/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ring-gates/ringGateProfile/requires"
+      },
+      "inventory.itemsById/magic:wondrous:ring-gates/ringGateProfile/transfer": {
+        "title": "Transfer",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ring-gates/ringGateProfile/transfer"
+      },
+      "inventory.itemsById/magic:wondrous:ring-gates/ringGateProfile/passage": {
+        "title": "Passage",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ring-gates/ringGateProfile/passage"
+      },
+      "inventory.itemsById/magic:wondrous:ring-gates/ringGateProfile/passage/small": {
+        "title": "Small",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:ring-gates/ringGateProfile/passage/small"
+      },
       "inventory.itemsById/magic:wondrous:crystal-ball": {
         "title": "Crystal ball",
         "kind": "reference",
@@ -453901,6 +454302,16 @@
         "corePath": "/inventory/itemsById/magic:wondrous:cloak-of-etherealness",
         "sourcePath": "/inventory/itemsById/magic:wondrous:cloak-of-etherealness/source"
       },
+      "inventory.itemsById/magic:wondrous:cloak-of-etherealness/commandWordPowers/go-ethereal": {
+        "title": "Go ethereal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cloak-of-etherealness/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:cloak-of-etherealness/commandWordPowers/go-ethereal/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:cloak-of-etherealness/commandWordPowers/0/payload"
+      },
       "inventory.itemsById/magic:wondrous:instant-fortress": {
         "title": "Instant fortress",
         "kind": "reference",
@@ -454083,6 +454494,26 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-charming",
         "sourcePath": "/inventory/itemsById/magic:wondrous:eyes-of-charming/source"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-charming/commandWordPowers/charming-gaze": {
+        "title": "Charming gaze",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-charming/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-charming/commandWordPowers/charming-gaze/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-charming/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-charming/commandWordPowers/charming-gaze/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-charming/commandWordPowers/0/payload/save"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-charming/commandWordPowers/charming-gaze/payload/singleLens": {
+        "title": "Single lens",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-charming/commandWordPowers/0/payload/singleLens"
       },
       "inventory.itemsById/magic:wondrous:robe-of-stars": {
         "title": "Robe of stars",
@@ -454551,6 +454982,21 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-petrification",
         "sourcePath": "/inventory/itemsById/magic:wondrous:eyes-of-petrification/source"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-petrification/commandWordPowers/petrification-gaze": {
+        "title": "Petrification gaze",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-petrification/commandWordPowers/0"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-petrification/commandWordPowers/petrification-gaze/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-petrification/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/magic:wondrous:eyes-of-petrification/commandWordPowers/petrification-gaze/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:eyes-of-petrification/commandWordPowers/0/payload/save"
       },
       "inventory.itemsById/magic:wondrous:bowl-of-commanding-water-elementals": {
         "title": "Bowl of commanding water elementals",
