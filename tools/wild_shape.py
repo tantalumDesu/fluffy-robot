@@ -81,11 +81,14 @@ def _usage_state(state, actor_id):
         actor_id, dict(dayId=None, uses=0, usesRemaining=0, activeForm=None))
 
 
-def elemental_wild_shape_plan(core, class_levels):
+def elemental_wild_shape_plan(core, class_levels, *, improved=False):
     """The gates and budget facts for the druid's elemental wild shape.
 
     Fails closed below 16th level; the ladder (1/2/3 per day, Huge at 20th)
-    is read off the transcribed prose with guards on the class record.
+    is read off the transcribed prose with guards on the class record. With
+    the epic improved-elemental-wild-shape feat the element list expands to
+    all elemental creatures and the sizes to everything the druid could take
+    when wild shaping into an animal.
     """
     record = _wild_shape_record(core)
     level = _druid_level(class_levels)
@@ -94,6 +97,8 @@ def elemental_wild_shape_plan(core, class_levels):
     return dict(druidLevel=level, usesPerDay=_uses_per_day(level),
                 availableSizes=list(_available_sizes(level)),
                 elements=list(_ELEMENTS),
+                improvedElementalWildShape=improved,
+                allElementalCreatures=improved,
                 duration=dict(unit='hour', amount=level),
                 activation=dict(action='standard', provokesAttackOfOpportunity=False),
                 gainedFromTheForm=dict(
@@ -106,16 +111,17 @@ def elemental_wild_shape_plan(core, class_levels):
 
 
 def assume_elemental_form(core, state, encounter, actor_id, class_levels, *,
-                          element, size, attempt_id, day_id):
+                          element, size, attempt_id, day_id, improved=False):
     """Take an elemental form: gates, the daily budget, and the expiry.
 
     The elemental block resolves from `companions.summonCreaturesById`
     (`{element}-elemental-{size}`); the receipt names the block and carries
     the facts the caller needs to compose the form's sheet. The usage counter
-    follows the campaign day and refuses a backwards clock.
+    follows the campaign day and refuses a backwards clock. With the epic
+    improved-elemental-wild-shape feat, any elemental creature is available.
     """
-    plan = elemental_wild_shape_plan(core, class_levels)
-    if element not in _ELEMENTS:
+    plan = elemental_wild_shape_plan(core, class_levels, improved=improved)
+    if element not in _ELEMENTS and not improved:
         raise ValueError(f'Element must be one of {list(_ELEMENTS)}')
     if size not in plan['availableSizes']:
         raise ValueError(f'Size must be one of {plan["availableSizes"]} at '

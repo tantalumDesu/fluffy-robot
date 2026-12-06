@@ -2029,3 +2029,21 @@ two_weapon_routine's baked penalty table (−4/−4 with the feat) carries Two-W
 Improved's second off-hand attack at −5 and Greater's third at −10, and derived_stats' shield-bash
 suppression is exactly what Improved Shield Bash exists to skip. The tail reads 19 of 127. Suite
 2335 OK. All --checks 0.
+## The class-support and oddball machines: the feat transcription closes at 127 of 127 (2026-12-06)
+
+The final transcription slice closes the tail at zero. Track and Leadership parse their tables from
+the feats' own baked prose with guards (the surface DCs and the pace, size, and condition modifiers;
+the leadership score, cohort level capped by the two-levels-below rule, and the follower counts
+through score 25+), terrifying_rage_context states the aura's opposed Will-vs-Intimidate shape with
+the HD bands and the 4d6 duration, great_smiting_damage ladders the smite multiplier per take (two
+doublings equal a tripling), improved_turning raises the machinery's own effective turning level by
+one (failing closed without the ability), planar_turning_facts carries the outsider-as-undead
+channel with turn resistance at half spell resistance, the stacking +1 feats (favored enemy, sneak
+attack, and stunning fist's +2 DC per take inside the existing profile) and the counterspell plan,
+lasting inspiration's ×10 post-song durations, natural spell's wild-shape casting gate,
+multiattack's −2 secondary penalty, and the flyby/wingover aerial patterns complete the new machines
+in tools/feat_oddballs.py; improved-elemental-wild-shape expands the wild-shape plan and form
+transaction in place; eschew-materials, improved-familiar, and improved-natural-attack point at the
+machinery that already consumed them. The audit's feat count reads 0 of 127. The feat bugcheck sweep
+— pinned by the owner at the transcription's start — now runs across every typed feat machine. Suite
+2354 OK. All --checks 0.

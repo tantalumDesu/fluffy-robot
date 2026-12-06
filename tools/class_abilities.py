@@ -613,13 +613,15 @@ def defensive_stance_sheet_effects(core, class_levels, *, stance=False, ability_
     ]
 
 
-def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_level=None):
+def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_level=None,
+                          improved_takes=0):
     """Typed Stunning Fist summary from the feat's corpus row; None below 1st.
 
     Uses per day follow FEATS.txt exactly: a monk attempts one per monk level
     plus one more per four levels in other classes; any other character
     attempts one per four character levels (so zero below 4th — the feat is
-    monk-oriented). The DC is 10 + half character level + Wisdom modifier.
+    monk-oriented). The DC is 10 + half character level + Wisdom modifier,
+    plus 2 per improved-stunning-fist take (the epic feat stacks).
     Declaration happens before the attack roll and the attempt is spent on a
     missed attack; consumption stays caller-tracked like rage uses.
     """
@@ -642,8 +644,12 @@ def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_lev
                    declaration=row['declaration'],
                    requiresUnarmedDamage=bool(row['requiresUnarmedDamage']),
                    oncePerRound=bool(row.get('oncePerRound')))
+    if improved_takes:
+        profile['improvedTakes'] = improved_takes
+        profile['improvedDcBonus'] = improved_takes * 2
     if ability_mod is not None:
-        profile['saveDc'] = 10 + character_level // 2 + (ability_mod.get('wis') or 0)
+        profile['saveDc'] = 10 + character_level // 2 + (ability_mod.get('wis') or 0) \
+            + improved_takes * 2
     return profile
 
 

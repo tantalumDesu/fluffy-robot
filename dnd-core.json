@@ -234938,7 +234938,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Benefit: Table rule: You can cast spells with unpriced material components, including named ones, without a component pouch. Materials with a stated cost must still be accessible. (The casting of the spell still provokes attacks of opportunity as normal.)",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 195
@@ -234959,7 +234959,8 @@
         },
         "categoryIds": [
           "spellcasting"
-        ]
+        ],
+        "machine": "tools/spell_components.py (the eschewFeatId: an unpriced material component, including named ones, is cast without the pouch; costed materials still required)"
       },
       "exotic-weapon-proficiency": {
         "id": "exotic-weapon-proficiency",
@@ -235593,7 +235594,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Benefit: When counterspelling, you may use a spell of the same school that is one or more spell levels higher than the target spell.\n\nNormal: Without this feat, you may counter a spell only with the same spell or with a spell specifically designated as countering the target spell.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 308
@@ -235614,7 +235615,8 @@
         },
         "categoryIds": [
           "spellcasting"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py improved_counterspell_plan (counter with a spell of the same school one or more levels higher than the target spell)"
       },
       "improved-critical": {
         "id": "improved-critical",
@@ -235730,7 +235732,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "This feat allows spellcasters to acquire a new familiar from a nonstandard list, but only when they could normally acquire a new familiar.\n\nPrerequisites: Ability to acquire a new familiar, compatible alignment, sufficiently high level (see below).\n\nBenefit: When choosing a familiar, the creatures listed below are also available to the spellcaster. The spellcaster may choose a familiar with an alignment up to one step away on each of the alignment axes (lawful through chaotic, good through evil).\nFamiliar\tAlignment\tArcane Spellcaster Level\nShocker lizard\tNeutral\t5th\nStirge\tNeutral\t5th\nFormian worker\tLawful Neutral\t7th\nImp\tLawful Evil\t7th\nPseudodragon\tNeutral Good\t7th\nQuasit\tChaotic Evil\t7th\n\n\nImproved familiars otherwise use the rules for regular familiars, with two exceptions: If the creature’s type is something other than animal, its type does not change; and improved familiars do not gain the ability to speak with other creatures of their kind (although many of them already have the ability to communicate).\n\nThe list in the table above presents only a few possible improved familiars. Almost any creature of the same general size and power as those on the list makes a suitable familiar. Nor is the master’s alignment the only possible categorization. For instance, improved familiars could be assigned by the master’s creature type or subtype, as shown below.\nFamiliar\tType/Subtype\tArcane Spellcaster Level\nCelestial hawk1\tGood\t3rd\nFiendish Tiny viper snake2\tEvil\t3rd\nAir elemental, Small\tAir\t5th\nEarth elemental, Small\tEarth\t5th\nFire elemental, Small\tFire\t5th\nShocker lizard\tElectricity\t5th\nWater elemental, Small\tWater\t5th\nHomunculus3\tUndead\t7th\nIce mephit\tCold\t7th\n1 Or other celestial animal from the standard familiar list.\n2 Or other fiendish animal from the standard familiar list.\n3 The master must first create the homunculus, substituting ichor or another part of the master’s body for blood if necessary.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 337
@@ -235757,6 +235759,7 @@
           "creature",
           "spellcasting"
         ],
+        "machine": "tools/improved_familiars.py check_improved_familiar (the feat gate over the transcribed improved-familiar options)",
         "acquisition": {
           "optionsPath": "/companions/improvedFamiliarOptionsById",
           "source": {
@@ -235919,7 +235922,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Base attack bonus +4, natural weapon.\n\nBenefit: The damage for one of the creature’s natural attack forms increases by one step, as if the creature’s size had increased by one category: 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 3d6, 4d6, 6d6, 8d6, 12d6. A weapon or attack that deals 1d10 points of damage increases as follows: 1d10, 2d8, 3d8, 4d8, 6d8, 8d8, 12d8.\n\nSpecial: You can take this feat multiple times, but each time it applies to a different natural attack.\n\nTable ruling: Choose a natural weapon type you possess in your base form or an available transformation. Apply the increase to all attacks of that type across forms, using each form's own damage dice. Repeat picks must choose a different type. A confirmed pounce is a charge; when the source grants two rake attacks on a pounce, they are two extra claw attacks and use the creature's listed rake bonus and damage.\n\nDescription: The natural attacks of a creature with this feat are more dangerous than its size and type would otherwise dictate.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 393
@@ -235949,7 +235952,8 @@
         "categoryIds": [
           "combat",
           "creature"
-        ]
+        ],
+        "machine": "tools/natural_weapons.py project / source_improved_natural_attacks (the chosen attack's damage die steps up one size, source-confirmed against printed feats)"
       },
       "improved-overrun": {
         "id": "improved-overrun",
@@ -236227,7 +236231,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisite: Ability to turn or rebuke creatures.\n\nBenefit: You turn or rebuke creatures as if you were one level higher than you are in the class that grants you the ability.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 460
@@ -236253,7 +236257,8 @@
         },
         "categoryIds": [
           "class-feature"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py improved_turning_level (turn or rebuke as if one level higher in the granting class)"
       },
       "improved-two-weapon-fighting": {
         "id": "improved-two-weapon-fighting",
@@ -236417,7 +236422,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisite: Character level 6th.\n\nBenefit: Having this feat enables the character to attract loyal companions and devoted followers, subordinates who assist her. See the table below for what sort of cohort and how many followers the character can recruit.\n\nLeadership Modifiers: Several factors can affect a character’s Leadership score, causing it to vary from the base score (character level + Cha modifier). A character’s reputation (from the point of view of the cohort or follower he is trying to attract) raises or lowers his Leadership score:\nLeader’s Reputation\tModifier\nGreat renown\t+2\nFairness and generosity\t+1\nSpecial power\t+1\nFailure\t–1\nAloofness\t–1\nCruelty\t–2\n\nOther modifiers may apply when the character tries to attract a cohort:\nThe Leader . . .\tModifier\nHas a familiar, special mount, or animal companion\t–2\nRecruits a cohort of a different alignment\t–1\nCaused the death of a cohort\t–2*\n* Cumulative per cohort killed.\n\nFollowers have different priorities from cohorts. When the character tries to attract a new follower, use any of the following modifiers that apply.\nThe Leader . . .\tModifier\nHas a stronghold, base of operations, guildhouse, or the like\t+2\nMoves around a lot\t–1\nCaused the death of other followers\t–1\n\nLeadership Score\tCohort Level\t1st\t2nd\t3rd\t4th\t5th\t6th\n1 or lower\t—\t—\t—\t—\t—\t—\t—\n2\t1st\t—\t—\t—\t—\t—\t—\n3\t2nd\t—\t—\t—\t—\t—\t—\n4\t3rd\t—\t—\t—\t—\t—\t—\n5\t3rd\t—\t—\t—\t—\t—\t—\n6\t4th\t—\t—\t—\t—\t—\t—\n7\t5th\t—\t—\t—\t—\t—\t—\n8\t5th\t—\t—\t—\t—\t—\t—\n9\t6th\t—\t—\t—\t—\t—\t—\n10\t7th\t5\t—\t—\t—\t—\t—\n11\t7th\t6\t—\t—\t—\t—\t—\n12\t8th\t8\t—\t—\t—\t—\t—\n13\t9th\t10\t1\t—\t—\t—\t—\n14\t10th\t15\t1\t—\t—\t—\t—\n15\t10th\t20\t2\t1\t—\t—\t—\n16\t11th\t25\t2\t1\t—\t—\t—\n17\t12th\t30\t3\t1\t—\t—\t—\n18\t12th\t35\t3\t1\t1\t—\t—\n19\t13th\t40\t4\t2\t1\t1\t—\n20\t14th\t50\t5\t3\t2\t1\t—\n21\t15th\t60\t6\t3\t2\t1\t1\n22\t15th\t75\t7\t4\t2\t2\t1\n23\t16th\t90\t9\t5\t3\t2\t1\n24\t17th\t110\t11\t6\t3\t2\t1\n25 or higher\t17th\t135\t13\t7\t4\t2\t2\n\nLeadership Score: A character’s base Leadership score equals his level plus any Charisma modifier. In order to take into account negative Charisma modifiers, this table allows for very low Leadership scores, but the character must still be 6th level or higher in order to gain the Leadership feat. Outside factors can affect a character’s Leadership score, as detailed above.\n\nCohort Level: The character can attract a cohort of up to this level. Regardless of a character’s Leadership score, he can only recruit a cohort who is two or more levels lower than himself. The cohort should be equipped with gear appropriate for its level. A character can try to attract a cohort of a particular race, class, and alignment. The cohort’s alignment may not be opposed to the leader’s alignment on either the law-vs-chaos or good-vs-evil axis, and the leader takes a Leadership penalty if he recruits a cohort of an alignment different from his own.\n\nCohorts earn XP as follows:\n\n    The cohort does not count as a party member when determining the party’s XP.\n    Divide the cohort’s level by the level of the PC with whom he or she is associated (the character with the Leadership feat who attracted the cohort).\n    Multiply this result by the total XP awarded to the PC and add that number of experience points to the cohort’s total.\n    If a cohort gains enough XP to bring it to a level one lower than the associated PC’s character level, the cohort does not gain the new level—its new XP total is 1 less than the amount needed attain the next level.\n\nNumber of Followers by Level: The character can lead up to the indicated number of characters of each level. Followers are similar to cohorts, except they’re generally low-level NPCs. Because they’re generally five or more levels behind the character they follow, they’re rarely effective in combat.\n\nFollowers don’t earn experience and thus don’t gain levels. However, when a character with Leadership attains a new level, the player consults the table above to determine if she has acquired more followers, some of which may be higher level than the existing followers. (You don’t consult the table to see if your cohort gains levels, however, because cohorts earn experience on their own.)",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 493
@@ -236444,7 +236449,8 @@
         },
         "categoryIds": [
           "social"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py leadership_plan (record text is the table: the score, the cohort level, and the follower counts, with the reputation and attraction modifiers)"
       },
       "lightning-reflexes": {
         "id": "lightning-reflexes",
@@ -236796,7 +236802,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Prerequisites: Wis 13, wild shape ability.\n\nBenefit: You can complete the verbal and somatic components of spells while in a wild shape. You substitute various noises and gestures for the normal verbal and somatic components of a spell.\n\nYou can also use any material components or focuses you possess, even if such items are melded within your current form. This feat does not permit the use of magic items while you are in a form that could not ordinarily use them, and you do not gain the ability to speak while in a wild shape.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 624
@@ -236829,7 +236835,8 @@
           "creature",
           "spellcasting",
           "class-feature"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py natural_spell_gate (complete verbal and somatic components in wild shape; melded material components and focuses remain usable)"
       },
       "negotiator": {
         "id": "negotiator",
@@ -238055,7 +238062,7 @@
         "category": "GENERAL",
         "epic": false,
         "text": "Benefit: To find tracks or to follow them for 1 mile requires a successful Survival check. You must make another Survival check every time the tracks become difficult to follow.\n\nYou move at half your normal speed (or at your normal speed with a –5 penalty on the check, or at up to twice your normal speed with a –20 penalty on the check). The DC depends on the surface and the prevailing conditions, as given on the table below:\nSurface\tSurvival DC\tSurface\tSurvival DC\nVery soft ground\t5\tFirm ground\t15\nSoft ground\t10\tHard ground\t20\n\nVery Soft Ground: Any surface (fresh snow, thick dust, wet mud) that holds deep, clear impressions of footprints.\n\nSoft Ground: Any surface soft enough to yield to pressure, but firmer than wet mud or fresh snow, in which a creature leaves frequent but shallow footprints.\n\nFirm Ground: Most normal outdoor surfaces (such as lawns, fields, woods, and the like) or exceptionally soft or dirty indoor surfaces (thick rugs and very dirty or dusty floors). The creature might leave some traces (broken branches or tufts of hair), but it leaves only occasional or partial footprints.\n\nHard Ground: Any surface that doesn’t hold footprints at all, such as bare rock or an indoor floor. Most streambeds fall into this category, since any footprints left behind are obscured or washed away. The creature leaves only traces (scuff marks or displaced pebbles).\n\nSeveral modifiers may apply to the Survival check, as given on the table below.\nCondition\tSurvival DC Modifier\nEvery three creatures in the group being tracked\t–1\nSize of creature or creatures being tracked:1\t\nFine\t+8\nDiminutive\t+4\nTiny\t+2\nSmall\t+1\nMedium\t+0\nLarge\t–1\nHuge\t–2\nGargantuan\t–4\nColossal\t–8\nEvery 24 hours since the trail was made\t+1\nEvery hour of rain since the trail was made\t+1\nFresh snow cover since the trail was made\t+10\nPoor visibility:2\t\nOvercast or moonless night\t+6\nMoonlight\t+3\nFog or precipitation\t+3\nTracked party hides trail (and moves at half speed)\t+5\n1 For a group of mixed sizes, apply only the modifier for the largest size category.\n2 Apply only the largest modifier from this category.\n\nIf you fail a Survival check, you can retry after 1 hour (outdoors) or 10 minutes (indoors) of searching.\n\nNormal: Without this feat, you can use the Survival skill to find tracks, but you can follow them only if the DC for the task is 10 or lower. Alternatively, you can use the Search skill to find a footprint or similar sign of a creature’s passage using the DCs given above, but you can’t use Search to follow tracks, even if someone else has already found them.\n\nSpecial: A ranger automatically has Track as a bonus feat. He need not select it.\n\nThis feat does not allow you to find or follow the tracks made by a subject of a pass without trace spell.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 829
@@ -238076,7 +238083,8 @@
         },
         "categoryIds": [
           "skill"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py track_plan / track_gate (record text is the table: surface DCs, pace and condition modifiers; the ranger-or-feat restriction above DC 10)"
       },
       "trample": {
         "id": "trample",
@@ -238512,7 +238520,7 @@
         "category": "MONSTER",
         "epic": false,
         "text": "Prerequisite: Fly speed.\n\nBenefit: When flying, the creature can take a move action (including a dive) and a standard action at any point during the move. It cannot take a second move action during that round.\n\nNormal: Without this feat, the creature takes a standard action either before or after its move.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 952
@@ -238543,7 +238551,8 @@
         "categoryIds": [
           "combat",
           "creature"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py flyby_attack_plan (a move action including a dive and a standard action at any point during the move; no second move action that round)"
       },
       "multiattack": {
         "id": "multiattack",
@@ -238551,7 +238560,7 @@
         "category": "MONSTER",
         "epic": false,
         "text": "Prerequisite: Three or more natural attacks.\n\nBenefit: Secondary attacks with natural weapons take only a -2 penalty.\n\nNormal: Secondary natural attacks take a -5 penalty.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 960
@@ -238582,7 +238591,8 @@
         "categoryIds": [
           "combat",
           "creature"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py multiattack_adjustments (secondary natural attacks take -2 instead of -5)"
       },
       "wingover": {
         "id": "wingover",
@@ -238590,7 +238600,7 @@
         "category": "MONSTER",
         "epic": false,
         "text": "Prerequisite: Fly speed.\n\nBenefit: Once per round while airborne, turn up to 180 degrees in addition to the turns normally allowed, regardless of maneuverability. The creature cannot gain altitude during the round it executes a wingover, but can dive.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "FEATS.txt",
           "line": 968
@@ -238622,7 +238632,8 @@
         "categoryIds": [
           "combat",
           "creature"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py wingover_plan (once per round, turn up to 180 degrees beyond maneuverability; no altitude gain that round, diving allowed)"
       },
       "familiar-spell": {
         "id": "familiar-spell",
@@ -238689,7 +238700,7 @@
         "category": "EPIC",
         "epic": true,
         "text": "Prerequisites: Cha 25, smite ability (from class feature or domain granted power).\n\nBenefit: Whenever you make a successful smite attack, add twice the appropriate level to damage (rather than just your level).\n\nSpecial: You may select this feat multiple times. Its effects stack. (Remember that two doublings equals a tripling, and so forth.)",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "EPIC FEATS.txt",
           "line": 35
@@ -238731,7 +238742,8 @@
           "combat",
           "class-feature",
           "epic"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py great_smiting_damage (a successful smite adds twice the level per take; takings stack as repeated doublings)"
       },
       "improved-elemental-wild-shape": {
         "id": "improved-elemental-wild-shape",
@@ -238739,7 +238751,7 @@
         "category": "EPIC",
         "epic": true,
         "text": "Prerequisites: Wis 25, ability to wild shape into an elemental.\n\nBenefit: Your ability to wild shape into an elemental is expanded to include all elemental creatures (not just air, earth, fire, and water elementals) of any size that you can take when wild shaping into an animal. For instance, if you are normally capable of taking the shape of an animal of Huge size, you can now wild shape into a Huge elemental creature. You gain all extraordinary and supernatural abilities of the elemental whose form you take.\n\nNormal: Without this feat, you may only take the shape of a Small, Medium, or Large air, earth, fire, or water elemental.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "EPIC FEATS.txt",
           "line": 42
@@ -238781,7 +238793,8 @@
           "creature",
           "class-feature",
           "epic"
-        ]
+        ],
+        "machine": "tools/wild_shape.py elemental_wild_shape_plan / assume_elemental_form (improved expands the elements to all elemental creatures and the sizes to whatever the druid could take as an animal)"
       },
       "improved-favored-enemy": {
         "id": "improved-favored-enemy",
@@ -238789,7 +238802,7 @@
         "category": "EPIC",
         "epic": true,
         "text": "Prerequisite: Five or more favored enemies.\n\nBenefit: Add +1 to the bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and damage rolls against all your favored enemies.\n\nSpecial: This feat may be taken multiple times. Its effects stack.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "EPIC FEATS.txt",
           "line": 49
@@ -238826,7 +238839,8 @@
           "skill",
           "class-feature",
           "epic"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py improved_favored_enemy_bonus (+1 on Bluff, Listen, Sense Motive, Spot, Survival, and damage rolls against all favored enemies per take)"
       },
       "improved-metamagic": {
         "id": "improved-metamagic",
@@ -238884,7 +238898,7 @@
         "category": "EPIC",
         "epic": true,
         "text": "Prerequisite: Sneak attack +8d6.\n\nBenefit: Add +1d6 to your sneak attack damage.\n\nSpecial: This feat may be taken multiple times. Its effects stack.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "EPIC FEATS.txt",
           "line": 63
@@ -238922,7 +238936,8 @@
           "combat",
           "class-feature",
           "epic"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py improved_sneak_attack_dice (+1d6 per take over the class dice, stacking)"
       },
       "improved-spell-capacity": {
         "id": "improved-spell-capacity",
@@ -239174,7 +239189,7 @@
         "category": "EPIC",
         "epic": true,
         "text": "Prerequisites: Dex 19, Wis 19, Improved Unarmed Strike, Stunning Fist.\n\nBenefit: Add +2 to the DC of your Stunning Attack.\n\nSpecial: This feat may be taken multiple times. Its effects stack.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "EPIC FEATS.txt",
           "line": 77
@@ -239225,7 +239240,8 @@
           "combat",
           "class-feature",
           "epic"
-        ]
+        ],
+        "machine": "tools/class_abilities.py stunning_fist_profile (improved_takes adds +2 to the Stunning Attack DC per take)"
       },
       "lasting-inspiration": {
         "id": "lasting-inspiration",
@@ -239233,7 +239249,7 @@
         "category": "EPIC",
         "epic": true,
         "text": "Prerequisites: Perform (any one) 25 ranks, bardic music class feature.\n\nBenefit: The effects of your bardic music inspiration abilities last for ten times as long as normal after you stop singing. This has no effect on inspiration abilities that have no duration after you stop singing (such as inspire competence).",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "EPIC FEATS.txt",
           "line": 84
@@ -239275,7 +239291,8 @@
           "skill",
           "class-feature",
           "epic"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py lasting_inspiration_durations (bardic inspiration lasts ten times as long after the singing stops; no-post-duration abilities unchanged)"
       },
       "overwhelming-critical": {
         "id": "overwhelming-critical",
@@ -239350,7 +239367,7 @@
         "category": "EPIC",
         "epic": true,
         "text": "Prerequisites: Wis 25, Cha 25, ability to turn or rebuke undead.\n\nBenefit: You can turn or rebuke outsiders as if they were undead. An outsider has effective turn resistance equal to half its spell resistance (round down). If you can turn undead, you turn (or destroy) all evil outsiders and rebuke (or command) all nonevil outsiders. If you can rebuke undead, you rebuke (or command) all evil outsiders and turn (or destroy) all nonevil outsiders.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "EPIC FEATS.txt",
           "line": 98
@@ -239396,7 +239413,8 @@
         "categoryIds": [
           "class-feature",
           "epic"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py planar_turning_facts (turn or rebuke outsiders as undead; effective turn resistance equals half the outsider's spell resistance)"
       },
       "spell-knowledge": {
         "id": "spell-knowledge",
@@ -239456,7 +239474,7 @@
         "category": "EPIC",
         "epic": true,
         "text": "Prerequisites: Intimidate 25 ranks, rage 5/day.\n\nBenefit: While you are raging, any enemy that views you must make a Will save opposed by your Intimidate check or become panicked (if it has HD less than your character level) or shaken (if it has HD equal to or up to twice your character level) for 4d6 rounds. An enemy with Hit Dice greater than twice your character level is not affected by this feat.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "EPIC FEATS.txt",
           "line": 112
@@ -239500,7 +239518,8 @@
           "skill",
           "class-feature",
           "epic"
-        ]
+        ],
+        "machine": "tools/feat_oddballs.py terrifying_rage_context (while raging, viewing enemies make a Will save opposed by Intimidate: panicked below the character level, shaken up to twice, unaffected above; 4d6 rounds)"
       }
     },
     "categoriesById": {

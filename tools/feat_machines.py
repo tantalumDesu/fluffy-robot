@@ -26,8 +26,14 @@ trade machines in attack_trades (power attack, combat expertise, cleave,
 great cleave, whirlwind attack, spring attack, mobility, weapon finesse)
 and the existing two-weapon and shield-bash machinery (two_weapon_routine's
 penalty table and off-hand attack steps, derived_stats' shield-bash
-suppression). The class-support and oddball feats remain
-automation='reference' until their slice.
+suppression); and the class-support and oddball feats ride feat_oddballs'
+table machines (track, leadership, terrifying rage, great smiting, the
+turning pair, the favored-enemy and sneak-attack and counterspell and
+bardic feats, multiattack, flyby attack, wingover, natural spell) plus the
+in-place extensions (stunning fist's epic DC takes in stunning_fist_profile,
+the elemental wild shape expansion), with eschew materials, improved
+familiar, and improved natural attack pointing at the machinery that
+already consumed them.
 """
 
 METAMAGIC = ('empower-spell', 'enlarge-spell', 'extend-spell', 'heighten-spell',
@@ -198,6 +204,66 @@ FEAT_MACHINES.update({
     'improved-shield-bash':
         'tools/derived_stats.py shield-bash suppression (the shield keeps its armor/shield '
         'bonus to AC while being used to bash)',
+    'eschew-materials':
+        'tools/spell_components.py (the eschewFeatId: an unpriced material component, '
+        'including named ones, is cast without the pouch; costed materials still required)',
+    'improved-familiar':
+        'tools/improved_familiars.py check_improved_familiar (the feat gate over the '
+        'transcribed improved-familiar options)',
+    'improved-natural-attack':
+        'tools/natural_weapons.py project / source_improved_natural_attacks (the chosen '
+        'attack\'s damage die steps up one size, source-confirmed against printed feats)',
+    'track':
+        'tools/feat_oddballs.py track_plan / track_gate (record text is the table: surface '
+        'DCs, pace and condition modifiers; the ranger-or-feat restriction above DC 10)',
+    'leadership':
+        'tools/feat_oddballs.py leadership_plan (record text is the table: the score, the '
+        'cohort level, and the follower counts, with the reputation and attraction '
+        'modifiers)',
+    'terrifying-rage':
+        'tools/feat_oddballs.py terrifying_rage_context (while raging, viewing enemies '
+        'make a Will save opposed by Intimidate: panicked below the character level, '
+        'shaken up to twice, unaffected above; 4d6 rounds)',
+    'great-smiting':
+        'tools/feat_oddballs.py great_smiting_damage (a successful smite adds twice the '
+        'level per take; takings stack as repeated doublings)',
+    'improved-turning':
+        'tools/feat_oddballs.py improved_turning_level (turn or rebuke as if one level '
+        'higher in the granting class)',
+    'planar-turning':
+        'tools/feat_oddballs.py planar_turning_facts (turn or rebuke outsiders as undead; '
+        'effective turn resistance equals half the outsider\'s spell resistance)',
+    'improved-favored-enemy':
+        'tools/feat_oddballs.py improved_favored_enemy_bonus (+1 on Bluff, Listen, Sense '
+        'Motive, Spot, Survival, and damage rolls against all favored enemies per take)',
+    'improved-sneak-attack':
+        'tools/feat_oddballs.py improved_sneak_attack_dice (+1d6 per take over the class '
+        'dice, stacking)',
+    'improved-stunning-fist':
+        'tools/class_abilities.py stunning_fist_profile (improved_takes adds +2 to the '
+        'Stunning Attack DC per take)',
+    'improved-elemental-wild-shape':
+        'tools/wild_shape.py elemental_wild_shape_plan / assume_elemental_form (improved '
+        'expands the elements to all elemental creatures and the sizes to whatever the '
+        'druid could take as an animal)',
+    'natural-spell':
+        'tools/feat_oddballs.py natural_spell_gate (complete verbal and somatic components '
+        'in wild shape; melded material components and focuses remain usable)',
+    'lasting-inspiration':
+        'tools/feat_oddballs.py lasting_inspiration_durations (bardic inspiration lasts '
+        'ten times as long after the singing stops; no-post-duration abilities unchanged)',
+    'improved-counterspell':
+        'tools/feat_oddballs.py improved_counterspell_plan (counter with a spell of the '
+        'same school one or more levels higher than the target spell)',
+    'multiattack':
+        'tools/feat_oddballs.py multiattack_adjustments (secondary natural attacks take '
+        '-2 instead of -5)',
+    'flyby-attack':
+        'tools/feat_oddballs.py flyby_attack_plan (a move action including a dive and a '
+        'standard action at any point during the move; no second move action that round)',
+    'wingover':
+        'tools/feat_oddballs.py wingover_plan (once per round, turn up to 180 degrees '
+        'beyond maneuverability; no altitude gain that round, diving allowed)',
 })
 
 EXPECTED_TAIL_REDUCTION = len(FEAT_MACHINES)

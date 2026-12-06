@@ -109,8 +109,11 @@ slices. The third feat slice landed the opposed maneuver machines
 resolve from caller-rolled d20s over confirmed facts, consuming the eight Improved feats'
 maneuverGrant and unarmedStrikeGrant stamps). The ranged, mounted, and attack-trade slices landed the ranged plan machines
 (tools/ranged_attacks.py), the mounted encounter machines, and the declared-trade machines
-(tools/attack_trades.py) alongside the existing two-weapon and shield-bash machinery — the
-tail reads 19. Once the feat transcription closes, a feat bugcheck sweep is pinned:
+(tools/attack_trades.py) alongside the existing two-weapon and shield-bash machinery. The
+final slice rode feat_oddballs' table machines (track and leadership parse their tables
+from the feats' own prose) plus in-place extensions and three pointers onto machinery that
+already consumed them — the transcription is complete and the tail reads 0 of 127. The
+feat bugcheck sweep now follows:
 re-probe every typed feat machine end to end (selection gates, grants, stamps, sheet
 consumption, stacking and redundancy), rather than trusting each slice's own tests.
    machines, the rings family included), tracked with canon text in
@@ -119,7 +122,7 @@ consumption, stacking and redundancy), rather than trusting each slice's own tes
    carpet — a known mistake for this edition, per the owner's ruling — the
    caller-gated bracers, the flask and unguent consumption questions, the petrification
    gaze, and the artifacts' deliberate profiles). Every spell is typed (611 of 611); feat
-   families beyond the 108 typed of 127 remain candidate (b) — pick a frequently used
+   all 127 feats are typed (candidate (b) is exhausted for feats) — pick a frequently used
    family, not by raw missing counts. These are candidates, not a request to implement all at
    once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
    [Work options](#what-to-tackle-next) · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
@@ -4761,3 +4764,27 @@ two_weapon_routine's baked penalty table (−4/−4 with the feat) and its off-h
 Two-Weapon Fighting, Improved (a second off-hand attack at −5), and Greater (a third at −10), and
 derived_stats' shield-bash suppression is what Improved Shield Bash exists to skip. The tail reads
 19 of 127. Suite 2335 OK. All --checks 0.
+## The class-support and oddball machines: the feat transcription closes at 127 of 127 (2026-12-06)
+
+The final transcription slice rides the feats' own prose as its tables and closes the tail. Track's
+machine parses the surface DCs (very soft 5 through hard 20), the pace modifiers (half at 0, normal
+−5, double −20), the size ladder (Fine +8 … Colossal −8, largest creature only), and the condition
+modifiers (rain and days since made, fresh snow +10, visibility, the hidden trail's +5) from the
+feat's own text, gating the above-DC-10 restriction on the feat or the ranger; Leadership parses the
+score/cohort/followers tables — the base score is level plus the Charisma modifier, the reputation
+and attraction modifiers apply from the feat's own lists, the cohort may not exceed the score's
+cohort level and must be two or more levels below the leader, and the follower counts ride the table
+through score 25+. Terrifying Rage states the aura's opposed shape (Will against Intimidate,
+panicked below the character level, shaken to twice, unaffected above, 4d6 rounds); Great Smiting
+ladders the smite damage multiplier per take (two doublings equal a tripling); Improved Turning
+raises the effective turning level by one over the machinery's own turning level, failing closed
+without the ability; Planar Turning turns or rebukes outsiders as undead with turn resistance at
+half spell resistance; the stacking feats (Improved Favored Enemy +1 per take across Bluff, Listen,
+Sense Motive, Spot, Survival, and damage; Improved Sneak Attack +1d6 per take; Improved Stunning
+Fist's +2 DC per take inside the existing profile) and the counterspell plan (same school, one or
+more levels higher), Lasting Inspiration's ×10 post-song durations, Natural Spell's wild-shape
+casting gate, Multiattack's −2 secondary penalty, and Flyby Attack and Wingover's aerial patterns
+complete the new machines; Improved Elemental Wild Shape expands the wild-shape plan in place, and
+Eschew Materials, Improved Familiar, and Improved Natural Attack point at the machinery that already
+consumed them. The audit's feat count reads 0: all 127 feats are typed. The feat bugcheck sweep
+follows. Suite 2354 OK. All --checks 0.
