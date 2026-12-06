@@ -1612,3 +1612,18 @@ alignment machinery, and the artifact machines — the staff of the magi's charg
 ending in a retributive strike, the deck of many things' announced draws with the Fool's
 mandatory redraw, and the orb of dragonkind attuned, breathing, and invoking — all sharing
 the same clock and the same receipt space. Suite 2103 OK. All --checks 0.
+
+## Integration stage 5 lands; the pass completes (2026-12-06)
+
+The final stage composes the 2026-12-06 machines on one ledger: the telepathy crystal
+ball's ritual scry into the once-per-day suggestion through the live sensor, the scabbard's
+keen edge on the drawn-and-wielded blade composing with Improved Critical without stacking
+on the sheet, the spell-storing major holding scrying at its minimum caster level and
+casting out through the confirmed longer activation, the elemental-command rings feeding
+air walk and stoneskin to two sheets from their confirmed-condition activations, and the
+recorded mount wearing horseshoes and saddlebags while pulling the cart through the
+vehicle-load resolution. All five integration stages have now landed
+(\`INTEGRATION-PASS.md\`): the five substrate seams each carry their assertions, every
+machine module named by the plan appears in at least one cross-machine test, and the
+per-stage dated entries are recorded above. UNTYPED-ENTRIES.md unchanged by the pass.
+Suite 2104 OK. All --checks 0.

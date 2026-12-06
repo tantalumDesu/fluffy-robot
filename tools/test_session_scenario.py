@@ -1129,5 +1129,264 @@ class SessionHostileClusterTest(unittest.TestCase):
         self.assertEqual(sorted(view.keys()), ['dayId', 'inventory', 'party', 'xp'])
 
 
+class SessionComposedMachinesTest(unittest.TestCase):
+    """Integration pass, stage 5 — the 2026-12-06 machines, composed.
+
+    INTEGRATION-PASS.md's fifth stage: the crystal ball scries through its
+    ritual and the telepathy channel carries the once-per-day suggestion to
+    the target viewed; the scabbard casts keen edge on its placed blade and
+    the sheet composes the threat range with Improved Critical without
+    stacking; the spell-storing major holds the scrying-tier spell and
+    casts it out through the confirmed longer activation (the 1-hour
+    ritual stays caller-timed, like the ball's own ritual); the
+    elemental-command ring activated by the confirmed condition feeds
+    stoneskin, resist energy, and air walk to the sheet; and the recorded
+    mount carries horseshoes, saddlebags, and the pulled vehicle.
+    """
+
+    def test_the_2026_12_06_machines_composed(self):
+        from tools.blade_relations import (command_keen_edge, draw_blade, place_blade)
+        from tools.campaign_ledger import close_encounter, open_encounter
+        from tools.crystal_ball import scry, use_ball_power
+        from tools.derived_stats import derive_sheet
+        from tools.effect_state import active_effects
+        from tools.elemental_command import activate_ring, cast_power
+        from tools.item_custody import move_item, vehicle_cargo_weight_lb
+        from tools.level_history import replay_level_history
+        from tools.spell_storing import cast_stored_spell, store_spell
+        from tools.vehicle_load import evaluate_vehicle_load
+
+        def open_turn(first_actor):
+            nonlocal ledger
+            ledger, encounter = open_encounter(ledger, [first_actor])
+            ledger, encounter, _, report = advance_encounter_turn(ledger, encounter)
+            self.assertTrue(report['turnStarted'])
+            return encounter
+
+        def close(encounter):
+            nonlocal ledger
+            encounter, _ = end_turn(encounter)
+            ledger, report = close_encounter(ledger, encounter,
+                                             end_seconds=ledger['clock']['gameSeconds'])
+            self.assertTrue(report['encounterClosed'])
+
+        ledger = new_campaign_ledger(day_id=1)
+        ledger = add_party_member(ledger, 'hero')
+        ledger = add_party_member(ledger, 'ally')
+
+        # Act I — the crystal ball: the 1-hour ritual puts a sensor on the
+        # chieftain, the telepathy channel opens, and the once-per-day
+        # suggestion rides the sensor at its Will DC 14.
+        ledger, ball = grant_item(CORE, ledger, 'magic:wondrous:crystal-ball-with-telepathy',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                  apparent_name='The orb')
+        encounter = open_turn('hero')
+        ledger['inventory'], seen = scry(
+            CORE, ledger['inventory'], encounter, 'hero', ball, attempt_id='scry-1',
+            target_creature_id='ogre-chieftain', knowledge_level='secondhand',
+            connection='possession-or-garment', target_save_succeeded=False, ritual_completed=True)
+        self.assertEqual(seen['status'], 'sensor-live')
+        self.assertEqual(seen['save']['modifier'], 1)
+        ledger['inventory'], channel = use_ball_power(
+            CORE, ledger['inventory'], encounter, 'hero', ball, attempt_id='telepathy-1',
+            power_id='telepathy', target_creature_id='ogre-chieftain', day_id=1)
+        self.assertEqual(channel['status'], 'caller-adjudicated')
+        ledger['inventory'], spoken = use_ball_power(
+            CORE, ledger['inventory'], encounter, 'hero', ball, attempt_id='suggestion-1',
+            power_id='suggestion', target_creature_id='ogre-chieftain', day_id=1)
+        self.assertEqual(spoken['save'], dict(dc=14, mode='negates'))
+        with self.assertRaisesRegex(ValueError, 'no daily uses remaining'):
+            use_ball_power(CORE, ledger['inventory'], encounter, 'hero', ball,
+                           attempt_id='suggestion-2', power_id='suggestion',
+                           target_creature_id='ogre-chieftain', day_id=1)
+        with self.assertRaisesRegex(ValueError, 'No live sensor'):
+            use_ball_power(CORE, ledger['inventory'], encounter, 'hero', ball,
+                           attempt_id='telepathy-2', power_id='telepathy',
+                           target_creature_id='the-dragon')
+        close(encounter)
+
+        # Act II — the scabbard: the longsword is placed, keen edge is cast
+        # on it (3/day row), the blade is drawn and wielded, and the sheet
+        # composes the threat range with Improved Critical without stacking.
+        ledger, scabbard = grant_item(CORE, ledger, 'magic:wondrous:scabbard-of-keen-edges',
+                                      dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                      apparent_name='A worn scabbard')
+        ledger, longsword = grant_item(CORE, ledger, 'weapon:longsword',
+                                       dict(kind='carrier', actorId='hero'), owner_id='hero')
+        ledger['inventory'], placed = place_blade(CORE, ledger['inventory'], scabbard,
+                                                  longsword, attempt_id='place-1')
+        encounter = open_turn('hero')
+        ledger['inventory'], _, keen_effects, cast = command_keen_edge(
+            CORE, ledger['inventory'], encounter, 'hero', scabbard, attempt_id='keen-1',
+            day_id=1, confirmed_action='standard', caller_provokes=False)
+        close(encounter)
+        self.assertEqual(cast['status'], 'applied')
+        self.assertEqual(cast['usesUsed'], 1)
+        self.assertEqual(cast['bladeInstanceId'], longsword)
+        ledger['inventory'], drawn = draw_blade(CORE, ledger['inventory'], scabbard,
+                                                attempt_id='draw-1')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', longsword,
+                                         hand='primary')
+        catalog = CORE['effects']['spellEffectsBySpellId']
+        history = replay_level_history(CORE, ['fighter'])
+        pairs = active_effects(keen_effects, catalog,
+                               dict(gameSeconds=ledger['clock']['gameSeconds'] + 1))
+        feat = [dict(featId='improved-critical', choices=dict(weaponId='weapon:longsword'))]
+
+        def threat(active_effects, feats):
+            sheet = derive_sheet(CORE, history, 'human',
+                                 dict(str=14, dex=12, con=12, int=10, wis=10, cha=10),
+                                 inventory_state=ledger['inventory'], actor_id='hero',
+                                 skill_ranks={}, active_effects=active_effects,
+                                 feat_choices=feats)
+            line = next(a for a in sheet['attacks'] if a.get('itemId') == 'weapon:longsword')
+            return line['criticalProfile']['threatMinimum']
+
+        self.assertEqual(threat([], []), 19)
+        self.assertEqual(threat(pairs, []), 17)
+        self.assertEqual(threat([], feat), 17)
+        # The doubling never stacks: feat and spell land on the same 17.
+        self.assertEqual(threat(pairs, feat), 17)
+
+        # Act III — the spell-storing major holds the scrying-tier spell at
+        # its minimum caster level. The stored 1-hour ritual needs the
+        # confirmed longer activation; the cast then runs caller-timed and
+        # the stored spell is expended.
+        ledger, major = grant_item(CORE, ledger, 'magic:rings:spell-storing-major',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                   apparent_name='A heavy band')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', major,
+                                         slotId='ring-left')
+        ledger['inventory'], scrying_stored = store_spell(
+            CORE, ledger['inventory'], 'hero', major, attempt_id='store-major-1',
+            spell_id='scrying', storing_cast_confirmed=True)
+        self.assertEqual(scrying_stored['storedLevels'], 3)
+        self.assertEqual(scrying_stored['stored']['casterLevel'], 3)
+        encounter = open_turn('hero')
+        with self.assertRaisesRegex(ValueError, 'confirm the longer cast'):
+            cast_stored_spell(CORE, ledger['inventory'], encounter, 'hero', major,
+                              attempt_id='castout-major-1', spell_id='scrying',
+                              confirmed_action='standard', caller_provokes=False)
+        ledger['inventory'], spent, scry_effects, castout = cast_stored_spell(
+            CORE, ledger['inventory'], encounter, 'hero', major,
+            attempt_id='castout-major-1', spell_id='scrying', longer_cast_confirmed=True,
+            caller_provokes=False)
+        close(encounter)
+        self.assertIsNone(castout['action'])
+        self.assertEqual(ledger['inventory']['itemsByInstanceId'][major]
+                         ['state']['storedSpells'], [])
+
+        # Act IV — the elemental-command rings activated by the confirmed
+        # condition feed the sheet: the air ring's air walk and unlimited
+        # resist energy, and the earth ring's stoneskin (the air ring has no
+        # stoneskin row — the earth ring's week window carries it), all at
+        # CL 15th.
+        ledger, air = grant_item(CORE, ledger, 'magic:rings:elemental-command-air',
+                                 dict(kind='carrier', actorId='hero'), owner_id='hero',
+                                 apparent_name='A thin silver ring')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'hero', air,
+                                         slotId='ring-right')
+        ledger, earth = grant_item(CORE, ledger, 'magic:rings:elemental-command-earth',
+                                   dict(kind='carrier', actorId='ally'), owner_id='ally',
+                                   apparent_name='A stone-grey ring')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'ally', earth,
+                                         slotId='ring-left')
+        ledger['inventory'], activation = activate_ring(
+            CORE, ledger['inventory'], 'hero', air, attempt_id='activate-air',
+            condition_confirmed=True)
+        self.assertEqual(activation['masqueradeEnded'], 'ring of feather falling')
+        ledger['inventory'], earth_activation = activate_ring(
+            CORE, ledger['inventory'], 'ally', earth, attempt_id='activate-earth',
+            condition_confirmed=True)
+        air_effects = []
+        encounter = open_turn('hero')
+        ledger['inventory'], _, walking, receipt = cast_power(
+            CORE, ledger['inventory'], encounter, 'hero', air, attempt_id='airwalk-1',
+            power_id='air-walk', day_id=1)
+        air_effects.extend(walking)
+        ledger['inventory'], _, resisting, receipt = cast_power(
+            CORE, ledger['inventory'], encounter, 'hero', air, attempt_id='resist-1',
+            power_id='resist-energy')
+        air_effects.extend(resisting)
+        close(encounter)
+        ally_effects = []
+        encounter = open_turn('ally')
+        ledger['inventory'], _, skin, receipt = cast_power(
+            CORE, ledger['inventory'], encounter, 'ally', earth, attempt_id='stoneskin-1',
+            power_id='stoneskin', now_seconds=ledger['clock']['gameSeconds'])
+        ally_effects.extend(skin)
+        close(encounter)
+        hero_pairs = active_effects(air_effects, catalog,
+                                    dict(gameSeconds=ledger['clock']['gameSeconds'] + 1))
+        hero_sheet = derive_sheet(CORE, history, 'human',
+                                  dict(str=14, dex=12, con=12, int=10, wis=10, cha=10),
+                                  inventory_state=ledger['inventory'], actor_id='hero',
+                                  skill_ranks={}, active_effects=hero_pairs)
+        self.assertIn('air-walk', hero_sheet['aerialModesById'])
+        ally_pairs = active_effects(ally_effects, catalog,
+                                    dict(gameSeconds=ledger['clock']['gameSeconds'] + 1))
+        ally_sheet = derive_sheet(CORE, replay_level_history(CORE, ['barbarian']), 'human',
+                                  dict(str=16, dex=12, con=14, int=10, wis=10, cha=10),
+                                  inventory_state=ledger['inventory'], actor_id='ally',
+                                  skill_ranks={}, active_effects=ally_pairs)
+        self.assertEqual(ally_sheet['damageReduction'],
+                         [dict(amount=10, bypassAnyOf=[['adamantine']])])
+
+        # Act V — the recorded mount: horseshoes on the hooves, saddlebags
+        # on the saddle with cargo inside, and the cart on the vehicle slot
+        # — all on the same recorded mount, with the unrecorded actor
+        # refused.
+        ledger['inventory']['mountCreatureIdByInstanceId']['steed'] = 'horse-heavy'
+        ledger, shoes = grant_item(CORE, ledger, 'magic:wondrous:horseshoes-of-speed',
+                                   dict(kind='carrier', actorId='steed'), owner_id='steed',
+                                   apparent_name='Four bright shoes')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'steed', shoes,
+                                         slotId='hooves')
+        ledger, bags = grant_item(CORE, ledger, 'gear:saddlebags',
+                                  dict(kind='carrier', actorId='steed'), owner_id='steed')
+        ledger['inventory'] = equip_item(CORE, ledger['inventory'], 'steed', bags,
+                                         slotId='saddle')
+        ledger, feed = grant_item(CORE, ledger, 'gear:rope-hemp-50-ft',
+                                  dict(kind='carrier', actorId='steed'), owner_id='steed')
+        ledger['inventory'] = move_item(CORE, ledger['inventory'], feed,
+                                        dict(kind='container', containerInstanceId=bags),
+                                        access_confirmed=True)
+        # The vehicle is a world container; the recorded mount pulls it.
+        ledger, cart = grant_item(CORE, ledger, 'gear:cart',
+                                  dict(kind='world', locationId='camp'), owner_id='hero')
+        ledger, chest = grant_item(CORE, ledger, 'gear:chest-empty',
+                                   dict(kind='carrier', actorId='hero'), owner_id='hero')
+        ledger['inventory'] = move_item(CORE, ledger['inventory'], chest,
+                                        dict(kind='container', containerInstanceId=cart),
+                                        access_confirmed=True)
+        cargo = vehicle_cargo_weight_lb(CORE, ledger['inventory'], cart)
+        self.assertGreater(cargo, 0)
+        pull = evaluate_vehicle_load(CORE, 'gear:cart', {'steed': 'horse-heavy'},
+                                     cargo_weight_lb=cargo)
+        self.assertTrue(pull['canPull'])
+        ledger, stray_bags = grant_item(CORE, ledger, 'gear:saddlebags',
+                                        dict(kind='carrier', actorId='ally'), owner_id='ally')
+        with self.assertRaisesRegex(ValueError, 'Saddlebags wear on the saddle of a mount'):
+            equip_item(CORE, ledger['inventory'], 'ally', stray_bags, slotId='saddle')
+
+        # One receipt space across the five machines, and the session's own
+        # invariants, unchanged.
+        attempt_ids = list(ledger['inventory'].get('resolvedItemUses', {}))
+        self.assertEqual(len(attempt_ids), len(set(attempt_ids)))
+        self.assertEqual(sorted(attempt_ids),
+                         ['activate-air', 'activate-earth', 'airwalk-1',
+                          'castout-major-1', 'draw-1', 'keen-1', 'place-1', 'resist-1',
+                          'scry-1', 'stoneskin-1', 'store-major-1', 'suggestion-1',
+                          'telepathy-1'])
+        entry_ids = sorted(record['entryId'] for group in
+                           (ledger['timePassage'], ledger['encounters'], ledger['activations'],
+                            ledger['identifications'], ledger['reveals'], ledger['purchases'],
+                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                           for record in group)
+        self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
+        view = player_campaign_view(CORE, ledger, 'hero')
+        self.assertEqual(sorted(view.keys()), ['dayId', 'inventory', 'party', 'xp'])
+
+
 if __name__ == '__main__':
     unittest.main()

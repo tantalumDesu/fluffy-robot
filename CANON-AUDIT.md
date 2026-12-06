@@ -4571,3 +4571,24 @@ keyed variety, the breath weapon's daily budget, the individual power at 10th ca
 level). Attempt-ID uniqueness across the intelligent, cursed, and artifact machines, the
 gapless entry counter, and the player-view allowlist all hold. Suite 2103 OK. All
 --checks 0.
+
+## Integration stage 5 executed: the 2026-12-06 machines, composed (2026-12-06)
+
+The fifth and final stage composes the newest machines on the same ledger, clock, and
+receipt space: the crystal ball's 1-hour ritual puts a sensor on the target (the typed
+save modifier secondhand +5 with the possession-garment connection's −4), the telepathy
+channel opens, and the once-per-day suggestion rides the sensor at its Will DC 14 (the
+second attempt refused, and a power through a target with no live sensor refused); the
+scabbard places the longsword, casts keen edge on it from the shared 3/day row, the blade
+is drawn and wielded, and the derived sheet composes the threat range with Improved
+Critical without stacking (19 → 17 both ways, never below 17 together); the spell-storing
+major holds scrying at its minimum caster level (the bard's 3rd) and casts it out through
+the confirmed longer activation — the 1-hour ritual stays caller-timed like the ball's own,
+and the stored spell is expended; the elemental-command rings activated by their confirmed
+conditions feed two sheets — the air ring's air walk (aerial mode) and unlimited resist
+energy, the earth ring's stoneskin (DR 10 bypassed by adamantine); and the recorded mount
+carries the horseshoes on its hooves slot and the saddlebags on its saddle (with cargo
+inside), pulls the cart at its world location through the vehicle-load resolution, while
+the unrecorded actor's saddlebags wear is refused. Attempt-ID uniqueness across all five
+machines, the gapless entry counter, and the player-view allowlist hold. Suite 2104 OK.
+All --checks 0.
