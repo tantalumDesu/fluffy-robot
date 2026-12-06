@@ -177,6 +177,21 @@ def class_sheet_modifiers(core, class_levels, *, ability_mod=None, worn_armor_ca
                           if a['id'] == 'diamond-soul'):
         effects.append(dict(id='class-ability:diamond-soul', operation='spell-resistance',
                             amount=10 + monk_level))
+    perfect_self = next(a for a in _class(core, 'monk')['abilities'] if a['id'] == 'perfect-self')
+    if monk_level >= perfect_self['gainedLevel']:
+        if 'forevermore treated as an outsider' not in perfect_self['description'] \
+                or 'damage reduction 10/magic' not in perfect_self['description']:
+            raise ValueError('Perfect self source changed: the type-shift or DR line drifted')
+        # The prose scopes the type shift to "spells and magical effects" and
+        # keeps the revival rules of the previous type; no subtype is stated
+        # and none is invented.
+        effects.append(dict(
+            id='class-ability:perfect-self', operation='creature-type-override',
+            typeId='outsider', appliesTo='spells and magical effects',
+            revival='can still be brought back from the dead as if she were a member of '
+                    'her previous creature type'))
+        effects.append(dict(id='class-ability:perfect-self-dr', operation='damage-reduction',
+                            amount=10, bypassAnyOf=[['magic']]))
     still_mind = next((a for a in _class(core, 'monk')['abilities'] if a['id'] == 'still-mind'), None)
     if still_mind is not None and monk_level >= (still_mind.get('gainedLevel') or 3):
         for effect in still_mind.get('effects') or ():
@@ -598,13 +613,15 @@ def defensive_stance_sheet_effects(core, class_levels, *, stance=False, ability_
     ]
 
 
-def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_level=None):
+def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_level=None,
+                          improved_takes=0):
     """Typed Stunning Fist summary from the feat's corpus row; None below 1st.
 
     Uses per day follow FEATS.txt exactly: a monk attempts one per monk level
     plus one more per four levels in other classes; any other character
     attempts one per four character levels (so zero below 4th — the feat is
-    monk-oriented). The DC is 10 + half character level + Wisdom modifier.
+    monk-oriented). The DC is 10 + half character level + Wisdom modifier,
+    plus 2 per improved-stunning-fist take (the epic feat stacks).
     Declaration happens before the attack roll and the attempt is spent on a
     missed attack; consumption stays caller-tracked like rage uses.
     """
@@ -627,8 +644,12 @@ def stunning_fist_profile(core, class_levels, *, ability_mod=None, character_lev
                    declaration=row['declaration'],
                    requiresUnarmedDamage=bool(row['requiresUnarmedDamage']),
                    oncePerRound=bool(row.get('oncePerRound')))
+    if improved_takes:
+        profile['improvedTakes'] = improved_takes
+        profile['improvedDcBonus'] = improved_takes * 2
     if ability_mod is not None:
-        profile['saveDc'] = 10 + character_level // 2 + (ability_mod.get('wis') or 0)
+        profile['saveDc'] = 10 + character_level // 2 + (ability_mod.get('wis') or 0) \
+            + improved_takes * 2
     return profile
 
 
@@ -804,8 +825,9 @@ def feature_snapshot(core, history, *, race_id=None, owned_feats=(), feats_by_id
     """The class-derived fragment of a feat-prerequisite snapshot.
 
     Provides what evaluate_requirements reads: features (ability ids plus the
-    semantic aliases feat clauses use), feature-count keys, and class weapon
-    proficiencies including racial familiarity. The caller still owns ability
+    semantic aliases feat clauses use), feature-count keys, class weapon
+    proficiencies including racial familiarity, and the catalogue weapons per
+    proficiency category. The caller still owns ability
     scores and skill ranks.
     """
     class_levels = history['classLevels']
@@ -855,6 +877,14 @@ def feature_snapshot(core, history, *, race_id=None, owned_feats=(), feats_by_id
         snapshot['metamagicFeatCount'] = len({pick['featId'] for pick in owned_feats
                                               if feats_by_id.get(pick['featId'], {}).get('category', '').casefold() == 'metamagic'})
     snapshot['weaponProficiencies'] = class_weapon_proficiencies(core, class_levels, race_id=race_id)
+    items = core['inventory']['itemsById']
+    # The catalogue weapons per proficiency category: lets the selection checker
+    # test whether a whole-category proficiency feat (simple-weapon-proficiency)
+    # is already fully covered by held proficiencies.
+    snapshot['weaponCatalogByCategory'] = {category: {item_id for item_id, item in items.items()
+                                                     if item.get('kind') == 'weapon'
+                                                     and item.get('proficiency') == category}
+                                           for category in ('simple', 'martial', 'exotic')}
     return snapshot
 
 

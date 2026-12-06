@@ -31,27 +31,23 @@ KIND_SECTIONS = [
     ('magic:rings:', 'Rings', None),
     ('magic:rods:', 'Rods', None),
     ('magic:cursed:', 'Specific cursed items', None),
+    ('artifact:', 'Artifacts', None),
 ]
+# Per-section stay reasons, summarised from ITEM-SYSTEM-AUDIT.md (section 5).
+SECTION_NOTES = {
+    'Artifacts': 'artifacts enter campaigns only by deliberate choice — the source explicitly '
+                 'omits a generation table; the profiles carry the prose facts and machines land '
+                 'per item (audit)',
+}
 # Recorded stay reasons / design needs, summarised from ITEM-SYSTEM-AUDIT.md
 # (section 5) and CANON-AUDIT.md; the audits carry the full reasoning.
 FAMILY_NOTES = {
-    'figurines-of-wondrous-power': 'needs a summoned-creature state machine and a week-window convention the source never defines (audit)',
-    'stone-horse': 'needs the same summoned-creature state machine as the figurines (audit)',
-    'bag-of-tricks': 'needs the same summoned-creature state machine as the figurines (audit)',
-    'strand-of-prayer-beads': 'needs a bead inventory; bless and remove blindness/deafness are typed, karma/summons/wind walk are not (audit)',
-    'crystal-ball': 'scrying is untyped (audit)',
-    'carpet-of-flying': 'compared spell (overland flight) is typed; awaiting its item slice (audit)',
-    'ioun-stones': 'orbit-confirmed grants stay recorded with the remaining stones kept reference (audit)',
-    'golem-manual': 'crafting-context bonus (audit)',
+    'carpet-of-flying': 'flagged broken — a known mistake for this edition (owner ruling 2026-12-06)',
     'salve-of-slipperiness': 'per-flask consumption is unstated in prose — not invented (audit)',
-    'cloak-of-arachnida': 'web immunity has no typed vocabulary; the at-will spider climb can now ride the typed spell (audit)',
     'bracers-of-archery-lesser': 'competence bonus gated on pre-existing bow proficiency (audit)',
     'bracers-of-archery-greater': 'competence bonus gated on pre-existing bow proficiency (audit)',
-    'belt-of-dwarvenkind': 'wearer-race-conditional bonuses (audit)',
 }
 FLIGHT_NOTES = {
-    'Broom of flying': 'compared spell (overland flight) is typed; awaiting its item slice (audit)',
-    'Boots of levitation': 'compared spell (levitate) is typed; awaiting its item slice (audit)',
     'Horseshoes of a zephyr': 'compared spell (air walk) is typed; awaiting its item slice (audit)',
     'Wings of flying': 'compared spell (fly) is typed; awaiting its item slice (audit)',
     'Slippers of spider climbing': 'compared spell (spider climb) is typed; awaiting its item slice (audit)',
@@ -127,6 +123,8 @@ def build_document(core):
         if not group:
             continue
         out += [f'## {title} ({len(group)})', '']
+        if title in SECTION_NOTES:
+            out += _wrap(100)(f'_Note: {SECTION_NOTES[title]}._') + ['']
         families = defaultdict(list)
         for item_id, item in group.items():
             families[item.get('descriptionFamilyId') or 'other'].append((item_id, item))

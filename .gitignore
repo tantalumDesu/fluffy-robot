@@ -1,3 +1,5 @@
 __pycache__/
 
 node_modules/
+# User-supplied sources kept out of the repository by owner instruction
+INTELLIGENT & ARTIFACTS.txt

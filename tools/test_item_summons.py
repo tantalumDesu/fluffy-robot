@@ -3,9 +3,11 @@
 The transform machine owns the statue/creature state, rolling-window
 budgets on the resolved ruling, per-use caps, the traveling goat's
 cooldown, the lions' death lock, the owl's destruction counter, and the
-bag's ten-draw weekly budget. The creature is world state: receipts name
-it and the caller resolves it from companions.creaturesById. Canon:
-WONDROUS ITEMS.txt.
+bag's ten-draw weekly budget. Monthly windows run on the resolved month
+convention (2026-12-06): fixed 30-day months, uses counted within the
+current month, every use aging out at the boundary. The creature is world
+state: receipts name it and the caller resolves it from
+companions.creaturesById. Canon: WONDROUS ITEMS.txt.
 """
 import unittest
 
@@ -18,12 +20,14 @@ from tools.item_summons import (animate_summon_item, bag_animal_gone, draw_from_
 CORE = load_core()
 ITEMS = CORE['inventory']['itemsById']
 WEEK = 604800
+MONTH = 2592000
 TYPED = ('figurine-of-wondrous-power-bronze-griffon', 'figurine-of-wondrous-power-ebony-fly',
          'figurine-of-wondrous-power-golden-lions', 'figurine-of-wondrous-power-ivory-goats',
          'figurine-of-wondrous-power-obsidian-steed', 'figurine-of-wondrous-power-onyx-dog',
          'figurine-of-wondrous-power-serpentine-owl', 'figurine-of-wondrous-power-silver-raven',
          'stone-horse-courser', 'stone-horse-destrier', 'bag-of-tricks-gray',
-         'bag-of-tricks-rust', 'bag-of-tricks-tan')
+         'bag-of-tricks-rust', 'bag-of-tricks-tan',
+         'figurine-of-wondrous-power-marble-elephant')
 
 
 def clock(seconds):
@@ -34,7 +38,7 @@ def clock(seconds):
 
 
 class SummonTypingTest(unittest.TestCase):
-    """Thirteen summon items type; the marble elephant waits on months."""
+    """Fourteen summon items type; every monthly window runs on the ruling."""
 
     def test_the_typed_set(self):
         for slug in TYPED:
@@ -54,10 +58,12 @@ class SummonTypingTest(unittest.TestCase):
             for cid in filter(None, ids):
                 self.assertIn(cid, CORE['companions']['creaturesById'], f'{slug}: {cid}')
 
-    def test_the_marble_elephant_stay(self):
+    def test_the_marble_elephant_types_with_a_monthly_window(self):
         item = ITEMS['magic:wondrous:figurine-of-wondrous-power-marble-elephant']
-        self.assertEqual(item['resolution'], 'reference-only')
-        self.assertIn('month', item['stayReason'])
+        self.assertEqual(item['resolution'], 'supported-workflow')
+        self.assertEqual(item['figurineProfile'],
+                         dict(kind='figurine', creatureId='elephant',
+                              window=dict(uses=4, unit='month'), maxDurationHours=24))
 
 
 class FigurineMachineTest(unittest.TestCase):
@@ -173,12 +179,81 @@ class FigurineMachineTest(unittest.TestCase):
             duration_hours=14)
         self.assertEqual(receipt['pooledSecondsRemaining'], 0)
 
-    def test_travail_refuses_on_months(self):
+    def test_travail_animates_once_per_fixed_month(self):
         state, key = self.statuette('figurine-of-wondrous-power-ivory-goats')
-        with self.assertRaisesRegex(ValueError, 'monthly windows await'):
-            animate_summon_item(CORE, state, clock(1000), 'hero', key,
-                                attempt_id='m1', confirmed_action='standard',
+        inventory, _, receipt = animate_summon_item(
+            CORE, state, clock(1000), 'hero', key, attempt_id='m1',
+            confirmed_action='standard', function_id='goat-of-travail')
+        self.assertIsNone(receipt['creatureId'])
+        self.assertIn('caller-side statistics', receipt['worldResolution'])
+        self.assertEqual((receipt['windowUnit'], receipt['monthIndex'],
+                          receipt['windowUsesRemaining']), ('month', 0, 0))
+        inventory, _ = revert_summon_item(CORE, inventory, 'hero', key,
+                                          attempt_id='m1r', now_seconds=2000)
+        with self.assertRaisesRegex(ValueError, 'No uses remain'):
+            animate_summon_item(CORE, inventory, clock(5000), 'hero', key,
+                                attempt_id='m2', confirmed_action='standard',
                                 function_id='goat-of-travail')
+        # The next month boundary frees the single use; the 12-hour cap holds.
+        inventory, _, receipt = animate_summon_item(
+            CORE, inventory, clock(MONTH + 1000), 'hero', key, attempt_id='m3',
+            confirmed_action='standard', function_id='goat-of-travail')
+        self.assertEqual((receipt['monthIndex'], receipt['windowUsesRemaining']), (1, 0))
+        inventory, _ = revert_summon_item(CORE, inventory, 'hero', key,
+                                          attempt_id='m3r', now_seconds=MONTH + 2000)
+        # A fresh month frees the window; the 12-hour cap still binds there.
+        with self.assertRaisesRegex(ValueError, 'at most 12 hours'):
+            animate_summon_item(CORE, inventory, clock(2 * MONTH + 3000), 'hero', key,
+                                attempt_id='m4', confirmed_action='standard',
+                                function_id='goat-of-travail', duration_hours=13)
+
+    def test_the_marble_elephant_runs_four_per_month(self):
+        state, key = self.statuette('figurine-of-wondrous-power-marble-elephant')
+        inventory = state
+        for i in range(4):
+            inventory, _, receipt = animate_summon_item(
+                CORE, inventory, clock(1000 + i * 100), 'hero', key,
+                attempt_id=f'e{i}', confirmed_action='standard', duration_hours=1)
+            self.assertEqual((receipt['creatureId'], receipt['monthIndex'],
+                              receipt['windowUsesRemaining']), ('elephant', 0, 3 - i))
+            inventory, _ = revert_summon_item(CORE, inventory, 'hero', key,
+                                              attempt_id=f'er{i}',
+                                              now_seconds=1000 + i * 100 + 60)
+        with self.assertRaisesRegex(ValueError, 'No uses remain'):
+            animate_summon_item(CORE, inventory, clock(5000), 'hero', key,
+                                attempt_id='e5', confirmed_action='standard',
+                                duration_hours=1)
+        # The boundary frees all four uses: month = gameSeconds // 2,592,000.
+        inventory, _, receipt = animate_summon_item(
+            CORE, inventory, clock(MONTH + 10), 'hero', key, attempt_id='e6',
+            confirmed_action='standard', duration_hours=1)
+        self.assertEqual((receipt['monthIndex'], receipt['windowUsesRemaining']), (1, 3))
+
+    def test_a_use_at_a_month_end_does_not_carry_across(self):
+        state, key = self.statuette('figurine-of-wondrous-power-marble-elephant')
+        inventory, _, receipt = animate_summon_item(
+            CORE, state, clock(MONTH - 60), 'hero', key, attempt_id='b1',
+            confirmed_action='standard', duration_hours=1)
+        self.assertEqual(receipt['monthIndex'], 0)
+        inventory, _ = revert_summon_item(CORE, inventory, 'hero', key,
+                                          attempt_id='b1r', now_seconds=MONTH - 50)
+        # One second past the boundary the old month's use is spent history.
+        inventory, _, receipt = animate_summon_item(
+            CORE, inventory, clock(MONTH), 'hero', key, attempt_id='b2',
+            confirmed_action='standard', duration_hours=1)
+        self.assertEqual((receipt['monthIndex'], receipt['windowUsesRemaining']), (1, 3))
+
+    def test_monthly_uses_refuse_a_backwards_clock(self):
+        state, key = self.statuette('figurine-of-wondrous-power-marble-elephant')
+        inventory, _, _ = animate_summon_item(
+            CORE, state, clock(MONTH * 2 + 500), 'hero', key, attempt_id='k1',
+            confirmed_action='standard', duration_hours=1)
+        inventory, _ = revert_summon_item(CORE, inventory, 'hero', key,
+                                          attempt_id='k1r', now_seconds=MONTH * 2 + 600)
+        with self.assertRaisesRegex(ValueError, 'clock cannot move backwards'):
+            animate_summon_item(CORE, inventory, clock(MONTH + 500), 'hero', key,
+                                attempt_id='k2', confirmed_action='standard',
+                                duration_hours=1)
 
     def test_owl_loses_magic_after_three_giant_forms(self):
         state, key = self.statuette('figurine-of-wondrous-power-serpentine-owl')

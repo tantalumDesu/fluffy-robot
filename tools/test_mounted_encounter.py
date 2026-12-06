@@ -108,3 +108,133 @@ class MountedEncounterTest(unittest.TestCase):
         self.assertEqual(fallen['mountedByRiderId'], {})
         self.assertTrue(fallen['mountMovementByInstanceId']['mount']['lostSeat'])
         self.assertIsNone(fallen['mountMovementByInstanceId']['mount']['distanceFt'])
+
+
+class MountedFeatMachinesTest(unittest.TestCase):
+    """The 2026-12-06 mounted slice: the five mounted feats consume their
+    stamps through the encounter machinery — the Mounted Combat hit-negation
+    reaction, Mounted Archery's halved ranged penalty, Ride-By Attack's
+    continued charge, Spirited Charge's damage multiplier, and Trample's
+    mounted overrun bridge into the maneuver engine."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.core = load_core()
+
+    def projection(self, definition, **kwargs):
+        base = self.core['companions']['creaturesById'][definition]
+        return dict(instanceId='mount', **project_mount(self.core, base, rider_size_id='medium',
+                                                        rider_weight_lb=100, **kwargs))
+
+    def mount(self, projection, **kwargs):
+        encounter, _ = start_next_turn(new_encounter(['rider', 'mount', 'enemy']))
+        return mount_or_dismount(self.core, encounter, 'rider', projection, position_confirmed=True, **kwargs)
+
+    def test_the_mounted_combat_reaction_negates_once_per_round(self):
+        from tools.mounted_encounter import negate_mount_hit
+        mount = self.projection('warhorse-heavy')
+        state = self.mount(mount, fast=True, ride_total=20)
+        result, outcome = negate_mount_hit(self.core, state, 'rider', mount,
+                                           attack_total=14, ride_total=17)
+        self.assertTrue(outcome['negated'])
+        self.assertEqual(outcome['effectiveMountAc'], 17)
+        self.assertEqual(result['mountHitNegationByRiderId']['rider']['round'], result['round'])
+        with self.assertRaisesRegex(ValueError, 'already been used this round'):
+            negate_mount_hit(self.core, result, 'rider', mount, attack_total=14, ride_total=18)
+        next_round, _ = start_next_turn(end_turn(result)[0])
+        next_round, _ = start_next_turn(end_turn(next_round)[0])
+        _, again = negate_mount_hit(self.core, next_round, 'rider', mount,
+                                    attack_total=12, ride_total=11)
+        self.assertFalse(again['negated'])
+
+    def test_mounted_archery_halves_the_ranged_penalty(self):
+        mount = self.projection('warhorse-heavy')
+        state = self.mount(mount, fast=True, ride_total=20)
+        state = move_mounted(state, 'rider', mount, distance_ft=60, pace='double-move',
+                             path_confirmed=True)
+        plain = mounted_attack_context(self.core, state, 'rider', mount, ranged=True)
+        self.assertEqual(plain['rangedAttackPenalty'], -4)
+        self.assertFalse(plain['rangedPenaltyHalvedByArchery'])
+        halved = mounted_attack_context(self.core, state, 'rider', mount, ranged=True,
+                                        rider_feat_ids=('mounted-archery',))
+        self.assertEqual(halved['rangedAttackPenalty'], -2)
+        self.assertTrue(halved['rangedPenaltyHalvedByArchery'])
+
+    def test_the_spirited_charge_multiplier(self):
+        mount = self.projection('warhorse-heavy')
+        state = self.mount(mount, fast=True, ride_total=20)
+        state = move_mounted(state, 'rider', mount, distance_ft=65, pace='charge',
+                             path_confirmed=True)
+        plain = mounted_attack_context(self.core, state, 'rider', mount,
+                                       charge_endpoint_confirmed=True)
+        self.assertIsNone(plain['spiritedChargeDamageMultiplier'])
+        weapon = mounted_attack_context(self.core, state, 'rider', mount,
+                                        charge_endpoint_confirmed=True,
+                                        rider_feat_ids=('spirited-charge',))
+        self.assertEqual(weapon['spiritedChargeDamageMultiplier'], 2)
+        lance = mounted_attack_context(self.core, state, 'rider', mount, weapon_id='weapon:lance',
+                                       charge_endpoint_confirmed=True,
+                                       rider_feat_ids=('spirited-charge',))
+        self.assertEqual(lance['spiritedChargeDamageMultiplier'], 3)
+        self.assertEqual(lance['lanceDamageMultiplier'], 2)
+
+    def test_the_ride_by_charge_legs_and_gates(self):
+        from tools.mounted_encounter import ride_by_charge
+        mount = self.projection('warhorse-heavy')
+        state = self.mount(mount, fast=True, ride_total=20)
+        speed = mount['landSpeedFt']
+        result, context = ride_by_charge(self.core, state, 'rider', mount, leg_one_ft=speed,
+                                         leg_two_ft=speed - 10, straight_line_confirmed=True,
+                                         rider_feat_ids=('ride-by-attack',))
+        self.assertEqual(context['totalMovedFt'], speed * 2 - 10)
+        self.assertEqual(context['speedLimitFt'], speed * 2)
+        self.assertEqual(context['meleeAttackBonus'], 2)
+        self.assertTrue(context['noAoOFromAttackedOpponent'])
+        movement = result['mountMovementByInstanceId']['mount']
+        self.assertEqual((movement['pace'], movement['actions'], movement['distanceFt']),
+                         ('charge', 2, speed * 2 - 10))
+        with self.assertRaisesRegex(ValueError, 'exceed double the mounted speed'):
+            ride_by_charge(self.core, state, 'rider', mount, leg_one_ft=speed,
+                           leg_two_ft=speed + 10, straight_line_confirmed=True,
+                           rider_feat_ids=('ride-by-attack',))
+        with self.assertRaisesRegex(ValueError, 'requires the ride-by-attack feat'):
+            ride_by_charge(self.core, state, 'rider', mount, leg_one_ft=30, leg_two_ft=30,
+                           straight_line_confirmed=True)
+        with self.assertRaisesRegex(ValueError, 'straight-line'):
+            ride_by_charge(self.core, state, 'rider', mount, leg_one_ft=30, leg_two_ft=30,
+                           rider_feat_ids=('ride-by-attack',))
+
+    def test_the_trample_mounted_overrun(self):
+        attacker = dict(sizeId='medium', strengthModifier=4, dexterityModifier=2, bab=5,
+                        featIds=('trample',), weaponGrip='one-handed', armed=True,
+                        mounted=True, weaponDamageTypes=('piercing',))
+        defender = dict(sizeId='medium', strengthModifier=3, dexterityModifier=2, bab=3,
+                        featIds=(), legs=2, weaponGrip='one-handed', armed=True)
+        from tools.combat_maneuvers import resolve_overrun
+        result = resolve_overrun(self.core, attacker=attacker, defender=defender,
+                                 attacker_roll=15, defender_roll=9)
+        self.assertEqual(result['outcome'], 'knocked-prone')
+        self.assertEqual(result['notes'],
+                         ['Trample: the target may not choose to avoid the overrun'])
+        self.assertTrue(any('hoof attack' in text and '+4' in text
+                            for text in result['consequences']))
+        # On foot the avoid-or-block choice is back in the defender's hands.
+        on_foot = dict(attacker, mounted=False)
+        gated = resolve_overrun(self.core, attacker=on_foot, defender=defender)
+        self.assertEqual(gated['status'], 'needs-review')
+        self.assertEqual(gated['reasonIds'], ['defender-avoid-or-block-undetermined'])
+
+    def test_the_five_mounted_feats_flip_onto_the_machines(self):
+        feats = self.core['feats']['byId']
+        self.assertIn('mounted_encounter.py negate_mount_hit',
+                      feats['mounted-combat']['machine'])
+        self.assertIn('mounted_encounter.py mounted_attack_context',
+                      feats['mounted-archery']['machine'])
+        self.assertIn('mounted_encounter.py ride_by_charge',
+                      feats['ride-by-attack']['machine'])
+        self.assertIn('mounted_encounter.py mounted_attack_context',
+                      feats['spirited-charge']['machine'])
+        self.assertIn('combat_maneuvers.py resolve_overrun', feats['trample']['machine'])
+        for key in ('mounted-combat', 'mounted-archery', 'ride-by-attack',
+                    'spirited-charge', 'trample'):
+            self.assertEqual(feats[key]['automation'], 'partial', key)

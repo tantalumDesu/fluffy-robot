@@ -17,7 +17,12 @@ three-giant-form destruction counter. The creature itself is world state:
 the receipt names the creature (resolved by the caller from
 `companions.creaturesById` or the item's recorded stats source) and the
 expiry, and combat, mounts, and burden stay caller-side. Monthly windows
-(marble elephant, goat of travail) await a table ruling and refuse.
+(marble elephant, goat of travail) run on the resolved month convention
+(pending-rules.md, 2026-12-06): a campaign month is a fixed 30-day span
+(the month containing a game-second is `gameSeconds // 2,592,000` —
+deterministic, no DM input), and a monthly budget counts the uses recorded
+in the current month; every use ages out entirely at the next month
+boundary.
 """
 from copy import deepcopy
 
@@ -28,6 +33,7 @@ from .item_custody import _root
 _HOUR = 3600
 _DAY = 86400
 _WEEK = 604800
+_MONTH = 30 * _DAY
 
 
 def _definition(core, inventory, instance_id):
@@ -57,10 +63,27 @@ def _auto_revert(item, now_seconds):
     return False
 
 
-def _check_monthly(window, key):
-    if window and window.get('unit') == 'month':
-        raise ValueError(f'{key}: monthly windows await the table rolling-window '
-                         'ruling extension — record the stay or rule on months')
+def _live_month_uses(uses, now_seconds):
+    """Uses recorded within the current fixed 30-day month (resolved ruling).
+
+    A campaign month is the span `[m x 2,592,000, (m+1) x 2,592,000)` for
+    `m = now_seconds // 2,592,000`; only uses inside that span count
+    against a monthly budget — each ages out entirely at the boundary, so
+    "four times per month" never carries uses across months. The record
+    validation matches the rolling window: a use carries its gameSeconds
+    and the clock cannot move backwards through a recorded use.
+    """
+    month = now_seconds // _MONTH
+    live = []
+    for recorded in uses:
+        if not isinstance(recorded, dict) or type(recorded.get('gameSeconds')) is not int:
+            raise ValueError('A window use record carries its gameSeconds')
+        if recorded['gameSeconds'] > now_seconds:
+            raise ValueError('The campaign clock cannot move backwards through a '
+                             'window use')
+        if recorded['gameSeconds'] // _MONTH == month:
+            live.append(recorded)
+    return live
 
 
 def animate_summon_item(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
@@ -86,7 +109,6 @@ def animate_summon_item(core, inventory, encounter, actor_id, instance_id, *, at
         spec = functions[function_id]
     else:
         spec = profile
-    _check_monthly(spec.get('window'), definition['id'])
     root = _root(inventory['itemsByInstanceId'], instance_id)
     if root.get('kind') != 'carrier' or root.get('actorId') != actor_id:
         if not any(e['instanceId'] == instance_id
@@ -107,9 +129,13 @@ def animate_summon_item(core, inventory, encounter, actor_id, instance_id, *, at
                          'it can again be used')
     window = spec.get('window')
     pooled = spec.get('pooled')
-    live = prune_window_uses(_window_uses(item['state']), now,
-                             (window or {}).get('seconds')
-                             or (pooled or {}).get('windowSeconds') or _WEEK)
+    monthly = bool(window and window.get('unit') == 'month')
+    if monthly:
+        live = _live_month_uses(_window_uses(item['state']), now)
+    else:
+        live = prune_window_uses(_window_uses(item['state']), now,
+                                 (window or {}).get('seconds')
+                                 or (pooled or {}).get('windowSeconds') or _WEEK)
     if window:
         if len(live) >= window['uses']:
             raise ValueError('No uses remain in the rolling window')
@@ -163,6 +189,8 @@ def animate_summon_item(core, inventory, encounter, actor_id, instance_id, *, at
                    statsFrom=spec.get('statsFrom'), form=form, functionId=function_id,
                    durationSeconds=duration_seconds, expires=now + duration_seconds,
                    windowUsesRemaining=(window['uses'] - len(uses) if window else None),
+                   windowUnit=(window or {}).get('unit'),
+                   monthIndex=(now // _MONTH if monthly else None),
                    pooledSecondsRemaining=remaining,
                    worldResolution='caller-side creature from companions.creaturesById'
                                    if creature_id else 'caller-side statistics from '

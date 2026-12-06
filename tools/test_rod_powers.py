@@ -20,13 +20,12 @@ ITEMS = CORE['inventory']['itemsById']
 TYPED = ('splendor', 'alertness', 'enemy-detection',
          'metal-and-mineral-detection', 'immovable', 'wonder',
          'thunder-and-lightning')
-STAYS = ('absorption', 'cancellation', 'flailing', 'flame-extinguishing',
-         'lordly-might', 'negation', 'python', 'rulership', 'security',
-         'viper', 'withering')
+STAYS = ()
 
 
 class RodTypingTest(unittest.TestCase):
-    """Seven rods type; eleven stay reference-only with family needs."""
+    """All eighteen rods type (the 2026-12-06 remainder batch on the
+    move-action ruling for physical manipulations)."""
 
     def test_the_typed_set(self):
         for slug in TYPED:
@@ -37,16 +36,18 @@ class RodTypingTest(unittest.TestCase):
                             slug)
 
     def test_the_reference_only_set(self):
-        for slug in STAYS:
-            item = ITEMS['magic:rods:' + slug]
-            self.assertEqual(item['resolution'], 'reference-only', slug)
-            self.assertEqual(item['family'], 'rod', slug)
+        # The 2026-12-06 remainder batch emptied the family's stays; the
+        # guard keeps the pin honest if new rods appear.
+        stays = [iid for iid in ITEMS
+                 if iid.startswith('magic:rods:')
+                 and ITEMS[iid]['resolution'] == 'reference-only']
+        self.assertEqual(stays, [])
 
     def test_counts(self):
         rods = [iid for iid in ITEMS if iid.startswith('magic:rods:')]
         self.assertEqual(len(rods), 18)
         self.assertEqual(sum(1 for iid in rods
-                             if ITEMS[iid]['resolution'] == 'supported-workflow'), 7)
+                             if ITEMS[iid]['resolution'] == 'supported-workflow'), 18)
 
     def test_the_rod_policy_is_transcribed_and_per_item(self):
         policy = (CORE['inventory']['magicAccessoryTables']

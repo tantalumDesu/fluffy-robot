@@ -278,6 +278,14 @@ def equip_item(core, state, actor_id, instance_id, *, unavailable_actor_ids=(), 
     if _definition_id(core, item) in {entry['itemId'] for entry in rules.get('mountLightLoadContainerIds', [])}:
         if assignment.get('slotId') != 'saddle' or actor_id not in state.get('mountCreatureIdByInstanceId', {}):
             raise ValueError('Saddlebags wear on the saddle of a mount recorded in the ledger')
+    # Mount and vehicle slots (campaign ruling, 2026-12-06): a slot from the
+    # mount-slot relation is claimable only by an actor recorded as a mount
+    # in the ledger — the saddlebags precedent generalized to hooves,
+    # barding, bridle, harness, yoke, and vehicle.
+    if assignment.get('slotId') in core['inventory']['equipmentSlots'].get('mountSlotIds', ()) \
+            and actor_id not in state.get('mountCreatureIdByInstanceId', {}):
+        raise ValueError(f'Mount-slot {assignment.get("slotId")} wear requires an actor '
+                         'recorded as a mount in the ledger')
     out = deepcopy(state)
     out['equipmentByActorId'].setdefault(actor_id, {})[instance_id] = deepcopy(assignment)
     allocate_slots(core, equipment_for(out, actor_id))

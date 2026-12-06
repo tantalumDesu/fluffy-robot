@@ -2,8 +2,10 @@
 
 The family baseline ("a command word ... or it works continually") types two
 ways: at-will command rings ride the timed-power transaction with no daily
-cap, and continual powers ride itemGrants. Twelve rings type; the rest stay
-reference-only with recorded family needs. Canon: POTIONS RINGS AND RODS.txt.
+cap, and continual powers ride itemGrants. All thirty-five rings type (the
+2026-12-05 slice of twelve, the remainder batch, the three spell-storing
+rings on the shared store/expend machine, and the four elemental-command
+rings on the activation machine). Canon: POTIONS RINGS AND RODS.txt.
 """
 import unittest
 
@@ -22,13 +24,7 @@ TYPED = ('chameleon-power', 'water-walking', 'energy-resistance-minor',
          'blinking', 'invisibility', 'telekinesis', 'spell-turning')
 # The 23 that stay reference-only (the `magic:rings:*` prefix; the 11 typed
 # skill/protection rings live under `magic:ring-*`).
-STAYS = ('counterspells', 'djinni-calling', 'evasion', 'feather-falling',
-         'force-shield', 'friend-shield-pair', 'regeneration', 'ram',
-         'shooting-stars', 'spell-storing', 'spell-storing-major',
-         'spell-storing-minor', 'sustenance', 'three-wishes', 'x-ray-vision',
-         'elemental-command-air', 'elemental-command-earth',
-         'elemental-command-fire', 'elemental-command-water',
-         'wizardry-i', 'wizardry-ii', 'wizardry-iii', 'wizardry-iv')
+STAYS = ()
 
 
 class RingTypingTest(unittest.TestCase):
@@ -43,15 +39,18 @@ class RingTypingTest(unittest.TestCase):
             self.assertTrue(item.get('itemGrants') or item.get('timedPower'), slug)
 
     def test_the_reference_only_set(self):
-        for slug in STAYS:
-            item = ITEMS['magic:rings:' + slug]
-            self.assertEqual(item['resolution'], 'reference-only', slug)
+        # The 2026-12-06 elemental-command slice emptied the family's stays;
+        # the guard keeps the pin honest if new rings appear.
+        stays = [iid for iid in ITEMS
+                 if iid.startswith('magic:rings:')
+                 and ITEMS[iid]['resolution'] == 'reference-only']
+        self.assertEqual(stays, [])
 
     def test_counts(self):
         rings = [iid for iid in ITEMS if iid.startswith('magic:rings:')]
         self.assertEqual(len(rings), 35)
         self.assertEqual(sum(1 for iid in rings
-                             if ITEMS[iid]['resolution'] == 'supported-workflow'), 12)
+                             if ITEMS[iid]['resolution'] == 'supported-workflow'), 35)
 
 
 class ContinualGrantTest(unittest.TestCase):

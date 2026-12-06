@@ -153,7 +153,9 @@ def inscribe_understood_spell(core, learning, book, spell_id, *, start_day, day,
     if book is not None and spell_id in book['spellsById']:
         raise ValueError('Spell is already in the destination book')
     updated = learn_wizard_spells(core, book, [spell_id], specialization=specialization)
-    cost = max(0, pages_used(updated, rule) - pages_used(book, rule)) * external['materialsGpPerPage']
+    rate = external['materialsGpPerPage'] if book is None else \
+        book.get('materialsGpPerPage', external['materialsGpPerPage'])
+    cost = max(0, pages_used(updated, rule) - pages_used(book, rule)) * rate
     if type(materials_gp) is not int or materials_gp < cost:
         raise ValueError('Insufficient inscription materials')
     remaining = dict(learning['understoodAtDayBySpellId'])
@@ -172,6 +174,24 @@ def choose_wizard_specialization(core, *, wizard_class_level, existing_choice=No
     if type(wizard_class_level) is not int or wizard_class_level != rule['chooseAtWizardLevel']:
         raise ValueError('Wizard school specialization can only be chosen at Wizard class level 1')
     return wizard_specialization(core, specialty_school_id, prohibited_school_ids)
+
+
+def open_blessed_book(core, books, instance_id):
+    """Create the blessed book's spellbook record.
+
+    Canon (WONDROUS ITEMS.txt): the blessed book's 1,000 pages fill
+    "without paying the 100 gp per page material cost", so the record
+    carries its own zero materials rate alongside the standard books'
+    transcribed per-page cost. The instance ID is the caller's; ownership
+    and access live with inventory, as with every book.
+    """
+    if not instance_id or instance_id in books:
+        raise ValueError('Spellbook instance IDs must be unique and nonempty')
+    record = dict(new_spellbook(core, instance_id),
+                  itemId='magic:wondrous:blessed-book', capacityPages=1000,
+                  materialsGpPerPage=0)
+    record.pop('source', None)
+    return dict(books, **{instance_id: record})
 
 
 def add_spellbook(core, books, instance_id):

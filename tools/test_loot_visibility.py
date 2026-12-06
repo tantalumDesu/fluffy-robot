@@ -23,8 +23,11 @@ class LootVisibilityTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'no listed purchase price'):
                     quote_purchase(core, {definition['itemId']: 1}, funds_cp=10000)
                 self.assertEqual(state['balancesCp']['hero'], 10000)
+                # A masquerade the prose names presents as that item; the rest stay concealed.
+                masquerade = core['inventory']['itemsById'][definition['itemId']].get('curseProfile', {}).get('masqueradeAs')
+                apparent = masquerade if isinstance(masquerade, str) else 'Unidentified item'
                 self.assertEqual(player_inventory(core, state, 'hero'), [dict(instanceId=instance,
-                                 name='Unidentified item', custody='carried', equipped=False)])
+                                 name=apparent, custody='carried', equipped=False)])
 
     def test_reveal_to_one_observer_leaves_others_concealed(self):
         core = self.core

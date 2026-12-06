@@ -140,8 +140,8 @@ def _prune_week_uses(week_uses, now_seconds):
 
 def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_state=None,
                       caller_action=None, caller_provokes=None, daily_limit=None, day_id=None,
-                      weekly_limit=None, now_seconds=None,
-                      proximity_exception_confirmed=False):
+                      weekly_limit=None, now_seconds=None, charge_cost=None, uses_ever=None,
+                      proximity_exception_confirmed=False, window_days=None):
     """Describe a command-word activation without spending or writing anything.
 
     The timing policy comes from the transcribed family rules; the caller's
@@ -164,6 +164,17 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
     policy = _policy(core, family)
     blockers = []
     action, provokes = policy['defaultAction'], policy['provokes']
+    # A typed power row can carry its own activation facts (the ring family
+    # prose's standard-action-no-provocation baseline; the rods' physical acts
+    # on the resolved move-action ruling). The caller's prose confirmation
+    # still overrides.
+    definition = core['inventory']['itemsById'].get(item['itemId'], {})
+    row = next((p for p in definition.get('commandWordPowers', ()) or ()
+                if p.get('id') == power_id), None)
+    if row and row.get('action'):
+        action = row['action']
+    if isinstance(row, dict) and isinstance(row.get('provokes'), bool):
+        provokes = row['provokes']
     if caller_action is not None or caller_provokes is not None:
         if caller_action is not None and caller_action not in _TOGGLE_ACTIONS:
             raise ValueError('Prose-confirmed activation facts need a listed action '
@@ -201,7 +212,34 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
             and state['usage'].get('dayId') == day_id \
             and state['usage'].get('uses', 0) >= daily_limit:
         blockers.append('no-daily-uses-remaining')
+    charge_pool = ((row or {}).get('chargePool')
+                   or ((row or {}).get('payload') or {}).get('chargePool')
+                   if isinstance(row, dict) else None)
+    if charge_pool or charge_cost is not None:
+        charges = item['state'].get('remainingCharges')
+        if charges is None:
+            charges = (charge_pool or {}).get('total')
+        if not isinstance(charges, int) or charges < 0:
+            raise ValueError('A charged power needs its pool total from the prose')
+        cost = charge_cost if charge_cost is not None else (row or {}).get('chargeCost', 1)
+        if not isinstance(cost, int) or cost < 1:
+            raise ValueError('A charge cost is a positive whole number from the prose')
+        if charges < cost:
+            blockers.append('no-charges-remaining')
+    uses_ever_row = (row or {}).get('usesEver') if isinstance(row, dict) else None
+    if uses_ever is not None or uses_ever_row:
+        limit = uses_ever if uses_ever is not None else uses_ever_row
+        if not isinstance(limit, int) or limit < 1:
+            raise ValueError('A total-use limit is a positive whole number from the prose')
+        if item['state'].get('usesEverUsed', 0) >= limit:
+            blockers.append('no-uses-remaining')
     week_uses_remaining = None
+    window_seconds = _WEEK_WINDOW_SECONDS
+    if window_days is not None:
+        if type(window_days) is not int or window_days < 1:
+            raise ValueError('A rolling-window length is a positive whole number of '
+                             'days from the item prose')
+        window_seconds = window_days * 86400
     if weekly_limit is not None:
         if type(weekly_limit) is not int or weekly_limit < 1:
             raise ValueError('A weekly use limit must be a positive whole number from the '
@@ -209,7 +247,8 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
         if type(now_seconds) is not int or now_seconds < 0:
             raise ValueError('A weekly-limit check needs the current campaign clock '
                              'position in game seconds')
-        live_uses = _prune_week_uses(_weekly_state(state['usage']), now_seconds)
+        live_uses = prune_window_uses(_weekly_state(state['usage']), now_seconds,
+                                      window_seconds)
         week_uses_remaining = weekly_limit - len(live_uses)
         if week_uses_remaining <= 0:
             blockers.append('no-weekly-uses-remaining')
@@ -217,14 +256,14 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
                 action=action, provokes=provokes, active=state['active'],
                 usage=dict(state['usage']), blockerIds=blockers,
                 weekUsesRemaining=week_uses_remaining,
-                weekWindowSeconds=_WEEK_WINDOW_SECONDS,
+                weekWindowSeconds=window_seconds,
                 source=policy['source'])
 
 
 def speak_command_word(core, inventory, encounter, actor_id, instance_id, *, attempt_id, power_id,
                        rage_state=None, caller_action=None, caller_provokes=None, daily_limit=None,
-                       day_id=None, weekly_limit=None, toggle=None,
-                       proximity_exception_confirmed=False):
+                       day_id=None, weekly_limit=None, toggle=None, charge_cost=None,
+                       uses_ever=None, proximity_exception_confirmed=False, window_days=None):
     """Commit a command-word activation: action, counters, and an idempotent receipt.
 
     `toggle` sets an on/off power to the caller-confirmed target state from the
@@ -243,7 +282,9 @@ def speak_command_word(core, inventory, encounter, actor_id, instance_id, *, att
                              caller_action=caller_action, caller_provokes=caller_provokes,
                              daily_limit=daily_limit, day_id=day_id,
                              weekly_limit=weekly_limit, now_seconds=now_seconds,
-                             proximity_exception_confirmed=proximity_exception_confirmed)
+                             charge_cost=charge_cost, uses_ever=uses_ever,
+                             proximity_exception_confirmed=proximity_exception_confirmed,
+                             window_days=window_days)
     if plan['blockerIds']:
         raise ValueError(', '.join(plan['blockerIds']))
     usage = dict(plan['usage'])
@@ -251,7 +292,8 @@ def speak_command_word(core, inventory, encounter, actor_id, instance_id, *, att
         # Rolling window: prune expired timestamps, then record this use's
         # clock position. Uses that have fully aged out no longer count.
         usage['weekUses'] = [dict(recorded) for recorded
-                             in _prune_week_uses(_weekly_state(plan['usage']), now_seconds)]
+                             in prune_window_uses(_weekly_state(plan['usage']), now_seconds,
+                                                  plan['weekWindowSeconds'])]
         usage['weekUses'].append(dict(gameSeconds=now_seconds))
         week_uses_remaining = weekly_limit - len(usage['weekUses'])
     if daily_limit is not None:
@@ -266,12 +308,44 @@ def speak_command_word(core, inventory, encounter, actor_id, instance_id, *, att
     active = bool(plan['active']) if toggle is None else bool(toggle)
     updated = deepcopy(inventory)
     spent = spend_action(encounter, plan['action'])
-    powers = updated['itemsByInstanceId'][instance_id]['state'].setdefault('commandWordPowersById', {})
+    item_state = updated['itemsByInstanceId'][instance_id]['state']
+    powers = item_state.setdefault('commandWordPowersById', {})
     powers[power_id] = dict(active=active, usage=usage)
+    # Charged powers (the ram's 50-charge pool; the flame rod's daily-renewed
+    # 10) and total-use powers (the three wishes) keep their depletions on
+    # the item state; a fully spent uses-ever item flips nonmagical.
+    definition_row = next((p for p in (core['inventory']['itemsById']
+                            .get(updated['itemsByInstanceId'][instance_id]['itemId'], {})
+                            .get('commandWordPowers', ()) or ())
+                           if p.get('id') == power_id), None)
     receipt = dict(plan, status='activated', attemptId=attempt_id, active=active, usage=usage,
                    weekUsesRemaining=week_uses_remaining if weekly_limit is not None
                    else plan['weekUsesRemaining'],
                    proximityException=proximity_exception_confirmed)
+    definition_payload = (definition_row or {}).get('payload') or {}
+    if charge_cost is not None or isinstance(definition_row, dict) and (
+            definition_row.get('chargePool') or definition_payload.get('chargePool')):
+        charges = item_state.get('remainingCharges')
+        if charges is None:
+            charges = ((definition_row.get('chargePool') or definition_payload.get('chargePool'))
+                       or {}).get('total')
+        cost = (charge_cost if charge_cost is not None
+                else definition_row.get('chargeCost', definition_payload.get('chargeCost', 1)))
+        item_state['remainingCharges'] = charges - cost
+        receipt['chargesRemaining'] = item_state['remainingCharges']
+        pool = definition_row.get('chargePool') if isinstance(definition_row, dict) else None
+        if item_state['remainingCharges'] <= 0 and isinstance(pool, dict) \
+                and pool.get('depletesToNonmagical'):
+            item_state['nonmagical'] = True
+    if uses_ever is not None or isinstance(definition_row, dict) and (
+            definition_row.get('usesEver') or definition_payload.get('usesEver')):
+        limit = (uses_ever if uses_ever is not None
+                 else definition_row.get('usesEver') or definition_payload['usesEver'])
+        used = item_state.get('usesEverUsed', 0) + 1
+        item_state['usesEverUsed'] = used
+        receipt['usesRemaining'] = limit - used
+        if used >= limit:
+            item_state['nonmagical'] = True
     updated.setdefault('resolvedItemUses', {})[attempt_id] = receipt
     return updated, spent, receipt
 

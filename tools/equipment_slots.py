@@ -5,6 +5,12 @@ BODY_SLOTS = ('head', 'face', 'throat', 'shoulders', 'body', 'torso', 'waist', '
               'ring-left', 'ring-right')
 # Container wear slots (Campaign Rule, STARTING EQUIPMENT.txt): separate from the body slots.
 CONTAINER_WEAR_SLOTS = ('back', 'belt', 'saddle')
+# Mount and vehicle slots (campaign ruling, 2026-12-06): footwear and tack a
+# recorded mount wears, plus the draft/vehicle relation. A slot here is
+# claimable only by an actor recorded as a mount in the ledger
+# (mountCreatureIdByInstanceId) — the saddlebags precedent generalized:
+# "Saddlebags wear on the saddle of a mount recorded in the ledger".
+MOUNT_SLOTS = ('hooves', 'barding', 'saddle', 'bridle', 'harness', 'yoke', 'vehicle')
 CROSSBOW_PENALTIES = {'weapon:crossbow-' + kind: penalty for kind, penalty in (
     ('light', -2), ('heavy', -4), ('repeating-light', -2), ('repeating-heavy', -4), ('hand', 0))}
 
@@ -29,7 +35,7 @@ def equipment_rules(items, lines, source):
                                     (6, 'improved-two-weapon-fighting', 'Improved Combat Style (Ex):'),
                                     (11, 'greater-two-weapon-fighting', 'Combat Style Mastery (Ex):'))]
     return dict(handIds=list(HANDS), bodySlotIds=list(BODY_SLOTS), armorSlotId='armor', shieldSlotId='shield',
-                containerWearSlotIds=list(CONTAINER_WEAR_SLOTS),
+                containerWearSlotIds=list(CONTAINER_WEAR_SLOTS), mountSlotIds=list(MOUNT_SLOTS),
                 rangerTwoWeaponStyle=dict(classId='ranger', allowedWornArmorBands=['light'], grants=ranger))
 
 
@@ -82,7 +88,8 @@ def allocate_slots(core, equipped):
         elif hand is not None and kind != 'weapon':
             claim('grip-' + hand, instance)
         if slot is not None:
-            if slot not in rules['bodySlotIds'] and slot not in rules.get('containerWearSlotIds', ()):
+            if (slot not in rules['bodySlotIds'] and slot not in rules.get('containerWearSlotIds', ())
+                    and slot not in rules.get('mountSlotIds', ())):
                 raise ValueError(f'Unknown equipment slot: {slot}')
             claim(slot, instance)
     for hand, secured in gauntlets.items():

@@ -36,6 +36,7 @@ if __package__:
     from . import animals
     from . import fey
     from . import vermin
+    from . import undead
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -51,8 +52,16 @@ if __package__:
     from .progression_rules import continuity_rules, progression_rules, spell_swap_rules
     from .game_time import casting_timing, duration_timing, timing_catalog
     from .timing_audit import catalog as timing_audit_catalog, usage_index
-    from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
+    from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_scrying, link_wondrous_oddballs, link_wondrous_uniques
+    from .artifact_links import link_artifacts
+    from .feat_machines import link_feat_machines
+    from .item_creation_feats import link_item_creation_feats
+    from .vocab_items import link_vocab_items
+    from .prayer_beads import link_strand_profiles
+    from .cursed_items import link_cursed_items
     from .specific_cursed_items import catalog as specific_cursed_item_catalog
+    from .intelligent_items import catalog as intelligent_item_catalog
+    from .artifacts import catalog as artifact_catalog
     from .spellcasting import metamagic_catalog
     from .sheet_effects import BONUS_TYPES as bonus_types, catalogs
 else:
@@ -84,6 +93,7 @@ else:
     import animals
     import fey
     import vermin
+    import undead
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -99,8 +109,16 @@ else:
     from progression_rules import continuity_rules, progression_rules, spell_swap_rules
     from game_time import casting_timing, duration_timing, timing_catalog
     from timing_audit import catalog as timing_audit_catalog, usage_index
-    from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_uniques
+    from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_scrying, link_wondrous_oddballs, link_wondrous_uniques
+    from artifact_links import link_artifacts
+    from feat_machines import link_feat_machines
+    from item_creation_feats import link_item_creation_feats
+    from vocab_items import link_vocab_items
+    from prayer_beads import link_strand_profiles
+    from cursed_items import link_cursed_items
     from specific_cursed_items import catalog as specific_cursed_item_catalog
+    from intelligent_items import catalog as intelligent_item_catalog
+    from artifacts import catalog as artifact_catalog
     from spellcasting import metamagic_catalog
     from sheet_effects import BONUS_TYPES as bonus_types, catalogs
 
@@ -397,6 +415,30 @@ def equipment():
         else:
             gear[key] = dict(id=key, name=name, kind='gear', category=category, priceCp=copper(price + ' gp'),
                              weightLb=number(weight), source=source(file, line=line), raw=row)
+    # Mount and vehicle slot stamping (campaign ruling, 2026-12-06): the tack
+    # and transport the corpus carries occupies the mount-slot relation —
+    # saddles and saddlebags on the mount's saddle, the bridle on 'bridle',
+    # the yoke on 'yoke', and the pulled vehicles on 'vehicle'. The hooves
+    # and barding slots exist for the magic footwear (the horseshoes) and
+    # for future barding composition.
+    mount_gear_slots = {
+        'gear:saddle-military': 'saddle', 'gear:saddle-pack': 'saddle',
+        'gear:saddle-riding': 'saddle', 'gear:saddle-exotic-military': 'saddle',
+        'gear:saddle-exotic-pack': 'saddle', 'gear:saddle-exotic-riding': 'saddle',
+        'gear:saddlebags': 'saddle', 'gear:bit-bridle': 'bridle',
+        'gear:yoke-and-accessories': 'yoke',
+        'gear:cage-wagon-common': 'vehicle', 'gear:cage-wagon-grand': 'vehicle',
+        'gear:caravan-wagon-common': 'vehicle', 'gear:caravan-wagon-fancy': 'vehicle',
+        'gear:carriage': 'vehicle', 'gear:cart': 'vehicle', 'gear:covered-cart': 'vehicle',
+        'gear:performer-s-cart-common': 'vehicle', 'gear:performer-s-cart-fancy': 'vehicle',
+        'gear:sideshow-cart': 'vehicle', 'gear:sled': 'vehicle',
+        'gear:sled-covered': 'vehicle', 'gear:tent-wagon': 'vehicle', 'gear:wagon': 'vehicle',
+    }
+    missing = sorted(key for key in mount_gear_slots if key not in gear)
+    if missing:
+        raise ValueError(f'Mount-slot stamping lost its corpus rows: {missing}')
+    for key, slot in mount_gear_slots.items():
+        gear[key]['allowedSlotIds'] = [slot]
     yield from gear.values()
     file = 'ARMOR.txt'
     for line, row in table(file, 'Table: Armor and Shields'):
@@ -1792,6 +1834,7 @@ def build(old):
     groups['effects']['featEffectsByFeatId'] = feat_effects
     for key in feat_effects:
         feat_records[key]['automation'] = 'partial'
+    link_feat_machines(feat_records)
     for entries in (*spell_effects.values(), *feat_effects.values(),
                     *(rule['modifiers'] for rule in policies.values())):
         annotate(entries)
@@ -1960,7 +2003,12 @@ def build(old):
     link_summon_items(items, lines, source)
     link_wondrous_containers(items, lines, source)
     link_wondrous_consumables(items, lines, source)
+    link_wondrous_instruments(items, lines, source)
+    link_wondrous_scrying(items, lines, source)
+    link_wondrous_oddballs(items, lines, source)
     link_wondrous_uniques(items, lines, source)
+    link_vocab_items(items, lines, source)
+    link_strand_profiles(items, lines, source)
     cursed_items = specific_cursed_item_catalog(lines, source, slug, magic_price_coins)
     for key, curse in cursed_items.items():
         item_id = curse['itemId'] = 'magic:cursed:' + key
@@ -1968,6 +2016,16 @@ def build(old):
                               specificCursedItemId=key, source=curse['source'], resolution='reference-only')
         if 'weightLb' in curse:
             items[item_id]['weightLb'] = curse['weightLb']
+    link_cursed_items(items, lines, source)
+    intelligent_rules = intelligent_item_catalog(lines, source)
+    artifact_records = artifact_catalog(lines, source)
+    for key, artifact_record in artifact_records.items():
+        item_id = artifact_record['itemId']
+        if item_id not in items:
+            items[item_id] = dict(id=item_id, name=artifact_record['name'], kind='magic-accessory',
+                                  family='artifact', artifactId=key, tier=artifact_record['tier'],
+                                  source=artifact_record['source'], resolution='reference-only')
+    link_artifacts(items, artifact_records, source)
 
     accessory_tables = magic_accessory_tables(lines, source, slug, magic_price_coins)
     accessory_tables["activationTimingByMethodId"] = activation_timing_catalog(lines, source)
@@ -1982,8 +2040,11 @@ def build(old):
     link_metamagic_rods(accessory_tables, items, lines, source, slug, groups["magic"]["metamagicByFeatId"])
     link_reference_accessories(accessory_tables, items, lines, source, slug)
     link_ring_powers(items, lines, source,
-                      [slot for slot in equipment_slots['bodySlotIds'] if slot.startswith('ring-')])
+                      [slot for slot in equipment_slots['bodySlotIds'] if slot.startswith('ring-')],
+                      effects=groups["effects"]["spellEffectsBySpellId"])
     link_rod_powers(items, lines, source)
+    creation_rules = link_item_creation_feats(feat_records, lines, source, accessory_tables,
+                                              wondrous_tables, items)
     gauntlet = items[LOCKED_GAUNTLET_ID]
     gauntlet['listedArcaneSpellFailurePercent'] = gauntlet['arcaneSpellFailurePercent']
     gauntlet['arcaneSpellFailurePercent'] = None  # Hand restriction, not a blanket caster penalty.
@@ -2124,6 +2185,14 @@ def build(old):
         alignmentStepsPerAxis=1, unlistedOptions='dm-adjudication', preserveNonAnimalType=True,
         grantsSpeakWithOwnKind=False)
     summon_shared, summon_sections, summon_creatures = elementals.catalog(lines)
+    undead_creatures = undead.robe_figures(lines)
+    robe_definitions = [items['magic:wondrous:robe-of-bones']]
+    for definition in robe_definitions:
+        missing = [figure_id for figure_id in
+                   definition.get('figureProfile', {}).get('figuresById', {})
+                   if figure_id not in undead_creatures]
+        if missing:
+            raise ValueError(f'Robe figures missing from undeadCreaturesById: {missing}')
     outsider_shared, outsider_sections, outsider_creatures = outsiders.catalog(lines)
     animal_shared, animal_sections, animal_creatures = animals.catalog(lines)
     fey_shared, fey_sections, fey_creatures = fey.catalog(lines)
@@ -2140,11 +2209,12 @@ def build(old):
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
                              source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},
-                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'magicItemCreation': magic_item_creation_catalog(lines, source, slug, items), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
+                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'intelligentItemRules': intelligent_rules, 'artifactsById': artifact_records, 'magicItemCreation': {**magic_item_creation_catalog(lines, source, slug, items), **creation_rules}, 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'summonTemplatesById': summon_templates.catalog(),
                             'summonSharedTraits': summon_shared, 'summonElementSectionsById': summon_sections,
                             'summonCreaturesById': summon_creatures,
+                            'undeadCreaturesById': undead_creatures,
                             'outsiderSharedTraits': outsider_shared, 'outsiderSectionsById': outsider_sections,
                             'outsidersById': outsider_creatures,
                             'animalSharedTraits': animal_shared, 'animalSectionsById': animal_sections,

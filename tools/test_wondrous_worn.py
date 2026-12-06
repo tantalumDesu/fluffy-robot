@@ -95,22 +95,55 @@ class WornWondrousGrantsTest(unittest.TestCase):
         item = self.core['inventory']['itemsById']['magic:wondrous:robe-of-blending']
         self.assertNotIn('timedPower', item)
         self.assertNotIn('timedDose', item)
-        state, key = self.carried('magic:wondrous:cloak-of-arachnida')
-        self.assertEqual(self.core['inventory']['itemsById']['magic:wondrous:cloak-of-arachnida']['resolution'],
-                         'reference-only')
-        sheet = self.sheet(state)
-        plain = self.sheet(new_inventory())
-        self.assertEqual(sheet['saves']['fort'], plain['saves']['fort'])
+        # Eyes of petrification types on the command-word machine's daily
+        # pool (slice 5 of the reduction); the crystal balls typed on the
+        # scrying sensor machine (tools/crystal_ball.py) and the vibrant
+        # purple prism on the store/expend machine (tools/spell_storing.py).
 
     def test_wondrous_reference_count_tracks_typed_families(self):
         items = self.core['inventory']['itemsById']
         reference = [v for v in items.values()
                      if v.get('family') == 'wondrous' and v.get('resolution') == 'reference-only']
-        # Six worn items, ten pearls, five amulets, and the gap-5 family
-        # slice (gauntlets, circlet, lens, robe of eyes, mantle, pale green
-        # prism; the haversack keeps reference-only with its profile).
-        self.assertEqual(len(reference), 108)
-        self.assertGreater(len(reference), 100, 'most wondrous items remain prose-only by design')
+        # Six worn items, ten pearls, five amulets, the gap-5 family slice
+        # (gauntlets, circlet, lens, robe of eyes, mantle, pale green prism;
+        # the haversack keeps reference-only with its profile), the summon,
+        # container, consumable, and unique slices, the vocabulary batch
+        # (seven ioun stones, cloak of arachnida, belt of dwarvenkind, robe
+        # of the archmagi, five golem manuals), the marble elephant (the
+        # resolved month convention unblocked it), and the three strands of
+        # prayer beads (the bead inventory landed with the activation
+        # machine), the no-cadence flight/glamer items (wings of flying,
+        # hat of disguise — at-will on each item's own CL duration cap), and
+        # the horseshoes pair (the resolved mount-slot relation), the
+        # vibrant purple prism (the shared store/expend machine), the
+        # five crystal balls (the scrying sensor machine), the four
+        # elemental commanding vessels (the vessel machine), and the
+        # consumable slice (the five dusts, the salve of slipperiness, the
+        # stone salve, the robe of bones, the chime of interruption), and
+        # the instrument slice (the horns, pipes, drums, harp, gems,
+        # eversmoking bottle, robe of scintillating colors), and the
+        # storage/scrying slice (glove of storing, blessed book,
+        # sustaining spoon, medallion of thoughts, helm of telepathy,
+        # mirror of mental prowess), the oddball slice (the talisman
+        # of the sphere flip, the chaos diamond, the gauntlet, gloves,
+        # hand, helm, orb, bands, rope, scarab, phylacteries, periapt,
+        # titans, shackles, bracelet, deck), and the wearable slice (the
+        # monk's belt, archery bracers, darkskull, druid's vestment, hand
+        # of glory, ring gates, the eyes, cloak, lyre, mask), and the
+        # big-machine slice (iron flask, cube of force, mirror of life
+        # trapping, robe of stars, helm of brilliance, mirror of
+        # opposition, cubic gate, frost cube, the well, apparatus). The
+        # wondrous tail is the three recorded stays: the flagged carpet
+        # row, universal solvent, and the unguent. The artifact stamps'
+        # first slice (book of infinite spells, deck of many things, orbs
+        # of dragonkind, saint's mace, Shadowstaff, shield of the sun)
+        # rides the artifact machinery and the pooled powers; the second
+        # artifact slice types the seven machine-backed artifacts (staff,
+        # hammer, talismans, philosopher's stone, Moaning Diamond), so the
+        # reference-only tail is exactly the three wondrous stays: the
+        # flagged carpet row, universal solvent, and the unguent.
+        self.assertEqual(len(reference), 3)
+        self.assertGreater(len(reference), 1, 'a large wondrous corpus remains prose-only by design')
 
 
 if __name__ == '__main__':

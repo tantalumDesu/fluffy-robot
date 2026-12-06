@@ -19,6 +19,17 @@ CHOICES = {
 # These choices have constraints beyond simply supplying an ID.
 CHOICE_REVIEW = {'exotic-weapon-proficiency', 'martial-weapon-proficiency', 'improved-critical',
                  'rapid-reload', 'improved-natural-attack', 'overwhelming-critical', 'familiar-spell'}
+# The opposed maneuver feats (SPECIAL ATTACKS.txt): the exact benefit prose each
+# stamp states. tools/combat_maneuvers.py consumes these attempt by attempt.
+MANEUVER_GRANTS = {
+    'improved-bull-rush': {'noAoOFromDefender': True, 'checkBonus': 4},
+    'improved-disarm': {'noAoO': True, 'noCounterDisarm': True, 'attackRollBonus': 4},
+    'improved-feint': {'action': 'move'},
+    'improved-grapple': {'noAoO': True, 'grappleCheckBonus': 4},
+    'improved-overrun': {'targetMayNotAvoid': True, 'checkBonus': 4},
+    'improved-sunder': {'noAoO': True, 'attackRollBonus': 4},
+    'improved-trip': {'noAoO': True, 'checkBonus': 4, 'followUpAttackOnWin': True},
+}
 
 
 def _field(text, label):
@@ -123,8 +134,101 @@ def encode_feats(feats, maximum_casting_rows):
                                    stacksWithSelf=stack if not repeat_evidence or stack or distinct else None,
                                    distinctChoice=distinct, choiceKey=CHOICES.get(key), evidence=repeat_evidence,
                                    choiceNeedsReview=key in CHOICE_REVIEW)
-        if key in ('exotic-weapon-proficiency', 'martial-weapon-proficiency'):
+        if key in ('simple-weapon-proficiency', 'exotic-weapon-proficiency',
+                   'martial-weapon-proficiency'):
+            # Simple's prose grants the whole category ("You make attack rolls with
+            # simple weapons normally"); druids, monks, rogues, and wizards are the
+            # characters who need the feat.
             record['weaponProficiencyGrant'] = {'category': key.split('-', 1)[0]}
+        if key in MANEUVER_GRANTS:
+            # The opposed maneuver feats (SPECIAL ATTACKS.txt is the engine
+            # baseline): each stamp is the exact benefit the prose states and
+            # combat_maneuvers consumes it attempt by attempt.
+            record['maneuverGrant'] = dict(MANEUVER_GRANTS[key], maneuver=key.removeprefix('improved-'))
+        if key == 'improved-unarmed-strike':
+            record['unarmedStrikeGrant'] = {'armedWhileUnarmed': True, 'lethalAtOption': True,
+                                            'keepsAoOAgainstUnarmedAttackers': True}
+        if key == 'far-shot':
+            record['farShotGrant'] = {'projectileMultiplier': 1.5, 'thrownMultiplier': 2}
+        if key == 'precise-shot':
+            record['preciseShotGrant'] = {'ignoresShootingIntoMeleePenalty': True}
+        if key == 'improved-precise-shot':
+            record['improvedPreciseShotGrant'] = {'ignoresCoverLessThanTotal': True,
+                                                  'ignoresConcealmentLessThanTotal': True,
+                                                  'strikesChosenGrappledOpponent': True}
+        if key == 'manyshot':
+            record['manyshotGrant'] = {'action': 'standard', 'maximumArrows': 4,
+                                       'basePenalty': -4, 'penaltyPerArrowAfterSecond': -2,
+                                       'maximumRangeFt': 30}
+        if key == 'rapid-shot':
+            record['rapidShotGrant'] = {'extraAttacks': 1, 'attackPenaltyPerRoll': -2,
+                                        'action': 'full-round'}
+        if key == 'shot-on-the-run':
+            record['shotOnTheRunGrant'] = {'moveBeforeAndAfter': True}
+        if key == 'deflect-arrows':
+            record['deflectArrowsGrant'] = {'deflectsPerRound': 1, 'requiresFreeHand': True,
+                                            'requiresAwareNotFlatFooted': True,
+                                            'massiveCannotBeDeflected': True,
+                                            'spellEffectsCannotBeDeflected': True}
+        if key == 'snatch-arrows':
+            record['snatchArrowsGrant'] = {'catchesInsteadOfDeflecting': True,
+                                           'thrownMayBeReturnedImmediately': True,
+                                           'requiresFreeHand': True}
+        if key == 'quick-draw':
+            record['quickDrawGrant'] = {'drawAction': 'free', 'hiddenDrawAction': 'move',
+                                        'fullRateThrowing': True}
+        if key == 'mounted-combat':
+            record['rideNegationGrant'] = {'perRound': 1, 'action': 'reaction',
+                                           'negatesWhenRideExceedsAttack': True}
+        if key == 'mounted-archery':
+            record['mountedArcheryGrant'] = {'rangedPenaltyHalved': True}
+        if key == 'ride-by-attack':
+            record['rideByGrant'] = {'continuesTheChargeLine': True,
+                                     'maximumTotalMultiplier': 2,
+                                     'noAoOFromAttackedOpponent': True}
+        if key == 'spirited-charge':
+            record['spiritedChargeGrant'] = {'meleeDamageMultiplier': 2,
+                                             'lanceDamageMultiplier': 3}
+        if key == 'trample':
+            record['trampleGrant'] = {'targetMayNotAvoid': True,
+                                      'mountHoofAttackOnKnockdown': True,
+                                      'proneAttackBonus': 4}
+        if key == 'power-attack':
+            record['powerAttackGrant'] = {'maximumTradeFromBab': True,
+                                          'twoHandedDamageMultiplier': 2,
+                                          'lightWeaponDamageBonus': 0,
+                                          'unarmedAndNaturalGetBonus': True,
+                                          'lastsUntilNextTurn': True}
+        if key == 'combat-expertise':
+            record['combatExpertiseGrant'] = {'maximumTrade': 5, 'maximumTradeFromBab': True,
+                                              'acBonusType': 'dodge',
+                                              'lastsUntilNextAction': True}
+        if key in ('cleave', 'great-cleave'):
+            record['cleaveGrant'] = {'extraMeleeAttackOnDrop': True,
+                                     'sameWeaponSameBonus': True,
+                                     'noFiveFootStepBefore': True,
+                                     'usesPerRound': 1 if key == 'cleave' else None}
+        if key == 'whirlwind-attack':
+            record['whirlwindGrant'] = {'action': 'full-round',
+                                        'oneAttackPerOpponentInReach': True,
+                                        'atFullBaseAttackBonus': True,
+                                        'forfeitsBonusAttacks': True}
+        if key == 'spring-attack':
+            record['springAttackGrant'] = {'moveAttackMove': True, 'totalWithinSpeed': True,
+                                           'minimumFiveFeetEachSide': True,
+                                           'noAoOFromAttackedDefender': True,
+                                           'heavyArmorBlocks': True}
+        if key == 'mobility':
+            record['mobilityGrant'] = {'dodgeAcVsMovementAoOs': 4,
+                                       'stacksWithOtherDodgeBonuses': True,
+                                       'lostWhenDexterityDenied': True}
+        if key == 'weapon-finesse':
+            record['weaponFinesseGrant'] = {'abilityId': 'dex',
+                                            'namedWeaponIds': ['weapon:rapier', 'weapon:whip',
+                                                               'weapon:chain-spiked'],
+                                            'madeForWielderSize': True,
+                                            'naturalWeaponsConsideredLight': True,
+                                            'shieldAcpStillApplies': True}
         if key == 'rapid-reload':
             record['reloadByWeaponId'] = {'weapon:crossbow-' + kind: dict(action=action, provokes=True)
                                           for kind, action in (('hand', 'free'), ('light', 'free'), ('heavy', 'move'))}
@@ -317,6 +421,35 @@ def check_feat_selection(feats, feat_id, snapshot, *, choices=None, monk_bonus_s
     if not selection['repeatable'] or selection['distinctChoice']:
         existing = owns(feat_id, choice_key if selection['distinctChoice'] else None, choice_value) if owns else None
         check(None if existing is None else not existing, 'Feat already possessed for this selection')
+    grant = feat.get('weaponProficiencyGrant')
+    if grant:
+        # Redundancy gate: a proficiency feat is ineligible when the character
+        # already holds what it grants (race/class grants and owned proficiency
+        # feats). Unknown proficiency facts stay review, never silently pass.
+        proficiencies = snapshot.get('weaponProficiencies')
+        per_weapon, category_granted = set(), False
+        for pick in owned or ():
+            pick_grant = feats.get(pick['featId'], {}).get('weaponProficiencyGrant')
+            if not pick_grant:
+                continue
+            if feats[pick['featId']].get('selection', {}).get('choiceKey') is None:
+                category_granted = True
+            elif pick.get('choices', {}).get('weaponId'):
+                per_weapon.add(pick['choices']['weaponId'])
+        if selection['choiceKey'] is None:
+            # The prose grants the whole category: redundant only when every
+            # weapon of that category is already held, not when one matches.
+            needed = (snapshot.get('weaponCatalogByCategory') or {}).get(grant['category'])
+            held = None if proficiencies is None else set(proficiencies) | per_weapon
+            known = category_granted or (bool(needed) and held is not None)
+            check(None if not known else not (category_granted or needed <= held),
+                  'You are already proficient with all ' + grant['category'] + ' weapons')
+        else:
+            known = proficiencies is not None or bool(per_weapon)
+            held = set(proficiencies or ()) | per_weapon
+            redundant = None if not known or not choice_value else choice_value not in held
+            check(redundant, 'You are already proficient with ' +
+                  (str(choice_value).split(':')[-1] if choice_value else 'the chosen weapon'))
     if selection['choiceNeedsReview']:
         verified = (snapshot.get('naturalAttackIds') if feat_id == 'improved-natural-attack' else
                     snapshot.get('eligibleChoiceIdsByFeat', {}).get(feat_id))

@@ -248,7 +248,7 @@ class MagicItemUseTest(unittest.TestCase):
         self.assertEqual(control['nonArcanePickupDamage']['dice'], '5d6')
         self.assertEqual(control['maintenanceAfterControl'], {'unit': 'round', 'amount': 2})
         self.assertNotIn('itemGrants', item)
-        self.assertEqual(item['resolution'], 'reference-only')
+        self.assertEqual(item['resolution'], 'supported-workflow')
 
     def test_eyes_of_the_eagle_pair_and_tooltip(self):
         from tools.item_custody import inventory_for

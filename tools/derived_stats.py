@@ -30,6 +30,7 @@ from .spell_focus import focus_grants as focus_grants_for_sheet, school_choices
 from .weapon_focus import GRAPPLE, RAY, known_spell_entries, weapon_focus_choices, weapon_focus_grants
 from .familiar_spell import familiar_spell_choices, familiar_spell_grants
 from .equipment_slots import allocate_slots, fighting_feats, grip_adjustment, two_weapon_routine
+from .attack_trades import finesse_applies
 from .damage_types import equipment_attack_damage
 from .locked_gauntlet import ITEM_ID as LOCKED_GAUNTLET_ID, project_gauntlets
 from .natural_weapons import (attach_sheet_numbers, form_pounce_roster, form_roster, owned_types,
@@ -75,6 +76,24 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             natural_form_source_attack_feats=None, aerial_context=None,
                             bonus_languages=(), literacy_purchased=False, raging=False, bardic_song=None,
                             defensive_stance=False, max_hp=None, temporary_hp=0)
+
+
+def wearer_gate_matches(core, history, gate, race_id):
+    """Wearer gates on itemGrants: the belt's numbers need a non-dwarf wearer
+    and the robe's an arcane tradition. The race gate reads the sheet's race;
+    the tradition gate reads the spellcasting kinds of the wearer's classes
+    (progression classes carry spellcasting.kind). An absent gate always
+    matches."""
+    if not gate:
+        return True
+    if 'notRaceId' in gate and race_id == gate['notRaceId']:
+        return False
+    if 'casterTradition' in gate:
+        classes = {entry['id']: entry for entry in core['progression']['classes']}
+        if not any((classes.get(class_id) or {}).get('spellcasting', {}).get('kind') == gate['casterTradition']
+                   for class_id in (history.get('classLevels') or {})):
+            return False
+    return True
 
 
 def sheet_inputs(**kwargs):
@@ -163,6 +182,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 if grant['scope'] not in ('worn', 'possessed'):
                     continue
                 if any(entry.get(key) != value for key, value in grant.get('requiresAssignment', {}).items()):
+                    continue
+                if not wearer_gate_matches(core, history, grant.get('wearerGate'), race_id):
                     continue
                 effects.append((grant['modifier'], {'itemInstanceId': instance_id}))
     else:
@@ -268,6 +289,13 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     skill_feat_ids = {key for key, entries in core['effects']['featEffectsByFeatId'].items()
                       if any(row.get('statId', '').startswith('skill:') for row in entries)}
     effects.extend(feat_effects(core, feat_choices, skill_feat_ids | {'skill-focus', 'toughness', 'extra-turning'}))
+    # Item-granted feats (the dark blue rhomboid's Alertness) ride the same
+    # feat-effect catalog rows a chosen feat would, with no choices to gate
+    # them; the sheet also lists the ids so the caller sees the grant.
+    granted_feat_ids = {effect['featId'] for effect, _, _ in typed_effects(effects, 'feat-grant')}
+    if granted_feat_ids:
+        effects.extend(feat_effects(core, [dict(featId=key, choices={}) for key in sorted(granted_feat_ids)],
+                                    granted_feat_ids))
     # Level-only class-ability numbers land before ability computation so boosts
     # (dragon-disciple Strength/Constitution/Intelligence) raise the derived scores.
     # An active rage's untyped ability bonuses ride the same path.
@@ -350,6 +378,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     load_rules = core['inventory']['encumbranceByBand']
     caps = []
     armor_check = 0
+    shield_check_penalty = 0
     nonproficient_check = 0
     armor_proficiencies = set()
     shield_proficient = tower_proficient = False
@@ -466,6 +495,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         if item['maxDexBonus'] is not None:
             caps.append(item['maxDexBonus'])
         armor_check += armor_penalty
+        if item['kind'] == 'shield':
+            shield_check_penalty = shield_check_penalty + armor_penalty
         band = item.get('effectiveArmorBand', item['category'].lower().split()[0])
         reduced = item['speedByBaseFt'].get(str(base_speed))
         if reduced is not None and ('armor', band) not in dwarf_style:
@@ -543,6 +574,62 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                        for effect, _, _ in typed_effects(effects, 'climb-movement')), default=0)
     levitate_speed = max(((effect.get('feetPerRound') or 0)
                           for effect, _, _ in typed_effects(effects, 'levitation')), default=0)
+    # Vocabulary ops with no sheet number surface as itemGrantFacts the
+    # caller reads: sustenance, regeneration (multiple sources would not
+    # stack — the fastest applies and the scope flags AND together), the
+    # caster-level bonus, spell absorption with its burn-out clock,
+    # immunities with the web-movement exception, granted languages, and
+    # granted traits. The numberless rows are facts by design: the sheet
+    # never re-derives per-item adjudications.
+    item_grant_facts = {}
+    sustenance = {}
+    for effect, _, _ in typed_effects(effects, 'sustenance'):
+        if effect.get('noFoodOrWater'):
+            sustenance['noFoodOrWater'] = True
+        if effect.get('noAir'):
+            sustenance['noAir'] = True
+    if sustenance:
+        item_grant_facts['sustenance'] = sustenance
+    regen_rows = [effect for effect, _, _ in typed_effects(effects, 'regeneration')
+                  if effect.get('hitPointsPerHour')]
+    if regen_rows:
+        best = max(regen_rows, key=lambda row: row['hitPointsPerHour'])
+        item_grant_facts['hitPointRegeneration'] = dict(
+            hitPointsPerHour=best['hitPointsPerHour'],
+            onlyDamageTakenWhileUsed=all(row.get('onlyDamageTakenWhileUsed') for row in regen_rows),
+            sources=sorted(row.get('id', '?') for row in regen_rows))
+    if granted_feat_ids:
+        item_grant_facts['grantedFeatIds'] = sorted(granted_feat_ids)
+    caster_level_bonus = max((amount for _, _, amount in typed_effects(effects, 'caster-level-bonus')
+                              if amount is not None), default=0)
+    if caster_level_bonus:
+        item_grant_facts['casterLevelBonus'] = caster_level_bonus
+    absorption_rows = [dict(maxSpellLevel=row['maxSpellLevel'],
+                            burnOutAfterSpellLevels=row.get('burnOutAfterSpellLevels'),
+                            requiresReadiedAction=row.get('requiresReadiedAction', False),
+                            cannotEmpower=row.get('cannotEmpower', False),
+                            like=row.get('like'), source=row.get('id'))
+                       for row, _, _ in typed_effects(effects, 'spell-absorption')]
+    if absorption_rows:
+        item_grant_facts['spellAbsorption'] = absorption_rows
+    immunity_tags, webs_multiple = set(), None
+    for row, _, _ in typed_effects(effects, 'immunity'):
+        immunity_tags.update(row.get('tags', ()))
+        if row.get('moveThroughWebsSpeedMultiple') is not None:
+            webs_multiple = (row['moveThroughWebsSpeedMultiple'] if webs_multiple is None
+                             else min(webs_multiple, row['moveThroughWebsSpeedMultiple']))
+    if immunity_tags:
+        item_grant_facts['immunities'] = sorted(immunity_tags)
+        if webs_multiple is not None:
+            item_grant_facts['webMovement'] = dict(speedMultiple=webs_multiple)
+    language_rows = [dict(languageId=row['languageId'], literacy=row.get('literacy', False))
+                     for row, _, _ in typed_effects(effects, 'language-grant')]
+    if language_rows:
+        item_grant_facts['grantedLanguages'] = language_rows
+    trait_rows = [dict(traitId=row['traitId'], racialTrait=row.get('racialTrait'))
+                  for row, _, _ in typed_effects(effects, 'trait-grant')]
+    if trait_rows:
+        item_grant_facts['grantedTraits'] = trait_rows
     class_situational_rows = situational_rows(core, history, race_id=race_id) + familiar_rows
     natural = (race['naturalArmor'] or {}).get('bonus', 0) + bonus_total('natural-armor', effects)
     effects.append((dict(id='natural-armor-subtotal', operation='modifier', statId='ac', amount=natural,
@@ -664,9 +751,16 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                              if effect.get('id') in ('magic-enhancement:attack', 'magic-enhancement:weapon-damage')
                              else effect, needs)
                             for effect, needs in weapon_effects]
+            # Weapon Finesse: with a light weapon, rapier, whip, or spiked chain
+            # made for the wielder's size, Dexterity replaces Strength on the
+            # attack roll, and a carried shield's armor check penalty applies.
+            finesse = (not ranged and 'weapon-finesse' in feat_ids
+                       and finesse_applies(core, item, current, profile['sizeId']))
             parts = dict(baseAttack=combat['bab'] + racial.get('babBonus', 0) + epic.get('attackBonus', 0),
-                         ability=ability_mod['dex' if ranged else 'str'], sizeFit=line['sizeAttackPenalty'],
+                         ability=ability_mod['dex' if ranged or finesse else 'str'], sizeFit=line['sizeAttackPenalty'],
                          proficiency=line['nonproficiencyPenalty'], effects=bonus_total('attack', weapon_effects, attack_facts))
+            if finesse and shield_check_penalty:
+                parts['finesseShield'] = shield_check_penalty
             line['weaponDamageModifier'] = bonus_total('weapon-damage', weapon_effects, attack_facts)
             physical_state = physical_item_state(entry)
             line.update(weapon_ability_damage(weapon_rules, base_weapon_id, line, ability_mod['str'], ranged=ranged,
@@ -1071,7 +1165,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                           bonus_languages=bonus_languages,
                                           literacy_purchased=literacy_purchased),
                 toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
-                senses=senses, situationalBonuses=class_situational_rows,
+                senses=senses, situationalBonuses=class_situational_rows, itemGrantFacts=item_grant_facts,
                 landSpeedFt=speed, speedsById=speeds, aerialModesById=aerial_modes, armorCheckPenalty=check_penalty,
                 abilityChecks={stat: ability_mod[stat] + bonus_total('ability-check', effects) + (nonproficient_check if stat in ('str', 'dex') else 0)
                                for stat, value in ability_mod.items()},

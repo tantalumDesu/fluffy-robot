@@ -155,8 +155,15 @@ def grant_item(core, ledger, item_id, location, *, owner_id=None, apparent_name=
     state, key = add_item(core, updated['inventory'], item_id, location, owner_id=owner_id)
     updated['inventory'] = state
     if item_id in _cursed_item_ids(core) or apparent_name is not None:
-        updated['inventory'] = set_loot_appearance(
-            updated['inventory'], key, apparent_name or 'Unidentified item')
+        masquerade = (core['inventory']['itemsById'].get(item_id, {})
+                      .get('curseProfile', {}).get('masqueradeAs'))
+        if apparent_name is not None:
+            presented = apparent_name
+        elif isinstance(masquerade, str) and masquerade.strip():
+            presented = masquerade.strip()
+        else:
+            presented = 'Unidentified item'
+        updated['inventory'] = set_loot_appearance(updated['inventory'], key, presented)
     return updated, key
 
 

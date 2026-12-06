@@ -9,25 +9,123 @@ This queue is ordered by expected value to routine play and implementation. **Op
 choice that can be made now; **optional** has a working fallback; **deferred** was explicitly pinned
 for later and is not a request to revisit it now. The queue separates policy choices from
 per-character or per-encounter facts, and does not treat unimplemented automation as a rules
-conflict. Previously settled rulings are recorded below rather than re-asked. Refreshed 2026-12-03
-after the base-class ability sweep and the bonus-spell migration: the milestone choice stands with
-sharper candidates, and the four pinned deferrals are unchanged.
+conflict. Previously settled rulings are recorded below rather than re-asked. Refreshed 2026-12-05
+after the item-system campaign (ITEM-SYSTEM-AUDIT): the form/template milestone, spell and feat
+families, and item activation/discovery are delivered; the open prioritization now names the
+reference-only item remainder's grouped needs, and the four pinned deferrals are unchanged.
+Refreshed again 2026-12-06 after the vocabulary batch and the machines that closed the item
+tail: the generic grant vocabularies, the prayer-bead, flight/glamer, and mount-slot slices,
+the spell-storing machine, the scabbard's cross-item blade relation, the crystal-ball scrying
+machine, and all four elemental-command rings landed, dropping the tail to 92 entries
+(wondrous 79, artifacts 13). The five-stage all-machines integration pass
+([INTEGRATION-PASS.md](INTEGRATION-PASS.md)) then executed and landed, composing every
+delivered machine on one ledger, clock, effects pipeline, receipt space, and equipment truth.
+The reference-only reduction resumed with the elemental commanding vessels (bowl, brazier,
+censer, stone — the vessel machine on the summon machinery's registry) and its consumable
+slice (the five dusts, the salve of slipperiness, and the stone salve on the owner's
+item-as-unit ruling; the robe of bones on the registered undead registry; the chime of
+interruption's strike machine), then its instrument slice (sixteen sounded and played items
+on the command-word machine's pools), then its storage-and-scrying slice (the glove of
+storing on the container machinery, the blessed book on the spellbook machinery, and the
+spoon, medallion, helm, and mirror on the pooled activations), then its oddball slice (the
+talisman of the sphere's flag flip; the chaos diamond, gauntlet, gloves, hand, helm, orb,
+iron bands, rope, and scarab on the pooled activations with the rolling window generalized
+to any day count; the shackles, phylacteries, periapt, and titans on profile and passive
+records; the bracelet and deck machines), then its wearable slice (the monk's belt and
+druid's vestment passives, the archery bracers, the darkskull emanation, the hand of glory
+and ring-gate profiles, the three eyes' gazes, the etherealness toggle, the lyre's songs,
+and the mask's strike), then its big-machine slice (the iron flask's capture and freeing
+transactions, the cube of force's renewed charge pool and face screens, the mirror of life
+trapping's fifteen cells, and the stamps — robe of stars, helm of brilliance, mirror of
+opposition, cubic gate, frost cube, the well of many worlds, the apparatus of the crab),
+dropping the tail to 16 entries (three wondrous recorded stays and the thirteen artifacts).
+The artifacts phase then began under the owner's ruling — type where machinery exists, build
+new machines where needed, another integration pass afterwards if needs be — with its first
+slice typing six artifacts — discovering that tools/artifact_machines.py (the 2026-12-05
+artifact append) already owns the deck's announced-draw economy, the staff of the magi's
+charge economy and retributive strike, the hammer's full effect and thunderclap, the book's
+one-way paging, the talismans' flaming crack and touch outcomes, and the orbs' keyed powers,
+so the three duplicate machines built in the slice were removed and the item layer carries
+machine pointers instead (the saint's mace, the Shadowstaff, and the shield of the sun have
+no engine machine and ride the item-layer pooled powers and passive records). The integration
+pass then closed the gap the first slice left: the artifact family has no command-word
+activation policy (the family's own workflow is tools/artifact_machines.py), so the mace's
+and the Shadowstaff's item-layer powers were unreachable — project_searing_light and
+use_shadowstaff_power were added to the artifact machines (the four powers on honest daily
+ledgers, the nightshade monthly on the campaign's 30-day months) and the item layer carries
+machine pointers. The second
+slice typed the remaining seven: the staff, the hammer, and the three talismans ride the
+existing artifact machines, and the philosopher's stone (break open, the 24-hour potency
+window, the two transmutations, the oil of life) and the Moaning Diamond (three-per-day
+stone shape, the single elder-earth-elemental summon slot with its 24-hour refractory) got
+new machines — leaving the reference-only tail at exactly three wondrous recorded stays.
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
-   to develop. The recent audits sharpen what each candidate would unblock: (a) form/template
-   machinery clears the polymorph cluster judged ambiguous for sheet effects (righteous might, iron
-   body, transformation, alter self), lycanthropy/undead templates, monk perfect self's type shift,
-   and druid elemental wild shape — with magic fang waiting one step behind on natural-weapon sheet
-   numbers; (b) a named, frequently used spell or feat family clears one of the remaining ambiguous
-   clusters — expenditure-driven one-shots (true strike, guidance), dice-based ability damage and
-   curses, or spell-level selection immunities (spell immunity, globe of invulnerability); or (c)
-   item activation, crafting/creation jobs, discovery, and later item-source additions, where the
-   known gap is now concrete: command-word activation has no timing entry in
-   `inventory.magicAccessoryTables.activationTimingByMethodId` (spell-trigger, spell-completion and
-   consumable are timed), and rage's typed restrictions already reference command-word. These are
-   candidates, not a request to implement all at once. Existing source-backed mechanics and
-   deliberate manual boundaries remain in place. [Work options](#what-to-tackle-next) ·
-   [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
+   to develop. Delivered since the last refresh: the form/template machinery and its remainder
+   (polymorph cluster, monk perfect self, druid elemental wild shape, magic fang's sheet numbers);
+   the item-activation and discovery chain (command-word and use-activated timing, the identification
+   chain, the campaign clock); the item-system campaign — rings, rods, wondrous powers, summon
+   machines (figurines, stone horses, bags of tricks), containers, consumables, uniques, the
+   specific cursed items, the intelligent-item rules, all fifteen artifacts, and the artifact
+   machines; the 2026-12-06 machines — the prayer beads, the flight and glamer powers, the
+   mount-slot relation, the spell-storing store/expend machine, the scabbard's cross-item
+   blade relation, the crystal-ball scrying machine, and the four elemental-command rings
+   closing the rings family; the five-stage all-machines integration pass (stages 1–5
+   landed 2026-12-06); and the reduction's first four slices — the elemental commanding
+   vessels, the consumable slice (the powders and salves on the item-as-unit ruling,
+   the robe of bones on the registered undead registry, the chime of interruption), the
+   instrument slice (the horns, pipes, drums, harp, gems, eversmoking bottle, and
+   robe of scintillating colors on the command-word machine's pools), and the
+   storage-and-scrying slice (glove of storing, blessed book, sustaining spoon, medallion
+   of thoughts, helm of telepathy, mirror of mental prowess), and the oddball slice (the
+   talisman of the sphere flip, the chaos diamond, gauntlet of rust, gloves of arrow
+   snaring, hand of the mage, helm of underwater action, orb of storms, iron bands,
+   rope of entanglement, scarab golembane, phylacteries, periapt, titans, shackles,
+   bracelet of friends, deck of illusions), and the wearable slice (the monk's belt, the
+   archery bracers, the darkskull, the druid's vestment, the hand of glory, the ring gates,
+   the eyes of charming/doom/petrification, the cloak of etherealness, the lyre of building,
+   the mask of the skull), and the big-machine slice (the iron flask, the cube of force, the
+   mirror of life trapping, the robe of stars, the helm of brilliance, the mirror of
+   opposition, the cubic gate, the cube of frost resistance, the well of many worlds, the
+   apparatus of the crab), and the artifacts' first slice (the book of infinite spells, the
+   deck of many things, the orbs of dragonkind, the saint's mace, the Shadowstaff, the shield
+   of the sun), and the second slice (the staff of the magi, the hammer of thunderbolts, the
+   three talismans, the philosopher's stone, the Moaning Diamond). The
+   remaining reference-only item tail is exactly the three wondrous recorded stays (the
+   flagged 6-ft-by-9-ft carpet row, universal solvent, the unguent of timelessness) — every
+   item family's recorded design need is now typed through the 2026-12-06. The feat tail
+   began the same day under the owner's rulings (creation feats first, new machines where
+   needed, machine-consumed flips carry pointers): the eight item-creation feats type on
+   the crafting-job machinery and the new item-creation jobs (tools/item_creation_jobs.py),
+   whose potion/scroll/wand quotes follow the feats' verbatim formulas and whose rod/staff/
+   ring/wondrous quotes join the accessory and wondrous tables' own rows (484 priced items);
+   the audit's feat count now tracks automation=='reference'. The second feat slice flipped the
+twenty-four machine-consumed feats (metamagic ×10, weapon/armor/shield proficiencies ×8,
+improved-critical, rapid-reload, spell-mastery, familiar-spell, improved-spell-capacity,
+spell-knowledge) to machine pointers via tools/feat_machines.py — simple-weapon-proficiency
+now carries the grant stamp its prose states — leaving the sheet-facing families for their
+slices. The third feat slice landed the opposed maneuver machines
+(tools/combat_maneuvers.py): bull rush, disarm, feint, grapple, overrun, sunder, and trip
+resolve from caller-rolled d20s over confirmed facts, consuming the eight Improved feats'
+maneuverGrant and unarmedStrikeGrant stamps). The ranged, mounted, and attack-trade slices landed the ranged plan machines
+(tools/ranged_attacks.py), the mounted encounter machines, and the declared-trade machines
+(tools/attack_trades.py) alongside the existing two-weapon and shield-bash machinery. The
+final slice rode feat_oddballs' table machines (track and leadership parse their tables
+from the feats' own prose) plus in-place extensions and three pointers onto machinery that
+already consumed them — the transcription is complete and the tail reads 0 of 127. The
+feat bugcheck sweep now follows:
+re-probe every typed feat machine end to end (selection gates, grants, stamps, sheet
+consumption, stacking and redundancy), rather than trusting each slice's own tests.
+   machines, the rings family included), tracked with canon text in
+   [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —
+   what stays reference-only does so on deliberate recorded reasons (the flagged 6-ft-by-9-ft
+   carpet — a known mistake for this edition, per the owner's ruling — the
+   caller-gated bracers, the flask and unguent consumption questions, the petrification
+   gaze, and the artifacts' deliberate profiles). Every spell is typed (611 of 611); feat
+   all 127 feats are typed (candidate (b) is exhausted for feats); the bugcheck sweep found no engine defects — pick a frequently used
+   family, not by raw missing counts. These are candidates, not a request to implement all at
+   once. Existing source-backed mechanics and deliberate manual boundaries remain in place.
+   [Work options](#what-to-tackle-next) · [Item boundaries](#assurance-what-is-deliberately-not-implemented) ·
    [Later sources](pending-rules.md#later-source-additions-intelligent-cursed-artifact-and-epic-magic-items).
 
 2. **Alternate Paladin mount progression and balance — deferred.** Any mount-flagged creature is a
@@ -52,6 +150,21 @@ sharper candidates, and the four pinned deferrals are unchanged.
    bespoke for the individual creature; same size alone does not establish fit. Broader harness,
    draft-barding and body-plan classification is pinned for later, not an invitation to assume
    interchangeability. [Details](#open-creature-and-mounted-action-work).
+
+6. ~~**Mount footwear equipment relation**~~ — **resolved 2026-12-06: a general mount-slot
+   relation.** The ruling went past footwear: the slot catalog gains mount/vehicle slots
+   (`hooves`, `barding`, `saddle`, `bridle`, `harness`, `yoke`, `vehicle`), each claimable only
+   by an actor recorded as a mount in the ledger (the saddlebags precedent generalized). The
+   corpus tack stamps onto it (saddles and saddlebags on `saddle`, the bit & bridle on
+   `bridle`, the yoke on `yoke`, the pulled vehicles on `vehicle`); the `hooves` and `barding`
+   slots exist for the magic footwear and future barding composition. The horseshoes of speed
+   (+30 ft enhancement to the mount's base land speed) and horseshoes of a zephyr (no-touch
+   travel ~4 inches above a roughly horizontal surface, no tracks) type on `hooves` with
+   caller-applied world statistics (mounts are world state). The 2026-12-06 flight/glamer
+   typings (wings of flying, hat of disguise) rode the established at-will precedent and
+   needed no such relation. The same day, the audit question of a +8 bonus on ability checks
+   closed: no such row exists in the source corpus, so the sheet's generic `ability-check` op
+   stays generic with no source row to pin.
 
 ### Flight source detail and resolved interactions
 
@@ -242,11 +355,13 @@ The following are implementation suggestions, not additional decisions.
 | **Medium — transformations**          | Regular claw routines and the two extra claws on a confirmed pounce now share a weapon type. The standalone catalogue still does not apply templates or automate full form changes.                             | Integrate lycanthropy and undead separately; see [template design](template-design.md).                                                                                      |
 | **Medium — targeted effect coverage** | Many spells and feats lack entries in the checked effect catalogs. That does not mean every one needs automation: targeting, forced behavior, and other non-sheet effects may deliberately stay with the table. | Pick a frequently used spell or feat family and compare the source to its sheet and encounter behavior before adding effects. Do not prioritize by raw missing counts alone. |
 
-**Prior focus: connect timing, activation and discovery.** Passive rings and immediate spell items
-are already wired. Wondrous rows link to definitions and prose, and specific cursed items can be
-granted as masked loot. Prioritize source-backed trigger and timing gaps over treating a catalogue
-entry as an automatic grant. The concrete known gap is command-word activation timing. See
-[activation design](magic-item-activation-design.md) and
+**Prior focus: the reference-only item tail, by grouped need.** Timing, activation and discovery
+are connected: command-word and use-activated items are timed, the identification chain runs, the
+campaign clock owns durations, and the summon/container/cursed/artifact machines run their
+transactions. The remaining work is the 155-entry tail in [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md)
+— each entry carries its canon text and a per-family stay note; group them by the machinery they
+need (the list in decision 1) rather than treating a catalogue entry as an automatic grant. See
+[ITEM-SYSTEM-AUDIT](ITEM-SYSTEM-AUDIT.md) and
 [DM loot integration](integration-guide.md#dm-loot-and-concealed-item-identities).
 
 **~~Pinned by the user (2026-12-03): audit the item system before extending the magical items list
@@ -387,8 +502,10 @@ exception or policy change requires a new decision.
   bodies against source blocks. It checks race traits, class abilities, and special-ability
   paragraphs against their source files. It does not verify every numeric rule or parser against
   every source.
-- **Typed effects are partial.** The structural audit counts 532 of 611 spells and 92 of 127 feats
-  without typed effects (35 feats carry typed effects). Recently wired common buffs: divine power
+- **Typed spell effects are complete; feat effects are partial.** The structural audit counts 0 of
+  611 spells without typed effects (the registry is fully covered; the shadow-family "See text"
+  rows and the two wish rows stay adjudicate-only by design) and 85 of 127 feats without typed
+  effects (42 feats carry typed effects). Recently wired common buffs: divine power
   (+6 enhancement Str and uncapped 1 temp HP/CL; its "BAB equals character level" and
   turn-undead-as-cleric-2× remain reference-only), expeditious retreat and longstrider (land-speed
   enhancement), jump (caster-level-stepped Jump bonus), prayer (luck bonuses to allies, −1 to foes,
@@ -463,6 +580,79 @@ exception or policy change requires a new decision.
   deployment. The whole composition — grants, identification and sharing, the delayed augury, an
   encounter on the clock, the economy, crafting on granted days, a timed power, and the boundary —
   is pinned end to end by `tools/test_session_scenario.py`.
+- **Item system:** The typed-family recipe has consumed the named-item sources: rings (28 of 35),
+  rods (18 of 18 — the families closed with the 2026-12-06 remainder batch), wondrous powers,
+  the summon family (figurines, stone horses, bags of tricks —
+  the marble elephant alone stays reference for its monthly window), the container family
+  (bags of holding, haversack, portable hole, efficient quiver with the bag/hole rupture pair),
+  consumables, uniques, the specific cursed items (30 curseProfiles, trap transactions, the
+  sphere's control machine, masquerade-aware loot), the intelligent-item rules (generation tables,
+  ego, misalignment, dominance, consequences), all fifteen artifacts, and the artifact machines
+  (deck, staff, hammer, book, talismans, orbs). The 2026-12-06 flight/glamer typings brought
+  The resolved mount-slot relation (2026-12-06: `hooves`/`barding`/`saddle`/`bridle`/
+  `harness`/`yoke`/`vehicle` slots, recorded-mount wearers only) brought the horseshoes pair
+  in (footwear on `hooves`, caller-applied world statistics); the flight/glamer typings
+  brought wings of flying (at-will fly at the CL 10th duration cap, 10 minutes) and the hat
+  of disguise (at-will disguise self at the CL 1st cap) — the flight-item slice resolved to
+  those, and the 6-ft-by-9-ft carpet is flagged broken (2026-12-06: a known mistake for
+  this edition).
+  The 2026-12-06 prayer-beads slice typed the
+  three strands (bead inventories, the activation machine, the reveal gate, per-bead daily
+  windows, the once-ever summons bead) riding typed spells end to end; the resolved month
+  convention (2026-12-06:
+  30 fixed days, `day//30`) brought the marble elephant in — fourteen summon machines now
+  type. The 2026-12-06 vocabulary batch added the
+  generic grant vocabulary (sustenance, regeneration, feat grants, caster-level bonuses, spell
+  absorption with the burn-out clock, immunity with the web-movement exception, language grants,
+  trait grants, wearer-race/tradition gates) and typed seven more ioun stones, the cloak of
+  arachnida, the belt of dwarvenkind, the robe of the archmagi, and the five golem manuals.
+  The 2026-12-06 ring/rod remainder batch closed both families: sixteen more rings on the
+  family baseline (payload grants for the counterspell store, evasion, auto-feather-fall,
+  force shield, pair shield-other, regeneration, sustenance, and wizardry slot doubling;
+  command rows for djinni calling, the ram's charged blow and door mode, the six
+  shooting-stars powers, three wishes on the uses-ever limiter, and x-ray vision), and the
+  last eleven rods with prose-stated actions riding verbatim while physical manipulations
+  (touches, button pushes, the pointed ray) default to a move action per the ruling; charged
+  pools (the flame rod's daily-renewed 10, cancellation's one brittle use) and consumables
+  (three wishes' rubies, rulership's 500-minute pool) deplete item state. The
+  spell-storing family types on the new shared store/expend machine (`tools/spell_storing.py`
+  — the three rings at 3/5/10 spell levels and the vibrant purple prism: storing records a
+  spell at the minimum level needed to cast it within capacity (metamagic at its modified
+  level), the storing cast or scroll is spent caller-side, and casting out applies the typed
+  effects at that level with no components, no XP, and no arcane spell failure, expends the
+  stored spell, and rides the stored spell's casting time with a minimum of 1 standard
+  action; longer casting times confirm caller-side). The four elemental-command
+  compositions stay reference on their recorded needs. The scabbard of keen edges' cross-item
+  blade relation landed the same day (`tools/blade_relations.py`): the scabbard holds one
+  bladed weapon (gated on the weapon's typed piercing/slashing damage ids, exotic "similar"
+  shapes caller-confirmed) and its 3/day command cast applies the typed keen-edge spell at
+  the scabbard's CL 5th with the blade's item instance pinned as the effect's itemInstanceId
+  — the sheet doubles that weapon's threat range while the instance is live, never past
+  doubled, only piercing or slashing; the entry carries no after-draw clause, so the spell's
+  own duration governs. The five crystal balls type on the scrying sensor machine
+  (`tools/crystal_ball.py`): the device rule rides the typed scrying spell's sensor payload
+  at the ball's CL 10th — the 1-hour casting is a caller-timed ritual, the target's Will
+  save (DC 16) carries the typed knowledge/connection/other-plane modifiers with the caller
+  resolving it (targets are world state), a successful save locks the scryer out for 24
+  hours, a failed save puts a one-per-target sensor on the target for 10 minutes, and the
+  variant powers (see invisibility; detect thoughts DC 13; telepathy with its once-per-day
+  suggestion DC 14; true seeing) work through the ball on the target viewed while a sensor
+  is live, resolving caller-side as recorded payloads. The four elemental-command rings
+  type on the activation machine (`tools/elemental_command.py`): the masquerade ("appears
+  to be a ring of feather falling / meld into stone / major ring of energy resistance
+  (fire) / water walking") gates everything until the confirmed special condition, the
+  air ring's per-wearer reactivation rule applies to all four, the common properties (the
+  5-ft elemental exclusion with the charm trade-off, the planar attacker −1/+2/+4 and DR
+  bypass, the conversation attitudes, the −2 opposite-element save penalty) are profile
+  payload, the 22 per-element powers cast their typed spells at CL 15th on
+  unlimited/daily/rolling-week cadences (wearer-targeted powers land on the sheet —
+  stoneskin, feather fall, resist energy pinned to electricity, air walk, meld into
+  stone), the fire ring's resist energy rides the item equivalence as an activation-gated
+  grant, and the charm trade-off costs the absolute protection permanently on a failed
+  save.
+  92 entries stay reference-only with recorded
+  reasons; `inventory.intelligentItemRules` and `inventory.artifactsById` are new top-level
+  inventory keys. INTELLIGENT & ARTIFACTS.txt is owner-supplied and untracked by instruction.
 - **Feat and equipment projection:** Epic feats carry a source-linked character level 21 gate. The
   sheet projects confirmed selections for weapon and school feats, repeatable grants, equipment
   slots, and two-weapon routines. It does not execute attacks, spend uses, or resolve reactions.
@@ -3808,12 +3998,11 @@ open where prose names them: the obsidian steed's 10%-per-use lower-planes trans
 good riders, the goat of terror's fear aura, the stone horses' stone-to-flesh repair and
 gem feeding, the bag drawer rolling d% on its table.
 
-**Stays kept (2).** The marble elephant keeps `reference-only` with a recorded stay: its
-"four times per month" window needs the rolling convention extended to months, which
-awaits a table ruling — the engine refuses monthly windows. The goat of travail typed
-with its monthly window intact in the profile but refused at animate time for the same
-reason (a pending-rules row records the question: how many days is a month on the
-campaign clock?).
+**Stays kept (2).** Both since resolved: the marble elephant and the goat of travail's
+monthly window typed on 2026-12-06 when the month convention resolved (fixed 30-day months,
+see the dated entry below) — the summon family's stays are now zero. (At the 2026-12-05
+slice both had stayed: the elephant reference-only on its "four times per month" window, the
+travail typed but refused at animate time, pending a pending-rules month ruling.)
 
 ## Container family typed: bags of holding, haversack, portable hole, quiver (2026-12-05)
 
@@ -3973,3 +4162,660 @@ elemental wild shape are class-level features this engine does not touch; magic 
 natural-weapon sheet numbers wait one step behind as recorded; the wider catalogue
 families (half-*, draconic, vampire and their contextual modes) now have a machine to
 land on and stay unacquired until wanted.
+
+## Form/template remainder closed: perfect self, elemental wild shape (2026-12-05)
+
+**Monk perfect self** joins the class sheet-effect stream: at monk level 20 the stream
+carries a `creature-type-override` row (typeId outsider, scoped verbatim to "spells and
+magical effects", with the revival caveat that she "can still be brought back from the
+dead as if she were a member of her previous creature type") and the DR 10/magic row in
+the sheet's damage-reduction shape. Guards pin the class record's prose ("forevermore
+treated as an outsider", "damage reduction 10/magic"); no subtype is stated in the prose
+and none is invented.
+
+**Druid elemental wild shape** (`tools/wild_shape.py`) — the recorded audit scope: the
+plan reads the ladder off the guarded class record (16th: Small/Medium/Large elemental
+1/day; 18th: 2/day; 20th: 3/day and Huge), the transaction spends a standard action that
+doesn't provoke, expires at 1 hour per druid level, tracks the elemental budget per
+campaign day (in addition to — and separately from — her normal wild shape usage),
+refuses backwards days, and resolves the form's block from
+`companions.summonCreaturesById` (the transcribed elemental stat blocks). The receipt
+carries the prose facts: she gains the elemental's extraordinary, supernatural, and
+spell-like abilities and its feats while maintaining the form, retains her own creature
+type, gear melds nonfunctional, and each use regains hit points as if rested for a
+night. Reverting is a standard action that doesn't provoke and does not refund the
+daily use. Sheet composition over the form's numbers stays caller-side, like the typed
+polymorph forms.
+
+**Magic fang's natural-weapon sheet numbers** — found already wired in the merged tree
+(the typed `natural-weapon-enhancement` rows feed `natural_weapons.attach_sheet_numbers`
+through `derived_stats`, with single-attack and all-attacks modes pinned by
+`tools/test_magic_fang.py`); the recorded "one step behind" note is satisfied and closed.
+
+With this, the audit's form/template milestone candidate (a) is fully delivered: the
+layered template machinery, the polymorph cluster (already typed 2026-12-03), monk
+perfect self, druid elemental wild shape, and magic fang's sheet numbers.
+
+## Specific cursed items typed (2026-12-05)
+
+All thirty entries of SPECIFIC CURSED ITEMS.txt type via
+`tools/cursed_items.py`: each `magic:cursed:*` item gains a `curseProfile`
+carrying the prose mechanics verbatim-guarded (guard phrases pinned against
+the source), the masquerade the prose names (`masqueradeAs` — amulet of
+inescapable location presents as an amulet of proof against detection and
+location, armor of arrow attraction as full plate +3, armor of rage as armor
+of command, bag of devouring as a bag of holding, bracers of defenselessness
+as bracers of armor +5, broom of animated attack as a broom of flying, the
+crystal hypnosis ball as a crystal ball, dust of sneezing and choking as dust
+of appearance, the gauntlets of fumbling as either gloves of Dexterity or
+gauntlets of ogre power, incense of obsession as incense of meditation, the
+medallion of thought projection as a medallion of thoughts, the berserking
+sword as a +2 greatsword), and `resolution` moves to `supported-workflow`.
+Masquerades the prose leaves ambiguous (boots of dancing, the cloak of
+poisonousness, the flask of curses, the helm of opposite alignment, the
+mace of blood, the necklace of strangulation, the net of snaring, the periapt
+of foul rotting, the potion of poison, the robe of powerlessness, the robe of
+vermin, the scarab of death, the loadstone, the vacuous grimoire, the
+backbiting spear, the sphere of annihilation, the −2 sword) present as the
+plain Unidentified item instead of an invented mask.
+
+Sheet-consumed penalties ride `itemGrants` where the prose states a number:
+the amulet's −10 on saves against divination (`saveAgainst: school:divination`),
+the arrow-attraction armor's −15 AC against ranged attacks
+(`attackKind: ranged`), the rage armor's −4 Charisma, the robe of
+powerlessness's −10 Strength and Intelligence; the ring of clumsiness's
+stacking 20% arcane spell failure stays in its profile. The bag of devouring
+and the broom of animated attack resolve as caller-adjudicated creatures, the
+same shape as the transcribed summon blocks.
+
+The trap transactions live in `tools/cursed_traps.py`: donning (the
+necklace's no-save grip with its limited wish/wish/miracle removal list and
+its persistence after death, the cloak's Fort 28 death save, the helm's
+once-per-wearer Will 15 flip that kills the item, the robe of powerlessness's
+no-save bite), consumption (the potion's Fort 16 ladder of 1d10 Constitution
+damage, the dust's 20-foot choke with its two failed saves and 5d4 rounds of
+choking even on success, the flask's Will 17 30-foot −2 cloud), reading (the
+crystal ball's 1d6-minute fascination escalating per use with the DC 19
+suggestion, the vacuous grimoire's two Will 15 drains of permanent
+Intelligence and Wisdom, the periapt's affliction starting after 24 hours of
+possession and draining Dex/Con/Cha permanently once a week).
+`tools/sphere_annihilation.py` carries the sphere's control machine: the DC 30
+check to establish control (40-foot free-action move, extended by caster
+level, speed 10 plus 5 per full 5 points over DC), per-round maintenance,
+opposed contests that slide the sphere toward the lowest roller when neither
+side succeeds, the gate gamble (1–50 destroys it, 51–85 does nothing,
+86–100 opens a 180-foot-rimmed gap that eats whatever is within 10 feet),
+the rod of cancellation's mutual negation with its 2d6×10 damage within 60
+feet, and the annihilation transaction whose only restoration is divine.
+
+Loot presentation rides the masquerade: `grant_cursed_loot` presents the
+prose masquerade when one is named, else Unidentified item (DM override
+still wins). UNTYPED-ENTRIES.md drops the specific-cursed section —
+172 reference-only entries become 142 (wondrous 108, rings 23, rods 11).
+tools/test_cursed_items.py 22 tests.
+
+## Intelligent items and artifacts typed (2026-12-05)
+
+The user re-supplied INTELLIGENT & ARTIFACTS.txt (kept out of the repository by owner
+instruction; `.gitignore` records it). The intelligent-item generation rules land as
+`inventory.intelligentItemRules` (`tools/intelligent_items.py`): the d% tables — nine
+alignment rows with the four starred nonneutral-portion rows, eight capability rows from
+"Two at 12, one at 10 / Empathy / one lesser power" through the d100 row of three greater
+powers — parse verbatim from the source at bake time, with the six communication
+footnotes; the lesser (22), greater (22, including the source's own 91 overlap recorded
+and resolved to the first range), purpose (11, ending in Choose one), and dedicated (17)
+power tables; and the eleven-attribute ego point table, from which the machine scores ego.
+The prose rules are guarded verbatim: only permanent items can be intelligent, constructs,
+owner's-turn activation, the pickup negative level that never results in actual level loss
+and cannot be overcome (including restoration), Common plus one language per Intelligence
+bonus, powers activating as the item's standard action, the special-purpose footnote, the
+Will save DC = ego dominance contest lasting one day or until a critical situation, the
+60-foot rivalry, and the never-totally-silenced clause.
+
+The machine: `ego_score` sums weights read from the parsed table; `resolve_generation`
+resolves the caller's d100 rolls (refusing wrong power counts against the capabilities row
+and duplicate powers — "roll again"); `misaligned_wielder_levels` grants one level, two
+for ego 20–29, three for ego 30+, only when exact correspondence fails or the item's row
+is unstarred (a starred row admits any character sharing the item's nonneutral portion);
+`dominance_check` sets the possessor or the item dominant.
+
+`inventory.artifactsById` holds all fifteen artifacts (`tools/artifacts.py`): ten minor
+(book of infinite spells with its four page-turn chances, the 22-card deck of many things
+with per-card effects verbatim and the fool/jester discard rule, hammer of thunderbolts
+with the belt/gauntlet full effect and the 90-foot stun, philosopher's stone with its
+24-hour quicksilver and oil of life, staff of the magi with its 6/10/3 charge lists, SR 23,
+absorption, and the 8/6/4 retributive strike bands, the pure-good/ultimate-evil talisman
+pair with 6 charges and the DC 19 crack save, the reluctant-wishes talisman with its DC 15
+Charisma touch and the loadstone masquerade) and five major (moaning diamond, orbs of
+dragonkind with the ten keyed powers and the gold orb's once-per-day borrowing, saint's
+mace, shadowstaff with its four powers, shield of the sun with the four negative levels for
+evil-or-chaotic wielders). Thirteen mint as `artifact:*` reference-only items; the sphere
+of annihilation and the talisman of the sphere point at their existing machines
+(supported-workflow). UNTYPED-ENTRIES.md grows an Artifacts section — 142 reference-only
+entries become 155. tools/test_intelligent_items.py + tools/test_artifacts.py 30 tests.
+
+## Artifact machines (2026-12-05)
+
+`tools/artifact_machines.py` turns the artifact profiles into transactions, pinned by
+`tools/test_artifact_machines.py` (16 tests). The deck of many things announces before it
+draws, keeps draws within 1 hour of each other, replaces every drawn card except the
+discarded fool and jester, elects two more draws on the jester, marks the fool's redraw
+mandatory, and flips the announced-but-undrawn cards out on their own when the draw is
+refused; every draw's receipt carries the card's verbatim effect text plus structured facts
+(each guarded against that text — the fool's 10,000 XP, the moon's 1d4 wishes bounded by
+minutes equal to the number received, the skull's no-revival clause). The staff of the magi
+activates its 6/10/3 listed powers at their 0/1/2-charge costs (insufficient charges
+refuse), absorbs spell levels into charges without ever telling the wielder the count, and
+explodes as a retributive strike past the 50-charge limit; the purposeful retributive
+strike releases all charges in the 30-foot spread (8/6/4 times the charges by distance
+band, DC 17 Reflex half) and sends the breaker to another plane on 01–50 or destroys her
+on 51–100. The hammer of thunderbolts gates its full effect (+5 total, stacking belt and
+gauntlet bonuses, the Fort 20 giant-death strike whose damage applies regardless) on the
+equipped belt of giant Strength, gauntlets of ogre power, and known identity; the hurled
+thunderclap stuns within 90 feet at Fortitude 15. The book of infinite spells takes the
+caller's rolled page natures, caps casts at one per day (four on the class spell list),
+turns pages by the condition-keyed chances (10/20/25/30), and vanishes when the last page
+turns. The talismans of pure good and ultimate evil open their flaming crack only at the
+opposed divine spellcaster standing on solid ground — the DC 19 Reflex save appears only
+when the wielder is impure — and drain the six charges; the touch damage maps alignment
+kinds to 6d6/8d6 and leaves all others unaffected. The talisman of reluctant wishes binds
+on the DC 15 Charisma touch: a failed check makes it act as the loadstone with the 5d6
+harmful discard, success keeps it 5d6 hours or until a wish, a natural 20 binds it for as
+many months as the wielder has Charisma points with one wish per six points and the 20-foot
+trap warning; expiry or the success-band wish leaves the 10,000 gp diamond. The orbs of
+dragonkind attune to one of the ten keyed varieties, dominate only those dragons within
+500 feet (Will 25, SR useless, dragonkind's eternal enmity), spend the 3/day breath weapon,
+invoke the once-per-round 10th-level individual powers verbatim, and the gold Orb borrows
+another Orb's power once per day and dominates other possessors within 1 mile at Will 23.
+The dominance consequences machine (`intelligent_items.dominance_consequences`) parses the
+demanded concessions and harsher measures from the prose bullet lists — a dominant item
+names them; even a dominant owner faces the dedicated power's refusal; the rivalry facts
+ride every receipt. Shadowstaff and moaning-diamond summons stay caller-adjudicated
+creatures; the shield's paladin spellcasting stays a reference profile.
+
+## Vocabulary batch: generic grant vocabularies + 16 items (2026-12-06)
+
+`tools/vocab_items.py` and the `wearerGate`/fact consumption in `tools/derived_stats.py` add
+the grant vocabulary the remaining wondrous prose needed, pinned by
+`tools/test_vocab_items.py` (21 tests). The vocabulary: `sustenance` (no food/water, no air),
+`regeneration` (per-hour rate, only-damage-taken-while-used), `feat-grant` (rides the existing
+`featEffectsByFeatId` rows a chosen feat would), `caster-level-bonus`, `spell-absorption`
+(max spell level, burn-out clock, readied-action requirement, no empowering), `immunity` (tags
+with the web-movement speed exception), `language-grant`, `trait-grant` (the belt's
+stonecunning as a caller-adjudicated fact — stonecunning is not a named racial trait row), and
+`wearerGate` (`notRaceId`, `casterTradition` from the progression classes' spellcasting kinds).
+Conditional save bonuses (the belt's poison/spell resistance rows, the cloak's spider-poison
+luck bonus) follow the existing `requires: saveAgainst` convention and never move flat totals.
+The ioun stones type through their existing table-row anchors (`variantText`) with the shared
+intro/footnote paragraphs guarded; the cloak's continuous spider climb rides the same
+`climb-movement` row the typed spell emits (climb speed 20), its 1/day web is a command-word
+payload like the cape of the mountebank's. The robe's arcane-tradition gate turns its +5 AC,
+SR 18, +4 saves, and caster-level-check rows on only for arcane wearers; its misalignment
+profile records the six negative-level cases as caller-adjudicated data. The five golem manuals
+carry `craftingContext` profiles (the +5 competence craft bonus, the effective Craft Construct
+grant, the caster-level increase, the contained XP, spell-trigger-only activation assisting
+construction only, consumption to ashes animating the golem). The vibrant purple ioun prism
+typed later the same day on the shared store/expend machine (see the store/expend entry).
+UNTYPED-ENTRIES.md regenerated: 155 → 140 (wondrous 108 → 93). Suite 2003 OK.
+
+## Month convention resolved; marble elephant and goat of travail animate (2026-12-06)
+
+The pending-rules month row resolved: a campaign month is a fixed 30-day span — the month
+containing a game-second is `gameSeconds // 2,592,000` (`day // 30`), deterministic, no DM
+input. Monthly item budgets count the uses recorded within the current month, and every use
+ages out entirely at the next month boundary — "four times per month" never carries uses
+across months. `tools/item_summons.py` implements it (`_live_month_uses`, the same record
+validation as the rolling week window); monthly receipts carry `windowUnit` and `monthIndex`.
+The marble elephant typed (four uses per fixed month, up to 24 hours each, `creatureId`
+'elephant' resolving in the registry) and the goat of travail's function unblocked (once per
+month, up to 12 hours, nightmare statistics stay caller-supplied). Pinned by the summon
+machine tests (17): the four-use month cap, the boundary freeing the budget, a use at a
+month's end not carrying across, and the backwards-clock refusal. UNTYPED-ENTRIES.md
+regenerated: 140 → 139 (wondrous 93 → 92). Suite 2003 OK.
+
+## Prayer beads typed: the strand inventory and the bead machine (2026-12-06)
+
+`tools/prayer_beads.py` types the three strands of prayer beads with their bead inventories
+and the activation machine, pinned by `tools/test_prayer_beads.py` (14 tests). The queued
+"type karma/summons/wind walk first" resolved on recon: every bead-castable spell is already
+typed in the catalog (bless, cure serious wounds, remove blindness/deafness, remove disease,
+chaos hammer, holy smite, order's wrath, unholy blight, wind walk) — karma and summons are
+item effects, not spells, and the stale family note predating the transmutation slices fell
+away. The machine: the reveal gate (the strand's powers are known once the owner casts a
+divine spell while owning it — strand-wide, recorded once); spell-trigger beads (blessing,
+healing, smiting, wind walking) need the trigger capability confirmed and a caller-confirmed
+caster level (the prose states none), then apply the typed spell through the shared
+`apply_spell` machinery — bless's minute-per-level expiry rides the catalog, instantaneous
+cures/smites deliver caller-side like scrolls, and dice-bearing spells need a roll function;
+karma and summons are divine-caster-activated. Karma returns a `caster-level-bonus` +4 pair
+with a 10-minute expiry the sheet consumes into `itemGrantFacts` — the vocabulary batch's op
+working end to end from an activation. Summons works once ever: the bead flips nonmagical
+while the strand keeps working, and the receipt carries the day-long emissary window, the
+caller-side resolution, and the deity's punishment note verbatim. Per-bead once-per-day
+windows track the campaign day; the profiles carry the removed-bead-loses-power rule and the
+price deductions (blessing 600 gp … wind walking 46,800 gp). UNTYPED-ENTRIES.md regenerated:
+139 → 136 (wondrous 92 → 89). Suite 2020 OK.
+
+## Flight/glamer items typed: wings of flying, hat of disguise (2026-12-06)
+
+The flight-item slice resolved to two typings: wings of flying (at-will fly — the per-activation
+cap is the fly spell's duration at the item's own CL 10th, 10 minutes, per the
+boots-of-levitation precedent; no daily cap is stated and none is invented) and the hat of
+disguise (at-will disguise self at the item's CL 1st cap, 10 minutes). The slippers of spider
+climbing and the three transcribed carpet sizes were already typed; the horseshoes pair needs
+the mount-footwear relation (new decision 6: add a mount slot relation or keep the affixed
+record caller-side — decide before typing) and the 6-ft-by-9-ft carpet keeps its stay awaiting
+a source that carries the capacity row. Pinned by the timed-power tests: the cap refusals, the
+catalog expiry, and the sheet consumption (the fly spell's aerial mode; the appearance-glamer
+effect). UNTYPED-ENTRIES.md regenerated: 136 → 134 (wondrous 89 → 87). Suite 2022 OK.
+
+## Mount-slot relation resolved; horseshoes type; +8 question closed (2026-12-06)
+
+Decision 6 resolved as a general mount-slot relation, per the ruling ("add a hooves slot, but
+don't stop there — why not barding, bridle, yoke, saddle, harness, vehicle?"):
+`equipmentSlots.mountSlotIds` = hooves, barding, saddle, bridle, harness, yoke, vehicle; each
+is claimable only by an actor recorded as a mount in the ledger (`mountCreatureIdByInstanceId`
+— the saddlebags precedent generalized, same error shape). The corpus tack stamps onto the
+relation: saddles and saddlebags on `saddle` (saddlebags keeps its dedicated check), the bit &
+bridle on `bridle`, the yoke on `yoke`, the fourteen pulled vehicles on `vehicle`. The
+horseshoes of speed and horseshoes of a zephyr type on `hooves` with `mountWearerProfile`
+facts (the +30 ft enhancement; the 4-inch no-touch travel) applied by the caller to the
+mount's world statistics — mounts are world state and no mount sheet consumes numbers. The
+audit's "+8 bonus on ability checks" question closed: no such row exists in the source
+corpus, so the sheet's generic `ability-check` op stays generic (recorded on decision 6).
+Pinned by the mount-footwear tests (15 in the powers suite): the hooves wear gate both ways,
+the tack/vehicle stamps, and the profile facts. UNTYPED-ENTRIES.md regenerated:
+134 → 132 (wondrous 87 → 85). Suite 2022 OK.
+
+## Ring/rod remainder: both families close (2026-12-06)
+
+The largest-batch-first ruling types the last sixteen command rings and the last eleven rods in
+one slice; rings ride the family baseline (a standard-action command word that does not
+provoke, stated in POTIONS RINGS AND RODS.txt's activation paragraph), and rods keep the
+per-item prose policy with the day's ruling: activations whose prose states an action ride it
+verbatim, and physical manipulations — touch deliveries, button pushes, the pointed gray ray —
+default to a move action. Rings: payload grants (counterspell store 1st-6th with the no-action
+auto-counter, continual evasion, the auto-firing feather fall, the free-toggle +2 shield AC
+wall of force, the pair shield-other with no range limit, regeneration 1/level/hour plus limb
+regrowth, nourishment with the 2-hour sleep and week attunement, wizardry I-IV's per-level
+slot doubling with bonus spells excluded); command rows (djinni calling's standard rub with
+next-round arrival and the 1 hour/day service cap, the ram's charged blow 1d6/2d6/3d6 with the
+Strength 25 Large bull rush and the Strength 25/27/29 door mode on the 50-charge pool that
+depletes to nonmagical, the six shooting-stars powers across the two modes with the per-day
+limiter on light/faerie fire/spark shower and the recorded hour/night/week cadences, three
+wishes' three rubies on the uses-ever limiter that empties the ring, x-ray vision's 20-ft
+penetration table with the lead block and the Con-damage exhaustion tax). Rods: absorption's
+passive 50-level pool, cancellation's move-action touch with its single brittle use,
+flailing's verbatim move transform and 1/day free defense burst, flame extinguishing's
+verbatim standard touch plus the daily-renewed 10-charge pool, lordly might's three daily
+spell-likes (fear verbatim standard, hold person and the vampiric touch on move) and its five
+button forms on move, negation's move-action ray with the items-only greater dispel at CL 15th
+three per day, the python's verbatim standard throw and full-round revert onto the typed giant
+constrictor, rulership's verbatim standard activation with its 300-HD cap and 500-total-minute
+pool, security's verbatim standard activation with the 200-days/creatures budget on the
+once-per-week window, viper's caller-confirmed 1/day serpent head (no action stated — the
+family's caller-confirmation stands), and withering's move-action ability-damage touch.
+Pinned by `tools/test_ring_rod_remainder.py` (19 tests) plus the family count pins. The
+elemental-command compositions and the spell-storing rings stay reference on their machine
+needs. UNTYPED-ENTRIES.md regenerated: 132 → 105 (wondrous 87 → 85, rings 23 → 7,
+rods 11 → 0). Suite 2044 OK.
+
+## The 6-ft-by-9-ft carpet flagged broken (2026-12-06)
+
+The owner's research closed the carpet's pursuit: the 6-ft-by-9-ft carpet of flying is a
+known mistake for this edition — the canon capacity table lists exactly the three
+transcribed sizes, so the market table's fourth row has no capacity/speed row to
+transcribe and none is awaited. The item stays reference-only with a recorded
+`knownEditionMistake` flag and the ruling on its stay reason; the hunt-for-a-source need
+is retired from the audit's next-design lists. UNTYPED-ENTRIES.md regenerated (105 entries
+unchanged; the carpet's note now records the flag). Suite 2044 OK.
+
+## The store/expend machine: the spell-storing family closes (2026-12-06)
+
+The largest remaining batch types the three spell-storing rings and the vibrant purple ioun
+prism on a shared store/expend machine (`tools/spell_storing.py`, 13 tests). Storing
+(`store_spell`): a spellcaster casts the spell into the item — or uses a scroll — and the
+machine records the stored spell at the minimum caster level needed to cast it (its lowest
+class-list level), within the capacity (minor 3 / normal 5 / major 10 spell levels; the
+prism 3 "as a ring of spell storing"); metamagic versions store at their modified level with
+the feat IDs for provenance; the storing cast's slot or the storing scroll is expended
+caller-side, like the bead machines' caller-side gates. The receipt carries the stored
+spell's name — the item magically imparts the names of everything stored. Casting out
+(`cast_stored_spell`): the wearer casts (the prism "can be used by anyone" while it orbits
+its owner, confirmed per activation); the activation is the stored spell's casting time with
+a minimum of 1 standard action (a standard-or-shorter casting time resolves to standard, a
+full-round confirmation covers it, and a longer casting time — rounds/minutes/hours —
+confirms caller-side like the scroll/staff long-activation boundary); provocation stays
+caller-confirmed; the cast needs no material components, focus, or XP, and no arcane spell
+failure from armor; delivery applies the typed spell effects at the stored caster level via
+the same apply_spell path the bead and trigger machines ride; the stored spell is expended
+on use. Storing does not require typed effects (any catalog spell stores); casting out does
+(all 611 spells are typed, so the guard is future-proofing). Pinned by the profile tests and
+the machine tests (capacity refusals, the wearer and orbit gates, the standard minimum, the
+long-cast confirmation, the componentless receipt, the expenditure). The rings and prism
+leave the stays: UNTYPED-ENTRIES.md regenerated 105 → 101 (wondrous 85 → 84, rings 7 → 4).
+Suite 2057 OK.
+
+## The scabbard of keen edges' cross-item blade relation (2026-12-06)
+
+The last of the recorded cross-item needs lands as a runtime machine (`tools/blade_relations.py`,
+11 tests) on the already-typed scabbard: the definition gains a `bladeProfile` (the typed
+keen-edge spell at the scabbard's CL 5th, three casts per day on the commandWordPowers row's
+usage slot, the fits text, the piercing/slashing blade gate, exotic "similar" shapes
+caller-confirmed per placement). `place_blade` records the blade relation (one blade at a
+time; the receipt names any replaced blade); `draw_blade` clears it — the corpus entry
+carries no after-draw clause, so a live keen edge persists to its own expiry;
+`command_keen_edge` casts on the placed blade, applying the typed spell with the blade's
+instance pinned as the effect's itemInstanceId (50 minutes at CL 5th; a second active
+keen-edge refuses with the spell system's choose-which-to-keep rule and spends no budget;
+the day gate resets at the day boundary). The sheet resolver already owned the consumption:
+the held weapon's threat range doubles while the instance is live (longsword 19–20 →
+17–20), never past doubled, only piercing or slashing. Pinned end to end: the profile
+stamp, the placement gates, the draw bookkeeping, the confirmation gates, the daily budget,
+the double-active refusal, and the sheet consumption with its expiry revert. The scabbard
+stays typed (it never carried a stay); UNTYPED-ENTRIES.md is unchanged at 101 entries.
+Suite 2068 OK.
+
+## The crystal ball's scrying sensor (2026-12-06)
+
+The last open design need on the item tail resolves as the scrying sensor machine
+(`tools/crystal_ball.py`, 12 tests) — the five crystal balls type. The scrying spell's
+typed `scrying-sensor` payload already carried everything the world side needs (the
+knowledge/connection/other-plane save modifiers, the 10-foot sensor surroundings, the
+150-foot follow speed, full visual acuity, the through-sensor spell list at 5% per caster
+level, the 24-hour successful-save lockout, and the counter tasks); the machine rides it at
+the ball's CL 10th and the prose's DC 16. `scry` requires the 1-hour ritual confirmed
+(caller-timed — it sits outside the round machinery), computes the target's typed save
+modifier (familiar + body part + other plane = −10; none requires a connection), and takes
+the caller-resolved outcome: a successful save locks that target out for 24 hours; a failed
+save puts a sensor on the target for 10 minutes, one per target, with the typed sensor facts
+and counter tasks on the receipt for the target's caller-side adjudication.
+`use_ball_power` works a variant power through the ball on the target viewed — see
+invisibility, detect thoughts (Will DC 13 negates), telepathy (the silent mental-messages
+channel), the telepathy ball's once-per-day suggestion (Will DC 14 negates), and true
+seeing — recorded payloads resolving caller-side (targets are world state, no sheet
+consumes numbers). Pinned by the profile stamps, the modifier table, the ritual and
+lockout gates, the one-sensor-per-target rule, the expiry pruning, the sensor-first power
+gate, and the suggestion's daily budget. The reference-only tail drops to 96 entries
+(wondrous 79, rings 4, artifacts 13); its only recorded design need left is the four
+elemental-command rings' composition. UNTYPED-ENTRIES.md regenerated: 101 → 96
+(wondrous 84 → 79). Suite 2080 OK.
+
+## The four elemental-command rings type; the ring family closes (2026-12-06)
+
+The tail's last recorded design need resolves as the activation machine
+(`tools/elemental_command.py`, 18 tests) — all four elemental-command rings type, and the
+rings family is fully typed (35 of 35). The rings ride `elementalCommandProfile`s stamped
+with verbatim prose guards: the masquerade rows (the ring "appears to be a ring of feather
+falling / meld into stone / major ring of energy resistance (fire) / water walking" until
+"fully activated (by meeting a special condition...)"), the common properties (elementals
+of the attuned plane "can't attack the wearer, or even approach within 5 feet"; the charm
+trade-off "as charm monster, Will DC 17 negates" with absolute protection lost
+permanently on a failed save; the planar attackers' −1 attacks, the wearer's +2 resistance
+saves and +4 morale attacks, weapons bypassing their damage reduction; the conversation
+attitudes; the −2 opposite-element save-penalty table), and the six-per-ring power rows.
+`activate_ring` binds the activation to the confirmed condition and the wearer (the air
+ring's verbatim per-wearer reactivation rule applies to all four); `attempt_charm`
+foregoes the protection for one attempt, losing it permanently on a failure;
+`cast_power` casts the per-element powers as typed spell equivalences at the rings' CL
+15th ("Strong conjuration; CL 15th") through the shared `apply_spell` path —
+unlimited, daily, and rolling-seven-day-week cadences per the prose rows, the air ring's
+resist energy pinned to electricity, and wearer-targeted powers (stoneskin, feather fall,
+air walk, meld into stone) landing on the sheet as consumable active effects (pinned: the
+air-walk effect feeds the sheet's aerial modes). The fire ring's resist energy rides the
+prose's item equivalence ("as a major ring of energy resistance (fire)") as an
+activation-gated energy-resistance grant. The caller applies the common-property
+payload — elementals are world state and no sheet row consumes the conditional bonuses.
+Pinned by the profile stamps (all 24 element spells verified typed), the masquerade and
+reactivation gates, the cadence budgets and their day/week boundaries, the fixed energy
+type, the charm trade-off both ways, and the sheet consumption. The reference-only tail
+drops to 92 entries (wondrous 79, artifacts 13) with no open design need left. UNTYPED-
+ENTRIES.md regenerated: 96 → 92 (rings 4 → 0). Suite 2098 OK.
+
+## Integration pass planned (2026-12-06, high priority — not executed)
+
+Per the owner's ruling, the all-machines integration pass is planned as
+[`INTEGRATION-PASS.md`](INTEGRATION-PASS.md) and held for execution: the machine inventory
+(custody, containers, command words, timed powers, spell trigger/UMD, consumables,
+delayed activation, scrolls, summons, cursed/intelligent/artifact machines, crafting,
+beads, spell storing, blade relations, scrying, elemental command, the mount relation),
+the five shared substrate seams (one ledger, one clock, one effects pipeline, one receipt
+ledger, one equipment truth), five execution stages with acceptance criteria, and the
+cross-machine interactions explicitly to pin. Nothing executes until the owner says go;
+the plan itself lands as this slice's companion document.
+
+## Integration stages 1–2 executed: the acquisition-to-sheet spine and the storage & custody cluster (2026-12-06)
+
+The owner lifted the hold ("let's go!"), and the pass executes stage by stage per
+[`INTEGRATION-PASS.md`](INTEGRATION-PASS.md). Stage 1 extends `tools/test_session_scenario.py`
+with the acquisition-to-sheet spine: one ledger, one clock, and one inventory state flowing
+through grant/identify, equip, the command-word ram pool, the spell-storing store machine,
+and the elemental-command air ring's day and rolling-week cadences, with a typed air-walk
+effect landing on the derived sheet and expiring on the same clock; the gapless entry
+counter and the allowlisted player view survive every machine write, and `resolvedItemUses`
+attempt IDs stay globally unique across the three machines. A recorded finding: magic items
+carry no `priceCp` on `itemsById` (their prices live in the market tables, while
+`purchase_items` prices via `purchaseRules.priceField`), so the spine acquires magic items
+through the DM grant flow; mundane purchases stay covered by the scenario's existing
+economy act.
+
+Stage 2 composes the storage & custody cluster on the same ledger: container nesting and
+accumulated content weight, the typed-container placement of mundane gear versus the
+custody machinery's container destinations, retrieval naming the retriever, the checkout
+loan with its campaign-clock deadline (the clock stops at the due time, `overdue_loans`
+sees it, check-in cancels the deadline and restores custody with nested contents riding
+along), the leave-behind preview with its contents confirmation, the bag/hole rupture pair
+(the gate outcome destroys both containers and everything nested in them), the
+marble-elephant month window (possession, four uses per fixed 30-day month, the boundary
+aging every recorded use out), the necklace of strangulation's don-trap, and sphere
+contact — `annihilate_item` now destroys the whole subtree (the container family's rupture
+precedent; the loaded bag's contents go with it, never a dangling custody reference),
+while the transcribed sphere prose names no container interaction, so no planar-rift
+consequence is composed and none is invented.
+
+Two seams recorded rather than invented (both conservative capacity gates, not defects):
+figurines of wondrous power and all four typed don-trap items carry no stated weight in
+the source, so no typed container accepts them (even the limit-free hole — the incoming
+weight itself cannot be computed) and the summon machine refuses an item stored at a world
+location as out of possession; the month window is pinned on the carried figurine and the
+don-trap composes from a custody handoff. Suite 2101 OK (the sphere machine test pins the
+subtree destruction at machine level). All --checks 0.
+
+## Integration stage 3 executed: the casting-side cluster (2026-12-06)
+
+The third stage composes the casting-side machines on the same ledger and clock: the minor
+ring's scroll path (the storing scroll expended caller-side, the spell recorded at its
+minimum caster level — resist energy stores at 1st, the ranger's entry, not the sorcerer's
+2nd), the normal ring's store/cast-out through the trigger rule (only the wearer casts; the
+stored spell is expended on use, componentless, no XP cost, no arcane spell failure), a
+staff power's delayed trigger (the immediate workflow refuses the long casting time, the
+reservation rides the campaign clock and the grant stops at its deadline, the completion
+debits one charge and applies the typed effect at the staff's own caster level), a wand
+under Use Magic Device for a character with no caster track (the rolled DC 20 check, the
+typed effect at the registered caster level), the metamagic rod on the stored spell's
+re-cast (Extend without a slot surcharge, the daily rod use and the caster's real slot both
+spent on the shared inventory), and the UMD natural-1 lockout composing with the raging
+barbarian's barred skill list (two machines gating the same attempt; the lock expires after
+its recorded 24 hours). Acceptance pinned: typed spell effects land on the derived sheet
+from three different delivery machines — the ring's cast-out, the staff's delayed trigger
+use, and the wand's spell-trigger use (Bull's Strength's +4 enhancement and Enlarge
+Person's +2 size adjustment compose to 18 Strength and a large size on one sheet; Bear's
+Endurance's +4 lands on the UMD user's sheet). Suite 2102 OK. All --checks 0.
+
+## Integration stage 4 executed: the hostile-item cluster (2026-12-06)
+
+The fourth stage composes the hostile machines on the same ledger, clock, and receipt
+space: an intelligent item's ego and dominance contest resolved at the moment of a
+command-word activation (the ego scored from the parsed point table, the contest both ways
+— the dominant item's demanded concessions and harsher measures, the dedicated power's
+refusal even under a dominant owner, the rivalry — and the misaligned wielder's negative
+levels by ego band), the helm of opposite alignment's don-trap firing mid-scenario (failed
+Will, the curse obliterating itself after functioning, the realignment running through the
+alignment machinery, the wish-tier restoration with its atonement note recorded, the
+once-only trap refusing a re-don), and the artifact machines: the staff of the magi's
+charge economy (a zero-level power costing no charge, a 1st-level power draining one,
+spell levels absorbed into the pool, the deliberate retributive strike releasing every
+charge with the d% plane-travel band and the distance-scaled damage), the deck of many
+things' announced draws (the Fool's mandatory redraw recorded on the deck state, the
+verbatim effect text riding the receipt), and the orb of dragonkind's attunement (the
+keyed variety, the breath weapon's daily budget, the individual power at 10th caster
+level). Attempt-ID uniqueness across the intelligent, cursed, and artifact machines, the
+gapless entry counter, and the player-view allowlist all hold. Suite 2103 OK. All
+--checks 0.
+
+## Integration stage 5 executed: the 2026-12-06 machines, composed (2026-12-06)
+
+The fifth and final stage composes the newest machines on the same ledger, clock, and
+receipt space: the crystal ball's 1-hour ritual puts a sensor on the target (the typed
+save modifier secondhand +5 with the possession-garment connection's −4), the telepathy
+channel opens, and the once-per-day suggestion rides the sensor at its Will DC 14 (the
+second attempt refused, and a power through a target with no live sensor refused); the
+scabbard places the longsword, casts keen edge on it from the shared 3/day row, the blade
+is drawn and wielded, and the derived sheet composes the threat range with Improved
+Critical without stacking (19 → 17 both ways, never below 17 together); the spell-storing
+major holds scrying at its minimum caster level (the bard's 3rd) and casts it out through
+the confirmed longer activation — the 1-hour ritual stays caller-timed like the ball's own,
+and the stored spell is expended; the elemental-command rings activated by their confirmed
+conditions feed two sheets — the air ring's air walk (aerial mode) and unlimited resist
+energy, the earth ring's stoneskin (DR 10 bypassed by adamantine); and the recorded mount
+carries the horseshoes on its hooves slot and the saddlebags on its saddle (with cargo
+inside), pulls the cart at its world location through the vehicle-load resolution, while
+the unrecorded actor's saddlebags wear is refused. Attempt-ID uniqueness across all five
+machines, the gapless entry counter, and the player-view allowlist hold. Suite 2104 OK.
+All --checks 0.
+## The proficiency redundancy gate: the drow's rapier refuses the redundant feat (2026-12-06)
+
+The double-proficiency question closed with two engine changes. First, the verification: the numeric
+layer was already deduplicated — derived_stats unions the per-weapon proficiency feat grants with
+the class and race proficiencies into one set, and each weapon line's nonproficiency penalty is
+binary, so a drow fighter with martial-weapon-proficiency (the rapier) on top of the racial grant
+scores exactly one proficiency credit, never two. Second, the enforcement gap: feat selection never
+asked whether the grant was already held, so a DM-confirmed redundant take could spend a feat for
+nothing. The selection checker now refuses martial and exotic weapon-proficiency when the chosen
+weapon is already proficient (the drow's racial rapier makes the feat ineligible, raised at level-up
+with or without DM confirmation), and refuses simple-weapon-proficiency only when the entire simple
+category is already held — the fighter's class grant qualifies, the drow's three racial weapons do
+not. The snapshot builder supplies the catalogue-per-category map the whole-category test reads. The
+same probe caught a crash: a character owning simple-weapon-proficiency could not derive a sheet at
+all (the grant resolver demanded a weaponId choice the choiceless category grant never has); it now
+expands the grant's whole category. Suite 2271 OK. All --checks 0.
+## The opposed maneuver machines: the eight Improved feats type on the attempt engine (2026-12-06)
+
+Slice three of the feat tail: the opposed melee maneuvers land as an attempt engine
+(tools/combat_maneuvers.py) over the SPECIAL ATTACKS.txt skeleton. Each resolver computes every
+side's modifier stack from confirmed facts and resolves the outcome from caller-rolled d20s — dice,
+table-facing choices, and movement limits stay caller-side, an illegal attempt raises, and an
+attempt whose outcome depends on an undetermined table fact returns a needs-review receipt that
+keeps the computed stack. Bull rush and overrun share the ±4 per-size-category Strength check with
+the +4 stability bonus (more than two legs); trip uses the same check against the defender's better
+of Dexterity or Strength, with the touch attack, the armed-only provocation (Improved Trip or
+Improved Unarmed Strike removes it; a weapon trip never provokes and may drop the weapon to dodge
+the counter-trip), the mounted Ride substitution, and Improved Trip's immediate follow-up attack;
+disarm and sunder are opposed attack rolls with the two-handed +4 and light −4 grip modifiers and
+the +4-per-size-difference bonus (spiked gauntlets cannot be disarmed, a locked gauntlet adds +10,
+the defender's attack of opportunity interrupts a disarm that wounds, and sunder applies the
+hardness and hit-point table with per-size scaling); feint is Bluff against Sense Motive plus base
+attack with the −4 nonhumanoid and −8 animal-Intelligence penalties and Impossible against
+nonintelligent creatures; the grapple start uses the special size column (Fine −16 … Colossal +16)
+after the touch attack, auto-grabbing an already-grappling target. The eight Improved feats carry
+their verbatim benefits as maneuverGrant and unarmedStrikeGrant stamps and flip to pointers naming
+the consuming resolvers; the tail reads 45 of 127. Suite 2300 OK. All --checks 0.
+## The ranged and mounted machines: nine ranged feats and five mounted feats type (2026-12-06)
+
+The ranged plan machines (tools/ranged_attacks.py) classify every catalogue weapon's delivery from
+WEAPONS.txt's Thrown Weapons and Projectile Weapons prose lists, then plan the ranged attack
+patterns: Far Shot multiplies a projectile's range increment by 1-1/2 and a thrown weapon's by 2 (an
+improvised throw of a weapon not designed to be thrown stays at the 10-foot increment with its −4,
+unscaled); Precise Shot removes the −4 for shooting into melee and Improved Precise Shot ignores the
+AC bonus and miss chance of anything less than total cover or concealment and strikes the chosen
+grappled opponent; Rapid Shot adds the full-attack extra roll at −2 across the round; Manyshot fires
+two to four arrows on one roll within 30 feet (−4, then −2 per arrow after the second, −6 and −8;
+resistances apply per arrow, precision damage once); Shot on the Run splits the attack action's
+movement within speed; Deflect Arrows is the once-per-round no-action reaction gated on a free hand,
+awareness, and not being flat-footed, refusing unusually massive weapons and spell-generated
+attacks; Snatch Arrows catches instead, with the thrown-back- at-once or keep choice; Quick Draw
+makes the draw a free action (hidden draws stay move actions) and grants full-rate throwing. The
+mounted feats ride the encounter machinery: Mounted Combat's Ride reaction negates a mount hit whose
+result exceeds the attack roll, once per round; Mounted Archery halves the double-move/run ranged
+penalty in mounted_attack_context; Ride-By Attack splits the charge into two straight-line legs
+within double mounted speed with no attack of opportunity from the attacked opponent; Spirited
+Charge doubles the melee charge damage and triples it with a lance; Trample bridges into the overrun
+engine — a mounted overrun may not be avoided and the mount may hoof-attack a knocked-down target at
+the prone +4. The tail reads 31 of 127. Suite 2321 OK. All --checks 0.
+## The attack trades: the declared trade machines and the existing two-weapon machinery (2026-12-06)
+
+The trades slice splits twelve feats. The declared trades land as machines (tools/attack_trades.py):
+Power Attack subtracts up to the base attack bonus from melee attack rolls and adds it to melee
+damage — doubled for a two-handed weapon or a one-handed weapon wielded in two hands, nothing on a
+light weapon (unarmed strikes and natural weapons excepted, the penalty applying either way),
+lasting until the attacker's next turn; Combat Expertise trades up to −5 (never beyond BAB) for the
+same dodge bonus to AC until the attacker's next action; Cleave's extra same-weapon, same-bonus
+attack after dropping a creature runs once per round with no 5-foot step before it, Great Cleave
+without limit, and the mighty-cleaving weapon trait keys on owning cleave itself; Whirlwind Attack
+spends the full-round action on one full-BAB attack against each opponent in reach, forfeiting every
+bonus or extra attack; Spring Attack moves at least 5 feet before and after the melee attack within
+speed, immune to the attacked defender's attack of opportunity and blocked in heavy armor; Mobility
+supplies its stacking +4 dodge bonus against movement-caused attacks of opportunity, lost when
+Dexterity is denied. Weapon Finesse integrates into the derived sheet: a light weapon, rapier, whip,
+or spiked chain made for the wielder's size uses Dexterity for its attack ability, and a carried
+shield's armor check penalty still applies to the attack roll (natural weapons are always considered
+light). The remaining four feats already ride existing machines and flip with pointers:
+two_weapon_routine's baked penalty table (−4/−4 with the feat) and its off-hand attack steps carry
+Two-Weapon Fighting, Improved (a second off-hand attack at −5), and Greater (a third at −10), and
+derived_stats' shield-bash suppression is what Improved Shield Bash exists to skip. The tail reads
+19 of 127. Suite 2335 OK. All --checks 0.
+## The class-support and oddball machines: the feat transcription closes at 127 of 127 (2026-12-06)
+
+The final transcription slice rides the feats' own prose as its tables and closes the tail. Track's
+machine parses the surface DCs (very soft 5 through hard 20), the pace modifiers (half at 0, normal
+−5, double −20), the size ladder (Fine +8 … Colossal −8, largest creature only), and the condition
+modifiers (rain and days since made, fresh snow +10, visibility, the hidden trail's +5) from the
+feat's own text, gating the above-DC-10 restriction on the feat or the ranger; Leadership parses the
+score/cohort/followers tables — the base score is level plus the Charisma modifier, the reputation
+and attraction modifiers apply from the feat's own lists, the cohort may not exceed the score's
+cohort level and must be two or more levels below the leader, and the follower counts ride the table
+through score 25+. Terrifying Rage states the aura's opposed shape (Will against Intimidate,
+panicked below the character level, shaken to twice, unaffected above, 4d6 rounds); Great Smiting
+ladders the smite damage multiplier per take (two doublings equal a tripling); Improved Turning
+raises the effective turning level by one over the machinery's own turning level, failing closed
+without the ability; Planar Turning turns or rebukes outsiders as undead with turn resistance at
+half spell resistance; the stacking feats (Improved Favored Enemy +1 per take across Bluff, Listen,
+Sense Motive, Spot, Survival, and damage; Improved Sneak Attack +1d6 per take; Improved Stunning
+Fist's +2 DC per take inside the existing profile) and the counterspell plan (same school, one or
+more levels higher), Lasting Inspiration's ×10 post-song durations, Natural Spell's wild-shape
+casting gate, Multiattack's −2 secondary penalty, and Flyby Attack and Wingover's aerial patterns
+complete the new machines; Improved Elemental Wild Shape expands the wild-shape plan in place, and
+Eschew Materials, Improved Familiar, and Improved Natural Attack point at the machinery that already
+consumed them. The audit's feat count reads 0: all 127 feats are typed. The feat bugcheck sweep
+follows. Suite 2354 OK. All --checks 0.
+## The feat bugcheck sweep closes the transcription (2026-12-06)
+
+The pinned sweep re-probed every typed feat machine family end to end through the real entry points,
+not the unit fixtures: creation quotes, jobs, and custody (potion 15000/7500/6 XP over one day; mend
+halving the ring's costs; scroll and wand prices), the proficiency gates and whole-category grants,
+Weapon Finesse's sheet swap with the shield penalty riding the finesse bucket, the two-weapon
+routine across the light and one-handed penalty table (−2/−2 and −4/−4 with the feat; −4/−8 and
+−6/−10 without), Greater Two-Weapon Fighting's third off-hand at BAB 11, Improved Shield Bash's
+retained shield AC while bashing, the metamagic catalog's slot increases through plan_cast (silent
+and still +1, widen +3, empower +2, maximize +3, quicken +4 with the free action the source's own
+prose states, heighten's raised effective level, improved-metamagic's one-level shave, extend's
+finite-duration gate), the declared trades (Power Attack's two-handed doubling and natural-weapon
+1:1, Combat Expertise's min(5, BAB) cap), Cleave's once-per-round chain, Great Cleave's unlimited
+chain, Whirlwind's full-BAB strike at every opponent in reach, Spring Attack's both-sides movement
+and the attacked foe's lost AoO, Dodge and Mobility with the denied-Dex loss both feats share, the
+ranged family (Point-Blank's 30-foot gate, Far Shot's multipliers, Precise and Improved Precise
+Shot, Rapid Shot, Manyshot's arrow ladder and 30-feet-per-arrow cap, Shot on the Run, Deflect and
+Snatch Arrows' gates), the opposed maneuvers (Improved Bull Rush, Disarm, Grapple, Trip with its
+immediate free attack, Feint, Overrun's no-avoid, Sunder's slashing-or- bludgeoning gate, Improved
+Unarmed Strike's armed-lethal-no-AoO profile), the sheet feats (Weapon Focus and Specialization,
+Improved Critical's doubled 19–20, Toughness's stacking HP, Iron Will, Improved Initiative,
+Alertness, Dodge's declared-opponent binding, Combat Reflexes' typed row, Spell Focus's sheet
+grants), the spell-adjacent gates (Spell Mastery's exact-Int-modifier known-wizard count, Eschew
+Materials' pouch waiver and priced-material refusal), the mounted family (Mounted Combat's Ride-19
+negation, Ride-By Attack's gated two-leg charge, Spirited Charge's lance tripling, Mounted Archery's
+halved −4, Rapid Reload's typed reload), and the registry itself: 77 machine pointers, 85 baked
+machine stamps, and the effect-row feats together cover all 127 feats with zero reference
+automation. The sweep corrected seven of its own probe expectations against the engine (the light
+off-hand table, the fighter's native armor proficiency, the dodge opponent parameter, the heighten
+stacking, the charge-pace precondition, the double-move pace name, and the plain-ranged comparison)
+and found no engine defect. Suite 2354 OK. All --checks 0.
