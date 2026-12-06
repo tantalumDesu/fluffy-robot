@@ -134,7 +134,11 @@ class WornWondrousGrantsTest(unittest.TestCase):
         # trapping, robe of stars, helm of brilliance, mirror of
         # opposition, cubic gate, frost cube, the well, apparatus). The
         # wondrous tail is the three recorded stays: the flagged carpet
-        # row, universal solvent, and the unguent.
+        # row, universal solvent, and the unguent. The artifact stamps'
+        # first slice (book of infinite spells, deck of many things, orbs
+        # of dragonkind, saint's mace, Shadowstaff, shield of the sun)
+        # rides the artifact machinery and the pooled powers; the
+        # wondrous-only tail stays three.
         self.assertEqual(len(reference), 3)
         self.assertGreater(len(reference), 1, 'a large wondrous corpus remains prose-only by design')
 

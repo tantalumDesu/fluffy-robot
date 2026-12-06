@@ -264882,7 +264882,67 @@
           "file": "INTELLIGENT & ARTIFACTS.txt",
           "line": 218
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "bookProfile": {
+          "castsPerDay": 1,
+          "onClassListCastsPerDay": 4,
+          "pagesText": "1d8+22",
+          "pageNature": {
+            "rollArcaneThrough": 50,
+            "otherwise": "divine"
+          },
+          "spellDeterminedBy": "the tables for determining major scroll spells",
+          "oneWayPaging": "one-way — a turned page can never be flipped back",
+          "reopensToSamePage": true,
+          "vanishesWhenLastPageTurned": true,
+          "pageTurnChanceByCondition": [
+            {
+              "condition": "Caster employing a spell usable by own class and level",
+              "percent": 10,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 231
+              }
+            },
+            {
+              "condition": "Caster employing a spell not usable by own class and level",
+              "percent": 20,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 232
+              }
+            },
+            {
+              "condition": "Nonspellcaster employing divine spell",
+              "percent": 25,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 233
+              }
+            },
+            {
+              "condition": "Nonspellcaster employing arcane spell",
+              "percent": 30,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 234
+              }
+            }
+          ],
+          "castAsScrollText": "Treat each spell use as if a scroll were being employed, for purposes of determining casting time, spell failure, and so on.",
+          "pagesCannotBeRippedOut": true,
+          "cannotBeCastAsScrollSpells": true,
+          "cannotBeCopiedIntoASpellbook": true,
+          "ownerNeedNotCarry": true,
+          "negativeLevel": {
+            "gainsFor": "characters not already able to use spells",
+            "whileCondition": "the book is in her possession or while she uses its power"
+          },
+          "source": {
+            "file": "INTELLIGENT & ARTIFACTS.txt",
+            "line": 222
+          }
+        }
       },
       "artifact:deck-of-many-things": {
         "id": "artifact:deck-of-many-things",
@@ -264895,7 +264955,436 @@
           "file": "INTELLIGENT & ARTIFACTS.txt",
           "line": 240
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "deckProfile": {
+          "deckSize": 22,
+          "cardsById": {
+            "Balance": {
+              "plaque": "Balance",
+              "tarotCard": "XI. Justice",
+              "playingCard": "Two of spades",
+              "summary": "Change alignment instantly.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 248
+              }
+            },
+            "Comet": {
+              "plaque": "Comet",
+              "tarotCard": "Two of swords",
+              "playingCard": "Two of diamonds",
+              "summary": "Defeat the next monster you meet to gain one level.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 249
+              }
+            },
+            "Donjon": {
+              "plaque": "Donjon",
+              "tarotCard": "Four of swords",
+              "playingCard": "Ace of spades",
+              "summary": "You are imprisoned.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 250
+              }
+            },
+            "Euryale": {
+              "plaque": "Euryale",
+              "tarotCard": "Ten of swords",
+              "playingCard": "Queen of spades",
+              "summary": "–1 penalty on all saving throws henceforth.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 251
+              }
+            },
+            "The Fates": {
+              "plaque": "The Fates",
+              "tarotCard": "Three of cups",
+              "playingCard": "Ace of hearts",
+              "summary": "Avoid any situation you choose . . . once.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 252
+              }
+            },
+            "Flames": {
+              "plaque": "Flames",
+              "tarotCard": "XV. The Devil",
+              "playingCard": "Queen of clubs",
+              "summary": "Enmity between you and an outsider.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 253
+              }
+            },
+            "Fool": {
+              "plaque": "Fool",
+              "tarotCard": "0. The Fool",
+              "playingCard": "Joker (with trademark)",
+              "summary": "Lose 10,000 experience points and you must draw again.",
+              "discardedWhenDrawn": true,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 254
+              }
+            },
+            "Gem": {
+              "plaque": "Gem",
+              "tarotCard": "Seven of cups",
+              "playingCard": "Two of hearts",
+              "summary": "Gain your choice of twenty-five pieces of jewelry or fifty gems.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 255
+              }
+            },
+            "Idiot": {
+              "plaque": "Idiot",
+              "tarotCard": "Two of pentacles",
+              "playingCard": "Two of clubs",
+              "summary": "Lose Intelligence (permanent drain). You may draw again.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 256
+              }
+            },
+            "Jester": {
+              "plaque": "Jester",
+              "tarotCard": "XII. The Hanged Man",
+              "playingCard": "Joker (without trademark)",
+              "summary": "Gain 10,000 XP or two more draws from the deck.",
+              "discardedWhenDrawn": true,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 257
+              }
+            },
+            "Key": {
+              "plaque": "Key",
+              "tarotCard": "V. The Hierophant",
+              "playingCard": "Queen of hearts",
+              "summary": "Gain a major magic weapon.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 258
+              }
+            },
+            "Knight": {
+              "plaque": "Knight",
+              "tarotCard": "Page of swords",
+              "playingCard": "Jack of hearts",
+              "summary": "Gain the service of a 4th-level fighter.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 259
+              }
+            },
+            "Moon": {
+              "plaque": "Moon",
+              "tarotCard": "XVIII. The Moon",
+              "playingCard": "Queen of diamonds",
+              "summary": "You are granted 1d4 wishes.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 260
+              }
+            },
+            "Rogue": {
+              "plaque": "Rogue",
+              "tarotCard": "Five of swords",
+              "playingCard": "Jack of spades",
+              "summary": "One of your friends turns against you.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 261
+              }
+            },
+            "Ruin": {
+              "plaque": "Ruin",
+              "tarotCard": "XVI. The Tower",
+              "playingCard": "King of spades",
+              "summary": "Immediately lose all wealth and real property.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 262
+              }
+            },
+            "Skull": {
+              "plaque": "Skull",
+              "tarotCard": "XIII. Death",
+              "playingCard": "Jack of clubs",
+              "summary": "Defeat dread wraith or be forever destroyed.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 263
+              }
+            },
+            "Star": {
+              "plaque": "Star",
+              "tarotCard": "XVII. The Star",
+              "playingCard": "Jack of diamonds",
+              "summary": "Immediately gain a +2 inherent bonus to one ability score.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 264
+              }
+            },
+            "Sun": {
+              "plaque": "Sun",
+              "tarotCard": "XIX. The Sun",
+              "playingCard": "King of diamonds",
+              "summary": "Gain beneficial medium wondrous item and 50,000 XP.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 265
+              }
+            },
+            "Talons": {
+              "plaque": "Talons",
+              "tarotCard": "Queen of pentacles",
+              "playingCard": "Ace of clubs",
+              "summary": "All magic items you possess disappear permanently.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 266
+              }
+            },
+            "Throne": {
+              "plaque": "Throne",
+              "tarotCard": "Four of staves",
+              "playingCard": "King of hearts",
+              "summary": "Gain a +6 bonus on Diplomacy checks plus a small keep.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 267
+              }
+            },
+            "Vizier": {
+              "plaque": "Vizier",
+              "tarotCard": "IX. The Hermit",
+              "playingCard": "Ace of diamonds",
+              "summary": "Know the answer to your next dilemma.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 268
+              }
+            },
+            "The Void": {
+              "plaque": "The Void",
+              "tarotCard": "Eight of swords",
+              "playingCard": "King of clubs",
+              "summary": "Body functions, but soul is trapped elsewhere.",
+              "discardedWhenDrawn": false,
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 269
+              }
+            }
+          },
+          "effectsByCardId": {
+            "Balance": {
+              "text": "Balance: The character must change to a radically different alignment. If the character fails to act according to the new alignment, she gains a negative level.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 271
+              }
+            },
+            "Comet": {
+              "text": "Comet: The character must single-handedly defeat the next hostile monster or monsters encountered, or the benefit is lost. If successful, the character gains enough XP to attain the next experience level.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 273
+              }
+            },
+            "Donjon": {
+              "text": "Donjon: This card signifies imprisonment— either by the imprisonment spell or by some powerful being. All gear and spells are stripped from the victim in any case. Draw no more cards.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 275
+              }
+            },
+            "Euryale": {
+              "text": "Euryale: The medusalike visage of this card brings a curse that only the fates card or a deity can remove. The –1 penalty on all saving throws is otherwise permanent.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 277
+              }
+            },
+            "The Fates": {
+              "text": "Fates: This card enables the character to avoid even an instantaneous occurrence if so desired, for the fabric of reality is unraveled and respun. Note that it does not enable something to happen. It can only stop something from happening or reverse a past occurrence. The reversal is only for the character who drew the card; other party members may have to endure the situation.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 279
+              }
+            },
+            "Flames": {
+              "text": "Flames: Hot anger, jealousy, and envy are but a few of the possible motivational forces for the enmity. The enmity of the outsider can’t be ended until one of the parties has been slain. Determine the outsider randomly, and assume that it attacks the character (or plagues her life in some way) within 1d20 days.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 281
+              }
+            },
+            "Fool": {
+              "text": "Fool: The payment of XP and the redraw are mandatory. This card is always discarded when drawn, unlike all others except the jester.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 283
+              }
+            },
+            "Gem": {
+              "text": "Gem: This card indicates wealth. The jewelry is all gold set with gems, each piece worth 2,000 gp, the gems 1,000 gp value each.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 285
+              }
+            },
+            "Idiot": {
+              "text": "Idiot: This card causes the drain of 1d4+1 points of Intelligence immediately. The additional draw is optional.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 287
+              }
+            },
+            "Jester": {
+              "text": "Jester: This card is always discarded when drawn, unlike all others except the fool. The redraws are optional.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 289
+              }
+            },
+            "Key": {
+              "text": "Key: The magic weapon granted must be one usable by the character. It suddenly appears out of nowhere in the character’s hand.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 291
+              }
+            },
+            "Knight": {
+              "text": "Knight: The fighter appears out of nowhere and serves loyally until death. He or she is of the same race (or kind) and gender as the character.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 293
+              }
+            },
+            "Moon": {
+              "text": "Moon: This card sometimes bears the image of a moonstone gem with the appropriate number of wishes shown as gleams therein; sometimes it depicts a moon with its phase indicating the number of wishes (full = four; gibbous = three; half = two; quarter = one). These wishes are the same as those granted by the 9th-level wizard spell and must be used within a number of minutes equal to the number received.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 295
+              }
+            },
+            "Rogue": {
+              "text": "Rogue: When this card is drawn, one of the character’s NPC friends (preferably a cohort) is totally alienated and forever after hostile. If the character has no cohorts, the enmity of some powerful personage (or community, or religious order) can be substituted. The hatred is secret until the time is ripe for it to be revealed with devastating effect.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 297
+              }
+            },
+            "Ruin": {
+              "text": "Ruin: As implied by its name, when this card is drawn, all nonmagical possessions of the drawer are lost.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 299
+              }
+            },
+            "Skull": {
+              "text": "Skull: A dread wraith appears. Treat this creature as an unturnable undead. The character must fight it alone—if others help, they get dread wraiths to fight as well. If the character is slain, she is slain forever and cannot be revived, even with a wish or a miracle.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 301
+              }
+            },
+            "Star": {
+              "text": "Star: The 2 points are added to any ability the character chooses. They cannot be divided among two abilities.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 303
+              }
+            },
+            "Sun": {
+              "text": "Sun: Roll for a medium wondrous item until a useful item is indicated.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 305
+              }
+            },
+            "Talons": {
+              "text": "Talons: When this card is drawn, every magic item owned or possessed by the character is instantly and irrevocably gone.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 307
+              }
+            },
+            "Throne": {
+              "text": "Throne: The character becomes a true leader in people’s eyes. The castle gained appears in any open area she wishes (but the decision where to place it must be made within 1 hour).",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 309
+              }
+            },
+            "Vizier": {
+              "text": "Vizier: This card empowers the character drawing it with the one-time ability to call upon a source of wisdom to solve any single problem or answer fully any question upon her request. The query or request must be made within one year. Whether the information gained can be successfully acted upon is another question entirely.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 311
+              }
+            },
+            "The Void": {
+              "text": "The Void: This black card spells instant disaster. The character’s body continues to function, as though comatose, but her psyche is trapped in a prison somewhere—in an object on a far plane or planet, possibly in the possession of an outsider. A wish or a miracle does not bring the character back, instead merely revealing the plane of entrapment. Draw no more cards.",
+              "source": {
+                "file": "INTELLIGENT & ARTIFACTS.txt",
+                "line": 313
+              }
+            }
+          },
+          "draw": {
+            "announceCountBeforeDrawing": true,
+            "drawsWithinHours": 1,
+            "neverMoreThanAnnounced": true,
+            "cardsFlipOutOnTheirOwnIfNotWillinglyDrawn": true,
+            "jesterElection": "the possessor may elect to draw two additional cards",
+            "jesterElectionSource": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 242
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 242
+            }
+          },
+          "replacement": {
+            "cardsAreReplacedExcept": "the fool and the jester, which are discarded",
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 245
+            }
+          },
+          "source": {
+            "file": "INTELLIGENT & ARTIFACTS.txt",
+            "line": 242
+          }
+        }
       },
       "artifact:hammer-of-thunderbolts": {
         "id": "artifact:hammer-of-thunderbolts",
@@ -264999,7 +265488,239 @@
           "file": "INTELLIGENT & ARTIFACTS.txt",
           "line": 419
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "orbProfile": {
+          "orbCount": 10,
+          "keyedVarieties": [
+            "black",
+            "blue",
+            "brass",
+            "bronze",
+            "copper",
+            "gold",
+            "green",
+            "red",
+            "silver",
+            "white"
+          ],
+          "breathUsesPerDay": 3,
+          "dominate": {
+            "withinFt": 500,
+            "asSpell": "dominate monster",
+            "keyedVarietyOnly": true,
+            "save": {
+              "kind": "Will",
+              "dc": 25,
+              "note": "spell resistance is not useful against this effect"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 419
+            }
+          },
+          "individualPowers": {
+            "oncePerRound": true,
+            "casterLevel": 10,
+            "byOrb": {
+              "black": {
+                "text": "Fly (Will DC 17 negates).",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 425
+                }
+              },
+              "blue": {
+                "text": "Haste (Fortitude DC 17 negates).",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 427
+                }
+              },
+              "brass": {
+                "text": "Teleport (Will DC 19 negates).",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 429
+                }
+              },
+              "bronze": {
+                "text": "Scrying (Will DC 18 negates).",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 431
+                }
+              },
+              "copper": {
+                "text": "Suggestion (Will DC 17 negates).",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 433
+                }
+              },
+              "gold": {
+                "text": "The owner of the gold Orb can call upon any power possessed by one of the other Orbs—including the dominate and breath weapon abilities but not AC, save bonuses, or breath weapon immunity—but can only use an individual power once per day. She can use dominate on any other possessor of an Orb within 1 mile (Will DC 23 negates).",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 435
+                }
+              },
+              "green": {
+                "text": "Spectral hand.",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 437
+                }
+              },
+              "red": {
+                "text": "Wall of fire.",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 439
+                }
+              },
+              "silver": {
+                "text": "Cure critical wounds (Will DC 18 half ).",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 441
+                }
+              },
+              "white": {
+                "text": "Protection from energy (cold) (Fortitude DC 17 negates).",
+                "source": {
+                  "file": "INTELLIGENT & ARTIFACTS.txt",
+                  "line": 443
+                }
+              }
+            },
+            "goldOrb": {
+              "canCallUpon": "any power possessed by one of the other Orbs — including dominate and breath weapon abilities but not AC, save bonuses, or breath weapon immunity",
+              "individualPowerOncePerDay": true,
+              "dominateOtherPossessors": {
+                "within": "1 mile",
+                "save": {
+                  "kind": "Will",
+                  "dc": 23
+                }
+              }
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 423
+            }
+          },
+          "communication": {
+            "withOtherOrbPossessors": "verbally and visually",
+            "dragonSense": "knows whether there are dragons within 10 miles at all times; keyed variety 100 miles; within 1 mile the exact location and age",
+            "enmity": "the bearer earns the enmity forever of all dragonkind, even if she later loses the item",
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 421
+            }
+          },
+          "bestowal": {
+            "acAndSaveBonuses": "of the dragon within — these values REPLACE the character’s own, better or worse, and cannot be modified short of ridding the character of the Orb",
+            "breathImmunity": "of the keyed dragon variety — but only the breath weapon",
+            "breathWeaponUse": "3/day, the breath weapon of the dragon in the Orb",
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 419
+            }
+          },
+          "source": {
+            "file": "INTELLIGENT & ARTIFACTS.txt",
+            "line": 419
+          }
+        },
+        "commandWordPowers": [
+          {
+            "id": "dominate-dragon",
+            "action": "standard",
+            "activation": "command-word",
+            "payload": {
+              "asSpell": "dominate monster",
+              "withinFt": 500,
+              "keyedVarietyOnly": true,
+              "save": {
+                "kind": "Will",
+                "dc": 25,
+                "spellResistanceUseless": true
+              },
+              "dominationResolution": "caller-side dominate monster adjudication of the keyed dragon"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 419
+            }
+          },
+          {
+            "id": "breath-weapon",
+            "action": null,
+            "activation": "command-word",
+            "dailyLimit": 3,
+            "payload": {
+              "breathOf": "the keyed dragon",
+              "worldResolution": "the caller adjudicates the keyed dragon’s breath weapon damage and shape",
+              "ownerIsImmune": "to the keyed dragon’s breath weapon (only the breath weapon)"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 419
+            }
+          },
+          {
+            "id": "individual-power",
+            "action": null,
+            "activation": "command-word",
+            "payload": {
+              "oncePerRound": true,
+              "casterLevel": 10,
+              "byOrbTexts": {
+                "black": "Fly (Will DC 17 negates).",
+                "blue": "Haste (Fortitude DC 17 negates).",
+                "brass": "Teleport (Will DC 19 negates).",
+                "bronze": "Scrying (Will DC 18 negates).",
+                "copper": "Suggestion (Will DC 17 negates).",
+                "gold": "The owner of the gold Orb can call upon any power possessed by one of the other Orbs—including the dominate and breath weapon abilities but not AC, save bonuses, or breath weapon immunity—but can only use an individual power once per day. She can use dominate on any other possessor of an Orb within 1 mile (Will DC 23 negates).",
+                "green": "Spectral hand.",
+                "red": "Wall of fire.",
+                "silver": "Cure critical wounds (Will DC 18 half ).",
+                "white": "Protection from energy (cold) (Fortitude DC 17 negates)."
+              },
+              "worldResolution": "caller-side adjudication of the verbatim power text"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 419
+            }
+          }
+        ],
+        "passiveEffects": [
+          {
+            "bestowal": {
+              "text": "of the dragon within — these values REPLACE the character’s own, better or worse, and cannot be modified short of ridding the character of the Orb"
+            },
+            "breathImmunity": {
+              "text": "of the keyed dragon variety — but only the breath weapon"
+            },
+            "breathWeaponUse": {
+              "text": "3/day, the breath weapon of the dragon in the Orb"
+            },
+            "dragonSense": {
+              "text": "knows whether there are dragons within 10 miles at all times; keyed variety 100 miles; within 1 mile the exact location and age"
+            },
+            "orbCommunion": {
+              "text": "verbally and visually"
+            },
+            "enmity": {
+              "text": "The bearer of one of these Orbs earns the enmity forever of all dragonkind for profiting by the enslavement of one of their kin, even if she later loses the item"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 419
+            }
+          }
+        ]
       },
       "artifact:saints-mace": {
         "id": "artifact:saints-mace",
@@ -265012,7 +265733,44 @@
           "file": "INTELLIGENT & ARTIFACTS.txt",
           "line": 445
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "commandWordPowers": [
+          {
+            "id": "searing-light",
+            "action": null,
+            "activation": "command-word",
+            "payload": {
+              "asSpell": "searing light",
+              "atWill": true,
+              "casterLevel": 20,
+              "projectedFrom": "the mace",
+              "worldResolution": "caller-side searing light"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 445
+            }
+          }
+        ],
+        "passiveEffects": [
+          {
+            "weapon": {
+              "base": "heavy mace",
+              "enhancementBonus": 5,
+              "specialAbilities": [
+                "holy",
+                "axiomatic",
+                "disruption"
+              ],
+              "appearance": "a simple, well-used cudgel",
+              "weaponSheet": "the caller applies the enhancement and special abilities to the wielded weapon"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 445
+            }
+          }
+        ]
       },
       "artifact:shadowstaff": {
         "id": "artifact:shadowstaff",
@@ -265025,7 +265783,101 @@
           "file": "INTELLIGENT & ARTIFACTS.txt",
           "line": 447
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "commandWordPowers": [
+          {
+            "id": "summon-shadows",
+            "action": null,
+            "activation": "command-word",
+            "dailyLimit": 3,
+            "payload": {
+              "summons": "2d4 shadows",
+              "callerDice": "2d4",
+              "asSpell": "summon monster V",
+              "casterLevel": 20,
+              "shadowsImmuneToTurning": true,
+              "worldResolution": "caller-side summons"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 451
+            }
+          },
+          {
+            "id": "summon-nightshade",
+            "action": null,
+            "activation": "command-word",
+            "dailyLimit": 1,
+            "payload": {
+              "summons": "a nightcrawler nightshade",
+              "asSpell": "summon monster IX",
+              "casterLevel": 20,
+              "window": {
+                "days": 30,
+                "text": "once per month"
+              },
+              "worldResolution": "caller-side summons"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 451
+            }
+          },
+          {
+            "id": "shadow-form",
+            "action": null,
+            "activation": "command-word",
+            "dailyLimit": 3,
+            "payload": {
+              "becomes": "a living shadow",
+              "movementAs": "the gaseous form spell",
+              "worldResolution": "caller-side form"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 451
+            }
+          },
+          {
+            "id": "shadow-bolt",
+            "action": null,
+            "activation": "command-word",
+            "dailyLimit": 3,
+            "payload": {
+              "ray": true,
+              "damage": "10d6",
+              "damageKind": "cold",
+              "rangeFt": 100,
+              "worldResolution": "caller-side ray attack"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 451
+            }
+          }
+        ],
+        "passiveEffects": [
+          {
+            "shadowyWielder": {
+              "incorporeal": "slightly shadowy and incorporeal",
+              "acBonus": 4,
+              "reflexSaveBonus": 4,
+              "stacks": "with any other bonuses"
+            },
+            "lightPenalty": {
+              "when": [
+                "bright light (such as that of the sun, but not a torch)",
+                "absolute darkness"
+              ],
+              "amount": -2,
+              "on": "all attack rolls, saves, and checks"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 451
+            }
+          }
+        ]
       },
       "artifact:shield-of-the-sun": {
         "id": "artifact:shield-of-the-sun",
@@ -265038,7 +265890,81 @@
           "file": "INTELLIGENT & ARTIFACTS.txt",
           "line": 459
         },
-        "resolution": "reference-only"
+        "resolution": "supported-workflow",
+        "passiveEffects": [
+          {
+            "shield": {
+              "base": "+5 large shield",
+              "emblazonedWith": "the symbol of the sun",
+              "shieldSheet": "the caller applies the +5 large shield to the wielder’s shield slot"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 459
+            }
+          },
+          {
+            "spellcasting": {
+              "asIf": "a 20th-level paladin with a Wisdom score of 20",
+              "cumulative": "with any existing spells per day, even for a paladin",
+              "spellsPerDay": "the caller grants the 20th-level paladin, Wisdom 20 spells per day"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 459
+            }
+          },
+          {
+            "resistances": {
+              "spellResistance": 15,
+              "energyAbsorption": {
+                "firstPoints": 10,
+                "of": [
+                  "fire",
+                  "cold",
+                  "acid",
+                  "electricity",
+                  "sonic"
+                ]
+              }
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 459
+            }
+          },
+          {
+            "yearlyQuest": {
+              "required": true,
+              "noSavingThrow": true,
+              "behestOf": "a lawful good deity"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 459
+            }
+          },
+          {
+            "misalignedWielder": {
+              "gainsFourNegativeLevels": true,
+              "alignments": [
+                "LE",
+                "NE",
+                "CE",
+                "CN",
+                "CG"
+              ],
+              "neverActualLevelLoss": true,
+              "remainWhileInHand": true,
+              "cannotBeOvercome": "including restoration spells",
+              "disappearWhen": "the shield is stowed or leaves the wearer’s possession"
+            },
+            "source": {
+              "file": "INTELLIGENT & ARTIFACTS.txt",
+              "line": 459
+            }
+          }
+        ]
       },
       "magic:ring-protection-1": {
         "id": "magic:ring-protection-1",
@@ -457094,11 +458020,369 @@
         "corePath": "/inventory/itemsById/artifact:book-of-infinite-spells",
         "sourcePath": "/inventory/itemsById/artifact:book-of-infinite-spells/source"
       },
+      "inventory.itemsById/artifact:book-of-infinite-spells/bookProfile": {
+        "title": "Book profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:book-of-infinite-spells/bookProfile",
+        "sourcePath": "/inventory/itemsById/artifact:book-of-infinite-spells/bookProfile/source"
+      },
+      "inventory.itemsById/artifact:book-of-infinite-spells/bookProfile/pageNature": {
+        "title": "Page nature",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:book-of-infinite-spells/bookProfile/pageNature"
+      },
+      "inventory.itemsById/artifact:book-of-infinite-spells/bookProfile/negativeLevel": {
+        "title": "Negative level",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:book-of-infinite-spells/bookProfile/negativeLevel"
+      },
       "inventory.itemsById/artifact:deck-of-many-things": {
         "title": "Deck of Many Things",
         "kind": "reference",
         "corePath": "/inventory/itemsById/artifact:deck-of-many-things",
         "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile": {
+        "title": "Deck profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById": {
+        "title": "Cards by id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Balance": {
+        "title": "Balance",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Balance",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Balance/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Balance/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Comet": {
+        "title": "Comet",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Comet",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Comet/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Comet/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Donjon": {
+        "title": "Donjon",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Donjon",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Donjon/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Donjon/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Euryale": {
+        "title": "Euryale",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Euryale",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Euryale/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Euryale/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/The Fates": {
+        "title": "The fates",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/The Fates",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/The Fates/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/The Fates/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Flames": {
+        "title": "Flames",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Flames",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Flames/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Flames/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Fool": {
+        "title": "Fool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Fool",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Fool/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Fool/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Gem": {
+        "title": "Gem",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Gem",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Gem/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Gem/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Idiot": {
+        "title": "Idiot",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Idiot",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Idiot/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Idiot/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Jester": {
+        "title": "Jester",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Jester",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Jester/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Jester/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Key": {
+        "title": "Key",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Key",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Key/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Key/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Knight": {
+        "title": "Knight",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Knight",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Knight/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Knight/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Moon": {
+        "title": "Moon",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Moon",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Moon/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Moon/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Rogue": {
+        "title": "Rogue",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Rogue",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Rogue/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Rogue/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Ruin": {
+        "title": "Ruin",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Ruin",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Ruin/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Ruin/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Skull": {
+        "title": "Skull",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Skull",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Skull/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Skull/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Star": {
+        "title": "Star",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Star",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Star/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Star/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Sun": {
+        "title": "Sun",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Sun",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Sun/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Sun/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Talons": {
+        "title": "Talons",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Talons",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Talons/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Talons/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Throne": {
+        "title": "Throne",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Throne",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Throne/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Throne/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Vizier": {
+        "title": "Vizier",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Vizier",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Vizier/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/Vizier/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/cardsById/The Void": {
+        "title": "The void",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/The Void",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/The Void/summary",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/cardsById/The Void/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId": {
+        "title": "Effects by card id",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Balance": {
+        "title": "Balance",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Balance",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Balance/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Balance/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Comet": {
+        "title": "Comet",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Comet",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Comet/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Comet/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Donjon": {
+        "title": "Donjon",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Donjon",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Donjon/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Donjon/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Euryale": {
+        "title": "Euryale",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Euryale",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Euryale/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Euryale/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/The Fates": {
+        "title": "The fates",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/The Fates",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/The Fates/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/The Fates/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Flames": {
+        "title": "Flames",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Flames",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Flames/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Flames/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Fool": {
+        "title": "Fool",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Fool",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Fool/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Fool/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Gem": {
+        "title": "Gem",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Gem",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Gem/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Gem/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Idiot": {
+        "title": "Idiot",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Idiot",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Idiot/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Idiot/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Jester": {
+        "title": "Jester",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Jester",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Jester/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Jester/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Key": {
+        "title": "Key",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Key",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Key/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Key/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Knight": {
+        "title": "Knight",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Knight",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Knight/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Knight/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Moon": {
+        "title": "Moon",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Moon",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Moon/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Moon/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Rogue": {
+        "title": "Rogue",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Rogue",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Rogue/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Rogue/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Ruin": {
+        "title": "Ruin",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Ruin",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Ruin/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Ruin/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Skull": {
+        "title": "Skull",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Skull",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Skull/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Skull/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Star": {
+        "title": "Star",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Star",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Star/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Star/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Sun": {
+        "title": "Sun",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Sun",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Sun/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Sun/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Talons": {
+        "title": "Talons",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Talons",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Talons/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Talons/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Throne": {
+        "title": "Throne",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Throne",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Throne/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Throne/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Vizier": {
+        "title": "Vizier",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Vizier",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Vizier/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/Vizier/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/The Void": {
+        "title": "The void",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/The Void",
+        "textPath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/The Void/text",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/effectsByCardId/The Void/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/draw": {
+        "title": "Draw",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/draw",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/draw/source"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/draw/jesterElectionSource": {
+        "title": "Jester election source",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/draw/jesterElectionSource",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/draw/jesterElectionSource/file"
+      },
+      "inventory.itemsById/artifact:deck-of-many-things/deckProfile/replacement": {
+        "title": "Replacement",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/replacement",
+        "sourcePath": "/inventory/itemsById/artifact:deck-of-many-things/deckProfile/replacement/source"
       },
       "inventory.itemsById/artifact:hammer-of-thunderbolts": {
         "title": "Hammer of Thunderbolts",
@@ -457148,17 +458432,246 @@
         "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind",
         "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/source"
       },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile": {
+        "title": "Orb profile",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/dominate": {
+        "title": "Dominate",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/dominate",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/dominate/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/dominate/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/dominate/save"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers": {
+        "title": "Individual powers",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb": {
+        "title": "By orb",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/black": {
+        "title": "Black",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/black",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/black/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/black/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/blue": {
+        "title": "Blue",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/blue",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/blue/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/blue/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/brass": {
+        "title": "Brass",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/brass",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/brass/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/brass/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/bronze": {
+        "title": "Bronze",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/bronze",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/bronze/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/bronze/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/copper": {
+        "title": "Copper",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/copper",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/copper/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/copper/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/gold": {
+        "title": "Gold",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/gold",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/gold/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/gold/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/green": {
+        "title": "Green",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/green",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/green/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/green/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/red": {
+        "title": "Red",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/red",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/red/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/red/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/silver": {
+        "title": "Silver",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/silver",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/silver/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/silver/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/white": {
+        "title": "White",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/white",
+        "textPath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/white/text",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/byOrb/white/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/goldOrb": {
+        "title": "Gold orb",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/goldOrb"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/goldOrb/dominateOtherPossessors": {
+        "title": "Dominate other possessors",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/goldOrb/dominateOtherPossessors"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/goldOrb/dominateOtherPossessors/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/individualPowers/goldOrb/dominateOtherPossessors/save"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/communication": {
+        "title": "Communication",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/communication",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/communication/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/orbProfile/bestowal": {
+        "title": "Bestowal",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/bestowal",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/orbProfile/bestowal/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/commandWordPowers/dominate-dragon": {
+        "title": "Dominate dragon",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/0",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/0/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/commandWordPowers/dominate-dragon/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/commandWordPowers/dominate-dragon/payload/save": {
+        "title": "Save",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/0/payload/save"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/commandWordPowers/breath-weapon": {
+        "title": "Breath weapon",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/1",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/1/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/commandWordPowers/breath-weapon/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/commandWordPowers/individual-power": {
+        "title": "Individual power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/2",
+        "sourcePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/2/source"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/commandWordPowers/individual-power/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/artifact:orbs-of-dragonkind/commandWordPowers/individual-power/payload/byOrbTexts": {
+        "title": "By orb texts",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:orbs-of-dragonkind/commandWordPowers/2/payload/byOrbTexts"
+      },
       "inventory.itemsById/artifact:saints-mace": {
         "title": "The Saint’s Mace",
         "kind": "reference",
         "corePath": "/inventory/itemsById/artifact:saints-mace",
         "sourcePath": "/inventory/itemsById/artifact:saints-mace/source"
       },
+      "inventory.itemsById/artifact:saints-mace/commandWordPowers/searing-light": {
+        "title": "Searing light",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:saints-mace/commandWordPowers/0",
+        "sourcePath": "/inventory/itemsById/artifact:saints-mace/commandWordPowers/0/source"
+      },
+      "inventory.itemsById/artifact:saints-mace/commandWordPowers/searing-light/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:saints-mace/commandWordPowers/0/payload"
+      },
       "inventory.itemsById/artifact:shadowstaff": {
         "title": "The Shadowstaff",
         "kind": "reference",
         "corePath": "/inventory/itemsById/artifact:shadowstaff",
         "sourcePath": "/inventory/itemsById/artifact:shadowstaff/source"
+      },
+      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-shadows": {
+        "title": "Summon shadows",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/0",
+        "sourcePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/0/source"
+      },
+      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-shadows/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/0/payload"
+      },
+      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-nightshade": {
+        "title": "Summon nightshade",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1",
+        "sourcePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1/source"
+      },
+      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-nightshade/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1/payload"
+      },
+      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/summon-nightshade/payload/window": {
+        "title": "Window",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1/payload/window",
+        "textPath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/1/payload/window/text"
+      },
+      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/shadow-form": {
+        "title": "Shadow form",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/2",
+        "sourcePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/2/source"
+      },
+      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/shadow-form/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/2/payload"
+      },
+      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/shadow-bolt": {
+        "title": "Shadow bolt",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/3",
+        "sourcePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/3/source"
+      },
+      "inventory.itemsById/artifact:shadowstaff/commandWordPowers/shadow-bolt/payload": {
+        "title": "Payload",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:shadowstaff/commandWordPowers/3/payload"
       },
       "inventory.itemsById/artifact:shield-of-the-sun": {
         "title": "The Shield of the Sun",

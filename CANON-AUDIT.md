@@ -38,10 +38,14 @@ and the mask's strike), then its big-machine slice (the iron flask's capture and
 transactions, the cube of force's renewed charge pool and face screens, the mirror of life
 trapping's fifteen cells, and the stamps — robe of stars, helm of brilliance, mirror of
 opposition, cubic gate, frost cube, the well of many worlds, the apparatus of the crab),
-dropping the tail to 16 entries: three wondrous recorded stays (the flagged carpet row,
-universal solvent, the unguent) and the thirteen artifacts, whose typing the owner directs
-(type where machinery exists, build new machines where needed, another integration pass
-afterwards if needs be).
+dropping the tail to 16 entries (three wondrous recorded stays and the thirteen artifacts).
+The artifacts phase then began under the owner's ruling — type where machinery exists, build
+new machines where needed, another integration pass afterwards if needs be — with its first
+slice typing six artifacts on new artifact machines and the pooled powers (the book of
+infinite spells' page ledger and daily castings, the deck of many things' announced draws
+over the 22 plaques, the orbs of dragonkind's keyed varieties, three daily breaths, and the
+once-per-round power, plus the saint's mace, the Shadowstaff, and the shield of the sun),
+leaving seven artifacts for the new-machine slices.
 
 1. **Next implementation milestone — open prioritization, not a rule dispute.** Choose the next area
    to develop. Delivered since the last refresh: the form/template machinery and its remainder
@@ -70,10 +74,13 @@ afterwards if needs be).
    the mask of the skull), and the big-machine slice (the iron flask, the cube of force, the
    mirror of life trapping, the robe of stars, the helm of brilliance, the mirror of
    opposition, the cubic gate, the cube of frost resistance, the well of many worlds, the
-   apparatus of the crab). The
-   remaining reference-only item tail is 16 entries: three wondrous recorded stays (the
-   flagged 6-ft-by-9-ft carpet row, universal solvent, the unguent of timelessness) and the
-   thirteen artifacts — every item family's recorded design need is now typed through the 2026-12-06
+   apparatus of the crab), and the artifacts' first slice (the book of infinite spells, the
+   deck of many things, the orbs of dragonkind, the saint's mace, the Shadowstaff, the shield
+   of the sun). The
+   remaining reference-only item tail is 10 entries: three wondrous recorded stays (the
+   flagged 6-ft-by-9-ft carpet row, universal solvent, the unguent of timelessness) and seven
+   artifacts (hammer of thunderbolts, philosopher's stone, staff of the magi, the three
+   talismans, moaning diamond) — every item family's recorded design need is now typed through the 2026-12-06
    machines, the rings family included), tracked with canon text in
    [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md); no open design need remains in the tail —
    what stays reference-only does so on deliberate recorded reasons (the flagged 6-ft-by-9-ft

@@ -53,6 +53,7 @@ if __package__:
     from .game_time import casting_timing, duration_timing, timing_catalog
     from .timing_audit import catalog as timing_audit_catalog, usage_index
     from .wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_scrying, link_wondrous_oddballs, link_wondrous_uniques
+    from .artifact_links import link_artifacts
     from .vocab_items import link_vocab_items
     from .prayer_beads import link_strand_profiles
     from .cursed_items import link_cursed_items
@@ -107,6 +108,7 @@ else:
     from game_time import casting_timing, duration_timing, timing_catalog
     from timing_audit import catalog as timing_audit_catalog, usage_index
     from wondrous_items import link_wondrous, link_wondrous_powers, link_summon_items, link_wondrous_containers, link_wondrous_consumables, link_wondrous_instruments, link_wondrous_scrying, link_wondrous_oddballs, link_wondrous_uniques
+    from artifact_links import link_artifacts
     from vocab_items import link_vocab_items
     from prayer_beads import link_strand_profiles
     from cursed_items import link_cursed_items
@@ -2018,6 +2020,7 @@ def build(old):
             items[item_id] = dict(id=item_id, name=artifact_record['name'], kind='magic-accessory',
                                   family='artifact', artifactId=key, tier=artifact_record['tier'],
                                   source=artifact_record['source'], resolution='reference-only')
+    link_artifacts(items, artifact_records, source)
 
     accessory_tables = magic_accessory_tables(lines, source, slug, magic_price_coins)
     accessory_tables["activationTimingByMethodId"] = activation_timing_catalog(lines, source)

@@ -50,29 +50,10 @@ _Note: consumption count unstated in prose — not invented (audit)._
 > Universal Solvent: This substance has the unique property of being able to dissolve sovereign glue
 > and tanglefoot bags. Applying the solvent is a standard action.
 
-## Artifacts (13)
+## Artifacts (7)
 
 _Note: artifacts enter campaigns only by deliberate choice — the source explicitly omits a
 generation table; the profiles carry the prose facts and machines land per item (audit)._
-
-### Book of Infinite Spells
-
-`artifact:book-of-infinite-spells` — INTELLIGENT & ARTIFACTS.txt line 218.
-
-> Book of Infinite Spells: This work bestows upon any character of any class the ability to use the
-> spells within its pages. However, any character not already able to use spells gains one negative
-> level for as long as the book is in her possession or while she uses its power. A book of infinite
-> spells contains 1d8+22 pages. The nature of each page is determined by a dice roll: 01–50, arcane
-> spell; 51–100, divine spell.
-
-### Deck of Many Things
-
-`artifact:deck-of-many-things` — INTELLIGENT & ARTIFACTS.txt line 240.
-
-> Deck of Many Things: A deck of many things (both beneficial and baneful) is usually found in a box
-> or leather pouch. Each deck contains a number of cards or plaques made of ivory or vellum. Each is
-> engraved with glyphs, characters, and sigils. As soon as one of these cards is drawn from the
-> pack, its magic is bestowed upon the person who drew it, for better or worse.
 
 ### Hammer of Thunderbolts
 
@@ -147,53 +128,6 @@ generation table; the profiles carry the prose facts and machines land per item 
 > The Moaning Diamond can summon an elder earth elemental with maximum hit points that serves the
 > caster until it is slain. Only one such elemental can be summoned at a time; if it is slain, a new
 > creature cannot be summoned for 24 hours.
-
-### The Orbs of Dragonkind
-
-`artifact:orbs-of-dragonkind` — INTELLIGENT & ARTIFACTS.txt line 419.
-
-> The Orbs of Dragonkind: Each of these fabled orbs contains the essence and personality of an
-> ancient dragon of a different variety (one for each of the major ten different chromatic and
-> metallic dragons). The bearer of an Orb can dominate dragons of its particular variety within 500
-> feet (as dominate monster), the dragon being forced to make a DC 25 Will save to resist. (Spell
-> resistance is not useful against this effect.) Each Orb of Dragonkind bestows upon the wielder the
-> AC and saving throw bonuses of the dragon within. These values replace whatever values the
-> character would otherwise have, whether they are better or worse. These values cannot be modified
-> by any means short of ridding the character of the Orb. A character possessing an Orb of
-> Dragonkind is immune to the breath weapon—but only the breath weapon—of the dragon variety keyed
-> to the Orb. Finally, a character possessing an Orb can herself use the breath weapon of the dragon
-> in the Orb three times per day.
-
-### The Saint’s Mace
-
-`artifact:saints-mace` — INTELLIGENT & ARTIFACTS.txt line 445.
-
-> The Saint’s Mace: This relic appears to be a simple, well-used cudgel, but its simple appearance
-> hides great power. The saint’s mace has a +5 enhancement bonus and functions as a heavy mace with
-> the holy, axiomatic, and disruption special abilities. The wielder can project searing light from
-> the mace at will, at caster level 20th.
-
-### The Shadowstaff
-
-`artifact:shadowstaff` — INTELLIGENT & ARTIFACTS.txt line 447.
-
-> The Shadowstaff: This artifact was crafted centuries ago, weaving together the wispy strands of
-> shadow itself into a twisted black staff. The Shadowstaff makes the wielder slightly shadowy and
-> incorporeal, granting him a +4 bonus to AC and Reflex saves (which stacks with any other bonuses).
-> However, in bright light (such as that of the sun, but not a torch) or in absolute darkness, the
-> wielder takes a –2 penalty on all attack rolls, saves, and checks.
-
-### The Shield of the Sun
-
-`artifact:shield-of-the-sun` — INTELLIGENT & ARTIFACTS.txt line 459.
-
-> The Shield of the Sun: This +5 large shield, emblazoned with the symbol of the sun, allows the
-> wielder to cast spells as if she were a 20th-level paladin with a Wisdom score of 20. The spells
-> gained are cumulative with any existing spells per day that the character might have, even if
-> she’s already a paladin. The Shield of the Sun also grants spell resistance 15 to its wielder. It
-> absorbs the first 10 points of damage from any energy attack (fire, cold, acid, electricity, or
-> sonic). In return for all this, once per year the shield’s owner must undertake a quest (no saving
-> throw to avoid) at the behest of a lawful good deity.
 
 ---
 

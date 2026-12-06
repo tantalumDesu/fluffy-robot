@@ -1808,3 +1808,33 @@ caller-side). UNTYPED 26 → 16: three wondrous recorded stays (the flagged 6-ft
 carpet row, universal solvent, the unguent of timelessness) and the thirteen artifacts, whose
 typing the owner now directs — type where machinery exists, build new machines where needed,
 another integration pass afterwards if needs be. Suite 2221 OK. All --checks 0.
+
+## The first artifact slice types six: book, deck, orbs, mace, Shadowstaff, shield (2026-12-06)
+
+The artifacts phase began under the owner's ruling — type where machinery exists, build new
+machines where needed, another integration pass afterwards if needs be. Three new artifact
+machines. The book of infinite spells (tools/book_of_infinite_spells.py, 5 tests):
+materialize_book records the rolled 1d8+22 count and the page the book opens to;
+cast_open_page casts the opened spell on the daily budget — one cast, four when the spell is
+on the owner's class list — with the scroll-equivalence action and provocation confirmed and
+the condition's page-turn chance (10/20/25/30) in the receipt; turn_page advances the one-way
+ledger only after a cast, and the last page vanishes the book. The deck of many things
+(tools/deck_of_many_things.py, 4 tests): announce_draw fixes the allotment before any card
+leaves the pack; draw_card enforces the one-hour window, replaces every card except the
+discarded jester and fool, adds the fool's forced draw beyond the announcement, and elects
+the jester's two additional cards; each receipt carries the verbatim plaque row and effect
+for caller-side adjudication. The orbs of dragonkind (tools/orbs_of_dragonkind.py, 4 tests):
+key_orb binds the instance to one of the ten varieties; use_breath_weapon spends the keyed
+dragon's three daily breaths; dominate_dragon records the DC 25 Will failure (spell
+resistance useless, 500 feet, dominate monster); invoke_orb_power gates the individual power
+to once per round on the 6-second clock. Stamps: the saint's mace (the +5 heavy-mace weapon
+record with holy, axiomatic, and disruption; searing light at will, CL 20), the Shadowstaff
+(four pooled powers — summon shadows 3/day of 2d4 immune to turning, the monthly nightcrawler,
+shadow form 3/day, shadow bolt 3/day of 10d6 cold at 100 feet — and the +4 AC/Reflex shadowy
+wielder with the -2 bright-light-or-absolute-darkness penalty), and the shield of the sun
+(the 20th-level Wisdom-20 paladin casting cumulative with the wielder's own, SR 15, the first
+10 points of any energy attack absorbed, the no-save yearly quest, and the four negative
+levels that stay while the shield is in hand and vanish when it is stowed). UNTYPED
+16 → 10: three wondrous recorded stays and seven artifacts (hammer of thunderbolts,
+philosopher's stone, staff of the magi, the three talismans, moaning diamond) await the
+new-machine slices. Suite 2238 OK. All --checks 0.

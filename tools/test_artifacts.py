@@ -34,10 +34,18 @@ class ArtifactCatalogTest(unittest.TestCase):
         minted = {key for key, record in ARTIFACTS.items()
                   if record['itemId'].startswith('artifact:')}
         self.assertEqual(len(minted), 13)
+        # Six artifacts are typed onto the artifact machines and the pooled
+        # powers (the book, the deck, the orbs, the mace, the Shadowstaff,
+        # the shield); the remaining seven await the new-machine slices.
+        typed = {'book-of-infinite-spells', 'deck-of-many-things',
+                 'orbs-of-dragonkind', 'saints-mace', 'shadowstaff',
+                 'shield-of-the-sun'}
         for key in minted:
             item = ITEMS[ARTIFACTS[key]['itemId']]
             self.assertEqual((item['family'], item['artifactId'], item['resolution']),
-                             ('artifact', key, 'reference-only'), key)
+                             ('artifact', key,
+                              'supported-workflow' if key in typed
+                              else 'reference-only'), key)
 
     def test_the_two_cross_referenced_machines(self):
         sphere = ARTIFACTS['sphere-of-annihilation']
