@@ -4854,3 +4854,22 @@ reads as review); behavioral locking tests now hold the floor. The remaining fin
 recorded: the ladder/pole transcription, the leadership tables, and the magic-sale asymmetry keep,
 and the hireling economy and combat-composition enforcement queue as deferred rules in
 pending-rules.md. Suite 2330 OK. All --checks 0.
+## The campaign scenario binds the ledgers end to end (2026-12-07)
+
+The long-horizon integration pass plays one wizard from first level to a restored drain and asserts
+the exact numbers at every seam. First level takes Scribe Scroll and Power Attack through the
+selection gate (Brew Potion refused at caster level 1); advancement gates every level on XP, refuses
+a crossing without exactly one class choice and a choice without a crossing, and the single-award
+retention cap discards 2001 of a 5000 award; crafting under the no-delevel rule refuses a potion at
+the exact floor, succeeds from a 2999-XP surplus with the debit recorded on the job (6 XP to 5993,
+then the scroll's 3 to 5990) and committed to the character record by the caller; the sale pays
+exactly half for a mundane sword and refuses the crafted potion (no sale basis); combat spends a
+standard action on the campaign clock, declares Power Attack 1:1 at BAB 1, and feints an orc through
+the opposed engine; the wraith's two drain saves come due 24 hours on (the corpus's drain duration),
+fail, and set XP to the midpoint of the previous level (500) while the real ledger stays intact; the
+drained creator's honest caster level 1st refuses the potion on the feat's own prerequisite; and two
+Restoration castings — no XP cost, exactly as the corpus states and the bake types — restore one
+drained level each, riding the corpus's XP rule to the exact minimum for the restored level. The
+pass validated the transcription twice against my own wrong assumptions: Restoration's missing XP
+cost is the corpus's own text, and the 24-hour save window and the one-level-per-casting limit are
+the corpus's own rules. Suite 2332 OK. All --checks 0.
