@@ -50,6 +50,151 @@ _Note: consumption count unstated in prose — not invented (audit)._
 > Universal Solvent: This substance has the unique property of being able to dissolve sovereign glue
 > and tanglefoot bags. Applying the solvent is a standard action.
 
+## Artifacts (13)
+
+_Note: artifacts enter campaigns only by deliberate choice — the source explicitly omits a
+generation table; the profiles carry the prose facts and machines land per item (audit)._
+
+### Book of Infinite Spells
+
+`book-of-infinite-spells` — INTELLIGENT & ARTIFACTS.txt line 218.
+
+> Book of Infinite Spells: This work bestows upon any character of any class the ability to use the
+> spells within its pages. However, any character not already able to use spells gains one negative
+> level for as long as the book is in her possession or while she uses its power. A book of infinite
+> spells contains 1d8+22 pages. The nature of each page is determined by a dice roll: 01–50, arcane
+> spell; 51–100, divine spell.
+
+### Deck of Many Things
+
+`deck-of-many-things` — INTELLIGENT & ARTIFACTS.txt line 240.
+
+> Deck of Many Things: A deck of many things (both beneficial and baneful) is usually found in a box
+> or leather pouch. Each deck contains a number of cards or plaques made of ivory or vellum. Each is
+> engraved with glyphs, characters, and sigils. As soon as one of these cards is drawn from the
+> pack, its magic is bestowed upon the person who drew it, for better or worse.
+
+### Hammer of Thunderbolts
+
+`hammer-of-thunderbolts` — INTELLIGENT & ARTIFACTS.txt line 317.
+
+> Hammer of Thunderbolts: This +3 Large returning warhammer deals 4d6 points of damage on any hit.
+> Further, if the wielder wears a belt of giant Strength and gauntlets of ogre power and he knows
+> that the hammer is a hammer of thunderbolts (not just a +3 warhammer), the weapon can be used to
+> full effect: It gains a total +5 enhancement bonus, allows all belt and gauntlet bonuses to stack
+> (only when using this weapon), and strikes dead any giant upon whom it scores a hit (Fortitude DC
+> 20 negates the death effect but not the damage).
+
+### Philosopher’s Stone
+
+`philosophers-stone` — INTELLIGENT & ARTIFACTS.txt line 323.
+
+> Philosopher’s Stone: This rare substance appears to be an ordinary, sooty piece of blackish rock.
+> If the stone is broken open (break DC 20), a cavity is revealed at the stone’s heart. This cavity
+> is lined with a magical type of quicksilver that enables any arcane spellcaster to transmute base
+> metals (iron and lead) into silver and gold. A single philosopher’s stone can turn from up to
+> 5,000 pounds of iron into silver, or up to 1,000 pounds of lead into gold. However, the
+> quicksilver becomes unstable once the stone is opened and loses its potency within 24 hours, so
+> all transmutations must take place within that period.
+
+### Staff of the Magi
+
+`staff-of-the-magi` — INTELLIGENT & ARTIFACTS.txt line 345.
+
+> Staff of the Magi: A long wooden staff, shod in iron and inscribed with sigils and runes of all
+> types, this potent artifact contains many spell powers and other functions. Some of its powers use
+> charges, while others don’t. The following powers do not use charges:
+
+### Talisman of Pure Good
+
+`talisman-of-pure-good` — INTELLIGENT & ARTIFACTS.txt line 381.
+
+> Talisman of Pure Good: A good (LG, NG, CG) divine spellcaster who possesses this item can cause a
+> flaming crack to open at the feet of an evil (LE, NE, CE) divine spellcaster who is up to 100 feet
+> away. The intended victim is swallowed up forever and sent hurtling to the center of the earth.
+> The wielder of the talisman must be good, and if he is not exceptionally pure in thought and deed
+> the evil character gains a DC 19 Reflex saving throw to leap away from the crack. Obviously, the
+> target must be standing on solid ground for this item to function.
+
+### Talisman of Reluctant Wishes
+
+`talisman-of-reluctant-wishes` — INTELLIGENT & ARTIFACTS.txt line 393.
+
+> Talisman of Reluctant Wishes: A talisman of this sort appears the same as a stone of controlling
+> earth elementals. Its powers are quite different, however, and dependent on the Charisma of the
+> individual holding the talisman. Whenever a character touches a talisman of reluctant wishes, he
+> must make a DC 15 Charisma check.
+
+### Talisman of Ultimate Evil
+
+`talisman-of-ultimate-evil` — INTELLIGENT & ARTIFACTS.txt line 405.
+
+> Talisman of Ultimate Evil: An evil (LE, NE, CE) divine spellcaster who possesses this item can
+> cause a flaming crack to open at the feet of a good (LG, NG, CG) divine spellcaster who is up to
+> 100 feet away. The intended victim is swallowed up forever and sent hurtling to the center of the
+> earth. The wielder of the talisman must be evil, and if she is not exceptionally foul and perverse
+> in the sights of her evil deity the good character gains a DC 19 Reflex save to leap away from the
+> crack. Obviously, the target must be standing on solid ground for this item to function.
+
+### The Moaning Diamond
+
+`moaning-diamond` — INTELLIGENT & ARTIFACTS.txt line 417.
+
+> The Moaning Diamond: The Moaning Diamond appears to be an uncut diamond the size of a human fist.
+> At all times, it gives forth a baleful moaning sound, as if in pain. Despite the noise, the
+> Moaning Diamond is not evil. The wielder of the stone can, three times per day, call upon it to
+> reshape earth and stone as if by the spell stone shape, affecting 5,000 cubic feet of material.
+> The Moaning Diamond can summon an elder earth elemental with maximum hit points that serves the
+> caster until it is slain. Only one such elemental can be summoned at a time; if it is slain, a new
+> creature cannot be summoned for 24 hours.
+
+### The Orbs of Dragonkind
+
+`orbs-of-dragonkind` — INTELLIGENT & ARTIFACTS.txt line 419.
+
+> The Orbs of Dragonkind: Each of these fabled orbs contains the essence and personality of an
+> ancient dragon of a different variety (one for each of the major ten different chromatic and
+> metallic dragons). The bearer of an Orb can dominate dragons of its particular variety within 500
+> feet (as dominate monster), the dragon being forced to make a DC 25 Will save to resist. (Spell
+> resistance is not useful against this effect.) Each Orb of Dragonkind bestows upon the wielder the
+> AC and saving throw bonuses of the dragon within. These values replace whatever values the
+> character would otherwise have, whether they are better or worse. These values cannot be modified
+> by any means short of ridding the character of the Orb. A character possessing an Orb of
+> Dragonkind is immune to the breath weapon—but only the breath weapon—of the dragon variety keyed
+> to the Orb. Finally, a character possessing an Orb can herself use the breath weapon of the dragon
+> in the Orb three times per day.
+
+### The Saint’s Mace
+
+`saints-mace` — INTELLIGENT & ARTIFACTS.txt line 445.
+
+> The Saint’s Mace: This relic appears to be a simple, well-used cudgel, but its simple appearance
+> hides great power. The saint’s mace has a +5 enhancement bonus and functions as a heavy mace with
+> the holy, axiomatic, and disruption special abilities. The wielder can project searing light from
+> the mace at will, at caster level 20th.
+
+### The Shadowstaff
+
+`shadowstaff` — INTELLIGENT & ARTIFACTS.txt line 447.
+
+> The Shadowstaff: This artifact was crafted centuries ago, weaving together the wispy strands of
+> shadow itself into a twisted black staff. The Shadowstaff makes the wielder slightly shadowy and
+> incorporeal, granting him a +4 bonus to AC and Reflex saves (which stacks with any other bonuses).
+> However, in bright light (such as that of the sun, but not a torch) or in absolute darkness, the
+> wielder takes a –2 penalty on all attack rolls, saves, and checks.
+
+### The Shield of the Sun
+
+`shield-of-the-sun` — INTELLIGENT & ARTIFACTS.txt line 459.
+
+> The Shield of the Sun: This +5 large shield, emblazoned with the symbol of the sun, allows the
+> wielder to cast spells as if she were a 20th-level paladin with a Wisdom score of 20. The spells
+> gained are cumulative with any existing spells per day that the character might have, even if
+> she’s already a paladin. The Shield of the Sun also grants spell resistance 15 to its wielder. It
+> absorbs the first 10 points of damage from any energy attack (fire, cold, acid, electricity, or
+> sonic). In return for all this, once per year the shield’s owner must undertake a quest (no saving
+> throw to avoid) at the behest of a lawful good deity.
+
 ---
 
 Beyond items, `python tools/audit_core.py` reports how many spells and feats carry no typed effects;

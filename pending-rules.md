@@ -90,12 +90,14 @@ PC clamps to 1 less than the amount needed for that level) and now carries the h
 HIRELINGS.txt's two-column daily-wage table, from the Labourer's 1 sp through the Sage's 2+ gp (the
 owner's spellings, order, and "2+ gp" range preserved verbatim; no machinery consumes the file yet).
 Still pinned for later, per the owner: **danger pay; the difference between followers and hirelings;
-and what NPC classes qualify** for hireling roles. Earlier owner rulings stand: the cohort share
-rounds down (floor); the cohort lives in a separate leadership roster attached to the leader's
-record, outside the ledger party, with custody and purchases leader-mediated; and the cohort's award
-resolves through a dedicated cohort resolver implementing Leadership's own clamp only — the generic
-single-award cap does not apply to cohorts. When the pinned decisions land, build the economy
-against the wages table and the F5 patterns in EXPLOIT-FINDINGS.md (F5).
+and what NPC classes qualify** for hireling roles. The owner confirmed at the 2026-12-07 project
+audit that the ruleset is not available at present — the economy stays deferred until it arrives;
+nothing further builds on it. Earlier owner rulings stand: the cohort share rounds down (floor); the
+cohort lives in a separate leadership roster attached to the leader's record, outside the ledger
+party, with custody and purchases leader-mediated; and the cohort's award resolves through a
+dedicated cohort resolver implementing Leadership's own clamp only — the generic single-award cap
+does not apply to cohorts. When the pinned decisions land, build the economy against the wages table
+and the F5 patterns in EXPLOIT-FINDINGS.md (F5).
 
 **Resolved (2026-12-07): the vital-statistics intake.** VITAL STATISTICS.txt joins the canon: Table:
 Random Starting Ages (adulthood plus the class-column dice), the cumulative aging prose and Table:

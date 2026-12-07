@@ -17,7 +17,7 @@ else:
 
 DOCS = ('README.md', 'integration-guide.md', 'magic-item-activation-design.md',
         'magic-item-creation-design.md', 'item-custody-design.md', 'item-lifecycle.md',
-        'rule-dialogues.md')
+        'rule-dialogues.md', 'combat-composition-design.md', 'PROJECT-AUDIT.md')
 
 # Backticked call-looking spans that are prose, not helpers: Python builtins
 # used in signature illustrations, and anchored conceptual names.
