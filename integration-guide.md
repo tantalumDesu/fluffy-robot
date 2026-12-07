@@ -1328,6 +1328,14 @@ player helpers receive explicit views and never the ledger. The ledger composes 
 - `new_campaign_ledger(day_id=0)` starts a campaign: party roster, the item-custody ledger,
   identification records, XP awards, the rulings log, and one monotonic entry counter shared by
   every record kind.
+- `save_campaign(ledger, open_encounters=())` ([`tools/campaign_save.py`](tools/campaign_save.py))
+  snapshots the whole composed campaign into a schema-versioned envelope; a fight saved mid-round
+  rides in the envelope's `openEncounters` slot (the live encounter dicts are caller-held between
+  turns). `load_campaign` returns `(ledger, open_encounters)` and fails closed: a newer schema
+  refuses outright, a missing or extra ledger key refuses against the keys `new_campaign_ledger`
+  mints today, malformed records refuse, and older saves load only through a registered migration
+  step per schema version. `save_campaign_json` / `load_campaign_json` are the file-format boundary.
+  Saves are DM-side like the ledger itself — a player view refuses to save.
 - `add_party_member` / `remove_party_member` manage the roster. Leaving while still holding or
   wearing gear refuses; pass `drop_location` (a world location) to drop everything carried or worn,
   contents included. Owned items in tracked storage stay owned — transfer them deliberately.

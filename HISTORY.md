@@ -2162,3 +2162,13 @@ touched — clock edges, repeat spends, quantity and party boundaries, custody c
 attempt-ID idempotency — and all held. Zero holes; the magic-sale refusal and the once-per-round
 step guard confirmed empirically. The reopened thread inventory (owner-blocked, corpus-blocked,
 corpus-grounded) is PROJECT-AUDIT.md section 12. Suite 2390 OK. All --checks 0.
+
+## Campaign persistence lands (2026-12-07)
+
+The audit's foundation recommendation, first slice: `tools/campaign_save.py` snapshots the whole
+composed campaign into a schema-versioned envelope and loads it back fail-closed. The live encounter
+dicts are caller-held, so a fight saved mid-round rides in the envelope's `openEncounters` slot; a
+newer schema refuses outright, a missing or extra ledger key refuses against the keys
+`new_campaign_ledger` mints today, and older saves load only through registered migration steps.
+Eighteen tests pin the lossless JSON round trip, the loaded campaign operating (the encounter owns
+the clock, the fight continues), and every refusal. Suite 2408 OK. All --checks 0.
