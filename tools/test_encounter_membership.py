@@ -257,6 +257,42 @@ class SurfaceNotesTest(unittest.TestCase):
             use_activated_guard(core, stored, 'hero', stored_key)
 
 
+class NonMemberLedgerTest(unittest.TestCase):
+    """Hardening pass (2026-12-07): the round ledger is per-member. An actor
+    outside the roster banks no immediate flag, claims no round use, and
+    spends no attack of opportunity — the roster is the membership."""
+
+    def test_a_non_member_banks_no_immediate_flag(self):
+        encounter = turn('hero', 'rival')
+        from tools.game_time import use_immediate_action
+        with self.assertRaisesRegex(ValueError, 'actor-not-in-the-encounter'):
+            use_immediate_action(encounter, 'STRANGER', flat_footed=False)
+        self.assertEqual(encounter.get('pendingSwiftLossByActorId', {}), {})
+
+    def test_a_non_member_claims_no_round_use(self):
+        encounter = turn('hero', 'rival')
+        from tools.game_time import claim_round_use, round_use_claimed
+        with self.assertRaisesRegex(ValueError, 'actor-not-in-the-encounter'):
+            claim_round_use(encounter, 'STRANGER', 'deflect-arrows')
+        self.assertFalse(round_use_claimed(encounter, 'STRANGER', 'deflect-arrows'))
+
+    def test_a_non_member_spends_no_attack_of_opportunity(self):
+        encounter = turn('hero', 'rival')
+        from tools.game_time import opportunity_spends, record_opportunity_spend
+        with self.assertRaisesRegex(ValueError, 'actor-not-in-the-encounter'):
+            record_opportunity_spend(encounter, 'STRANGER', 'hero', allowance=1)
+        self.assertEqual(opportunity_spends(encounter, 'STRANGER'), [])
+
+    def test_roster_members_keep_their_ledger_rights(self):
+        encounter = turn('hero', 'rival')
+        from tools.game_time import claim_round_use, use_immediate_action
+        # an off-turn member banks; the current member claims
+        flagged = use_immediate_action(encounter, 'rival', flat_footed=False)
+        self.assertTrue(flagged['pendingSwiftLossByActorId']['rival'])
+        claimed = claim_round_use(flagged, 'hero', 'deflect-arrows')
+        self.assertTrue(claimed['roundLedgerByActorId']['hero']['1']['roundUses']['deflect-arrows'])
+
+
 class TriggerMembershipTest(unittest.TestCase):
     """Wand activation through the membership gate."""
 

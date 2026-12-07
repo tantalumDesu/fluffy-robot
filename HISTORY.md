@@ -2137,3 +2137,9 @@ suite; the suite counts 2386. Suite 2386 OK. All --checks 0.
 HIRELINGS.txt lands through the generic intake (the daily-wage table, verbatim); the danger-pay,
 follower-versus-hireling, and NPC-class decisions stay pinned for later per the owner. Suite 2386
 OK. All --checks 0.
+
+## The hardening pass closes the ledger's non-member holes (2026-12-07)
+
+The three round-ledger entry points refuse actors outside the roster (the roster is the membership);
+four tests pin the refusals and the members' rights; the README's direction list refreshes with the
+composition and membership delivery and the hireling queue. Suite 2390 OK. All --checks 0.
