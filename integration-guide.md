@@ -88,6 +88,22 @@ hit-point adjustment, the speed changes, the Pathetic ability reduction, Murky-E
 concealment miss roll, and Spellgifted's caster-level shift are the module's helpers — the corpus
 states each number, no sheet stat carries it.
 
+The reputation variant (optional) runs through [`tools/reputation.py`](tools/reputation.py):
+`reputation_plan` derives the bonus from Table: Reputation Scores read per class level in each class
+(`class_levels` maps class id to that class's level; multiclass sums per class — the canon's
+8th-barbarian/6th-cleric = +3 example is a test), blocks classes off the table until the caller
+assigns a "of a similar sort" column, applies the owned reputation feats (Low Profile −3, Renown +3,
+mutually exclusive), and layers the caller's deeds ledger and per-identity adjustments over the same
+class-derived score; `selected_reputation` commits and raises. `reputation_check` composes the
+caller's roll — 1d20 + the bonus + the recognizer's Int modifier or a substituted Knowledge bonus
+(exactly one), the baked situational modifiers (+10 famous, +5 profession-or-social-circle, +2
+small-fame), and caller-totalled adjustments (the Distinctive trait's +1 rides the sheet's
+`reputation-check` stat: `modifier_total('reputation-check', effects)`) against the standard DC 25.
+`recognition_skill_adjustments` returns the signed skill map — a positive opinion grants the bonus
+on Bluff, Diplomacy, Gather Information, and Perform; a negative one imposes it on Bluff and
+Intimidate; recognizer Intelligence 5+, recognizer only. The NPC side stays caller-side: the GM
+rolls recognition checks privately and modifies NPC interaction checks by the NPC's own reputation.
+
 ## Ordered level history
 
 Persist `classChoices` in order, for example `["fighter", "barbarian", "fighter"]`. With no racial

@@ -213647,6 +213647,21 @@
           "applicationMode": "recipient-sheet"
         }
       ],
+      "distinctive": [
+        {
+          "operation": "modifier",
+          "statId": "reputation-check",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:distinctive:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 107
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
       "easygoing": [
         {
           "operation": "modifier",
@@ -214855,7 +214870,7 @@
         "name": "Distinctive",
         "kind": "trait",
         "text": "You have some distinctive physical feature such as a scar, a prominent nose, a limp, or some similar characteristic that is hard to disguise or conceal.\n\nBenefit: You gain a +1 bonus on Reputation checks (see Reputation).\n\nDrawback: You take a -1 penalty on Disguise checks.\n\nSpecial: This trait is available only if your campaign includes the Reputation variant.\n\nRoleplaying Ideas: Characters with this trait might be sensitive about it, or they might play up its presence to gather attention, sympathy, or notoriety.",
-        "automation": "reference",
+        "automation": "partial",
         "source": {
           "file": "TRAITS.txt",
           "line": 107
@@ -215412,6 +215427,245 @@
         },
         "effectText": "You take a -3 penalty on Will saves.",
         "specialText": null
+      }
+    },
+    "reputation": {
+      "scoresByColumnId": {
+        "A": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4
+        ],
+        "B": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5
+        ],
+        "C": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "D": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "scoresTableSource": {
+        "file": "REPUTATION.txt",
+        "line": 63
+      },
+      "columnsByClassId": {
+        "commoner": "A",
+        "barbarian": "B",
+        "druid": "B",
+        "monk": "B",
+        "ranger": "B",
+        "rogue": "B",
+        "warrior": "B",
+        "cleric": "C",
+        "fighter": "C",
+        "sorcerer": "C",
+        "wizard": "C",
+        "adept": "C",
+        "expert": "C",
+        "bard": "D",
+        "paladin": "D",
+        "aristocrat": "D"
+      },
+      "footnoteSource": {
+        "file": "REPUTATION.txt",
+        "line": 57
+      },
+      "check": {
+        "die": "1d20",
+        "standardDc": 25,
+        "compositionText": "1d20 + the character's reputation bonus + the NPC or monster's Int modifier.",
+        "knowledgeSubstitutesForInt": true,
+        "knowledgeSubstitutionText": "The GM may substitute a Knowledge skill bonus for the Int modifier if he decides the character's past activities apply to a particular field. For example, if the character were a cleric, Knowledge (religion) might be appropriate. Additional modifiers that might apply include the following.",
+        "situationalModifiersById": {
+          "famous": {
+            "amount": 10,
+            "text": "Character is famous, known far and wide with either a positive or negative connotation\t+10",
+            "source": {
+              "file": "REPUTATION.txt",
+              "line": 29
+            }
+          },
+          "profession-or-social-circle": {
+            "amount": 5,
+            "text": "NPC or monster is part of character's profession or social circle\t+5",
+            "source": {
+              "file": "REPUTATION.txt",
+              "line": 30
+            }
+          },
+          "small-fame": {
+            "amount": 2,
+            "text": "Character has some small amount of fame or notoriety\t+2",
+            "source": {
+              "file": "REPUTATION.txt",
+              "line": 31
+            }
+          }
+        },
+        "source": {
+          "file": "REPUTATION.txt",
+          "line": 33
+        }
+      },
+      "recognition": {
+        "recognizerMinimumInt": 5,
+        "positiveOpinionSkillIds": [
+          "bluff",
+          "diplomacy",
+          "gather-information",
+          "perform"
+        ],
+        "negativeOpinionSkillIds": [
+          "bluff",
+          "intimidate"
+        ],
+        "positiveOpinionText": "When an NPC or monster with an Intelligence score of 5 or higher has a positive opinion of a character's reputation, the character gains a bonus on Bluff, Diplomacy, Gather Information, and Perform checks equal to his reputation bonus.",
+        "negativeOpinionText": "When an NPC or monster with an Intelligence score of 5 or higher has a negative opinion of a character's reputation, the character gains a penalty on Bluff and Intimidate checks equal to his reputation bonus.",
+        "recognizerOnly": true,
+        "source": {
+          "file": "REPUTATION.txt",
+          "line": 37
+        }
+      },
+      "identities": {
+        "trackedSeparatelyPerIdentity": true,
+        "maskedAccomplishmentsMoveNoScore": true,
+        "identityText": "A character may adopt a nom de plume (as Robin Hood did) or wear a mask or other costume (as Zorro did) during his adventures. If so, the character tracks reputation separately for his true identity and his alter ego (much as comic-book heroes do). If the Crimson Cavalier needs to sneak out of town after embarrassing the captain of the guard, what better way to do so than by simply removing his mask, hiding his weapons in an oxcart, and departing while in his secret identity of Tallin the Dung-Merchant?",
+        "maskedText": "If a character successfully uses the Disguise skill or illusion magic to mask his identity, then what he accomplishes while disguised doesn't affect his reputation score for good or ill.",
+        "source": {
+          "file": "REPUTATION.txt",
+          "line": 15
+        }
+      },
+      "featsById": {
+        "low-profile": {
+          "type": "general",
+          "name": "Low Profile",
+          "benefitAmount": -3,
+          "benefitText": "Benefit: Reduce your reputation bonus by 3 points.",
+          "specialText": "Special: You can't select both the Low Profile feat and the Renown feat. You're either famous or you're not.",
+          "effects": [
+            {
+              "operation": "modifier",
+              "statId": "reputation-bonus",
+              "amount": -3,
+              "bonusType": null,
+              "stacking": "once-per-effect",
+              "id": "reputation-feat:low-profile",
+              "source": {
+                "file": "REPUTATION.txt",
+                "line": 97
+              },
+              "applicationMode": "recipient-sheet"
+            }
+          ],
+          "source": {
+            "file": "REPUTATION.txt",
+            "line": 93
+          }
+        },
+        "renown": {
+          "type": "general",
+          "name": "Renown",
+          "benefitAmount": 3,
+          "benefitText": "Benefit: Increase your reputation bonus by 3 points.",
+          "specialText": "Special: You can't select both the Low Profile feat and the Renown feat. You're either famous or you're not.",
+          "effects": [
+            {
+              "operation": "modifier",
+              "statId": "reputation-bonus",
+              "amount": 3,
+              "bonusType": null,
+              "stacking": "once-per-effect",
+              "id": "reputation-feat:renown",
+              "source": {
+                "file": "REPUTATION.txt",
+                "line": 105
+              },
+              "applicationMode": "recipient-sheet"
+            }
+          ],
+          "source": {
+            "file": "REPUTATION.txt",
+            "line": 101
+          }
+        }
       }
     }
   },
@@ -449750,6 +450004,12 @@
         "kind": "reference",
         "corePath": "/effects/traitEffectsByTraitId/dishonest/1",
         "sourcePath": "/effects/traitEffectsByTraitId/dishonest/1/source"
+      },
+      "effects.traitEffectsByTraitId/distinctive/trait:distinctive:1": {
+        "title": "Trait:distinctive:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/distinctive/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/distinctive/0/source"
       },
       "effects.traitEffectsByTraitId/easygoing/trait:easygoing:1": {
         "title": "Trait:easygoing:1",

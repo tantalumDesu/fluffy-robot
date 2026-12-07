@@ -2252,3 +2252,18 @@ the owner's copy carried the stray "pict" artifact after the title - removed per
 ruling (their call, flagged for reversal); curly punctuation normalized to the corpus's ASCII
 convention and "Special:You" spaced per the FLAWS.txt line convention. The machine implementation is
 the follow-up slice. Suite 2445 OK. All --checks 0.
+
+## The reputation implementation lands (2026-12-07)
+
+The variant runs end to end: characterOptions.reputation carries the score table, the sixteen
+footnote class assignments, the check rules (DC 25, Knowledge substitution, the +10/+5/+2
+situational modifiers), the recognition effects (Int 5+, the two opinion skill lists), the
+per-identity tracking rules, and the Low Profile/Renown rows (statId reputation-bonus, ∓3).
+tools/reputation.py sums per class level (multiclass per class — the canon's 8th barbarian/6th
+cleric = +3 example is a test), blocks off-table classes until the caller assigns a similar-sort
+column, applies the reputation feats with mutual exclusivity, carries the deeds ledger and
+per-identity adjustments, composes the caller-rolled check (bonus + recognizer Int modifier or a
+substituted Knowledge bonus — exactly one — plus situational ids and caller-totalled adjustments),
+and returns the signed interaction-skill maps for a positive or negative opinion, refusing a
+recognizer below Intelligence 5. Distinctive's trait row now rides statId reputation-check. Suite
+2468 OK. All --checks 0.

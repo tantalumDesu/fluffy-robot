@@ -10796,6 +10796,10 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                            whenFightingDefensivelyOrTotalDefense=True))
     trait('detached', modifier('save:will', 1), modifier('save:ref', -1))
     trait('dishonest', modifier('skill:bluff', 1), modifier('skill:diplomacy', -2))
+    # Distinctive rides the reputation-check stat the variant's machines carry
+    # (tools/reputation.py totals it when the caller composes a reputation
+    # check); its selection stays gated on the campaign's reputation variant.
+    trait('distinctive', modifier('reputation-check', 1))
     trait('easygoing', modifier('skill:gather-information', 1), modifier('skill:intimidate', -1),
           modifier('skill:sense-motive', -1))
     trait('farsighted', modifier('skill:spot', 1), modifier('skill:search', -2))

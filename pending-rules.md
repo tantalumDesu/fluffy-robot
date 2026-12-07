@@ -59,24 +59,27 @@ bonus-feat accounting, and the per-level helpers (hit points, speeds, the Pathet
 Spellgifted's caster-level shift). Two traits stay reference-only on their variant gates
 (Distinctive, Inattentive); the intro's "Table: Character Traits" remains a pointer.
 
-**Pending (2026-12-07): the reputation implementation — intake landed, machines next.**
-`REPUTATION.txt` is canon. The machine slices, each exactly as the corpus states: the score from
-class levels (Table: Reputation Scores read per class level in each class — multiclass sums per
-class, the four footnote columns: A commoner, B barbarian/druid/monk/ranger/rogue/warrior, C
-cleric/fighter/sorcerer/wizard/adept/expert, D bard/paladin/aristocrat; classes off the table take a
-caller-assigned column "of a similar sort" — fail closed to a plan blocker, never guessed); Low
-Profile and Renown ride the owned-feat pipe at ∓3 (mutually exclusive — a selection blocker);
-reputation checks are caller-rolled 1d20 (the machine supplies the composition: reputation bonus +
-recognizer Int modifier or a substituted Knowledge bonus, the +10/+5/+2 situational modifiers, DC
-25); recognition applies only against the recognizer (Int 5+): a positive opinion grants the
-reputation bonus on Bluff, Diplomacy, Gather Information, and Perform, a negative one imposes it on
-Bluff and Intimidate; identities track separate reputation scores (nom de plume, mask — Disguise- or
-illusion-masked accomplishments move no score); the NPC side stays GM-private (no radar) with NPC
-interaction checks modified by their own reputation. Sheet shape follows the traits pattern: the
-per-class table into the bake (characterOptions or its own group, implementation's choice), the two
-feats' ±3 as typed rows or helper inputs, and the recognition skill adjustments as conditional rows
-or machine helpers — the caller confirms at the moment recognition lands. Distinctive's trait row
-(+1 on Reputation checks) gets its stat to ride once the check stat exists.
+**Resolved (2026-12-07): the reputation implementation.** The bake carries
+`characterOptions.reputation`: the score table (`scoresByColumnId`, four columns × twenty levels),
+the footnote class assignments (`columnsByClassId` — sixteen classes across A–D, validated against
+the corpus's class ids at bake time), the check rules (die 1d20, standard DC 25, the Knowledge
+substitution, the three situational modifiers with verbatim texts and sources), the recognition
+effects (recognizer Int 5+, the positive/negative opinion skill lists, recognizer-only), the
+per-identity tracking rules, and the two reputation feats as typed rows (statId `reputation-bonus`,
+∓3). `tools/reputation.py` is the machine: `reputation_plan` sums per class level (multiclass per
+class, the canon's 8th-barbarian/6th-cleric = +3 example is a test), blocks off-table classes until
+the caller assigns a "of a similar sort" column (never guesses), rejects levels outside 1–20,
+filters owned feats to the reputation pair (mutual exclusivity as a blocker), carries the deeds
+ledger (`additional_reputation`, sign the caller's — infamy is canon) and per-identity adjustments
+over the same class-derived score; `selected_reputation` commits and raises. `reputation_check`
+composes the caller's roll — bonus + recognizer Int modifier or a substituted Knowledge bonus
+(exactly one), the situational ids, and caller-totalled check adjustments (Distinctive's +1 now
+rides the sheet: its trait row is statId `reputation-check`, totalled with
+`modifier_total('reputation-check', effects)`). `recognition_skill_adjustments` returns the signed
+skill map for a positive opinion (Bluff, Diplomacy, Gather Information, Perform) or a negative one
+(Bluff, Intimidate), refusing a recognizer below Intelligence 5 and any opinion that is not one of
+the two. The NPC side stays caller-side: GM-private checks, and NPC interaction checks modified by
+their own reputation, are the caller's adjudication with the baked rules in hand.
 
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 

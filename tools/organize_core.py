@@ -446,6 +446,99 @@ def character_flaws():
         yield _variant_record('flaw', 'FLAWS.txt', name, line, body)
 
 
+def reputation_catalog(class_ids, skill_ids):
+    """REPUTATION.txt: the per-class score table, the check composition, the
+    recognition effects, and the two reputation feats, each with its source."""
+    text = lines('REPUTATION.txt')
+    heading = text.index('Table: Reputation Scores')
+    footnotes = {}
+    for offset in range(heading + 1, heading + 12):
+        match = re.match(r'^(\d)\. Use column ([A-D]) for (.+) levels\.$', text[offset])
+        if match:
+            for name in re.split(r', and | and |, ', match.group(3)):
+                footnotes[name.casefold()] = match.group(2)
+    columns_by_class_id = {name.replace(' ', '-'): column for name, column in footnotes.items()}
+    unknown = set(columns_by_class_id) - set(class_ids)
+    if unknown:
+        raise ValueError(f'Reputation footnote classes missing from the corpus: {sorted(unknown)}')
+    scores_by_column_id = {column: [] for column in 'ABCD'}
+    table_line = None
+    for offset, row in enumerate(text[heading + 1:], heading + 2):
+        if re.match(r'^\d+(?:st|nd|rd|th)\t', row):
+            table_line = table_line or offset + 1
+            cells = row.split('\t')
+            if len(cells) != 5:
+                raise ValueError(f'Malformed reputation table row: {row!r}')
+            for column, cell in zip('ABCD', cells[1:]):
+                scores_by_column_id[column].append(int(cell))
+    if any(len(scores) != 20 for scores in scores_by_column_id.values()):
+        raise ValueError('Table: Reputation Scores does not carry twenty levels')
+    famous_line = next(i for i, row in enumerate(text, 1) if row.startswith('Character is famous,'))
+    circle_line = next(i for i, row in enumerate(text, 1) if row.startswith("NPC or monster is part of character's"))
+    small_line = next(i for i, row in enumerate(text, 1) if row.startswith('Character has some small amount of fame'))
+    dc_line = next(i for i, row in enumerate(text, 1) if row.startswith('The standard DC of a reputation check is 25.'))
+    positive_line = next(i for i, row in enumerate(text, 1) if 'has a positive opinion' in row)
+    negative_line = next(i for i, row in enumerate(text, 1) if 'has a negative opinion' in row)
+    composition_line = next(i for i, row in enumerate(text, 1) if row.startswith("1d20 + the character's reputation bonus"))
+    knowledge_line = next(i for i, row in enumerate(text, 1) if 'substitute a Knowledge skill bonus' in row)
+    identity_line = next(i for i, row in enumerate(text, 1) if 'tracks reputation separately for his true identity' in row)
+    masked_line = next(i for i, row in enumerate(text, 1) if "doesn't affect his reputation score" in row)
+    footnote_line = next(i for i, row in enumerate(text, 1) if row.startswith('1. Use column A for commoner levels.'))
+    low_profile_line = next(i for i, row in enumerate(text, 1) if row == 'Low Profile (General)')
+    renown_line = next(i for i, row in enumerate(text, 1) if row == 'Renown (General)')
+    positive_skill_ids = ['bluff', 'diplomacy', 'gather-information', 'perform']
+    negative_skill_ids = ['bluff', 'intimidate']
+    missing = (set(positive_skill_ids) | set(negative_skill_ids)) - set(skill_ids)
+    if missing:
+        raise ValueError(f'Reputation opinion skills missing from the corpus: {sorted(missing)}')
+
+    def feat_row(key, benefit_line, amount):
+        return dict(operation='modifier', statId='reputation-bonus', amount=amount, bonusType=None,
+                    stacking='once-per-effect', id='reputation-feat:' + key,
+                    source=source('REPUTATION.txt', line=benefit_line),
+                    applicationMode='recipient-sheet')
+
+    feats_by_id = {
+        'low-profile': dict(type='general', name='Low Profile', benefitAmount=-3,
+                            benefitText=text[low_profile_line + 3], specialText=text[low_profile_line + 5],
+                            effects=[feat_row('low-profile', low_profile_line + 4, -3)],
+                            source=source('REPUTATION.txt', line=low_profile_line)),
+        'renown': dict(type='general', name='Renown', benefitAmount=3,
+                       benefitText=text[renown_line + 3], specialText=text[renown_line + 5],
+                       effects=[feat_row('renown', renown_line + 4, 3)],
+                       source=source('REPUTATION.txt', line=renown_line)),
+    }
+    situational_by_id = {
+        'famous': dict(amount=10, text=text[famous_line - 1], source=source('REPUTATION.txt', line=famous_line)),
+        'profession-or-social-circle': dict(amount=5, text=text[circle_line - 1], source=source('REPUTATION.txt', line=circle_line)),
+        'small-fame': dict(amount=2, text=text[small_line - 1], source=source('REPUTATION.txt', line=small_line)),
+    }
+    return dict(
+        scoresByColumnId=scores_by_column_id,
+        scoresTableSource=source('REPUTATION.txt', line=table_line),
+        columnsByClassId=columns_by_class_id,
+        footnoteSource=source('REPUTATION.txt', line=footnote_line),
+        check=dict(die='1d20', standardDc=25,
+                   compositionText=text[composition_line - 1],
+                   knowledgeSubstitutesForInt=True,
+                   knowledgeSubstitutionText=text[knowledge_line - 1],
+                   situationalModifiersById=situational_by_id,
+                   source=source('REPUTATION.txt', line=dc_line)),
+        recognition=dict(recognizerMinimumInt=5,
+                         positiveOpinionSkillIds=positive_skill_ids,
+                         negativeOpinionSkillIds=negative_skill_ids,
+                         positiveOpinionText=text[positive_line - 1],
+                         negativeOpinionText=text[negative_line - 1],
+                         recognizerOnly=True,
+                         source=source('REPUTATION.txt', line=positive_line)),
+        identities=dict(trackedSeparatelyPerIdentity=True,
+                        maskedAccomplishmentsMoveNoScore=True,
+                        identityText=text[identity_line - 1],
+                        maskedText=text[masked_line - 1],
+                        source=source('REPUTATION.txt', line=identity_line)),
+        featsById=feats_by_id)
+
+
 def equipment():
     file = 'MUNDANE ITEMS.txt'
     gear = {}
@@ -1822,7 +1915,10 @@ def build(old):
     }
     trait_records = index(character_traits())
     flaw_records = index(character_flaws())
-    groups['characterOptions'] = {'traitsById': trait_records, 'flawsById': flaw_records}
+    groups['characterOptions'] = {'traitsById': trait_records, 'flawsById': flaw_records,
+                                  'reputation': reputation_catalog(
+                                      [record['id'] for record in classes],
+                                      {skill['id'] for skill in groups['skills']['skills']})}
     spell_effects, feat_effects, trait_effects, flaw_effects = catalogs(
         spells, feat_records, groups['skills']['skills'],
         trait_records.values(), flaw_records.values())
