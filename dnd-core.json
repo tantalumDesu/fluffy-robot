@@ -350177,6 +350177,9 @@
     "TIMING.txt": {
       "file": "TIMING.txt"
     },
+    "TRAITS.txt": {
+      "file": "TRAITS.txt"
+    },
     "UNDEAD.txt": {
       "file": "UNDEAD.txt"
     },
@@ -510851,6 +510854,12 @@
         "kind": "reference",
         "corePath": "/sources/TIMING.txt",
         "sourcePath": "/sources/TIMING.txt/file"
+      },
+      "canon/TRAITS.txt": {
+        "title": "TRAITS.txt",
+        "kind": "reference",
+        "corePath": "/sources/TRAITS.txt",
+        "sourcePath": "/sources/TRAITS.txt/file"
       },
       "canon/UNDEAD.txt": {
         "title": "UNDEAD.txt",
