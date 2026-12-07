@@ -62,20 +62,19 @@ Potential direction, roughly in impact order:
   [pending rules](pending-rules.md) before the build.
 - **The reference-only item tail.** Every family's recorded design need is typed through the item
   machines, and the five-stage all-machines integration pass composes them on one ledger; the
-  remaining reference-only definitions stay reference-only on deliberate recorded reasons (the
-  flagged 6-ft-by-9-ft carpet — a known mistake for this edition, per the owner's ruling — the
-  caller-gated bracers, the flask and unguent consumption questions, the petrification gaze, and the
-  artifacts' deliberate profiles); the reduction's first two slices (the elemental commanding
-  vessels, the consumables, the instruments, storage and scrying, the oddballs, the wearables, the
-  big machines) and the first artifact stamps (book, deck, orbs, mace, Shadowstaff, shield) bring it
-  to 10 — three wondrous recorded stays and seven artifacts. The full adjudication list with
-  per-family notes lives in [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md), generated from those
-  definitions.
-- **The feat-typing tail.** The spell catalog is fully typed (611 of 611); 77 of 127 feats still
-  carry automation='reference'. The eight item-creation feats are typed on the creation machines
-  (the crafting-job machinery plus the new item-creation jobs, formulas and table prices quoted, the
-  partial final day confirmed, mends quote-only), and each further family typed unlocks more sheet
-  consumption (the `audit_core.py` count tracks it).
+  remaining reference-only definitions stay reference-only on deliberate recorded reasons — 16 in
+  all: the three wondrous stays (the flagged 6-ft-by-9-ft carpet — a known mistake for this edition,
+  per the owner's ruling — the caller-gated bracers, the flask and unguent consumption questions)
+  and 13 artifact profiles whose machines are delivered while the profiles carry the prose facts
+  (artifacts enter campaigns only by deliberate choice; the source omits a generation table). The
+  full adjudication list with per-family notes lives in [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md),
+  generated from those definitions — its generator now scans the artifact catalogue too (the audit's
+  finding; the section machinery existed, the pool did not).
+- **The feat tail is closed.** The spell catalog is fully typed (611 of 611) and all 127 feats are
+  typed — the eight item-creation feats on the creation machines (formulas and table prices quoted,
+  the partial final day confirmed, mends quote-only), the leadership tables on the leadership
+  machine, and the rest across the feat machines and oddballs. Sheet consumption grows with each
+  family; the `audit_core.py` count tracks it.
 - **The later-source rule chapters.** Curse activation (the typed don and use triggers, consumable
   traps, and readers), the intelligent-item generation and ego machinery, the specific cursed items,
   all fifteen artifacts, and the artifact machines are delivered; the sources' remaining rule

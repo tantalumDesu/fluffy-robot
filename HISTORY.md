@@ -2143,3 +2143,14 @@ OK. All --checks 0.
 The three round-ledger entry points refuse actors outside the roster (the roster is the membership);
 four tests pin the refusals and the members' rights; the README's direction list refreshes with the
 composition and membership delivery and the hireling queue. Suite 2390 OK. All --checks 0.
+
+## The project audit (2026-12-07)
+
+The full audit on the owner's request: every gate green at 2390 tests, the corpus at 107 files and
+the core fully typed (611 of 611 spells, all 127 feats), the combat work recorded as five slices
+plus the hardening pass. Its findings, fixed in the same pass: the docs guard's scan list missed the
+combat design note; UNTYPED-ENTRIES.md's generator never scanned the artifact catalogue so thirteen
+reference-only artifact profiles were invisible on the adjudication list; and the README's direction
+list carried stale counts (77 reference feats — all 127 are typed; the untyped tail at 10 — it is
+16). The hireling economy records the owner's confirmation that the ruleset is not available at
+present. PROJECT-AUDIT.md is the snapshot. Suite 2390 OK. All --checks 0.

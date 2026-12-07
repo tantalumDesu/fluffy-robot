@@ -110,6 +110,13 @@ def build_document(core):
     items = core['inventory']['itemsById']
     reference = {item_id: item for item_id, item in items.items()
                  if item.get('resolution') == 'reference-only'}
+    # The artifacts live in their own catalogue (bare-slug keys), not
+    # itemsById; their reference-only profiles belong on this list as much as
+    # any item's (the audit's finding — the section machinery existed, the
+    # pool did not).
+    artifact_reference = {artifact_id: artifact for artifact_id, artifact
+                          in core['inventory'].get('artifactsById', {}).items()
+                          if artifact.get('resolution') == 'reference-only'}
     out = ['# Untyped entries — caller adjudication list', '']
     out += _wrap(100)('Every definition with `resolution: reference-only` in `dnd-core.json`, with its canon text, '
                       'for adjudication outside the engine. The engine types what the prose supports '
@@ -119,7 +126,13 @@ def build_document(core):
                       'committed document.')
     out += ['']
     for prefix, title, group_by in KIND_SECTIONS:
-        group = {item_id: item for item_id, item in reference.items() if item_id.startswith(prefix)}
+        if title == 'Artifacts':
+            # The catalogue's bare slugs carry no id prefix to filter on;
+            # the section is the merged reference-only pool itself.
+            group = artifact_reference
+        else:
+            group = {item_id: item for item_id, item in reference.items()
+                     if item_id.startswith(prefix)}
         if not group:
             continue
         out += [f'## {title} ({len(group)})', '']
