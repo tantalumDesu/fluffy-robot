@@ -1,0 +1,19 @@
+HIRELINGS
+
+Hireling	Daily wage
+Labourer	1 sp
+Porter	1 sp
+Cook	1 sp
+Animal tender / groom	1.5 sp
+Mercenary (1st-level warrior)	2 sp
+Mason / craftsperson	3 sp
+Teamster	3 sp
+Scribe	3 sp
+Clerk	4 sp
+Mercenary cavalry	4 sp
+Entertainer	4 sp
+Mercenary leader (2nd-level warrior)	6 sp
+Architect / engineer	5 sp
+Barrister	1 gp
+Alchemist	1 gp
+Sage	2+ gp

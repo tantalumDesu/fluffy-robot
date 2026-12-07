@@ -2131,3 +2131,9 @@ require_encounter_custody joins encounter_membership.py and the thirteen encount
 machines thread it through their shared turn guard with the remote-custody confirmation; the delayed
 activations and the use-activated guard record why no gate applies. Six tests join the membership
 suite; the suite counts 2386. Suite 2386 OK. All --checks 0.
+
+## The hireling wages join the canon (2026-12-07)
+
+HIRELINGS.txt lands through the generic intake (the daily-wage table, verbatim); the danger-pay,
+follower-versus-hireling, and NPC-class decisions stay pinned for later per the owner. Suite 2386
+OK. All --checks 0.

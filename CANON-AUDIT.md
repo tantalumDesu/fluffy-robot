@@ -4892,6 +4892,15 @@ deduplication check found none of the tables in the corpus: RACES.txt's prose de
 flavor text, description rather than generation table, and no machinery consumes the new file yet,
 so the slice is generic sources-manifest intake only. Suite 2380 OK. All --checks 0.
 
+## The hireling wages join the canon (2026-12-07)
+
+HIRELINGS.txt lands as the daily-wage table — sixteen roles from the Labourer's 1 sp through the
+Sage's 2+ gp, with mercenaries by level, craftsperson and teamster rates, the entertainer, and the
+learned professions — transcribed verbatim (spellings, row order, and the "2+ gp" range are the
+owner's). The three design decisions the owner wants settled before the economy is built stay pinned
+in pending-rules.md: danger pay, the follower-versus-hireling distinction, and which NPC classes
+qualify for hireling roles. No machinery consumes the file yet. Suite 2386 OK. All --checks 0.
+
 ## The membership sweep reaches the artifact machines (2026-12-07)
 
 The membership follow-up lands on the owner's rulings: the thirteen encounter-taking artifact
