@@ -2102,3 +2102,10 @@ TACTICAL MOVEMENT.txt lands through the generic intake (sources manifest and can
 no rule data changes); the pasted injury text is ruled a duplicate from another printing and the
 repository's INJURY AND DEATH.txt stays canon with the owner's explicit call. Suite 2360 OK. All
 --checks 0.
+
+## Movement and travel joins the canon (2026-12-07)
+
+MOVEMENT & TRAVEL.txt lands through the generic intake under the owner's chosen file name (title
+line verbatim "MOVEMENT AND TRAVEL"); the deduplication check found none of its seven tables in the
+corpus, no machinery consumes it yet, and the carrying-capacity formula helper keeps its
+computed-numbers anchor. Suite 2368 OK. All --checks 0.

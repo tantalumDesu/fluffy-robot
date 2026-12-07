@@ -90,6 +90,14 @@ production, payroll, or upkeep machinery to exploit or to govern. When a hirelin
 revisit the follower economy against the min-max forum patterns the exploit hunt recorded in
 EXPLOIT-FINDINGS.md (F5). **Owner reminder: add a hireling system in the future.**
 
+**Resolved (2026-12-07): the movement-and-travel intake.** MOVEMENT & TRAVEL.txt joins the canon
+under the owner's chosen file name (its title line stays verbatim "MOVEMENT AND TRAVEL"): Table:
+Light Sources and Illumination, Table: Movement and Distance, Table: Terrain and Overland Movement,
+Table: Hampered Movement, Table: Mounts and Vehicles, Table: Carrying Capacity, Table: Carrying
+Loads, and the getting-lost Survival rules. The intake deduplication check found none of the seven
+tables anywhere in the corpus — the carrying-capacity helper stays a formula helper with no table
+anchor to rewire, and no machinery consumes the new file yet (generic sources-manifest intake only).
+
 **Resolved (2026-12-07): the tactical-movement intake and the injury duplicate.** TACTICAL
 MOVEMENT.txt joins the canon (the full movement chapter: diagonals, passing through squares, terrain
 and obstacles, squeezing, minimum movement, the big-and-little creature rules, and Table: Creature
