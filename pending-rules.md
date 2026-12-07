@@ -14,23 +14,22 @@ dropped.
 | Permission to leave dropped items behind | Sheet choice for now | Whether and when to restrict this choice to the DM.                                                                                                                  |
 | Encounter membership mechanics           | Deferred             | What encounter membership means for custody availability, shared party state, and per-actor availability windows; initiative already resolves on the campaign clock. |
 
-**Resolved (2026-12-05): figurine and summoning week windows run on a rolling seven-day
-window.** "Twice per week"-style limits track each use's campaign-clock position; a use is
-available again once seven consecutive days (604,800 game seconds) have passed since that
-use. No canonical week boundary is asserted — the source never defines one. Implemented in
-`tools/item_command_word.py` (`weekly_limit` on `command_word_plan`/`speak_command_word`), which
-unblocked the rod of splendor's palatial tent and the rod of thunder and lightning's combined
-power. Items whose blockers were only partly the window (figurines, stone horse, bag of
-tricks, djinni calling, elemental command rings, shooting stars) still wait on their remaining
-family machinery — the summon state machine and activation conditions.
+**Resolved (2026-12-05): figurine and summoning week windows run on a rolling seven-day window.**
+"Twice per week"-style limits track each use's campaign-clock position; a use is available again
+once seven consecutive days (604,800 game seconds) have passed since that use. No canonical week
+boundary is asserted — the source never defines one. Implemented in `tools/item_command_word.py`
+(`weekly_limit` on `command_word_plan`/`speak_command_word`), which unblocked the rod of splendor's
+palatial tent and the rod of thunder and lightning's combined power. Items whose blockers were only
+partly the window (figurines, stone horse, bag of tricks, djinni calling, elemental command rings,
+shooting stars) still wait on their remaining family machinery — the summon state machine and
+activation conditions.
 
 **Resolved (2026-12-06): a campaign month is a fixed 30-day span.** The month containing a
-game-second is `gameSeconds // 2,592,000` (equivalently `day // 30`); monthly item budgets
-("four times per month" on the marble elephant figurine, "once per month" on the goat of
-travail) count the uses recorded within the current month, and every use ages out entirely at
-the next month boundary. Deterministic — no DM input, no trailing windows. Implemented in
-`tools/item_summons.py` (`_live_month_uses`); the marble elephant and the goat of travail
-animate on it.
+game-second is `gameSeconds // 2,592,000` (equivalently `day // 30`); monthly item budgets ("four
+times per month" on the marble elephant figurine, "once per month" on the goat of travail) count the
+uses recorded within the current month, and every use ages out entirely at the next month boundary.
+Deterministic — no DM input, no trailing windows. Implemented in `tools/item_summons.py`
+(`_live_month_uses`); the marble elephant and the goat of travail animate on it.
 
 **Resolved:** Flight modes stay separate; Haste applies to each under its cap; a still-usable
 alternative can prevent descent/falling. See
@@ -80,25 +79,23 @@ bare 'mace' (shadowdancer) means both maces, and bare 'dagger' (monk, wizard, ro
 means the dagger only, not the punching dagger. See `class_weapon_proficiencies`.
 
 **Deferred (2026-12-07, the exploit hunt): a hireling and follower economy.** The Leadership
-machines hold the table's numbers (the cohort never exceeds level − 2, kills drag the score
-down), but the follower army the score yields at high Charisma — 163 followers at score 26+ —
-has no production, payroll, or upkeep machinery to exploit or to govern. When a hireling
-system is built, revisit the follower economy against the min-max forum patterns the exploit
-hunt recorded in EXPLOIT-FINDINGS.md (F5). **Owner reminder: add a hireling system in the
-future.**
+machines hold the table's numbers (the cohort never exceeds level − 2, kills drag the score down),
+but the follower army the score yields at high Charisma — 163 followers at score 26+ — has no
+production, payroll, or upkeep machinery to exploit or to govern. When a hireling system is built,
+revisit the follower economy against the min-max forum patterns the exploit hunt recorded in
+EXPLOIT-FINDINGS.md (F5). **Owner reminder: add a hireling system in the future.**
 
-**Deferred (2026-12-07, the exploit hunt): combat-composition enforcement on the encounter
-clock.** The machines gate their own facts but not their composition — Manyshot's
-standard-action rule, Deflect Arrows' once-per-round, Whirlwind plus Cleave chains — which
-matches the declared-trade design. A more robust combat system leveraging the already-
-implemented campaign clock can enforce action composition then (F7 in EXPLOIT-FINDINGS.md).
+**Deferred (2026-12-07, the exploit hunt): combat-composition enforcement on the encounter clock.**
+The machines gate their own facts but not their composition — Manyshot's standard-action rule,
+Deflect Arrows' once-per-round, Whirlwind plus Cleave chains — which matches the declared-trade
+design. A more robust combat system leveraging the already- implemented campaign clock can enforce
+action composition then (F7 in EXPLOIT-FINDINGS.md).
 
 **Resolved (2026-12-07): the exploit-hunt decisions.** F1 — every XP spender now enforces the
-character's own ledger (`enforce_xp_payment` in tools/character_advancement.py, the DMG
-no-delevel rule shared with the restoration payment); the crafting machines take the creator's
-effective XP and character level and record the debit for the caller to commit. Levels already
-gate on XP through the advancement machinery. F2 — the epic feat rate bounds every per-take
-stack (`epic_take_cap`: one take at 21st and one more every three levels; the DC-118
-composition cannot be built). F3 — the level-21 epic prerequisite was already baked and
-hard-gating; locking tests added. F4, F5, F6 kept as recorded; F7 deferred to the combat-clock
-note above.
+character's own ledger (`enforce_xp_payment` in tools/character_advancement.py, the DMG no-delevel
+rule shared with the restoration payment); the crafting machines take the creator's effective XP and
+character level and record the debit for the caller to commit. Levels already gate on XP through the
+advancement machinery. F2 — the epic feat rate bounds every per-take stack (`epic_take_cap`: one
+take at 21st and one more every three levels; the DC-118 composition cannot be built). F3 — the
+level-21 epic prerequisite was already baked and hard-gating; locking tests added. F4, F5, F6 kept
+as recorded; F7 deferred to the combat-clock note above.
