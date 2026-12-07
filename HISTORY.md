@@ -2230,3 +2230,25 @@ two, the Special-line gates as plan blockers, Inattentive alone repeatable), acc
 flaw-granted bonus feats, and carries the helpers (per-level hit points, speeds, the Pathetic
 reduction, Murky-Eyed's doubled miss roll, Cautious's defensive bonus, Spellgifted's caster-level
 shift). Two variant-gated traits stay reference-only. Suite 2445 OK. All --checks 0.
+
+## REPUTATION joins the canon (2026-12-07)
+
+The owner transcribes the Unearthed Arcana reputation variant as their next optional feature: the
+intro (a reputation bonus every career accrues, enhancing noncombat interaction and cutting both
+ways), nom de plumes and secret identities (reputation tracked separately per identity, and
+Disguise- or illusion-masked accomplishments never move the score), reputation checks (1d20 + the
+character's reputation bonus + the recognizer's Int modifier, Knowledge-substitutable, DC 25, with
+the +10/+5/+2 situational modifiers), the recognition effects (a positive opinion: +rep on Bluff,
+Diplomacy, Gather Information, and Perform; a negative one: -rep on Bluff and Intimidate; recognizer
+Int 5+, only the recognizer affected), the NPC-side rules (GM-private checks - no radar - and NPCs'
+own interaction checks modified by their reputation when recognized), Table: Reputation Scores (20
+levels, four class columns with the footnote assignments), and the two reputation feats (Low Profile
+and Renown, -3/+3, mutually exclusive). Deduplication found none - neither feat lives in FEATS.txt,
+and the corpus's other "reputation" hits (Leadership's Leader's Reputation modifiers, the Epic
+Reputation bonus-feat name, prose) are distinct mechanics. The intake resolves TRAITS.txt's forward
+reference: Distinctive's "+1 bonus on Reputation checks (see Reputation)" now points at real canon,
+and the selection machine's 'reputation' campaign-variant token has its source. Paste sanitisation:
+the owner's copy carried the stray "pict" artifact after the title - removed per their TRAITS.txt
+ruling (their call, flagged for reversal); curly punctuation normalized to the corpus's ASCII
+convention and "Special:You" spaced per the FLAWS.txt line convention. The machine implementation is
+the follow-up slice. Suite 2445 OK. All --checks 0.

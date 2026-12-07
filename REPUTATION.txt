@@ -1,0 +1,107 @@
+REPUTATION
+
+In this system, every character gains a reputation of one sort or another as his career progresses, expressed as a reputation bonus. While a character might try to take advantage of his reputation from time to time, usually the character's reputation precedes him - whether he wants it to or not.
+
+Reputation enhances noncombat interaction between characters by providing bonuses to certain skill checks. Those who recognize a character are more likely to help him or to do what he asks, provided the character's reputation is a positive influence on the NPC or monster that recognizes him. A high reputation bonus makes it difficult for a character to mask his identity, which can be a problem if he's trying not to be noticed.
+
+FAME OR INFAMY
+
+What a character's reputation represents lies in the character's interaction with the NPCs or monsters. Most characters with a high reputation bonus (+4 or higher) are considered well known within their profession or social circle. Whether this notoriety has a positive or negative effect depends on the point of view of the person who recognizes the character.
+
+Nom De Plumes And Secret Identities
+
+If a character successfully uses the Disguise skill or illusion magic to mask his identity, then what he accomplishes while disguised doesn't affect his reputation score for good or ill.
+
+A character may adopt a nom de plume (as Robin Hood did) or wear a mask or other costume (as Zorro did) during his adventures. If so, the character tracks reputation separately for his true identity and his alter ego (much as comic-book heroes do). If the Crimson Cavalier needs to sneak out of town after embarrassing the captain of the guard, what better way to do so than by simply removing his mask, hiding his weapons in an oxcart, and departing while in his secret identity of Tallin the Dung-Merchant?
+
+Reputation Checks
+
+Most of the time, a character doesn't decide to use his reputation. The GM decides when a character's reputation is relevant to a scene or encounter. At the moment it becomes pertinent, the GM makes a reputation check for an NPC or monster that might be influenced in some fashion due to the character's notoriety.
+
+A reputation check is equal to
+
+1d20 + the character's reputation bonus + the NPC or monster's Int modifier.
+
+The GM may substitute a Knowledge skill bonus for the Int modifier if he decides the character's past activities apply to a particular field. For example, if the character were a cleric, Knowledge (religion) might be appropriate. Additional modifiers that might apply include the following.
+
+Table: Reputation Check Modifiers
+
+Character is famous, known far and wide with either a positive or negative connotation	+10
+NPC or monster is part of character's profession or social circle	+5
+Character has some small amount of fame or notoriety	+2
+
+The standard DC of a reputation check is 25. If the NPC or monster succeeds on the reputation check, he or she recognizes the character. That recognition grants a bonus, or penalty, on certain subsequent skill checks, depending on how the NPC or monster reacts to the character.
+
+SKILL CHECKS
+
+When an NPC or monster with an Intelligence score of 5 or higher has a positive opinion of a character's reputation, the character gains a bonus on Bluff, Diplomacy, Gather Information, and Perform checks equal to his reputation bonus.
+
+When an NPC or monster with an Intelligence score of 5 or higher has a negative opinion of a character's reputation, the character gains a penalty on Bluff and Intimidate checks equal to his reputation bonus.
+
+The bonus or penalty on these skill checks applies only when a character is interacting with an NPC or monster that recognizes the character. Others present in the encounter are unaffected by the character's reputation.
+
+NPC REPUTATIONS
+
+Players decide how their characters act. Sometimes, however, it's appropriate for a GM to call for a skill check using an interaction skill affected by reputation. For example, an NPC might use Bluff to lie to player characters who, in turn, use Sense Motive to detect the lie. If an NPC tries to intimidate a player character, the GM can use the NPC's Intimidate check to determine which characters see the NPC as intimidating and which don't. Similarly, a Diplomacy check can tell the GM which characters find an NPC persuasive and which do not. At other times, players may want to know if their characters recognize a particular NPC or monster. A reputation check can help GMs in these situations.
+
+The reputation check to see if a player character recognizes an NPC or monster is the same as described above. However, the GM should make the skill check privately and keep the actual result secret. Doing this prevents players from using reputation checks as a form of radar for measuring the importance of every NPC they encounter.
+
+Modify the results of NPCs' and monsters' interaction skill checks by their reputation bonuses when they interact with characters who recognize them.
+
+CALCULATING REPUTATION
+
+Table: Reputation Scores
+
+Level	A1	B2	C3	D4
+
+1. Use column A for commoner levels.
+2. Use column B for barbarian, druid, monk, ranger, rogue, and warrior levels.
+3. Use column C for cleric, fighter, sorcerer, wizard, adept, and expert levels.
+4. Use column D for bard, paladin, and aristocrat levels.
+
+1st	+0	+0	+0	+1
+2nd	+0	+0	+0	+1
+3rd	+0	+0	+1	+1
+4th	+0	+1	+1	+1
+5th	+1	+1	+1	+2
+6th	+1	+1	+1	+2
+7th	+1	+1	+2	+2
+8th	+1	+2	+2	+2
+9th	+2	+2	+2	+3
+10th	+2	+2	+2	+3
+11th	+2	+2	+3	+3
+12th	+2	+3	+3	+3
+13th	+3	+3	+3	+4
+14th	+3	+3	+3	+4
+15th	+3	+3	+4	+4
+16th	+3	+4	+4	+4
+17th	+4	+4	+4	+5
+18th	+4	+4	+4	+5
+19th	+4	+4	+5	+5
+20th	+4	+5	+5	+5
+
+A player character has a reputation score based on his class levels; Table: Reputation Scores, summarizes this information for the standard player character and NPC classes.
+
+A multiclass character has a reputation score according to his class level in each of his classes, regardless of what his character level is. For example, an 8th-level barbarian/6th-level cleric has a reputation score of +3 (+2 from his barbarian levels, +1 from his cleric levels). His score increases to +4 when he reaches 15th level if he takes 7th level in cleric, but not if he takes 9th level in barbarian.
+
+For a class not mentioned on this table, determine the associated reputation score by assigning the class to a column with classes of a similar sort. (For instance, the assassin class probably has the same reputation score as the rogue, and the blackguard would be equivalent to the paladin.)
+
+REPUTATION-BASED FEATS
+
+The following feats can modify reputation bonuses.
+
+Low Profile (General)
+
+You are less famous than others of your class and level, or you wish to maintain a less visible presence than others of your station.
+
+Benefit: Reduce your reputation bonus by 3 points.
+
+Special: You can't select both the Low Profile feat and the Renown feat. You're either famous or you're not.
+
+Renown (General)
+
+You have a better chance of being recognized.
+
+Benefit: Increase your reputation bonus by 3 points.
+
+Special: You can't select both the Low Profile feat and the Renown feat. You're either famous or you're not.

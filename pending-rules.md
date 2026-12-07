@@ -59,6 +59,25 @@ bonus-feat accounting, and the per-level helpers (hit points, speeds, the Pathet
 Spellgifted's caster-level shift). Two traits stay reference-only on their variant gates
 (Distinctive, Inattentive); the intro's "Table: Character Traits" remains a pointer.
 
+**Pending (2026-12-07): the reputation implementation — intake landed, machines next.**
+`REPUTATION.txt` is canon. The machine slices, each exactly as the corpus states: the score from
+class levels (Table: Reputation Scores read per class level in each class — multiclass sums per
+class, the four footnote columns: A commoner, B barbarian/druid/monk/ranger/rogue/warrior, C
+cleric/fighter/sorcerer/wizard/adept/expert, D bard/paladin/aristocrat; classes off the table take a
+caller-assigned column "of a similar sort" — fail closed to a plan blocker, never guessed); Low
+Profile and Renown ride the owned-feat pipe at ∓3 (mutually exclusive — a selection blocker);
+reputation checks are caller-rolled 1d20 (the machine supplies the composition: reputation bonus +
+recognizer Int modifier or a substituted Knowledge bonus, the +10/+5/+2 situational modifiers, DC
+25); recognition applies only against the recognizer (Int 5+): a positive opinion grants the
+reputation bonus on Bluff, Diplomacy, Gather Information, and Perform, a negative one imposes it on
+Bluff and Intimidate; identities track separate reputation scores (nom de plume, mask — Disguise- or
+illusion-masked accomplishments move no score); the NPC side stays GM-private (no radar) with NPC
+interaction checks modified by their own reputation. Sheet shape follows the traits pattern: the
+per-class table into the bake (characterOptions or its own group, implementation's choice), the two
+feats' ±3 as typed rows or helper inputs, and the recognition skill adjustments as conditional rows
+or machine helpers — the caller confirms at the moment recognition lands. Distinctive's trait row
+(+1 on Reputation checks) gets its stat to ride once the check stat exists.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [ ] Transcribe and add the intelligent item rules and tables.
