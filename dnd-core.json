@@ -350003,6 +350003,9 @@
     "FIGHTER.txt": {
       "file": "FIGHTER.txt"
     },
+    "FLAWS.txt": {
+      "file": "FLAWS.txt"
+    },
     "HIRELINGS.txt": {
       "file": "HIRELINGS.txt"
     },
@@ -510506,6 +510509,12 @@
         "kind": "reference",
         "corePath": "/sources/FIGHTER.txt",
         "sourcePath": "/sources/FIGHTER.txt/file"
+      },
+      "canon/FLAWS.txt": {
+        "title": "FLAWS.txt",
+        "kind": "reference",
+        "corePath": "/sources/FLAWS.txt",
+        "sourcePath": "/sources/FLAWS.txt/file"
       },
       "canon/HIRELINGS.txt": {
         "title": "HIRELINGS.txt",

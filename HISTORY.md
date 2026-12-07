@@ -2211,3 +2211,10 @@ README's direction list refreshes to match. No engine changes. Suite 2422 OK. Al
 The intro's stray "pict" — a paste artifact preserved verbatim at intake — leaves the canon at the
 owner's explicit revision; Uncivilized's lowercase "Gather information" stays verbatim. No engine
 changes. Suite 2422 OK. All --checks 0.
+
+## FLAWS joins the canon (2026-12-07)
+
+The flaws half completes the Traits & Flaws pair: up to two flaws at character creation, each flaw
+entitling one bonus feat beyond normal entitlements, thirteen flaw descriptions with their effects
+and Special gates, verbatim. Deduplication found none; the trait/flaw name collisions (Slow,
+Inattentive) are recorded for the machines to namespace. Suite 2422 OK. All --checks 0.

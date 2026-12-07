@@ -4941,3 +4941,21 @@ included — the roll-for-traits option stays a pointer. The source carries no "
 owner's "Traits & Flaws" phrasing awaits the flaws transcription, and the machine implementation is
 the follow-up slice, optional at character creation per the owner's framing. Suite 2422 OK. All
 --checks 0.
+
+## FLAWS joins the canon (2026-12-07)
+
+The flaws half arrives as the owner's transcription, completing the pair: up to two flaws at
+character creation, **each flaw entitling the character to one bonus feat beyond normal
+entitlements** (two flaws buy two bonus feats); flaws are entirely negative; after 1st level a
+character takes no additional flaws unless the game master allows it (cross-referencing Character
+Traits, which TRAITS.txt now satisfies). Thirteen flaw descriptions follow, each with a numeric
+effect and Special selection gates on Frail (Constitution 4+), Pathetic (refuses when the total of
+ability modifiers is 8 or higher), and Slow (base land speed 20+ feet). Deduplication against the
+corpus found none — RACES.txt's "Noncombatant hobgoblins are children" is prose, not the flaw. Paste
+quirks preserved verbatim (the fenced "BEHIND THE CURTAIN: CREATING FLAWS" sidebar, the owner's to
+revise). Two implementation-critical notes: the printed sources give **both** a Slow and an
+Inattentive trait and flaw with different effects, so the machines must namespace trait-from-flaw
+identities; and Murky-Eyed's doubled concealment miss chance is a combat-resolution rule that rides
+wherever the attack machinery carries miss chance, else stays caller-adjudicated. The machine
+implementation covers the pair together — selection gates, sheet-effect typing, and the flaw-granted
+bonus-feat accounting. Suite 2422 OK. All --checks 0.
