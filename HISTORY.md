@@ -2089,6 +2089,13 @@ and Snatch Arrows to the encounter clock: declared actions spend on the turn, on
 live on the round ledger, and the pure machines keep their declared-trade fallback. Fourteen routing
 tests join tools/test_combat_composition.py; the suite counts 2360. Suite 2360 OK. All --checks 0.
 
+## Attacks of opportunity spend on the round ledger (2026-12-07)
+
+record_opportunity_spend joins the encounter: the allowance stays caller-computed, the ledger
+polices the count, the flat-footed refusal, and the per-opponent movement deduplication; the typed
+attack-of-opportunity row carries the allowance anchors. Eight ledger tests join test_game_time.py;
+the suite counts 2368. Suite 2368 OK. All --checks 0.
+
 ## Tactical movement joins the canon (2026-12-07)
 
 TACTICAL MOVEMENT.txt lands through the generic intake (sources manifest and canon reference index,

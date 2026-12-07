@@ -29,7 +29,12 @@ def catalog(lines, source, slug, classes, spells):
     action('full-attack', 'ATTACKS OF OPPORTUNITY.txt', 'An experienced character', action='full-round',
            iterativeAttacks=True)
     action('attack-of-opportunity', 'ATTACKS OF OPPORTUNITY.txt', 'An experienced character',
-           timing='reaction', usesNormalAttackBonus=True)
+           timing='reaction', usesNormalAttackBonus=True,
+           baseAllowancePerRound=1,
+           allowanceSource=anchor('ATTACKS OF OPPORTUNITY.txt', 'Making an Attack of Opportunity:'),
+           flatFootedBlocks=anchor('COMBAT INITIATIVE & SURPRISE.txt', 'Flat-Footed:'),
+           movementCountsOncePerOpponentPerRound=anchor('COMBAT INITIATIVE & SURPRISE.txt',
+                                                        'Combat Reflexes and Additional Attacks of Opportunity:'))
     action('ready', initiative, 'The ready action lets', action='standard', provokes=False,
            readiedActionIds=['standard', 'move', 'free'], triggerTiming='before-trigger',
            expires='start-of-actor-next-turn', changesInitiative=True, resolution='table-confirmed')

@@ -268,7 +268,9 @@ polices the transcribed action economy (2026-12-07 slice,
 [the composition design](combat-composition-design.md)): the swift action once per turn (a quickened
 cast spends it), one five-foot step per round gated on caller-declared movement
 (`spend_action(..., movement_ft=N)`), immediate actions on and off the turn, and
-`claim_round_use`/`round_use_claimed` for once-per-round abilities such as Deflect Arrows.
+`claim_round_use`/`round_use_claimed` for once-per-round abilities such as Deflect Arrows, and
+`record_opportunity_spend` counting attacks of opportunity against the caller-computed allowance
+(with the flat-footed refusal and the per-opponent movement deduplication).
 `tools.combat_composition` routes the plan machines through that economy: `compose_manyshot`,
 `compose_rapid_shot`, `compose_whirlwind`, `compose_cleave`, and the deflect/snatch composers spend
 the declared action and hold the once-per-round uses on the ledger; the pure machines remain the

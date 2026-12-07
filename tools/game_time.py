@@ -165,7 +165,8 @@ def _round_entry(encounter, actor_id):
     ledger = encounter.setdefault('roundLedgerByActorId', {})
     entry = ledger.setdefault(actor_id, {})
     return entry.setdefault(str(encounter['round']),
-                            dict(movementFt=0, fiveFootStep=False, roundUses={}))
+                            dict(movementFt=0, fiveFootStep=False, roundUses={},
+                                 opportunityAttacks=[]))
 
 
 def spend_action(encounter, action, *, movement_ft=None):
@@ -264,6 +265,46 @@ def round_use_claimed(encounter, actor_id, use_id):
     entry = (encounter.get('roundLedgerByActorId', {}).get(actor_id, {})
              .get(str(encounter['round']), {}))
     return use_id in entry.get('roundUses', {})
+
+
+def record_opportunity_spend(encounter, actor_id, provoker_id, *, allowance, movement=False,
+                             flat_footed=False):
+    """Spend one of the actor's attacks of opportunity against a provoking
+    opponent, on the round ledger.
+
+    The caller supplies the facts the engine cannot see: `allowance`, the
+    actor's per-round limit computed from `opportunity_attack_limit` with the
+    actor's real effects, and `flat_footed`, the actor's state at the reaction
+    moment. A flat-footed actor cannot make the attack (COMBAT INITIATIVE &
+    SURPRISE.txt, Flat-Footed). Moving out of more than one square threatened
+    by the same opponent counts as one opportunity for that opponent (same
+    file, Combat Reflexes and Additional Attacks of Opportunity): the second
+    movement provocation from the same opponent refuses without consuming the
+    allowance, while two distracting acts from the same opponent each cost
+    one — "if the same opponent provokes two attacks of opportunity from you,
+    you could make two separate attacks of opportunity".
+    """
+    if type(allowance) is not int or allowance < 0:
+        raise ValueError('The allowance is the actor’s computed per-round limit')
+    state = deepcopy(encounter)
+    entry = _round_entry(state, actor_id)
+    spends = entry.setdefault('opportunityAttacks', [])
+    if flat_footed:
+        raise ValueError('A flat-footed character can’t make attacks of opportunity')
+    if movement and any(s['provokerId'] == provoker_id and s['movement'] for s in spends):
+        raise ValueError('Moving out of more than one square threatened by the same opponent '
+                         'counts as one opportunity for that opponent')
+    if len(spends) >= allowance:
+        raise ValueError(f'The attack-of-opportunity allowance ({allowance}) is spent this round')
+    spends.append(dict(provokerId=provoker_id, movement=bool(movement)))
+    return state
+
+
+def opportunity_spends(encounter, actor_id):
+    """The actor's recorded opportunity-attack spends this round."""
+    entry = (encounter.get('roundLedgerByActorId', {}).get(actor_id, {})
+             .get(str(encounter['round']), {}))
+    return list(entry.get('opportunityAttacks', ()))
 
 
 def schedule_cast(encounter, actor, plan):

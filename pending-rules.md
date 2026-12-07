@@ -100,16 +100,20 @@ ruled the repository version stays canon — the end-of-round stabilization trig
 anchor) and the massive-damage table rule (count after damage reduction and energy resistance,
 before temporary hit points) stand.
 
-**Partially resolved (2026-12-07): combat-composition enforcement, slices 1 and 2.** The encounter
+**Partially resolved (2026-12-07): combat-composition enforcement, slices 1–3.** The encounter
 polices the transcribed action economy — swift once per turn (a quickened cast spends it), one
 five-foot step per round gated on caller-declared movement, immediate actions on and off the turn,
 and once-per-round claims (`claim_round_use` in tools/game_time.py) holding the state Deflect Arrows
 and its kin used to trust. The machines now route through `tools/combat_composition.py`: plans spend
 their declared actions on the acting actor's turn (Manyshot's standard, Rapid Shot and Whirlwind's
 full-round), plain Cleave's once-per-round and its no-five-foot-step-before rule read the round
-ledger with Great Cleave unlimited, and deflect/snatch share one ledger claim.
+ledger with Great Cleave unlimited, and deflect/snatch share one ledger claim. The AoO spend ledger
+has joined: `record_opportunity_spend` counts spends against the caller-computed allowance
+(`opportunity_attack_limit` with the actor's real effects), refuses flat-footed spends before
+anything is consumed, and deduplicates movement provocations per opponent per round.
 [The composition design](combat-composition-design.md) records the ledger, the anchors, and what
-remains open (the AoO spend ledger; encounter membership mechanics stay deferred below).
+remains open (who threatens whom stays caller-declared; encounter membership mechanics stay deferred
+below).
 
 **Resolved (2026-12-07): the exploit-hunt decisions.** F1 — every XP spender now enforces the
 character's own ledger (`enforce_xp_payment` in tools/character_advancement.py, the DMG no-delevel
