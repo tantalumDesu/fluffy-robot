@@ -42,10 +42,20 @@ design decision, not an open question.
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [ ] Transcribe and add the intelligent item rules and tables.
-- [ ] Transcribe and add the general cursed item rules and tables. The specific cursed item table
-      and descriptions, plus the Sphere of Annihilation, are already included.
-- [ ] Transcribe and add the artifact rules and descriptions.
-- [ ] Transcribe and add the epic magic item rules and tables.
+- [x] ~~Transcribe and add the general cursed item rules and tables.~~ **Ruled out of scope
+      (2026-12-07, the owner): cursed and artifact items are explicitly not created.** Cursed items
+      never enter a campaign through creation — they **randomly substitute a normal magical item
+      when rolled for treasure**; the grant machinery's concealed identities (`grant_item`'s
+      `apparent_name`, the per-observer reveals) already support dealing the substituted item, and
+      the substitution roll itself stays DM-side (the corpus carries no random-treasure tables to
+      build against). The specific cursed item table, descriptions, and the Sphere of Annihilation
+      remain included and typed as they are.
+- [x] ~~Transcribe and add the artifact rules and descriptions.~~ **Ruled out of scope (same
+      ruling): artifacts are meant as quest or campaign rewards**, never created — the fifteen
+      artifact profiles stay reference-only by design, which the ruling confirms rather than
+      changes.
+- [ ] Transcribe and add the epic magic item rules and tables. (Still open — not addressed by the
+      ruling.)
 
 Until those sources are included, keep unsupported mechanics reference-only rather than inferring
 them from ordinary magic-item rules.
@@ -90,14 +100,15 @@ PC clamps to 1 less than the amount needed for that level) and now carries the h
 HIRELINGS.txt's two-column daily-wage table, from the Labourer's 1 sp through the Sage's 2+ gp (the
 owner's spellings, order, and "2+ gp" range preserved verbatim; no machinery consumes the file yet).
 Still pinned for later, per the owner: **danger pay; the difference between followers and hirelings;
-and what NPC classes qualify** for hireling roles. The owner confirmed at the 2026-12-07 project
-audit that the ruleset is not available at present — the economy stays deferred until it arrives;
-nothing further builds on it. Earlier owner rulings stand: the cohort share rounds down (floor); the
-cohort lives in a separate leadership roster attached to the leader's record, outside the ledger
-party, with custody and purchases leader-mediated; and the cohort's award resolves through a
-dedicated cohort resolver implementing Leadership's own clamp only — the generic single-award cap
-does not apply to cohorts. When the pinned decisions land, build the economy against the wages table
-and the F5 patterns in EXPLOIT-FINDINGS.md (F5).
+and what NPC classes qualify** for hireling roles. The owner's latest word (2026-12-07) is that the
+economy stays **deliberately open**: no balance-retaining design has settled, and the owner is not
+requesting one — the corpus rules, the wages table, and the machine rulings recorded here stand
+ready, and the build starts only when the owner lands the design. Earlier owner rulings stand: the
+cohort share rounds down (floor); the cohort lives in a separate leadership roster attached to the
+leader's record, outside the ledger party, with custody and purchases leader-mediated; and the
+cohort's award resolves through a dedicated cohort resolver implementing Leadership's own clamp only
+— the generic single-award cap does not apply to cohorts. When the pinned decisions land, build the
+economy against the wages table and the F5 patterns in EXPLOIT-FINDINGS.md (F5).
 
 **Resolved (2026-12-07): the vital-statistics intake.** VITAL STATISTICS.txt joins the canon: Table:
 Random Starting Ages (adulthood plus the class-column dice), the cumulative aging prose and Table:

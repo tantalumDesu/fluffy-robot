@@ -77,9 +77,10 @@ Potential direction, roughly in impact order:
   family; the `audit_core.py` count tracks it.
 - **The later-source rule chapters.** Curse activation (the typed don and use triggers, consumable
   traps, and readers), the intelligent-item generation and ego machinery, the specific cursed items,
-  all fifteen artifacts, and the artifact machines are delivered; the sources' remaining rule
-  chapters (general cursed-item and artifact creation rules, epic magic items) are tracked in
-  [pending rules](pending-rules.md).
+  all fifteen artifacts, and the artifact machines are delivered; the owner has ruled cursed-item
+  and artifact creation out of scope outright (cursed items substitute a rolled magical treasure,
+  artifacts are quest or campaign rewards), and the remaining chapters (intelligent items, epic
+  magic items) are tracked in [pending rules](pending-rules.md).
 - **A multi-user service boundary.** The ledger is server-shaped already (authoritative state,
   fail-closed guards, allowlisted views), and the two prerequisites for a real deployment now exist:
   schema-versioned campaign persistence ([`tools/campaign_save.py`](tools/campaign_save.py)) and the
