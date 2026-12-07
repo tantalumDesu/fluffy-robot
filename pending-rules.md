@@ -90,6 +90,16 @@ production, payroll, or upkeep machinery to exploit or to govern. When a hirelin
 revisit the follower economy against the min-max forum patterns the exploit hunt recorded in
 EXPLOIT-FINDINGS.md (F5). **Owner reminder: add a hireling system in the future.**
 
+**Resolved (2026-12-07): the tactical-movement intake and the injury duplicate.** TACTICAL
+MOVEMENT.txt joins the canon (the full movement chapter: diagonals, passing through squares, terrain
+and obstacles, squeezing, minimum movement, the big-and-little creature rules, and Table: Creature
+Size and Scale — COMBAT STATISTICS.txt's short ground-movement section remains in place as the
+statistics summary). INJURY AND DEATH.txt and SPECIAL INITIATIVE ACTIONS.txt were already
+transcribed; the owner's pasted injury text is a duplicate from another printing, and the owner
+ruled the repository version stays canon — the end-of-round stabilization trigger (tools/injury.py's
+anchor) and the massive-damage table rule (count after damage reduction and energy resistance,
+before temporary hit points) stand.
+
 **Partially resolved (2026-12-07): combat-composition enforcement, slices 1 and 2.** The encounter
 polices the transcribed action economy — swift once per turn (a quickened cast spends it), one
 five-foot step per round gated on caller-declared movement, immediate actions on and off the turn,
