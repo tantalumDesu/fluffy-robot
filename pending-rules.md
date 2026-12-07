@@ -90,14 +90,26 @@ production, payroll, or upkeep machinery to exploit or to govern. When a hirelin
 revisit the follower economy against the min-max forum patterns the exploit hunt recorded in
 EXPLOIT-FINDINGS.md (F5). **Owner reminder: add a hireling system in the future.**
 
-**Partially resolved (2026-12-07): combat-composition enforcement, slice 1.** The encounter now
+**Resolved (2026-12-07): the tactical-movement intake and the injury duplicate.** TACTICAL
+MOVEMENT.txt joins the canon (the full movement chapter: diagonals, passing through squares, terrain
+and obstacles, squeezing, minimum movement, the big-and-little creature rules, and Table: Creature
+Size and Scale — COMBAT STATISTICS.txt's short ground-movement section remains in place as the
+statistics summary). INJURY AND DEATH.txt and SPECIAL INITIATIVE ACTIONS.txt were already
+transcribed; the owner's pasted injury text is a duplicate from another printing, and the owner
+ruled the repository version stays canon — the end-of-round stabilization trigger (tools/injury.py's
+anchor) and the massive-damage table rule (count after damage reduction and energy resistance,
+before temporary hit points) stand.
+
+**Partially resolved (2026-12-07): combat-composition enforcement, slices 1 and 2.** The encounter
 polices the transcribed action economy — swift once per turn (a quickened cast spends it), one
 five-foot step per round gated on caller-declared movement, immediate actions on and off the turn,
 and once-per-round claims (`claim_round_use` in tools/game_time.py) holding the state Deflect Arrows
-and its kin used to trust. [The composition design](combat-composition-design.md) records the round
-ledger, the caller-declared facts, and the slice order: machine routing (Manyshot's standard-action
-rule, Whirlwind's full-round cost, the Whirlwind-plus-Cleave chains) is next, and encounter
-membership mechanics stay deferred below.
+and its kin used to trust. The machines now route through `tools/combat_composition.py`: plans spend
+their declared actions on the acting actor's turn (Manyshot's standard, Rapid Shot and Whirlwind's
+full-round), plain Cleave's once-per-round and its no-five-foot-step-before rule read the round
+ledger with Great Cleave unlimited, and deflect/snatch share one ledger claim.
+[The composition design](combat-composition-design.md) records the ledger, the anchors, and what
+remains open (the AoO spend ledger; encounter membership mechanics stay deferred below).
 
 **Resolved (2026-12-07): the exploit-hunt decisions.** F1 — every XP spender now enforces the
 character's own ledger (`enforce_xp_payment` in tools/character_advancement.py, the DMG no-delevel

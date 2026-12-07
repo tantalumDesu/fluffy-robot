@@ -4814,3 +4814,28 @@ two-weapon fighting) keep their honest reference-only pointers. `five-foot-step`
 leave the untyped pin with their prose rules typed. Movement distance, speed gates, and
 reaction-moment awareness stay caller facts; [the composition design](combat-composition-design.md)
 records the ledger, the anchors, and the slice order. Suite 2346 OK. All --checks 0.
+
+## The plan machines route through the composition layer (2026-12-07)
+
+F7's second slice binds the plan machines to the encounter without changing their pure,
+declared-trade fallback: `tools/combat_composition.py` spends each plan's declared action on the
+acting actor's turn (`compose_action_plan` refuses unscheduled labels rather than guessing), routing
+Manyshot's standard-action volley and the full-round Rapid Shot and Whirlwind Attack through the
+enforced budget. The once-per-round state F7 recorded as caller-trust moves onto the round ledger —
+plain Cleave's single use is the `cleave` claim with Great Cleave unlimited, the
+no-five-foot-step-before rule reads the ledger's step flag, Whirlwind-into-Cleave chains compose by
+construction, and Deflect Arrows and Snatch Arrows share the `deflect-arrows` claim with the
+machines' gates firing before any claim is consumed. The AoO spend ledger stays open until attack
+declarations exist to spend opportunities. Suite 2360 OK. All --checks 0.
+
+## Tactical movement joins the canon (2026-12-07)
+
+TACTICAL MOVEMENT.txt arrives as the full movement chapter — measuring distance and diagonals,
+moving through occupied squares, terrain, obstacles, squeezing, the minimum-movement full round, the
+big-and-little creature rules, and Table: Creature Size and Scale — and joins the sources manifest
+and the canon reference index through the generic intake. COMBAT STATISTICS.txt's short
+ground-movement section stays: the two files overlap the way the combat trio does, summary and
+chapter. The intake pass also settled a duplicate: INJURY AND DEATH.txt and SPECIAL INITIATIVE
+ACTIONS.txt were already transcribed, the owner's pasted injury text differs only in the
+stabilization trigger's wording and lacks the massive-damage table rule, and the owner ruled the
+repository version stays canon (pending-rules.md). Suite 2360 OK. All --checks 0.

@@ -2081,3 +2081,17 @@ enforcement with quickened casts spending the swift, declared movement gating th
 once-per-round claims replacing caller-trust state; the bake types Table: Actions in Combat into the
 combat action index and lifts five-foot-step and withdraw from the untyped pin. Fourteen composition
 tests join test_game_time.py; the suite counts 2346. Suite 2346 OK. All --checks 0.
+
+## The plan machines route through the composition layer (2026-12-07)
+
+tools/combat_composition.py binds Manyshot, Rapid Shot, Whirlwind Attack, Cleave, Deflect Arrows,
+and Snatch Arrows to the encounter clock: declared actions spend on the turn, once-per-round uses
+live on the round ledger, and the pure machines keep their declared-trade fallback. Fourteen routing
+tests join tools/test_combat_composition.py; the suite counts 2360. Suite 2360 OK. All --checks 0.
+
+## Tactical movement joins the canon (2026-12-07)
+
+TACTICAL MOVEMENT.txt lands through the generic intake (sources manifest and canon reference index,
+no rule data changes); the pasted injury text is ruled a duplicate from another printing and the
+repository's INJURY AND DEATH.txt stays canon with the owner's explicit call. Suite 2360 OK. All
+--checks 0.

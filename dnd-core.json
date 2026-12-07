@@ -350152,6 +350152,9 @@
     "STARTING EQUIPMENT.txt": {
       "file": "STARTING EQUIPMENT.txt"
     },
+    "TACTICAL MOVEMENT.txt": {
+      "file": "TACTICAL MOVEMENT.txt"
+    },
     "TIMING.txt": {
       "file": "TIMING.txt"
     },
@@ -510784,6 +510787,12 @@
         "kind": "reference",
         "corePath": "/sources/STARTING EQUIPMENT.txt",
         "sourcePath": "/sources/STARTING EQUIPMENT.txt/file"
+      },
+      "canon/TACTICAL MOVEMENT.txt": {
+        "title": "TACTICAL MOVEMENT.txt",
+        "kind": "reference",
+        "corePath": "/sources/TACTICAL MOVEMENT.txt",
+        "sourcePath": "/sources/TACTICAL MOVEMENT.txt/file"
       },
       "canon/TIMING.txt": {
         "title": "TIMING.txt",
