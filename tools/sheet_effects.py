@@ -685,10 +685,11 @@ def _glyph_common(blast_max, stored_max, diamond_gp):
         spellResistanceSeeTextNote='no (object) and yes; see text')
 
 
-def catalogs(spells, feats, skills):
+def catalogs(spells, feats, skills, traits=(), flaws=()):
     spell_by_id = {s['id']: s for s in spells}
     skill_by_name = {s['name'].casefold(): s['id'] for s in skills}
     spell_effects, feat_effects = {}, {}
+    trait_effects, flaw_effects = {}, {}
 
     def spell(key, effects, *, duration=None, **extra):
         record = spell_by_id[key]
@@ -10752,7 +10753,119 @@ def catalogs(spells, feats, skills):
                                    'attacker does not get the usual +2 for being invisible.',
         poorVisibilitySpeedFactor=0.75,
         noUseAgainstBlink=True))
-    return spell_effects, feat_effects
+
+    # The traits-and-flaws variant (TRAITS.txt / FLAWS.txt, the owner's optional
+    # 1st-level feature). Flat numeric benefits and drawbacks ride the same
+    # modifier rows the feats do; context-gated numbers ride conditional-bonus
+    # rows the caller confirms at the moment the context holds (they never
+    # auto-apply — application_mode fails closed to adjudicate, the same
+    # convention as combat-casting). The selections gate through
+    # tools/traits_flaws.py; the per-level hit-point and speed adjustments, the
+    # Pathetic ability reduction, the Illiterate literacy buyout, Murky-Eyed's
+    # doubled concealment miss roll, and Spellgifted's caster-level shift ride
+    # that module's helpers (no sheet stat carries them).
+    trait_by_id = {record['id']: record for record in (traits or ())}
+    flaw_by_id = {record['id']: record for record in (flaws or ())}
+
+    def trait(key, *effects):
+        trait_effects[key] = [dict(effect, id=f'trait:{key}:{i}', source=trait_by_id[key]['source'])
+                              for i, effect in enumerate(effects, 1)]
+
+    def flaw(key, *effects):
+        flaw_effects[key] = [dict(effect, id=f'flaw:{key}:{i}', source=flaw_by_id[key]['source'])
+                             for i, effect in enumerate(effects, 1)]
+
+    knowledge_skill_ids = sorted(skill['id'] for skill in skills
+                                 if skill['name'].casefold().startswith('knowledge'))
+    skill_ids_by_key_ability = {}
+    for skill in skills:
+        skill_ids_by_key_ability.setdefault((skill.get('keyAbility') or '').casefold(), []).append(skill['id'])
+
+    trait('abrasive', modifier('skill:intimidate', 1), modifier('skill:diplomacy', -1),
+          modifier('skill:bluff', -1))
+    trait('absent-minded', *(modifier('skill:' + skill_id, 1, documentedTrainedOnly=True)
+                             for skill_id in knowledge_skill_ids))
+    trait('aggressive', modifier('initiative', 2), modifier('ac', -1))
+    trait('brawler', dict(operation='conditional-bonus', statId='attack', amount=1, bonusType=None,
+                          whenUnarmedAttack=True, appliesToNaturalWeapons=False),
+          dict(operation='conditional-bonus', statId='grapple-check', amount=1, bonusType=None,
+               whenGrappleCheck=True),
+          dict(operation='conditional-bonus', statId='attack', amount=-1, bonusType=None,
+               whenAttackOtherThanUnarmed=True))
+    trait('cautious', dict(operation='conditional-bonus', statId='ac', amount=1, bonusType='dodge',
+                           whenFightingDefensivelyOrTotalDefense=True))
+    trait('detached', modifier('save:will', 1), modifier('save:ref', -1))
+    trait('dishonest', modifier('skill:bluff', 1), modifier('skill:diplomacy', -2))
+    trait('easygoing', modifier('skill:gather-information', 1), modifier('skill:intimidate', -1),
+          modifier('skill:sense-motive', -1))
+    trait('farsighted', modifier('skill:spot', 1), modifier('skill:search', -2))
+    trait('focused', modifier('skill:concentration', 1))
+    trait('hard-of-hearing', modifier('skill:spot', 1), modifier('skill:listen', -2))
+    trait('hardy', modifier('save:fort', 1))
+    trait('honest', modifier('skill:diplomacy', 1), modifier('skill:bluff', -1),
+          modifier('skill:sense-motive', -1))
+    trait('illiterate', modifier('skill', 1, requires={'skillId': '$skillId'},
+                                 excludesSkillIds=['decipher-script', 'forgery'],
+                                 choiceNote='Any one skill except Decipher Script or Forgery'))
+    trait('musclebound', *(modifier('skill:' + skill_id, 1) for skill_id in
+                           sorted(skill_ids_by_key_ability.get('str', []))),
+          dict(operation='conditional-bonus', statId='ability-check', amount=1, bonusType=None,
+               whenAbilityCheckOfAbility='strength'))
+    trait('nearsighted', modifier('skill:search', 1), modifier('skill:spot', -1))
+    trait('nightsighted', dict(operation='darkvision-extension', amountFt=10),
+          dict(operation='conditional-bonus', statId='skill:spot', amount=-1, bonusType=None,
+               whenInBrightLight=True))
+    trait('passionate', modifier('save:fort', 1), modifier('save:will', -1))
+    trait('plucky', modifier('save:will', 1), modifier('save:fort', -1))
+    trait('polite', modifier('skill:diplomacy', 1), modifier('skill:intimidate', -2))
+    trait('reckless', modifier('attack', -1, requires={'attackKind': 'melee'}),
+          modifier('weapon-damage', 1, requires={'attackKind': 'melee'}))
+    trait('saddleborn', modifier('skill:ride', 1), modifier('skill:handle-animal', -1))
+    trait('skinny', modifier('skill:escape-artist', 1),
+          dict(operation='conditional-bonus', statId='ability-check', amount=-2, bonusType=None,
+               whenStrengthCheckToAvoidBullRushOrOverrun=True))
+    trait('slippery', dict(operation='conditional-bonus', statId='skill:escape-artist', amount=1,
+                           bonusType=None, whenEscapingAGrappleWithEscapeArtist=True),
+          dict(operation='conditional-bonus', statId='grapple-check', amount=1, bonusType=None,
+               whenEscapingOrAvoidingAGrapple=True),
+          dict(operation='conditional-bonus', statId='grapple-check', amount=-1, bonusType=None,
+               whenOtherGrappleCheck=True))
+    trait('specialized', modifier('skill', 1, requires={'skillId': '$skillId'},
+                                  choiceNote='One specific Craft, Knowledge, or Profession skill'),
+          dict(operation='conditional-bonus', statId='skill', amount=-2, bonusType=None,
+               whenOtherSkillOfSameKindAsChoice=True))
+    trait('spellgifted', dict(operation='conditional-bonus', statId='caster-level', amount=1,
+                              bonusType=None, whenCastingSpellOfSchool='$schoolId'),
+          dict(operation='conditional-bonus', statId='caster-level', amount=-1, bonusType=None,
+               whenCastingSpellOfAnotherSchool=True))
+    trait('stout', modifier('skill:escape-artist', -1),
+          dict(operation='conditional-bonus', statId='ability-check', amount=2, bonusType=None,
+               whenStrengthCheckToAvoidBullRushOrOverrun=True))
+    trait('suspicious', modifier('skill:sense-motive', 1), modifier('skill:diplomacy', -1),
+          modifier('skill:intimidate', -1))
+    trait('torpid', dict(operation='conditional-bonus', statId='save', amount=1, bonusType=None,
+                         whenSaveAgainstCompulsion=True),
+          modifier('initiative', -2))
+    trait('uncivilized', modifier('skill:handle-animal', 1),
+          dict(operation='conditional-bonus', statId='wild-empathy', amount=1, bonusType=None,
+               whenWildEmpathyCheck=True),
+          modifier('skill:bluff', -1), modifier('skill:diplomacy', -1),
+          modifier('skill:gather-information', -1))
+
+    flaw('feeble', *(modifier('skill:' + skill_id, -2) for ability in ('str', 'dex', 'con')
+                     for skill_id in sorted(skill_ids_by_key_ability.get(ability, []))),
+         *(dict(operation='conditional-bonus', statId='ability-check', amount=-2, bonusType=None,
+                whenAbilityCheckOfAbility=ability) for ability in ('str', 'dex', 'con')))
+    flaw('inattentive', modifier('skill:listen', -4), modifier('skill:spot', -4))
+    flaw('meager-fortitude', modifier('save:fort', -3))
+    flaw('noncombatant', modifier('attack', -2, requires={'attackKind': 'melee'}))
+    flaw('poor-reflexes', modifier('save:ref', -3))
+    flaw('shaky', modifier('attack', -2, requires={'attackKind': 'ranged'}))
+    flaw('unreactive', modifier('initiative', -6))
+    flaw('vulnerable', modifier('ac', -1))
+    flaw('weak-will', modifier('save:will', -3))
+
+    return spell_effects, feat_effects, trait_effects, flaw_effects
 
 
 def modifier_total(stat_id, instances, context=None, *, bonus_types=None):

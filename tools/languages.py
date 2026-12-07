@@ -117,13 +117,15 @@ def purchasable_language_name(core, language_slug):
 
 
 def known_languages(core, race_id, class_levels, skill_ranks, bonus_languages=(),
-                    literacy_purchased=False):
+                    literacy_purchased=False, illiterate=False):
     """Categorize all known languages; spoken is the de-duplicated union.
 
     Purchased keys are Speak Language slugs; display names resolve through the
     catalog when the language is on the Common Languages table. Literacy is
     derived: literate unless the character has barbarian levels, no levels in
-    any other class, and has not spent the 2 skill points.
+    any other class, and has not spent the 2 skill points. The Illiterate
+    trait (TRAITS.txt) overrides every other cause: only the trait's own
+    2-skill-point buyout restores literacy.
     """
     catalog = language_catalog(core)
     by_slug = {slug(name): name for name in catalog}
@@ -148,7 +150,8 @@ def known_languages(core, race_id, class_levels, skill_ranks, bonus_languages=()
     barbarian_levels = class_levels.get('barbarian', 0)
     other_levels = any(levels >= 1 for class_id, levels in class_levels.items()
                        if class_id != 'barbarian')
-    literate = bool(literacy_purchased) or other_levels or barbarian_levels == 0
+    literate = (bool(literacy_purchased) if illiterate
+                else bool(literacy_purchased) or other_levels or barbarian_levels == 0)
     return dict(race=race['automatic'], intBonus=bonus_languages,
                 purchased=purchased, spoken=spoken,
                 literacy='literate' if literate else 'illiterate',
@@ -165,8 +168,10 @@ def character_languages(core, character, race_id):
                            character.get('literacyPurchased', False))
 
 
-def literacy_status(core, class_levels, literacy_purchased=False):
+def literacy_status(core, class_levels, literacy_purchased=False, illiterate=False):
     """'literate' or 'illiterate' for recorded class levels (see known_languages)."""
+    if illiterate:
+        return 'literate' if literacy_purchased else 'illiterate'
     barbarian_levels = class_levels.get('barbarian', 0)
     other_levels = any(levels >= 1 for class_id, levels in class_levels.items()
                        if class_id != 'barbarian')

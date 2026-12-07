@@ -2218,3 +2218,15 @@ The flaws half completes the Traits & Flaws pair: up to two flaws at character c
 entitling one bonus feat beyond normal entitlements, thirteen flaw descriptions with their effects
 and Special gates, verbatim. Deduplication found none; the trait/flaw name collisions (Slow,
 Inattentive) are recorded for the machines to namespace. Suite 2422 OK. All --checks 0.
+
+## The traits-and-flaws implementation lands (2026-12-07)
+
+The optional variant, typed end to end: the bake gains characterOptions (35 traits, 13 flaws,
+verbatim text, source pointers) and the trait/flaw effect rows ride the same sheet pipe the feats
+use — flat numbers as modifier rows, context-gated numbers as never-auto-apply conditional-bonus
+rows. derive_sheet takes trait_picks and flaw_ids; Illiterate overrides the literacy causes with
+only its 2-point buyout restoring literacy. tools/traits_flaws.py gates selection (up to two and
+two, the Special-line gates as plan blockers, Inattentive alone repeatable), accounts the
+flaw-granted bonus feats, and carries the helpers (per-level hit points, speeds, the Pathetic
+reduction, Murky-Eyed's doubled miss roll, Cautious's defensive bonus, Spellgifted's caster-level
+shift). Two variant-gated traits stay reference-only. Suite 2445 OK. All --checks 0.

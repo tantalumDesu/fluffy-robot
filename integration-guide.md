@@ -75,6 +75,19 @@ score, or advancing a class. Apply any XP award adjustments before calling it. T
 beyond level 20; epic class progression and eligibility, racial Hit Dice and level adjustment,
 class-specific choices, and derived combat totals still require separate handling.
 
+The traits-and-flaws variant (optional, the owner's 1st-level feature) selects through
+[`tools/traits_flaws.py`](tools/traits_flaws.py): `traits_and_flaws_plan` returns the up-to-two
+traits and up-to-two flaws with the Special-line gates as plan blockers (never raising);
+`selected_traits_and_flaws` is the commit and raises on any standing blocker; each flaw grants one
+bonus feat beyond normal entitlements (`flaw_bonus_feats`). The sheet consumes the selection as
+`trait_picks` (choices carry Illiterate's one skill and Specialized's Craft/Knowledge/Profession
+choice) and `flaw_ids`; the flat numbers ride the baked trait/flaw effect rows like the feats do,
+and the context-gated numbers (Brawler's grapple components, Cautious's defensive-fighting dodge)
+surface as conditional-bonus rows the caller confirms at the moment the context holds. The per-level
+hit-point adjustment, the speed changes, the Pathetic ability reduction, Murky-Eyed's doubled
+concealment miss roll, and Spellgifted's caster-level shift are the module's helpers — the corpus
+states each number, no sheet stat carries it.
+
 ## Ordered level history
 
 Persist `classChoices` in order, for example `["fighter", "barbarian", "fighter"]`. With no racial

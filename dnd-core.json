@@ -213448,6 +213448,1294 @@
         }
       ]
     },
+    "traitEffectsByTraitId": {
+      "abrasive": [
+        {
+          "operation": "modifier",
+          "statId": "skill:intimidate",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:abrasive:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 33
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:diplomacy",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:abrasive:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 33
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:bluff",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:abrasive:3",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 33
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "absent-minded": [
+        {
+          "operation": "modifier",
+          "statId": "skill:knowledge",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "documentedTrainedOnly": true,
+          "id": "trait:absent-minded:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 43
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "aggressive": [
+        {
+          "operation": "modifier",
+          "statId": "initiative",
+          "amount": 2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:aggressive:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 53
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:aggressive:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 53
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "brawler": [
+        {
+          "operation": "conditional-bonus",
+          "statId": "attack",
+          "amount": 1,
+          "bonusType": null,
+          "whenUnarmedAttack": true,
+          "appliesToNaturalWeapons": false,
+          "id": "trait:brawler:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 63
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "grapple-check",
+          "amount": 1,
+          "bonusType": null,
+          "whenGrappleCheck": true,
+          "id": "trait:brawler:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 63
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "attack",
+          "amount": -1,
+          "bonusType": null,
+          "whenAttackOtherThanUnarmed": true,
+          "id": "trait:brawler:3",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 63
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "cautious": [
+        {
+          "operation": "conditional-bonus",
+          "statId": "ac",
+          "amount": 1,
+          "bonusType": "dodge",
+          "whenFightingDefensivelyOrTotalDefense": true,
+          "id": "trait:cautious:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 75
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "detached": [
+        {
+          "operation": "modifier",
+          "statId": "save:will",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:detached:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 87
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save:ref",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:detached:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 87
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "dishonest": [
+        {
+          "operation": "modifier",
+          "statId": "skill:bluff",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:dishonest:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 97
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:diplomacy",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:dishonest:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 97
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "easygoing": [
+        {
+          "operation": "modifier",
+          "statId": "skill:gather-information",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:easygoing:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 119
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:intimidate",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:easygoing:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 119
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:sense-motive",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:easygoing:3",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 119
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "farsighted": [
+        {
+          "operation": "modifier",
+          "statId": "skill:spot",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:farsighted:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 129
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:search",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:farsighted:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 129
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "focused": [
+        {
+          "operation": "modifier",
+          "statId": "skill:concentration",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:focused:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 139
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "hard-of-hearing": [
+        {
+          "operation": "modifier",
+          "statId": "skill:spot",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:hard-of-hearing:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 149
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:listen",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:hard-of-hearing:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 149
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "hardy": [
+        {
+          "operation": "modifier",
+          "statId": "save:fort",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:hardy:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 159
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "honest": [
+        {
+          "operation": "modifier",
+          "statId": "skill:diplomacy",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:honest:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 169
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:bluff",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:honest:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 169
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:sense-motive",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:honest:3",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 169
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "illiterate": [
+        {
+          "operation": "modifier",
+          "statId": "skill",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "skillId": "$skillId"
+          },
+          "excludesSkillIds": [
+            "decipher-script",
+            "forgery"
+          ],
+          "choiceNote": "Any one skill except Decipher Script or Forgery",
+          "id": "trait:illiterate:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 179
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "musclebound": [
+        {
+          "operation": "modifier",
+          "statId": "skill:climb",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:musclebound:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 207
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:jump",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:musclebound:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 207
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:swim",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:musclebound:3",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 207
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "ability-check",
+          "amount": 1,
+          "bonusType": null,
+          "whenAbilityCheckOfAbility": "strength",
+          "id": "trait:musclebound:4",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 207
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "nearsighted": [
+        {
+          "operation": "modifier",
+          "statId": "skill:search",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:nearsighted:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 217
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:spot",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:nearsighted:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 217
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "nightsighted": [
+        {
+          "operation": "darkvision-extension",
+          "amountFt": 10,
+          "id": "trait:nightsighted:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 227
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "skill:spot",
+          "amount": -1,
+          "bonusType": null,
+          "whenInBrightLight": true,
+          "id": "trait:nightsighted:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 227
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "passionate": [
+        {
+          "operation": "modifier",
+          "statId": "save:fort",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:passionate:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 239
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save:will",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:passionate:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 239
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "plucky": [
+        {
+          "operation": "modifier",
+          "statId": "save:will",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:plucky:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 249
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "save:fort",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:plucky:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 249
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "polite": [
+        {
+          "operation": "modifier",
+          "statId": "skill:diplomacy",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:polite:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 259
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:intimidate",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:polite:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 259
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "reckless": [
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "attackKind": "melee"
+          },
+          "id": "trait:reckless:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 281
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "weapon-damage",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "attackKind": "melee"
+          },
+          "id": "trait:reckless:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 281
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "saddleborn": [
+        {
+          "operation": "modifier",
+          "statId": "skill:ride",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:saddleborn:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 301
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:handle-animal",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:saddleborn:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 301
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "skinny": [
+        {
+          "operation": "modifier",
+          "statId": "skill:escape-artist",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:skinny:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 311
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "ability-check",
+          "amount": -2,
+          "bonusType": null,
+          "whenStrengthCheckToAvoidBullRushOrOverrun": true,
+          "id": "trait:skinny:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 311
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "slippery": [
+        {
+          "operation": "conditional-bonus",
+          "statId": "skill:escape-artist",
+          "amount": 1,
+          "bonusType": null,
+          "whenEscapingAGrappleWithEscapeArtist": true,
+          "id": "trait:slippery:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 321
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "grapple-check",
+          "amount": 1,
+          "bonusType": null,
+          "whenEscapingOrAvoidingAGrapple": true,
+          "id": "trait:slippery:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 321
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "grapple-check",
+          "amount": -1,
+          "bonusType": null,
+          "whenOtherGrappleCheck": true,
+          "id": "trait:slippery:3",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 321
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "specialized": [
+        {
+          "operation": "modifier",
+          "statId": "skill",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "skillId": "$skillId"
+          },
+          "choiceNote": "One specific Craft, Knowledge, or Profession skill",
+          "id": "trait:specialized:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 343
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "skill",
+          "amount": -2,
+          "bonusType": null,
+          "whenOtherSkillOfSameKindAsChoice": true,
+          "id": "trait:specialized:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 343
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "spellgifted": [
+        {
+          "operation": "conditional-bonus",
+          "statId": "caster-level",
+          "amount": 1,
+          "bonusType": null,
+          "whenCastingSpellOfSchool": "$schoolId",
+          "id": "trait:spellgifted:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 353
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "caster-level",
+          "amount": -1,
+          "bonusType": null,
+          "whenCastingSpellOfAnotherSchool": true,
+          "id": "trait:spellgifted:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 353
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "stout": [
+        {
+          "operation": "modifier",
+          "statId": "skill:escape-artist",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:stout:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 363
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "ability-check",
+          "amount": 2,
+          "bonusType": null,
+          "whenStrengthCheckToAvoidBullRushOrOverrun": true,
+          "id": "trait:stout:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 363
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "suspicious": [
+        {
+          "operation": "modifier",
+          "statId": "skill:sense-motive",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:suspicious:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 373
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:diplomacy",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:suspicious:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 373
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:intimidate",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:suspicious:3",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 373
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "torpid": [
+        {
+          "operation": "conditional-bonus",
+          "statId": "save",
+          "amount": 1,
+          "bonusType": null,
+          "whenSaveAgainstCompulsion": true,
+          "id": "trait:torpid:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 383
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "modifier",
+          "statId": "initiative",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:torpid:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 383
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "uncivilized": [
+        {
+          "operation": "modifier",
+          "statId": "skill:handle-animal",
+          "amount": 1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:uncivilized:1",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 393
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "wild-empathy",
+          "amount": 1,
+          "bonusType": null,
+          "whenWildEmpathyCheck": true,
+          "id": "trait:uncivilized:2",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 393
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:bluff",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:uncivilized:3",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 393
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:diplomacy",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:uncivilized:4",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 393
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:gather-information",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "trait:uncivilized:5",
+          "source": {
+            "file": "TRAITS.txt",
+            "line": 393
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ]
+    },
+    "flawEffectsByFlawId": {
+      "feeble": [
+        {
+          "operation": "modifier",
+          "statId": "skill:climb",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:1",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:jump",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:2",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:swim",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:3",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:balance",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:4",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:escape-artist",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:5",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:hide",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:6",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:move-silently",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:7",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:open-lock",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:8",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:ride",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:9",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:sleight-of-hand",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:10",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:tumble",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:11",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:use-rope",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:12",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:concentration",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:feeble:13",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "ability-check",
+          "amount": -2,
+          "bonusType": null,
+          "whenAbilityCheckOfAbility": "str",
+          "id": "flaw:feeble:14",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "ability-check",
+          "amount": -2,
+          "bonusType": null,
+          "whenAbilityCheckOfAbility": "dex",
+          "id": "flaw:feeble:15",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "adjudicate"
+        },
+        {
+          "operation": "conditional-bonus",
+          "statId": "ability-check",
+          "amount": -2,
+          "bonusType": null,
+          "whenAbilityCheckOfAbility": "con",
+          "id": "flaw:feeble:16",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 27
+          },
+          "applicationMode": "adjudicate"
+        }
+      ],
+      "inattentive": [
+        {
+          "operation": "modifier",
+          "statId": "skill:listen",
+          "amount": -4,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:inattentive:1",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 41
+          },
+          "applicationMode": "recipient-sheet"
+        },
+        {
+          "operation": "modifier",
+          "statId": "skill:spot",
+          "amount": -4,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:inattentive:2",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 41
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "meager-fortitude": [
+        {
+          "operation": "modifier",
+          "statId": "save:fort",
+          "amount": -3,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:meager-fortitude:1",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 47
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "noncombatant": [
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "attackKind": "melee"
+          },
+          "id": "flaw:noncombatant:1",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 59
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "poor-reflexes": [
+        {
+          "operation": "modifier",
+          "statId": "save:ref",
+          "amount": -3,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:poor-reflexes:1",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 73
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "shaky": [
+        {
+          "operation": "modifier",
+          "statId": "attack",
+          "amount": -2,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "requires": {
+            "attackKind": "ranged"
+          },
+          "id": "flaw:shaky:1",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 79
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "unreactive": [
+        {
+          "operation": "modifier",
+          "statId": "initiative",
+          "amount": -6,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:unreactive:1",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 93
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "vulnerable": [
+        {
+          "operation": "modifier",
+          "statId": "ac",
+          "amount": -1,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:vulnerable:1",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 99
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "weak-will": [
+        {
+          "operation": "modifier",
+          "statId": "save:will",
+          "amount": -3,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "flaw:weak-will:1",
+          "source": {
+            "file": "FLAWS.txt",
+            "line": 105
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ]
+    },
     "applicationPolicy": {
       "scope": "all-core-effects",
       "automaticallyApply": "recipient-sheet-numbers-only",
@@ -213460,6 +214748,671 @@
       "spellAutomation": "recipient-sheet-numbers-only",
       "referencesAreNotGrants": true,
       "persistActiveInstancesOnTarget": true
+    }
+  },
+  "characterOptions": {
+    "traitsById": {
+      "abrasive": {
+        "id": "abrasive",
+        "name": "Abrasive",
+        "kind": "trait",
+        "text": "You are difficult and demanding in conversation, which tends to oppress those around you.\n\nBenefit: You gain a +1 bonus on Intimidate checks.\n\nDrawback: You take a -1 penalty on Diplomacy checks and Bluff checks.\n\nRoleplaying Ideas: Characters with this trait might be loud and abrupt or quiet and sinister, but either way, most find them disconcerting or irritating.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 33
+        },
+        "benefitText": "You gain a +1 bonus on Intimidate checks.",
+        "drawbackText": "You take a -1 penalty on Diplomacy checks and Bluff checks.",
+        "specialText": null
+      },
+      "absent-minded": {
+        "id": "absent-minded",
+        "name": "Absent Minded",
+        "kind": "trait",
+        "text": "You are fascinated by knowledge and learning and are capable of pursuing complex trains of thought quite quickly. However, your preoccupation with such thoughts makes you a little less aware of your surroundings.\n\nBenefit: You gain a +1 bonus on Knowledge checks (although this does not let you use a Knowledge skill untrained).\n\nDrawback: You take a -1 penalty on Spot checks and Listen checks.\n\nRoleplaying Ideas: Characters with this trait might flit from idea to idea, trailing off in mid-sentence or mumbling their way through complex ideas. Conversely, characters with this trait might be extremely articulate but still allow their thoughts to move faster than the pace of a conversation.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 43
+        },
+        "benefitText": "You gain a +1 bonus on Knowledge checks (although this does not let you use a Knowledge skill untrained).",
+        "drawbackText": "You take a -1 penalty on Spot checks and Listen checks.",
+        "specialText": null
+      },
+      "aggressive": {
+        "id": "aggressive",
+        "name": "Aggressive",
+        "kind": "trait",
+        "text": "You are quick to initiate combat, and you tend to press the attack once battle is joined. Your enthusiasm makes you a dangerous foe, but you sometimes leave yourself open to blows that a more cautious warrior would avoid.\n\nBenefit: You gain a +2 bonus on initiative checks.\n\nDrawback: You take a -1 penalty to Armor Class.\n\nRoleplaying Ideas: Characters with this trait are often hotheaded and quick to anger, or simply think that the best defense is a quick offense.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 53
+        },
+        "benefitText": "You gain a +2 bonus on initiative checks.",
+        "drawbackText": "You take a -1 penalty to Armor Class.",
+        "specialText": null
+      },
+      "brawler": {
+        "id": "brawler",
+        "name": "Brawler",
+        "kind": "trait",
+        "text": "You naturally move close to your opponents when fighting, instinctively grabbing and punching rather than striking with weapons.\n\nBenefit: You gain a +1 bonus on unarmed attack rolls and grapple checks.\n\nDrawback: You take a -1 penalty on all other attack rolls.\n\nSpecial: The bonus from this trait doesn't apply to natural weapons. A character with the Improved Unarmed Strike feat can't select this trait (if a character with this trait later gains that feat, he loses the trait).\n\nRoleplaying Ideas: Characters with this trait often disdain the use of weapons entirely, and some eventually learn more refined martial arts based on their instinctive fighting techniques. Many brawlers might not even be consciously aware that they fight differently from other characters; they simply know that the best way to take someone out of a fight is to grab him or punch him in the face.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 63
+        },
+        "benefitText": "You gain a +1 bonus on unarmed attack rolls and grapple checks.",
+        "drawbackText": "You take a -1 penalty on all other attack rolls.",
+        "specialText": "The bonus from this trait doesn't apply to natural weapons. A character with the Improved Unarmed Strike feat can't select this trait (if a character with this trait later gains that feat, he loses the trait)."
+      },
+      "cautious": {
+        "id": "cautious",
+        "name": "Cautious",
+        "kind": "trait",
+        "text": "You are cautious in combat, even a bit cowardly, and you take more care to defend yourself than others. However, this caution renders you susceptible to fear effects.\n\nBenefit: You gain an additional +1 dodge bonus to Armor Class whenever you fight defensively or take the total defense action.\n\nDrawback: You take a -1 penalty on saving throws made to resist fear effects.\n\nSpecial: You cannot select this trait if you have immunity to fear or fear effects. If you later gain immunity to fear, you lose the benefit of this trait.\n\nRoleplaying Ideas: Characters with this trait might consistently urge talking rather than fighting, or they might do little to encourage that their companions avoid combat and simply remain as far away from foes as possible, using ranged weapons or spells.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 75
+        },
+        "benefitText": "You gain an additional +1 dodge bonus to Armor Class whenever you fight defensively or take the total defense action.",
+        "drawbackText": "You take a -1 penalty on saving throws made to resist fear effects.",
+        "specialText": "You cannot select this trait if you have immunity to fear or fear effects. If you later gain immunity to fear, you lose the benefit of this trait."
+      },
+      "detached": {
+        "id": "detached",
+        "name": "Detached",
+        "kind": "trait",
+        "text": "You maintain a distance from events that keeps you grounded but limits your reaction speed.\n\nBenefit: You gain a +1 bonus on will saves.\n\nDrawback: You take a -1 penalty on Reflex saves.\n\nRoleplaying Ideas: Characters with this trait are likely to be quiet and restrained, but they might be vocal when others falter in their beliefs.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 87
+        },
+        "benefitText": "You gain a +1 bonus on will saves.",
+        "drawbackText": "You take a -1 penalty on Reflex saves.",
+        "specialText": null
+      },
+      "dishonest": {
+        "id": "dishonest",
+        "name": "Dishonest",
+        "kind": "trait",
+        "text": "You are naturally deceitful and insincere with others. You have a talent for lying, but have difficulty convincing others when you do speak truthfully.\n\nBenefit: You gain a +1 bonus on Bluff checks.\n\nDrawback: You take a -2 penalty on Diplomacy checks.\n\nRoleplaying Ideas: Characters with this trait might be portrayed as crafty liars, or lying might simply be second nature to them, making actually telling the truth a difficult chore.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 97
+        },
+        "benefitText": "You gain a +1 bonus on Bluff checks.",
+        "drawbackText": "You take a -2 penalty on Diplomacy checks.",
+        "specialText": null
+      },
+      "distinctive": {
+        "id": "distinctive",
+        "name": "Distinctive",
+        "kind": "trait",
+        "text": "You have some distinctive physical feature such as a scar, a prominent nose, a limp, or some similar characteristic that is hard to disguise or conceal.\n\nBenefit: You gain a +1 bonus on Reputation checks (see Reputation).\n\nDrawback: You take a -1 penalty on Disguise checks.\n\nSpecial: This trait is available only if your campaign includes the Reputation variant.\n\nRoleplaying Ideas: Characters with this trait might be sensitive about it, or they might play up its presence to gather attention, sympathy, or notoriety.",
+        "automation": "reference",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 107
+        },
+        "benefitText": "You gain a +1 bonus on Reputation checks (see Reputation).",
+        "drawbackText": "You take a -1 penalty on Disguise checks.",
+        "specialText": "This trait is available only if your campaign includes the Reputation variant."
+      },
+      "easygoing": {
+        "id": "easygoing",
+        "name": "Easygoing",
+        "kind": "trait",
+        "text": "You are naturally friendly. Others feel comfortable around you, but this trait also makes it more difficult for you to be pushy or suspicious.\n\nBenefit: You gain a +1 bonus on Gather Information checks.\n\nDrawback: You take a -1 penalty on Intimidate checks and Sense Motive checks.\n\nRoleplaying Ideas: Characters with this trait might be more easily manipulated in interactions with NPCs, or they might simply prefer not to argue and instead use their natural talent to learn more about the world around them.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 119
+        },
+        "benefitText": "You gain a +1 bonus on Gather Information checks.",
+        "drawbackText": "You take a -1 penalty on Intimidate checks and Sense Motive checks.",
+        "specialText": null
+      },
+      "farsighted": {
+        "id": "farsighted",
+        "name": "Farsighted",
+        "kind": "trait",
+        "text": "You have difficulty focusing on nearby objects, but your distance vision is more keen than normal.\n\nBenefit: You gain a +1 bonus on Spot checks.\n\nDrawback: You have a -2 penalty on Search checks.\n\nRoleplaying Ideas: Characters with this trait might be sensitive about it, or they might simply be oblivious to its presence, having never known any different way of experiencing the world.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 129
+        },
+        "benefitText": "You gain a +1 bonus on Spot checks.",
+        "drawbackText": "You have a -2 penalty on Search checks.",
+        "specialText": null
+      },
+      "focused": {
+        "id": "focused",
+        "name": "Focused",
+        "kind": "trait",
+        "text": "You can keep your attention on a task despite many distractions; however, events in the background pass you by.\n\nBenefit: You gain a +1 bonus on Concentration checks.\n\nDrawback: You take a -1 penalty on Spot checks and Listen checks.\n\nRoleplaying Ideas: Characters with this trait often seem single-minded or even obsessive in their focus on a specific task.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 139
+        },
+        "benefitText": "You gain a +1 bonus on Concentration checks.",
+        "drawbackText": "You take a -1 penalty on Spot checks and Listen checks.",
+        "specialText": null
+      },
+      "hard-of-hearing": {
+        "id": "hard-of-hearing",
+        "name": "Hard of Hearing",
+        "kind": "trait",
+        "text": "You have a slight hearing impairment, and to compensate, you have become more in tune with your other senses.\n\nBenefit: You gain a +1 bonus on Spot checks.\n\nDrawback: You take a -2 penalty on Listen checks.\n\nRoleplaying Ideas: Characters with this trait might be sensitive about it, or they might simply be oblivious to its presence, having never known any different way of experiencing the world.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 149
+        },
+        "benefitText": "You gain a +1 bonus on Spot checks.",
+        "drawbackText": "You take a -2 penalty on Listen checks.",
+        "specialText": null
+      },
+      "hardy": {
+        "id": "hardy",
+        "name": "Hardy",
+        "kind": "trait",
+        "text": "You are made of tougher stuff than the average person, but you're not quite as quick to react to dangerous effects.\n\nBenefit: You gain a +1 bonus on Fortitude saves.\n\nDrawback: You take a -1 penalty on Reflex saves.\n\nRoleplaying Ideas: Characters with this trait might see their physical prowess as normal and look down on less hardy individuals, or they might see it as their duty to play the role of protector and help those less able to endure physical hardship.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 159
+        },
+        "benefitText": "You gain a +1 bonus on Fortitude saves.",
+        "drawbackText": "You take a -1 penalty on Reflex saves.",
+        "specialText": null
+      },
+      "honest": {
+        "id": "honest",
+        "name": "Honest",
+        "kind": "trait",
+        "text": "You are naturally straightforward and sincere. This quality helps you persuade people to your viewpoint, but you have difficulty telling lies and seeing deception in others.\n\nBenefit: You gain a +1 bonus on Diplomacy checks.\n\nDrawback: You take a -1 penalty on Bluff checks and Sense Motive checks.\n\nRoleplaying Ideas: Characters with this trait might be naive and too unsophisticated to lie, or they might be aware of worldly matters and simply choose to take a higher ground.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 169
+        },
+        "benefitText": "You gain a +1 bonus on Diplomacy checks.",
+        "drawbackText": "You take a -1 penalty on Bluff checks and Sense Motive checks.",
+        "specialText": null
+      },
+      "illiterate": {
+        "id": "illiterate",
+        "name": "Illiterate",
+        "kind": "trait",
+        "text": "You cannot read, but you have devoted yourself to learning other skills.\n\nBenefit: Choose any one skill except Decipher Script or Forgery. You gain a +1 bonus on checks using that skill.\n\nDrawback: You are illiterate.\n\nSpecial: You can eliminate the negative effect of this trait by spending 2 skill points to become literate. Unlike with the barbarian, you cannot become literate by taking a level in any class other than barbarian.\n\nYou can't select this trait if your character is already illiterate because of race, class, or any other reason.\n\nRoleplaying Ideas: Characters with this trait might be sensitive about not being able to read, or they might not value \"book learnin'.\"",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 179
+        },
+        "benefitText": "Choose any one skill except Decipher Script or Forgery. You gain a +1 bonus on checks using that skill.",
+        "drawbackText": "You are illiterate.",
+        "specialText": "You can eliminate the negative effect of this trait by spending 2 skill points to become literate. Unlike with the barbarian, you cannot become literate by taking a level in any class other than barbarian."
+      },
+      "inattentive": {
+        "id": "inattentive",
+        "name": "Inattentive",
+        "kind": "trait",
+        "text": "You are skilled at finishing simple tasks quickly, but you have a difficult time dealing with longer, more complex tasks.\n\nBenefit: Choose a skill that allows complex skill checks. You gain a +1 bonus on simple skill checks made using the chosen skill.\n\nDrawback: You take a -4 penalty on any complex skill checks made with the chosen skill.\n\nSpecial: You can take this trait more than once. Its effects do not stack. Instead, choose a new eligible skill each time you select this trait.\n\nThis trait is available only if your campaign includes the complex skill checks variant.\n\nRoleplaying Ideas: Characters with this trait might flit from subject to subject in conversation, or they might seem typical in most situations but leave most of their long-term projects perpetually unfinished.",
+        "automation": "reference",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 193
+        },
+        "benefitText": "Choose a skill that allows complex skill checks. You gain a +1 bonus on simple skill checks made using the chosen skill.",
+        "drawbackText": "You take a -4 penalty on any complex skill checks made with the chosen skill.",
+        "specialText": "You can take this trait more than once. Its effects do not stack. Instead, choose a new eligible skill each time you select this trait."
+      },
+      "musclebound": {
+        "id": "musclebound",
+        "name": "Musclebound",
+        "kind": "trait",
+        "text": "You are good at almost everything that requires strength, but less adept than most at tasks that require coordination.\n\nBenefit: You gain a +1 bonus on Strength-based skill checks and ability checks.\n\nDrawback: You take a -2 penalty on Dexterity-based skill checks and ability checks.\n\nRoleplaying Ideas: Characters with this trait are likely to solve problems with physical strength rather than through trickery or finesse.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 207
+        },
+        "benefitText": "You gain a +1 bonus on Strength-based skill checks and ability checks.",
+        "drawbackText": "You take a -2 penalty on Dexterity-based skill checks and ability checks.",
+        "specialText": null
+      },
+      "nearsighted": {
+        "id": "nearsighted",
+        "name": "Nearsighted",
+        "kind": "trait",
+        "text": "You have difficulty focusing on distant objects, but your eye for detail is more keen than normal.\n\nBenefit: You gain a +1 bonus on Search checks.\n\nDrawback: You take a -1 penalty on Spot checks.\n\nRoleplaying Ideas: Characters with this trait might be sensitive about it, or they might simply be oblivious to its presence, having never known any different way of experiencing the world.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 217
+        },
+        "benefitText": "You gain a +1 bonus on Search checks.",
+        "drawbackText": "You take a -1 penalty on Spot checks.",
+        "specialText": null
+      },
+      "nightsighted": {
+        "id": "nightsighted",
+        "name": "Nightsighted",
+        "kind": "trait",
+        "text": "Your eyes are particularly well suited to using darkvision, but they are less well adapted to what others consider normal light.\n\nBenefit: Add 10 feet to the range of your darkvision.\n\nDrawback: You take a -1 penalty on Spot checks when in areas of bright light.\n\nSpecial: You must have darkvision as a racial ability to have this trait.\n\nRoleplaying Ideas: This trait might not affect a character's personality at all, but it might make the character prefer going on underground or nighttime adventures.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 227
+        },
+        "benefitText": "Add 10 feet to the range of your darkvision.",
+        "drawbackText": "You take a -1 penalty on Spot checks when in areas of bright light.",
+        "specialText": "You must have darkvision as a racial ability to have this trait."
+      },
+      "passionate": {
+        "id": "passionate",
+        "name": "Passionate",
+        "kind": "trait",
+        "text": "You are made of tougher stuff than the average person, but you are highly suggestible.\n\nBenefit: You gain a +1 bonus on Fortitude saves.\n\nDrawback: You take a -1 penalty on Will saves.\n\nRoleplaying Ideas: Characters with this trait might be gruff and place extreme value on overcoming physical obstacles, or conversely, their weakness against magical enchantments might leave them fascinated and fearful of such things.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 239
+        },
+        "benefitText": "You gain a +1 bonus on Fortitude saves.",
+        "drawbackText": "You take a -1 penalty on Will saves.",
+        "specialText": null
+      },
+      "plucky": {
+        "id": "plucky",
+        "name": "Plucky",
+        "kind": "trait",
+        "text": "You have a strength of will not reflected in your limited physical gifts.\n\nBenefit: You gain a +1 bonus on Will saves.\n\nDrawback: You take a -1 penalty on Fortitude saves.\n\nRoleplaying Ideas: Characters with this trait might be annoyingly positive-minded, or they might only show their mental resilience in times of dire need.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 249
+        },
+        "benefitText": "You gain a +1 bonus on Will saves.",
+        "drawbackText": "You take a -1 penalty on Fortitude saves.",
+        "specialText": null
+      },
+      "polite": {
+        "id": "polite",
+        "name": "Polite",
+        "kind": "trait",
+        "text": "You are courteous and well spoken.\n\nBenefit: You gain a +1 bonus on Diplomacy checks.\n\nDrawback: You take a -2 penalty on Intimidate checks.\n\nRoleplaying Ideas: Characters with this trait might be honestly polite and kind, or they might simply be adept at mimicking social conventions to get what they want.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 259
+        },
+        "benefitText": "You gain a +1 bonus on Diplomacy checks.",
+        "drawbackText": "You take a -2 penalty on Intimidate checks.",
+        "specialText": null
+      },
+      "quick": {
+        "id": "quick",
+        "name": "Quick",
+        "kind": "trait",
+        "text": "You are fast, but less sturdy than average members of your race.\n\nBenefit: Your base land speed increases by 10 feet (if you don't have a land speed, apply the benefit to whichever of your speeds is highest).\n\nDrawback: Subtract 1 from your hit points gained at each level, including 1st (a result of 0 is possible).\n\nSpecial: You must have a Constitution of 4 or higher to select this trait.\n\nRoleplaying Ideas: Characters with this trait typically try to stay away from physical combat, but a rare few might relish it, striving to see if their superior speed is enough to best hardier warriors.",
+        "automation": "reference",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 269
+        },
+        "benefitText": "Your base land speed increases by 10 feet (if you don't have a land speed, apply the benefit to whichever of your speeds is highest).",
+        "drawbackText": "Subtract 1 from your hit points gained at each level, including 1st (a result of 0 is possible).",
+        "specialText": "You must have a Constitution of 4 or higher to select this trait."
+      },
+      "reckless": {
+        "id": "reckless",
+        "name": "Reckless",
+        "kind": "trait",
+        "text": "You naturally sacrifice accuracy to put more power behind your blows.\n\nBenefit: You gain a +1 bonus on damage rolls after successful melee attacks.\n\nDrawback: You take a -1 penalty on melee attack rolls.\n\nRoleplaying Ideas: Characters with this trait might be loudly passionate about entering combat and overcoming foes through strength of arms, or they might be quiet and so desperate to avoid confrontation that they put extra effort into every blow in an attempt to end the encounter more quickly.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 281
+        },
+        "benefitText": "You gain a +1 bonus on damage rolls after successful melee attacks.",
+        "drawbackText": "You take a -1 penalty on melee attack rolls.",
+        "specialText": null
+      },
+      "relentless": {
+        "id": "relentless",
+        "name": "Relentless",
+        "kind": "trait",
+        "text": "You don't know the meaning of the word \"tired.\" You go all out until you simply can't continue.\n\nBenefit: You gain a +2 bonus on Constitution checks and similar checks made to continue tiring activities (see the Endurance feat for all the checks and saves to which this benefit applies).\n\nDrawback: Any effect or condition that would normally cause you to become fatigued instead causes you to become exhausted.\n\nRoleplaying Ideas: Characters with this trait may see others as soft or weak, especially anyone who complains about being tired or fatigued. They might openly scoff at others' weaknesses or might quietly encourage them to \"tough it out.\"",
+        "automation": "reference",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 291
+        },
+        "benefitText": "You gain a +2 bonus on Constitution checks and similar checks made to continue tiring activities (see the Endurance feat for all the checks and saves to which this benefit applies).",
+        "drawbackText": "Any effect or condition that would normally cause you to become fatigued instead causes you to become exhausted.",
+        "specialText": null
+      },
+      "saddleborn": {
+        "id": "saddleborn",
+        "name": "Saddleborn",
+        "kind": "trait",
+        "text": "You are a natural in the saddle, but you have little patience for handling animals when not riding them.\n\nBenefit: You gain a +1 bonus on Ride checks.\n\nDrawback: You take a -1 penalty on Handle Animal checks.\n\nRoleplaying Ideas: Characters with this trait rarely bother to consider animals as good for anything other than mounts, but they are extremely confident about their riding abilities.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 301
+        },
+        "benefitText": "You gain a +1 bonus on Ride checks.",
+        "drawbackText": "You take a -1 penalty on Handle Animal checks.",
+        "specialText": null
+      },
+      "skinny": {
+        "id": "skinny",
+        "name": "Skinny",
+        "kind": "trait",
+        "text": "You are very slender for your race.\n\nBenefit: You gain a +1 bonus on Escape Artist checks.\n\nDrawback: You take a -2 penalty on Strength checks to avoid being bull rushed or overrun.\n\nRoleplaying Ideas: Skinny characters tend to be pushed around by tougher types, so those with this trait might be shy, or they might be very defensive when faced with such situations.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 311
+        },
+        "benefitText": "You gain a +1 bonus on Escape Artist checks.",
+        "drawbackText": "You take a -2 penalty on Strength checks to avoid being bull rushed or overrun.",
+        "specialText": null
+      },
+      "slippery": {
+        "id": "slippery",
+        "name": "Slippery",
+        "kind": "trait",
+        "text": "You are less adept at grappling and wrestling than others of your size and strength, but you are adept at slipping out of another's hold.\n\nBenefit: You gain a +1 bonus on Escape Artist checks to escape a grapple and on grapple checks to escape a grapple or avoid being grappled.\n\nDrawback: You take a -1 penalty on all other grapple checks.\n\nRoleplaying Ideas: Characters with this trait might fear close combat, knowing they are less adept grapplers than most opponents. On the other hand, good escape artists with this trait might enjoy baiting larger foes into grappling them, knowing they can easily slip out of the grasp of most foes.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 321
+        },
+        "benefitText": "You gain a +1 bonus on Escape Artist checks to escape a grapple and on grapple checks to escape a grapple or avoid being grappled.",
+        "drawbackText": "You take a -1 penalty on all other grapple checks.",
+        "specialText": null
+      },
+      "slow": {
+        "id": "slow",
+        "name": "Slow",
+        "kind": "trait",
+        "text": "You are slow, but sturdier than average members of your race.\n\nBenefit: Add +1 to your hit points gained at each level.\n\nDrawback: Your base land speed is halved (round down to the nearest 5-foot interval).\n\nSpecial: You must have a base land speed of at least 20 feet to select this trait.\n\nRoleplaying Ideas: Characters with this trait tend to be relatively immobile in combat. They typically prefer to wear strong armor (or other protective devices), since it's hard for them to flee a fight.",
+        "automation": "reference",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 331
+        },
+        "benefitText": "Add +1 to your hit points gained at each level.",
+        "drawbackText": "Your base land speed is halved (round down to the nearest 5-foot interval).",
+        "specialText": "You must have a base land speed of at least 20 feet to select this trait."
+      },
+      "specialized": {
+        "id": "specialized",
+        "name": "Specialized",
+        "kind": "trait",
+        "text": "You have a knack for one kind of work or study, but other tasks are harder for you to accomplish.\n\nBenefit: Choose one specific Craft, Knowledge, or Profession skill. You gain a +1 bonus on checks using the specified skill.\n\nDrawback: You take a -2 penalty on all other checks using the same skill (Craft, Knowledge, or Profession, based on the skill chosen).\n\nRoleplaying Ideas: Characters with this trait often see themselves as elite artists or experts rather than mere professionals, and they might regard their chosen vocation or study as more useful or interesting than other tasks.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 343
+        },
+        "benefitText": "Choose one specific Craft, Knowledge, or Profession skill. You gain a +1 bonus on checks using the specified skill.",
+        "drawbackText": "You take a -2 penalty on all other checks using the same skill (Craft, Knowledge, or Profession, based on the skill chosen).",
+        "specialText": null
+      },
+      "spellgifted": {
+        "id": "spellgifted",
+        "name": "Spellgifted",
+        "kind": "trait",
+        "text": "You have a gift for casting spells from a certain school. Although your spells from this school are more potent than those of other casters, you are not as effective at casting spells from other schools.\n\nBenefit: Choose a school of magic. Add 1 to your caster level when casting spells from that school.\n\nDrawback: Reduce your caster level by 1 whenever you cast a spell that is not from your chosen school.\n\nRoleplaying Ideas: Characters with this trait might be loudly vocal about the merits of the school of magic that they understand most readily, or they might feel awkward and out of place around \"normal\" spellcasters as a result of their unusual aptitude.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 353
+        },
+        "benefitText": "Choose a school of magic. Add 1 to your caster level when casting spells from that school.",
+        "drawbackText": "Reduce your caster level by 1 whenever you cast a spell that is not from your chosen school.",
+        "specialText": null
+      },
+      "stout": {
+        "id": "stout",
+        "name": "Stout",
+        "kind": "trait",
+        "text": "You are heavy for your race.\n\nBenefit: You gain a +2 bonus on Strength checks to avoid being bull rushed or overrun.\n\nDrawback: You take a -1 penalty on Escape Artist checks.\n\nRoleplaying Ideas: Overweight characters are often bullied, so those with this trait might be shy, or they might be very defensive when faced with such situations. Some turn to humor to defuse such situations, while others become bitter.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 363
+        },
+        "benefitText": "You gain a +2 bonus on Strength checks to avoid being bull rushed or overrun.",
+        "drawbackText": "You take a -1 penalty on Escape Artist checks.",
+        "specialText": null
+      },
+      "suspicious": {
+        "id": "suspicious",
+        "name": "Suspicious",
+        "kind": "trait",
+        "text": "You are naturally suspicious of everyone and everything. While this trait makes you hard to fool, it makes others slightly less likely to agree with you or find you threatening.\n\nBenefit: You gain a +1 bonus on Sense Motive checks.\n\nDrawback: You take a -1 penalty on Diplomacy checks and Intimidate checks.\n\nRoleplaying Ideas: This trait might express itself as comic levels of paranoia, or it might make the character quietly cautious about others.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 373
+        },
+        "benefitText": "You gain a +1 bonus on Sense Motive checks.",
+        "drawbackText": "You take a -1 penalty on Diplomacy checks and Intimidate checks.",
+        "specialText": null
+      },
+      "torpid": {
+        "id": "torpid",
+        "name": "Torpid",
+        "kind": "trait",
+        "text": "You are sluggish and slow to react to danger, but also resistant to others' commands.\n\nBenefit: You gain a +1 bonus on saves against enchantment (compulsion) effects.\n\nDrawback: You take a -2 penalty on initiative checks.\n\nRoleplaying Ideas: Torpid characters may be seen as lazy, or as methodical and measured in their actions.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 383
+        },
+        "benefitText": "You gain a +1 bonus on saves against enchantment (compulsion) effects.",
+        "drawbackText": "You take a -2 penalty on initiative checks.",
+        "specialText": null
+      },
+      "uncivilized": {
+        "id": "uncivilized",
+        "name": "Uncivilized",
+        "kind": "trait",
+        "text": "You relate better to animals than you do to people.\n\nBenefit: You gain a +1 bonus on Handle Animal checks and wild empathy checks.\n\nDrawback: You take a -1 penalty on Bluff checks, Diplomacy checks, and Gather information checks.\n\nRoleplaying Ideas: Characters with this trait are likely to feel awkward in many social situations; that might be expressed as shyness and quiet behavior, or it might be expressed through an overly exuberant need to participate in conversations.",
+        "automation": "partial",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 393
+        },
+        "benefitText": "You gain a +1 bonus on Handle Animal checks and wild empathy checks.",
+        "drawbackText": "You take a -1 penalty on Bluff checks, Diplomacy checks, and Gather information checks.",
+        "specialText": null
+      }
+    },
+    "flawsById": {
+      "feeble": {
+        "id": "feeble",
+        "name": "Feeble",
+        "kind": "flaw",
+        "text": "You are unathletic and uncoordinated.\n\nEffect: You take a -2 penalty on Strength-, Dexterity-, and Constitution-based ability checks and skill checks.",
+        "automation": "partial",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 27
+        },
+        "effectText": "You take a -2 penalty on Strength-, Dexterity-, and Constitution-based ability checks and skill checks.",
+        "specialText": null
+      },
+      "frail": {
+        "id": "frail",
+        "name": "Frail",
+        "kind": "flaw",
+        "text": "You are thin and weak of frame.\n\nEffect: Subtract 1 from the number of hit points you gain at each level. This flaw can reduce the number of hit points you gain to 0 (but not below).\n\nSpecial: You must have a Constitution of 4 or higher to take this flaw.",
+        "automation": "reference",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 33
+        },
+        "effectText": "Subtract 1 from the number of hit points you gain at each level. This flaw can reduce the number of hit points you gain to 0 (but not below).",
+        "specialText": "You must have a Constitution of 4 or higher to take this flaw."
+      },
+      "inattentive": {
+        "id": "inattentive",
+        "name": "Inattentive",
+        "kind": "flaw",
+        "text": "You are particularly unaware of your surroundings.\n\nEffect: You take a -4 penalty on Listen checks and Spot checks.",
+        "automation": "partial",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 41
+        },
+        "effectText": "You take a -4 penalty on Listen checks and Spot checks.",
+        "specialText": null
+      },
+      "meager-fortitude": {
+        "id": "meager-fortitude",
+        "name": "Meager Fortitude",
+        "kind": "flaw",
+        "text": "You are sickly and weak of stomach.\n\nEffect: You take a -3 penalty on Fortitude saves.",
+        "automation": "partial",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 47
+        },
+        "effectText": "You take a -3 penalty on Fortitude saves.",
+        "specialText": null
+      },
+      "murky-eyed": {
+        "id": "murky-eyed",
+        "name": "Murky-Eyed",
+        "kind": "flaw",
+        "text": "Your vision is obscured.\n\nEffect: In combat, every time you attack an opponent that has concealment, roll your miss chance twice. If either or both results indicate that you miss, your attack fails.",
+        "automation": "reference",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 53
+        },
+        "effectText": "In combat, every time you attack an opponent that has concealment, roll your miss chance twice. If either or both results indicate that you miss, your attack fails.",
+        "specialText": null
+      },
+      "noncombatant": {
+        "id": "noncombatant",
+        "name": "Noncombatant",
+        "kind": "flaw",
+        "text": "You are relatively inept at melee combat.\n\nEffect: You take a -2 penalty on all melee attack rolls.",
+        "automation": "partial",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 59
+        },
+        "effectText": "You take a -2 penalty on all melee attack rolls.",
+        "specialText": null
+      },
+      "pathetic": {
+        "id": "pathetic",
+        "name": "Pathetic",
+        "kind": "flaw",
+        "text": "You are weaker in an attribute than you should be.\n\nEffect: Reduce one of your ability scores by 2.\n\nSpecial: You cannot take this flaw if the total of your ability modifiers is 8 or higher.",
+        "automation": "reference",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 65
+        },
+        "effectText": "Reduce one of your ability scores by 2.",
+        "specialText": "You cannot take this flaw if the total of your ability modifiers is 8 or higher."
+      },
+      "poor-reflexes": {
+        "id": "poor-reflexes",
+        "name": "Poor Reflexes",
+        "kind": "flaw",
+        "text": "You often zig when you should have zagged.\n\nEffect: You take a -3 penalty on Reflex saves.",
+        "automation": "partial",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 73
+        },
+        "effectText": "You take a -3 penalty on Reflex saves.",
+        "specialText": null
+      },
+      "shaky": {
+        "id": "shaky",
+        "name": "Shaky",
+        "kind": "flaw",
+        "text": "You are relatively poor at ranged combat.\n\nEffect: You take a -2 penalty on all ranged attack rolls.",
+        "automation": "partial",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 79
+        },
+        "effectText": "You take a -2 penalty on all ranged attack rolls.",
+        "specialText": null
+      },
+      "slow": {
+        "id": "slow",
+        "name": "Slow",
+        "kind": "flaw",
+        "text": "You move exceptionally slowly.\n\nEffect: Your base land speed is halved (round down to the nearest 5-foot interval).\n\nSpecial: You must have a base land speed of at least 20 feet to take this flaw.",
+        "automation": "reference",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 85
+        },
+        "effectText": "Your base land speed is halved (round down to the nearest 5-foot interval).",
+        "specialText": "You must have a base land speed of at least 20 feet to take this flaw."
+      },
+      "unreactive": {
+        "id": "unreactive",
+        "name": "Unreactive",
+        "kind": "flaw",
+        "text": "You are slow to react to danger.\n\nEffect: You take a -6 penalty on initiative checks.",
+        "automation": "partial",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 93
+        },
+        "effectText": "You take a -6 penalty on initiative checks.",
+        "specialText": null
+      },
+      "vulnerable": {
+        "id": "vulnerable",
+        "name": "Vulnerable",
+        "kind": "flaw",
+        "text": "You are not good at defending yourself.\n\nEffect: You take a -1 penalty to Armor Class.",
+        "automation": "partial",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 99
+        },
+        "effectText": "You take a -1 penalty to Armor Class.",
+        "specialText": null
+      },
+      "weak-will": {
+        "id": "weak-will",
+        "name": "Weak Will",
+        "kind": "flaw",
+        "text": "You are highly suggestible and easily duped.\n\nEffect: You take a -3 penalty on Will saves.",
+        "automation": "partial",
+        "source": {
+          "file": "FLAWS.txt",
+          "line": 105
+        },
+        "effectText": "You take a -3 penalty on Will saves.",
+        "specialText": null
+      }
     }
   },
   "mechanics": {
@@ -447705,6 +449658,592 @@
         "kind": "reference",
         "corePath": "/effects/featEffectsByFeatId/blind-fight/0",
         "sourcePath": "/effects/featEffectsByFeatId/blind-fight/0/source"
+      },
+      "effects.traitEffectsByTraitId": {
+        "title": "Effects.trait effects by trait id",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId"
+      },
+      "effects.traitEffectsByTraitId/abrasive/trait:abrasive:1": {
+        "title": "Trait:abrasive:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/abrasive/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/abrasive/0/source"
+      },
+      "effects.traitEffectsByTraitId/abrasive/trait:abrasive:2": {
+        "title": "Trait:abrasive:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/abrasive/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/abrasive/1/source"
+      },
+      "effects.traitEffectsByTraitId/abrasive/trait:abrasive:3": {
+        "title": "Trait:abrasive:3",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/abrasive/2",
+        "sourcePath": "/effects/traitEffectsByTraitId/abrasive/2/source"
+      },
+      "effects.traitEffectsByTraitId/absent-minded/trait:absent-minded:1": {
+        "title": "Trait:absent minded:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/absent-minded/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/absent-minded/0/source"
+      },
+      "effects.traitEffectsByTraitId/aggressive/trait:aggressive:1": {
+        "title": "Trait:aggressive:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/aggressive/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/aggressive/0/source"
+      },
+      "effects.traitEffectsByTraitId/aggressive/trait:aggressive:2": {
+        "title": "Trait:aggressive:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/aggressive/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/aggressive/1/source"
+      },
+      "effects.traitEffectsByTraitId/brawler/trait:brawler:1": {
+        "title": "Trait:brawler:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/brawler/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/brawler/0/source"
+      },
+      "effects.traitEffectsByTraitId/brawler/trait:brawler:2": {
+        "title": "Trait:brawler:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/brawler/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/brawler/1/source"
+      },
+      "effects.traitEffectsByTraitId/brawler/trait:brawler:3": {
+        "title": "Trait:brawler:3",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/brawler/2",
+        "sourcePath": "/effects/traitEffectsByTraitId/brawler/2/source"
+      },
+      "effects.traitEffectsByTraitId/cautious/trait:cautious:1": {
+        "title": "Trait:cautious:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/cautious/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/cautious/0/source"
+      },
+      "effects.traitEffectsByTraitId/detached/trait:detached:1": {
+        "title": "Trait:detached:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/detached/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/detached/0/source"
+      },
+      "effects.traitEffectsByTraitId/detached/trait:detached:2": {
+        "title": "Trait:detached:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/detached/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/detached/1/source"
+      },
+      "effects.traitEffectsByTraitId/dishonest/trait:dishonest:1": {
+        "title": "Trait:dishonest:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/dishonest/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/dishonest/0/source"
+      },
+      "effects.traitEffectsByTraitId/dishonest/trait:dishonest:2": {
+        "title": "Trait:dishonest:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/dishonest/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/dishonest/1/source"
+      },
+      "effects.traitEffectsByTraitId/easygoing/trait:easygoing:1": {
+        "title": "Trait:easygoing:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/easygoing/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/easygoing/0/source"
+      },
+      "effects.traitEffectsByTraitId/easygoing/trait:easygoing:2": {
+        "title": "Trait:easygoing:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/easygoing/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/easygoing/1/source"
+      },
+      "effects.traitEffectsByTraitId/easygoing/trait:easygoing:3": {
+        "title": "Trait:easygoing:3",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/easygoing/2",
+        "sourcePath": "/effects/traitEffectsByTraitId/easygoing/2/source"
+      },
+      "effects.traitEffectsByTraitId/farsighted/trait:farsighted:1": {
+        "title": "Trait:farsighted:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/farsighted/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/farsighted/0/source"
+      },
+      "effects.traitEffectsByTraitId/farsighted/trait:farsighted:2": {
+        "title": "Trait:farsighted:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/farsighted/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/farsighted/1/source"
+      },
+      "effects.traitEffectsByTraitId/focused/trait:focused:1": {
+        "title": "Trait:focused:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/focused/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/focused/0/source"
+      },
+      "effects.traitEffectsByTraitId/hard-of-hearing/trait:hard-of-hearing:1": {
+        "title": "Trait:hard of hearing:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/hard-of-hearing/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/hard-of-hearing/0/source"
+      },
+      "effects.traitEffectsByTraitId/hard-of-hearing/trait:hard-of-hearing:2": {
+        "title": "Trait:hard of hearing:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/hard-of-hearing/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/hard-of-hearing/1/source"
+      },
+      "effects.traitEffectsByTraitId/hardy/trait:hardy:1": {
+        "title": "Trait:hardy:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/hardy/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/hardy/0/source"
+      },
+      "effects.traitEffectsByTraitId/honest/trait:honest:1": {
+        "title": "Trait:honest:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/honest/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/honest/0/source"
+      },
+      "effects.traitEffectsByTraitId/honest/trait:honest:2": {
+        "title": "Trait:honest:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/honest/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/honest/1/source"
+      },
+      "effects.traitEffectsByTraitId/honest/trait:honest:3": {
+        "title": "Trait:honest:3",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/honest/2",
+        "sourcePath": "/effects/traitEffectsByTraitId/honest/2/source"
+      },
+      "effects.traitEffectsByTraitId/illiterate/trait:illiterate:1": {
+        "title": "Trait:illiterate:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/illiterate/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/illiterate/0/source"
+      },
+      "effects.traitEffectsByTraitId/illiterate/trait:illiterate:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/illiterate/0/requires"
+      },
+      "effects.traitEffectsByTraitId/musclebound/trait:musclebound:1": {
+        "title": "Trait:musclebound:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/musclebound/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/musclebound/0/source"
+      },
+      "effects.traitEffectsByTraitId/musclebound/trait:musclebound:2": {
+        "title": "Trait:musclebound:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/musclebound/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/musclebound/1/source"
+      },
+      "effects.traitEffectsByTraitId/musclebound/trait:musclebound:3": {
+        "title": "Trait:musclebound:3",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/musclebound/2",
+        "sourcePath": "/effects/traitEffectsByTraitId/musclebound/2/source"
+      },
+      "effects.traitEffectsByTraitId/musclebound/trait:musclebound:4": {
+        "title": "Trait:musclebound:4",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/musclebound/3",
+        "sourcePath": "/effects/traitEffectsByTraitId/musclebound/3/source"
+      },
+      "effects.traitEffectsByTraitId/nearsighted/trait:nearsighted:1": {
+        "title": "Trait:nearsighted:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/nearsighted/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/nearsighted/0/source"
+      },
+      "effects.traitEffectsByTraitId/nearsighted/trait:nearsighted:2": {
+        "title": "Trait:nearsighted:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/nearsighted/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/nearsighted/1/source"
+      },
+      "effects.traitEffectsByTraitId/nightsighted/trait:nightsighted:1": {
+        "title": "Trait:nightsighted:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/nightsighted/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/nightsighted/0/source"
+      },
+      "effects.traitEffectsByTraitId/nightsighted/trait:nightsighted:2": {
+        "title": "Trait:nightsighted:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/nightsighted/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/nightsighted/1/source"
+      },
+      "effects.traitEffectsByTraitId/passionate/trait:passionate:1": {
+        "title": "Trait:passionate:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/passionate/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/passionate/0/source"
+      },
+      "effects.traitEffectsByTraitId/passionate/trait:passionate:2": {
+        "title": "Trait:passionate:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/passionate/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/passionate/1/source"
+      },
+      "effects.traitEffectsByTraitId/plucky/trait:plucky:1": {
+        "title": "Trait:plucky:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/plucky/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/plucky/0/source"
+      },
+      "effects.traitEffectsByTraitId/plucky/trait:plucky:2": {
+        "title": "Trait:plucky:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/plucky/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/plucky/1/source"
+      },
+      "effects.traitEffectsByTraitId/polite/trait:polite:1": {
+        "title": "Trait:polite:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/polite/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/polite/0/source"
+      },
+      "effects.traitEffectsByTraitId/polite/trait:polite:2": {
+        "title": "Trait:polite:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/polite/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/polite/1/source"
+      },
+      "effects.traitEffectsByTraitId/reckless/trait:reckless:1": {
+        "title": "Trait:reckless:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/reckless/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/reckless/0/source"
+      },
+      "effects.traitEffectsByTraitId/reckless/trait:reckless:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/reckless/0/requires"
+      },
+      "effects.traitEffectsByTraitId/reckless/trait:reckless:2": {
+        "title": "Trait:reckless:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/reckless/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/reckless/1/source"
+      },
+      "effects.traitEffectsByTraitId/reckless/trait:reckless:2/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/reckless/1/requires"
+      },
+      "effects.traitEffectsByTraitId/saddleborn/trait:saddleborn:1": {
+        "title": "Trait:saddleborn:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/saddleborn/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/saddleborn/0/source"
+      },
+      "effects.traitEffectsByTraitId/saddleborn/trait:saddleborn:2": {
+        "title": "Trait:saddleborn:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/saddleborn/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/saddleborn/1/source"
+      },
+      "effects.traitEffectsByTraitId/skinny/trait:skinny:1": {
+        "title": "Trait:skinny:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/skinny/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/skinny/0/source"
+      },
+      "effects.traitEffectsByTraitId/skinny/trait:skinny:2": {
+        "title": "Trait:skinny:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/skinny/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/skinny/1/source"
+      },
+      "effects.traitEffectsByTraitId/slippery/trait:slippery:1": {
+        "title": "Trait:slippery:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/slippery/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/slippery/0/source"
+      },
+      "effects.traitEffectsByTraitId/slippery/trait:slippery:2": {
+        "title": "Trait:slippery:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/slippery/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/slippery/1/source"
+      },
+      "effects.traitEffectsByTraitId/slippery/trait:slippery:3": {
+        "title": "Trait:slippery:3",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/slippery/2",
+        "sourcePath": "/effects/traitEffectsByTraitId/slippery/2/source"
+      },
+      "effects.traitEffectsByTraitId/specialized/trait:specialized:1": {
+        "title": "Trait:specialized:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/specialized/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/specialized/0/source"
+      },
+      "effects.traitEffectsByTraitId/specialized/trait:specialized:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/specialized/0/requires"
+      },
+      "effects.traitEffectsByTraitId/specialized/trait:specialized:2": {
+        "title": "Trait:specialized:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/specialized/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/specialized/1/source"
+      },
+      "effects.traitEffectsByTraitId/spellgifted/trait:spellgifted:1": {
+        "title": "Trait:spellgifted:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/spellgifted/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/spellgifted/0/source"
+      },
+      "effects.traitEffectsByTraitId/spellgifted/trait:spellgifted:2": {
+        "title": "Trait:spellgifted:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/spellgifted/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/spellgifted/1/source"
+      },
+      "effects.traitEffectsByTraitId/stout/trait:stout:1": {
+        "title": "Trait:stout:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/stout/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/stout/0/source"
+      },
+      "effects.traitEffectsByTraitId/stout/trait:stout:2": {
+        "title": "Trait:stout:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/stout/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/stout/1/source"
+      },
+      "effects.traitEffectsByTraitId/suspicious/trait:suspicious:1": {
+        "title": "Trait:suspicious:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/suspicious/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/suspicious/0/source"
+      },
+      "effects.traitEffectsByTraitId/suspicious/trait:suspicious:2": {
+        "title": "Trait:suspicious:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/suspicious/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/suspicious/1/source"
+      },
+      "effects.traitEffectsByTraitId/suspicious/trait:suspicious:3": {
+        "title": "Trait:suspicious:3",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/suspicious/2",
+        "sourcePath": "/effects/traitEffectsByTraitId/suspicious/2/source"
+      },
+      "effects.traitEffectsByTraitId/torpid/trait:torpid:1": {
+        "title": "Trait:torpid:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/torpid/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/torpid/0/source"
+      },
+      "effects.traitEffectsByTraitId/torpid/trait:torpid:2": {
+        "title": "Trait:torpid:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/torpid/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/torpid/1/source"
+      },
+      "effects.traitEffectsByTraitId/uncivilized/trait:uncivilized:1": {
+        "title": "Trait:uncivilized:1",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/uncivilized/0",
+        "sourcePath": "/effects/traitEffectsByTraitId/uncivilized/0/source"
+      },
+      "effects.traitEffectsByTraitId/uncivilized/trait:uncivilized:2": {
+        "title": "Trait:uncivilized:2",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/uncivilized/1",
+        "sourcePath": "/effects/traitEffectsByTraitId/uncivilized/1/source"
+      },
+      "effects.traitEffectsByTraitId/uncivilized/trait:uncivilized:3": {
+        "title": "Trait:uncivilized:3",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/uncivilized/2",
+        "sourcePath": "/effects/traitEffectsByTraitId/uncivilized/2/source"
+      },
+      "effects.traitEffectsByTraitId/uncivilized/trait:uncivilized:4": {
+        "title": "Trait:uncivilized:4",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/uncivilized/3",
+        "sourcePath": "/effects/traitEffectsByTraitId/uncivilized/3/source"
+      },
+      "effects.traitEffectsByTraitId/uncivilized/trait:uncivilized:5": {
+        "title": "Trait:uncivilized:5",
+        "kind": "reference",
+        "corePath": "/effects/traitEffectsByTraitId/uncivilized/4",
+        "sourcePath": "/effects/traitEffectsByTraitId/uncivilized/4/source"
+      },
+      "effects.flawEffectsByFlawId": {
+        "title": "Effects.flaw effects by flaw id",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:1": {
+        "title": "Flaw:feeble:1",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/0",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/0/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:2": {
+        "title": "Flaw:feeble:2",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/1",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/1/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:3": {
+        "title": "Flaw:feeble:3",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/2",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/2/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:4": {
+        "title": "Flaw:feeble:4",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/3",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/3/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:5": {
+        "title": "Flaw:feeble:5",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/4",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/4/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:6": {
+        "title": "Flaw:feeble:6",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/5",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/5/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:7": {
+        "title": "Flaw:feeble:7",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/6",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/6/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:8": {
+        "title": "Flaw:feeble:8",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/7",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/7/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:9": {
+        "title": "Flaw:feeble:9",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/8",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/8/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:10": {
+        "title": "Flaw:feeble:10",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/9",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/9/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:11": {
+        "title": "Flaw:feeble:11",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/10",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/10/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:12": {
+        "title": "Flaw:feeble:12",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/11",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/11/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:13": {
+        "title": "Flaw:feeble:13",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/12",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/12/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:14": {
+        "title": "Flaw:feeble:14",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/13",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/13/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:15": {
+        "title": "Flaw:feeble:15",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/14",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/14/source"
+      },
+      "effects.flawEffectsByFlawId/feeble/flaw:feeble:16": {
+        "title": "Flaw:feeble:16",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/feeble/15",
+        "sourcePath": "/effects/flawEffectsByFlawId/feeble/15/source"
+      },
+      "effects.flawEffectsByFlawId/inattentive/flaw:inattentive:1": {
+        "title": "Flaw:inattentive:1",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/inattentive/0",
+        "sourcePath": "/effects/flawEffectsByFlawId/inattentive/0/source"
+      },
+      "effects.flawEffectsByFlawId/inattentive/flaw:inattentive:2": {
+        "title": "Flaw:inattentive:2",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/inattentive/1",
+        "sourcePath": "/effects/flawEffectsByFlawId/inattentive/1/source"
+      },
+      "effects.flawEffectsByFlawId/meager-fortitude/flaw:meager-fortitude:1": {
+        "title": "Flaw:meager fortitude:1",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/meager-fortitude/0",
+        "sourcePath": "/effects/flawEffectsByFlawId/meager-fortitude/0/source"
+      },
+      "effects.flawEffectsByFlawId/noncombatant/flaw:noncombatant:1": {
+        "title": "Flaw:noncombatant:1",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/noncombatant/0",
+        "sourcePath": "/effects/flawEffectsByFlawId/noncombatant/0/source"
+      },
+      "effects.flawEffectsByFlawId/noncombatant/flaw:noncombatant:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/noncombatant/0/requires"
+      },
+      "effects.flawEffectsByFlawId/poor-reflexes/flaw:poor-reflexes:1": {
+        "title": "Flaw:poor reflexes:1",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/poor-reflexes/0",
+        "sourcePath": "/effects/flawEffectsByFlawId/poor-reflexes/0/source"
+      },
+      "effects.flawEffectsByFlawId/shaky/flaw:shaky:1": {
+        "title": "Flaw:shaky:1",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/shaky/0",
+        "sourcePath": "/effects/flawEffectsByFlawId/shaky/0/source"
+      },
+      "effects.flawEffectsByFlawId/shaky/flaw:shaky:1/requires": {
+        "title": "Requires",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/shaky/0/requires"
+      },
+      "effects.flawEffectsByFlawId/unreactive/flaw:unreactive:1": {
+        "title": "Flaw:unreactive:1",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/unreactive/0",
+        "sourcePath": "/effects/flawEffectsByFlawId/unreactive/0/source"
+      },
+      "effects.flawEffectsByFlawId/vulnerable/flaw:vulnerable:1": {
+        "title": "Flaw:vulnerable:1",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/vulnerable/0",
+        "sourcePath": "/effects/flawEffectsByFlawId/vulnerable/0/source"
+      },
+      "effects.flawEffectsByFlawId/weak-will/flaw:weak-will:1": {
+        "title": "Flaw:weak will:1",
+        "kind": "reference",
+        "corePath": "/effects/flawEffectsByFlawId/weak-will/0",
+        "sourcePath": "/effects/flawEffectsByFlawId/weak-will/0/source"
       },
       "effects.applicationPolicy": {
         "title": "Effects.application policy",
