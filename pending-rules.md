@@ -82,21 +82,20 @@ type)' includes the punching dagger). The DM confirmed the two readings the pros
 bare 'mace' (shadowdancer) means both maces, and bare 'dagger' (monk, wizard, rogue, bard, druid)
 means the dagger only, not the punching dagger. See `class_weapon_proficiencies`.
 
-**Deferred (2026-12-07, the exploit hunt): a hireling and follower economy — rulings locked, waiting
-on transcription.** The Leadership machines hold the table's numbers (the cohort never exceeds level
-− 2, kills drag the score down), but the follower army the score yields at high Charisma — 163
-followers at score 26+ — has no production, payroll, or upkeep machinery to exploit or to govern.
-The corpus anchors the cohort's XP economy (FEATS.txt's Leadership: the share is the cohort's level
-divided by the associated PC's level times the PC's award, the cohort never counts as a party member
-for the party's own award, and a share that would reach one level below the PC clamps to 1 less than
-the amount needed for that level) but no wage, payroll, or upkeep text exists — the DMG
-hireling-services tables are not transcribed. **Owner rulings (2026-12-07):** wait for the hireling
-transcription before building; the cohort share rounds down (floor); the cohort lives in a separate
-leadership roster attached to the leader's record, outside the ledger party, with custody and
-purchases leader-mediated; and the cohort's award resolves through a dedicated cohort resolver
-implementing Leadership's own clamp only — the generic single-award cap does not apply to cohorts.
-**Owner reminder: transcribe the DMG hireling tables, then build the economy against them and the F5
-patterns in EXPLOIT-FINDINGS.md (F5).**
+**Deferred (2026-12-07, the exploit hunt): a hireling and follower economy — wages table landed,
+decisions pinned.** The corpus anchors the cohort's XP economy (FEATS.txt's Leadership: the share is
+the cohort's level divided by the associated PC's level times the PC's award, the cohort never
+counts as a party member for the party's own award, and a share that would reach one level below the
+PC clamps to 1 less than the amount needed for that level) and now carries the hireling wages too:
+HIRELINGS.txt's two-column daily-wage table, from the Labourer's 1 sp through the Sage's 2+ gp (the
+owner's spellings, order, and "2+ gp" range preserved verbatim; no machinery consumes the file yet).
+Still pinned for later, per the owner: **danger pay; the difference between followers and hirelings;
+and what NPC classes qualify** for hireling roles. Earlier owner rulings stand: the cohort share
+rounds down (floor); the cohort lives in a separate leadership roster attached to the leader's
+record, outside the ledger party, with custody and purchases leader-mediated; and the cohort's award
+resolves through a dedicated cohort resolver implementing Leadership's own clamp only — the generic
+single-award cap does not apply to cohorts. When the pinned decisions land, build the economy
+against the wages table and the F5 patterns in EXPLOIT-FINDINGS.md (F5).
 
 **Resolved (2026-12-07): the vital-statistics intake.** VITAL STATISTICS.txt joins the canon: Table:
 Random Starting Ages (adulthood plus the class-column dice), the cumulative aging prose and Table:

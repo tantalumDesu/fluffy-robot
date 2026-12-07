@@ -350003,6 +350003,9 @@
     "FIGHTER.txt": {
       "file": "FIGHTER.txt"
     },
+    "HIRELINGS.txt": {
+      "file": "HIRELINGS.txt"
+    },
     "IMPROVED FAMILIARS.txt": {
       "file": "IMPROVED FAMILIARS.txt"
     },
@@ -510500,6 +510503,12 @@
         "kind": "reference",
         "corePath": "/sources/FIGHTER.txt",
         "sourcePath": "/sources/FIGHTER.txt/file"
+      },
+      "canon/HIRELINGS.txt": {
+        "title": "HIRELINGS.txt",
+        "kind": "reference",
+        "corePath": "/sources/HIRELINGS.txt",
+        "sourcePath": "/sources/HIRELINGS.txt/file"
       },
       "canon/IMPROVED FAMILIARS.txt": {
         "title": "IMPROVED FAMILIARS.txt",
