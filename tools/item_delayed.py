@@ -8,6 +8,9 @@ The campaign-clock deadline queue carries the completion time; the clock
 itself never applies effects, the transactions below do. Initiative-bound
 long activation stays with the encounter's own adjudication — these
 transactions are downtime only, so there is no action debit here either.
+Membership therefore never gates them: there is no encounter roster in
+downtime, and the in-encounter machines (the generic activations and the
+artifact machines) carry the 2026-12-07 custody check themselves.
 """
 from copy import deepcopy
 

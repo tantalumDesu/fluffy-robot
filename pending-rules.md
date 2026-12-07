@@ -122,8 +122,12 @@ position gates compose unchanged — a potion at camp cannot be drunk until cust
 hand, and the wondrous voice-range exception (`proximity_exception_confirmed`) composes with the
 membership exception for the items whose prose permits distance activation. Items lying in the world
 at the scene have no carrier and block nothing. Downtime (no encounter) has no membership gate.
-Still open: the use-activated projection, the delayed-activation machines, and the artifact machines
-route through their own encounter plumbing and gain the check in a follow-up.
+**Follow-up landed (2026-12-07):** the thirteen encounter-taking artifact machines carry the check
+through their shared turn guard (`require_encounter_custody`, with `remote_custody_confirmed`
+threaded); the delayed-activation machines stay ungated by design (downtime only, no roster — the
+in-encounter long activations route to the encounter's own machines); and the use-activated guard
+needs no separate gate (its use-position requirement already binds the item to the acting actor's
+body).
 
 **Resolved (2026-12-07): the movement-and-travel intake.** MOVEMENT & TRAVEL.txt joins the canon
 under the owner's chosen file name (its title line stays verbatim "MOVEMENT AND TRAVEL"): Table:

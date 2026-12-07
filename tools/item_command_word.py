@@ -367,7 +367,10 @@ def use_activated_guard(core, inventory, actor_id, instance_id):
     continually), so typed effects already flow through equipment projection.
     This guard exists so a caller wiring a passive power can refuse a pack-stored
     item instead of granting it from storage. Wondrous slot specifics stay
-    caller-confirmed facts from the item's prose.
+    caller-confirmed facts from the item's prose. Encounter membership needs
+    no separate gate here: the use-position requirement already binds the
+    item to the acting actor's own body, so the carrier is the actor by
+    construction (2026-12-07 ruling).
     """
     item = inventory['itemsByInstanceId'].get(instance_id)
     if item is None:

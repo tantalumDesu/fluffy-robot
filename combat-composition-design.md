@@ -88,8 +88,10 @@ anchors the engine enforces.
    confirmable. The generic activation machines (command-word, scroll, potion, wand/staff) gain the
    blockers; their own position gates compose unchanged, and the wondrous voice-range exception
    composes with the membership exception. World-dropped items have no carrier and block nothing;
-   downtime has no gate. The use-activated projection, delayed activations, and the artifact
-   machines route through their own plumbing and gain the check in a follow-up.
+   downtime has no gate. The follow-up sweep landed: the thirteen encounter-taking artifact machines
+   carry the check through their shared turn guard (`require_encounter_custody`), the delayed
+   activations stay ungated (downtime only, no roster), and the use-activated guard needs no gate
+   (use position binds the item to the actor's own body).
 
 ## Open points
 

@@ -4891,3 +4891,16 @@ maximum ages, and random height and weight by race and sex — plus the prose th
 deduplication check found none of the tables in the corpus: RACES.txt's prose descriptions stay as
 flavor text, description rather than generation table, and no machinery consumes the new file yet,
 so the slice is generic sources-manifest intake only. Suite 2380 OK. All --checks 0.
+
+## The membership sweep reaches the artifact machines (2026-12-07)
+
+The membership follow-up lands on the owner's rulings: the thirteen encounter-taking artifact
+machines (staff of the magi, retributive strike, the hammer of thunderbolts strikes and hurl, the
+book of infinite spells, the flaming crack, the talisman-crack, the orb of dragonkind's powers, the
+searing-light projection, and the shadowstaff) carry the custody check through their shared turn
+guard — `require_encounter_custody` with `remote_custody_confirmed` threaded, the outside actor
+still unconfirmable behind the turn gate. The delayed-activation machines stay ungated by design:
+they are downtime transactions on the campaign clock with no roster to gate against, and the module
+docstring now says so. The use-activated guard needs no separate gate: its use-position requirement
+already binds the item to the acting actor's body, so the carrier is the actor by construction, and
+the docstring records it. Six tests join the membership suite. Suite 2386 OK. All --checks 0.
