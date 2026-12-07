@@ -4828,6 +4828,21 @@ construction, and Deflect Arrows and Snatch Arrows share the `deflect-arrows` cl
 machines' gates firing before any claim is consumed. The AoO spend ledger stays open until attack
 declarations exist to spend opportunities. Suite 2360 OK. All --checks 0.
 
+## Attacks of opportunity spend on the round ledger (2026-12-07)
+
+The composition design's open point lands: `record_opportunity_spend` and `opportunity_spends` in
+tools/game_time.py count attacks of opportunity on the per-actor round ledger against the
+caller-computed allowance — `opportunity_attack_limit` with the actor's real effects, so the
+one-per-round baseline, Combat Reflexes' Dexterity extension, and the flat-footed zero meet the
+ledger the way the rest of composition does. A flat-footed spend refuses before anything is
+consumed; moving out of more than one square threatened by the same opponent counts as one
+opportunity for that opponent (the second movement provocation from the same opponent refuses
+without consuming), while two distracting acts from the same opponent each cost one. The typed
+`attack-of-opportunity` row carries the anchors (the one-per-round allowance from ATTACKS OF
+OPPORTUNITY.txt's Making an Attack of Opportunity, the flat-footed block and the movement
+deduplication from COMBAT INITIATIVE & SURPRISE.txt). Who threatens whom stays caller-declared — the
+engine holds no grid. Suite 2368 OK. All --checks 0.
+
 ## Tactical movement joins the canon (2026-12-07)
 
 TACTICAL MOVEMENT.txt arrives as the full movement chapter — measuring distance and diagonals,

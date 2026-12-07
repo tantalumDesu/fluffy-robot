@@ -47,6 +47,13 @@ inventing a canonical week.
   Deflect Arrows and its kin). `claim_round_use(encounter, actor, use_id)` holds the state the
   machines used to trust: a second claim by the same actor in the same round refuses, the verdict
   feeds the machine's own `used_this_round` gate, and different actors claim independently.
+- **The attacks-of-opportunity allowance** (Making an Attack of Opportunity: one per round;
+  Flat-Footed: none; Combat Reflexes: count only). `record_opportunity_spend` counts spends on the
+  round ledger against the caller-computed allowance (`opportunity_attack_limit` with the actor's
+  real effects), refuses a flat-footed spend before anything is consumed, deduplicates movement
+  provocations per opponent per round ("moving out of more than one square threatened by the same
+  opponent counts as one opportunity for that opponent"), and lets two distracting acts from the
+  same opponent each cost one. The typed `attack-of-opportunity` row carries the anchors.
 
 ## What stays caller-declared
 
@@ -70,7 +77,10 @@ anchors the engine enforces.
    no-five-foot-step-before rule read the ledger, Great Cleave repeats freely, Whirlwind-into-Cleave
    chains compose by construction, and Deflect Arrows/Snatch Arrows share the `deflect-arrows` claim
    with the machines' gates firing before any claim is consumed.
-3. **Encounter membership mechanics** (still deferred in `pending-rules.md`): what membership means
+3. **Landed: the AoO spend ledger.** `record_opportunity_spend`/`opportunity_spends` in
+   `tools/game_time.py` — the allowance facts stay caller-computed (sheet effects, flat-footedness
+   at the reaction moment), the ledger polices the count and the deduplication.
+4. **Encounter membership mechanics** (still deferred in `pending-rules.md`): what membership means
    for custody availability and per-actor windows — the ledger above is per-actor already and
    expects it.
 
@@ -82,6 +92,5 @@ anchors the engine enforces.
   swift; a surprise round (whose budget predates this slice) still permits one. Both readings are
   corpus-silent; the DM rules per instance.
 - **Free-action limits** stay dm-limited (TIMING.txt) — "reasonable limits" is not a typed rule.
-- **The AoO spend ledger** (opportunities taken per round against `opportunity_attack_limit`) is
-  still open: it joins when attack declarations exist to spend opportunities, so provocation and the
-  allowance meet on the ledger the way the rest of composition does.
+- **Who threatens whom** stays caller-declared: the engine holds no grid, so a provocation reaches
+  the ledger only through a spend or a claim; the typed rows carry the rules the caller reads.

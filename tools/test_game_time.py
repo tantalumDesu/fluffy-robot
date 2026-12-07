@@ -3,8 +3,9 @@ import unittest
 
 from tools.effect_state import active_spells, apply_spell
 from tools.game_time import (claim_round_use, duration_timing, encounter_clock, end_turn, interrupt_cast,
-                             new_encounter, round_use_claimed, schedule_cast, schedule_downtime_cast, seconds,
-                             spend_action, start_next_turn, use_immediate_action)
+                             new_encounter, opportunity_spends, record_opportunity_spend, round_use_claimed,
+                             schedule_cast, schedule_downtime_cast, seconds, spend_action, start_next_turn,
+                             use_immediate_action)
 from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellbooks import learn_wizard_spells, new_spellbook
@@ -374,6 +375,89 @@ class CompositionTest(unittest.TestCase):
                                    condition_flags_by_actor={'hero': ('single-move-only',)})
         with self.assertRaisesRegex(ValueError, 'prohibited by condition'):
             spend_action(fresh, 'swift')
+
+
+class OpportunityLedgerTest(unittest.TestCase):
+    """2026-12-07 F7 continuation: attacks of opportunity spend on the round
+    ledger against the caller-computed allowance (opportunity_attack_limit
+    with the actor's real effects); the ledger polices the count, the
+    flat-footed refusal, and the per-opponent movement deduplication.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.core = load_core()
+
+    def setUp(self):
+        self.encounter, _ = start_next_turn(new_encounter(['hero', 'rival']))
+
+    def test_baseline_allowance_is_one(self):
+        spent = record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=1)
+        self.assertEqual(len(opportunity_spends(spent, 'hero')), 1)
+        self.assertEqual(opportunity_spends(spent, 'hero')[0]['provokerId'], 'rival')
+        with self.assertRaisesRegex(ValueError, r'allowance \(1\) is spent'):
+            record_opportunity_spend(spent, 'hero', 'rival', allowance=1)
+        # an unspent allowance of 0 refuses outright
+        with self.assertRaisesRegex(ValueError, r'allowance \(0\) is spent'):
+            record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=0)
+
+    def test_the_combat_reflexes_allowance_comes_from_the_caller(self):
+        state = self.encounter
+        for _ in range(4):
+            state = record_opportunity_spend(state, 'hero', 'rival', allowance=4)
+        self.assertEqual(len(opportunity_spends(state, 'hero')), 4)
+        with self.assertRaisesRegex(ValueError, r'allowance \(4\) is spent'):
+            record_opportunity_spend(state, 'hero', 'rival', allowance=4)
+
+    def test_the_allowance_composes_from_the_sheet_effects(self):
+        from tools.effect_state import opportunity_attack_limit
+        reflexes = [(e, {}) for e in self.core['effects']['featEffectsByFeatId']['combat-reflexes']]
+        allowance = opportunity_attack_limit(3, False, reflexes)
+        self.assertEqual(allowance, 4)
+        state = self.encounter
+        for _ in range(allowance):
+            state = record_opportunity_spend(state, 'hero', 'rival', allowance=allowance)
+        with self.assertRaisesRegex(ValueError, 'allowance'):
+            record_opportunity_spend(state, 'hero', 'rival', allowance=allowance)
+
+    def test_flat_footed_refuses_without_consuming(self):
+        with self.assertRaisesRegex(ValueError, 'flat-footed'):
+            record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=1, flat_footed=True)
+        self.assertEqual(opportunity_spends(self.encounter, 'hero'), [])
+        spent = record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=1)
+        self.assertEqual(len(opportunity_spends(spent, 'hero')), 1)
+
+    def test_movement_from_one_opponent_counts_once(self):
+        moved = record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=2, movement=True)
+        with self.assertRaisesRegex(ValueError, 'counts as one opportunity'):
+            record_opportunity_spend(moved, 'hero', 'rival', allowance=2, movement=True)
+        self.assertEqual(len(opportunity_spends(moved, 'hero')), 1)
+        # a different opponent's movement provocation is its own opportunity
+        both = record_opportunity_spend(moved, 'hero', 'orc', allowance=2, movement=True)
+        self.assertEqual(len(opportunity_spends(both, 'hero')), 2)
+
+    def test_two_distracting_acts_from_one_opponent_each_cost_one(self):
+        first = record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=2)
+        second = record_opportunity_spend(first, 'hero', 'rival', allowance=2)
+        self.assertEqual(len(opportunity_spends(second, 'hero')), 2)
+
+    def test_spends_reset_with_the_round(self):
+        spent = record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=1)
+        ended, _ = end_turn(spent)
+        state, _ = start_next_turn(ended)
+        ended, _ = end_turn(state)
+        state, _ = start_next_turn(ended)
+        self.assertEqual((state['round'], state['order'][state['index']]), (2, 'hero'))
+        self.assertEqual(opportunity_spends(state, 'hero'), [])
+        again = record_opportunity_spend(state, 'hero', 'rival', allowance=1)
+        self.assertEqual(again['roundLedgerByActorId']['hero']['2']['opportunityAttacks'][0]['provokerId'],
+                         'rival')
+
+    def test_the_allowance_must_be_a_computed_limit(self):
+        for bad in (-1, 'four', 1.5):
+            with self.assertRaisesRegex(ValueError, 'computed per-round limit'):
+                record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=bad)
+        self.assertEqual(opportunity_spends(self.encounter, 'hero'), [])
 
 
 if __name__ == '__main__':

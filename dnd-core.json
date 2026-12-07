@@ -216404,7 +216404,20 @@
             "line": 19
           },
           "timing": "reaction",
-          "usesNormalAttackBonus": true
+          "usesNormalAttackBonus": true,
+          "baseAllowancePerRound": 1,
+          "allowanceSource": {
+            "file": "ATTACKS OF OPPORTUNITY.txt",
+            "line": 17
+          },
+          "flatFootedBlocks": {
+            "file": "COMBAT INITIATIVE & SURPRISE.txt",
+            "line": 7
+          },
+          "movementCountsOncePerOpponentPerRound": {
+            "file": "COMBAT INITIATIVE & SURPRISE.txt",
+            "line": 45
+          }
         },
         "ready": {
           "source": {
@@ -448972,6 +448985,24 @@
         "kind": "reference",
         "corePath": "/mechanics/timing/combatActionsById/attack-of-opportunity",
         "sourcePath": "/mechanics/timing/combatActionsById/attack-of-opportunity/source"
+      },
+      "mechanics.timing/combatActionsById/attack-of-opportunity/allowanceSource": {
+        "title": "Allowance source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/attack-of-opportunity/allowanceSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/attack-of-opportunity/allowanceSource/file"
+      },
+      "mechanics.timing/combatActionsById/attack-of-opportunity/flatFootedBlocks": {
+        "title": "Flat footed blocks",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/attack-of-opportunity/flatFootedBlocks",
+        "sourcePath": "/mechanics/timing/combatActionsById/attack-of-opportunity/flatFootedBlocks/file"
+      },
+      "mechanics.timing/combatActionsById/attack-of-opportunity/movementCountsOncePerOpponentPerRound": {
+        "title": "Movement counts once per opponent per round",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/attack-of-opportunity/movementCountsOncePerOpponentPerRound",
+        "sourcePath": "/mechanics/timing/combatActionsById/attack-of-opportunity/movementCountsOncePerOpponentPerRound/file"
       },
       "mechanics.timing/combatActionsById/ready": {
         "title": "Ready",
