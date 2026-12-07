@@ -4854,3 +4854,15 @@ chapter. The intake pass also settled a duplicate: INJURY AND DEATH.txt and SPEC
 ACTIONS.txt were already transcribed, the owner's pasted injury text differs only in the
 stabilization trigger's wording and lacks the massive-damage table rule, and the owner ruled the
 repository version stays canon (pending-rules.md). Suite 2360 OK. All --checks 0.
+
+## Movement and travel joins the canon (2026-12-07)
+
+MOVEMENT & TRAVEL.txt arrives under the owner's chosen file name (the title line stays verbatim
+"MOVEMENT AND TRAVEL") with seven tables and the getting-lost Survival rules: light sources and
+illumination, movement and distance across the tactical, local, and overland scales, terrain and
+overland movement multipliers, hampered movement, mounts and vehicles with their per-hour and
+per-day distances, the carrying-capacity ladder, carrying loads, and the lost-character Survival
+checks. The intake deduplication check found none of the tables anywhere in the corpus — the
+carrying-capacity helper stays a formula helper with no table anchor to rewire, and no machinery
+consumes the new file yet, so the slice is generic sources-manifest intake only. Suite 2368 OK. All
+--checks 0.
