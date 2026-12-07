@@ -224,7 +224,12 @@ def movement_speed(base_speed, instances, other_enhancement=0):
 
 
 def opportunity_attack_limit(dexterity_modifier, flat_footed, instances):
-    """Return the per-round allowance, not attacks already spent."""
+    """Return the per-round allowance, not attacks already spent.
+
+    A flat-footed character can't make attacks of opportunity (COMBAT
+    INITIATIVE & SURPRISE.txt, Flat-Footed); an effect must state
+    `allowedWhileFlatFooted` explicitly to override the rule.
+    """
     eligible = [e for e, _ in instances if e['operation'] == 'opportunity-attacks']
     if flat_footed and not any(e.get('allowedWhileFlatFooted') for e in eligible):
         return 0

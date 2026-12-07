@@ -155,9 +155,9 @@ class InstrumentStampsTest(unittest.TestCase):
             for row in item['commandWordPowers']:
                 self.assertTrue(row.get('payload'), (slug, row.get('id')))
 
-    def test_the_wondrous_family_confirms_action_and_provocation(self):
+    def test_the_wondrous_family_still_confirms_the_item_prose_action(self):
         inventory, key = hold('horn-of-blasting')
-        with self.assertRaisesRegex(ValueError, 'confirm-action-and-provocation'):
+        with self.assertRaisesRegex(ValueError, 'confirm-action-from-the-item-prose'):
             speak_command_word(CORE, inventory, clock(), 'hero', key,
                                attempt_id='try-1', power_id='sonic-blast')
 

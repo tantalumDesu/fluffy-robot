@@ -213254,7 +213254,6 @@
         {
           "operation": "opportunity-attacks",
           "extraFrom": "positive-dexterity-modifier",
-          "allowedWhileFlatFooted": true,
           "id": "combat-reflexes:1",
           "source": {
             "file": "FEATS.txt",
@@ -301461,8 +301460,15 @@
         },
         "spell-completion": {
           "actionFrom": "spell-casting-time",
-          "provokes": null,
-          "provokesRequiresRuling": true,
+          "provokes": true,
+          "provocationSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 64
+          },
+          "defensiveActivationSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 216
+          },
           "arcaneSpellFailureTraditionIds": [
             "arcane"
           ],
@@ -301501,8 +301507,11 @@
             },
             "armor": {
               "defaultAction": "standard",
-              "provokes": null,
-              "provokesRequiresRuling": true,
+              "provokes": false,
+              "provocationSource": {
+                "file": "ACTIONS IN COMBAT.txt",
+                "line": 218
+              },
               "source": {
                 "file": "MAGICAL ARMOR.txt",
                 "line": 21
@@ -301510,8 +301519,11 @@
             },
             "shield": {
               "defaultAction": "standard",
-              "provokes": null,
-              "provokesRequiresRuling": true,
+              "provokes": false,
+              "provocationSource": {
+                "file": "ACTIONS IN COMBAT.txt",
+                "line": 218
+              },
               "source": {
                 "file": "MAGICAL ARMOR.txt",
                 "line": 21
@@ -301519,8 +301531,11 @@
             },
             "weapon": {
               "defaultAction": "standard",
-              "provokes": null,
-              "provokesRequiresRuling": true,
+              "provokes": false,
+              "provocationSource": {
+                "file": "ACTIONS IN COMBAT.txt",
+                "line": 218
+              },
               "source": {
                 "file": "MAGICAL WEAPONS.txt",
                 "line": 25
@@ -301528,7 +301543,11 @@
             },
             "wondrous": {
               "defaultAction": null,
-              "provokes": null,
+              "provokes": false,
+              "provocationSource": {
+                "file": "ACTIONS IN COMBAT.txt",
+                "line": 218
+              },
               "requiresItemProse": true,
               "source": {
                 "file": "WONDROUS ITEMS.txt",
@@ -301537,7 +301556,11 @@
             },
             "rod": {
               "defaultAction": null,
-              "provokes": null,
+              "provokes": false,
+              "provocationSource": {
+                "file": "ACTIONS IN COMBAT.txt",
+                "line": 218
+              },
               "requiresItemProse": true,
               "source": {
                 "file": "POTIONS RINGS AND RODS.txt",
@@ -484721,6 +484744,18 @@
         "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion",
         "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion/source"
       },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/spell-completion/provocationSource": {
+        "title": "Provocation source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion/provocationSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion/provocationSource/file"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/spell-completion/defensiveActivationSource": {
+        "title": "Defensive activation source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion/defensiveActivationSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/spell-completion/defensiveActivationSource/file"
+      },
       "inventory.magicAccessoryTables/activationTimingByMethodId/spell-completion/spellRuleSource": {
         "title": "Spell rule source",
         "kind": "reference",
@@ -484762,11 +484797,23 @@
         "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/armor",
         "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/armor/source"
       },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/armor/provocationSource": {
+        "title": "Provocation source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/armor/provocationSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/armor/provocationSource/file"
+      },
       "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/shield": {
         "title": "Shield",
         "kind": "reference",
         "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/shield",
         "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/shield/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/shield/provocationSource": {
+        "title": "Provocation source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/shield/provocationSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/shield/provocationSource/file"
       },
       "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/weapon": {
         "title": "Weapon",
@@ -484774,17 +484821,35 @@
         "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/weapon",
         "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/weapon/source"
       },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/weapon/provocationSource": {
+        "title": "Provocation source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/weapon/provocationSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/weapon/provocationSource/file"
+      },
       "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/wondrous": {
         "title": "Wondrous",
         "kind": "reference",
         "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/wondrous",
         "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/wondrous/source"
       },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/wondrous/provocationSource": {
+        "title": "Provocation source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/wondrous/provocationSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/wondrous/provocationSource/file"
+      },
       "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/rod": {
         "title": "Rod",
         "kind": "reference",
         "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/rod",
         "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/rod/source"
+      },
+      "inventory.magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/rod/provocationSource": {
+        "title": "Provocation source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/rod/provocationSource",
+        "sourcePath": "/inventory/magicAccessoryTables/activationTimingByMethodId/command-word/familyPoliciesById/rod/provocationSource/file"
       },
       "inventory.magicAccessoryTables/activationTimingByMethodId/use-activated": {
         "title": "Use activated",

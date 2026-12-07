@@ -39,12 +39,18 @@ class FamilyPolicyTest(unittest.TestCase):
         self.assertEqual((policies['ring']['defaultAction'], policies['ring']['provokes']),
                          ('standard', False))
         for family in ('armor', 'shield', 'weapon'):
-            # The prose states the standard action but never provocation; the
-            # flag stays a fail-closed None the caller confirms.
-            self.assertEqual((policies[family]['defaultAction'], policies[family]['provokes'],
-                              policies[family]['provokesRequiresRuling']),
-                             ('standard', None, True), family)
-        self.assertEqual(policies['wondrous']['requiresItemProse'], True)
+            # 2026-12-07 corpus ruling: the prose states the standard action;
+            # provocation is the transcribed table's (command word never
+            # provokes).
+            self.assertEqual((policies[family]['defaultAction'], policies[family]['provokes']),
+                             ('standard', False), family)
+            self.assertEqual(policies[family]['provocationSource']['file'], 'ACTIONS IN COMBAT.txt', family)
+        for family in ('wondrous', 'rod'):
+            # The action varies from item to item; provocation is the table's.
+            self.assertIsNone(policies[family]['defaultAction'], family)
+            self.assertIs(policies[family]['provokes'], False, family)
+            self.assertIs(policies[family]['requiresItemProse'], True, family)
+            self.assertEqual(policies[family]['provocationSource']['file'], 'ACTIONS IN COMBAT.txt', family)
         sources = {row['source']['file'] for row in policies.values()}
         self.assertEqual(sources, {'POTIONS RINGS AND RODS.txt', 'MAGICAL ARMOR.txt', 'MAGICAL WEAPONS.txt',
                                    'WONDROUS ITEMS.txt'})
@@ -113,7 +119,8 @@ class WeaponAndArmorTest(unittest.TestCase):
         held = held_weapon()
         plan = command_word_plan(CORE, held, 'hero', 'sword-1', power_id='keen-edge-call')
         self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']),
-                         ('standard', None, ['confirm-provocation-from-the-item-prose']))
+                         ('standard', False, []))
+        # An item's own prose may confirm an exception to the table's rule.
         confirmed = command_word_plan(CORE, held, 'hero', 'sword-1', power_id='keen-edge-call',
                                       caller_provokes=True)
         self.assertEqual((confirmed['action'], confirmed['provokes'], confirmed['blockerIds']),
@@ -126,7 +133,7 @@ class WeaponAndArmorTest(unittest.TestCase):
         worn = equip_item(CORE, state, 'hero', 'mail-1')
         plan = command_word_plan(CORE, worn, 'hero', 'mail-1', power_id='glamour')
         self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']),
-                         ('standard', None, ['confirm-provocation-from-the-item-prose']))
+                         ('standard', False, []))
         shield_state = carried('armor:shield-heavy-steel', 'shield-1')
         plan = command_word_plan(CORE, shield_state, 'hero', 'shield-1', power_id='arrow-catching')
         self.assertEqual(plan['blockerIds'], ['item-not-in-use-position'])
@@ -145,13 +152,18 @@ class WeaponAndArmorTest(unittest.TestCase):
 
 
 class WondrousCommandWordTest(unittest.TestCase):
-    def test_action_and_provocation_come_from_the_item_prose(self):
+    def test_the_action_comes_from_the_item_prose_and_provocation_from_the_table(self):
         state = carried('magic:wondrous:decanter-of-endless-water', 'decanter-1')
         plan = command_word_plan(CORE, state, 'hero', 'decanter-1', power_id='geyser')
-        self.assertEqual(plan['blockerIds'], ['confirm-action-and-provocation-from-the-item-prose'])
+        self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']),
+                         (None, False, ['confirm-action-from-the-item-prose']))
+        # The item's prose may still confirm an exceptional provocation.
         plan = command_word_plan(CORE, state, 'hero', 'decanter-1', power_id='geyser',
                                  caller_action='standard', caller_provokes=True)
         self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']), ('standard', True, []))
+        plan = command_word_plan(CORE, state, 'hero', 'decanter-1', power_id='geyser',
+                                 caller_action='standard')
+        self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']), ('standard', False, []))
 
     def test_daily_use_counters_reset_per_day_and_refuse_backwards_clocks(self):
         state = carried('magic:wondrous:decanter-of-endless-water', 'decanter-1')
@@ -259,21 +271,23 @@ if __name__ == '__main__':
     unittest.main()
 
 
-class ProvocationRulingGuardTest(unittest.TestCase):
-    """2026-12-04 item-timing audit: unstated provocation is fail-closed None.
+class ProvocationRulingTest(unittest.TestCase):
+    """2026-12-07 corpus ruling: Table: Actions in Combat is transcribed.
 
-    The armor, shield, and weapon prose states only '(a standard action)'; the
-    corpus's AoO rules point at an Actions-in-Combat table it never
-    transcribed. The flags stay None the caller confirms, never a default.
+    Command-word activation never provokes ("Spell Trigger, Command Word, or
+    Use-Activated Items: … does not provoke attacks of opportunity", backed by
+    the table row "Activate a magic item other than a potion or oil — No");
+    the item prose's standard action stands and `caller_provokes` keeps
+    confirming prose exceptions only.
     """
 
-    def test_command_word_provocation_stays_unconfirmed_until_the_caller_confirms(self):
+    def test_command_word_provocation_follows_the_transcribed_table(self):
         state = carried('armor:chainmail', 'mail-1')
         worn = equip_item(CORE, state, 'hero', 'mail-1')
         plan = command_word_plan(CORE, worn, 'hero', 'mail-1', power_id='glamour')
-        self.assertEqual((plan['action'], plan['provokes']),
-                         ('standard', None))
-        self.assertEqual(plan['blockerIds'], ['confirm-provocation-from-the-item-prose'])
+        self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']),
+                         ('standard', False, []))
+        # An item's own prose may confirm an exception to the table's rule.
         confirmed = command_word_plan(CORE, worn, 'hero', 'mail-1', power_id='glamour',
                                       caller_provokes=True)
         self.assertEqual((confirmed['action'], confirmed['provokes'], confirmed['blockerIds']),

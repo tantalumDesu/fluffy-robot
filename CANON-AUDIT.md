@@ -4780,3 +4780,20 @@ equivalent of casting a spell, with the defensive-activation option at Concentra
 level), while spell-trigger, command-word, and use-activated items do not; and the flat-footed
 paragraph states that a flat-footed character can't make attacks of opportunity, with Combat
 Reflexes adding only count. Both rulings await the owner's implementation call (pending-rules.md).
+
+## The provocation and flat-footed rulings land from the actions table (2026-12-07)
+
+Table: Actions in Combat answers both rulings the item plans and the Combat Reflexes row had to
+leave fail-closed. Reading a scroll provokes ("Read a scroll — Yes"; the Spell Completion Items
+prose: the activation "is the equivalent of casting a spell… provokes attacks of opportunity"), and
+the same prose's on-the-defensive option is typed on the scroll plans as `defensiveActivationDc`
+(Concentration DC 15 + spell level). Command-word, spell-trigger, and use-activated activation never
+provokes ("Spell Trigger, Command Word, or Use-Activated Items: … does not provoke attacks of
+opportunity", with the table row "Activate a magic item other than a potion or oil — No"): the
+armor, shield, weapon, wondrous, and rod command-word policies type `provokes: false` with the table
+anchor, the per-item prose still confirms each action, and `caller_provokes` keeps confirming prose
+exceptions only. The flat-footed question resolves the other way from the typed row's guess: COMBAT
+INITIATIVE & SURPRISE.txt states that a flat-footed character can't make attacks of opportunity and
+its Combat Reflexes paragraph adds only count, so the feat row's unanchored
+`allowedWhileFlatFooted: true` is gone and `opportunity_attack_limit` returns 0 while flat-footed.
+Suite 2332 OK. All --checks 0.
