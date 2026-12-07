@@ -133,3 +133,50 @@ machinery declares it.
 Exactly one owner-side item: the hireling ruleset (danger pay, follower-versus-hireling, qualifying
 NPC classes — and ideally the DMG hireling-services tables the wage table came from). Everything
 else — canon, engine, verification, documentation — is audited, green, and current.
+
+## 12. Second pass (2026-12-07, from scratch — every thread reopened)
+
+The owner ordered a second audit treating every thread as open again: no boundary trusted from the
+first pass, every gate re-run, and the abuse probes pointed at machinery the first pass never
+touched. **Seventeen fresh probes, zero holes** — the first pass found holes; the second found the
+engine holding everywhere it was attacked.
+
+**Fresh probes (new surfaces):**
+
+- **Encounter clock edges** — a second off-turn immediate refuses ("No immediate or swift action
+  until after the actor's next turn"); a second swift refuses; an AoO beyond the allowance refuses;
+  two five-foot steps in a round refuse; duplicate roster IDs refuse; an empty roster refuses;
+  ending a turn with no active turn refuses.
+- **Economy** — a negative purchase quantity refuses (no purse inflation); a non-party buyer
+  refuses.
+- **Custody** — reusing an instance ID refuses; transferring without access facts refuses; selling
+  another actor's item refuses; selling a magic item refuses ("no listed sale basis" — F6's
+  asymmetry, empirically confirmed).
+- **Machine idempotency** — replaying the same attempt ID refuses (the `resolvedItemUses` token
+  holds); a new attempt on a consumed dose refuses (already-consumed); attempt-ID reuse across two
+  different items refuses; an interrupted use refuses to guess consumption — it demands the
+  `consume_on_failure` table fact, and with `False` supplied the dose is kept and the retry consumes
+  it (no unstated failure-consumption rule, exactly as the corpus states).
+- **Earlier guarantees re-proven from source, not memory** — `apply_xp_award` rejects negative and
+  non-integer awards and demands level agreement; `award_xp` rejects non-party members and
+  non-positive amounts; the once-per-round five-foot guard stands in the spend path.
+
+**The reopened thread inventory** — every currently open thread, by what blocks it:
+
+- _Owner-blocked (ruleset not available):_ the hireling economy (danger pay;
+  follower-versus-hireling; qualifying NPC classes); the cohort resolver (rulings locked, build
+  rides the economy); four deferred creature/mount rulings (giant wasp mount, large monstrous
+  spider, unusual harnesses and body plans, alternate paladin mount balance); the dropped-items
+  sheet-choice policy.
+- _Owner-blocked (transcription not supplied):_ the later source chapters — general cursed-item and
+  artifact creation rules, epic magic items.
+- _Corpus-grounded, re-verified:_ the six reference-only combat-action rows point at prose the
+  engine deliberately does not automate; free actions stay dm-limited; there is no grid — distance,
+  threatening, and reaction-moment awareness stay caller facts; magic items cannot be sold; the 16
+  untyped definitions sit on recorded stays (3 wondrous design questions, 13 artifact profiles).
+- _Code-side: nothing open._ Every probe held, the battery is green, the docs are current, and the
+  guards the first pass added still stand.
+
+Second-pass verdict: the project is secure as far as its own scope reaches; what remains open is
+open because the owner or the corpus has not supplied it — not because the engine left a door
+unlocked.

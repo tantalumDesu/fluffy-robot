@@ -2154,3 +2154,11 @@ reference-only artifact profiles were invisible on the adjudication list; and th
 list carried stale counts (77 reference feats — all 127 are typed; the untyped tail at 10 — it is
 16). The hireling economy records the owner's confirmation that the ruleset is not available at
 present. PROJECT-AUDIT.md is the snapshot. Suite 2390 OK. All --checks 0.
+
+## The second audit pass, from scratch (2026-12-07)
+
+Every thread reopened on the owner's order: seventeen fresh probes on surfaces the first pass never
+touched — clock edges, repeat spends, quantity and party boundaries, custody collisions, machine
+attempt-ID idempotency — and all held. Zero holes; the magic-sale refusal and the once-per-round
+step guard confirmed empirically. The reopened thread inventory (owner-blocked, corpus-blocked,
+corpus-grounded) is PROJECT-AUDIT.md section 12. Suite 2390 OK. All --checks 0.
