@@ -62,9 +62,14 @@ anchors the engine enforces.
 
 1. **Landed (this note's PR):** the round ledger, swift/immediate/five-foot-step enforcement,
    once-per-round claims, and the typed actions table.
-2. **Machine routing:** Manyshot's standard-action declaration against the turn budget, Whirlwind's
-   full-round cost, and the Cleave chains composed through `spentActions`; deflect and snatch
-   callers adopt `claim_round_use` wholesale.
+2. **Landed: machine routing** (`tools/combat_composition.py`). The plan machines stay pure; the
+   composition layer spends each plan's declared action on the acting actor's turn
+   (`compose_action_plan`, refusing unscheduled labels like Shot on the Run's `attack`), routes
+   Manyshot (standard) and Rapid Shot and Whirlwind Attack (full-round), and moves the
+   once-per-round state onto the ledger: plain Cleave's one use per round and the
+   no-five-foot-step-before rule read the ledger, Great Cleave repeats freely, Whirlwind-into-Cleave
+   chains compose by construction, and Deflect Arrows/Snatch Arrows share the `deflect-arrows` claim
+   with the machines' gates firing before any claim is consumed.
 3. **Encounter membership mechanics** (still deferred in `pending-rules.md`): what membership means
    for custody availability and per-actor windows — the ledger above is per-actor already and
    expects it.
@@ -77,5 +82,6 @@ anchors the engine enforces.
   swift; a surprise round (whose budget predates this slice) still permits one. Both readings are
   corpus-silent; the DM rules per instance.
 - **Free-action limits** stay dm-limited (TIMING.txt) — "reasonable limits" is not a typed rule.
-- **The AoO spend ledger** (opportunities taken per round against `opportunity_attack_limit`) joins
-  with the machine-routing slice, when attack declarations exist to spend them.
+- **The AoO spend ledger** (opportunities taken per round against `opportunity_attack_limit`) is
+  still open: it joins when attack declarations exist to spend opportunities, so provocation and the
+  allowance meet on the ledger the way the rest of composition does.
