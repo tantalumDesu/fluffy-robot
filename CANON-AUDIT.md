@@ -4882,3 +4882,12 @@ activation. World-dropped items have no carrier and block nothing; downtime has 
 use-activated projection, the delayed activations, and the artifact machines route through their own
 plumbing and gain the check in a follow-up. Twelve membership tests join
 tools/test_encounter_membership.py. Suite 2380 OK. All --checks 0.
+
+## Vital statistics joins the canon (2026-12-07)
+
+VITAL STATISTICS.txt arrives with the three character-generation tables — random starting ages by
+race and class column, the aging-effects ladder with its cumulative steps and secretly rolled
+maximum ages, and random height and weight by race and sex — plus the prose that binds them. The
+deduplication check found none of the tables in the corpus: RACES.txt's prose descriptions stay as
+flavor text, description rather than generation table, and no machinery consumes the new file yet,
+so the slice is generic sources-manifest intake only. Suite 2380 OK. All --checks 0.
