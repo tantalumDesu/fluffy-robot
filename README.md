@@ -81,8 +81,11 @@ Potential direction, roughly in impact order:
   chapters (general cursed-item and artifact creation rules, epic magic items) are tracked in
   [pending rules](pending-rules.md).
 - **A multi-user service boundary.** The ledger is server-shaped already (authoritative state,
-  fail-closed guards, allowlisted views); a real deployment adds a process holding the ledger and
-  authorizing DM operations — the current helpers remain the engine it would wrap.
+  fail-closed guards, allowlisted views), and the two prerequisites for a real deployment now exist:
+  schema-versioned campaign persistence ([`tools/campaign_save.py`](tools/campaign_save.py)) and the
+  operations facade ([`tools/operations.py`](tools/operations.py)) — a deployment adds a thin
+  process holding the ledger, authorizing DM operations over the facade's registry, and handing out
+  the allowlisted views; the helpers remain the engine it wraps.
 - **Dynamic sheet explanations.** Rule tooltips exist; binding more helper outputs to context-aware
   explanations continues the pattern in [rule dialogues](rule-dialogues.md).
 
