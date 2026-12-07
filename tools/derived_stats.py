@@ -56,7 +56,7 @@ SHEET_INPUT_KEYS = (
     'inventory_state', 'actor_id', 'skill_tool_uses',
     'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
     'bonus_languages', 'literacy_purchased', 'raging', 'bardic_song', 'defensive_stance',
-    'max_hp', 'temporary_hp',
+    'max_hp', 'temporary_hp', 'trait_picks', 'flaw_ids',
 )
 DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             negative_levels=(), alignment_id=None, carried_weight_lb=None,
@@ -75,7 +75,8 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             skill_tool_uses=None, natural_speeds=None, fly_maneuverability=None, domains=(),
                             natural_form_source_attack_feats=None, aerial_context=None,
                             bonus_languages=(), literacy_purchased=False, raging=False, bardic_song=None,
-                            defensive_stance=False, max_hp=None, temporary_hp=0)
+                            defensive_stance=False, max_hp=None, temporary_hp=0,
+                            trait_picks=(), flaw_ids=())
 
 
 def wearer_gate_matches(core, history, gate, race_id):
@@ -140,10 +141,11 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
      inventory_state, actor_id, skill_tool_uses, natural_speeds,
      fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context,
      bonus_languages, literacy_purchased, raging, bardic_song, defensive_stance, max_hp,
-     temporary_hp) = (merged[key] for key in SHEET_INPUT_KEYS)
+     temporary_hp, trait_picks, flaw_ids) = (merged[key] for key in SHEET_INPUT_KEYS)
 
     companion_links = tuple(companion_links)
     feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
+    trait_picks, flaw_ids = tuple(trait_picks), tuple(flaw_ids)
     bonus_types = core['mechanics']['bonusTypesById']
     bonus_total = partial(modifier_total, bonus_types=bonus_types)
     race = next(r['effective'] for r in core['progression']['races'] if r['id'] == race_id)
@@ -289,6 +291,16 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     skill_feat_ids = {key for key, entries in core['effects']['featEffectsByFeatId'].items()
                       if any(row.get('statId', '').startswith('skill:') for row in entries)}
     effects.extend(feat_effects(core, feat_choices, skill_feat_ids | {'skill-focus', 'toughness', 'extra-turning'}))
+    # Traits and flaws (the owner's optional variant) ride the same baked-row
+    # pattern: owned ids fetch their rows; a trait pick's choices carry the
+    # $-requires substitutions (Illiterate's one skill, Specialized's choice).
+    # The catalog's conditional-bonus rows ride along and never auto-apply —
+    # their application mode fails closed to adjudication, per the convention.
+    effects.extend((effect, pick.get('choices', {}))
+                   for pick in trait_picks
+                   for effect in core['effects']['traitEffectsByTraitId'].get(pick['traitId'], ()))
+    effects.extend((effect, {}) for flaw_id in flaw_ids
+                   for effect in core['effects']['flawEffectsByFlawId'].get(flaw_id, ()))
     # Item-granted feats (the dark blue rhomboid's Alertness) ride the same
     # feat-effect catalog rows a chosen feat would, with no choices to gate
     # them; the sheet also lists the ids so the caller sees the grant.
@@ -1163,7 +1175,9 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                           if k.startswith('speak-language:') and ranks >= 1),
                 languages=known_languages(core, race_id, history.get('classLevels', {}), skill_ranks,
                                           bonus_languages=bonus_languages,
-                                          literacy_purchased=literacy_purchased),
+                                          literacy_purchased=literacy_purchased,
+                                          illiterate=any(pick['traitId'] == 'illiterate'
+                                                         for pick in trait_picks)),
                 toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
                 senses=senses, situationalBonuses=class_situational_rows, itemGrantFacts=item_grant_facts,
                 landSpeedFt=speed, speedsById=speeds, aerialModesById=aerial_modes, armorCheckPenalty=check_penalty,

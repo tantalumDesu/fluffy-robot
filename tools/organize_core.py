@@ -129,6 +129,7 @@ GROUPS = {
     'skills': ('skills', 'synergies'),
     'magic': ('spells', 'spellLists', 'domains'),
     'effects': ('conditions', 'specialAbilities', 'specialAbilityTypes', 'diseases', 'poisons'),
+    'characterOptions': ('traitsById', 'flawsById'),
     'mechanics': ('rules', 'listenCheckDCs'),
     'referenceIndexes': ('stats', 'stateChanges'),
 }
@@ -399,6 +400,50 @@ def feats():
             end = headers[j + 1][0] if j + 1 < len(headers) else len(text)
             yield dict(id=slug(name), name=name.strip(), category=category, epic=file.startswith('EPIC'),
                        text='\n'.join(text[i + 1:end]).strip(), automation='reference', source=source(file, line=i + 1))
+
+
+def _variant_sections(file, marker):
+    """The trait/flaw description sections: a Title-Case name line, then its
+    paragraphs, ended by the next name line. Paragraph prefixes carry the
+    structured fields (Benefit:/Drawback:/Effect:/Special:)."""
+    text = lines(file)
+    start = next(i for i, line in enumerate(text) if line.strip() == marker)
+    name_pattern = re.compile(r"^[A-Z][A-Za-z' -]+$")
+    sections, i = [], start + 1
+    while i < len(text):
+        line = text[i].strip()
+        if line and name_pattern.fullmatch(line):
+            end = next((j for j in range(i + 1, len(text))
+                        if text[j].strip() and name_pattern.fullmatch(text[j].strip())), len(text))
+            sections.append((line, i + 1, '\n'.join(text[i + 1:end]).strip()))
+            i = end
+        else:
+            i += 1
+    return sections
+
+
+def _variant_record(kind, file, name, line, body):
+    def field(prefix):
+        match = re.search(rf'^{prefix} (.+)$', body, re.M)
+        return match.group(1).strip() if match else None
+    record = dict(id=slug(name), name=name, kind=kind, text=body, automation='reference',
+                  source=source(file, line=line))
+    if kind == 'trait':
+        record.update(benefitText=field('Benefit:'), drawbackText=field('Drawback:'),
+                      specialText=field('Special:'))
+    else:
+        record.update(effectText=field('Effect:'), specialText=field('Special:'))
+    return record
+
+
+def character_traits():
+    for name, line, body in _variant_sections('TRAITS.txt', 'TRAIT DESCRIPTIONS'):
+        yield _variant_record('trait', 'TRAITS.txt', name, line, body)
+
+
+def character_flaws():
+    for name, line, body in _variant_sections('FLAWS.txt', 'FLAW DESCRIPTIONS'):
+        yield _variant_record('flaw', 'FLAWS.txt', name, line, body)
 
 
 def equipment():
@@ -1563,7 +1608,10 @@ def apply_derived_carrying_capacity(all_definitions, capacity_table, size_catego
 def build(old):
     meta = old['meta'].copy()
     if old.get('schemaVersion') == 2:
-        groups = {group: {key: old[group][key] for key in keys} for group, keys in GROUPS.items()}
+        # A group the engine grows (characterOptions) may be absent from an
+        # older core; the fresh build below fills it from the sources.
+        groups = {group: {key: old.get(group, {}).get(key) for key in keys}
+                  for group, keys in GROUPS.items()}
         lookups = old['mechanics']['lookups']
     else:
         groups = {group: {key: old[key] for key in keys} for group, keys in GROUPS.items()}
@@ -1772,7 +1820,12 @@ def build(old):
             for line, text in enumerate(lines(file), 1)
             if 'number of spells per day does not increase after 20th level' in text},
     }
-    spell_effects, feat_effects = catalogs(spells, feat_records, groups['skills']['skills'])
+    trait_records = index(character_traits())
+    flaw_records = index(character_flaws())
+    groups['characterOptions'] = {'traitsById': trait_records, 'flawsById': flaw_records}
+    spell_effects, feat_effects, trait_effects, flaw_effects = catalogs(
+        spells, feat_records, groups['skills']['skills'],
+        trait_records.values(), flaw_records.values())
     groups['effects']['spellEffectsBySpellId'] = spell_effects
     groups['effects']['negativeLevelOperationsBySpellId'] = spell_drain_catalog(spells)
     condition_text = lines('CONDITIONS.txt')
@@ -1835,7 +1888,14 @@ def build(old):
     for key in feat_effects:
         feat_records[key]['automation'] = 'partial'
     link_feat_machines(feat_records)
+    groups['effects']['traitEffectsByTraitId'] = trait_effects
+    groups['effects']['flawEffectsByFlawId'] = flaw_effects
+    for key in trait_effects:
+        trait_records[key]['automation'] = 'partial'
+    for key in flaw_effects:
+        flaw_records[key]['automation'] = 'partial'
     for entries in (*spell_effects.values(), *feat_effects.values(),
+                    *trait_effects.values(), *flaw_effects.values(),
                     *(rule['modifiers'] for rule in policies.values())):
         annotate(entries)
     groups['effects']['applicationPolicy'] = {
