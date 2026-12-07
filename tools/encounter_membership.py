@@ -41,3 +41,19 @@ def custody_blockers(inventory, encounter, actor_id, instance_id):
         if isinstance(carrier, str) and carrier and carrier not in roster:
             return ['carrier-not-in-the-encounter']
     return []
+
+
+def require_encounter_custody(inventory, encounter, actor_id, instance_id, *,
+                              remote_custody_confirmed=False):
+    """Raise the custody blockers for machines without blocker lists.
+
+    The artifact machines commit directly instead of collecting blockers, so
+    they call this after their turn check: `actor-not-in-the-encounter` never
+    confirms, `carrier-not-in-the-encounter` yields to the caller's
+    `remote_custody_confirmed`.
+    """
+    blockers = custody_blockers(inventory, encounter, actor_id, instance_id)
+    blockers = [b for b in blockers
+                if not (b == 'carrier-not-in-the-encounter' and remote_custody_confirmed)]
+    if blockers:
+        raise ValueError(', '.join(blockers))

@@ -173,6 +173,90 @@ class SingleUseMembershipTest(unittest.TestCase):
         self.assertEqual(plan['blockerIds'], ['item-not-in-hand'])
 
 
+class ArtifactMembershipTest(unittest.TestCase):
+    """The artifact machines commit directly, so their shared turn check
+    carries the custody gate: a carrier outside the roster refuses at the
+    commit, the caller's confirmation overrides, and an outside actor's
+    absence never confirms."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.core = load_core()
+
+    def held_staff(self, actor='hero'):
+        from tools.item_custody import equip_item as eq
+        state, key = add_item(self.core, new_inventory(), 'artifact:staff-of-the-magi',
+                              dict(kind='carrier', actorId=actor), owner_id=actor,
+                              item_state=dict(charges=20))
+        return eq(self.core, state, actor, key, hand='primary'), key
+
+    def test_a_carrier_outside_the_roster_refuses_the_commit(self):
+        held, key = self.held_staff('absent-wielder')
+        encounter = turn('hero', 'rival')
+        with self.assertRaisesRegex(ValueError, 'carrier-not-in-the-encounter'):
+            from tools.artifact_machines import activate_staff_power
+            activate_staff_power(self.core, held, encounter, 'hero', key,
+                                 attempt_id='a1', power='Mage hand')
+
+    def test_the_caller_confirmed_remote_custody_activates(self):
+        held, key = self.held_staff('absent-wielder')
+        encounter = turn('hero', 'rival')
+        from tools.artifact_machines import activate_staff_power
+        ledger, receipt = activate_staff_power(self.core, held, encounter, 'hero', key,
+                                               attempt_id='a2', power='Mage hand',
+                                               remote_custody_confirmed=True)
+        self.assertEqual(receipt['chargesRemaining'], 20)
+
+    def test_an_actor_outside_the_roster_is_not_confirmable(self):
+        # The machine's turn gate fires first for an outside actor; the
+        # membership verdict itself is the helper's, and it never confirms.
+        held, key = self.held_staff('outsider')
+        encounter = turn('hero', 'rival')
+        from tools.artifact_machines import activate_staff_power
+        from tools.encounter_membership import require_encounter_custody
+        with self.assertRaisesRegex(ValueError, 'Not the actor’s turn'):
+            activate_staff_power(self.core, held, encounter, 'outsider', key,
+                                 attempt_id='a3', power='Mage hand',
+                                 remote_custody_confirmed=True)
+        with self.assertRaisesRegex(ValueError, 'actor-not-in-the-encounter'):
+            require_encounter_custody(held, encounter, 'outsider', key,
+                                      remote_custody_confirmed=True)
+
+    def test_a_present_carrier_needs_nothing_new(self):
+        held, key = self.held_staff('hero')
+        encounter = turn('hero', 'rival')
+        from tools.artifact_machines import activate_staff_power
+        ledger, receipt = activate_staff_power(self.core, held, encounter, 'hero', key,
+                                               attempt_id='a4', power='Mage hand')
+        self.assertEqual(receipt['chargesRemaining'], 20)
+
+
+class SurfaceNotesTest(unittest.TestCase):
+    """The two surfaces the membership check does not gate, by design."""
+
+    def test_delayed_activations_are_downtime_only_and_unclocked(self):
+        # begin_delayed_use takes the campaign clock, not an encounter: there
+        # is no roster to gate against, and the module docstring routes
+        # in-encounter long activations to the encounter's own machines.
+        import inspect
+        from tools.item_delayed import begin_delayed_use
+        parameters = inspect.signature(begin_delayed_use).parameters
+        self.assertIn('clock', parameters)
+        self.assertNotIn('encounter', parameters)
+
+    def test_the_use_activated_guard_binds_the_item_to_the_actor(self):
+        core = load_core()
+        state, key = carried(core, 'magic:rings:ram', 'hero')
+        worn = equip_item(core, state, 'hero', key, slotId='ring-left')
+        from tools.item_command_word import use_activated_guard
+        receipt = use_activated_guard(core, worn, 'hero', key)
+        self.assertEqual(receipt['actorId'], 'hero')
+        # a pack-stored ring refuses before any projection rides
+        stored, stored_key = carried(core, 'magic:rings:ram', 'hero')
+        with self.assertRaisesRegex(ValueError, 'not in its use position'):
+            use_activated_guard(core, stored, 'hero', stored_key)
+
+
 class TriggerMembershipTest(unittest.TestCase):
     """Wand activation through the membership gate."""
 

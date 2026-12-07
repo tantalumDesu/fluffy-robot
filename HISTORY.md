@@ -2124,3 +2124,10 @@ Suite 2380 OK. All --checks 0.
 VITAL STATISTICS.txt lands through the generic intake (starting ages, aging effects, height and
 weight); the deduplication check found none of its tables in the corpus and RACES.txt's prose stays
 as description. Suite 2380 OK. All --checks 0.
+
+## The membership sweep reaches the artifact machines (2026-12-07)
+
+require_encounter_custody joins encounter_membership.py and the thirteen encounter-taking artifact
+machines thread it through their shared turn guard with the remote-custody confirmation; the delayed
+activations and the use-activated guard record why no gate applies. Six tests join the membership
+suite; the suite counts 2386. Suite 2386 OK. All --checks 0.

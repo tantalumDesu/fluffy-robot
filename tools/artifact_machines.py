@@ -11,6 +11,7 @@ INTELLIGENT & ARTIFACTS.txt.
 """
 from copy import deepcopy
 
+from .encounter_membership import require_encounter_custody
 from .game_time import spend_action
 
 _HOUR = 3600
@@ -89,9 +90,16 @@ def _new_attempt(inventory, attempt_id):
         raise ValueError('A new attempt ID is required')
 
 
-def _on_turn(encounter, actor_id):
+def _on_turn(encounter, actor_id, inventory=None, instance_id=None, *,
+             remote_custody_confirmed=False):
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
         raise ValueError('Not the actor’s turn')
+    if inventory is not None:
+        # Encounter membership (2026-12-07 ruling): the initiative roster is
+        # the membership; an item whose carrier sits outside it fails closed,
+        # with the caller's remote-custody confirmation the only exception.
+        require_encounter_custody(inventory, encounter, actor_id, instance_id,
+                                  remote_custody_confirmed=remote_custody_confirmed)
 
 
 def _record(inventory, attempt_id, receipt):
@@ -203,11 +211,11 @@ def force_remaining_cards(core, inventory, instance_id, *, attempt_id, card_ids)
 # --- staff of the magi ---
 
 
-def activate_staff_power(core, inventory, encounter, actor_id, instance_id, *,
+def activate_staff_power(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                          attempt_id, power, confirmed_action='standard'):
     """Activate one listed power at its charge cost; insufficient charges refuse."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'staff-of-the-magi')
     profile = record['profile']
     costs = profile['powersByChargeCost']
@@ -277,11 +285,11 @@ def absorb_spell_levels(core, inventory, instance_id, *, attempt_id, spell_level
     return updated, receipt
 
 
-def retributive_strike(core, inventory, encounter, actor_id, instance_id, *,
+def retributive_strike(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                        attempt_id, roll_percent, reflex_save_succeeded):
     """Break the staff on purpose; all charges release in the 30-foot spread."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'staff-of-the-magi')
     profile = record['profile']
     if type(reflex_save_succeeded) is not bool:
@@ -327,11 +335,11 @@ def wield_hammer_of_thunderbolts(core, inventory, actor_id, instance_id, *,
     return inventory, receipt
 
 
-def strike_giant_with_hammer(core, inventory, encounter, actor_id, instance_id, *,
+def strike_giant_with_hammer(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                              attempt_id, full_effect_active, fortitude_save_succeeded):
     """A scored hit on a giant kills unless the Fort 20 save negates the death."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'hammer-of-thunderbolts')
     profile = record['profile']
     if not full_effect_active:
@@ -350,11 +358,11 @@ def strike_giant_with_hammer(core, inventory, encounter, actor_id, instance_id, 
     return inventory, receipt
 
 
-def hurl_hammer_of_thunderbolts(core, inventory, encounter, actor_id, instance_id, *,
+def hurl_hammer_of_thunderbolts(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                                 attempt_id, attack_succeeded, fortitude_save_succeeded):
     """On a successful hurl the thunderclap stuns everything within 90 feet."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'hammer-of-thunderbolts')
     profile = record['profile']
     if not attack_succeeded:
@@ -397,7 +405,7 @@ TURN_CONDITION_PREFIX = {
 }
 
 
-def cast_from_book_of_infinite_spells(core, inventory, encounter, actor_id, instance_id, *,
+def cast_from_book_of_infinite_spells(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                                       attempt_id, day_id, spell_on_class_list,
                                       caster_condition, page_turn_roll_percent,
                                       confirmed_action='standard'):
@@ -408,7 +416,7 @@ def cast_from_book_of_infinite_spells(core, inventory, encounter, actor_id, inst
     last page is turned the book vanishes.
     """
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'book-of-infinite-spells')
     profile = record['profile']
     if caster_condition not in TURN_CONDITION_PREFIX:
@@ -468,12 +476,12 @@ def _crack_talisman(core, inventory, instance_id):
     raise ValueError('A talisman of pure good or ultimate evil instance is required')
 
 
-def open_flaming_crack(core, inventory, encounter, actor_id, instance_id, *,
+def open_flaming_crack(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                        attempt_id, wielder_pure, target_on_solid_ground,
                        target_save_succeeded=None, confirmed_action='standard'):
     """The crack opens at the opposed divine spellcaster's feet; charges drain."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _crack_talisman(core, inventory, instance_id)
     attack = record['profile']['attack']
     wielder_kind, victim_kind = (('good', 'evil') if record['id'] == 'talisman-of-pure-good'
@@ -636,12 +644,12 @@ def _orb_state(inventory, instance_id):
     return state
 
 
-def dominate_dragon_with_orb(core, inventory, encounter, actor_id, instance_id, *,
+def dominate_dragon_with_orb(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                              attempt_id, dragon_variety, dragon_save_succeeded,
                              confirmed_action='standard'):
     """Dominate dragons of the keyed variety within 500 feet (Will DC 25)."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'orbs-of-dragonkind')
     profile = record['profile']
     state = _orb_state(inventory, instance_id)
@@ -661,11 +669,11 @@ def dominate_dragon_with_orb(core, inventory, encounter, actor_id, instance_id, 
     return inventory, receipt
 
 
-def use_orb_breath_weapon(core, inventory, encounter, actor_id, instance_id, *,
+def use_orb_breath_weapon(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                           attempt_id, day_id, confirmed_action='standard'):
     """Three uses per day of the keyed dragon's breath weapon."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _artifact(core, inventory, instance_id, 'orbs-of-dragonkind')
     state = _orb_state(inventory, instance_id)
     used = state['breathUsesByDayId'].get(day_id, 0)
@@ -682,11 +690,11 @@ def use_orb_breath_weapon(core, inventory, encounter, actor_id, instance_id, *,
     return updated, receipt
 
 
-def invoke_orb_power(core, inventory, encounter, actor_id, instance_id, *,
+def invoke_orb_power(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                      attempt_id, confirmed_action='standard'):
     """The keyed Orb's individual power: once per round at 10th caster level."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'orbs-of-dragonkind')
     profile = record['profile']
     state = _orb_state(inventory, instance_id)
@@ -699,12 +707,12 @@ def invoke_orb_power(core, inventory, encounter, actor_id, instance_id, *,
     return inventory, receipt
 
 
-def borrow_orb_power(core, inventory, encounter, actor_id, instance_id, *,
+def borrow_orb_power(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                      attempt_id, borrowed_variety, day_id,
                      confirmed_action='standard'):
     """The gold Orb borrows another Orb's power — one borrowed power per day."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'orbs-of-dragonkind')
     profile = record['profile']
     state = _orb_state(inventory, instance_id)
@@ -727,12 +735,12 @@ def borrow_orb_power(core, inventory, encounter, actor_id, instance_id, *,
     return updated, receipt
 
 
-def dominate_orb_possessor(core, inventory, encounter, actor_id, instance_id, *,
+def dominate_orb_possessor(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                            attempt_id, possessor_save_succeeded,
                            confirmed_action='standard'):
     """The gold Orb dominates another Orb's possessor within 1 mile (Will 23)."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'orbs-of-dragonkind')
     profile = record['profile']
     state = _orb_state(inventory, instance_id)
@@ -753,11 +761,11 @@ def dominate_orb_possessor(core, inventory, encounter, actor_id, instance_id, *,
 # --- the saint's mace and the Shadowstaff (the two with no engine machine) ---
 
 
-def project_searing_light(core, inventory, encounter, actor_id, instance_id, *,
+def project_searing_light(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                           attempt_id, confirmed_action='standard'):
     """The saint's mace projects searing light at will, at caster level 20th."""
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _artifact(core, inventory, instance_id, 'saints-mace')
     spend_action(encounter, confirmed_action)
     receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
@@ -779,7 +787,7 @@ def _shadow_power_state(inventory, instance_id, power_id):
     return by_power[power_id]
 
 
-def use_shadowstaff_power(core, inventory, encounter, actor_id, instance_id, *,
+def use_shadowstaff_power(core, inventory, encounter, actor_id, instance_id, *, remote_custody_confirmed=False,
                           attempt_id, power_id, day_id, now_seconds=None,
                           confirmed_action='standard'):
     """The Shadowstaff's pooled powers: three per day, the nightshade monthly.
@@ -790,7 +798,7 @@ def use_shadowstaff_power(core, inventory, encounter, actor_id, instance_id, *,
     attack stay caller-side.
     """
     _new_attempt(inventory, attempt_id)
-    _on_turn(encounter, actor_id)
+    _on_turn(encounter, actor_id, inventory, instance_id, remote_custody_confirmed=remote_custody_confirmed)
     _, record = _artifact(core, inventory, instance_id, 'shadowstaff')
     profile = record['profile']
     if power_id not in ('Summon Shadows', 'Summon Nightshade', 'Shadow Form',
