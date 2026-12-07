@@ -4892,6 +4892,18 @@ deduplication check found none of the tables in the corpus: RACES.txt's prose de
 flavor text, description rather than generation table, and no machinery consumes the new file yet,
 so the slice is generic sources-manifest intake only. Suite 2380 OK. All --checks 0.
 
+## The hardening pass closes the ledger's non-member holes (2026-12-07)
+
+Before any further features, the landed composition and membership machinery was probed
+player-style. Three holes closed: an actor outside the initiative roster could bank an off-turn
+immediate-action flag, claim a once-per-round use, or spend an attack of opportunity — all three
+ledger entry points now refuse outside actors (`actor-not-in-the-encounter`, the roster is the
+membership), with the members' ledger rights pinned intact. Five probes held: free actions spend no
+budget, the step refuses declared movement, the off-turn immediate flag consumes on the turn and
+re-banks only after it, a blocked budget refuses the on-turn immediate, and the ledger stays bounded
+per round. The README's direction list refreshed (the composition and membership delivery recorded,
+the hireling economy queued on its pinned decisions). Suite 2390 OK. All --checks 0.
+
 ## The hireling wages join the canon (2026-12-07)
 
 HIRELINGS.txt lands as the daily-wage table — sixteen roles from the Labourer's 1 sp through the

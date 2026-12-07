@@ -229,14 +229,24 @@ def spend_action(encounter, action, *, movement_ft=None):
     return state
 
 
+def _require_member(encounter, actor_id):
+    """The round ledger is per-member: the initiative roster is the
+    membership (2026-12-07 ruling), so an outside actor banks, claims, or
+    spends nothing."""
+    if actor_id not in encounter['order']:
+        raise ValueError('actor-not-in-the-encounter')
+
+
 def use_immediate_action(encounter, actor_id, *, flat_footed):
     """Use an immediate action: on the actor's own turn it spends that turn's
     swift; off-turn it spends the coming turn's swift ("using an immediate
     action before your turn is equivalent to using your swift action for the
     coming turn"). Flat-footed actors cannot use immediate actions, and no
     second immediate or swift action may follow an off-turn use until after
-    the actor's next turn (ACTIONS IN COMBAT.txt, Immediate Action).
+    the actor's next turn (ACTIONS IN COMBAT.txt, Immediate Action). Only a
+    roster member may take one — the roster is the membership.
     """
+    _require_member(encounter, actor_id)
     if flat_footed:
         raise ValueError('A flat-footed character cannot use an immediate action')
     state = deepcopy(encounter)
@@ -251,7 +261,9 @@ def use_immediate_action(encounter, actor_id, *, flat_footed):
 
 def claim_round_use(encounter, actor_id, use_id):
     """Claim a once-per-round use (Deflect Arrows and kin) on the encounter's
-    round ledger; a second claim by the same actor in the same round refuses."""
+    round ledger; a second claim by the same actor in the same round refuses,
+    and only a roster member may claim — the roster is the membership."""
+    _require_member(encounter, actor_id)
     state = deepcopy(encounter)
     entry = _round_entry(state, actor_id)
     if use_id in entry['roundUses']:
@@ -276,7 +288,8 @@ def record_opportunity_spend(encounter, actor_id, provoker_id, *, allowance, mov
     actor's per-round limit computed from `opportunity_attack_limit` with the
     actor's real effects, and `flat_footed`, the actor's state at the reaction
     moment. A flat-footed actor cannot make the attack (COMBAT INITIATIVE &
-    SURPRISE.txt, Flat-Footed). Moving out of more than one square threatened
+    SURPRISE.txt, Flat-Footed). Only a roster member may spend — the roster is
+    the membership. Moving out of more than one square threatened
     by the same opponent counts as one opportunity for that opponent (same
     file, Combat Reflexes and Additional Attacks of Opportunity): the second
     movement provocation from the same opponent refuses without consuming the
@@ -284,6 +297,7 @@ def record_opportunity_spend(encounter, actor_id, provoker_id, *, allowance, mov
     one — "if the same opponent provokes two attacks of opportunity from you,
     you could make two separate attacks of opportunity".
     """
+    _require_member(encounter, actor_id)
     if type(allowance) is not int or allowance < 0:
         raise ValueError('The allowance is the actor’s computed per-round limit')
     state = deepcopy(encounter)

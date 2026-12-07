@@ -49,9 +49,17 @@ naming only what the repository has.
 
 Potential direction, roughly in impact order:
 
-- **Encounter adjudication in the ledger.** Initiative already resolves on the campaign clock; the
-  open question is what encounter membership means mechanically for custody availability and shared
-  party state — recorded in [pending rules](pending-rules.md) until the table decides.
+- **Combat adjudication, landed.** The transcribed action economy enforces on the encounter's round
+  ledger (swift once per turn, the five-foot step on declared movement, immediate actions,
+  once-per-round claims, opportunity-attack spends), and encounter membership is resolved — the
+  immutable initiative roster gates custody fail-closed across the generic and artifact activation
+  machines. [The composition design](combat-composition-design.md) records the slices and anchors; a
+  hardening pass probed the machinery and closed the ledger's non-member holes (see
+  [the exploit findings](EXPLOIT-FINDINGS.md)).
+- **The hireling and follower economy.** The wages table ([HIRELINGS.txt](HIRELINGS.txt)) and the
+  cohort XP rules (FEATS.txt's Leadership) are in canon; the owner's design decisions — danger pay,
+  the follower-versus-hireling line, and qualifying NPC classes — stay pinned in
+  [pending rules](pending-rules.md) before the build.
 - **The reference-only item tail.** Every family's recorded design need is typed through the item
   machines, and the five-stage all-machines integration pass composes them on one ledger; the
   remaining reference-only definitions stay reference-only on deliberate recorded reasons (the
