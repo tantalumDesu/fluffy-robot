@@ -2118,3 +2118,9 @@ activation machines (command word, scroll, potion, wand and staff) refuse at pla
 the caller's remote-custody confirmation the only exception and the machines' own position gates
 composing unchanged. Twelve tests join tools/test_encounter_membership.py; the suite counts 2380.
 Suite 2380 OK. All --checks 0.
+
+## Vital statistics joins the canon (2026-12-07)
+
+VITAL STATISTICS.txt lands through the generic intake (starting ages, aging effects, height and
+weight); the deduplication check found none of its tables in the corpus and RACES.txt's prose stays
+as description. Suite 2380 OK. All --checks 0.

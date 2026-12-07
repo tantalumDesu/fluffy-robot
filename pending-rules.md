@@ -98,6 +98,16 @@ implementing Leadership's own clamp only — the generic single-award cap does n
 **Owner reminder: transcribe the DMG hireling tables, then build the economy against them and the F5
 patterns in EXPLOIT-FINDINGS.md (F5).**
 
+**Resolved (2026-12-07): the vital-statistics intake.** VITAL STATISTICS.txt joins the canon: Table:
+Random Starting Ages (adulthood plus the class-column dice), the cumulative aging prose and Table:
+Aging Effects (middle/old/venerable steps, secretly rolled maximum ages), and Table: Random Height
+and Weight (base and modifier columns per sex). The deduplication check found none of the three
+tables in the corpus — RACES.txt's prose descriptions (adulthood ages, height and weight ranges in
+narrative) stay as the flavor text, description rather than generation table. No machinery consumes
+the new file yet; generic sources-manifest intake only. Transcription quirks are preserved verbatim
+(the height column's `4´ 10?` inch-mark mangling, the percentile `2d%` notation, the spanning-header
+empty cell in the ages table) — canon text is the owner's to revise.
+
 **Resolved (2026-12-07): encounter membership mechanics.** The owner's rulings: membership is the
 encounter's initiative roster, immutable for the encounter's life — "I would not allow adding
 followers/hirelings during a combat encounter anyway" (no mid-encounter additions, and no removal

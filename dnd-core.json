@@ -350183,6 +350183,9 @@
     "VERMIN.txt": {
       "file": "VERMIN.txt"
     },
+    "VITAL STATISTICS.txt": {
+      "file": "VITAL STATISTICS.txt"
+    },
     "WAR MOUNTS.txt": {
       "file": "WAR MOUNTS.txt"
     },
@@ -510857,6 +510860,12 @@
         "kind": "reference",
         "corePath": "/sources/VERMIN.txt",
         "sourcePath": "/sources/VERMIN.txt/file"
+      },
+      "canon/VITAL STATISTICS.txt": {
+        "title": "VITAL STATISTICS.txt",
+        "kind": "reference",
+        "corePath": "/sources/VITAL STATISTICS.txt",
+        "sourcePath": "/sources/VITAL STATISTICS.txt/file"
       },
       "canon/WAR MOUNTS.txt": {
         "title": "WAR MOUNTS.txt",
