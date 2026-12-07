@@ -39,17 +39,24 @@ remain marked **Dropped** until picked up or explicitly left behind. See
 [item lifecycle](item-lifecycle.md). Current-owner changes on permanent transfer are also a stated
 design decision, not an open question.
 
-**Pending (2026-12-07): the traits variant implementation — intake landed, machines next.**
-`TRAITS.txt` is canon (thirty-five trait descriptions plus the intro rules: up to two traits at
-character creation, later traits only if the game master allows and no more than once every five
-levels, every trait carrying a drawback). The owner wants it as an **optional** feature, chosen at
-1st level per their framing; opt-in stays the default-off posture until the owner says otherwise.
-The implementation types trait benefits and drawbacks through the existing sheet-effect machinery
-and gates selection at character creation; the two variant-gated traits (Distinctive: the Reputation
-variant; Inattentive: the complex skill checks variant) stay reference-only unless those variants
-land, and the intro's "Table: Character Traits" stays a pointer (the source does not include the
-table). The owner's "Traits & Flaws" phrasing awaits the flaws transcription — any flaw-granted
-extra feat rides that source, not this one.
+**Pending (2026-12-07): the traits-and-flaws implementation — both intakes landed, machines next.**
+`TRAITS.txt` and `FLAWS.txt` are canon. Traits: thirty-five descriptions plus the intro rules (up to
+two at character creation, later traits only if the game master allows and no more than once every
+five levels, every trait carrying a drawback). Flaws: up to two at character creation, **each flaw
+entitling one bonus feat beyond normal entitlements**, thirteen descriptions, entirely negative,
+post-1st additions only with game-master allowance. The owner wants the pair as an **optional**
+feature, chosen at 1st level per their framing; opt-in stays the default-off posture until the owner
+says otherwise. The implementation types trait benefits and flaw effects through the existing
+sheet-effect machinery, gates selection at character creation (the Special-line gates: Brawler vs
+Improved Unarmed Strike, Cautious vs fear immunity, Nightsighted requires darkvision, Quick requires
+Constitution 4+, Frail Constitution 4+, Slow requires land speed 20+ feet, Pathetic requires an
+ability-modifier total under 8), and carries the flaw-granted bonus-feat accounting. The machines
+namespace trait-from-flaw identities — the printed sources give both a Slow and an Inattentive trait
+and flaw with different effects. Murky-Eyed's doubled concealment miss chance rides wherever the
+attack machinery carries miss chance, else stays caller-adjudicated. The two variant-gated traits
+(Distinctive: the Reputation variant; Inattentive: the complex skill checks variant) stay
+reference-only unless those variants land, and the intro's "Table: Character Traits" stays a pointer
+(the source does not include the table).
 
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
