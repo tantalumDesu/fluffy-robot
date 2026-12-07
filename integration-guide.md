@@ -1325,6 +1325,16 @@ triggers and identification are wired.
 player helpers receive explicit views and never the ledger. The ledger composes the ordinary helpers
 — item custody, concealment, the game clock — rather than duplicating them.
 
+Calling code that would rather not import every family module dispatches through the operations
+facade ([`tools/operations.py`](tools/operations.py)): one registry naming each operation family's
+plan and commit handlers. `plan_item_use` / `commit_item_use` thread the custody inventory and the
+encounter (the commit demands an attempt id; the engine's idempotency ledger still refuses replays);
+`perform_ledger_operation` runs the campaign operations (`purchase`, `sale`, `xp-award`,
+`purse-adjustment`, `grant-item`, `identify-item`); `describe_operations()` derives every
+operation's argument names from the handler signatures themselves. The facade adds no rules —
+confirmations and caller facts pass through untouched, the engine's guards stay the single
+authority, and its receipts pass through verbatim with the operation and attempt id added.
+
 - `new_campaign_ledger(day_id=0)` starts a campaign: party roster, the item-custody ledger,
   identification records, XP awards, the rulings log, and one monotonic entry counter shared by
   every record kind.

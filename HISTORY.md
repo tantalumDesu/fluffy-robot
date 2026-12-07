@@ -2172,3 +2172,16 @@ newer schema refuses outright, a missing or extra ledger key refuses against the
 `new_campaign_ledger` mints today, and older saves load only through registered migration steps.
 Eighteen tests pin the lossless JSON round trip, the loaded campaign operating (the encounter owns
 the clock, the fight continues), and every refusal. Suite 2408 OK. All --checks 0.
+
+## The operations facade lands (2026-12-07)
+
+The audit's foundation recommendation, second slice: `tools/operations.py` — one registry over the
+operation families, the plug-in seam for future machines. `plan_item_use` / `commit_item_use` thread
+the custody inventory and encounter for the five item-activation families (single-use, scroll
+inscription, spell trigger, command word, wondrous dose); `perform_ledger_operation` runs the six
+campaign operations (purchase, sale, XP award, purse adjustment, grant, identify);
+`describe_operations()` derives every operation's argument names from the handler signatures
+themselves. The facade adds no rules — confirmations pass through untouched, the engine's guards
+stay the single authority, receipts pass through verbatim with the operation and attempt id added.
+Fourteen tests pin the registry's truthfulness, the seam refusals, and the no-loosening guarantee.
+Suite 2422 OK. All --checks 0.
