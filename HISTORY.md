@@ -2185,3 +2185,15 @@ themselves. The facade adds no rules — confirmations pass through untouched, t
 stay the single authority, receipts pass through verbatim with the operation and attempt id added.
 Fourteen tests pin the registry's truthfulness, the seam refusals, and the no-loosening guarantee.
 Suite 2422 OK. All --checks 0.
+
+## Rulings recorded: the cursed/artifact scope and the hireling open question (2026-12-07)
+
+The owner rules **cursed and artifact items are explicitly not created**: cursed items randomly
+substitute a normal magical item when rolled for treasure (the grant machinery's concealed
+identities already support dealing the substitute; the roll stays DM-side), and artifacts are quest
+or campaign rewards — so the general cursed-item and artifact creation chapters leave the tracked
+scope, and the reference-only artifact profiles are confirmed rather than pending. Intelligent-item
+and epic-magic-item chapters stay tracked. The owner also records the hireling economy as
+**deliberately open** — no balance-retaining design has settled — with the corpus rules, wages
+table, and machine rulings standing ready until the design lands. pending-rules carries both; the
+README's direction list refreshes to match. No engine changes. Suite 2422 OK. All --checks 0.
