@@ -2063,3 +2063,13 @@ the updated main tracks); the owner deleted the files from main and the workspac
 fast-forwarded to the deletion tip, and the trio were recovered from the upload commit and
 canon-formatted (trailing spaces before tabs cleaned, LF endings). The bake re-types the sources
 manifest with the three new reference entries; no rule data changes. Suite 2332 OK. All --checks 0.
+
+## The actions table answers the provocation and flat-footed rulings (2026-12-07)
+
+The 2026-12-04 fail-closed markers retire against the owner's transcribed canon: scroll plans
+surface provokes true with the defensive-activation DC; command-word policies across armor, shield,
+weapon, wondrous, and rod type provokes false with the table anchor (the wondrous/rod blocker
+narrows to the action, whose per-item prose requirement stays); the Combat Reflexes row loses its
+unanchored flat-footed exception and the AoO gate returns 0 while flat-footed. Rod rows already
+typed their actions, so the rods' refusal test becomes an assertion that a row plus the table plan
+without caller confirmation. Suite 2332 OK. All --checks 0.

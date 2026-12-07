@@ -238,23 +238,30 @@ def single_use_plan(core, inventory, actor_id, instance_id, *, target_id, target
         if timing['completion'] != 'current-turn':
             blockers.append('long-or-manual-activation-not-implemented')
         # The activated spell works exactly like a normally cast spell, so the
-        # spell's own typed casting time governs; the corpus never states a
-        # scroll's action type or provocation directly, so a spell without a
-        # typed action, and provocation itself, stay caller-confirmed.
+        # spell's own typed casting time governs the action. Provocation is
+        # the transcribed table's ruling (2026-12-07: reading a scroll
+        # provokes, ACTIONS IN COMBAT.txt's "Read a scroll" row and Spell
+        # Completion Items prose); the caller's prose confirmation still
+        # overrides for a scroll whose own text states an exception.
         action = timing.get('action') or policy.get('defaultAction')
         if isinstance(caller_provokes, bool):
             provokes = caller_provokes
         if action is None:
             blockers.append('activation-action-unknown-confirm-from-the-item-prose')
-        if provokes is None:
-            blockers.append('confirm-provocation-from-the-item-prose')
-    return dict(**profile, spellId=spell['id'], method=method, itemInstanceId=instance_id,
+    plan = dict(**profile, spellId=spell['id'], method=method, itemInstanceId=instance_id,
                 effectiveCasterId=caster, targetId=target_id, action=action, provokes=provokes,
                 arcaneSpellFailureApplies=power.get('tradition') in policy.get('arcaneSpellFailureTraditionIds', ()), casterLevelCheckDc=cl_check,
                 qualifierText=power.get('qualifierText'),
                 sharedEffect=(spell['id'] in core['effects']['spellEffectsBySpellId']
                               and power.get('resolution') != 'confirmed-only'),
                 blockerIds=blockers, source=power['source'])
+    if method == 'spell-completion':
+        # The corpus's defensive-activation option: "you can attempt to
+        # activate the item while on the defensive, as with casting a
+        # spell" — Concentration DC 15 + spell level, activation lost on a
+        # failure (ACTIONS IN COMBAT.txt, Spell Completion Items).
+        plan['defensiveActivationDc'] = 15 + profile['spellLevel']
+    return plan
 
 
 def use_single(core, inventory, encounter, actor_id, instance_id, *, attempt_id, target_id,

@@ -11,7 +11,7 @@ import unittest
 from tools.core_cache import load_core
 from tools.derived_stats import derive_sheet
 from tools.game_time import new_encounter, start_next_turn
-from tools.item_command_word import item_family, speak_command_word
+from tools.item_command_word import command_word_plan, item_family, speak_command_word
 from tools.item_custody import add_item, new_inventory
 from tools.level_history import replay_level_history
 
@@ -97,7 +97,9 @@ class RodGrantTest(unittest.TestCase):
 
 
 class RodCommandWordTest(unittest.TestCase):
-    """Powers activate under the rod policy: caller-confirmed facts."""
+    """Powers activate under the rod policy: each rod's row types the action
+    and Table: Actions in Combat types provocation (2026-12-07 ruling); the
+    caller confirms prose exceptions and usage limits."""
 
     @classmethod
     def setUpClass(cls):
@@ -123,11 +125,11 @@ class RodCommandWordTest(unittest.TestCase):
         # activation in the same test must see the counters.
         return inventory, spent, receipt, (inventory, key)
 
-    def test_rods_refuse_default_timing(self):
+    def test_rod_rows_type_the_action_and_the_table_types_provocation(self):
         state, key = self.carried('enemy-detection')
-        with self.assertRaisesRegex(ValueError, 'confirm-action-and-provocation'):
-            speak_command_word(CORE, state, self.turn(), 'hero', key,
-                               attempt_id='bare', power_id='enemy-sweep')
+        plan = command_word_plan(CORE, state, 'hero', key, power_id='enemy-sweep')
+        self.assertEqual((plan['action'], plan['provokes'], plan['blockerIds']),
+                         ('standard', False, []))
 
     def test_enemy_detection_counts_three_daily_uses(self):
         inventory, spent, receipt, carried = self.activate(

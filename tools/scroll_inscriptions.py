@@ -134,21 +134,22 @@ def scroll_entry_plan(core, inventory, actor_id, instance_id, *, entry_index, ta
     if timing['completion'] != 'current-turn':
         blockers.append('long-or-manual-activation-not-implemented')
     # The activated spell works exactly like a normally cast spell, so the
-    # spell's own typed casting time governs; the corpus never states a
-    # scroll's action type or provocation directly, so a spell without a
-    # typed action, and provocation itself, stay caller-confirmed.
+    # spell's own typed casting time governs the action. Provocation is the
+    # transcribed table's ruling (2026-12-07: reading a scroll provokes,
+    # ACTIONS IN COMBAT.txt's "Read a scroll" row and Spell Completion Items
+    # prose); the caller's prose confirmation still overrides for a scroll
+    # whose own text states an exception.
     action = timing.get('action') or policy.get('defaultAction')
-    provokes = policy.get('provokes')
+    provokes = policy['provokes']
     if isinstance(caller_provokes, bool):
         provokes = caller_provokes
     if action is None:
         blockers.append('activation-action-unknown-confirm-from-the-item-prose')
-    if provokes is None:
-        blockers.append('confirm-provocation-from-the-item-prose')
     return dict(spellId=spell['id'], spellLevel=spell_level, casterLevel=caster_level,
                 method='spell-completion', itemInstanceId=instance_id, entryIndex=entry_index,
                 effectiveCasterId=actor_id, targetId=target_id, action=action,
                 provokes=provokes,
+                defensiveActivationDc=15 + spell_level,
                 arcaneSpellFailureApplies=power['tradition'] in policy.get('arcaneSpellFailureTraditionIds', ()),
                 casterLevelCheckDc=cl_check, umdRequired=not real_access,
                 abilityEmulationRequired=not ability_ok,

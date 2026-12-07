@@ -110,6 +110,12 @@ class MagicItemUseTest(unittest.TestCase):
                 facts.update(target_id='recipient', target_confirmed=True, caller_provokes=True)
                 plan = single_use_plan(self.core, held, 'hero', instance, **facts)
                 self.assertTrue(plan['provokes'])
+                if 'scroll_access' in facts:
+                    # 2026-12-07 ruling: reading provokes; the defensive
+                    # option is Concentration DC 15 + spell level.
+                    self.assertEqual(plan['defensiveActivationDc'], 16)
+                else:
+                    self.assertNotIn('defensiveActivationDc', plan)
                 with self.assertRaisesRegex(ValueError, 'consumes'):
                     use_single(self.core, held, battle, 'hero', instance, attempt_id='try',
                                outcome='interrupted', roll_die=self.fail, **facts)

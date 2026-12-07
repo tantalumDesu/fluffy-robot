@@ -232,7 +232,7 @@ class ScrollProvocationGuardTest(unittest.TestCase):
     def setUpClass(cls):
         cls.core = CORE
 
-    def test_action_follows_the_spell_and_provocation_stays_unconfirmed(self):
+    def test_reading_provokes_per_the_transcribed_table_with_a_typed_defensive_option(self):
         state, key = register_scroll(self.core, new_inventory(), 'hero',
                                      'magic:arcane-scrolls:1:mage-armor',
                                      [dict(scrollItemId='magic:arcane-scrolls:1:mage-armor', casterLevel=1)])
@@ -242,10 +242,15 @@ class ScrollProvocationGuardTest(unittest.TestCase):
         plan = scroll_entry_plan(self.core, held, 'hero', key, entry_index=0, target_id='hero',
                                  target_confirmed=True, scroll_access=facts, game_seconds=0)
         self.assertEqual(plan['action'], 'standard')  # the spell's own casting time
-        self.assertIsNone(plan['provokes'])
-        self.assertIn('confirm-provocation-from-the-item-prose', plan['blockerIds'])
-        confirmed = scroll_entry_plan(self.core, held, 'hero', key, entry_index=0, target_id='hero',
-                                      target_confirmed=True, scroll_access=facts, game_seconds=0,
-                                      caller_provokes=False)
-        self.assertEqual(confirmed['provokes'], False)
-        self.assertNotIn('confirm-provocation-from-the-item-prose', confirmed['blockerIds'])
+        # 2026-12-07 corpus ruling: reading a scroll provokes (Table: Actions
+        # in Combat), and activating on the defensive is Concentration DC
+        # 15 + spell level (Spell Completion Items prose).
+        self.assertIs(plan['provokes'], True)
+        self.assertNotIn('confirm-provocation-from-the-item-prose', plan['blockerIds'])
+        self.assertEqual(plan['defensiveActivationDc'], 16)
+        # A scroll whose own prose states an exception stays caller-confirmed.
+        excepted = scroll_entry_plan(self.core, held, 'hero', key, entry_index=0, target_id='hero',
+                                     target_confirmed=True, scroll_access=facts, game_seconds=0,
+                                     caller_provokes=False)
+        self.assertEqual(excepted['provokes'], False)
+        self.assertEqual(excepted['blockerIds'], plan['blockerIds'])

@@ -267,8 +267,12 @@ class AccessoryFidelityTest(unittest.TestCase):
         self.assertIn('works exactly like a spell prepared and cast the normal way',
                       source_lines('SCROLLS STAVES AND WANDS.txt')[30])
         self.assertEqual(timing['spell-completion']['actionFrom'], 'spell-casting-time')
-        self.assertTrue(timing['spell-completion']['provokesRequiresRuling'])
-        self.assertIsNone(timing['spell-completion']['provokes'])
+        # 2026-12-07 corpus ruling: reading a scroll provokes (Table: Actions
+        # in Combat; Spell Completion Items prose) with the on-the-defensive
+        # option at Concentration DC 15 + spell level.
+        self.assertIs(timing['spell-completion']['provokes'], True)
+        self.assertEqual(timing['spell-completion']['provocationSource']['file'], 'ACTIONS IN COMBAT.txt')
+        self.assertEqual(timing['spell-completion']['defensiveActivationSource']['file'], 'ACTIONS IN COMBAT.txt')
         self.assertEqual(timing['spell-completion']['arcaneSpellFailureTraditionIds'], ['arcane'])
         self.assertEqual(timing['consumable']['unconsciousRecipientAction'], 'full-round')
 

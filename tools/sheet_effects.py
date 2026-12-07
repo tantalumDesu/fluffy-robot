@@ -10703,8 +10703,13 @@ def catalogs(spells, feats, skills):
                               for stat in ('attack', 'weapon-damage')))
     feat('two-weapon-defense', modifier('ac', 1, 'shield', requires={'qualifiesForTwoWeaponDefense': True}),
          modifier('ac', 2, 'shield', requires={'qualifiesForTwoWeaponDefense': True, 'defensiveStance': True}))
-    feat('combat-reflexes', {'operation': 'opportunity-attacks', 'extraFrom': 'positive-dexterity-modifier',
-                             'allowedWhileFlatFooted': True})
+    # 2026-12-07 corpus ruling: a flat-footed character can't make attacks of
+    # opportunity (COMBAT INITIATIVE & SURPRISE.txt, Flat-Footed) and Combat
+    # Reflexes only adds Dexterity to the number of opportunities (same file,
+    # Combat Reflexes and Additional Attacks of Opportunity) — the feat row
+    # carries no flat-footed exception.
+    feat('combat-reflexes', {'operation': 'opportunity-attacks',
+                             'extraFrom': 'positive-dexterity-modifier'})
     # 2026-12-04 untyped-feat batch: context-gated numbers the caller confirms
     # at the moment the context holds. `conditional-bonus` rows never auto-apply
     # (application_mode fails closed to adjudicate); the values and their exact

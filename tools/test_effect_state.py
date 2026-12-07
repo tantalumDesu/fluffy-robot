@@ -56,7 +56,11 @@ class EffectStateTest(unittest.TestCase):
         defense = [(e, {}) for e in self.feats['two-weapon-defense']]
         self.assertEqual(modifier_total('ac', defense, {'qualifiesForTwoWeaponDefense': True, 'defensiveStance': True}), 2)
         reflexes = [(e, {}) for e in self.feats['combat-reflexes']]
-        self.assertEqual(opportunity_attack_limit(3, True, reflexes), 4)
+        self.assertEqual(opportunity_attack_limit(3, False, reflexes), 4)
+        # 2026-12-07 corpus ruling: a flat-footed character can't make attacks
+        # of opportunity and Combat Reflexes adds only count (COMBAT
+        # INITIATIVE & SURPRISE.txt).
+        self.assertEqual(opportunity_attack_limit(3, True, reflexes), 0)
         self.assertEqual(opportunity_attack_limit(3, True, []), 0)
         haste = [(e, {}) for e in self.spells['haste']]
         self.assertEqual(movement_speed(20, haste * 2), 40)

@@ -334,27 +334,35 @@ def activation_timing_catalog(lines, source):
     """Shared activation defaults; spell duration remains on the spell record."""
     dose_file, spell_file = 'POTIONS RINGS AND RODS.txt', 'SCROLLS STAVES AND WANDS.txt'
     armor_file, weapon_file, wondrous_file = 'MAGICAL ARMOR.txt', 'MAGICAL WEAPONS.txt', 'WONDROUS ITEMS.txt'
+    actions_file = 'ACTIONS IN COMBAT.txt'
 
     def anchor(file, prefix):
         line, = (i for i, text in enumerate(lines(file), 1) if text.startswith(prefix))
         return source(file, line=line)
 
     ring_activation = anchor(dose_file, "Activation: Usually, a ring")
-    # The corpus states each family's action type where shown, but provocation
-    # only where the sentence says so: rings "does not provoke", potions
-    # "provokes", wands and staffs "doesn't provoke". The armor, shield, and
-    # weapon prose states only "(a standard action)" and the scroll prose never
-    # states an action type or provocation (the activated spell works exactly
-    # like a normally cast spell, SCROLLS STAVES AND WANDS.txt's Determine
-    # Effect, so the spell's own typed casting time governs); the corpus never
-    # transcribed the Actions-in-Combat table the AoO rules point at. Unstated
-    # provocation is a fail-closed None the caller confirms, never a default.
+    # 2026-12-07 corpus ruling: Table: Actions in Combat is transcribed
+    # (ACTIONS IN COMBAT.txt), so provocation is no longer caller-confirmed
+    # where the table speaks. Reading a scroll provokes (the table's "Read a
+    # scroll" row; the Spell Completion Items prose: the activation "is the
+    # equivalent of casting a spell… provokes attacks of opportunity", with
+    # the on-the-defensive option at Concentration DC 15 + spell level).
+    # Command-word, spell-trigger, and use-activated activation never
+    # provokes: "Spell Trigger, Command Word, or Use-Activated Items: … does
+    # not provoke attacks of opportunity", backed by the table row
+    # "Activate a magic item other than a potion or oil — No". Potions keep
+    # their own prose anchor ("provokes"); the armor, shield, and weapon
+    # prose's "(a standard action)" remains the action anchor, now completed
+    # by the table's provocation column. Wondrous and rod command-word
+    # activation details still vary from item to item, so each item's prose
+    # still confirms the action; provocation itself is the table's.
     return {
         'spell-trigger': dict(defaultAction='standard', longerTiming='use-spell-casting-time',
                               provokes=False, source=anchor(spell_file, 'Activation: Wands use'),
                               staffSource=anchor(spell_file, 'Activation: Staffs use')),
-        'spell-completion': dict(actionFrom='spell-casting-time', provokes=None,
-                                 provokesRequiresRuling=True,
+        'spell-completion': dict(actionFrom='spell-casting-time', provokes=True,
+                                 provocationSource=anchor(actions_file, 'Read a scroll'),
+                                 defensiveActivationSource=anchor(actions_file, 'Spell Completion Items:'),
                                  arcaneSpellFailureTraditionIds=['arcane'],
                                  source=anchor(spell_file, 'Activating a scroll spell requires'),
                                  spellRuleSource=anchor(spell_file, 'Determine Effect: A spell successfully activated')),
@@ -364,20 +372,28 @@ def activation_timing_catalog(lines, source):
                            unconsciousSource=anchor(dose_file, 'A character can carefully administer')),
         'command-word': dict(familyPoliciesById={
             'ring': dict(defaultAction='standard', provokes=False, source=ring_activation),
-            'armor': dict(defaultAction='standard', provokes=None, provokesRequiresRuling=True,
+            'armor': dict(defaultAction='standard', provokes=False,
+                          provocationSource=anchor(actions_file, 'Spell Trigger, Command Word, or Use-Activated Items:'),
                           source=anchor(armor_file, 'Activation: Usually a character benefits from magic armor')),
-            'shield': dict(defaultAction='standard', provokes=None, provokesRequiresRuling=True,
+            'shield': dict(defaultAction='standard', provokes=False,
+                           provocationSource=anchor(actions_file, 'Spell Trigger, Command Word, or Use-Activated Items:'),
                            source=anchor(armor_file, 'Activation: Usually a character benefits from magic armor')),
-            'weapon': dict(defaultAction='standard', provokes=None, provokesRequiresRuling=True,
+            'weapon': dict(defaultAction='standard', provokes=False,
+                           provocationSource=anchor(actions_file, 'Spell Trigger, Command Word, or Use-Activated Items:'),
                            source=anchor(weapon_file, 'Activation: Usually a character benefits from a magic weapon')),
             # Wondrous activation details vary from item to item, so the action
-            # and provocation are caller-confirmed prose facts, never defaults.
-            'wondrous': dict(defaultAction=None, provokes=None, requiresItemProse=True,
+            # is still a caller-confirmed prose fact; provocation is the
+            # Actions-in-Combat table's (command word never provokes).
+            'wondrous': dict(defaultAction=None, provokes=False,
+                             provocationSource=anchor(actions_file, 'Spell Trigger, Command Word, or Use-Activated Items:'),
+                             requiresItemProse=True,
                              source=anchor(wondrous_file, 'Activation: Usually use activated')),
             # Rod activation "details ... vary from item to item" the same
-            # way: the action and provocation are caller-confirmed from each
-            # rod's own description, never defaults.
-            'rod': dict(defaultAction=None, provokes=None, requiresItemProse=True,
+            # way: the action is caller-confirmed from each rod's own
+            # description, and provocation is the table's.
+            'rod': dict(defaultAction=None, provokes=False,
+                        provocationSource=anchor(actions_file, 'Spell Trigger, Command Word, or Use-Activated Items:'),
+                        requiresItemProse=True,
                         source=anchor(dose_file, 'Activation: Details relating to rod use')),
         }, source=ring_activation),
         'use-activated': dict(activation='works-while-used-in-its-intended-manner',

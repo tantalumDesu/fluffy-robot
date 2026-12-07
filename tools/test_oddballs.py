@@ -159,9 +159,9 @@ class CommandWordOddballsTest(unittest.TestCase):
         self.assertTrue(passive['bypassesGolemDamageReduction'])
         self.assertIn('natural weapons', passive['withAttacks'])
 
-    def test_the_wondrous_family_still_confirms_provocation(self):
+    def test_the_wondrous_family_still_confirms_the_item_prose_action(self):
         inventory, key = hold('iron-bands-of-binding')
-        with self.assertRaisesRegex(ValueError, 'confirm-action-and-provocation'):
+        with self.assertRaisesRegex(ValueError, 'confirm-action-from-the-item-prose'):
             speak_command_word(CORE, inventory, clock(), 'hero', key,
                                attempt_id='try-1', power_id='bind')
 

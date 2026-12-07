@@ -195,9 +195,9 @@ class LensesAndInstrumentsTest(unittest.TestCase):
                                caller_action='standard', caller_provokes=False,
                                daily_limit=1, day_id=0)
 
-    def test_the_wondrous_family_still_confirms_action_and_provocation(self):
+    def test_the_wondrous_family_still_confirms_the_item_prose_action(self):
         inventory, key = hold('cloak-of-etherealness')
-        with self.assertRaisesRegex(ValueError, 'confirm-action-and-provocation'):
+        with self.assertRaisesRegex(ValueError, 'confirm-action-from-the-item-prose'):
             speak_command_word(CORE, inventory, clock(), 'hero', key,
                                attempt_id='try-1', power_id='go-ethereal')
 
