@@ -1187,6 +1187,7 @@ means the item can be kept in inventory but must not be awarded automatic abilit
   a monk creator; spell storing requires a 12th-level creator. The remaining world effects are
   visible payload shapes (`dance`, `storedSpell`, `kiFocus`, `returns`, brilliant energy's AC
   interaction) for typed consumers to pick up — not yet automated.
+
   - **Named specific arms and armor:** Every market row in
     `magicItemCreation.pricing.specificItemsById` carries a prose-anchored `composition`. Grant one
     with `register_magic_item(..., specific_id='flame-tongue')` or `register_specific_item(...)`:

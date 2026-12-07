@@ -140,70 +140,63 @@ and `effective_item_core` together — acceptable, but worth knowing before desi
    single-ammunition rows stay unregistrable until a single-instance ammunition base is wired; the
    javelin of lightning registers manual-only.
 5. **Remaining wondrous items** — **mostly typed; 92 stay reference-only across the remaining
-   families (wondrous 79, artifacts 13 — every family's recorded design need is typed,
-   the rings family fully closed).** The typed set: the
-   worn/possessed grants, all ten pearls of power, all five amulets of mighty fists, the named
-   single items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes,
-   mantle of faith, pale green ioun stone), goggles of night (the senses grant), restorative
-   ointment, all seven necklaces of fireballs (`beadProfile` with `hurl_bead` and
-   `detonate_remaining_beads`), the chime of opening, the robe of useful items (`patchProfile`), the
-   pearl of the sirines (typed per its prose reading), and the spell-equivalence family — boots of
-   speed, winged boots (through the generic timed-power transaction `use_wondrous_timed_power`),
-   cloak of the manta ray, boots of the winterlands, necklace of adaptation, mantle of spell
-   resistance, scarab of protection, and the circlets of blasting. The compared spells that unlock
-   the rest (spider climb, levitate, overland flight, air walk, fly) are typed in the spell catalog.
-   The complete adjudication list with canon text and per-family notes is generated to
-   `UNTYPED-ENTRIES.md`. The rings family typed in the 2026-12-05 ring-powers slice (12 of
-   the 35 reference-only rings, through the at-will timed-power mode and payload grants) and
-   the rods family in the 2026-12-05 rod-powers slice (7 of 18, under a new transcribed 'rod'
-   command-word policy with caller-confirmed actions and payload powers); the 2026-12-06
-   remainder batch closed both (rings 28 of 35 on the family baseline; rods 18 of 18, with
-   prose-stated actions riding verbatim and physical manipulations defaulting to a move
-   action per the ruling); the same day's store/expend machine typed the three
-   spell-storing rings and the vibrant purple prism (`tools/spell_storing.py`), the
-   scabbard's cross-item blade relation landed (`tools/blade_relations.py` — the 3/day
-   keen-edge cast pins the blade's item instance for the sheet resolver), the five
-   crystal balls typed on the scrying sensor machine (`tools/crystal_ball.py`), and the
-   four elemental-command rings closed the rings family on the activation machine
-   (`tools/elemental_command.py`); the summon machines
-   (figurines, stone horses, bags of tricks — `tools/item_summons.py`; the marble elephant
-   joined them when the month convention resolved), the container family (`tools/item_containers.py`, the
-   bag/hole rupture pair included), the consumables, and the uniques landed the same day; the
-   specific cursed items, the intelligent-item rules, the fifteen artifacts, and the artifact
-   machines (`tools/cursed_items.py`, `tools/cursed_traps.py`, `tools/sphere_annihilation.py`,
-   `tools/intelligent_items.py`, `tools/artifacts.py`, `tools/artifact_machines.py`) closed the
-   item sources. The 2026-12-06 prayer-beads slice (`tools/prayer_beads.py`) typed the three
-   strands with their bead inventories and the activation machine — every bead-castable spell
-   is typed (the queued "type karma/summons/wind walk first" resolved on recon: karma and
-   summons are item effects, not spells; wind walk typed with the transmutation slices).
-   The 2026-12-06 vocabulary batch (`tools/vocab_items.py` + the
-   `wearerGate`/fact consumption in `tools/derived_stats.py`) typed seven more ioun stones
-   (clear spindle, iridescent spindle, pearly white spindle, dark blue rhomboid, orange prism,
-   and the two absorbing ellipsoids), the cloak of arachnida, the belt of dwarvenkind, the robe
-   of the archmagi, and the five golem manuals, adding the generic grant vocabulary:
-   sustenance, regeneration, feat grants, caster-level bonuses, spell absorption with the
-   burn-out clock, immunity (with the web-movement exception), language grants, trait grants,
-   and the wearer-race / wearer-tradition gates. See the CANON-AUDIT entries. Deliberately kept reference, with reasons: bracers of archery (competence
-   gated on pre-existing bow proficiency the bracers themselves grant), salve of slipperiness
-   (per-flask consumption unstated — not invented), unguent of timelessness (object-targeted),
-   the spell-storing family and the five crystal balls (typed 2026-12-06 on the
-   shared store/expend machine `tools/spell_storing.py` and the scrying sensor machine
-   `tools/crystal_ball.py`), and eyes of petrification (untyped petrification
-   gaze). The containers are typed; volume limits, living-creature air, and
-   overload piercing stay caller-adjudicated by design (recorded in the container slice). The
-   rings family closed with the four elemental-command rings on the activation machine
-   (`tools/elemental_command.py`, 2026-12-06 — the scrying sensor, store/expend, and blade
-   relation machines landed the same day). No open design need remains in the tail. The
-   6-ft-by-9-ft carpet is
-   flagged broken
-   (2026-12-06: a known mistake
-   for this edition — the market row carries no capacity/speed row and none is awaited;
-   the mount-slot relation resolved the same day and the horseshoes pair typed on it). The
-   flight-item slice resolved 2026-12-06 to the
-   two no-cadence typings (wings of flying, hat of disguise — at-will on each item's own CL
-   duration cap); the slippers and the transcribed carpets were already typed. The
-   campaign clock's month convention resolved 2026-12-06 as 30 fixed days (`day//30`): the
-   marble elephant and the goat of travail animate on it (`tools/item_summons.py`).
+   families (wondrous 79, artifacts 13 — every family's recorded design need is typed, the rings
+   family fully closed).** The typed set: the worn/possessed grants, all ten pearls of power, all
+   five amulets of mighty fists, the named single items (gauntlets of ogre power, circlet of
+   persuasion, lens of detection, robe of eyes, mantle of faith, pale green ioun stone), goggles of
+   night (the senses grant), restorative ointment, all seven necklaces of fireballs (`beadProfile`
+   with `hurl_bead` and `detonate_remaining_beads`), the chime of opening, the robe of useful items
+   (`patchProfile`), the pearl of the sirines (typed per its prose reading), and the
+   spell-equivalence family — boots of speed, winged boots (through the generic timed-power
+   transaction `use_wondrous_timed_power`), cloak of the manta ray, boots of the winterlands,
+   necklace of adaptation, mantle of spell resistance, scarab of protection, and the circlets of
+   blasting. The compared spells that unlock the rest (spider climb, levitate, overland flight, air
+   walk, fly) are typed in the spell catalog. The complete adjudication list with canon text and
+   per-family notes is generated to `UNTYPED-ENTRIES.md`. The rings family typed in the 2026-12-05
+   ring-powers slice (12 of the 35 reference-only rings, through the at-will timed-power mode and
+   payload grants) and the rods family in the 2026-12-05 rod-powers slice (7 of 18, under a new
+   transcribed 'rod' command-word policy with caller-confirmed actions and payload powers); the
+   2026-12-06 remainder batch closed both (rings 28 of 35 on the family baseline; rods 18 of 18,
+   with prose-stated actions riding verbatim and physical manipulations defaulting to a move action
+   per the ruling); the same day's store/expend machine typed the three spell-storing rings and the
+   vibrant purple prism (`tools/spell_storing.py`), the scabbard's cross-item blade relation landed
+   (`tools/blade_relations.py` — the 3/day keen-edge cast pins the blade's item instance for the
+   sheet resolver), the five crystal balls typed on the scrying sensor machine
+   (`tools/crystal_ball.py`), and the four elemental-command rings closed the rings family on the
+   activation machine (`tools/elemental_command.py`); the summon machines (figurines, stone horses,
+   bags of tricks — `tools/item_summons.py`; the marble elephant joined them when the month
+   convention resolved), the container family (`tools/item_containers.py`, the bag/hole rupture pair
+   included), the consumables, and the uniques landed the same day; the specific cursed items, the
+   intelligent-item rules, the fifteen artifacts, and the artifact machines
+   (`tools/cursed_items.py`, `tools/cursed_traps.py`, `tools/sphere_annihilation.py`,
+   `tools/intelligent_items.py`, `tools/artifacts.py`, `tools/artifact_machines.py`) closed the item
+   sources. The 2026-12-06 prayer-beads slice (`tools/prayer_beads.py`) typed the three strands with
+   their bead inventories and the activation machine — every bead-castable spell is typed (the
+   queued "type karma/summons/wind walk first" resolved on recon: karma and summons are item
+   effects, not spells; wind walk typed with the transmutation slices). The 2026-12-06 vocabulary
+   batch (`tools/vocab_items.py` + the `wearerGate`/fact consumption in `tools/derived_stats.py`)
+   typed seven more ioun stones (clear spindle, iridescent spindle, pearly white spindle, dark blue
+   rhomboid, orange prism, and the two absorbing ellipsoids), the cloak of arachnida, the belt of
+   dwarvenkind, the robe of the archmagi, and the five golem manuals, adding the generic grant
+   vocabulary: sustenance, regeneration, feat grants, caster-level bonuses, spell absorption with
+   the burn-out clock, immunity (with the web-movement exception), language grants, trait grants,
+   and the wearer-race / wearer-tradition gates. See the CANON-AUDIT entries. Deliberately kept
+   reference, with reasons: bracers of archery (competence gated on pre-existing bow proficiency the
+   bracers themselves grant), salve of slipperiness (per-flask consumption unstated — not invented),
+   unguent of timelessness (object-targeted), the spell-storing family and the five crystal balls
+   (typed 2026-12-06 on the shared store/expend machine `tools/spell_storing.py` and the scrying
+   sensor machine `tools/crystal_ball.py`), and eyes of petrification (untyped petrification gaze).
+   The containers are typed; volume limits, living-creature air, and overload piercing stay
+   caller-adjudicated by design (recorded in the container slice). The rings family closed with the
+   four elemental-command rings on the activation machine (`tools/elemental_command.py`, 2026-12-06
+   — the scrying sensor, store/expend, and blade relation machines landed the same day). No open
+   design need remains in the tail. The 6-ft-by-9-ft carpet is flagged broken (2026-12-06: a known
+   mistake for this edition — the market row carries no capacity/speed row and none is awaited; the
+   mount-slot relation resolved the same day and the horseshoes pair typed on it). The flight-item
+   slice resolved 2026-12-06 to the two no-cadence typings (wings of flying, hat of disguise —
+   at-will on each item's own CL duration cap); the slippers and the transcribed carpets were
+   already typed. The campaign clock's month convention resolved 2026-12-06 as 30 fixed days
+   (`day//30`): the marble elephant and the goat of travail animate on it (`tools/item_summons.py`).
 6. ~~**Scrolls, staff UMD, delayed activation, checkout**~~ — **implemented** (pinned by
    `tools/test_scroll_inscriptions.py`, `tools/test_item_delayed.py`, `tools/test_staff_umd.py`, and
    `tools/test_item_checkout.py`): multi-inscription scrolls with the transcribed mishap rules, the
@@ -221,40 +214,36 @@ anchored — crafted items too. The gate this audit was pinned against is satisf
 magical items list proceeds on the typed-family recipe, with the reference-only remainder tracked in
 [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md). The whole composition — ledger custody and the clock,
 crafting on granted days, activation transactions, the player boundary — is pinned end to end by
-`tools/test_session_scenario.py`.
-7. **Intelligent items and artifacts** — **rules, catalogue, and machines landed 2026-12-05.**
-   `inventory.intelligentItemRules` transcribes the user-supplied INTELLIGENT & ARTIFACTS
-   source (deliberately not committed; the owner supplies it — `.gitignore` records this): the
-   alignment/capabilities/lesser/greater/purpose/dedicated d% tables parse from the file at
-   bake time, the prose rules are verbatim-guarded, and the machine
-   (`tools/intelligent_items.py`) scores ego from the parsed point table, resolves generation
-   rolls with count and duplicate-power checks, carries the misalignment pickup levels
-   (1/2/3 by ego band, exact or starred-portion correspondence), the dominance check
-   (Will DC = ego), and `dominance_consequences` (the dominant item's demanded concessions
-   and harsher measures parse from the prose bullet lists; the dedicated power's refusal
-   survives owner dominance; the 60-foot rivalry and never-silenced clauses ride the receipt).
-   `inventory.artifactsById` holds the fifteen artifacts; thirteen mint as `artifact:*` items,
-   while the sphere of annihilation and the talisman of the sphere cross-reference their
-   existing machines. `tools/artifact_machines.py` runs the per-artifact machines, all
-   pinned by `tools/test_artifact_machines.py`: the deck of many things (announce-before-draw,
-   the 1-hour draw window, replacement with fool/jester discard, the jester's elected two
-   extra draws, the fool's mandatory redraw, forced flip-outs, per-card structured facts
-   guarded against the verbatim effect text), the staff of the magi (0/1/2-charge power
-   activation with insufficient-charge refusal, spell-level absorption that never tells the
-   wielder the count and explodes past the 50-charge limit, the purposeful retributive strike
-   with its 8/6/4 damage bands, DC 17 Reflex half, and the d% plane-travel-or-destroyed
-   breaker), the hammer of thunderbolts (full effect gated on the equipped belt of giant
-   Strength + gauntlets of ogre power + known identity, the Fort 20 giant-death strike whose
-   damage applies regardless, the hurled thunderclap at Fort 15 within 90 feet), the book of
-   infinite spells (caller-inscribed page natures, the 1-or-4 casts-per-day caps by class-list
-   membership, the condition-keyed page-turn chances, the vanish when the last page turns),
-   the talismans of pure good / ultimate evil (the solid-ground gate, the purity rule that
-   grants the DC 19 Reflex save only when the wielder is impure, the 6-charge drain, the
-   6d6/8d6 touch damage by alignment kind), the talisman of reluctant wishes (the DC 15
-   Charisma touch with the natural-20 binding, the failed check's 5d6 discard, wishes drawing
-   down the owed count, expiry leaving the 10,000 gp diamond), and the orbs of dragonkind
-   (variety attunement, the keyed 500-foot dominate at Will 25 with SR useless, the 3/day
-   breath weapon, the once-per-round 10th-level individual powers, the gold Orb's once-per-day
-   borrowed powers and the Will 23 possessor domination). Shadowstaff and moaning-diamond
-   summons stay caller-adjudicated creatures; the shield's paladin spellcasting stays a
-   reference profile (no typed slot-grant vocabulary).
+`tools/test_session_scenario.py`. 7. **Intelligent items and artifacts** — **rules, catalogue, and
+machines landed 2026-12-05.** `inventory.intelligentItemRules` transcribes the user-supplied
+INTELLIGENT & ARTIFACTS source (deliberately not committed; the owner supplies it — `.gitignore`
+records this): the alignment/capabilities/lesser/greater/purpose/dedicated d% tables parse from the
+file at bake time, the prose rules are verbatim-guarded, and the machine
+(`tools/intelligent_items.py`) scores ego from the parsed point table, resolves generation rolls
+with count and duplicate-power checks, carries the misalignment pickup levels (1/2/3 by ego band,
+exact or starred-portion correspondence), the dominance check (Will DC = ego), and
+`dominance_consequences` (the dominant item's demanded concessions and harsher measures parse from
+the prose bullet lists; the dedicated power's refusal survives owner dominance; the 60-foot rivalry
+and never-silenced clauses ride the receipt). `inventory.artifactsById` holds the fifteen artifacts;
+thirteen mint as `artifact:*` items, while the sphere of annihilation and the talisman of the sphere
+cross-reference their existing machines. `tools/artifact_machines.py` runs the per-artifact
+machines, all pinned by `tools/test_artifact_machines.py`: the deck of many things
+(announce-before-draw, the 1-hour draw window, replacement with fool/jester discard, the jester's
+elected two extra draws, the fool's mandatory redraw, forced flip-outs, per-card structured facts
+guarded against the verbatim effect text), the staff of the magi (0/1/2-charge power activation with
+insufficient-charge refusal, spell-level absorption that never tells the wielder the count and
+explodes past the 50-charge limit, the purposeful retributive strike with its 8/6/4 damage bands, DC
+17 Reflex half, and the d% plane-travel-or-destroyed breaker), the hammer of thunderbolts (full
+effect gated on the equipped belt of giant Strength + gauntlets of ogre power + known identity, the
+Fort 20 giant-death strike whose damage applies regardless, the hurled thunderclap at Fort 15 within
+90 feet), the book of infinite spells (caller-inscribed page natures, the 1-or-4 casts-per-day caps
+by class-list membership, the condition-keyed page-turn chances, the vanish when the last page
+turns), the talismans of pure good / ultimate evil (the solid-ground gate, the purity rule that
+grants the DC 19 Reflex save only when the wielder is impure, the 6-charge drain, the 6d6/8d6 touch
+damage by alignment kind), the talisman of reluctant wishes (the DC 15 Charisma touch with the
+natural-20 binding, the failed check's 5d6 discard, wishes drawing down the owed count, expiry
+leaving the 10,000 gp diamond), and the orbs of dragonkind (variety attunement, the keyed 500-foot
+dominate at Will 25 with SR useless, the 3/day breath weapon, the once-per-round 10th-level
+individual powers, the gold Orb's once-per-day borrowed powers and the Will 23 possessor
+domination). Shadowstaff and moaning-diamond summons stay caller-adjudicated creatures; the shield's
+paladin spellcasting stays a reference profile (no typed slot-grant vocabulary).
