@@ -352088,6 +352088,9 @@
     "RANGER.txt": {
       "file": "RANGER.txt"
     },
+    "REPUTATION.txt": {
+      "file": "REPUTATION.txt"
+    },
     "ROGUE.txt": {
       "file": "ROGUE.txt"
     },
@@ -513312,6 +513315,12 @@
         "kind": "reference",
         "corePath": "/sources/RANGER.txt",
         "sourcePath": "/sources/RANGER.txt/file"
+      },
+      "canon/REPUTATION.txt": {
+        "title": "REPUTATION.txt",
+        "kind": "reference",
+        "corePath": "/sources/REPUTATION.txt",
+        "sourcePath": "/sources/REPUTATION.txt/file"
       },
       "canon/ROGUE.txt": {
         "title": "ROGUE.txt",

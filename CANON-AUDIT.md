@@ -4959,3 +4959,28 @@ identities; and Murky-Eyed's doubled concealment miss chance is a combat-resolut
 wherever the attack machinery carries miss chance, else stays caller-adjudicated. The machine
 implementation covers the pair together — selection gates, sheet-effect typing, and the flaw-granted
 bonus-feat accounting. Suite 2422 OK. All --checks 0.
+
+## REPUTATION joins the canon (2026-12-07)
+
+The owner transcribes the Unearthed Arcana reputation variant as their next optional feature,
+following the traits-and-flaws pattern (intake first, machines as the follow-up slice). The source
+carries: the intro rules; FAME OR INFAMY with the nom-de-plume/secret-identity tracking rule
+(separate reputation per identity; masked accomplishments move no score); reputation checks (1d20 +
+reputation bonus + the recognizer's Int modifier, a Knowledge bonus substitutable for Int, DC 25,
+Table: Reputation Check Modifiers at +10/+5/+2); the recognition effects (positive opinion: +rep on
+Bluff, Diplomacy, Gather Information, Perform; negative: -rep on Bluff and Intimidate; recognizer
+Intelligence 5+; only the recognizer affected); NPC REPUTATIONS (the GM rolls recognition checks
+privately - reputation is not radar - and modifies NPCs' own interaction checks by their reputation
+when recognized); CALCULATING REPUTATION (Table: Reputation Scores, 20 levels across four class
+columns, footnoted: A commoner, B barbarian/druid/monk/ranger/rogue/warrior, C
+cleric/fighter/sorcerer/wizard/adept/expert, D bard/paladin/aristocrat; multiclass sums per class -
+the prose's 8th barbarian/6th cleric = +3 example cross-checks the transcription); and
+REPUTATION-BASED FEATS (Low Profile and Renown, General, -3/+3 on the reputation bonus, mutually
+exclusive). Deduplication found none: neither feat is in FEATS.txt, and the corpus's other
+"reputation" mentions are distinct mechanics (FEATS.txt Leadership's Leader's Reputation modifiers
+table, the Epic Reputation bonus-feat name in the epic lists, prose in
+BARD/CLERIC/BLACKGUARD/SKILLS). The intake resolves TRAITS.txt's forward reference - Distinctive's
+"+1 bonus on Reputation checks (see Reputation)" - and lands the canon behind the selection
+machine's 'reputation' campaign-variant token. Paste sanitisation: the stray "pict" artifact after
+the title removed per the owner's TRAITS.txt ruling (flagged for reversal); ASCII punctuation
+normalization and "Special: You" spacing per the corpus conventions. Suite 2445 OK. All --checks 0.
