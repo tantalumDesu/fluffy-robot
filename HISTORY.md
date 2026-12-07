@@ -2205,3 +2205,9 @@ and epic-magic-item chapters stay tracked. The owner also records the hireling e
 **deliberately open** — no balance-retaining design has settled — with the corpus rules, wages
 table, and machine rulings standing ready until the design lands. pending-rules carries both; the
 README's direction list refreshes to match. No engine changes. Suite 2422 OK. All --checks 0.
+
+## The owner revises the stray "pict" out of TRAITS.txt (2026-12-07)
+
+The intro's stray "pict" — a paste artifact preserved verbatim at intake — leaves the canon at the
+owner's explicit revision; Uncivilized's lowercase "Gather information" stays verbatim. No engine
+changes. Suite 2422 OK. All --checks 0.
