@@ -349039,6 +349039,9 @@
     }
   },
   "sources": {
+    "ACTIONS IN COMBAT.txt": {
+      "file": "ACTIONS IN COMBAT.txt"
+    },
     "ALIGNMENT.txt": {
       "file": "ALIGNMENT.txt"
     },
@@ -349071,6 +349074,12 @@
     },
     "COIN AND TRADE.txt": {
       "file": "COIN AND TRADE.txt"
+    },
+    "COMBAT BASICS.txt": {
+      "file": "COMBAT BASICS.txt"
+    },
+    "COMBAT INITIATIVE & SURPRISE.txt": {
+      "file": "COMBAT INITIATIVE & SURPRISE.txt"
     },
     "COMBAT MODIFIERS.txt": {
       "file": "COMBAT MODIFIERS.txt"
@@ -508602,6 +508611,12 @@
         "kind": "reference",
         "corePath": "/referenceIndexes/stateChanges"
       },
+      "canon/ACTIONS IN COMBAT.txt": {
+        "title": "ACTIONS IN COMBAT.txt",
+        "kind": "reference",
+        "corePath": "/sources/ACTIONS IN COMBAT.txt",
+        "sourcePath": "/sources/ACTIONS IN COMBAT.txt/file"
+      },
       "canon/ALIGNMENT.txt": {
         "title": "ALIGNMENT.txt",
         "kind": "reference",
@@ -508667,6 +508682,18 @@
         "kind": "reference",
         "corePath": "/sources/COIN AND TRADE.txt",
         "sourcePath": "/sources/COIN AND TRADE.txt/file"
+      },
+      "canon/COMBAT BASICS.txt": {
+        "title": "COMBAT BASICS.txt",
+        "kind": "reference",
+        "corePath": "/sources/COMBAT BASICS.txt",
+        "sourcePath": "/sources/COMBAT BASICS.txt/file"
+      },
+      "canon/COMBAT INITIATIVE & SURPRISE.txt": {
+        "title": "COMBAT INITIATIVE & SURPRISE.txt",
+        "kind": "reference",
+        "corePath": "/sources/COMBAT INITIATIVE & SURPRISE.txt",
+        "sourcePath": "/sources/COMBAT INITIATIVE & SURPRISE.txt/file"
       },
       "canon/COMBAT MODIFIERS.txt": {
         "title": "COMBAT MODIFIERS.txt",
