@@ -2109,3 +2109,12 @@ MOVEMENT & TRAVEL.txt lands through the generic intake under the owner's chosen 
 line verbatim "MOVEMENT AND TRAVEL"); the deduplication check found none of its seven tables in the
 corpus, no machinery consumes it yet, and the carrying-capacity formula helper keeps its
 computed-numbers anchor. Suite 2368 OK. All --checks 0.
+
+## Encounter membership gates custody (2026-12-07)
+
+The owner rules the initiative roster the membership, immutable per encounter, and custody
+availability fail-closed: tools/encounter_membership.py derives the blockers and the generic
+activation machines (command word, scroll, potion, wand and staff) refuse at plan and commit, with
+the caller's remote-custody confirmation the only exception and the machines' own position gates
+composing unchanged. Twelve tests join tools/test_encounter_membership.py; the suite counts 2380.
+Suite 2380 OK. All --checks 0.

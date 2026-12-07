@@ -5,14 +5,13 @@ This is a decision log, not canon or an implementation backlog. Do not wire an e
 duplicating rule text. When the table decides, record whether the rule was approved, kept manual, or
 dropped.
 
-| Rule                                     | Status               | Decision still open                                                                                                                                                  |
-| ---------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Giant wasp mount eligibility             | Deferred             | Intelligence and training details are absent; it is not a mount candidate.                                                                                           |
-| Large monstrous spider                   | Deferred             | Suitability, carrying limits and training/control details.                                                                                                           |
-| Unusual harnesses and body plans         | Deferred             | Fit beyond the confirmed bespoke unusual barding rule.                                                                                                               |
-| Alternate Paladin mount balance          | Deferred             | Confirm advancement profiles and balance for newly allowed alternatives.                                                                                             |
-| Permission to leave dropped items behind | Sheet choice for now | Whether and when to restrict this choice to the DM.                                                                                                                  |
-| Encounter membership mechanics           | Deferred             | What encounter membership means for custody availability, shared party state, and per-actor availability windows; initiative already resolves on the campaign clock. |
+| Rule                                     | Status               | Decision still open                                                        |
+| ---------------------------------------- | -------------------- | -------------------------------------------------------------------------- |
+| Giant wasp mount eligibility             | Deferred             | Intelligence and training details are absent; it is not a mount candidate. |
+| Large monstrous spider                   | Deferred             | Suitability, carrying limits and training/control details.                 |
+| Unusual harnesses and body plans         | Deferred             | Fit beyond the confirmed bespoke unusual barding rule.                     |
+| Alternate Paladin mount balance          | Deferred             | Confirm advancement profiles and balance for newly allowed alternatives.   |
+| Permission to leave dropped items behind | Sheet choice for now | Whether and when to restrict this choice to the DM.                        |
 
 **Resolved (2026-12-05): figurine and summoning week windows run on a rolling seven-day window.**
 "Twice per week"-style limits track each use's campaign-clock position; a use is available again
@@ -83,12 +82,38 @@ type)' includes the punching dagger). The DM confirmed the two readings the pros
 bare 'mace' (shadowdancer) means both maces, and bare 'dagger' (monk, wizard, rogue, bard, druid)
 means the dagger only, not the punching dagger. See `class_weapon_proficiencies`.
 
-**Deferred (2026-12-07, the exploit hunt): a hireling and follower economy.** The Leadership
-machines hold the table's numbers (the cohort never exceeds level − 2, kills drag the score down),
-but the follower army the score yields at high Charisma — 163 followers at score 26+ — has no
-production, payroll, or upkeep machinery to exploit or to govern. When a hireling system is built,
-revisit the follower economy against the min-max forum patterns the exploit hunt recorded in
-EXPLOIT-FINDINGS.md (F5). **Owner reminder: add a hireling system in the future.**
+**Deferred (2026-12-07, the exploit hunt): a hireling and follower economy — rulings locked, waiting
+on transcription.** The Leadership machines hold the table's numbers (the cohort never exceeds level
+− 2, kills drag the score down), but the follower army the score yields at high Charisma — 163
+followers at score 26+ — has no production, payroll, or upkeep machinery to exploit or to govern.
+The corpus anchors the cohort's XP economy (FEATS.txt's Leadership: the share is the cohort's level
+divided by the associated PC's level times the PC's award, the cohort never counts as a party member
+for the party's own award, and a share that would reach one level below the PC clamps to 1 less than
+the amount needed for that level) but no wage, payroll, or upkeep text exists — the DMG
+hireling-services tables are not transcribed. **Owner rulings (2026-12-07):** wait for the hireling
+transcription before building; the cohort share rounds down (floor); the cohort lives in a separate
+leadership roster attached to the leader's record, outside the ledger party, with custody and
+purchases leader-mediated; and the cohort's award resolves through a dedicated cohort resolver
+implementing Leadership's own clamp only — the generic single-award cap does not apply to cohorts.
+**Owner reminder: transcribe the DMG hireling tables, then build the economy against them and the F5
+patterns in EXPLOIT-FINDINGS.md (F5).**
+
+**Resolved (2026-12-07): encounter membership mechanics.** The owner's rulings: membership is the
+encounter's initiative roster, immutable for the encounter's life — "I would not allow adding
+followers/hirelings during a combat encounter anyway" (no mid-encounter additions, and no removal
+machinery; conditions already model incapacity); and custody availability during an encounter fails
+closed — an actor cannot use an item whose root carrier sits outside the roster, with the caller's
+explicit `remote_custody_confirmed` as the only exception. Implemented in
+`tools/encounter_membership.py` (`membership_roster`, `custody_blockers`); the generic activation
+machines gain the blockers (`actor-not-in-the-encounter`, never confirmable, and
+`carrier-not-in-the-encounter`): command-word plans and commits, scroll plans and commits, potion
+single-use plans and commits, and wand/staff trigger previews and commits. The machines' own
+position gates compose unchanged — a potion at camp cannot be drunk until custody moves it into a
+hand, and the wondrous voice-range exception (`proximity_exception_confirmed`) composes with the
+membership exception for the items whose prose permits distance activation. Items lying in the world
+at the scene have no carrier and block nothing. Downtime (no encounter) has no membership gate.
+Still open: the use-activated projection, the delayed-activation machines, and the artifact machines
+route through their own encounter plumbing and gain the check in a follow-up.
 
 **Resolved (2026-12-07): the movement-and-travel intake.** MOVEMENT & TRAVEL.txt joins the canon
 under the owner's chosen file name (its title line stays verbatim "MOVEMENT AND TRAVEL"): Table:

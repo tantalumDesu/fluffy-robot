@@ -80,9 +80,16 @@ anchors the engine enforces.
 3. **Landed: the AoO spend ledger.** `record_opportunity_spend`/`opportunity_spends` in
    `tools/game_time.py` — the allowance facts stay caller-computed (sheet effects, flat-footedness
    at the reaction moment), the ledger polices the count and the deduplication.
-4. **Encounter membership mechanics** (still deferred in `pending-rules.md`): what membership means
-   for custody availability and per-actor windows — the ledger above is per-actor already and
-   expects it.
+4. **Landed: encounter membership** (`tools/encounter_membership.py`). The owner's rulings: the
+   initiative roster is the membership, immutable per encounter (no mid-encounter additions —
+   followers and hirelings included), and custody availability fails closed: an item whose root
+   carrier sits outside the roster refuses with `carrier-not-in-the-encounter` unless the caller
+   confirms remote custody, and an outside actor's `actor-not-in-the-encounter` is never
+   confirmable. The generic activation machines (command-word, scroll, potion, wand/staff) gain the
+   blockers; their own position gates compose unchanged, and the wondrous voice-range exception
+   composes with the membership exception. World-dropped items have no carrier and block nothing;
+   downtime has no gate. The use-activated projection, delayed activations, and the artifact
+   machines route through their own plumbing and gain the check in a follow-up.
 
 ## Open points
 

@@ -2,6 +2,7 @@
 from copy import deepcopy
 
 from .effect_state import apply_spell
+from .encounter_membership import custody_blockers
 from .game_time import encounter_clock, seconds, spend_action
 from .item_custody import add_item, equipment_for
 from .spell_focus import focus_bonus
@@ -46,7 +47,8 @@ def _spell_profile(power, spell_level, caster_level, *, maximum_level):
 
 def preview_trigger(core, inventory, actor_id, instance_id, *, spell_list_ids=(),
                     game_seconds, target_confirmed=False, power_id=None,
-                    staff_track=None, feat_choices=(), manual_outcome=None):
+                    staff_track=None, feat_choices=(), manual_outcome=None,
+                    encounter=None, remote_custody_confirmed=False):
     item = inventory['itemsByInstanceId'][instance_id]
     power = core['inventory']['itemsById'][item['itemId']].get('itemUse', {})
     if power.get('method') != 'spell-trigger':
@@ -74,6 +76,12 @@ def preview_trigger(core, inventory, actor_id, instance_id, *, spell_list_ids=()
         blockers.append('long-or-manual-activation-not-implemented')
     if not target_confirmed:
         blockers.append('target-confirmation-required')
+    if encounter is not None:
+        # Encounter membership (2026-12-07 ruling): the roster gates custody.
+        for blocker in custody_blockers(inventory, encounter, actor_id, instance_id):
+            if blocker == 'carrier-not-in-the-encounter' and remote_custody_confirmed:
+                continue
+            blockers.append(blocker)
     shared_effect = (power['spellId'] in core['effects']['spellEffectsBySpellId']
                      and power.get('resolution') != 'confirmed-only')
     if not shared_effect and manual_outcome not in ('resolved-by-table', 'negated-by-table'):
@@ -124,7 +132,7 @@ def preview_trigger(core, inventory, actor_id, instance_id, *, spell_list_ids=()
 def use_trigger(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
                 target_id, target_effects=(), roll_die, spell_list_ids=(),
                 target_confirmed=False, umd_roll=None, power_id=None, staff_track=None, feat_choices=(),
-                manual_outcome=None):
+                manual_outcome=None, remote_custody_confirmed=False):
     """Return replacement states and a receipt. Persist all together on commit."""
     if not isinstance(attempt_id, str) or not attempt_id or not target_id:
         raise ValueError('Attempt and target IDs are required')
@@ -135,7 +143,8 @@ def use_trigger(core, inventory, encounter, actor_id, instance_id, *, attempt_id
     now = encounter_clock(encounter)
     plan = preview_trigger(core, inventory, actor_id, instance_id, spell_list_ids=spell_list_ids,
                            game_seconds=now['gameSeconds'], target_confirmed=target_confirmed, power_id=power_id,
-                           staff_track=staff_track, feat_choices=feat_choices, manual_outcome=manual_outcome)
+                           staff_track=staff_track, feat_choices=feat_choices, manual_outcome=manual_outcome,
+                           encounter=encounter, remote_custody_confirmed=remote_custody_confirmed)
     if plan['blockerIds']:
         raise ValueError(', '.join(plan['blockerIds']))
     check = plan['activationCheck']
@@ -188,7 +197,7 @@ def register_single_use_loot(core, inventory, actor_id, item_id, *, caster_level
 
 def single_use_plan(core, inventory, actor_id, instance_id, *, target_id, target_confirmed=False,
                     can_use_dose=False, unconscious_recipient=False, scroll_access=None,
-                    caller_provokes=None):
+                    caller_provokes=None, encounter=None, remote_custody_confirmed=False):
     """Describe an immediate use; explicit table facts do not waive inventory rules.
 
     `caller_provokes` is the prose-confirmed provocation for a scroll activation
@@ -248,6 +257,12 @@ def single_use_plan(core, inventory, actor_id, instance_id, *, target_id, target
             provokes = caller_provokes
         if action is None:
             blockers.append('activation-action-unknown-confirm-from-the-item-prose')
+    if encounter is not None:
+        # Encounter membership (2026-12-07 ruling): the roster gates custody.
+        for blocker in custody_blockers(inventory, encounter, actor_id, instance_id):
+            if blocker == 'carrier-not-in-the-encounter' and remote_custody_confirmed:
+                continue
+            blockers.append(blocker)
     plan = dict(**profile, spellId=spell['id'], method=method, itemInstanceId=instance_id,
                 effectiveCasterId=caster, targetId=target_id, action=action, provokes=provokes,
                 arcaneSpellFailureApplies=power.get('tradition') in policy.get('arcaneSpellFailureTraditionIds', ()), casterLevelCheckDc=cl_check,
@@ -277,7 +292,8 @@ def use_single(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
         raise ValueError('Not the activating actor’s turn')
-    plan = single_use_plan(core, inventory, actor_id, instance_id, target_id=target_id, **facts)
+    plan = single_use_plan(core, inventory, actor_id, instance_id, target_id=target_id,
+                           encounter=encounter, **facts)
     if plan['blockerIds']:
         raise ValueError(', '.join(plan['blockerIds']))
     consumed = outcome in ('applied', 'resolved-by-table', 'negated-by-table', 'destroyed')
