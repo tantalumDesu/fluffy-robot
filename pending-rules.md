@@ -90,11 +90,14 @@ production, payroll, or upkeep machinery to exploit or to govern. When a hirelin
 revisit the follower economy against the min-max forum patterns the exploit hunt recorded in
 EXPLOIT-FINDINGS.md (F5). **Owner reminder: add a hireling system in the future.**
 
-**Deferred (2026-12-07, the exploit hunt): combat-composition enforcement on the encounter clock.**
-The machines gate their own facts but not their composition — Manyshot's standard-action rule,
-Deflect Arrows' once-per-round, Whirlwind plus Cleave chains — which matches the declared-trade
-design. A more robust combat system leveraging the already- implemented campaign clock can enforce
-action composition then (F7 in EXPLOIT-FINDINGS.md).
+**Partially resolved (2026-12-07): combat-composition enforcement, slice 1.** The encounter now
+polices the transcribed action economy — swift once per turn (a quickened cast spends it), one
+five-foot step per round gated on caller-declared movement, immediate actions on and off the turn,
+and once-per-round claims (`claim_round_use` in tools/game_time.py) holding the state Deflect Arrows
+and its kin used to trust. [The composition design](combat-composition-design.md) records the round
+ledger, the caller-declared facts, and the slice order: machine routing (Manyshot's standard-action
+rule, Whirlwind's full-round cost, the Whirlwind-plus-Cleave chains) is next, and encounter
+membership mechanics stay deferred below.
 
 **Resolved (2026-12-07): the exploit-hunt decisions.** F1 — every XP spender now enforces the
 character's own ledger (`enforce_xp_payment` in tools/character_advancement.py, the DMG no-delevel

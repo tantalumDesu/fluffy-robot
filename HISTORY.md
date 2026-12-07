@@ -2073,3 +2073,11 @@ narrows to the action, whose per-item prose requirement stays); the Combat Refle
 unanchored flat-footed exception and the AoO gate returns 0 while flat-footed. Rod rows already
 typed their actions, so the rods' refusal test becomes an assertion that a row plus the table plan
 without caller confirmation. Suite 2332 OK. All --checks 0.
+
+## The encounter clock enforces the transcribed action economy (2026-12-07)
+
+The F7 slice adds the per-actor round ledger to the encounter: swift/immediate/five-foot-step
+enforcement with quickened casts spending the swift, declared movement gating the step, and
+once-per-round claims replacing caller-trust state; the bake types Table: Actions in Combat into the
+combat action index and lifts five-foot-step and withdraw from the untyped pin. Fourteen composition
+tests join test_game_time.py; the suite counts 2346. Suite 2346 OK. All --checks 0.

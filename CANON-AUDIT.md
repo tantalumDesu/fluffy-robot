@@ -4797,3 +4797,20 @@ INITIATIVE & SURPRISE.txt states that a flat-footed character can't make attacks
 its Combat Reflexes paragraph adds only count, so the feat row's unanchored
 `allowedWhileFlatFooted: true` is gone and `opportunity_attack_limit` returns 0 while flat-footed.
 Suite 2332 OK. All --checks 0.
+
+## The encounter clock enforces the transcribed action economy (2026-12-07)
+
+F7's first slice turns the declared-composition boundary into engine state. Each encounter carries a
+per-actor, per-round ledger beside the turn budget: the swift action once per turn (a quickened cast
+spends it, so the quickened flag and the swift budget agree), one five-foot step per round gated on
+caller-declared movement (a move action that moves no distance keeps the step; a withdraw's declared
+movement closes it), immediate actions that spend the actor's swift on the turn or the coming turn's
+swift off it with the flat-footed refusal, and once-per-round claims (`claim_round_use`) holding the
+state Deflect Arrows used to trust. The bake merges Table: Actions in Combat into
+`mechanics/timing/combatActionsById` — 60 of 74 rows now table-confirmed with the action type and
+the attack-of-opportunity column; the six rows whose full mechanics prose still lives only in
+SPECIAL ATTACKS.txt (mounted combat, sunder, the splash-weapon throw, trip, turn or rebuke,
+two-weapon fighting) keep their honest reference-only pointers. `five-foot-step` and `withdraw`
+leave the untyped pin with their prose rules typed. Movement distance, speed gates, and
+reaction-moment awareness stay caller facts; [the composition design](combat-composition-design.md)
+records the ledger, the anchors, and the slice order. Suite 2346 OK. All --checks 0.

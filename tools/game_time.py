@@ -4,7 +4,7 @@ from copy import deepcopy
 from uuid import uuid4
 
 SECONDS = {'round': 6, 'minute': 60, 'hour': 3600, 'day': 86400, 'week': 604800}
-_ACTIONS = {'standard', 'move', 'full-round', 'free'}
+_ACTIONS = {'standard', 'move', 'full-round', 'free', 'swift', 'five-foot-step'}
 
 
 def seconds(unit, amount):
@@ -67,7 +67,8 @@ def new_encounter(actor_order, *, start_seconds=0, surprise_actors=None, encount
         aware = None
     return dict(order=actors, surpriseActors=aware, round=0 if aware is not None else 1,
                 index=-1, startSeconds=start_seconds, encounterId=uuid4().hex if encounter_id is None else encounter_id,
-                phase='between-turns', actions={}, pending={}, mountedByRiderId={}, actedActorIdsThisRound=[])
+                phase='between-turns', actions={}, pending={}, mountedByRiderId={}, actedActorIdsThisRound=[],
+                roundLedgerByActorId={}, pendingSwiftLossByActorId={})
 
 
 def encounter_clock(encounter):
@@ -103,10 +104,15 @@ def start_next_turn(encounter, *, condition_flags_by_actor=None, condition_flags
     state, actor = _next_turn_position(encounter)
     state.setdefault('actedActorIdsThisRound', []).append(actor)
     state['phase'] = 'start'
-    state['actions'] = dict(standard=1, move=int(state['round'] != 0), quickened=False)
+    state['actions'] = dict(standard=1, move=int(state['round'] != 0), quickened=False, swift=1)
     state['spentActions'] = []
     state['castingConsumedTurn'] = False
     state['turnBlockedByMountControl'] = False
+    # An immediate action used off-turn spends this turn's swift (ACTIONS IN
+    # COMBAT.txt, Immediate Action: "using an immediate action before your
+    # turn is equivalent to using your swift action for the coming turn").
+    if state.get('pendingSwiftLossByActorId', {}).pop(actor, None):
+        state['spentActions'].append(['swift'])
     flags = (condition_flags_at_turn(state, actor) if condition_flags_at_turn is not None
              else (condition_flags_by_actor or {}).get(actor, ()))
     apply_turn_conditions(state, flags)
@@ -132,7 +138,8 @@ def start_next_turn(encounter, *, condition_flags_by_actor=None, condition_flags
 
 def apply_turn_conditions(state, flags):
     """Recompute budgets from actions actually spent; never refund a spent action."""
-    budget = dict(standard=1, move=int(state['round'] != 0), quickened=state['actions'].get('quickened', False))
+    budget = dict(standard=1, move=int(state['round'] != 0), quickened=state['actions'].get('quickened', False),
+                  swift=1)
     spent = state.get('spentActions', ())
     flags = set(flags)
     for payment in spent:
@@ -153,7 +160,23 @@ def apply_turn_conditions(state, flags):
     state['actions'] = budget
 
 
-def spend_action(encounter, action):
+def _round_entry(encounter, actor_id):
+    """This round's per-actor composition ledger entry (JSON-safe round keys)."""
+    ledger = encounter.setdefault('roundLedgerByActorId', {})
+    entry = ledger.setdefault(actor_id, {})
+    return entry.setdefault(str(encounter['round']),
+                            dict(movementFt=0, fiveFootStep=False, roundUses={}))
+
+
+def spend_action(encounter, action, *, movement_ft=None):
+    """Spend one action on the acting actor's turn, enforcing the transcribed
+    action economy (ACTIONS IN COMBAT.txt).
+
+    `movement_ft` declares distance the actor actually moved this round
+    (caller-measured; a move action need not move at all). It feeds the
+    five-foot-step gate: "You can move 5 feet in any round when you don't
+    perform any other kind of movement."
+    """
     if encounter['phase'] not in ('start', 'acting') or action not in _ACTIONS:
         raise ValueError('Not an available action phase or action type')
     state = deepcopy(encounter)
@@ -163,8 +186,13 @@ def spend_action(encounter, action):
     if actor in state['pending']:
         raise ValueError('Caster is occupied by a continuous cast')
     budget = state['actions']
-    if 'allowed' in budget and action not in budget['allowed']:
+    if action != 'five-foot-step' and 'allowed' in budget and action not in budget['allowed']:
         raise ValueError('Action prohibited by condition')
+    if movement_ft is not None:
+        if type(movement_ft) is not int or movement_ft < 0:
+            raise ValueError('Declared movement is a nonnegative whole number of feet')
+        entry = _round_entry(state, actor)
+        entry['movementFt'] += movement_ft
     if action == 'full-round':
         if budget.get('singleAction'):
             raise ValueError('Full-round action prohibited by condition')
@@ -180,8 +208,62 @@ def spend_action(encounter, action):
         state.setdefault('spentActions', []).append([pay])
         if budget.get('singleAction'):
             budget.update(standard=0, move=0)
+    elif action == 'swift':
+        if not budget.get('swift'):
+            raise ValueError('The swift action is already spent this turn')
+        budget['swift'] = 0
+        state.setdefault('spentActions', []).append(['swift'])
+    elif action == 'five-foot-step':
+        # "You can move 5 feet in any round when you don't perform any other
+        # kind of movement… You can't take more than one 5-foot step in a
+        # round" (Take 5-Foot Step). It costs no action and is round-scoped,
+        # so it lives on the round ledger, not the turn budget.
+        entry = _round_entry(state, actor)
+        if entry['fiveFootStep']:
+            raise ValueError('Only one five-foot step in a round')
+        if entry['movementFt']:
+            raise ValueError('A five-foot step needs a round with no other movement')
+        entry['fiveFootStep'] = True
     state['phase'] = 'acting'
     return state
+
+
+def use_immediate_action(encounter, actor_id, *, flat_footed):
+    """Use an immediate action: on the actor's own turn it spends that turn's
+    swift; off-turn it spends the coming turn's swift ("using an immediate
+    action before your turn is equivalent to using your swift action for the
+    coming turn"). Flat-footed actors cannot use immediate actions, and no
+    second immediate or swift action may follow an off-turn use until after
+    the actor's next turn (ACTIONS IN COMBAT.txt, Immediate Action).
+    """
+    if flat_footed:
+        raise ValueError('A flat-footed character cannot use an immediate action')
+    state = deepcopy(encounter)
+    current = state['order'][state['index']] if state['index'] >= 0 else None
+    if actor_id == current and state['phase'] in ('start', 'acting'):
+        return spend_action(state, 'swift')
+    if state.get('pendingSwiftLossByActorId', {}).get(actor_id):
+        raise ValueError('No immediate or swift action until after the actor’s next turn')
+    state.setdefault('pendingSwiftLossByActorId', {})[actor_id] = True
+    return state
+
+
+def claim_round_use(encounter, actor_id, use_id):
+    """Claim a once-per-round use (Deflect Arrows and kin) on the encounter's
+    round ledger; a second claim by the same actor in the same round refuses."""
+    state = deepcopy(encounter)
+    entry = _round_entry(state, actor_id)
+    if use_id in entry['roundUses']:
+        raise ValueError(f'The {use_id} use is already claimed this round')
+    entry['roundUses'][use_id] = True
+    return state
+
+
+def round_use_claimed(encounter, actor_id, use_id):
+    """Whether the actor already claimed this once-per-round use."""
+    entry = (encounter.get('roundLedgerByActorId', {}).get(actor_id, {})
+             .get(str(encounter['round']), {}))
+    return use_id in entry.get('roundUses', {})
 
 
 def schedule_cast(encounter, actor, plan):
@@ -200,6 +282,12 @@ def schedule_cast(encounter, actor, plan):
     state = spend_action(encounter, timing['action'])
     if 'quicken-spell' in plan['metamagic']:
         state['actions']['quickened'] = True
+        # Casting a quickened spell is a swift action (ACTIONS IN COMBAT.txt,
+        # Cast a Quickened Spell): it spends the turn's swift on top of the
+        # spell's own timing action.
+        if timing['action'] != 'swift':
+            state['actions']['swift'] = 0
+            state.setdefault('spentActions', []).append(['swift'])
     if timing['completion'] == 'current-turn':
         return state, [deepcopy(plan)]
     elapsed = timing['elapsed']
@@ -335,14 +423,33 @@ def remove_deadline(state, deadline_id, *, cancelled=False):
     return result
 
 
-def timing_catalog(source):
+def timing_catalog(source, lines):
     """Publish the clock contract and the existing unit conversion table."""
+    actions = lines('ACTIONS IN COMBAT.txt')
     return dict(secondsByUnit=SECONDS, source=source('TIMING.txt', line=3),
                 regularTurn={'standard': 1, 'move': 1, 'fullRoundReplacesBoth': True,
                              'standardExchangesForMove': True,
                              'source': source('TIMING.txt', line=5)},
                 surpriseTurn={'standardOrMove': 1, 'source': source('TIMING.txt', line=5)},
                 freeActions='dm-limited',
+                swiftActions=dict(perTurn=1, doesNotSpendStandardOrMove=True,
+                                  source=source('ACTIONS IN COMBAT.txt',
+                                                line=next(i for i, text in enumerate(actions, 1)
+                                                          if text.startswith('Swift Action:')))),
+                immediateActions=dict(onTurnEqualsSwift=True, offTurnSpendsNextTurnSwift=True,
+                                      noSecondSwiftOrImmediateUntilAfterNextTurn=True,
+                                      flatFootedBlocks=True,
+                                      ruleSource=source('ACTIONS IN COMBAT.txt',
+                                                        line=next(i for i, text in enumerate(actions, 1)
+                                                                  if text.startswith('Using an immediate action on your turn'))),
+                                      definitionSource=source('ACTIONS IN COMBAT.txt',
+                                                              line=next(i for i, text in enumerate(actions, 1)
+                                                                        if text.startswith('Immediate Action:')))),
+                fiveFootStep=dict(perRound=1, distanceFt=5, requiresNoOtherMovement=True,
+                                  provokes=False,
+                                  source=source('ACTIONS IN COMBAT.txt',
+                                                line=next(i for i, text in enumerate(actions, 1)
+                                                          if text.startswith('Take 5-Foot Step')))),
                 clocksById={
                     'elapsed': dict(timestampField='gameSeconds', epochDayId=0, dayUnitId='day',
                                     dayBoundaryGrantsRest=False, dayBoundaryGrantsSpellRecovery=False,
