@@ -17,6 +17,7 @@ activation attempt locks the same actor out of the same item for 24 hours.
 """
 from copy import deepcopy
 
+from .encounter_membership import custody_blockers
 from .game_time import seconds, spend_action
 from .item_custody import add_item
 from .magic_item_use import _in_hand, encounter_clock
@@ -78,7 +79,7 @@ def register_scroll(core, inventory, actor_id, shell_item_id, entries, *, locati
 
 def scroll_entry_plan(core, inventory, actor_id, instance_id, *, entry_index, target_id,
                       target_confirmed=False, scroll_access=None, game_seconds=0,
-                      caller_provokes=None):
+                      caller_provokes=None, encounter=None, remote_custody_confirmed=False):
     """Describe activating one inscription; checks are returned, never rolled.
 
     Real access means the stated tradition and a class list carrying the spell;
@@ -145,6 +146,12 @@ def scroll_entry_plan(core, inventory, actor_id, instance_id, *, entry_index, ta
         provokes = caller_provokes
     if action is None:
         blockers.append('activation-action-unknown-confirm-from-the-item-prose')
+    if encounter is not None:
+        # Encounter membership (2026-12-07 ruling): the roster gates custody.
+        for blocker in custody_blockers(inventory, encounter, actor_id, instance_id):
+            if blocker == 'carrier-not-in-the-encounter' and remote_custody_confirmed:
+                continue
+            blockers.append(blocker)
     return dict(spellId=spell['id'], spellLevel=spell_level, casterLevel=caster_level,
                 method='spell-completion', itemInstanceId=instance_id, entryIndex=entry_index,
                 effectiveCasterId=actor_id, targetId=target_id, action=action,
@@ -183,7 +190,8 @@ def use_scroll_inscription(core, inventory, encounter, actor_id, instance_id, *,
                            entry_index, target_id, target_effects=(), roll_die, scroll_access=None,
                            umd=None, cl_check=None, wis_check=None, mishap=None,
                            mishap_delay_hours=None, table_outcome=None, consume_on_failure=None,
-                           target_confirmed=False, caller_provokes=None):
+                           target_confirmed=False, caller_provokes=None,
+                           remote_custody_confirmed=False):
     """Commit one inscription with the automated checks the canon spells out.
 
     The caller rolls every die and supplies (die, total) pairs. A caster level
@@ -205,7 +213,8 @@ def use_scroll_inscription(core, inventory, encounter, actor_id, instance_id, *,
     plan = scroll_entry_plan(core, inventory, actor_id, instance_id, entry_index=entry_index,
                              target_id=target_id, target_confirmed=target_confirmed,
                              scroll_access=scroll_access, game_seconds=now['gameSeconds'],
-                             caller_provokes=caller_provokes)
+                             caller_provokes=caller_provokes, encounter=encounter,
+                             remote_custody_confirmed=remote_custody_confirmed)
     if plan['blockerIds']:
         raise ValueError(', '.join(plan['blockerIds']))
     status = 'applied'

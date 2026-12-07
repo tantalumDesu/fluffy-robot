@@ -270,19 +270,21 @@ cast spends it), one five-foot step per round gated on caller-declared movement
 (`spend_action(..., movement_ft=N)`), immediate actions on and off the turn, and
 `claim_round_use`/`round_use_claimed` for once-per-round abilities such as Deflect Arrows, and
 `record_opportunity_spend` counting attacks of opportunity against the caller-computed allowance
-(with the flat-footed refusal and the per-opponent movement deduplication).
-`tools.combat_composition` routes the plan machines through that economy: `compose_manyshot`,
-`compose_rapid_shot`, `compose_whirlwind`, `compose_cleave`, and the deflect/snatch composers spend
-the declared action and hold the once-per-round uses on the ledger; the pure machines remain the
-declared-trade fallback. `begin_encounter_cast` spends the action and spell slot together; apply the
-spell only when it is returned as completed. An interrupted cast does not refund the slot. For armor
-spell failure, pass confirmed gear to `plan_cast` via `worn_armor_and_shields`, then use
-`resolve_armor_spell_failure` with the table’s percentile roll before applying effects. Callers
-still adjudicate interruption, targets, and exceptional actions. Outside combat,
-`schedule_downtime_cast` calculates completion on the elapsed game-seconds clock; the caller records
-the slot spend and confirms continuous casting. Timed spell effects accept `encounter_clock` or
-`{'gameSeconds': ...}`; an entire effect list can also use integer rounds. Handle Animal plans
-expose typed work hours, separately from continuous elapsed time.
+(with the flat-footed refusal and the per-opponent movement deduplication). Encounter membership is
+the immutable initiative roster (2026-12-07 ruling): the generic activation machines refuse an item
+whose carrier sits outside the roster (`tools.encounter_membership.custody_blockers`) unless the
+caller confirms remote custody. `tools.combat_composition` routes the plan machines through that
+economy: `compose_manyshot`, `compose_rapid_shot`, `compose_whirlwind`, `compose_cleave`, and the
+deflect/snatch composers spend the declared action and hold the once-per-round uses on the ledger;
+the pure machines remain the declared-trade fallback. `begin_encounter_cast` spends the action and
+spell slot together; apply the spell only when it is returned as completed. An interrupted cast does
+not refund the slot. For armor spell failure, pass confirmed gear to `plan_cast` via
+`worn_armor_and_shields`, then use `resolve_armor_spell_failure` with the table’s percentile roll
+before applying effects. Callers still adjudicate interruption, targets, and exceptional actions.
+Outside combat, `schedule_downtime_cast` calculates completion on the elapsed game-seconds clock;
+the caller records the slot spend and confirms continuous casting. Timed spell effects accept
+`encounter_clock` or `{'gameSeconds': ...}`; an entire effect list can also use integer rounds.
+Handle Animal plans expose typed work hours, separately from continuous elapsed time.
 
 Use timestamped slot spends and `recover_slots` to refresh an existing daily ledger. It checks
 preparation or focus time, verified rest where required, and the eight-hour recent-casting window.

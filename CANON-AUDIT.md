@@ -4866,3 +4866,19 @@ checks. The intake deduplication check found none of the tables anywhere in the 
 carrying-capacity helper stays a formula helper with no table anchor to rewire, and no machinery
 consumes the new file yet, so the slice is generic sources-manifest intake only. Suite 2368 OK. All
 --checks 0.
+
+## Encounter membership gates custody (2026-12-07)
+
+The last deferred combat thread lands on the owner's rulings: the initiative roster is the
+membership and it is immutable per encounter ("I would not allow adding followers/hirelings during a
+combat encounter anyway"), and custody availability fails closed — an item whose root carrier sits
+outside the roster refuses with `carrier-not-in-the-encounter` unless the caller confirms remote
+custody, while an outside actor's own absence is never confirmable. tools/encounter_membership.py
+holds the helpers; the generic activation machines gain the blockers at plan and commit (command
+word, scroll, potion, wand and staff), and the machines' own position gates compose unchanged: a
+potion at camp cannot be drunk until custody moves it into a hand, and the wondrous voice-range
+exception composes with the membership exception for the items whose prose permits distance
+activation. World-dropped items have no carrier and block nothing; downtime has no gate. The
+use-activated projection, the delayed activations, and the artifact machines route through their own
+plumbing and gain the check in a follow-up. Twelve membership tests join
+tools/test_encounter_membership.py. Suite 2380 OK. All --checks 0.

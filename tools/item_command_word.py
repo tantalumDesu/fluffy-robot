@@ -21,6 +21,7 @@ oils, scrolls and spell-trigger devices keep their dedicated workflows.
 """
 from copy import deepcopy
 
+from .encounter_membership import custody_blockers
 from .game_time import encounter_clock, seconds, spend_action
 from .item_custody import _root, equipment_for
 
@@ -141,7 +142,8 @@ def _prune_week_uses(week_uses, now_seconds):
 def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_state=None,
                       caller_action=None, caller_provokes=None, daily_limit=None, day_id=None,
                       weekly_limit=None, now_seconds=None, charge_cost=None, uses_ever=None,
-                      proximity_exception_confirmed=False, window_days=None):
+                      proximity_exception_confirmed=False, window_days=None,
+                      encounter=None, remote_custody_confirmed=False):
     """Describe a command-word activation without spending or writing anything.
 
     The timing policy comes from the transcribed family rules; the caller's
@@ -204,6 +206,14 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
             blockers.append('item-not-in-use-position')
     if _rage_blocks_activation(core, rage_state):
         blockers.append('activation-blocked-while-raging')
+    if encounter is not None:
+        # Encounter membership (2026-12-07 ruling): the initiative roster is
+        # the membership and using an item whose carrier sits outside it
+        # fails closed; `remote_custody_confirmed` is the only exception.
+        for blocker in custody_blockers(inventory, encounter, actor_id, instance_id):
+            if blocker == 'carrier-not-in-the-encounter' and remote_custody_confirmed:
+                continue
+            blockers.append(blocker)
     state = _power_state(item, power_id)
     if daily_limit is not None and type(day_id) is int and day_id >= 0 \
             and state['usage'].get('dayId') == day_id \
@@ -260,7 +270,8 @@ def command_word_plan(core, inventory, actor_id, instance_id, *, power_id, rage_
 def speak_command_word(core, inventory, encounter, actor_id, instance_id, *, attempt_id, power_id,
                        rage_state=None, caller_action=None, caller_provokes=None, daily_limit=None,
                        day_id=None, weekly_limit=None, toggle=None, charge_cost=None,
-                       uses_ever=None, proximity_exception_confirmed=False, window_days=None):
+                       uses_ever=None, proximity_exception_confirmed=False, window_days=None,
+                       remote_custody_confirmed=False):
     """Commit a command-word activation: action, counters, and an idempotent receipt.
 
     `toggle` sets an on/off power to the caller-confirmed target state from the
@@ -281,7 +292,8 @@ def speak_command_word(core, inventory, encounter, actor_id, instance_id, *, att
                              weekly_limit=weekly_limit, now_seconds=now_seconds,
                              charge_cost=charge_cost, uses_ever=uses_ever,
                              proximity_exception_confirmed=proximity_exception_confirmed,
-                             window_days=window_days)
+                             window_days=window_days, encounter=encounter,
+                             remote_custody_confirmed=remote_custody_confirmed)
     if plan['blockerIds']:
         raise ValueError(', '.join(plan['blockerIds']))
     usage = dict(plan['usage'])
