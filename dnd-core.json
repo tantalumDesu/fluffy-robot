@@ -216202,6 +216202,38 @@
         }
       },
       "freeActions": "dm-limited",
+      "swiftActions": {
+        "perTurn": 1,
+        "doesNotSpendStandardOrMove": true,
+        "source": {
+          "file": "ACTIONS IN COMBAT.txt",
+          "line": 33
+        }
+      },
+      "immediateActions": {
+        "onTurnEqualsSwift": true,
+        "offTurnSpendsNextTurnSwift": true,
+        "noSecondSwiftOrImmediateUntilAfterNextTurn": true,
+        "flatFootedBlocks": true,
+        "ruleSource": {
+          "file": "ACTIONS IN COMBAT.txt",
+          "line": 39
+        },
+        "definitionSource": {
+          "file": "ACTIONS IN COMBAT.txt",
+          "line": 37
+        }
+      },
+      "fiveFootStep": {
+        "perRound": 1,
+        "distanceFt": 5,
+        "requiresNoOtherMovement": true,
+        "provokes": false,
+        "source": {
+          "file": "ACTIONS IN COMBAT.txt",
+          "line": 372
+        }
+      },
       "clocksById": {
         "elapsed": {
           "timestampField": "gameSeconds",
@@ -216261,7 +216293,13 @@
             "line": 87
           },
           "action": "move",
-          "speedMultiplier": 1
+          "speedMultiplier": 1,
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": true,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 76
+          }
         },
         "double-move": {
           "source": {
@@ -216281,7 +216319,13 @@
           },
           "action": "full-round",
           "speedMultiplier": 4,
-          "heavyArmorSpeedMultiplier": 3
+          "heavyArmorSpeedMultiplier": 3,
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": true,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 101
+          }
         },
         "minimum-movement": {
           "source": {
@@ -216316,6 +216360,12 @@
           "restrictedTurnSource": {
             "file": "SPECIAL ATTACKS.txt",
             "line": 47
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": false,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 93
           }
         },
         "aid-another": {
@@ -216325,7 +216375,14 @@
           },
           "action": "standard",
           "benefitEnds": "start-of-actor-next-turn",
-          "appliesToNextEligibleRoll": true
+          "appliesToNextEligibleRoll": true,
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": "maybe",
+          "specialText": "If you aid someone performing an action that would normally provoke an attack of opportunity, then the act of aiding another provokes an attack of opportunity as well.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 51
+          }
         },
         "full-attack": {
           "source": {
@@ -216333,7 +216390,13 @@
             "line": 19
           },
           "action": "full-round",
-          "iterativeAttacks": true
+          "iterativeAttacks": true,
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": false,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 92
+          }
         },
         "attack-of-opportunity": {
           "source": {
@@ -216358,7 +216421,13 @@
           "triggerTiming": "before-trigger",
           "expires": "start-of-actor-next-turn",
           "changesInitiative": true,
-          "resolution": "table-confirmed"
+          "resolution": "table-confirmed",
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 65
+          }
         },
         "delay": {
           "source": {
@@ -216368,21 +216437,59 @@
           "timing": "defer-turn",
           "interrupts": false,
           "changesInitiative": true,
-          "resolution": "table-confirmed"
+          "resolution": "table-confirmed",
+          "tableKind": "no-action",
+          "provokesAttacksOfOpportunity": false,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 115
+          }
         },
         "five-foot-step": {
           "source": {
             "file": "ATTACKS OF OPPORTUNITY.txt",
             "line": 11
           },
-          "resolution": "reference-only"
+          "resolution": "table-confirmed",
+          "tableKind": "no-action",
+          "provokesAttacksOfOpportunity": false,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 116
+          },
+          "distanceFt": 5,
+          "oncePerRound": true,
+          "requiresNoOtherMovement": true,
+          "hamperedMovementOrDarknessBlocks": true,
+          "listedSpeedRequired": true,
+          "speedFiveFeetOrLessBlocks": true,
+          "proseSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 372
+          }
         },
         "withdraw": {
           "source": {
             "file": "ATTACKS OF OPPORTUNITY.txt",
             "line": 11
           },
-          "resolution": "reference-only"
+          "resolution": "table-confirmed",
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": false,
+          "specialText": "May be taken as a standard action if you are limited to taking only a single action in a round.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 104
+          },
+          "speedMultiplier": 2,
+          "restrictedStandardSpeedMultiplier": 1,
+          "noFiveFootStepThisRound": true,
+          "startSquareProtectedFromVisibleEnemies": true,
+          "listedSpeedRequired": true,
+          "proseSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 321
+          }
         },
         "bull-rush": {
           "source": {
@@ -216390,7 +216497,13 @@
             "line": 6
           },
           "summary": "Push an opponent back 5 feet or more",
-          "resolution": "reference-only"
+          "resolution": "table-confirmed",
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 52
+          }
         },
         "disarm": {
           "source": {
@@ -216398,7 +216511,14 @@
             "line": 8
           },
           "summary": "Knock a weapon from your opponent’s hands",
-          "resolution": "reference-only"
+          "resolution": "table-confirmed",
+          "tableKind": "varies",
+          "provokesAttacksOfOpportunity": true,
+          "specialText": "These attack forms substitute for a melee attack, not an action. As melee attacks, they can be used once in an attack or charge action, one or more times in a full attack action, or even as an attack of opportunity.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 119
+          }
         },
         "feint": {
           "source": {
@@ -216406,7 +216526,13 @@
             "line": 9
           },
           "summary": "Negate your opponent’s Dex bonus to AC",
-          "resolution": "reference-only"
+          "resolution": "table-confirmed",
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 59
+          }
         },
         "grapple": {
           "source": {
@@ -216414,7 +216540,14 @@
             "line": 10
           },
           "summary": "Wrestle with an opponent",
-          "resolution": "reference-only"
+          "resolution": "table-confirmed",
+          "tableKind": "varies",
+          "provokesAttacksOfOpportunity": true,
+          "specialText": "These attack forms substitute for a melee attack, not an action. As melee attacks, they can be used once in an attack or charge action, one or more times in a full attack action, or even as an attack of opportunity.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 120
+          }
         },
         "mounted-combat": {
           "source": {
@@ -216430,7 +216563,13 @@
             "line": 12
           },
           "summary": "Plow past or over an opponent as you move",
-          "resolution": "reference-only"
+          "resolution": "table-confirmed",
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 63
+          }
         },
         "sunder": {
           "source": {
@@ -216471,6 +216610,675 @@
           },
           "summary": "Fight with a weapon in each hand",
           "resolution": "reference-only"
+        },
+        "attack-melee": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 47
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 47
+          }
+        },
+        "attack-ranged": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 48
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 48
+          }
+        },
+        "attack-unarmed": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 49
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 49
+          }
+        },
+        "activate-a-magic-item-other-than-a-potion-or-oil": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 50
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 50
+          }
+        },
+        "cast-a-spell-1-standard-action-casting-time": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 53
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 53
+          }
+        },
+        "concentrate-to-maintain-an-active-spell": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 54
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 54
+          }
+        },
+        "dismiss-a-spell": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 55
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 55
+          }
+        },
+        "draw-a-hidden-weapon-see-sleight-of-hand-skill": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 56
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 56
+          }
+        },
+        "drink-a-potion-or-apply-an-oil": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 57
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 57
+          }
+        },
+        "escape-a-grapple": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 58
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 58
+          }
+        },
+        "light-a-torch-with-a-tindertwig": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 60
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 60
+          }
+        },
+        "lower-spell-resistance": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 61
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 61
+          }
+        },
+        "make-a-dying-friend-stable-see-heal-skill": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 62
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 62
+          }
+        },
+        "read-a-scroll": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 64
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 64
+          }
+        },
+        "sunder-a-weapon-attack": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 66
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 66
+          }
+        },
+        "sunder-an-object-attack": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 67
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": "maybe",
+          "resolution": "table-confirmed",
+          "specialText": "If the object is being held, carried, or worn by a creature, yes. If not, no.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 67
+          }
+        },
+        "total-defense": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 68
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 68
+          }
+        },
+        "turn-or-rebuke-undead": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 69
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 69
+          }
+        },
+        "use-extraordinary-ability": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 70
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 70
+          }
+        },
+        "use-skill-that-takes-1-action": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 71
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": "usually",
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 71
+          }
+        },
+        "use-spell-like-ability": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 72
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 72
+          }
+        },
+        "use-supernatural-ability": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 73
+          },
+          "tableKind": "standard",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 73
+          }
+        },
+        "control-a-frightened-mount": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 77
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 77
+          }
+        },
+        "direct-or-redirect-an-active-spell": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 78
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 78
+          }
+        },
+        "draw-a-weapon": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 79
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "specialText": "If you have a base attack bonus of +1 or higher, you can combine one of these actions with a regular move. If you have the Two- Weapon Fighting feat, you can draw two light or one-handed weapons in the time it would normally take you to draw one.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 79
+          }
+        },
+        "load-a-hand-crossbow-or-light-crossbow": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 80
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 80
+          }
+        },
+        "open-or-close-a-door": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 81
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 81
+          }
+        },
+        "mount-a-horse-or-dismount": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 82
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 82
+          }
+        },
+        "move-a-heavy-object": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 83
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 83
+          }
+        },
+        "pick-up-an-item": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 84
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 84
+          }
+        },
+        "sheathe-a-weapon": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 85
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 85
+          }
+        },
+        "stand-up-from-prone": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 86
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 86
+          }
+        },
+        "ready-or-loose-a-shield": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 87
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "specialText": "If you have a base attack bonus of +1 or higher, you can combine one of these actions with a regular move. If you have the Two- Weapon Fighting feat, you can draw two light or one-handed weapons in the time it would normally take you to draw one.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 87
+          }
+        },
+        "retrieve-a-stored-item": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 88
+          },
+          "tableKind": "move",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 88
+          }
+        },
+        "deliver-coup-de-grace": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 94
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 94
+          }
+        },
+        "escape-from-a-net": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 95
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 95
+          }
+        },
+        "extinguish-flames": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 96
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 96
+          }
+        },
+        "light-a-torch": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 97
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 97
+          }
+        },
+        "load-a-heavy-or-repeating-crossbow": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 98
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 98
+          }
+        },
+        "lock-or-unlock-weapon-in-locked-gauntlet": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 99
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 99
+          }
+        },
+        "prepare-to-throw-splash-weapon": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 100
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 100
+          }
+        },
+        "use-skill-that-takes-1-round": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 102
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": "usually",
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 102
+          }
+        },
+        "use-touch-spell-on-up-to-six-friends": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 103
+          },
+          "tableKind": "full-round",
+          "provokesAttacksOfOpportunity": true,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 103
+          }
+        },
+        "cast-a-quickened-spell": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 107
+          },
+          "tableKind": "free",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 107
+          }
+        },
+        "cease-concentration-on-a-spell": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 108
+          },
+          "tableKind": "free",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 108
+          }
+        },
+        "drop-an-item": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 109
+          },
+          "tableKind": "free",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 109
+          }
+        },
+        "drop-to-the-floor": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 110
+          },
+          "tableKind": "free",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 110
+          }
+        },
+        "prepare-spell-components-to-cast-a-spell": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 111
+          },
+          "tableKind": "free",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "specialText": "Unless the component is an extremely large or awkward item.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 111
+          }
+        },
+        "speak": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 112
+          },
+          "tableKind": "free",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 112
+          }
+        },
+        "trip-an-opponent": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 121
+          },
+          "tableKind": "varies",
+          "provokesAttacksOfOpportunity": false,
+          "resolution": "table-confirmed",
+          "specialText": "These attack forms substitute for a melee attack, not an action. As melee attacks, they can be used once in an attack or charge action, one or more times in a full attack action, or even as an attack of opportunity.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 121
+          }
+        },
+        "use-feat": {
+          "source": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 122
+          },
+          "tableKind": "varies",
+          "provokesAttacksOfOpportunity": "varies",
+          "resolution": "table-confirmed",
+          "specialText": "The description of a feat defines its effect.",
+          "actionsTableSource": {
+            "file": "ACTIONS IN COMBAT.txt",
+            "line": 122
+          }
         }
       },
       "cadenceCandidatesByFile": {
@@ -448001,6 +448809,35 @@
         "corePath": "/mechanics/timing/surpriseTurn",
         "sourcePath": "/mechanics/timing/surpriseTurn/source"
       },
+      "mechanics.timing/swiftActions": {
+        "title": "Swift actions",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/swiftActions",
+        "sourcePath": "/mechanics/timing/swiftActions/source"
+      },
+      "mechanics.timing/immediateActions": {
+        "title": "Immediate actions",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/immediateActions"
+      },
+      "mechanics.timing/immediateActions/ruleSource": {
+        "title": "Rule source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/immediateActions/ruleSource",
+        "sourcePath": "/mechanics/timing/immediateActions/ruleSource/file"
+      },
+      "mechanics.timing/immediateActions/definitionSource": {
+        "title": "Definition source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/immediateActions/definitionSource",
+        "sourcePath": "/mechanics/timing/immediateActions/definitionSource/file"
+      },
+      "mechanics.timing/fiveFootStep": {
+        "title": "Five foot step",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/fiveFootStep",
+        "sourcePath": "/mechanics/timing/fiveFootStep/source"
+      },
       "mechanics.timing/clocksById": {
         "title": "Clocks by id",
         "kind": "reference",
@@ -448044,6 +448881,12 @@
         "corePath": "/mechanics/timing/combatActionsById/move",
         "sourcePath": "/mechanics/timing/combatActionsById/move/source"
       },
+      "mechanics.timing/combatActionsById/move/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/move/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/move/actionsTableSource/file"
+      },
       "mechanics.timing/combatActionsById/double-move": {
         "title": "Double move",
         "kind": "reference",
@@ -448055,6 +448898,12 @@
         "kind": "reference",
         "corePath": "/mechanics/timing/combatActionsById/run",
         "sourcePath": "/mechanics/timing/combatActionsById/run/source"
+      },
+      "mechanics.timing/combatActionsById/run/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/run/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/run/actionsTableSource/file"
       },
       "mechanics.timing/combatActionsById/minimum-movement": {
         "title": "Minimum movement",
@@ -448085,17 +448934,35 @@
         "corePath": "/mechanics/timing/combatActionsById/charge/restrictedTurnSource",
         "sourcePath": "/mechanics/timing/combatActionsById/charge/restrictedTurnSource/file"
       },
+      "mechanics.timing/combatActionsById/charge/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/charge/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/charge/actionsTableSource/file"
+      },
       "mechanics.timing/combatActionsById/aid-another": {
         "title": "Aid another",
         "kind": "reference",
         "corePath": "/mechanics/timing/combatActionsById/aid-another",
         "sourcePath": "/mechanics/timing/combatActionsById/aid-another/source"
       },
+      "mechanics.timing/combatActionsById/aid-another/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/aid-another/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/aid-another/actionsTableSource/file"
+      },
       "mechanics.timing/combatActionsById/full-attack": {
         "title": "Full attack",
         "kind": "reference",
         "corePath": "/mechanics/timing/combatActionsById/full-attack",
         "sourcePath": "/mechanics/timing/combatActionsById/full-attack/source"
+      },
+      "mechanics.timing/combatActionsById/full-attack/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/full-attack/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/full-attack/actionsTableSource/file"
       },
       "mechanics.timing/combatActionsById/attack-of-opportunity": {
         "title": "Attack of opportunity",
@@ -448109,11 +448976,23 @@
         "corePath": "/mechanics/timing/combatActionsById/ready",
         "sourcePath": "/mechanics/timing/combatActionsById/ready/source"
       },
+      "mechanics.timing/combatActionsById/ready/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/ready/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/ready/actionsTableSource/file"
+      },
       "mechanics.timing/combatActionsById/delay": {
         "title": "Delay",
         "kind": "reference",
         "corePath": "/mechanics/timing/combatActionsById/delay",
         "sourcePath": "/mechanics/timing/combatActionsById/delay/source"
+      },
+      "mechanics.timing/combatActionsById/delay/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/delay/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/delay/actionsTableSource/file"
       },
       "mechanics.timing/combatActionsById/five-foot-step": {
         "title": "Five foot step",
@@ -448121,11 +449000,35 @@
         "corePath": "/mechanics/timing/combatActionsById/five-foot-step",
         "sourcePath": "/mechanics/timing/combatActionsById/five-foot-step/source"
       },
+      "mechanics.timing/combatActionsById/five-foot-step/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/five-foot-step/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/five-foot-step/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/five-foot-step/proseSource": {
+        "title": "Prose source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/five-foot-step/proseSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/five-foot-step/proseSource/file"
+      },
       "mechanics.timing/combatActionsById/withdraw": {
         "title": "Withdraw",
         "kind": "reference",
         "corePath": "/mechanics/timing/combatActionsById/withdraw",
         "sourcePath": "/mechanics/timing/combatActionsById/withdraw/source"
+      },
+      "mechanics.timing/combatActionsById/withdraw/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/withdraw/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/withdraw/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/withdraw/proseSource": {
+        "title": "Prose source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/withdraw/proseSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/withdraw/proseSource/file"
       },
       "mechanics.timing/combatActionsById/bull-rush": {
         "title": "Bull rush",
@@ -448134,12 +449037,24 @@
         "textPath": "/mechanics/timing/combatActionsById/bull-rush/summary",
         "sourcePath": "/mechanics/timing/combatActionsById/bull-rush/source"
       },
+      "mechanics.timing/combatActionsById/bull-rush/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/bull-rush/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/bull-rush/actionsTableSource/file"
+      },
       "mechanics.timing/combatActionsById/disarm": {
         "title": "Disarm",
         "kind": "reference",
         "corePath": "/mechanics/timing/combatActionsById/disarm",
         "textPath": "/mechanics/timing/combatActionsById/disarm/summary",
         "sourcePath": "/mechanics/timing/combatActionsById/disarm/source"
+      },
+      "mechanics.timing/combatActionsById/disarm/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/disarm/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/disarm/actionsTableSource/file"
       },
       "mechanics.timing/combatActionsById/feint": {
         "title": "Feint",
@@ -448148,12 +449063,24 @@
         "textPath": "/mechanics/timing/combatActionsById/feint/summary",
         "sourcePath": "/mechanics/timing/combatActionsById/feint/source"
       },
+      "mechanics.timing/combatActionsById/feint/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/feint/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/feint/actionsTableSource/file"
+      },
       "mechanics.timing/combatActionsById/grapple": {
         "title": "Grapple",
         "kind": "reference",
         "corePath": "/mechanics/timing/combatActionsById/grapple",
         "textPath": "/mechanics/timing/combatActionsById/grapple/summary",
         "sourcePath": "/mechanics/timing/combatActionsById/grapple/source"
+      },
+      "mechanics.timing/combatActionsById/grapple/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/grapple/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/grapple/actionsTableSource/file"
       },
       "mechanics.timing/combatActionsById/mounted-combat": {
         "title": "Mounted combat",
@@ -448168,6 +449095,12 @@
         "corePath": "/mechanics/timing/combatActionsById/overrun",
         "textPath": "/mechanics/timing/combatActionsById/overrun/summary",
         "sourcePath": "/mechanics/timing/combatActionsById/overrun/source"
+      },
+      "mechanics.timing/combatActionsById/overrun/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/overrun/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/overrun/actionsTableSource/file"
       },
       "mechanics.timing/combatActionsById/sunder": {
         "title": "Sunder",
@@ -448203,6 +449136,618 @@
         "corePath": "/mechanics/timing/combatActionsById/two-weapon-fighting",
         "textPath": "/mechanics/timing/combatActionsById/two-weapon-fighting/summary",
         "sourcePath": "/mechanics/timing/combatActionsById/two-weapon-fighting/source"
+      },
+      "mechanics.timing/combatActionsById/attack-melee": {
+        "title": "Attack melee",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/attack-melee",
+        "sourcePath": "/mechanics/timing/combatActionsById/attack-melee/source"
+      },
+      "mechanics.timing/combatActionsById/attack-melee/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/attack-melee/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/attack-melee/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/attack-ranged": {
+        "title": "Attack ranged",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/attack-ranged",
+        "sourcePath": "/mechanics/timing/combatActionsById/attack-ranged/source"
+      },
+      "mechanics.timing/combatActionsById/attack-ranged/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/attack-ranged/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/attack-ranged/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/attack-unarmed": {
+        "title": "Attack unarmed",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/attack-unarmed",
+        "sourcePath": "/mechanics/timing/combatActionsById/attack-unarmed/source"
+      },
+      "mechanics.timing/combatActionsById/attack-unarmed/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/attack-unarmed/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/attack-unarmed/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/activate-a-magic-item-other-than-a-potion-or-oil": {
+        "title": "Activate a magic item other than a potion or oil",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/activate-a-magic-item-other-than-a-potion-or-oil",
+        "sourcePath": "/mechanics/timing/combatActionsById/activate-a-magic-item-other-than-a-potion-or-oil/source"
+      },
+      "mechanics.timing/combatActionsById/activate-a-magic-item-other-than-a-potion-or-oil/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/activate-a-magic-item-other-than-a-potion-or-oil/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/activate-a-magic-item-other-than-a-potion-or-oil/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/cast-a-spell-1-standard-action-casting-time": {
+        "title": "Cast a spell 1 standard action casting time",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/cast-a-spell-1-standard-action-casting-time",
+        "sourcePath": "/mechanics/timing/combatActionsById/cast-a-spell-1-standard-action-casting-time/source"
+      },
+      "mechanics.timing/combatActionsById/cast-a-spell-1-standard-action-casting-time/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/cast-a-spell-1-standard-action-casting-time/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/cast-a-spell-1-standard-action-casting-time/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/concentrate-to-maintain-an-active-spell": {
+        "title": "Concentrate to maintain an active spell",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/concentrate-to-maintain-an-active-spell",
+        "sourcePath": "/mechanics/timing/combatActionsById/concentrate-to-maintain-an-active-spell/source"
+      },
+      "mechanics.timing/combatActionsById/concentrate-to-maintain-an-active-spell/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/concentrate-to-maintain-an-active-spell/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/concentrate-to-maintain-an-active-spell/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/dismiss-a-spell": {
+        "title": "Dismiss a spell",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/dismiss-a-spell",
+        "sourcePath": "/mechanics/timing/combatActionsById/dismiss-a-spell/source"
+      },
+      "mechanics.timing/combatActionsById/dismiss-a-spell/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/dismiss-a-spell/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/dismiss-a-spell/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/draw-a-hidden-weapon-see-sleight-of-hand-skill": {
+        "title": "Draw a hidden weapon see sleight of hand skill",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/draw-a-hidden-weapon-see-sleight-of-hand-skill",
+        "sourcePath": "/mechanics/timing/combatActionsById/draw-a-hidden-weapon-see-sleight-of-hand-skill/source"
+      },
+      "mechanics.timing/combatActionsById/draw-a-hidden-weapon-see-sleight-of-hand-skill/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/draw-a-hidden-weapon-see-sleight-of-hand-skill/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/draw-a-hidden-weapon-see-sleight-of-hand-skill/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/drink-a-potion-or-apply-an-oil": {
+        "title": "Drink a potion or apply an oil",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/drink-a-potion-or-apply-an-oil",
+        "sourcePath": "/mechanics/timing/combatActionsById/drink-a-potion-or-apply-an-oil/source"
+      },
+      "mechanics.timing/combatActionsById/drink-a-potion-or-apply-an-oil/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/drink-a-potion-or-apply-an-oil/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/drink-a-potion-or-apply-an-oil/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/escape-a-grapple": {
+        "title": "Escape a grapple",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/escape-a-grapple",
+        "sourcePath": "/mechanics/timing/combatActionsById/escape-a-grapple/source"
+      },
+      "mechanics.timing/combatActionsById/escape-a-grapple/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/escape-a-grapple/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/escape-a-grapple/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/light-a-torch-with-a-tindertwig": {
+        "title": "Light a torch with a tindertwig",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/light-a-torch-with-a-tindertwig",
+        "sourcePath": "/mechanics/timing/combatActionsById/light-a-torch-with-a-tindertwig/source"
+      },
+      "mechanics.timing/combatActionsById/light-a-torch-with-a-tindertwig/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/light-a-torch-with-a-tindertwig/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/light-a-torch-with-a-tindertwig/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/lower-spell-resistance": {
+        "title": "Lower spell resistance",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/lower-spell-resistance",
+        "sourcePath": "/mechanics/timing/combatActionsById/lower-spell-resistance/source"
+      },
+      "mechanics.timing/combatActionsById/lower-spell-resistance/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/lower-spell-resistance/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/lower-spell-resistance/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/make-a-dying-friend-stable-see-heal-skill": {
+        "title": "Make a dying friend stable see heal skill",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/make-a-dying-friend-stable-see-heal-skill",
+        "sourcePath": "/mechanics/timing/combatActionsById/make-a-dying-friend-stable-see-heal-skill/source"
+      },
+      "mechanics.timing/combatActionsById/make-a-dying-friend-stable-see-heal-skill/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/make-a-dying-friend-stable-see-heal-skill/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/make-a-dying-friend-stable-see-heal-skill/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/read-a-scroll": {
+        "title": "Read a scroll",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/read-a-scroll",
+        "sourcePath": "/mechanics/timing/combatActionsById/read-a-scroll/source"
+      },
+      "mechanics.timing/combatActionsById/read-a-scroll/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/read-a-scroll/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/read-a-scroll/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/sunder-a-weapon-attack": {
+        "title": "Sunder a weapon attack",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/sunder-a-weapon-attack",
+        "sourcePath": "/mechanics/timing/combatActionsById/sunder-a-weapon-attack/source"
+      },
+      "mechanics.timing/combatActionsById/sunder-a-weapon-attack/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/sunder-a-weapon-attack/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/sunder-a-weapon-attack/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/sunder-an-object-attack": {
+        "title": "Sunder an object attack",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/sunder-an-object-attack",
+        "sourcePath": "/mechanics/timing/combatActionsById/sunder-an-object-attack/source"
+      },
+      "mechanics.timing/combatActionsById/sunder-an-object-attack/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/sunder-an-object-attack/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/sunder-an-object-attack/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/total-defense": {
+        "title": "Total defense",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/total-defense",
+        "sourcePath": "/mechanics/timing/combatActionsById/total-defense/source"
+      },
+      "mechanics.timing/combatActionsById/total-defense/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/total-defense/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/total-defense/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/turn-or-rebuke-undead": {
+        "title": "Turn or rebuke undead",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/turn-or-rebuke-undead",
+        "sourcePath": "/mechanics/timing/combatActionsById/turn-or-rebuke-undead/source"
+      },
+      "mechanics.timing/combatActionsById/turn-or-rebuke-undead/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/turn-or-rebuke-undead/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/turn-or-rebuke-undead/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/use-extraordinary-ability": {
+        "title": "Use extraordinary ability",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-extraordinary-ability",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-extraordinary-ability/source"
+      },
+      "mechanics.timing/combatActionsById/use-extraordinary-ability/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-extraordinary-ability/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-extraordinary-ability/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/use-skill-that-takes-1-action": {
+        "title": "Use skill that takes 1 action",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-skill-that-takes-1-action",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-skill-that-takes-1-action/source"
+      },
+      "mechanics.timing/combatActionsById/use-skill-that-takes-1-action/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-skill-that-takes-1-action/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-skill-that-takes-1-action/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/use-spell-like-ability": {
+        "title": "Use spell like ability",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-spell-like-ability",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-spell-like-ability/source"
+      },
+      "mechanics.timing/combatActionsById/use-spell-like-ability/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-spell-like-ability/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-spell-like-ability/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/use-supernatural-ability": {
+        "title": "Use supernatural ability",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-supernatural-ability",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-supernatural-ability/source"
+      },
+      "mechanics.timing/combatActionsById/use-supernatural-ability/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-supernatural-ability/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-supernatural-ability/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/control-a-frightened-mount": {
+        "title": "Control a frightened mount",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/control-a-frightened-mount",
+        "sourcePath": "/mechanics/timing/combatActionsById/control-a-frightened-mount/source"
+      },
+      "mechanics.timing/combatActionsById/control-a-frightened-mount/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/control-a-frightened-mount/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/control-a-frightened-mount/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/direct-or-redirect-an-active-spell": {
+        "title": "Direct or redirect an active spell",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/direct-or-redirect-an-active-spell",
+        "sourcePath": "/mechanics/timing/combatActionsById/direct-or-redirect-an-active-spell/source"
+      },
+      "mechanics.timing/combatActionsById/direct-or-redirect-an-active-spell/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/direct-or-redirect-an-active-spell/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/direct-or-redirect-an-active-spell/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/draw-a-weapon": {
+        "title": "Draw a weapon",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/draw-a-weapon",
+        "sourcePath": "/mechanics/timing/combatActionsById/draw-a-weapon/source"
+      },
+      "mechanics.timing/combatActionsById/draw-a-weapon/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/draw-a-weapon/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/draw-a-weapon/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/load-a-hand-crossbow-or-light-crossbow": {
+        "title": "Load a hand crossbow or light crossbow",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/load-a-hand-crossbow-or-light-crossbow",
+        "sourcePath": "/mechanics/timing/combatActionsById/load-a-hand-crossbow-or-light-crossbow/source"
+      },
+      "mechanics.timing/combatActionsById/load-a-hand-crossbow-or-light-crossbow/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/load-a-hand-crossbow-or-light-crossbow/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/load-a-hand-crossbow-or-light-crossbow/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/open-or-close-a-door": {
+        "title": "Open or close a door",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/open-or-close-a-door",
+        "sourcePath": "/mechanics/timing/combatActionsById/open-or-close-a-door/source"
+      },
+      "mechanics.timing/combatActionsById/open-or-close-a-door/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/open-or-close-a-door/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/open-or-close-a-door/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/mount-a-horse-or-dismount": {
+        "title": "Mount a horse or dismount",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/mount-a-horse-or-dismount",
+        "sourcePath": "/mechanics/timing/combatActionsById/mount-a-horse-or-dismount/source"
+      },
+      "mechanics.timing/combatActionsById/mount-a-horse-or-dismount/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/mount-a-horse-or-dismount/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/mount-a-horse-or-dismount/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/move-a-heavy-object": {
+        "title": "Move a heavy object",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/move-a-heavy-object",
+        "sourcePath": "/mechanics/timing/combatActionsById/move-a-heavy-object/source"
+      },
+      "mechanics.timing/combatActionsById/move-a-heavy-object/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/move-a-heavy-object/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/move-a-heavy-object/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/pick-up-an-item": {
+        "title": "Pick up an item",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/pick-up-an-item",
+        "sourcePath": "/mechanics/timing/combatActionsById/pick-up-an-item/source"
+      },
+      "mechanics.timing/combatActionsById/pick-up-an-item/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/pick-up-an-item/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/pick-up-an-item/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/sheathe-a-weapon": {
+        "title": "Sheathe a weapon",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/sheathe-a-weapon",
+        "sourcePath": "/mechanics/timing/combatActionsById/sheathe-a-weapon/source"
+      },
+      "mechanics.timing/combatActionsById/sheathe-a-weapon/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/sheathe-a-weapon/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/sheathe-a-weapon/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/stand-up-from-prone": {
+        "title": "Stand up from prone",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/stand-up-from-prone",
+        "sourcePath": "/mechanics/timing/combatActionsById/stand-up-from-prone/source"
+      },
+      "mechanics.timing/combatActionsById/stand-up-from-prone/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/stand-up-from-prone/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/stand-up-from-prone/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/ready-or-loose-a-shield": {
+        "title": "Ready or loose a shield",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/ready-or-loose-a-shield",
+        "sourcePath": "/mechanics/timing/combatActionsById/ready-or-loose-a-shield/source"
+      },
+      "mechanics.timing/combatActionsById/ready-or-loose-a-shield/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/ready-or-loose-a-shield/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/ready-or-loose-a-shield/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/retrieve-a-stored-item": {
+        "title": "Retrieve a stored item",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/retrieve-a-stored-item",
+        "sourcePath": "/mechanics/timing/combatActionsById/retrieve-a-stored-item/source"
+      },
+      "mechanics.timing/combatActionsById/retrieve-a-stored-item/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/retrieve-a-stored-item/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/retrieve-a-stored-item/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/deliver-coup-de-grace": {
+        "title": "Deliver coup de grace",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/deliver-coup-de-grace",
+        "sourcePath": "/mechanics/timing/combatActionsById/deliver-coup-de-grace/source"
+      },
+      "mechanics.timing/combatActionsById/deliver-coup-de-grace/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/deliver-coup-de-grace/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/deliver-coup-de-grace/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/escape-from-a-net": {
+        "title": "Escape from a net",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/escape-from-a-net",
+        "sourcePath": "/mechanics/timing/combatActionsById/escape-from-a-net/source"
+      },
+      "mechanics.timing/combatActionsById/escape-from-a-net/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/escape-from-a-net/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/escape-from-a-net/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/extinguish-flames": {
+        "title": "Extinguish flames",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/extinguish-flames",
+        "sourcePath": "/mechanics/timing/combatActionsById/extinguish-flames/source"
+      },
+      "mechanics.timing/combatActionsById/extinguish-flames/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/extinguish-flames/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/extinguish-flames/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/light-a-torch": {
+        "title": "Light a torch",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/light-a-torch",
+        "sourcePath": "/mechanics/timing/combatActionsById/light-a-torch/source"
+      },
+      "mechanics.timing/combatActionsById/light-a-torch/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/light-a-torch/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/light-a-torch/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/load-a-heavy-or-repeating-crossbow": {
+        "title": "Load a heavy or repeating crossbow",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/load-a-heavy-or-repeating-crossbow",
+        "sourcePath": "/mechanics/timing/combatActionsById/load-a-heavy-or-repeating-crossbow/source"
+      },
+      "mechanics.timing/combatActionsById/load-a-heavy-or-repeating-crossbow/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/load-a-heavy-or-repeating-crossbow/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/load-a-heavy-or-repeating-crossbow/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/lock-or-unlock-weapon-in-locked-gauntlet": {
+        "title": "Lock or unlock weapon in locked gauntlet",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/lock-or-unlock-weapon-in-locked-gauntlet",
+        "sourcePath": "/mechanics/timing/combatActionsById/lock-or-unlock-weapon-in-locked-gauntlet/source"
+      },
+      "mechanics.timing/combatActionsById/lock-or-unlock-weapon-in-locked-gauntlet/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/lock-or-unlock-weapon-in-locked-gauntlet/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/lock-or-unlock-weapon-in-locked-gauntlet/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/prepare-to-throw-splash-weapon": {
+        "title": "Prepare to throw splash weapon",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/prepare-to-throw-splash-weapon",
+        "sourcePath": "/mechanics/timing/combatActionsById/prepare-to-throw-splash-weapon/source"
+      },
+      "mechanics.timing/combatActionsById/prepare-to-throw-splash-weapon/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/prepare-to-throw-splash-weapon/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/prepare-to-throw-splash-weapon/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/use-skill-that-takes-1-round": {
+        "title": "Use skill that takes 1 round",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-skill-that-takes-1-round",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-skill-that-takes-1-round/source"
+      },
+      "mechanics.timing/combatActionsById/use-skill-that-takes-1-round/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-skill-that-takes-1-round/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-skill-that-takes-1-round/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/use-touch-spell-on-up-to-six-friends": {
+        "title": "Use touch spell on up to six friends",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-touch-spell-on-up-to-six-friends",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-touch-spell-on-up-to-six-friends/source"
+      },
+      "mechanics.timing/combatActionsById/use-touch-spell-on-up-to-six-friends/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-touch-spell-on-up-to-six-friends/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-touch-spell-on-up-to-six-friends/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/cast-a-quickened-spell": {
+        "title": "Cast a quickened spell",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/cast-a-quickened-spell",
+        "sourcePath": "/mechanics/timing/combatActionsById/cast-a-quickened-spell/source"
+      },
+      "mechanics.timing/combatActionsById/cast-a-quickened-spell/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/cast-a-quickened-spell/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/cast-a-quickened-spell/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/cease-concentration-on-a-spell": {
+        "title": "Cease concentration on a spell",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/cease-concentration-on-a-spell",
+        "sourcePath": "/mechanics/timing/combatActionsById/cease-concentration-on-a-spell/source"
+      },
+      "mechanics.timing/combatActionsById/cease-concentration-on-a-spell/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/cease-concentration-on-a-spell/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/cease-concentration-on-a-spell/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/drop-an-item": {
+        "title": "Drop an item",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/drop-an-item",
+        "sourcePath": "/mechanics/timing/combatActionsById/drop-an-item/source"
+      },
+      "mechanics.timing/combatActionsById/drop-an-item/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/drop-an-item/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/drop-an-item/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/drop-to-the-floor": {
+        "title": "Drop to the floor",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/drop-to-the-floor",
+        "sourcePath": "/mechanics/timing/combatActionsById/drop-to-the-floor/source"
+      },
+      "mechanics.timing/combatActionsById/drop-to-the-floor/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/drop-to-the-floor/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/drop-to-the-floor/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/prepare-spell-components-to-cast-a-spell": {
+        "title": "Prepare spell components to cast a spell",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/prepare-spell-components-to-cast-a-spell",
+        "sourcePath": "/mechanics/timing/combatActionsById/prepare-spell-components-to-cast-a-spell/source"
+      },
+      "mechanics.timing/combatActionsById/prepare-spell-components-to-cast-a-spell/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/prepare-spell-components-to-cast-a-spell/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/prepare-spell-components-to-cast-a-spell/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/speak": {
+        "title": "Speak",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/speak",
+        "sourcePath": "/mechanics/timing/combatActionsById/speak/source"
+      },
+      "mechanics.timing/combatActionsById/speak/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/speak/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/speak/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/trip-an-opponent": {
+        "title": "Trip an opponent",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/trip-an-opponent",
+        "sourcePath": "/mechanics/timing/combatActionsById/trip-an-opponent/source"
+      },
+      "mechanics.timing/combatActionsById/trip-an-opponent/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/trip-an-opponent/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/trip-an-opponent/actionsTableSource/file"
+      },
+      "mechanics.timing/combatActionsById/use-feat": {
+        "title": "Use feat",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-feat",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-feat/source"
+      },
+      "mechanics.timing/combatActionsById/use-feat/actionsTableSource": {
+        "title": "Actions table source",
+        "kind": "reference",
+        "corePath": "/mechanics/timing/combatActionsById/use-feat/actionsTableSource",
+        "sourcePath": "/mechanics/timing/combatActionsById/use-feat/actionsTableSource/file"
       },
       "mechanics.timing/cadenceCandidatesByFile": {
         "title": "Cadence candidates by file",

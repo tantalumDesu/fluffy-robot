@@ -2,8 +2,9 @@ import json
 import unittest
 
 from tools.effect_state import active_spells, apply_spell
-from tools.game_time import (duration_timing, encounter_clock, end_turn, interrupt_cast, new_encounter,
-                             schedule_cast, schedule_downtime_cast, seconds, spend_action, start_next_turn)
+from tools.game_time import (claim_round_use, duration_timing, encounter_clock, end_turn, interrupt_cast,
+                             new_encounter, round_use_claimed, schedule_cast, schedule_downtime_cast, seconds,
+                             spend_action, start_next_turn, use_immediate_action)
 from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellbooks import learn_wizard_spells, new_spellbook
@@ -220,3 +221,160 @@ class CampaignClockTest(unittest.TestCase):
         clock, fight, completed, _ = campaign_next_turn(clock, fight)
         self.assertEqual(completed, [plan])
         self.assertEqual(clock['gameSeconds'], 6)
+
+
+class CompositionTest(unittest.TestCase):
+    """2026-12-07 F7 slice: the encounter polices the transcribed action economy.
+
+    Swift once per turn (quickened casts included), one five-foot step per
+    round with no other movement, immediate actions on and off the turn, and
+    once-per-round claims on the encounter's round ledger.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.core = load_core()
+
+    def setUp(self):
+        self.encounter, _ = start_next_turn(new_encounter(['hero', 'rival']))
+
+    def _next_hero_turn(self, encounter):
+        ended, _ = end_turn(encounter)
+        state, _ = start_next_turn(ended)
+        ended, _ = end_turn(state)
+        state, _ = start_next_turn(ended)
+        self.assertEqual((state['round'], state['order'][state['index']]), (2, 'hero'))
+        return state
+
+    def test_swift_is_one_per_turn_and_resets_next_turn(self):
+        spent = spend_action(self.encounter, 'swift')
+        self.assertEqual(spent['actions']['swift'], 0)
+        with self.assertRaisesRegex(ValueError, 'swift'):
+            spend_action(spent, 'swift')
+        # swift does not touch the standard/move budget
+        self.assertEqual((spent['actions']['standard'], spent['actions']['move']), (1, 1))
+        again = self._next_hero_turn(spent)
+        self.assertEqual(again['actions']['swift'], 1)
+
+    def test_a_quickened_cast_spends_the_swift(self):
+        plan = plan_cast(self.core, 'wizard', 'mage-armor', 16,
+                         owned_feats=['quicken-spell'], metamagic=['quicken-spell'])
+        state, _ = schedule_cast(self.encounter, 'hero', plan)
+        self.assertEqual(state['actions']['swift'], 0)
+        with self.assertRaisesRegex(ValueError, 'swift'):
+            spend_action(state, 'swift')
+        with self.assertRaisesRegex(ValueError, 'Already quickened'):
+            schedule_cast(state, 'hero', plan)
+
+    def test_five_foot_step_is_once_per_round_and_round_scoped(self):
+        stepped = spend_action(self.encounter, 'five-foot-step')
+        entry = stepped['roundLedgerByActorId']['hero']['1']
+        self.assertTrue(entry['fiveFootStep'])
+        with self.assertRaisesRegex(ValueError, 'Only one five-foot step'):
+            spend_action(stepped, 'five-foot-step')
+        # the step costs no action and does not touch the budget
+        self.assertEqual((stepped['actions']['standard'], stepped['actions']['move']), (1, 1))
+        again = self._next_hero_turn(stepped)
+        stepped2 = spend_action(again, 'five-foot-step')
+        self.assertTrue(stepped2['roundLedgerByActorId']['hero']['2']['fiveFootStep'])
+
+    def test_declared_movement_closes_the_step_until_the_round_turns(self):
+        moved = spend_action(self.encounter, 'move', movement_ft=30)
+        with self.assertRaisesRegex(ValueError, 'no other movement'):
+            spend_action(moved, 'five-foot-step')
+        again = self._next_hero_turn(moved)
+        stepped = spend_action(again, 'five-foot-step')
+        self.assertTrue(stepped['roundLedgerByActorId']['hero']['2']['fiveFootStep'])
+
+    def test_a_move_action_that_moves_no_distance_keeps_the_step(self):
+        # "If you move no actual distance in a round (commonly because you
+        # have swapped your move for one or more equivalent actions), you can
+        # take one 5-foot step" (ACTIONS IN COMBAT.txt, Move Action).
+        swapped = spend_action(self.encounter, 'move', movement_ft=0)
+        stepped = spend_action(swapped, 'five-foot-step')
+        entry = stepped['roundLedgerByActorId']['hero']['1']
+        self.assertTrue(entry['fiveFootStep'])
+        self.assertEqual(entry['movementFt'], 0)
+
+    def test_a_withdraw_round_closes_the_step(self):
+        # Withdraw is a full-round action for up to double speed and "You
+        # can't take a 5-foot step during the same round in which you
+        # withdraw" — the declared movement closes the gate.
+        withdrawn = spend_action(self.encounter, 'full-round', movement_ft=60)
+        with self.assertRaisesRegex(ValueError, 'no other movement'):
+            spend_action(withdrawn, 'five-foot-step')
+
+    def test_movement_declaration_refuses_nonsense(self):
+        with self.assertRaisesRegex(ValueError, 'nonnegative whole number'):
+            spend_action(self.encounter, 'move', movement_ft=-5)
+        with self.assertRaisesRegex(ValueError, 'nonnegative whole number'):
+            spend_action(self.encounter, 'move', movement_ft=2.5)
+
+    def test_immediate_on_the_turn_spends_that_turns_swift(self):
+        spent = use_immediate_action(self.encounter, 'hero', flat_footed=False)
+        self.assertEqual(spent['actions']['swift'], 0)
+        with self.assertRaisesRegex(ValueError, 'swift'):
+            spend_action(spent, 'swift')
+        self.assertEqual((spent['actions']['standard'], spent['actions']['move']), (1, 1))
+
+    def test_immediate_off_turn_spends_the_coming_turns_swift(self):
+        flagged = use_immediate_action(self.encounter, 'rival', flat_footed=False)
+        with self.assertRaisesRegex(ValueError, 'No immediate or swift action'):
+            use_immediate_action(flagged, 'rival', flat_footed=False)
+        ended, _ = end_turn(flagged)
+        rival_turn, _ = start_next_turn(ended)
+        self.assertEqual((rival_turn['round'], rival_turn['order'][rival_turn['index']]), (1, 'rival'))
+        self.assertEqual(rival_turn['actions']['swift'], 0)
+        # the lockout is spent with the turn: the flag is consumed
+        self.assertNotIn('rival', rival_turn.get('pendingSwiftLossByActorId', {}))
+
+    def test_flat_footed_blocks_immediate_actions(self):
+        with self.assertRaisesRegex(ValueError, 'flat-footed'):
+            use_immediate_action(self.encounter, 'hero', flat_footed=True)
+        with self.assertRaisesRegex(ValueError, 'flat-footed'):
+            use_immediate_action(self.encounter, 'rival', flat_footed=True)
+
+    def test_round_claims_hold_once_per_round_per_actor(self):
+        claimed = claim_round_use(self.encounter, 'hero', 'deflect-arrows')
+        self.assertTrue(round_use_claimed(claimed, 'hero', 'deflect-arrows'))
+        with self.assertRaisesRegex(ValueError, 'already claimed'):
+            claim_round_use(claimed, 'hero', 'deflect-arrows')
+        # snatch-arrows rides the deflect-arrows feat's single use: the same
+        # claim id, so the catch cannot follow a deflection in one round.
+        with self.assertRaisesRegex(ValueError, 'already claimed'):
+            claim_round_use(claimed, 'hero', 'deflect-arrows')
+        other = claim_round_use(claimed, 'rival', 'deflect-arrows')
+        self.assertTrue(round_use_claimed(other, 'rival', 'deflect-arrows'))
+
+    def test_round_claims_reset_with_the_round(self):
+        claimed = claim_round_use(self.encounter, 'hero', 'deflect-arrows')
+        again = self._next_hero_turn(claimed)
+        self.assertFalse(round_use_claimed(again, 'hero', 'deflect-arrows'))
+        reclaimed = claim_round_use(again, 'hero', 'deflect-arrows')
+        self.assertTrue(reclaimed['roundLedgerByActorId']['hero']['2']['roundUses']['deflect-arrows'])
+
+    def test_deflect_composes_with_the_ledger(self):
+        from tools.ranged_attacks import deflect_ranged_attack
+        facts = dict(feat_ids=['deflect-arrows'], aware=True, flat_footed=False, hand_free=True)
+        self.assertTrue(deflect_ranged_attack(self.core, **facts)['deflected'])
+        claimed = claim_round_use(self.encounter, 'hero', 'deflect-arrows')
+        with self.assertRaisesRegex(ValueError, 'already claimed'):
+            claim_round_use(claimed, 'hero', 'deflect-arrows')
+        # the ledger verdict feeds the machine's own once gate
+        with self.assertRaisesRegex(ValueError, 'already been used this round'):
+            deflect_ranged_attack(self.core, used_this_round=True, **facts)
+
+    def test_the_step_survives_restricted_activity_but_the_swift_does_not(self):
+        encounter = new_encounter(['hero', 'rival'])
+        turn, _ = start_next_turn(encounter, condition_flags_by_actor={'hero': ('single-move-only',)})
+        restricted = spend_action(turn, 'move', movement_ft=0)
+        stepped = spend_action(restricted, 'five-foot-step')
+        self.assertTrue(stepped['roundLedgerByActorId']['hero']['1']['fiveFootStep'])
+        fresh, _ = start_next_turn(new_encounter(['hero', 'rival']),
+                                   condition_flags_by_actor={'hero': ('single-move-only',)})
+        with self.assertRaisesRegex(ValueError, 'prohibited by condition'):
+            spend_action(fresh, 'swift')
+
+
+if __name__ == '__main__':
+    unittest.main()

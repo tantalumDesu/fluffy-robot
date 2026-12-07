@@ -263,16 +263,21 @@ timings are marked `manual` and are not scheduled automatically. Concentration, 
 dismissal, readied actions, and other special triggers still require their own handling.
 
 `tools.game_time` provides an initiative-ordered encounter with start/end turn transitions, regular
-and surprise action budgets, pending casts, and round or elapsed-time expiry. `begin_encounter_cast`
-spends the action and spell slot together; apply the spell only when it is returned as completed. An
-interrupted cast does not refund the slot. For armor spell failure, pass confirmed gear to
-`plan_cast` via `worn_armor_and_shields`, then use `resolve_armor_spell_failure` with the table’s
-percentile roll before applying effects. Callers still adjudicate interruption, targets, and
-exceptional actions. Outside combat, `schedule_downtime_cast` calculates completion on the elapsed
-game-seconds clock; the caller records the slot spend and confirms continuous casting. Timed spell
-effects accept `encounter_clock` or `{'gameSeconds': ...}`; an entire effect list can also use
-integer rounds. Handle Animal plans expose typed work hours, separately from continuous elapsed
-time.
+and surprise action budgets, pending casts, and round or elapsed-time expiry. The encounter also
+polices the transcribed action economy (2026-12-07 slice,
+[the composition design](combat-composition-design.md)): the swift action once per turn (a quickened
+cast spends it), one five-foot step per round gated on caller-declared movement
+(`spend_action(..., movement_ft=N)`), immediate actions on and off the turn, and
+`claim_round_use`/`round_use_claimed` for once-per-round abilities such as Deflect Arrows.
+`begin_encounter_cast` spends the action and spell slot together; apply the spell only when it is
+returned as completed. An interrupted cast does not refund the slot. For armor spell failure, pass
+confirmed gear to `plan_cast` via `worn_armor_and_shields`, then use `resolve_armor_spell_failure`
+with the table’s percentile roll before applying effects. Callers still adjudicate interruption,
+targets, and exceptional actions. Outside combat, `schedule_downtime_cast` calculates completion on
+the elapsed game-seconds clock; the caller records the slot spend and confirms continuous casting.
+Timed spell effects accept `encounter_clock` or `{'gameSeconds': ...}`; an entire effect list can
+also use integer rounds. Handle Animal plans expose typed work hours, separately from continuous
+elapsed time.
 
 Use timestamped slot spends and `recover_slots` to refresh an existing daily ledger. It checks
 preparation or focus time, verified rest where required, and the eight-hour recent-casting window.

@@ -1753,7 +1753,7 @@ def build(old):
                                 automaticInscriptionForWizardTrack=True, preferReceivingListLevel=True),
     }
     groups['magic']['metamagicByFeatId'] = metamagic_catalog(feat_records, lines, source)
-    groups['mechanics']['timing'] = timing_catalog(source)
+    groups['mechanics']['timing'] = timing_catalog(source, lines)
     groups['mechanics']['timing'].update(timing_audit_catalog(lines, source, slug, classes, spells))
     groups['magic']['spellRecoveryByClassId'] = {
         class_id: dict(restHours=int(rest), preparationMinutes=int(preparation), scheduledDailyTime=scheduled == 'yes',
