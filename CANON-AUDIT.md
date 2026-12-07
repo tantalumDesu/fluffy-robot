@@ -4925,3 +4925,18 @@ they are downtime transactions on the campaign clock with no roster to gate agai
 docstring now says so. The use-activated guard needs no separate gate: its use-position requirement
 already binds the item to the acting actor's body, so the carrier is the actor by construction, and
 the docstring records it. Six tests join the membership suite. Suite 2386 OK. All --checks 0.
+
+## TRAITS joins the canon (2026-12-07)
+
+The owner transcribes the character-traits variant as an optional feature ("optional feature to 1st
+level feat selection"): the intro rules (up to two traits at character creation; the game master may
+allow later traits no more than once every five levels; traits always carry a corresponding
+drawback) and thirty-five trait descriptions, each with its benefit, drawback, any special selection
+limitation, and roleplaying ideas. Deduplication against the corpus found none. Paste quirks
+preserved verbatim (the stray "pict" opening the intro; Uncivilized's drawback reading "Gather
+information" in lowercase). Two traits are variant-gated by their own Special lines (Distinctive:
+the Reputation variant; Inattentive: the complex skill checks variant), and the intro's "Table:
+Character Traits" is not included — the roll-for-traits option stays a pointer. The source carries
+no "Flaws" section; the owner's "Traits & Flaws" phrasing awaits the flaws transcription, and the
+machine implementation is the follow-up slice, optional at character creation per the owner's
+framing. Suite 2422 OK. All --checks 0.

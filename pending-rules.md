@@ -39,6 +39,18 @@ remain marked **Dropped** until picked up or explicitly left behind. See
 [item lifecycle](item-lifecycle.md). Current-owner changes on permanent transfer are also a stated
 design decision, not an open question.
 
+**Pending (2026-12-07): the traits variant implementation — intake landed, machines next.**
+`TRAITS.txt` is canon (thirty-five trait descriptions plus the intro rules: up to two traits at
+character creation, later traits only if the game master allows and no more than once every five
+levels, every trait carrying a drawback). The owner wants it as an **optional** feature, chosen at
+1st level per their framing; opt-in stays the default-off posture until the owner says otherwise.
+The implementation types trait benefits and drawbacks through the existing sheet-effect machinery
+and gates selection at character creation; the two variant-gated traits (Distinctive: the Reputation
+variant; Inattentive: the complex skill checks variant) stay reference-only unless those variants
+land, and the intro's "Table: Character Traits" stays a pointer (the source does not include the
+table). The owner's "Traits & Flaws" phrasing awaits the flaws transcription — any flaw-granted
+extra feat rides that source, not this one.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [ ] Transcribe and add the intelligent item rules and tables.

@@ -2186,6 +2186,14 @@ stay the single authority, receipts pass through verbatim with the operation and
 Fourteen tests pin the registry's truthfulness, the seam refusals, and the no-loosening guarantee.
 Suite 2422 OK. All --checks 0.
 
+## TRAITS joins the canon (2026-12-07)
+
+The character-traits variant arrives as the owner's transcription: the intro rules and thirty-five
+trait descriptions, verbatim, with the paste quirks preserved. Deduplication found none. The machine
+implementation is the follow-up slice, optional at character creation per the owner; the source
+carries no flaws section, so the "Traits & Flaws" pair awaits the flaws half. Suite 2422 OK. All
+--checks 0.
+
 ## Rulings recorded: the cursed/artifact scope and the hireling open question (2026-12-07)
 
 The owner rules **cursed and artifact items are explicitly not created**: cursed items randomly
