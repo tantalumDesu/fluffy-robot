@@ -2388,3 +2388,16 @@ success means the animal performs the task or trick on its next action - the rec
 the caller threads it, as everywhere else. The receipt's ruling block feeds record_ruling. The
 push's capability confirmation is the DM's mediation, needs-review until confirmed. Conversations
 and downtime requests queue as their own slices. Suite 2574 OK. All --checks 0.
+
+## Conversations become mediated scenes (2026-12-08)
+
+Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.
+propose_conversation composes one exchange's scene - the attitude-shift matrix cell when the speaker
+names a desired attitude, the reputation modifiers when recognition is named; the sections are
+independent and nothing rolls or commits. adjudicate_conversation is the DM's door: the rolled check
+through improve_attitude (the matrix DC, one step up on success, failure leaves the attitude as it
+is - the canon states no worsening rule and the machine invents none; a rushed check carries the
+baked -10 with the caller supplying the penalized result), the DM's mandatory reason recorded in the
+ruling log with the before/after attitudes, and the caller's npc_attitudes mapping updated in place
+on success. The receipt carries the resulting attitude's behavior text. Suite 2574 OK. All
+--checks 0.
