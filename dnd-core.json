@@ -213446,6 +213446,36 @@
             "line": 49
           }
         }
+      ],
+      "low-profile": [
+        {
+          "operation": "modifier",
+          "statId": "reputation-bonus",
+          "amount": -3,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "low-profile:1",
+          "source": {
+            "file": "REPUTATION.txt",
+            "line": 93
+          },
+          "applicationMode": "recipient-sheet"
+        }
+      ],
+      "renown": [
+        {
+          "operation": "modifier",
+          "statId": "reputation-bonus",
+          "amount": 3,
+          "bonusType": null,
+          "stacking": "once-per-effect",
+          "id": "renown:1",
+          "source": {
+            "file": "REPUTATION.txt",
+            "line": 101
+          },
+          "applicationMode": "recipient-sheet"
+        }
       ]
     },
     "traitEffectsByTraitId": {
@@ -215612,59 +215642,25 @@
           "file": "REPUTATION.txt",
           "line": 15
         }
+      }
+    },
+    "variantsById": {
+      "reputation": {
+        "id": "reputation",
+        "name": "Reputation",
+        "text": "In this system, every character gains a reputation of one sort or another as his career progresses, expressed as a reputation bonus. While a character might try to take advantage of his reputation from time to time, usually the character's reputation precedes him - whether he wants it to or not.",
+        "source": {
+          "file": "REPUTATION.txt",
+          "line": 3
+        }
       },
-      "featsById": {
-        "low-profile": {
-          "type": "general",
-          "name": "Low Profile",
-          "benefitAmount": -3,
-          "benefitText": "Benefit: Reduce your reputation bonus by 3 points.",
-          "specialText": "Special: You can't select both the Low Profile feat and the Renown feat. You're either famous or you're not.",
-          "effects": [
-            {
-              "operation": "modifier",
-              "statId": "reputation-bonus",
-              "amount": -3,
-              "bonusType": null,
-              "stacking": "once-per-effect",
-              "id": "reputation-feat:low-profile",
-              "source": {
-                "file": "REPUTATION.txt",
-                "line": 97
-              },
-              "applicationMode": "recipient-sheet"
-            }
-          ],
-          "source": {
-            "file": "REPUTATION.txt",
-            "line": 93
-          }
-        },
-        "renown": {
-          "type": "general",
-          "name": "Renown",
-          "benefitAmount": 3,
-          "benefitText": "Benefit: Increase your reputation bonus by 3 points.",
-          "specialText": "Special: You can't select both the Low Profile feat and the Renown feat. You're either famous or you're not.",
-          "effects": [
-            {
-              "operation": "modifier",
-              "statId": "reputation-bonus",
-              "amount": 3,
-              "bonusType": null,
-              "stacking": "once-per-effect",
-              "id": "reputation-feat:renown",
-              "source": {
-                "file": "REPUTATION.txt",
-                "line": 105
-              },
-              "applicationMode": "recipient-sheet"
-            }
-          ],
-          "source": {
-            "file": "REPUTATION.txt",
-            "line": 101
-          }
+      "complex-skill-checks": {
+        "id": "complex-skill-checks",
+        "name": "Complex Skill Checks",
+        "text": "This trait is available only if your campaign includes the complex skill checks variant.",
+        "source": {
+          "file": "TRAITS.txt",
+          "line": 203
         }
       }
     }
@@ -242547,6 +242543,68 @@
           "epic"
         ],
         "machine": "tools/feat_oddballs.py terrifying_rage_context (while raging, viewing enemies make a Will save opposed by Intimidate: panicked below the character level, shaken up to twice, unaffected above; 4d6 rounds)"
+      },
+      "low-profile": {
+        "id": "low-profile",
+        "name": "LOW PROFILE",
+        "category": "GENERAL",
+        "categoryIds": [
+          "social"
+        ],
+        "epic": false,
+        "variantId": "reputation",
+        "benefitAmount": -3,
+        "benefitText": "Reduce your reputation bonus by 3 points.",
+        "text": "You are less famous than others of your class and level, or you wish to maintain a less visible presence than others of your station.\n\nBenefit: Reduce your reputation bonus by 3 points.\n\nSpecial: You can't select both the Low Profile feat and the Renown feat. You're either famous or you're not.",
+        "prerequisites": {
+          "text": "",
+          "allOf": []
+        },
+        "selection": {
+          "repeatable": false,
+          "maxTakes": 1,
+          "stacksWithSelf": false,
+          "distinctChoice": false,
+          "choiceKey": null,
+          "evidence": null,
+          "choiceNeedsReview": false
+        },
+        "source": {
+          "file": "REPUTATION.txt",
+          "line": 93
+        },
+        "automation": "partial"
+      },
+      "renown": {
+        "id": "renown",
+        "name": "RENOWN",
+        "category": "GENERAL",
+        "categoryIds": [
+          "social"
+        ],
+        "epic": false,
+        "variantId": "reputation",
+        "benefitAmount": 3,
+        "benefitText": "Increase your reputation bonus by 3 points.",
+        "text": "You have a better chance of being recognized.\n\nBenefit: Increase your reputation bonus by 3 points.\n\nSpecial: You can't select both the Low Profile feat and the Renown feat. You're either famous or you're not.",
+        "prerequisites": {
+          "text": "",
+          "allOf": []
+        },
+        "selection": {
+          "repeatable": false,
+          "maxTakes": 1,
+          "stacksWithSelf": false,
+          "distinctChoice": false,
+          "choiceKey": null,
+          "evidence": null,
+          "choiceNeedsReview": false
+        },
+        "source": {
+          "file": "REPUTATION.txt",
+          "line": 101
+        },
+        "automation": "partial"
       }
     },
     "categoriesById": {
@@ -449916,6 +449974,18 @@
         "corePath": "/effects/featEffectsByFeatId/blind-fight/0",
         "sourcePath": "/effects/featEffectsByFeatId/blind-fight/0/source"
       },
+      "effects.featEffectsByFeatId/low-profile/low-profile:1": {
+        "title": "Low profile:1",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/low-profile/0",
+        "sourcePath": "/effects/featEffectsByFeatId/low-profile/0/source"
+      },
+      "effects.featEffectsByFeatId/renown/renown:1": {
+        "title": "Renown:1",
+        "kind": "reference",
+        "corePath": "/effects/featEffectsByFeatId/renown/0",
+        "sourcePath": "/effects/featEffectsByFeatId/renown/0/source"
+      },
       "effects.traitEffectsByTraitId": {
         "title": "Effects.trait effects by trait id",
         "kind": "reference",
@@ -456452,6 +456522,40 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/terrifying-rage/selection"
+      },
+      "feats.byId/low-profile": {
+        "title": "LOW PROFILE",
+        "kind": "reference",
+        "corePath": "/feats/byId/low-profile",
+        "textPath": "/feats/byId/low-profile/benefitText",
+        "sourcePath": "/feats/byId/low-profile/source"
+      },
+      "feats.byId/low-profile/prerequisites": {
+        "title": "Prerequisites",
+        "kind": "reference",
+        "corePath": "/feats/byId/low-profile/prerequisites"
+      },
+      "feats.byId/low-profile/selection": {
+        "title": "Selection",
+        "kind": "reference",
+        "corePath": "/feats/byId/low-profile/selection"
+      },
+      "feats.byId/renown": {
+        "title": "RENOWN",
+        "kind": "reference",
+        "corePath": "/feats/byId/renown",
+        "textPath": "/feats/byId/renown/benefitText",
+        "sourcePath": "/feats/byId/renown/source"
+      },
+      "feats.byId/renown/prerequisites": {
+        "title": "Prerequisites",
+        "kind": "reference",
+        "corePath": "/feats/byId/renown/prerequisites"
+      },
+      "feats.byId/renown/selection": {
+        "title": "Selection",
+        "kind": "reference",
+        "corePath": "/feats/byId/renown/selection"
       },
       "feats.categoriesById": {
         "title": "Feats.categories by id",

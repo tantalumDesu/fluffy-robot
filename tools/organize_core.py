@@ -446,6 +446,88 @@ def character_flaws():
         yield _variant_record('flaw', 'FLAWS.txt', name, line, body)
 
 
+def reputation_feat_records():
+    """REPUTATION.txt's Low Profile and Renown as standard feat records.
+
+    The canon lives outside FEATS.txt, so the bake injects them into the main
+    feat pipe: the standard record shape, categoryIds empty (the canon's
+    '(General)' carries no semantic tag in categoriesById), and a variantId
+    binding each to the reputation variant. Every field anchors on its canon
+    line, and each Benefit's amount parses from the canon text — signs are
+    never hardcoded.
+    """
+    text = lines('REPUTATION.txt')
+    block_start = text.index('REPUTATION-BASED FEATS')
+    blocks, current = {}, None
+    for offset in range(block_start + 1, len(text)):
+        row = text[offset]
+        named = re.match(r'^(Low Profile|Renown) \(General\)$', row)
+        if named:
+            current = named.group(1)
+            blocks[current] = dict(nameLine=offset + 1)
+            continue
+        if current is None or not row:
+            continue
+        block = blocks[current]
+        if row.startswith('Benefit: '):
+            block['benefitLine'] = offset + 1
+            block['benefit'] = row[len('Benefit: '):]
+        elif row.startswith('Special: '):
+            block['specialLine'] = offset + 1
+            block['special'] = row[len('Special: '):]
+        elif 'description' not in block:
+            block['description'] = row
+    for name, block in blocks.items():
+        missing = {'nameLine', 'benefitLine', 'benefit', 'specialLine', 'special', 'description'} - set(block)
+        if missing:
+            raise ValueError(f'The {name} block in REPUTATION.txt is missing {sorted(missing)}')
+    records = []
+    for name, block in blocks.items():
+        if block['benefit'].startswith('Increase your reputation bonus by'):
+            amount = 3
+        elif block['benefit'].startswith('Reduce your reputation bonus by'):
+            amount = -3
+        else:
+            raise ValueError(f'Unrecognised reputation-feat Benefit: {block["benefit"]!r}')
+        records.append(dict(
+            id=slug(name), name=name.upper(), category='GENERAL', categoryIds=[], epic=False,
+            variantId='reputation', benefitAmount=amount, benefitText=block['benefit'],
+            text='\n\n'.join((block['description'], f"Benefit: {block['benefit']}",
+                              f"Special: {block['special']}")),
+            prerequisites={'text': '', 'allOf': []},
+            selection=dict(repeatable=False, maxTakes=1, stacksWithSelf=False,
+                           distinctChoice=False, choiceKey=None, evidence=None,
+                           choiceNeedsReview=False),
+            source=source('REPUTATION.txt', line=block['nameLine'])))
+    return records
+
+
+def variant_registry():
+    """The opt-in campaign variants the machines gate on, verbatim-named.
+
+    A variant token reaching a machine (traits_flaws' campaign_variants, the
+    sheet's campaign_variants input) must be registered here; an unknown token
+    fails closed instead of silently disabling a gate.
+    """
+    traits_text = lines('TRAITS.txt')
+    complex_line = next((i for i, row in enumerate(traits_text, 1)
+                         if row == 'This trait is available only if your campaign includes '
+                         'the complex skill checks variant.'), None)
+    reputation_text = lines('REPUTATION.txt')
+    reputation_line = next((i for i, row in enumerate(reputation_text, 1)
+                            if row.startswith('In this system, every character gains a reputation')), None)
+    if complex_line is None or reputation_line is None:
+        raise ValueError('A variant-declaring canon line is missing: complex skill checks '
+                         f'({complex_line}), reputation ({reputation_line})')
+    return {
+        'reputation': dict(id='reputation', name='Reputation', text=reputation_text[reputation_line - 1],
+                           source=source('REPUTATION.txt', line=reputation_line)),
+        'complex-skill-checks': dict(id='complex-skill-checks', name='Complex Skill Checks',
+                                     text=traits_text[complex_line - 1],
+                                     source=source('TRAITS.txt', line=complex_line)),
+    }
+
+
 def reputation_catalog(class_ids, skill_ids):
     """REPUTATION.txt: the per-class score table, the check composition, the
     recognition effects, and the two reputation feats, each with its source."""
@@ -484,35 +566,23 @@ def reputation_catalog(class_ids, skill_ids):
     identity_line = next(i for i, row in enumerate(text, 1) if 'tracks reputation separately for his true identity' in row)
     masked_line = next(i for i, row in enumerate(text, 1) if "doesn't affect his reputation score" in row)
     footnote_line = next(i for i, row in enumerate(text, 1) if row.startswith('1. Use column A for commoner levels.'))
-    low_profile_line = next(i for i, row in enumerate(text, 1) if row == 'Low Profile (General)')
-    renown_line = next(i for i, row in enumerate(text, 1) if row == 'Renown (General)')
     positive_skill_ids = ['bluff', 'diplomacy', 'gather-information', 'perform']
     negative_skill_ids = ['bluff', 'intimidate']
     missing = (set(positive_skill_ids) | set(negative_skill_ids)) - set(skill_ids)
     if missing:
         raise ValueError(f'Reputation opinion skills missing from the corpus: {sorted(missing)}')
 
-    def feat_row(key, benefit_line, amount):
-        return dict(operation='modifier', statId='reputation-bonus', amount=amount, bonusType=None,
-                    stacking='once-per-effect', id='reputation-feat:' + key,
-                    source=source('REPUTATION.txt', line=benefit_line),
-                    applicationMode='recipient-sheet')
-
-    feats_by_id = {
-        'low-profile': dict(type='general', name='Low Profile', benefitAmount=-3,
-                            benefitText=text[low_profile_line + 3], specialText=text[low_profile_line + 5],
-                            effects=[feat_row('low-profile', low_profile_line + 4, -3)],
-                            source=source('REPUTATION.txt', line=low_profile_line)),
-        'renown': dict(type='general', name='Renown', benefitAmount=3,
-                       benefitText=text[renown_line + 3], specialText=text[renown_line + 5],
-                       effects=[feat_row('renown', renown_line + 4, 3)],
-                       source=source('REPUTATION.txt', line=renown_line)),
-    }
     situational_by_id = {
         'famous': dict(amount=10, text=text[famous_line - 1], source=source('REPUTATION.txt', line=famous_line)),
         'profession-or-social-circle': dict(amount=5, text=text[circle_line - 1], source=source('REPUTATION.txt', line=circle_line)),
         'small-fame': dict(amount=2, text=text[small_line - 1], source=source('REPUTATION.txt', line=small_line)),
     }
+    # The canon's own worked example anchors the parse: an 8th-level
+    # barbarian/6th-level cleric has +3, rising to +4 only with a 7th cleric
+    # level (REPUTATION.txt's multiclass paragraph).
+    if (scores_by_column_id['B'][7] + scores_by_column_id['C'][5] != 3
+            or scores_by_column_id['B'][7] + scores_by_column_id['C'][6] != 4):
+        raise ValueError("Table: Reputation Scores does not reproduce the canon's multiclass example")
     return dict(
         scoresByColumnId=scores_by_column_id,
         scoresTableSource=source('REPUTATION.txt', line=table_line),
@@ -535,8 +605,7 @@ def reputation_catalog(class_ids, skill_ids):
                         maskedAccomplishmentsMoveNoScore=True,
                         identityText=text[identity_line - 1],
                         maskedText=text[masked_line - 1],
-                        source=source('REPUTATION.txt', line=identity_line)),
-        featsById=feats_by_id)
+                        source=source('REPUTATION.txt', line=identity_line)))
 
 
 def equipment():
@@ -1872,6 +1941,13 @@ def build(old):
                                   if (match := re.match(r'All epic feats require a minimum character level of (\d+)', text)))
     epic_requirement = dict(kind='level', key='character', minimum=epic_minimum,
                             source=source(epic_file, line=epic_line))
+    # REPUTATION.txt's feats join the main pipe: injected before catalogs()
+    # emits their rows, so they land in feats.byId with automation flipped by
+    # the usual effect pass.
+    for record in reputation_feat_records():
+        if record['id'] in feat_records:
+            raise ValueError(f'Reputation feat collides with FEATS.txt: {record["id"]}')
+        feat_records[record['id']] = record
     feat_categories = categorize_feats(feat_records)
     for feat in feat_records.values():
         if feat['epic']:
@@ -1915,10 +1991,10 @@ def build(old):
     }
     trait_records = index(character_traits())
     flaw_records = index(character_flaws())
+    reputation = reputation_catalog([record['id'] for record in classes],
+                                    {skill['id'] for skill in groups['skills']['skills']})
     groups['characterOptions'] = {'traitsById': trait_records, 'flawsById': flaw_records,
-                                  'reputation': reputation_catalog(
-                                      [record['id'] for record in classes],
-                                      {skill['id'] for skill in groups['skills']['skills']})}
+                                  'reputation': reputation, 'variantsById': variant_registry()}
     spell_effects, feat_effects, trait_effects, flaw_effects = catalogs(
         spells, feat_records, groups['skills']['skills'],
         trait_records.values(), flaw_records.values())
@@ -1980,6 +2056,11 @@ def build(old):
                          rule('next-round-still-exposed', ['exposed'], 'destroyed')],
             statesById={'exposed': {'allowedActionChoice': ['move', 'attack'], 'actionsMaximum': 1}}),
     }
+    for record in feat_records.values():
+        if record.get('variantId') == 'reputation':
+            row_amounts = {row['amount'] for row in feat_effects[record['id']]}
+            if row_amounts != {record['benefitAmount']}:
+                raise ValueError(f'The {record["id"]} effect rows disagree with the canon Benefit')
     groups['effects']['featEffectsByFeatId'] = feat_effects
     for key in feat_effects:
         feat_records[key]['automation'] = 'partial'

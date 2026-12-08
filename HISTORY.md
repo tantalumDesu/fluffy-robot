@@ -2267,3 +2267,16 @@ substituted Knowledge bonus — exactly one — plus situational ids and caller-
 and returns the signed interaction-skill maps for a positive or negative opinion, refusing a
 recognizer below Intelligence 5. Distinctive's trait row now rides statId reputation-check. Suite
 2468 OK. All --checks 0.
+
+## The variant-consolidation pass (2026-12-07)
+
+An owner-approved audit pass over the whole functional surface, all seven findings landed in one
+slice. The reputation feats join the main feat pipe (standard records, variantId reputation,
+social-browsed, canon-parsed amounts cross-checked against the emitted rows); the sheet fails closed
+on unknown feat ids; campaign-variant tokens are registry-validated against the new
+characterOptions.variantsById (machine blockers, sheet refusals); the reputation feat parse anchors
+every field on its canon line with the multiclass example asserted at bake time;
+tools/variant_kit.py carries the shared refuse/whole-number glue both machines use; the sheet gains
+the reputation block (bonus, byIdentity) with reputation_deeds and reputation_columns inputs; and
+the two-stat ruling (reputation-bonus vs reputation-check) is written down at the emitters and in
+the integration guide. Suite 2479 OK. All --checks 0.

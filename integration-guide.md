@@ -78,15 +78,16 @@ class-specific choices, and derived combat totals still require separate handlin
 The traits-and-flaws variant (optional, the owner's 1st-level feature) selects through
 [`tools/traits_flaws.py`](tools/traits_flaws.py): `traits_and_flaws_plan` returns the up-to-two
 traits and up-to-two flaws with the Special-line gates as plan blockers (never raising);
-`selected_traits_and_flaws` is the commit and raises on any standing blocker; each flaw grants one
-bonus feat beyond normal entitlements (`flaw_bonus_feats`). The sheet consumes the selection as
-`trait_picks` (choices carry Illiterate's one skill and Specialized's Craft/Knowledge/Profession
-choice) and `flaw_ids`; the flat numbers ride the baked trait/flaw effect rows like the feats do,
-and the context-gated numbers (Brawler's grapple components, Cautious's defensive-fighting dodge)
-surface as conditional-bonus rows the caller confirms at the moment the context holds. The per-level
-hit-point adjustment, the speed changes, the Pathetic ability reduction, Murky-Eyed's doubled
-concealment miss roll, and Spellgifted's caster-level shift are the module's helpers — the corpus
-states each number, no sheet stat carries it.
+`selected_traits_and_flaws` is the commit and raises on any standing blocker (including an
+unregistered `campaign_variants` token — the registry is `characterOptions.variantsById`); each flaw
+grants one bonus feat beyond normal entitlements (`flaw_bonus_feats`). The sheet consumes the
+selection as `trait_picks` (choices carry Illiterate's one skill and Specialized's
+Craft/Knowledge/Profession choice) and `flaw_ids`; the flat numbers ride the baked trait/flaw effect
+rows like the feats do, and the context-gated numbers (Brawler's grapple components, Cautious's
+defensive-fighting dodge) surface as conditional-bonus rows the caller confirms at the moment the
+context holds. The per-level hit-point adjustment, the speed changes, the Pathetic ability
+reduction, Murky-Eyed's doubled concealment miss roll, and Spellgifted's caster-level shift are the
+module's helpers — the corpus states each number, no sheet stat carries it.
 
 The reputation variant (optional) runs through [`tools/reputation.py`](tools/reputation.py):
 `reputation_plan` derives the bonus from Table: Reputation Scores read per class level in each class
@@ -103,6 +104,19 @@ small-fame), and caller-totalled adjustments (the Distinctive trait's +1 rides t
 on Bluff, Diplomacy, Gather Information, and Perform; a negative one imposes it on Bluff and
 Intimidate; recognizer Intelligence 5+, recognizer only. The NPC side stays caller-side: the GM
 rolls recognition checks privately and modifies NPC interaction checks by the NPC's own reputation.
+
+Two deliberately separate stats ride here: `reputation-bonus` is the value Low Profile and Renown
+modify (the recognition adjustments scale from it through the machine), while `reputation-check` is
+the 1d20 roll the Distinctive trait's row modifies — merging them would inflate recognition
+adjustments by the feat's own shift. The reputation feats are standard feat records (variantId
+`reputation`) injected into the main feat pipe by the bake, browsed under the social category. The
+sheet validates owned feats fail-closed: an unknown feat id refuses, and a variant-gated feat
+requires its variant among the sheet's `campaign_variants` tokens — which themselves must be
+registered in `characterOptions.variantsById`. With the reputation variant on, `derive_sheet`
+reports a `reputation` block (`bonus`, `byIdentity`) derived from the history's class levels, the
+owned reputation feats, and the caller's `reputation_deeds` ledger; `reputation_columns` carries the
+assigned table columns for classes off the canon table, and an unassigned off-table class refuses
+rather than guess.
 
 ## Ordered level history
 

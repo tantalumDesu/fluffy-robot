@@ -60,7 +60,8 @@ def audit_source(core):
         src = record['source']
         block = []
         for line in read_lines(src['file'])[src['line']:]:
-            if re.search(r'\[(?:GENERAL|MONSTER|EPIC|ITEM CREATION|METAMAGIC|SPECIAL|DIVINE|WILD|PSIONIC)[^]]*\]\s*$', line, re.I):
+            if re.search(r'\[(?:GENERAL|MONSTER|EPIC|ITEM CREATION|METAMAGIC|SPECIAL|DIVINE|WILD|PSIONIC)[^]]*\]\s*$', line, re.I) \
+                    or re.search(r'\(General\)\s*$', line):
                 break
             block.append(line)
         compare('featDescription', record['id'], record['text'], '\n'.join(block))

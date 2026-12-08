@@ -18,8 +18,13 @@ and mask clause); accomplishments made while disguised move no score.
 
 The plan is level with the engine's other plan surfaces: blockers never
 raise; `selected_reputation` is the commit and raises with the blocker
-summary if any stand.
+summary if any stand. The reputation feats are standard feat records injected
+into the main pipe by the bake (variantId 'reputation'); their shift totals
+through the baked effect rows like every other owned feat.
 """
+from tools import variant_kit
+from tools.sheet_effects import modifier_total
+
 _TABLE_COLUMNS = ('A', 'B', 'C', 'D')
 _REPUTATION_FEAT_IDS = ('low-profile', 'renown')
 _TRUE_IDENTITY = 'true identity'
@@ -75,9 +80,12 @@ def reputation_plan(core, *, class_levels, columns_by_class_id=None, feat_ids=()
         total += scores_by_column[column][level - 1]
     feat_ids = tuple(feat_ids)
     owned = [feat_id for feat_id in _REPUTATION_FEAT_IDS if feat_id in feat_ids]
-    feats = catalog['featsById']
     for feat_id in owned:
-        total += feats[feat_id]['benefitAmount']
+        rows = core['effects']['featEffectsByFeatId'].get(feat_id)
+        if not rows:
+            blockers.append(feat_id + '-has-no-reputation-row')
+            continue
+        total += modifier_total('reputation-bonus', [(row, {}) for row in rows])
     if all(feat_id in owned for feat_id in _REPUTATION_FEAT_IDS):
         blockers.append('low-profile-and-renown-are-mutually-exclusive')
     if type(additional_reputation) is not int:
@@ -111,8 +119,7 @@ def selected_reputation(core, *, class_levels, columns_by_class_id=None, feat_id
                            columns_by_class_id=columns_by_class_id, feat_ids=feat_ids,
                            additional_reputation=additional_reputation,
                            identity_adjustments=identity_adjustments)
-    if plan['blockers']:
-        raise ValueError('Reputation plan refused: ' + ', '.join(plan['blockers']))
+    variant_kit.refuse('Reputation plan', plan['blockers'])
     return plan
 
 
@@ -131,12 +138,11 @@ def reputation_check(core, *, reputation_bonus, recognizer_int_modifier=None,
     stat (`modifier_total('reputation-check', effects)`).
     """
     check = _catalog(core)['check']
-    if type(reputation_bonus) is not int:
-        raise ValueError('The reputation bonus is a whole number')
-    if recognizer_int_modifier is not None and type(recognizer_int_modifier) is not int:
-        raise ValueError('The recognizer Int modifier is a whole number')
-    if recognizer_knowledge_bonus is not None and type(recognizer_knowledge_bonus) is not int:
-        raise ValueError('The substituted Knowledge bonus is a whole number')
+    variant_kit.whole_number(reputation_bonus, 'The reputation bonus')
+    if recognizer_int_modifier is not None:
+        variant_kit.whole_number(recognizer_int_modifier, 'The recognizer Int modifier')
+    if recognizer_knowledge_bonus is not None:
+        variant_kit.whole_number(recognizer_knowledge_bonus, 'The substituted Knowledge bonus')
     if recognizer_int_modifier is None and recognizer_knowledge_bonus is None:
         raise ValueError('The recognizer needs an Int modifier or a substituted Knowledge bonus')
     if recognizer_int_modifier is not None and recognizer_knowledge_bonus is not None:
@@ -147,9 +153,8 @@ def reputation_check(core, *, reputation_bonus, recognizer_int_modifier=None,
         if row is None:
             raise ValueError(f'Unknown reputation-check modifier: {modifier_id}')
         situational[modifier_id] = row['amount']
-    adjustments = tuple(check_adjustments)
-    if any(type(adjustment) is not int for adjustment in adjustments):
-        raise ValueError('Reputation-check adjustments are whole numbers')
+    adjustments = tuple(variant_kit.whole_number(adjustment, 'A reputation-check adjustment')
+                        for adjustment in check_adjustments)
     ability = (recognizer_knowledge_bonus if recognizer_knowledge_bonus is not None
                else recognizer_int_modifier)
     return dict(die=check['die'], standardDc=check['standardDc'],
@@ -172,10 +177,8 @@ def recognition_skill_adjustments(core, *, reputation_bonus, recognizer_int, opi
     recognition itself is the caller's to establish.
     """
     recognition = _catalog(core)['recognition']
-    if type(reputation_bonus) is not int:
-        raise ValueError('The reputation bonus is a whole number')
-    if type(recognizer_int) is not int:
-        raise ValueError('The recognizer Intelligence is a whole number')
+    variant_kit.whole_number(reputation_bonus, 'The reputation bonus')
+    variant_kit.whole_number(recognizer_int, 'The recognizer Intelligence')
     if recognizer_int < recognition['recognizerMinimumInt']:
         raise ValueError(f'The recognizer Intelligence is below {recognition["recognizerMinimumInt"]}')
     if opinion == 'positive':
