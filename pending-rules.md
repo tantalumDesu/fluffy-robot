@@ -102,7 +102,18 @@ emitted: `reputation-bonus` (what the feats modify, what recognition scales from
 
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
-- [ ] Transcribe and add the intelligent item rules and tables.
+- [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,
+      board-note correction):** the transcription arrived with the original corpus —
+      `INTELLIGENT & ARTIFACTS.txt` is a registered source — and both chapters are implemented: the
+      d% tables (alignment, languages, capabilities, lesser/greater powers, purpose, dedicated
+      powers, ego points) bake verbatim with source pointers, and `tools/intelligent_items.py` owns
+      the machines (`resolve_generation` against the tables, `ego_score`, `dominance_check`,
+      `dominance_consequences`, `misaligned_wielder_levels`, `alignment_corresponds`), while
+      `tools/artifact_machines.py` owns the fifteen artifact profiles' machines (the deck's
+      announced-draw economy, Staff of the Magi, Hammer of Thunderbolts, Book of Infinite Spells,
+      the talismans, the Orbs, the shadowstaff). The one deliberately open last-mile piece:
+      generated intelligence does not yet attach to inventory instances in play — generation stays a
+      DM-side receipt, consistent with the creator-ruled-out posture.
 - [x] ~~Transcribe and add the general cursed item rules and tables.~~ **Ruled out of scope
       (2026-12-07, the owner): cursed and artifact items are explicitly not created.** Cursed items
       never enter a campaign through creation — they **randomly substitute a normal magical item
