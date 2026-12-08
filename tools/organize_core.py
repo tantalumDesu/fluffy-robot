@@ -617,15 +617,25 @@ def _radius_ft(cell):
     return float(match.group(1))
 
 
-def vital_statistics_catalog(race_names):
-    """VITAL STATISTICS.txt: random starting ages (three transcribed class
-    columns), the aging steps, and random heights and weights per race and
-    gender. Races outside the tables stay absent — the caller is never
-    guessed for."""
+def vital_statistics_catalog(race_names, class_ids):
+    """VITAL STATISTICS.txt: random starting ages (the columns parsed from
+    the table's own header), the aging steps, and random heights and weights
+    per race and gender. Races outside the tables stay absent — the caller
+    is never guessed for."""
     text = lines('VITAL STATISTICS.txt')
     ages_header = text.index('Table: Random Starting Ages')
-    class_columns = (('barbarian', 'rogue', 'sorcerer'), ('bard', 'fighter', 'paladin', 'ranger'),
-                     ('cleric', 'druid', 'monk'))
+    header_line = next(i for i in range(ages_header, ages_header + 4)
+                       if text[i].startswith('Race\t'))
+    header_cells = [cell.strip() for cell in text[header_line].split('\t')]
+    if header_cells[0] != 'Race':
+        raise ValueError(f'Unexpected starting-ages header: {text[header_line]!r}')
+    class_columns = tuple(tuple(part.strip().casefold() for part in cell.split(', '))
+                          for cell in header_cells[2:] if cell)
+    unknown = {class_id for column in class_columns for class_id in column} - set(class_ids)
+    if unknown:
+        raise ValueError(f'Starting-age column classes missing from the corpus: {sorted(unknown)}')
+    if any(len(column) < 1 for column in class_columns):
+        raise ValueError(f'An age column carries no classes: {class_columns}')
     ages = {}
     for offset in range(ages_header + 1, min(ages_header + 12, len(text))):
         cells = [cell.strip() for cell in text[offset].split('\t')]
@@ -2488,7 +2498,8 @@ def build(old):
     groups['skills']['knowledgeMonsterIdentification'] = knowledge_identification_catalog()
     groups['mechanics']['overlandMovement'] = overland_movement_catalog()
     groups['mechanics']['illumination'] = illumination_catalog()
-    groups['progression']['vitalStatisticsByRaceId'] = vital_statistics_catalog(race_names)
+    groups['progression']['vitalStatisticsByRaceId'] = vital_statistics_catalog(
+        race_names, {record['id'] for record in classes})
     groups["mechanics"]["timing"]["usageIndex"] = usage_index(classes, races)
     companions = index(dict({key: value for key, value in creature.items() if key not in ('size', 'combatTrained')},
                             sizeId=creature['size'], naturalWeapons=creature_roster(creature.get('statBlockText', '')),

@@ -1739,10 +1739,11 @@ cone. `visibility` composes the viewer's darkvision reach as scene facts; what c
 or darkened target grants is the combat machines' ruling.
 
 **Vital statistics** ([`tools/vital_statistics.py`](tools/vital_statistics.py)): `starting_age_plan`
-reads Table: Random Starting Ages with the three transcribed class columns (a class on no column —
-the wizard — refuses rather than guess); `aging_effect` applies the cumulative step deltas (old age
-totals −3 physical/+2 mental, venerable −6/+3) with the canon's never-below-1 note; `maximum_age`
-takes the DM's secret roll; `height_and_weight` follows the canon's multiplication rule (extra
-weight = height roll × multiplier roll) and **the player overrides win**: pass
+reads Table: Random Starting Ages with the columns parsed from the table's own header (the owner
+plugged the Wizard into the third column, 2026-12-07); a class on no column — the NPC classes —
+refuses rather than guess; `aging_effect` applies the cumulative step deltas (old age totals −3
+physical/+2 mental, venerable −6/+3) with the canon's never-below-1 note; `maximum_age` takes the
+DM's secret roll; `height_and_weight` follows the canon's multiplication rule (extra weight = height
+roll × multiplier roll) and **the player overrides win**: pass
 `overrides=dict(heightInches=…, weightLb=…)` for the canon's choose-first posture, and with neither
 rolls nor overrides the call refuses — the engine never invents a body.

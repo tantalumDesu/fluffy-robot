@@ -49712,7 +49712,8 @@
         [
           "cleric",
           "druid",
-          "monk"
+          "monk",
+          "wizard"
         ]
       ],
       "source": {
