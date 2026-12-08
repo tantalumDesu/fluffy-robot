@@ -1448,6 +1448,17 @@ authority, and its receipts pass through verbatim with the operation and attempt
   a move action, and on a success the receipt names `performsOnNextAction` for the caller to thread
   to the animal's own initiative slot. The receipt's `ruling` block feeds `record_ruling`.
 
+- The conversation envelope (sweep area 2 — [`tools/conversations.py`](tools/conversations.py)):
+  `propose_conversation` composes one exchange's scene — the attitude-shift matrix cell when the
+  speaker names a desired attitude, the reputation modifiers when recognition is named; the sections
+  are independent, nothing rolls, nothing commits. `adjudicate_conversation` is the DM's door: the
+  caller's rolled check through `improve_attitude` (the matrix DC, one step up on success, failure
+  leaves the attitude as it is — the canon states no worsening rule and the machine invents none; a
+  rushed check carries the baked −10 with the caller supplying the penalized result), the DM's
+  mandatory reason recorded in the ruling log with the before/after attitudes, and the caller's
+  `npc_attitudes` mapping updated in place on success. The receipt carries the behavior text of the
+  resulting attitude.
+
   scene the DM describes\*_ — nothing rolls, nothing decides; every section reads the baked canon
   tables and names its source: `compose_scene(core, _, viewers, listeners,
   pairs)` returns illumination × darkvision per viewer (each viewer's own point, sources' distances measured from it), the composed Listen DC per sound (`listen_dc` — activity row + the table's +1 per 10 feet + at most one obstacle; Move Silently rows consume the creature's result with the re-derived modifiers), shared languages, and per pair the attitude-shift matrix cell (`attitude_shift`) and the reputation interaction (`reputation_interaction`
