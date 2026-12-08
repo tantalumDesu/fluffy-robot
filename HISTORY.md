@@ -2280,3 +2280,20 @@ tools/variant_kit.py carries the shared refuse/whole-number glue both machines u
 the reputation block (bonus, byIdentity) with reputation_deeds and reputation_columns inputs; and
 the two-stat ruling (reputation-bonus vs reputation-check) is written down at the emitters and in
 the integration guide. Suite 2479 OK. All --checks 0.
+
+## Intelligent items bind in play (2026-12-07)
+
+The last-mile slice the owner called for: a resolved generation receipt now attaches to an inventory
+instance. tools/intelligent_items.py gains bind_intelligence (permanence gate — potions, scrolls,
+wands, oils, dosed items, and charged items refuse, per the canon's own sentence; the score
+assignment must be a permutation of the capabilities row's rolled values; powers validate against
+the baked tables; ego computes from the bound data plus the instance's enhancement and
+special-ability bonuses; languages derive from the Intelligence bonus; telepathy and the
+read-languages/read-magic abilities derive from the capabilities row's footnotes), the
+bound_intelligence view, wielder_penalty (the misaligned pickup levels by ego band),
+resolve_personality_conflict (the Will save against the ego records who is dominant, with the
+demanded concessions and harsher measures and the rivalry facts; a standing conflict refuses until
+released), and release_personality_conflict (the day elapsed, or a critical situation). The campaign
+ledger gains the bind-intelligence operation (ruling-logged, day-stamped), registered in the
+operations facade. The sheet composes the penalty through the existing negative_levels input. Suite
+2488 OK. All --checks 0.

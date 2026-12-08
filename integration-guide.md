@@ -416,6 +416,12 @@ typed `hp` and `effective-level` modifiers **or** their summary fields, not both
 
 See [Permanent level loss](#permanent-level-loss) for exact grant projection and restoration.
 
+Intelligent items carry their own misalignment rule (canon: INTELLIGENT & ARTIFACTS.txt). A bound
+intelligence reports its own pickup penalty through `wielder_penalty` — one negative level for a
+misaligned wielder, two for ego 20–29, three at 30+, never actual level loss, unrestorable, and
+cumulative with any aligned-weapon penalties. Compose those levels into the same `negative_levels`
+sheet input while the item stays in hand.
+
 ## Class abilities, racial traits, and senses
 
 `derive_sheet` now applies deterministic class-ability numbers from the recorded class levels
@@ -1401,7 +1407,21 @@ authority, and its receipts pass through verbatim with the operation and attempt
   roll); a cursed item needs a rolled d% at or under the caster level — the 1%-per-caster-level
   chance, recorded failed or not. Analyze dweomer reveals unless the attended object saves: confirm
   with `save_failed=True` (failed, or unattended — unattended objects never save) or
-  `save_failed=False` (the save succeeded, nothing learned).
+  `save_failed=False` (the save succeeded, nothing learned).- Intelligent items bind DM-side: roll
+  the generation tables (`tools.intelligent_items.resolve_generation`), then
+  `bind_intelligence(core, ledger, instance_id, receipt=…, scores_by_ability=…, enhancement_bonus=…)`
+  assigns the rolled mental-ability scores onto Int/Wis/Cha (a permutation of the capabilities row,
+  never a guess), computes the ego from the bound data plus the item's enhancement and
+  special-ability bonuses, and records the ruling. Potions, scrolls, wands, oils, dosed items, and
+  charged items refuse — only permanent items can be intelligent. In play, `wielder_penalty` reports
+  the misaligned pickup levels, `resolve_personality_conflict` runs the Will save (DC = ego) and
+  records who is dominant with the demanded concessions and harsher measures, and
+  `release_personality_conflict` ends it (the day elapsed, or a critical situation).
+  `bound_intelligence` returns the profile — scores, communication, senses, languages (Common plus
+  one per point of Int bonus), powers, purpose, and the ego breakdown. Rivalry (items aware of each
+  other within 60 feet) and the ego-20-or-higher superiority rule surface in the conflict receipt
+  for caller adjudication.
+
 - `purchase_for(core, ledger, actor_id, quantities_by_item_id)` buys catalogue units through the
   ordinary purchase flow, funded from the buyer's purse in the shared custody ledger; each unit
   lands in the buyer's carried custody as its own instance (quantities count catalogue units), and

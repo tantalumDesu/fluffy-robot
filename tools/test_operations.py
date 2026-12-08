@@ -36,7 +36,7 @@ class RegistryDescriptionTest(TestCase):
                          {'single-use', 'scroll-inscription', 'spell-trigger',
                           'command-word', 'wondrous-dose',
                           'purchase', 'sale', 'xp-award', 'purse-adjustment',
-                          'grant-item', 'identify-item'})
+                          'grant-item', 'identify-item', 'bind-intelligence'})
 
     def test_item_use_families_declare_both_phases_where_they_exist(self):
         self.assertEqual(self.described['single-use']['phases'], ['plan', 'commit'])

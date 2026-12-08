@@ -24,6 +24,7 @@ from .game_time import (advance_time, campaign_clock_view, close_campaign_encoun
                         new_campaign_clock, open_campaign_encounter, campaign_next_turn)
 from .item_delayed import begin_delayed_use, complete_delayed_use, interrupt_delayed_use
 from .item_purchase import purchase_items
+from . import intelligent_items
 from .loot_visibility import player_inventory, reveal_loot, set_loot_appearance
 
 IDENTIFY_SPELLS = ('identify', 'analyze-dweomer')
@@ -497,6 +498,30 @@ def campaign_xp_totals(ledger):
         for actor_id, amount in entry['awards'].items():
             totals[actor_id] = totals.get(actor_id, 0) + amount
     return totals
+
+
+def bind_intelligence(core, ledger, instance_id, *, receipt, scores_by_ability,
+                      enhancement_bonus=0, special_ability_bonus=0, note=None):
+    """Bind a resolved intelligent-item generation to an instance, DM-side.
+
+    Wraps the inventory-level `intelligent_items.bind_intelligence` in a
+    deepcopy, stamps the campaign day on the ruling log, and returns the
+    bound profile receipt. The generation rolls stay DM-side; this records
+    that the DM decided this item is intelligent and carries its ego.
+    """
+    _require_ledger(ledger)
+    updated = deepcopy(ledger)
+    profile = intelligent_items.bind_intelligence(core, updated['inventory'], instance_id,
+                                                  receipt=receipt,
+                                                  scores_by_ability=scores_by_ability,
+                                                  enhancement_bonus=enhancement_bonus,
+                                                  special_ability_bonus=special_ability_bonus)
+    text = note or f'Bound intelligence (ego {profile["ego"]["total"]}) to {instance_id}'
+    updated['rulings'].append(_entry(updated, dict(
+        kind='bind-intelligence', instanceId=instance_id, egoTotal=profile['ego']['total'],
+        text=text)))
+    return updated, dict(instanceId=instance_id, egoTotal=profile['ego']['total'],
+                         profile=profile)
 
 
 def record_ruling(ledger, text, *, context=None):
