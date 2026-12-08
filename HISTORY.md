@@ -2322,3 +2322,15 @@ Wizard in its third column (Cleric, Druid, Monk, Wizard), and the bake parses th
 the table's own header rather than a hardcoded triple - future canon edits flow through. The wizard
 rolls 2d6 over adulthood (human minimum 17, elf 120); a class on no column (the NPC classes) still
 refuses rather than guess. Suite 2510 OK. All --checks 0.
+
+## The player layer opens (2026-12-07)
+
+Slice A of the owner-approved interaction pass: the mediation envelope. A party member proposes an
+action the engine can execute (the five item-use families through the facade's plan surface, or a
+purchase previewed against their own purse); proposals mutate nothing and rule nothing. The DM
+adjudicates — approval commits through the existing machinery (the encounter threads back
+caller-held), refusal changes nothing, and either way the reason lands in the ruling log. The
+player's own view stays deliberately thin (day, party, allowlisted inventory, XP) because builds
+live caller-side. The owner's standing direction - look for more areas where this level of
+interaction is appropriate to simulate - lands as a Deferred entry in pending-rules, with the
+candidates named and nothing building unprompted. Suite 2522 OK. All --checks 0.

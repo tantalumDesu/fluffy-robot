@@ -1407,8 +1407,18 @@ authority, and its receipts pass through verbatim with the operation and attempt
   roll); a cursed item needs a rolled d% at or under the caster level — the 1%-per-caster-level
   chance, recorded failed or not. Analyze dweomer reveals unless the attended object saves: confirm
   with `save_failed=True` (failed, or unattended — unattended objects never save) or
-  `save_failed=False` (the save succeeded, nothing learned).- Intelligent items bind DM-side: roll
-  the generation tables (`tools.intelligent_items.resolve_generation`), then
+  `save_failed=False` (the save succeeded, nothing learned).- The player layer runs through
+  [`tools/player_layer.py`](tools/player_layer.py): a party member **proposes**
+  (`propose_player_action` — item activations through the facade's plan surface, or a purchase
+  previewed against their own purse; no mutation, no ruling) and the DM **adjudicates**
+  (`adjudicate_player_action` — approval commits through the existing machinery, refusal changes
+  nothing; either way the reason lands in the ruling log). Proposable actions are the item-use
+  families and purchases (`describe_player_actions` lists them); a proposal is always the player's
+  own action — the actor is the proposer. The returned encounter threads back caller-held, as
+  everywhere else. Character facts never cross the seam: the player view stays day, party, their own
+  allowlisted inventory, and their own XP, because builds live caller-side.
+- Intelligent items bind DM-side: roll the generation tables
+  (`tools.intelligent_items.resolve_generation`), then
   `bind_intelligence(core, ledger, instance_id, receipt=…, scores_by_ability=…, enhancement_bonus=…)`
   assigns the rolled mental-ability scores onto Int/Wis/Cha (a permutation of the capabilities row,
   never a guess), computes the ego from the bound data plus the item's enhancement and
