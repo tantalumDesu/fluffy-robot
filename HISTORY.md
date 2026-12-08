@@ -2374,3 +2374,17 @@ checks. The bake correction of the slice: the listen table is carried bake data 
 generation lost the Move Silently modifiers - "Move Silently check result -4" and "-20" were baked
 as 0; correct_listen_dcs re-derives each row's modifier from the canon's own raw text and the bake
 re-ran idempotent. Suite 2561 OK. All --checks 0.
+
+## The sweep begins: animals take commands mid-fight (2026-12-08)
+
+The owner called the standing sweep ("sweep away"): find more areas where the mediation envelope's
+level of interaction is appropriate to simulate, and land each as its own slice. The audit probed
+the named candidates and found commit machinery already behind all of them; area 1 lands here - the
+in-encounter Handle Animal envelope. command_animal composes the canon's own handle-or-push
+structure: a known trick is a handle (DC 10, a move action), an unknown but DM-confirmed-capable
+trick is a push (DC 25, a full-round action), wounded raises either DC by 2 on the caller's
+confirmation, a druid's or ranger's animal companion handles free and pushes as a move action, and
+success means the animal performs the task or trick on its next action - the receipt names it and
+the caller threads it, as everywhere else. The receipt's ruling block feeds record_ruling. The
+push's capability confirmation is the DM's mediation, needs-review until confirmed. Conversations
+and downtime requests queue as their own slices. Suite 2574 OK. All --checks 0.
