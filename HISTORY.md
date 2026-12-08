@@ -2399,5 +2399,5 @@ through improve_attitude (the matrix DC, one step up on success, failure leaves 
 is - the canon states no worsening rule and the machine invents none; a rushed check carries the
 baked -10 with the caller supplying the penalized result), the DM's mandatory reason recorded in the
 ruling log with the before/after attitudes, and the caller's npc_attitudes mapping updated in place
-on success. The receipt carries the resulting attitude's behavior text. Suite 2581 OK. All
+on success. The receipt carries the resulting attitude's behavior text. Suite 2574 OK. All
 --checks 0.
