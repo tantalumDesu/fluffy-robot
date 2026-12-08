@@ -132,6 +132,18 @@ conversation envelope, landed; area 3, the downtime envelope, landed. The standi
 wherever an actor can mechanically act and a DM can mediate, the envelope is the pattern — future
 candidates wait for the owner's call.
 
+**Deferred (2026-12-08, the owner's decision): the encounter generator/manager waits for canon the
+owner will supply.** The audit found the machinery mostly present — ~250 in-corpus creature records
+(companions, summons, undead, outsiders, animals, fey, vermin) with structured ability scores, hit
+dice, and natural weapons; CREATURE ADVANCEMENT baked (BAB by type, saves, skills, feat cadence);
+companion_sheet's stat-block projection; and the encounter layer actor-agnostic. What is missing is
+canon, not engineering: no Monster Manual stat blocks in the 110 sources, no Encounter Levels /
+Experience Point Awards tables (DMG material), and CR is unstructured even on in-corpus creatures.
+The owner chose to drop in a bestiary source (and ideally the encounter/XP tables). When the files
+arrive: intake first (drop .txt in the repo root — the bake globs it automatically — then bake
+parsers and audits), then the generator (pick by CR) and manager (sheet projection, advancement,
+encounter wiring). The parked encounter-difficulty/XP item unblocks with those tables.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,
