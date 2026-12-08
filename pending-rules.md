@@ -109,6 +109,16 @@ ruled. And a **combat engine** — the corpus's combat chapters are typed and th
 combat resolution; building one is a design decision the owner has noted for consideration, not a
 transcription. Both stay fail-closed: nothing is inferred from adjacent rules.
 
+**Deferred (2026-12-07, the owner's standing direction): the interaction-simulation sweep.** The
+player layer's mediation envelope (propose → DM adjudicates → the existing machinery commits, every
+decision ruling-logged) is the pattern the owner wants propagated: wherever an actor can
+mechanically act and a DM can mediate, look for more areas where this level of interaction is
+appropriate to simulate. Candidates to evaluate as their canon or design settles: in-encounter
+Handle Animal (the move-action and push checks, the six-second limit), NPC conversations with
+attitude and reputation modifiers composed into the check, downtime requests (training, crafting,
+research), and the scene-kit composition. Nothing builds unprompted; each area lands as its own
+slice when the owner calls it.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,
