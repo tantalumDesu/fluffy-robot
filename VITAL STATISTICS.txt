@@ -8,7 +8,7 @@ Alternatively, refer to Table: Random Starting Ages and roll dice to determine h
 
 Table: Random Starting Ages
 
-Race	Adulthood		Barbarian, Rogue, Sorcerer	Bard, Fighter, Paladin, Ranger	Cleric, Druid, Monk
+Race	Adulthood		Barbarian, Rogue, Sorcerer	Bard, Fighter, Paladin, Ranger	Cleric, Druid, Monk, Wizard
 Human	15 years	+1d4	+1d6	+2d6
 Dwarf	40 years	+3d6	+5d6	+7d6
 Elf	110 years	+4d6	+6d6	+10d6

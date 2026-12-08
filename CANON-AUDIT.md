@@ -4984,3 +4984,14 @@ BARD/CLERIC/BLACKGUARD/SKILLS). The intake resolves TRAITS.txt's forward referen
 machine's 'reputation' campaign-variant token. Paste sanitisation: the stray "pict" artifact after
 the title removed per the owner's TRAITS.txt ruling (flagged for reversal); ASCII punctuation
 normalization and "Special: You" spacing per the corpus conventions. Suite 2445 OK. All --checks 0.
+
+## The wizard joins VITAL STATISTICS' age table (2026-12-07)
+
+The owner's revision (their right, their call): the transcribed Table: Random Starting Ages carries
+the Wizard in its third column - "Cleric, Druid, Monk, Wizard" - closing the gap the DM-gaps pass
+flagged (the machine had refused wizard characters rather than guess a column). The earlier intake's
+missing wizard was a transcription slip now corrected at the source; the paste's superscript
+footnote markers on the aging columns (Middle Age1, Old2, Venerable3) render layout, not content,
+and the file keeps its plain step lines. The bake now parses the class columns from the table's own
+header row, validates them against the corpus's class ids, and the wizard rolls 2d6 over adulthood.
+Suite 2510 OK. All --checks 0.

@@ -183,13 +183,21 @@ class IlluminationTest(unittest.TestCase):
 
 class VitalStatisticsTest(unittest.TestCase):
     def test_starting_ages_read_the_transcribed_columns(self):
-        wizardless = starting_age_plan(CORE, race_id='human', class_id='sorcerer')
-        self.assertEqual((wizardless['adulthoodYears'], wizardless['dice']), (15, '1d4'))
+        sorcerer = starting_age_plan(CORE, race_id='human', class_id='sorcerer')
+        self.assertEqual((sorcerer['adulthoodYears'], sorcerer['dice']), (15, '1d4'))
         fighter = starting_age_plan(CORE, race_id='dwarf', class_id='fighter')
         self.assertEqual((fighter['adulthoodYears'], fighter['dice']), (40, '5d6'))
         self.assertEqual(fighter['minimumStartingAge'], 45)  # adulthood + the dice count
+        # The owner plugged the wizard into the third column (2026-12-07);
+        # the bake parses the columns from the table's own header.
+        wizard = starting_age_plan(CORE, race_id='human', class_id='wizard')
+        self.assertEqual((wizard['columnIndex'], wizard['dice']), (2, '2d6'))
+        self.assertEqual(wizard['minimumStartingAge'], 17)
+        self.assertIn('wizard', wizard['columnClasses'])
+        elf_wizard = starting_age_plan(CORE, race_id='elf', class_id='wizard')
+        self.assertEqual(elf_wizard['dice'], '10d6')
         with self.assertRaises(ValueError):
-            starting_age_plan(CORE, race_id='human', class_id='wizard')
+            starting_age_plan(CORE, race_id='human', class_id='commoner')  # no column for NPC classes
         with self.assertRaises(ValueError):
             starting_age_plan(CORE, race_id='warforged', class_id='fighter')
 

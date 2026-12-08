@@ -2314,3 +2314,11 @@ darkvision-composed), and tools/vital_statistics.py (cumulative aging totals, th
 maximum age, and heights and weights where the player overrides win and the engine never invents a
 body). The owner's two development notes - overland encounters and a combat engine - land as
 deferred entries in pending-rules. Suite 2510 OK. All --checks 0.
+
+## The wizard joins the starting-age table (2026-12-07)
+
+The owner plugged the gap themselves: the transcribed Table: Random Starting Ages now carries the
+Wizard in its third column (Cleric, Druid, Monk, Wizard), and the bake parses the class columns from
+the table's own header rather than a hardcoded triple - future canon edits flow through. The wizard
+rolls 2d6 over adulthood (human minimum 17, elf 120); a class on no column (the NPC classes) still
+refuses rather than guess. Suite 2510 OK. All --checks 0.
