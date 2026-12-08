@@ -3,7 +3,10 @@
 Membership is the encounter's own initiative roster, fixed when the
 encounter opens — the owner's 2026-12-07 ruling: no additions mid-encounter,
 followers and hirelings included ("I would not allow adding
-followers/hirelings during a combat encounter anyway"). Using an item whose
+followers/hirelings during a combat encounter anyway"). Exits are the
+owner-approved 2026-12-08 exception: an actor who flees, submits, dies, or
+falls unconscious leaves the roster (tools/encounter_exits.py), and this
+gate reads who remains. Using an item whose
 root carrier is outside the roster fails closed with
 `carrier-not-in-the-encounter`; the caller's `remote_custody_confirmed` is
 the only exception. The acting actor's own absence is
@@ -16,7 +19,8 @@ from .item_custody import _root
 
 
 def membership_roster(encounter):
-    """The encounter's actor roster — the membership, immutable per encounter."""
+    """The encounter's actor roster — the membership, fixed at opening;
+    exits (the owner-approved exception) remove actors and this reads who remains."""
     order = encounter.get('order') if isinstance(encounter, dict) else None
     if not isinstance(order, list) or not order:
         raise ValueError('The encounter has no initiative roster')
