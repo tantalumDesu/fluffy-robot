@@ -111,9 +111,13 @@ emitted: `reputation-bonus` (what the feats modify, what recognition scales from
       `dominance_consequences`, `misaligned_wielder_levels`, `alignment_corresponds`), while
       `tools/artifact_machines.py` owns the fifteen artifact profiles' machines (the deck's
       announced-draw economy, Staff of the Magi, Hammer of Thunderbolts, Book of Infinite Spells,
-      the talismans, the Orbs, the shadowstaff). The one deliberately open last-mile piece:
-      generated intelligence does not yet attach to inventory instances in play — generation stays a
-      DM-side receipt, consistent with the creator-ruled-out posture.
+      the talismans, the Orbs, the shadowstaff). **Resolved (2026-12-07, the owner's call to fully
+      implement):** the last mile lands — `bind_intelligence` attaches a resolved generation receipt
+      to an inventory instance (permanence-gated, score-assignment-validated, ego computed from the
+      bound data), the campaign ledger gains the bind-intelligence operation, and the in-play
+      conflict runs against a real possessor (`resolve_personality_conflict` /
+      `release_personality_conflict`) with the misaligned wielder's penalty composable into the
+      sheet's negative_levels input.
 - [x] ~~Transcribe and add the general cursed item rules and tables.~~ **Ruled out of scope
       (2026-12-07, the owner): cursed and artifact items are explicitly not created.** Cursed items
       never enter a campaign through creation — they **randomly substitute a normal magical item

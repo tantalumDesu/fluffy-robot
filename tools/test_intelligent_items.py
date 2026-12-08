@@ -1,9 +1,14 @@
-"""Intelligent item tables, ego, misalignment, dominance, and generation."""
+"""Intelligent item tables, ego, misalignment, dominance, generation, and the
+in-play binding."""
 import unittest
+from copy import deepcopy
 
 from tools.core_cache import load_core
-from tools.intelligent_items import (alignment_corresponds, dominance_check, ego_score,
-                                     misaligned_wielder_levels, resolve_generation)
+from tools.intelligent_items import (alignment_corresponds, bind_intelligence, bound_intelligence,
+                                     dominance_check, ego_score, misaligned_wielder_levels,
+                                     release_personality_conflict, resolve_generation,
+                                     resolve_personality_conflict, wielder_penalty)
+from tools.item_custody import add_item, new_inventory
 
 CORE = load_core()
 RULES = CORE['inventory']['intelligentItemRules']
@@ -171,6 +176,149 @@ class GenerationTest(unittest.TestCase):
                                      purpose_roll=97)
         self.assertTrue(receipt['purpose']['chooseOne'])
         self.assertEqual(receipt['purpose']['purpose'], 'Choose one')
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+class BindingTest(unittest.TestCase):
+    """Generation receipts bind to instances and run the conflict in play."""
+
+    def setUp(self):
+        from tools.campaign_ledger import grant_item, new_campaign_ledger
+        from tools.item_custody import add_item
+        self.inventory = new_inventory()
+        state, key = add_item(CORE, self.inventory, 'weapon:longsword', dict(kind='carrier', actorId='hero'),
+                              owner_id='hero')
+        self.inventory = state
+        self.instance_id = key
+        self.receipt = resolve_generation(CORE, alignment_roll=40, capabilities_roll=98,
+                                          lesser_rolls=[7, 14, 21], greater_rolls=[5],
+                                          purpose_roll=62, dedicated_roll=70)
+        # The capabilities row rolled [17, 17, 10]; the caller assigns them.
+        self.scores = {'int': 17, 'wis': 17, 'cha': 10}
+
+    def test_bind_computes_ego_from_bound_data(self):
+        profile = bind_intelligence(CORE, self.inventory, self.instance_id, receipt=self.receipt,
+                                    scores_by_ability=self.scores, enhancement_bonus=2,
+                                    special_ability_bonus=3)
+        # +2 enhancement, +3 special abilities, 3 lesser (3), 1 greater (2),
+        # special purpose (4), telepathy (1), read languages (1, footnote 3),
+        # Int 17 (+3), Wis 17 (+3).
+        points = sum(entry['points'] for entry in profile['ego']['breakdown'])
+        self.assertEqual(points, 2 + 3 + 3 + 2 + 4 + 1 + 1 + 3 + 3)
+        self.assertEqual(profile['ego']['total'], 22)
+        self.assertTrue(profile['telepathy'])
+        self.assertTrue(profile['readLanguages'])  # the d98 row carries footnote 3
+
+    def test_the_languages_rule_computes_from_the_intelligence_bonus(self):
+        profile = bind_intelligence(CORE, self.inventory, self.instance_id,
+                                    receipt=self.receipt, scores_by_ability=self.scores)
+        self.assertEqual(profile['languagesCount'], 4)  # Common + three points of Int 17
+
+    def test_the_score_assignment_must_be_the_rolled_values(self):
+        with self.assertRaises(ValueError):
+            bind_intelligence(CORE, self.inventory, self.instance_id, receipt=self.receipt,
+                              scores_by_ability={'int': 18, 'wis': 17, 'cha': 10})
+        swapped = bind_intelligence(CORE, self.inventory, self.instance_id,
+                                    receipt=self.receipt,
+                                    scores_by_ability={'wis': 17, 'int': 17, 'cha': 10})
+        self.assertEqual(swapped['scoresByAbility'], self.scores)
+
+    def test_double_binding_and_unknown_powers_refuse(self):
+        bind_intelligence(CORE, self.inventory, self.instance_id, receipt=self.receipt,
+                          scores_by_ability=self.scores)
+        with self.assertRaises(ValueError):
+            bind_intelligence(CORE, self.inventory, self.instance_id, receipt=self.receipt,
+                              scores_by_ability=self.scores)
+        forged = dict(self.receipt, lesserPowers=[dict(self.receipt['lesserPowers'][0], power='Grants wishes')])
+        other = 'this-instance-does-not-exist'
+        state, key = add_item(CORE, self.inventory, 'weapon:dagger', dict(kind='carrier', actorId='hero'),
+                              owner_id='hero', instance_id=other)
+        self.inventory = state
+        with self.assertRaises(ValueError):
+            bind_intelligence(CORE, self.inventory, other, receipt=forged,
+                              scores_by_ability=self.scores)
+
+    def test_charged_and_consumable_items_refuse(self):
+        from tools.campaign_ledger import new_campaign_ledger
+        from tools.item_custody import add_item
+        for item_id in ('magic:wand-light', 'magic:wondrous:elixir-of-love'):
+            state, key = add_item(CORE, self.inventory, item_id, dict(kind='carrier', actorId='hero'),
+                                  owner_id='hero')
+            with self.assertRaises(ValueError):
+                bind_intelligence(CORE, state, key, receipt=self.receipt,
+                                  scores_by_ability=self.scores)
+
+    def test_the_misaligned_wielder_penalty_uses_the_bound_ego(self):
+        bind_intelligence(CORE, self.inventory, self.instance_id, receipt=self.receipt,
+                          scores_by_ability=self.scores, enhancement_bonus=2,
+                          special_ability_bonus=3)
+        penalty = wielder_penalty(CORE, self.inventory, self.instance_id,
+                                  character_alignment='Chaotic evil')
+        self.assertEqual(penalty['negativeLevels'], 2)  # ego 22 in the 20-29 band, LG item, CE wielder
+        self.assertEqual(wielder_penalty(CORE, self.inventory, self.instance_id,
+                                         character_alignment='Lawful good')['negativeLevels'], 0)
+
+    def test_the_personality_conflict_runs_and_stands_until_released(self):
+        bind_intelligence(CORE, self.inventory, self.instance_id, receipt=self.receipt,
+                          scores_by_ability=self.scores, enhancement_bonus=2,
+                          special_ability_bonus=3)
+        failed = resolve_personality_conflict(CORE, self.inventory, self.instance_id,
+                                              holder_id='hero', will_save_total=5, day_id=3)
+        self.assertTrue(failed['itemDominant'])
+        self.assertIn('demandsIfItemDominant', failed['receipt'])
+        with self.assertRaises(ValueError):
+            resolve_personality_conflict(CORE, self.inventory, self.instance_id,
+                                         holder_id='hero', will_save_total=25)
+        with self.assertRaises(ValueError):
+            # a standing conflict blocks re-resolution for anyone, until the
+            # DM releases it (the day elapsed, or a critical situation came)
+            resolve_personality_conflict(CORE, self.inventory, self.instance_id,
+                                         holder_id='ally', will_save_total=30)
+        release_personality_conflict(CORE, self.inventory, self.instance_id,
+                                     reason='the day elapsed')
+        won = resolve_personality_conflict(CORE, self.inventory, self.instance_id,
+                                           holder_id='ally', will_save_total=30)
+        self.assertFalse(won['itemDominant'])
+        released = release_personality_conflict(CORE, self.inventory, self.instance_id,
+                                                reason='a critical situation came')
+        self.assertFalse(released['standing'])
+        with self.assertRaises(ValueError):
+            release_personality_conflict(CORE, self.inventory, self.instance_id,
+                                         reason='twice')
+
+    def test_the_ledger_operation_binds_and_records_the_ruling(self):
+        from tools.campaign_ledger import grant_item, new_campaign_ledger
+        from tools.campaign_save import load_campaign, save_campaign
+        from tools.operations import perform_ledger_operation
+        ledger = new_campaign_ledger(day_id=3)
+        ledger['party'].append('hero')
+        granted, key = grant_item(CORE, ledger, 'weapon:longsword', dict(kind='carrier', actorId='hero'),
+                                  owner_id='hero')
+        (updated, handler_receipt), facade_receipt = perform_ledger_operation(
+            CORE, granted, 'bind-intelligence', arguments=dict(
+                instance_id=key, receipt=self.receipt, scores_by_ability=self.scores,
+                enhancement_bonus=1))
+        self.assertEqual(facade_receipt['status'], 'applied')
+        self.assertEqual(handler_receipt['egoTotal'], 18)  # +1 enhancement, 3 lesser, 1 greater (2),
+        # special purpose 4, telepathy 1, read languages 1, Int +3, Wis +3 — no ability-bonus gear
+        ruling = updated['rulings'][-1]
+        self.assertEqual(ruling['kind'], 'bind-intelligence')
+        self.assertEqual(ruling['dayId'], 3)
+        # The bound state persists through a save/load round trip.
+        restored, _encounters = load_campaign(save_campaign(updated))
+        self.assertEqual(restored['inventory']['itemsByInstanceId'][key]['state']['intelligence']['ego']['total'],
+                         18)
+
+    def test_an_unbound_instance_refuses_the_in_play_machines(self):
+        with self.assertRaises(ValueError):
+            wielder_penalty(CORE, self.inventory, self.instance_id, character_alignment='Lawful good')
+        with self.assertRaises(ValueError):
+            resolve_personality_conflict(CORE, self.inventory, self.instance_id,
+                                         holder_id='hero', will_save_total=10)
+        self.assertIsNone(bound_intelligence(CORE, self.inventory, self.instance_id))
 
 
 if __name__ == '__main__':

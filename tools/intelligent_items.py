@@ -8,6 +8,7 @@ against the tables, and carries the misalignment and dominance facts the
 prose states. Canon: INTELLIGENT & ARTIFACTS.txt.
 """
 import re
+from copy import deepcopy
 
 FILE = 'INTELLIGENT & ARTIFACTS.txt'
 
@@ -497,3 +498,163 @@ def resolve_generation(core, *, alignment_roll=None, capabilities_roll=None,
             ratherThanAGreaterPowerIfAppropriate=True,
             source=dedicated['source'])
     return receipt
+
+
+# --- intelligence in play ---
+
+# The canon's permanence gate: only permanent items can be intelligent —
+# "potions, scrolls, and wands, among other items, are never intelligent",
+# and charged items are excluded by the same sentence. The catalogue's
+# families and the charged base ids are the corpus signals.
+_NON_PERMANENT_FAMILIES = ('potion', 'scroll', 'wand', 'oil')
+_CHARGED_ID_PREFIXES = ('magic:wand-', 'magic:staff-')
+_ABILITY_IDS = ('cha', 'int', 'wis')
+
+
+def _instance(inventory, instance_id):
+    item = inventory['itemsByInstanceId'].get(instance_id)
+    if item is None:
+        raise ValueError(f'No such item instance: {instance_id}')
+    return item
+
+
+def _ability_bonus(score):
+    return (score - 10) // 2
+
+
+def bind_intelligence(core, inventory, instance_id, *, receipt, scores_by_ability,
+                      enhancement_bonus=0, special_ability_bonus=0):
+    """Bind a resolved generation receipt to an inventory instance, in place.
+
+    The receipt comes from `resolve_generation`; the caller assigns the
+    rolled mental-ability values onto the item's Intelligence, Wisdom, and
+    Charisma (a permutation of the capabilities row's scores, never a guess),
+    and supplies the item's enhancement and special-ability bonuses — the
+    two ego inputs that live in the instance's magic state, not the tables.
+    Everything else derives source-true: the power counts from the receipt,
+    the special purpose from its presence, telepathy from the communication
+    modes, and the read-languages (footnote 3 or 5) and read-magic (footnote
+    5) abilities from the capabilities row's footnotes. Ego scores at bind
+    time; a double binding refuses.
+    """
+    item = _instance(inventory, instance_id)
+    core_item = core['inventory']['itemsById'].get(item['itemId'])
+    if core_item is None:
+        raise ValueError(f'Unknown catalogue item: {item["itemId"]}')
+    charged = isinstance(core_item.get('itemUse'), dict) and 'initialCharges' in core_item['itemUse']
+    consumable = 'timedDose' in core_item
+    if (core_item.get('family') in _NON_PERMANENT_FAMILIES
+            or item['itemId'].startswith(_CHARGED_ID_PREFIXES) or charged or consumable):
+        raise ValueError('Only permanent magic items can be intelligent — '
+                         'potions, scrolls, wands, oils, dosed items, and charged items never are')
+    state = item.setdefault('state', {})
+    if state.get('intelligence'):
+        raise ValueError('This instance already carries a bound intelligence')
+    if not isinstance(receipt, dict) or 'capabilities' not in receipt or 'alignment' not in receipt:
+        raise ValueError('Bind the receipt resolve_generation returned')
+    rules = _rules(core)
+    caps = receipt['capabilities']
+    rolled = list(caps.get('scores') or [])
+    assignment = dict(scores_by_ability)
+    if sorted(assignment) != list(_ABILITY_IDS) or sorted(assignment.values()) != sorted(rolled):
+        raise ValueError('Assign the rolled scores onto Int, Wis, and Cha — '
+                         f'the capabilities row rolled {rolled}')
+    lesser = list(receipt.get('lesserPowers') or [])
+    greater = list(receipt.get('greaterPowers') or [])
+    for kind, entries, rows in (('lesser', lesser, rules['lesserPowers']['rows']),
+                                ('greater', greater, rules['greaterPowers']['rows'])):
+        for entry in entries:
+            if not any(row['power'] == entry['power'] for row in rows):
+                raise ValueError(f'Unknown {kind} power: {entry["power"]}')
+    communication = list(caps.get('communication') or [])
+    footnotes = list(caps.get('communicationFootnotes') or [])
+    telepathy = any(mode.casefold() == 'telepathy' for mode in communication)
+    read_languages = 3 in footnotes or 5 in footnotes
+    read_magic = 5 in footnotes
+    ego = ego_score(core, enhancement_bonus=enhancement_bonus,
+                    special_ability_bonus=special_ability_bonus,
+                    lesser_powers=len(lesser), greater_powers=len(greater),
+                    special_purpose='purpose' in receipt, telepathy=telepathy,
+                    read_languages=read_languages, read_magic=read_magic,
+                    intelligence_bonus=max(0, _ability_bonus(assignment['int'])),
+                    wisdom_bonus=max(0, _ability_bonus(assignment['wis'])),
+                    charisma_bonus=max(0, _ability_bonus(assignment['cha'])))
+    purpose = receipt.get('purpose') or {}
+    dedicated = receipt.get('dedicatedPower') or {}
+    profile = dict(
+        alignment=dict(alignment=receipt['alignment']['alignment'],
+                       code=receipt['alignment']['code'], starred=receipt['alignment']['starred']),
+        scoresByAbility=dict(assignment), rolledScores=rolled,
+        communication=communication, communicationVerbatim=caps.get('communicationVerbatim'),
+        senses=caps.get('senses'),
+        # LANGUAGES SPOKEN BY ITEM: Common plus one additional language per
+        # point of Intelligence bonus (a negative bonus leaves just Common).
+        languagesCount=max(1, 1 + _ability_bonus(assignment['int'])),
+        telepathy=telepathy, readLanguages=read_languages, readMagic=read_magic,
+        lesserPowers=[entry['power'] for entry in lesser],
+        greaterPowers=[entry['power'] for entry in greater],
+        specialPurpose=purpose.get('purpose'),
+        dedicatedPower=dedicated.get('power'),
+        ego=dict(total=ego['total'], breakdown=ego['breakdown']),
+        source=rules['source'])
+    state['intelligence'] = profile
+    return deepcopy(profile)
+
+
+def bound_intelligence(core, inventory, instance_id):
+    """The bound profile, or None when the instance is not intelligent."""
+    item = _instance(inventory, instance_id)
+    bound = item.get('state', {}).get('intelligence')
+    return deepcopy(bound) if bound else None
+
+
+def wielder_penalty(core, inventory, instance_id, *, character_alignment):
+    """The pickup/wield penalty against a bound item's alignment and ego."""
+    bound = bound_intelligence(core, inventory, instance_id)
+    if bound is None:
+        raise ValueError('This instance carries no bound intelligence')
+    return misaligned_wielder_levels(core, item_alignment=bound['alignment']['alignment'],
+                                     character_alignment=character_alignment,
+                                     ego=bound['ego']['total'])
+
+
+def resolve_personality_conflict(core, inventory, instance_id, *, holder_id,
+                                 will_save_total, day_id=None):
+    """Run the personality conflict for a possessor and record it on the state.
+
+    The possessor makes a Will save (DC = the item's ego); success leaves the
+    possessor dominant, failure the item, lasting one day or until a critical
+    situation. The receipt carries the demanded concessions and harsher
+    measures a dominant item imposes and the rivalry facts. A standing
+    conflict refuses until released.
+    """
+    bound = bound_intelligence(core, inventory, instance_id)
+    if bound is None:
+        raise ValueError('This instance carries no bound intelligence')
+    if not isinstance(holder_id, str) or not holder_id.strip():
+        raise ValueError('Name the possessor the item conflicts with')
+    state = inventory['itemsByInstanceId'][instance_id].setdefault('state', {})
+    standing = state.get('personality')
+    if standing and standing.get('standing'):
+        raise ValueError('A personality conflict already stands — release it first '
+                         '(one day elapsed, or a critical situation)')
+    receipt = dominance_consequences(core, item_ego=bound['ego']['total'],
+                                     will_save_total=will_save_total)
+    record = dict(holderId=holder_id, standing=True, dayId=day_id,
+                  itemEgo=bound['ego']['total'], willSaveTotal=will_save_total,
+                  itemDominant=receipt['itemDominant'])
+    state['personality'] = record
+    return dict(record, receipt=receipt)
+
+
+def release_personality_conflict(core, inventory, instance_id, *, reason):
+    """End a standing conflict: the day elapsed, or a critical situation came."""
+    state = _instance(inventory, instance_id).setdefault('state', {})
+    standing = state.get('personality')
+    if not standing or not standing.get('standing'):
+        raise ValueError('No personality conflict stands for this instance')
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError('Record why the conflict ends')
+    standing['standing'] = False
+    standing['releasedReason'] = reason.strip()
+    return deepcopy(standing)

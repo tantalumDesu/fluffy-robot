@@ -26,8 +26,8 @@ the caller's behalf or swallows a refusal. What the facade does add:
 from copy import deepcopy
 import inspect
 
-from .campaign_ledger import (adjust_purses, award_xp, grant_item, identify_item,
-                              purchase_for, sell_to)
+from .campaign_ledger import (adjust_purses, award_xp, bind_intelligence, grant_item,
+                              identify_item, purchase_for, sell_to)
 from .item_command_word import command_word_plan, speak_command_word
 from .magic_item_use import (preview_trigger, single_use_plan, use_single, use_trigger,
                              use_wondrous_dose)
@@ -81,6 +81,7 @@ LEDGER_OPERATIONS = {
     'purse-adjustment': _LedgerOperation(adjust_purses),
     'grant-item': _LedgerOperation(grant_item, unpacks_instance=True),
     'identify-item': _LedgerOperation(identify_item),
+    'bind-intelligence': _LedgerOperation(bind_intelligence),
 }
 
 
