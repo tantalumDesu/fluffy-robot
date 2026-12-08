@@ -42,7 +42,7 @@ CURATED = {
     'class-feature': '''extra-turning improved-turning natural-spell great-smiting improved-elemental-wild-shape
         improved-favored-enemy improved-sneak-attack improved-stunning-fist lasting-inspiration planar-turning
         terrifying-rage familiar-spell'''.split(),
-    'social': '''leadership negotiator persuasive'''.split(),
+    'social': '''leadership negotiator persuasive low-profile renown'''.split(),
 }
 
 

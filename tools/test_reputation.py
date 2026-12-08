@@ -3,6 +3,8 @@ caller-rolled check composition, and the recognizer-scoped skill effects."""
 import unittest
 
 from tools.core_cache import load_core
+from tools.derived_stats import derive_sheet
+from tools.level_history import replay_level_history
 from tools.reputation import (reputation_plan, recognition_skill_adjustments,
                               reputation_check, selected_reputation)
 from tools.sheet_effects import modifier_total
@@ -154,6 +156,71 @@ class RecognitionTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             recognition_skill_adjustments(CORE, reputation_bonus=2, recognizer_int='five',
                                           opinion='positive')
+
+
+class MainPipeTest(unittest.TestCase):
+    def test_the_reputation_feats_are_standard_variant_gated_records(self):
+        by_id = CORE['feats']['byId']
+        for feat_id, amount in (('low-profile', -3), ('renown', 3)):
+            record = by_id[feat_id]
+            self.assertEqual(record['variantId'], 'reputation')
+            self.assertEqual(record['benefitAmount'], amount)
+            self.assertEqual(record['source']['file'], 'REPUTATION.txt')
+            self.assertIn('Benefit: ', record['text'])
+            self.assertIn('Special: ', record['text'])
+
+    def test_the_rows_agree_with_the_canon_parsed_amounts(self):
+        rows = CORE['effects']['featEffectsByFeatId']
+        self.assertEqual(modifier_total('reputation-bonus',
+                                        [(row, {}) for row in rows['low-profile']]), -3)
+        self.assertEqual(modifier_total('reputation-bonus',
+                                        [(row, {}) for row in rows['renown']]), 3)
+
+    def test_the_plan_totals_the_feats_through_the_baked_rows(self):
+        self.assertEqual(plan(feat_ids=['renown', 'dodge'])['featIds'], ['renown'])
+        self.assertEqual(plan(feat_ids=['renown', 'dodge'])['bonus'], 6)
+
+
+class SheetReputationTest(unittest.TestCase):
+    def sheet(self, **options):
+        history = replay_level_history(CORE, ['bard'])
+        scores = {'str': 10, 'dex': 10, 'con': 10, 'int': 10, 'wis': 10, 'cha': 10}
+        return derive_sheet(CORE, history, 'human', scores, **options)
+
+    def test_off_the_variant_the_sheet_carries_no_reputation_surface(self):
+        self.assertIsNone(self.sheet()['reputation'])
+
+    def test_on_the_variant_the_sheet_reports_the_bonus_per_identity(self):
+        sheet = self.sheet(campaign_variants=['reputation'])
+        self.assertEqual(sheet['reputation'], {'bonus': 1, 'byIdentity': {'true identity': 1}})
+
+    def test_owned_reputation_feats_and_deeds_ride_the_block(self):
+        sheet = self.sheet(campaign_variants=['reputation'], feat_ids=['renown'],
+                           reputation_deeds=2)
+        self.assertEqual(sheet['reputation']['bonus'], 6)
+        self.assertEqual(sheet['reputation']['byIdentity'], {'true identity': 6})
+
+    def test_an_unknown_sheet_feat_id_fails_closed(self):
+        with self.assertRaises(ValueError):
+            self.sheet(feat_ids=['low-profil'])
+
+    def test_a_variant_gated_feat_requires_its_variant(self):
+        with self.assertRaises(ValueError):
+            self.sheet(feat_ids=['renown'])
+        self.sheet(feat_ids=['renown'], campaign_variants=['reputation'])
+
+    def test_unknown_variant_tokens_fail_closed(self):
+        with self.assertRaises(ValueError):
+            self.sheet(campaign_variants=['reputaion'])
+
+    def test_an_off_table_class_refuses_until_a_column_is_assigned(self):
+        history = replay_level_history(CORE, ['assassin'])
+        scores = {'str': 10, 'dex': 10, 'con': 10, 'int': 10, 'wis': 10, 'cha': 10}
+        with self.assertRaises(ValueError):
+            derive_sheet(CORE, history, 'human', scores, campaign_variants=['reputation'])
+        sheet = derive_sheet(CORE, history, 'human', scores, campaign_variants=['reputation'],
+                             reputation_columns={'assassin': 'B'})
+        self.assertEqual(sheet['reputation']['bonus'], 0)  # column B starts at +0
 
 
 if __name__ == '__main__':

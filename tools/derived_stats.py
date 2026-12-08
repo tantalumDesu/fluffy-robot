@@ -2,6 +2,8 @@
 from functools import partial
 from fractions import Fraction
 
+from .reputation import reputation_plan
+from . import variant_kit
 from .tactical_speed import reduced_speed
 from .aerial_modes import project_aerial_modes
 from .condition_rules import condition_policies, condition_state, expand_conditions
@@ -57,6 +59,7 @@ SHEET_INPUT_KEYS = (
     'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
     'bonus_languages', 'literacy_purchased', 'raging', 'bardic_song', 'defensive_stance',
     'max_hp', 'temporary_hp', 'trait_picks', 'flaw_ids',
+    'campaign_variants', 'reputation_deeds', 'reputation_columns',
 )
 DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             negative_levels=(), alignment_id=None, carried_weight_lb=None,
@@ -76,7 +79,8 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             natural_form_source_attack_feats=None, aerial_context=None,
                             bonus_languages=(), literacy_purchased=False, raging=False, bardic_song=None,
                             defensive_stance=False, max_hp=None, temporary_hp=0,
-                            trait_picks=(), flaw_ids=())
+                            trait_picks=(), flaw_ids=(), campaign_variants=(),
+                            reputation_deeds=0, reputation_columns=None)
 
 
 def wearer_gate_matches(core, history, gate, race_id):
@@ -141,11 +145,28 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
      inventory_state, actor_id, skill_tool_uses, natural_speeds,
      fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context,
      bonus_languages, literacy_purchased, raging, bardic_song, defensive_stance, max_hp,
-     temporary_hp, trait_picks, flaw_ids) = (merged[key] for key in SHEET_INPUT_KEYS)
+     temporary_hp, trait_picks, flaw_ids, campaign_variants, reputation_deeds,
+     reputation_columns) = (merged[key] for key in SHEET_INPUT_KEYS)
 
     companion_links = tuple(companion_links)
     feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
     trait_picks, flaw_ids = tuple(trait_picks), tuple(flaw_ids)
+    # Fail closed on typos: every owned feat must exist in the bake, a
+    # variant-gated feat (variantId) requires its campaign variant on, and the
+    # variant tokens themselves must be registered in
+    # characterOptions.variantsById.
+    variants = set(campaign_variants)
+    unknown_variants = sorted(variants - set(core['characterOptions']['variantsById']))
+    if unknown_variants:
+        raise ValueError(f'Unknown campaign variants: {unknown_variants}')
+    by_id = core['feats']['byId']
+    for owned in (*feat_ids, *(choice.get('featId') for choice in feat_choices if choice.get('featId'))):
+        record = by_id.get(owned)
+        if record is None:
+            raise ValueError(f'Unknown feat: {owned}')
+        gate = record.get('variantId')
+        if gate and gate not in variants:
+            raise ValueError(f'The {owned} feat requires the {gate} campaign variant')
     bonus_types = core['mechanics']['bonusTypesById']
     bonus_total = partial(modifier_total, bonus_types=bonus_types)
     race = next(r['effective'] for r in core['progression']['races'] if r['id'] == race_id)
@@ -1132,6 +1153,20 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         fields = stat_block(form.get('statBlockText') or form.get('raw', ''))
         source_feats, source_ambiguous = source_improved_natural_attacks(
             fields.get('Feats'), current_natural, (natural_form_source_attack_feats or {}).get(active_natural_form_id))
+    # The reputation variant's sheet block: the class-derived bonus plus the
+    # owned reputation feats and the caller's deeds ledger, per identity.
+    # Off the variant, the sheet carries no reputation surface at all.
+    sheet_reputation = None
+    if 'reputation' in variants:
+        if reputation_columns is not None and not isinstance(reputation_columns, dict):
+            raise ValueError('reputation_columns maps class ids to reputation-table columns')
+        variant_kit.whole_number(reputation_deeds, 'reputation_deeds')
+        plan = reputation_plan(core, class_levels=history.get('classLevels') or {},
+                               columns_by_class_id=reputation_columns or {},
+                               feat_ids=feat_ids, additional_reputation=reputation_deeds)
+        variant_kit.refuse('Reputation plan', plan['blockers'])
+        sheet_reputation = dict(bonus=plan['bonus'], byIdentity=plan['byIdentity'])
+
     # Rolled hit points stay a caller fact (the character record owns them);
     # the sheet reports the threaded maximum plus the temporary maximums from
     # active rage/stance Constitution gains and the remaining spell pools.
@@ -1165,6 +1200,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                 disarmDefenseModifier=bonus_total('disarm-defense', effects, context),
                 spellFocusChoices={key: school_choices(core, key, feat_choices)
                                    for key in ('spell-focus', 'greater-spell-focus')},
+                reputation=sheet_reputation,
                 spellFocusGrants=focus_grants_for_sheet(core, feat_choices), knownSpells=known_spells, familiarSpellGrants=familiar_spells, familiarSpellChoices=familiar_options,
                 featureFlags={companion_flag: companion_feature['enabled']},
                 animalCompanionFeature=companion_feature, paladinMountService=paladin_service, inventory=inventory_view, companions=creatures, mounted=mounted, draftByInstanceId=draft,

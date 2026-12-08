@@ -10753,6 +10753,17 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                                    'attacker does not get the usual +2 for being invisible.',
         poorVisibilitySpeedFactor=0.75,
         noUseAgainstBlink=True))
+    # REPUTATION.txt's feats ride the main pipe: the bake injects their records
+    # (variantId 'reputation') into feats.byId, and ownership on the sheet
+    # still requires the reputation variant on. The two-stat ruling:
+    # 'reputation-bonus' is the value Low Profile and Renown modify, and the
+    # recognition skill adjustments scale from it through the machine;
+    # 'reputation-check' is the 1d20 roll Distinctive +1s. They stay separate
+    # stats on purpose — merging them would inflate recognition adjustments by
+    # the feat's own shift.
+    feat('low-profile', modifier('reputation-bonus', -3))
+    feat('renown', modifier('reputation-bonus', 3))
+
 
     # The traits-and-flaws variant (TRAITS.txt / FLAWS.txt, the owner's optional
     # 1st-level feature). Flat numeric benefits and drawbacks ride the same

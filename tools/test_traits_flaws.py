@@ -33,6 +33,13 @@ class SelectionGateTest(TestCase):
     def plan(self, **kwargs):
         return traits_and_flaws_plan(self.core, **kwargs)
 
+    def test_unknown_campaign_variant_tokens_block(self):
+        self.assertEqual(
+            self.plan(campaign_variants=['reputaion'])['blockers'],
+            ['unknown-campaign-variant:reputaion'])
+        self.assertEqual(self.plan(campaign_variants=['reputation'])['blockers'], [])
+        self.assertEqual(self.plan(campaign_variants=['complex-skill-checks'])['blockers'], [])
+
     def test_up_to_two_traits_and_two_flaws(self):
         self.assertEqual(self.plan(trait_ids=['hardy', 'plucky'])['blockers'], [])
         self.assertIn('too-many-traits', self.plan(

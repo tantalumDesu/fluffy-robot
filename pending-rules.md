@@ -81,6 +81,25 @@ skill map for a positive opinion (Bluff, Diplomacy, Gather Information, Perform)
 the two. The NPC side stays caller-side: GM-private checks, and NPC interaction checks modified by
 their own reputation, are the caller's adjudication with the baked rules in hand.
 
+**Resolved (2026-12-07): the variant-consolidation pass (the owner approved all seven findings).**
+One feat pipe: Low Profile and Renown are standard feat records (variantId `reputation`, curated
+into the social browse category) injected into `feats.byId` and `featEffectsByFeatId` by the bake —
+their Benefit amounts parse from the canon text at bake time and cross-check the emitted rows; the
+bespoke `reputation.featsById` shape is gone, and `reputation_plan` totals owned feats through the
+baked rows like every other effect. The sheet fails closed: unknown feat ids refuse; variant-gated
+feats require their variant among the new `campaign_variants` sheet input; the tokens themselves
+must be registered in the new `characterOptions.variantsById` (reputation, complex-skill-checks —
+verbatim canon lines with sources), and an unknown token is a blocker in the traits plan and a
+refusal on the sheet, never a silently disabled gate. The reputation feat parse anchors every field
+on its canon line, and the bake asserts Table: Reputation Scores reproduces the canon's multiclass
+example. `tools/variant_kit.py` carries the shared plan/commit glue (`refuse`) and the whole-number
+guard (`whole_number`); both variant machines refold onto it. The sheet reports a `reputation` block
+(`bonus`, `byIdentity`) when the variant is on — class levels, owned reputation feats, and the
+caller's `reputation_deeds` ledger, with `reputation_columns` for off-table classes and a refusal
+(never a guess) when one is unassigned. The two-stat ruling is written down where the rows are
+emitted: `reputation-bonus` (what the feats modify, what recognition scales from) and
+`reputation-check` (the roll Distinctive modifies) stay separate on purpose.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [ ] Transcribe and add the intelligent item rules and tables.

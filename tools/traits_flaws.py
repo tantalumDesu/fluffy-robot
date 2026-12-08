@@ -14,7 +14,11 @@ raise; `selected_traits_and_flaws` is the commit and raises with the blocker
 summary if any stand. Identity is namespaced by kind — the printed sources
 give both a Slow and an Inattentive trait and flaw with different effects —
 and the bake keeps them in separate catalogues (`traitsById`, `flawsById`).
+Campaign-variant tokens (`campaign_variants`) are registry-validated against
+`characterOptions.variantsById` — an unknown token is a blocker, never a
+silently disabled gate.
 """
+from tools import variant_kit
 _MAX_TRAITS = 2
 _MAX_FLAWS = 2
 
@@ -58,7 +62,8 @@ def traits_and_flaws_plan(core, *, trait_ids=(), flaw_ids=(), ability_scores=Non
     flaws = _records(core, 'flaw', flaw_ids)
     variants = set(campaign_variants)
     scores = dict(ability_scores or {})
-    blockers = []
+    blockers = [f'unknown-campaign-variant:{token}'
+                for token in sorted(variants - set(core['characterOptions']['variantsById']))]
     if len(trait_ids) > _MAX_TRAITS:
         blockers.append('too-many-traits')
     if len(flaw_ids) > _MAX_FLAWS:
@@ -120,8 +125,7 @@ def selected_traits_and_flaws(core, *, trait_ids=(), flaw_ids=(), ability_scores
                                  has_fear_immunity=has_fear_immunity,
                                  already_illiterate=already_illiterate,
                                  campaign_variants=campaign_variants)
-    if plan['blockers']:
-        raise ValueError('Traits-and-flaws selection refused: ' + ', '.join(plan['blockers']))
+    variant_kit.refuse('Traits-and-flaws selection', plan['blockers'])
     return plan
 
 
