@@ -218325,7 +218325,7 @@
           "condition": "Moving at full speed",
           "dc": {
             "type": "moveSilentlyResult",
-            "modifier": 0
+            "modifier": -4
           },
           "raw": "Move Silently check result –4",
           "source": "SPECIAL ABILITIES.txt",
@@ -218341,7 +218341,7 @@
           "condition": "Running or charging",
           "dc": {
             "type": "moveSilentlyResult",
-            "modifier": 0
+            "modifier": -20
           },
           "raw": "Move Silently check result –20",
           "source": "SPECIAL ABILITIES.txt",

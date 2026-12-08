@@ -1042,6 +1042,32 @@ GAINED_LEVEL_CORRECTIONS = {
 }
 
 
+def correct_listen_dcs(catalog):
+    """Re-derive each Listen DC row's modifier from the canon's own raw text.
+
+    The listen table (SPECIAL ABILITIES.txt, "Table: Listen Check DCs to
+    Detect Invisible Creatures") is carried bake data; an early generation
+    lost the Move Silently modifiers — "Move Silently check result –4" and
+    "–20" baked as 0. The raw column is the canon verbatim, so the modifier
+    is re-derived from it: a trailing "–N" (the corpus's en dash) means the
+    DC is the Move Silently result minus N, and a bare result means 0.
+    """
+    pattern = re.compile(r'^Move Silently check result(?:\s*[\u2013-]\s*(\d+))?$')
+    rows = []
+    for row in catalog['rows']:
+        dc = row['dc']
+        if dc['type'] == 'moveSilentlyResult':
+            match = pattern.match(row['raw'])
+            if match is None:
+                raise ValueError(f"{row['id']}: unrecognised Listen DC raw text: {row['raw']!r}")
+            modifier = -int(match.group(1)) if match.group(1) else 0
+            if dc.get('modifier') != modifier:
+                dc = dict(dc, modifier=modifier)
+            row = dict(row, dc=dc)
+        rows.append(row)
+    return dict(catalog, rows=rows)
+
+
 def correct_gained_levels(record):
     """Fix transcribed gainedLevel values against the class table's first mention."""
     corrections = {aid: fix for (cid, aid), fix in GAINED_LEVEL_CORRECTIONS.items()
@@ -2052,6 +2078,7 @@ def build(old):
         meta.pop(key, None)
     meta['schemaNote'] = 'Schema version 2; see integration-guide.md for consumer paths and README.md for automation boundaries. Campaign state is separate.'
     groups['mechanics']['lookups'] = {key: value for key, value in lookups.items() if key != 'bonusSpellsTable'}
+    groups['mechanics']['listenCheckDCs'] = correct_listen_dcs(groups['mechanics']['listenCheckDCs'])
     # Bonus spells for spell levels above 9th (epic slots granted by Improved
     # Spell Capacity) continue the same progression; the epic prose states the
     # extension explicitly, so the corpus rule carries it for its consumers.

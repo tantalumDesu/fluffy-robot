@@ -2360,3 +2360,17 @@ at their location; an unconscious actor keeps theirs. A shrunken encounter still
 end-state: the integration flow opens, fights, loses one actor to a submission, and closes. The
 roster-immutability ruling stands - exits are the recorded exception, not additions. Suite 2547 OK.
 All --checks 0.
+
+## The TotM scene kit composes (2026-12-08)
+
+Slice D closes the interaction pass: tools/scene_kit.py composes one receipt for the scene the DM
+describes - illumination x darkvision per viewer at their own point, the composed Listen DC per
+sound (activity row, the table's +1 per 10 feet, at most one obstacle), shared languages per pair,
+and per pair the attitude-shift matrix cell plus the reputation interaction (recognition is the gate
+at the baked standard DC 25; positive opinions bonus Bluff, Diplomacy, Gather Information, and
+Perform; negative ones penalize Bluff and Intimidate; the recognizer's Int 5+ minimum is the baked
+canon). Nothing rolls and nothing decides - the receipt quotes the tables, the DM calls for the
+checks. The bake correction of the slice: the listen table is carried bake data and an early
+generation lost the Move Silently modifiers - "Move Silently check result -4" and "-20" were baked
+as 0; correct_listen_dcs re-derives each row's modifier from the canon's own raw text and the bake
+re-ran idempotent. Suite 2561 OK. All --checks 0.
