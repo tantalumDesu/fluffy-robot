@@ -2346,3 +2346,17 @@ through the alignment machinery - falls, atonement locks, cleric domain conflict
 confirms the restoration only when the live alignment supports the class. Every function returns
 (updated_character, ruling) with a mandatory reason, ready for record_ruling: a hand that changes a
 character without saying why is not a hand, it's a glitch. Suite 2534 OK. All --checks 0.
+
+## Actors leave the encounter (2026-12-08)
+
+Slice C of the interaction pass: remove_encounter_actor ends one combatant's part in the fight -
+flees, submits, dies, unconscious - with the reason on the encounter's exit record, and the
+encounter continues for everyone else: the order shrinks, the clock skips the slot, pending-cast
+bookkeeping clears, and the membership gate re-evaluates by itself (the exited actor is
+actor-not-in-the-encounter; gear on the ground has no carrier; gear on an unconscious body carries
+carrier-not-in-the-encounter until the looter transfers it - looting is ordinary custody). The
+owner's gear ruling is enforced exactly: submitting, fleeing, and dying actors' carried gear drops
+at their location; an unconscious actor keeps theirs. A shrunken encounter still reaches its
+end-state: the integration flow opens, fights, loses one actor to a submission, and closes. The
+roster-immutability ruling stands - exits are the recorded exception, not additions. Suite 2547 OK.
+All --checks 0.

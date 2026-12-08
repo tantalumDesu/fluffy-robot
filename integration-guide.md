@@ -1425,6 +1425,16 @@ authority, and its receipts pass through verbatim with the operation and attempt
   routes through the alignment machinery (falls, atonement locks, cleric domain conflicts) and
   `atone` confirms the restoration once the live alignment supports the class. Every function
   returns (updated_character, ruling) with a mandatory reason, ready for `record_ruling`.
+- Actors exit through [`tools/encounter_exits.py`](tools/encounter_exits.py):
+  `remove_encounter_actor(core, encounter, inventory, actor_id, *, outcome, reason, location_id)`
+  ends one combatant's part in the fight — `flees`, `submits`, `dies`, `unconscious` — with the
+  reason recorded on the encounter's exit log. The initiative order shrinks (the clock skips the
+  slot, pending-cast bookkeeping clears) and the membership gate re-evaluates by itself: the exited
+  actor is `actor-not-in-the-encounter`, gear on the ground has no carrier, and gear still on an
+  unconscious body carries `carrier-not-in-the-encounter` until the looter transfers it. The owner's
+  gear ruling is enforced exactly: submitting, fleeing, and dying actors' carried gear **drops at
+  their location** — looting afterwards is ordinary custody. The receipt's `ruling` block feeds
+  `record_ruling`. A shrunken encounter still reaches its end-state and closes.
 
   allowlisted inventory, and their own XP, because builds live caller-side.
 
