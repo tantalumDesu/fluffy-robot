@@ -2403,6 +2403,23 @@ nothing; the reason records either way. The sweep is complete: command envelope,
 envelope, downtime envelope, all riding machinery that already existed. Suite 2584 OK. All
 --checks 0.
 
+## The bestiary canon arrives (2026-12-08)
+
+The owner dropped in the first bestiary source: MONSTER MANUAL A.txt, transcribed in the corpus's
+own shape but with its own conventions - inline prose stat blocks (the descriptor runs into Hit
+Dice, the twenty fields as sentences) and multi-column variant tables (the Animated Object sizes,
+the Arrowhawk ages), plus trait-prose family entries (Angel, Archon). The bake parses it into
+companions.monstersById - 24 structured creature records - and monsterFamiliesById - 2 families -
+reusing statblock_fields for the field shapes that match and extending the corpus parsers to the
+bestiary's negative touch and grapple figures (en-dash minus). CR types as a number (the Tiny
+animated object's 1/2 becomes 0.5); dash ability scores type as None; the poison-note saves parse
+through the shared parser; fields the transcription defeats for typing (the doubled Space/Reach
+notes) stay verbatim-only under the record's anomalies list; a mindless entry's absent Skills and
+Feats lines record None; every transcription quirk (lawfulaligned, Iron WillB, the Solar's
+remove-fear run-on, the aboleth's missing comma) stays verbatim, never rewritten. The reader API
+(monster_record, monster_records) serves the records; selection by CR, the encounter manager, and
+the difficulty tables wait for the owner's remaining canon. Suite 2599 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

@@ -37,6 +37,7 @@ if __package__:
     from . import fey
     from . import vermin
     from . import undead
+    from . import monster_manual
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -94,6 +95,7 @@ else:
     import fey
     import vermin
     import undead
+    import monster_manual
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -2735,6 +2737,7 @@ def build(old):
     animal_shared, animal_sections, animal_creatures = animals.catalog(lines)
     fey_shared, fey_sections, fey_creatures = fey.catalog(lines)
     vermin_shared, vermin_sections, vermin_creatures = vermin.catalog(lines)
+    monster_families, monster_creatures = monster_manual.catalog(lines)
     validate_summon_creature_rows(spell_effects,
                                   creaturesById=companions,
                                   verminById=vermin_creatures,
@@ -2761,6 +2764,8 @@ def build(old):
                             'feyById': fey_creatures,
                             'verminSharedTraits': vermin_shared, 'verminSectionsById': vermin_sections,
                             'verminById': vermin_creatures,
+                            'monsterFamiliesById': monster_families,
+                            'monstersById': monster_creatures,
                             'familiarLossByClassId': familiar_loss_catalog(lines, source),
                             'familiarMasterBonusesById': familiar_master_catalog(lines('FAMILIARS.txt')),
                             'familiarMasterRange': dict(distanceMiles=1,
