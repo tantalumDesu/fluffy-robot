@@ -1,23 +1,34 @@
-"""Parser for the transcribed Monster Manual files (MONSTER MANUAL A.txt).
+"""Parser for the transcribed Monster Manual volumes (MONSTER MANUAL A/B.txt).
 
-The bestiary file's transcription convention differs from the creature files
+The bestiary files' transcription convention differs from the creature files
 statblock_file.py serves: stat blocks are **inline prose** — the size/type
 descriptor runs into `Hit Dice:` on one wrapped paragraph and the twenty stat
 fields follow as ` Label: value` sentences rather than tab-separated lines —
-and grouped variants (the Animated Object sizes, the Arrowhawk age steps) are
-**multi-column tables**: `Label:\tvalue` rows carrying one column per variant,
-with the variant names and type lines in tab-led header rows above them. The
-family entries (ANGEL, ARCHON) carry trait prose only, no stat block.
+and grouped variants (the Animated Object sizes, the Arrowhawk age steps, the
+Barghest and Basilisk pairs) are **multi-column tables**: `Label:\tvalue` rows
+carrying one column per variant, with the variant names and type lines in
+header rows above them. Prose-only entries — the trait families (ANGEL,
+ARCHON), the companion prose of a table variant (GREATER BARGHEST, ABYSSAL
+GREATER BASILISK), the society and template sections (BEHOLDER SOCIETY,
+CREATING A CELESTIAL CREATURE) — record as family-kind records so nothing in
+the transcription is dropped; their non-stat tables stay verbatim prose.
 
 Field parsing reuses statblock_fields where the shapes match (size_type,
 abilities, hit_dice, saves, speeds, space_reach); the armor-class and
 base-attack parsers here extend the corpus ones to read the negative figures
 the bestiary prints with en dashes (the Colossal animated object's
-'touch –1', the Small one's '+0/–9'). Everything fails closed: a block
+'touch –1', the cockatrice's '+5/–1'). Everything fails closed: a block
 missing a required label raises, and a field whose typed parse the
 transcription defeats (the animated objects' doubled Space/Reach notes) stays
 verbatim on the record, flagged in `anomalies` — recorded, never silently
-rewritten.
+rewritten. Volume B's transcription quirks are typed where they yield, never
+rewritten: a stat label run into the previous word (the choker's
+'StealthyEnvironment:') is adopted when it occurs exactly once; an Armor
+Class missing the comma before 'touch' ('…+9 natural) touch 8') and the
+beholder's 'touch11' still type; a Level Adjustment of '—' or a plain '-'
+records None, and a cohort note ('+2 (cohort)') types from its leading
+figure; the barghest's type row arrives without its leading tab and still
+types its columns.
 """
 import re
 
@@ -41,7 +52,10 @@ _COMBAT_LINE = ('COMBAT', 'Combat')
 # A mindless entry (Int —) prints no Skills or Feats lines; the transcription
 # preserves the omission (the assassin vine).
 _OPTIONAL_LABELS = ('Skills', 'Feats')
-_AC = re.compile(r'^([-–]?\d+) \((.+)\),? touch ([-–]?\d+), flat-footed ([-–]?\d+)$')
+# A Level Adjustment of no value prints as an em dash, an en dash, or a plain
+# hyphen depending on the entry (the gauth's 'Level Adjustment: -').
+_DASH_NONE = ('—', '–', '-')
+_AC = re.compile(r'^([-–]?\d+) \((.+)\),? ?touch ?([-–]?\d+), flat-footed ?([-–]?\d+)$')
 _BAB = re.compile(r'^([+–-]?\d+|[—–])(?:/([+–-]?\d+|[—–]))?$')
 
 
@@ -104,7 +118,10 @@ def _field_rows(body):
 
 
 def _is_prose_block_start(line):
-    return ' Hit Dice:' in line and not line.startswith('\t')
+    """A real stat block's Hit Dice value opens with a dice count — a folded
+    racial-trait sidebar's 'Racial Hit Dice: A bugbear begins…' does not."""
+    return (re.search(r' Hit Dice: ?\d', line) is not None
+            and not line.startswith('\t'))
 
 
 def _prose_block(body):
@@ -124,8 +141,17 @@ def _split_fields(block, owner):
     Skills and Feats are optional: a mindless entry (Int —) prints neither
     line and the transcription preserves the omission — the assassin vine
     carries no Skills or Feats at all. Absent optional fields record None.
+    A required label run into the previous word (the choker's
+    'StealthyEnvironment:') defeats the word-boundary scan; it is adopted
+    when it occurs exactly once, and refused as ambiguous otherwise.
     """
     positions = {match.group(1): match.start() for match in _LABEL_SCAN.finditer(block)}
+    for label in [label for label in FIELD_LABELS if label not in positions]:
+        occurrences = [match.start() for match in re.finditer(re.escape(label) + ':', block)]
+        if len(occurrences) > 1:
+            raise ValueError(f'{owner}: ambiguous {label} ({len(occurrences)} occurrences)')
+        if occurrences:
+            positions[label] = occurrences[0]
     missing = [label for label in FIELD_LABELS
                if label not in positions and label not in _OPTIONAL_LABELS]
     if missing:
@@ -171,14 +197,19 @@ def _typed(record, values, anomalies):
         anomalies.append('spaceReach')
     rating = values['Challenge Rating']
     record['challengeRating'] = 0.5 if rating == '1/2' else int(rating)
-    adjustment = values['Level Adjustment']
-    record['levelAdjustment'] = (None if adjustment == '—'
-                                 else int(adjustment.replace('+', '')))
+    adjustment = values['Level Adjustment'].strip()
+    leading = re.match(r'^[+–-]?\d+', adjustment)
+    if leading is not None:
+        record['levelAdjustment'] = _signed(leading.group(0))
+    else:
+        if adjustment not in _DASH_NONE:
+            anomalies.append('levelAdjustment')
+        record['levelAdjustment'] = None
     if anomalies:
         record['anomalies'] = anomalies
 
 
-def _prose_record(heading, entry_line, body):
+def _prose_record(heading, entry_line, body, file_name):
     start, end, block = _prose_block(body)
     values, descriptor_end = _split_fields(block, heading)
     size, type_word, subtypes = statblock_fields.size_type(block[:descriptor_end].strip())
@@ -198,7 +229,7 @@ def _prose_record(heading, entry_line, body):
         challengeRatingText=values['Challenge Rating'], treasureText=values['Treasure'],
         alignmentText=values['Alignment'], advancementText=values['Advancement'],
         levelAdjustmentText=values['Level Adjustment'], statBlockText=block,
-        source={'file': FILE_NAME, 'line': entry_line + start})
+        source={'file': file_name, 'line': entry_line + start})
     _typed(record, values, [])
     description, combat = _split_prose_combat(
         [line for line in body[end:] if line.strip()])
@@ -207,7 +238,7 @@ def _prose_record(heading, entry_line, body):
     return record
 
 
-def _table_records(heading, entry_line, body):
+def _table_records(heading, entry_line, body, file_name):
     """The multi-column variant tables: one record per column.
 
     An entry holds one table per header — the Animated Object entry carries
@@ -224,7 +255,7 @@ def _table_records(heading, entry_line, body):
                 raise ValueError(f'{heading}: a header without field rows')
             records.extend(_one_table(heading, entry_line + current['header_line'],
                                       current['pending_title'], current['header_rows'],
-                                      current['rows']))
+                                      current['rows'], file_name))
             current = None
 
     for offset, line in enumerate(body):
@@ -239,6 +270,10 @@ def _table_records(heading, entry_line, body):
                                rows=[], header_line=offset)
                 pending_title = None
             current['header_rows'].append(cells)
+        elif '\t' in line and current is not None and not current['rows'] and all(
+                _TYPE_ROW.match(cell) for cell in line.split('\t')):
+            # The barghest's type row arrives without its leading tab.
+            current['header_rows'].append([cell.strip() for cell in line.split('\t')])
         elif _LABEL_LINE.match(line):
             if current is None:
                 raise ValueError(f'{heading}: field row {line!r} without a header row')
@@ -257,7 +292,7 @@ def _table_records(heading, entry_line, body):
     return records
 
 
-def _one_table(heading, source_line, pending_title, header_rows, rows):
+def _one_table(heading, source_line, pending_title, header_rows, rows, file_name):
     """One variant table: header → one record per column, typed."""
     names_row, types_row = None, None
     for cells in header_rows:
@@ -276,7 +311,7 @@ def _one_table(heading, source_line, pending_title, header_rows, rows):
     for column in range(column_count):
         name = names_row[column]
         record = dict(id=_slug(name), name=name, kind='creature', statBlockText=None,
-                      source={'file': FILE_NAME, 'line': source_line})
+                      source={'file': file_name, 'line': source_line})
         if types_row is not None:
             size, type_word, subtypes = statblock_fields.size_type(types_row[column])
             record.update(sizeId=size, typeId=type_word, subtypes=subtypes)
@@ -311,12 +346,14 @@ def _one_table(heading, source_line, pending_title, header_rows, rows):
 
 
 def _table_prose(body):
-    """The prose around the tables: skip tab-led rows, field rows, and the
-    mixed-case table title directly above a header row."""
+    """The prose around the tables: skip tab-led rows, field rows, untabbed
+    type rows, and the mixed-case table title directly above a header row."""
     prose = []
     for offset, line in enumerate(body):
         if not line.strip() or line.startswith('\t') or _LABEL_LINE.match(line):
             continue
+        if '\t' in line and all(_TYPE_ROW.match(cell) for cell in line.split('\t')):
+            continue  # the barghest's untabbed type row
         next_content = next((candidate for candidate in body[offset + 1:]
                              if candidate.strip()), '')
         if next_content.startswith('\t'):
@@ -325,13 +362,13 @@ def _table_prose(body):
     return _split_prose_combat(prose)
 
 
-def catalog(lines):
-    """Parse the bestiary file into (families, creatures) by id."""
-    text = [line.rstrip(' \r\n') for line in lines(FILE_NAME)]
+def catalog(lines, file_name):
+    """Parse one bestiary volume into (families, creatures) by id."""
+    text = [line.rstrip(' \r\n') for line in lines(file_name)]
     creatures, families = {}, {}
     for heading, entry_line, body in _entries(text):
         if _field_rows(body):
-            records = _table_records(heading, entry_line, body)
+            records = _table_records(heading, entry_line, body, file_name)
             description, combat = _table_prose(body)
             for record in records:
                 if record['id'] in creatures:
@@ -340,7 +377,7 @@ def catalog(lines):
                 record['combatText'] = combat
                 creatures[record['id']] = record
         elif _prose_block(body) is not None:
-            record = _prose_record(heading, entry_line, body)
+            record = _prose_record(heading, entry_line, body, file_name)
             if record['id'] in creatures:
                 raise ValueError(f'Duplicate bestiary record: {record["id"]}')
             creatures[record['id']] = record
@@ -350,7 +387,7 @@ def catalog(lines):
             families[_slug(heading)] = dict(
                 id=_slug(heading), name=_title_case(heading), kind='family',
                 descriptionText=description, combatText=combat,
-                source={'file': FILE_NAME, 'line': entry_line})
+                source={'file': file_name, 'line': entry_line})
     return families, creatures
 
 

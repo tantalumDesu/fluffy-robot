@@ -2737,7 +2737,17 @@ def build(old):
     animal_shared, animal_sections, animal_creatures = animals.catalog(lines)
     fey_shared, fey_sections, fey_creatures = fey.catalog(lines)
     vermin_shared, vermin_sections, vermin_creatures = vermin.catalog(lines)
-    monster_families, monster_creatures = monster_manual.catalog(lines)
+    monster_families, monster_creatures = {}, {}
+    for bestiary_file in sorted(path.name for path in ROOT.glob('MONSTER MANUAL*.txt')):
+        volume_families, volume_creatures = monster_manual.catalog(lines, bestiary_file)
+        for record_id, record in volume_creatures.items():
+            if record_id in monster_creatures:
+                raise ValueError(f'Duplicate bestiary record: {record_id}')
+            monster_creatures[record_id] = record
+        for record_id, record in volume_families.items():
+            if record_id in monster_families:
+                raise ValueError(f'Duplicate bestiary family: {record_id}')
+            monster_families[record_id] = record
     validate_summon_creature_rows(spell_effects,
                                   creaturesById=companions,
                                   verminById=vermin_creatures,

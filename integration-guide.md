@@ -1779,19 +1779,27 @@ total or future import is correct.
 
 ## The bestiary
 
-- [`MONSTER MANUAL A.txt`](MONSTER MANUAL A.txt) is the owner-supplied bestiary source; the bake
-  parses it into `companions.monsterFamiliesById` (the trait-prose family entries: Angel, Archon)
-  and `companions.monstersById` (one structured record per creature — 24 in this file). The
-  transcriber's convention here is the **inline prose block** (the size/type descriptor runs into
-  `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
-  Animated Object sizes, the Arrowhawk ages — one record per column). Field parsing reuses
-  `statblock_fields`; the record carries the verbatim field texts alongside the typed figures
-  (challengeRating as a number — the Tiny animated object's 0.5; ability scores with `None` for the
-  dash scores; saves with the poison notes kept verbatim; the negative touch and grapple figures the
-  tables print with en dashes). Fields the transcription defeats for typing (the doubled Space/Reach
-  notes) stay verbatim-only, flagged in the record's `anomalies`. A mindless entry (Int —) prints no
-  Skills/Feats lines; the omission records as `None`. The transcription's own quirks stay verbatim
-  on the records, never normalized away.
+- The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`) are parsed by
+  the bake into `companions.monsterFamiliesById` (prose-only entries: the trait families Angel and
+  Archon, a table variant's companion prose such as Greater Barghest, and the society/template
+  sections such as Beholder Society and Creating a Celestial Creature — recorded so nothing in the
+  transcription is dropped) and `companions.monstersById` (one structured record per creature — 45
+  across the two volumes). The transcriber's convention is the **inline prose block** (the size/type
+  descriptor runs into `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column
+  variant tables** (the Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs —
+  one record per column). Field parsing reuses `statblock_fields`; the record carries the verbatim
+  field texts alongside the typed figures (challengeRating as a number — the Tiny animated object's
+  0.5; ability scores with `None` for the dash scores; saves with the poison notes kept verbatim;
+  the negative touch and grapple figures the tables print with en dashes). Fields the transcription
+  defeats for typing (the doubled Space/Reach notes) stay verbatim-only, flagged in the record's
+  `anomalies`. A mindless entry (Int —) prints no Skills/Feats lines; the omission records as
+  `None`. Volume B's quirks type where they yield, never rewritten: a stat label run into the
+  previous word (the choker's `StealthyEnvironment:`) is adopted when it occurs exactly once; an
+  Armor Class missing the comma before `touch` and the beholder's `touch11` still type; a Level
+  Adjustment of `-` records `None` and a cohort note (`+2 (cohort)`) types from its leading figure;
+  the barghest's untabbed type row still types its columns. Every transcription quirk
+  (`lawfulaligned`, `Iron WillB`, the run-on rays, the missing commas) stays verbatim on the
+  records.
 - [`tools/monster_manual.py`](tools/monster_manual.py) reads them back:
   `monster_record(core, monster_id)` (validated copy), `monster_records(core)` (name-ordered).
   Selection by CR, the encounter manager, and the difficulty tables queue behind the owner's
