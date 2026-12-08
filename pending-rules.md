@@ -127,6 +127,11 @@ machines exist with no request envelope over them). Area 1 (the in-encounter com
 first; conversations and downtime queue as their own slices. The scene-kit composition was already
 covered by its slice.
 
+**Sweep complete (2026-12-08):** area 1, the in-encounter command envelope, landed; area 2, the
+conversation envelope, landed; area 3, the downtime envelope, landed. The standing direction stays:
+wherever an actor can mechanically act and a DM can mediate, the envelope is the pattern — future
+candidates wait for the owner's call.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,
