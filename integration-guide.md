@@ -1436,6 +1436,19 @@ authority, and its receipts pass through verbatim with the operation and attempt
   their location** — looting afterwards is ordinary custody. The receipt's `ruling` block feeds
   `record_ruling`. A shrunken encounter still reaches its end-state and closes.
 
+- The TotM scene kit ([`tools/scene_kit.py`](tools/scene_kit.py)) composes **one receipt for the
+  scene the DM describes** — nothing rolls, nothing decides; every section reads the baked canon
+  tables and names its source: `compose_scene(core, *, viewers, listeners, pairs)` returns
+  illumination × darkvision per viewer (each viewer's own point, sources' distances measured from
+  it), the composed Listen DC per sound (`listen_dc` — activity row + the table's +1 per 10 feet +
+  at most one obstacle; Move Silently rows consume the creature's result with the re-derived
+  modifiers), shared languages, and per pair the attitude-shift matrix cell (`attitude_shift`) and
+  the reputation interaction (`reputation_interaction` — recognition is the gate at the baked
+  standard DC 25; positive opinions bonus Bluff/Diplomacy/Gather Information/Perform, negative ones
+  penalize Bluff/Intimidate, by the character's reputation bonus, only when the recognizer has
+  placed them and meets the Int 5+ minimum). Languages and reputation bonuses are caller facts — the
+  languages and reputation modules derive them from the build.
+
   allowlisted inventory, and their own XP, because builds live caller-side.
 
 - Intelligent items bind DM-side: roll the generation tables
