@@ -49367,6 +49367,359 @@
         "sizeId": "medium"
       }
     ],
+    "vitalStatisticsByRaceId": {
+      "startingAgesByRaceId": {
+        "human": {
+          "adulthoodYears": 15,
+          "columnDiceByColumn": [
+            "+1d4",
+            "+1d6",
+            "+2d6"
+          ],
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 12
+          }
+        },
+        "dwarf": {
+          "adulthoodYears": 40,
+          "columnDiceByColumn": [
+            "+3d6",
+            "+5d6",
+            "+7d6"
+          ],
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 13
+          }
+        },
+        "elf": {
+          "adulthoodYears": 110,
+          "columnDiceByColumn": [
+            "+4d6",
+            "+6d6",
+            "+10d6"
+          ],
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 14
+          }
+        },
+        "gnome": {
+          "adulthoodYears": 40,
+          "columnDiceByColumn": [
+            "+4d6",
+            "+6d6",
+            "+9d6"
+          ],
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 15
+          }
+        },
+        "half-elf": {
+          "adulthoodYears": 20,
+          "columnDiceByColumn": [
+            "+1d6",
+            "+2d6",
+            "+3d6"
+          ],
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 16
+          }
+        },
+        "half-orc": {
+          "adulthoodYears": 14,
+          "columnDiceByColumn": [
+            "+1d4",
+            "+1d6",
+            "+2d6"
+          ],
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 17
+          }
+        },
+        "halfling": {
+          "adulthoodYears": 20,
+          "columnDiceByColumn": [
+            "+2d4",
+            "+3d6",
+            "+4d6"
+          ],
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 18
+          }
+        }
+      },
+      "agingByRaceId": {
+        "human": {
+          "middleAgeYears": 35,
+          "oldYears": 53,
+          "venerableYears": 70,
+          "maximumAgeDice": "+2d20 years",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 29
+          }
+        },
+        "dwarf": {
+          "middleAgeYears": 125,
+          "oldYears": 188,
+          "venerableYears": 250,
+          "maximumAgeDice": "+2d% years",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 30
+          }
+        },
+        "elf": {
+          "middleAgeYears": 175,
+          "oldYears": 263,
+          "venerableYears": 350,
+          "maximumAgeDice": "+4d% years",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 31
+          }
+        },
+        "gnome": {
+          "middleAgeYears": 100,
+          "oldYears": 150,
+          "venerableYears": 200,
+          "maximumAgeDice": "+3d% years",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 32
+          }
+        },
+        "half-elf": {
+          "middleAgeYears": 62,
+          "oldYears": 93,
+          "venerableYears": 125,
+          "maximumAgeDice": "+3d20 years",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 33
+          }
+        },
+        "half-orc": {
+          "middleAgeYears": 30,
+          "oldYears": 45,
+          "venerableYears": 60,
+          "maximumAgeDice": "+2d10 years",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 34
+          }
+        },
+        "halfling": {
+          "middleAgeYears": 50,
+          "oldYears": 75,
+          "venerableYears": 100,
+          "maximumAgeDice": "+5d20 years",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 35
+          }
+        }
+      },
+      "agingSteps": [
+        {
+          "stage": "middle age",
+          "physicalPenalty": 1,
+          "mentalBonus": 1,
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 37
+          }
+        },
+        {
+          "stage": "old age",
+          "physicalPenalty": 2,
+          "mentalBonus": 1,
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 39
+          }
+        },
+        {
+          "stage": "venerable age",
+          "physicalPenalty": 3,
+          "mentalBonus": 1,
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 41
+          }
+        }
+      ],
+      "heightAndWeightById": {
+        "human:male": {
+          "baseHeightInches": 58,
+          "heightDice": "2d10",
+          "baseWeightLb": 120.0,
+          "weightMultiplier": "2d4",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 50
+          }
+        },
+        "human:female": {
+          "baseHeightInches": 53,
+          "heightDice": "2d10",
+          "baseWeightLb": 85.0,
+          "weightMultiplier": "2d4",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 51
+          }
+        },
+        "dwarf:male": {
+          "baseHeightInches": 45,
+          "heightDice": "2d4",
+          "baseWeightLb": 130.0,
+          "weightMultiplier": "2d6",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 52
+          }
+        },
+        "dwarf:female": {
+          "baseHeightInches": 43,
+          "heightDice": "2d4",
+          "baseWeightLb": 100.0,
+          "weightMultiplier": "2d6",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 53
+          }
+        },
+        "elf:male": {
+          "baseHeightInches": 53,
+          "heightDice": "2d6",
+          "baseWeightLb": 85.0,
+          "weightMultiplier": "1d6",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 54
+          }
+        },
+        "elf:female": {
+          "baseHeightInches": 53,
+          "heightDice": "2d6",
+          "baseWeightLb": 80.0,
+          "weightMultiplier": "1d6",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 55
+          }
+        },
+        "gnome:male": {
+          "baseHeightInches": 36,
+          "heightDice": "2d4",
+          "baseWeightLb": 40.0,
+          "weightMultiplier": "0",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 56
+          }
+        },
+        "gnome:female": {
+          "baseHeightInches": 34,
+          "heightDice": "2d4",
+          "baseWeightLb": 35.0,
+          "weightMultiplier": "0",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 57
+          }
+        },
+        "half-elf:male": {
+          "baseHeightInches": 55,
+          "heightDice": "2d8",
+          "baseWeightLb": 100.0,
+          "weightMultiplier": "2d4",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 58
+          }
+        },
+        "half-elf:female": {
+          "baseHeightInches": 53,
+          "heightDice": "2d8",
+          "baseWeightLb": 80.0,
+          "weightMultiplier": "2d4",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 59
+          }
+        },
+        "half-orc:male": {
+          "baseHeightInches": 58,
+          "heightDice": "2d12",
+          "baseWeightLb": 150.0,
+          "weightMultiplier": "2d6",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 60
+          }
+        },
+        "half-orc:female": {
+          "baseHeightInches": 53,
+          "heightDice": "2d12",
+          "baseWeightLb": 110.0,
+          "weightMultiplier": "2d6",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 61
+          }
+        },
+        "halfling:male": {
+          "baseHeightInches": 32,
+          "heightDice": "2d4",
+          "baseWeightLb": 30.0,
+          "weightMultiplier": "0",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 62
+          }
+        },
+        "halfling:female": {
+          "baseHeightInches": 30,
+          "heightDice": "2d4",
+          "baseWeightLb": 25.0,
+          "weightMultiplier": "0",
+          "source": {
+            "file": "VITAL STATISTICS.txt",
+            "line": 63
+          }
+        }
+      },
+      "classColumns": [
+        [
+          "barbarian",
+          "rogue",
+          "sorcerer"
+        ],
+        [
+          "bard",
+          "fighter",
+          "paladin",
+          "ranger"
+        ],
+        [
+          "cleric",
+          "druid",
+          "monk"
+        ]
+      ],
+      "source": {
+        "file": "VITAL STATISTICS.txt",
+        "line": 9
+      }
+    },
     "ruleIds": [
       "ability-score-generation",
       "starting-wealth-by-class",
@@ -58793,6 +59146,191 @@
         "text": "If you have 5 or more ranks in Spellcraft, you get a +2 bonus on Use Magic Device checks related to scrolls."
       }
     ],
+    "influencingAttitudes": {
+      "orderedAttitudes": [
+        "Hostile",
+        "Unfriendly",
+        "Indifferent",
+        "Friendly",
+        "Helpful"
+      ],
+      "matrix": {
+        "Hostile": {
+          "Hostile": {
+            "dc": null,
+            "cellText": "Less than 20",
+            "unreachable": true
+          },
+          "Unfriendly": {
+            "dc": 20,
+            "cellText": "20"
+          },
+          "Indifferent": {
+            "dc": 25,
+            "cellText": "25"
+          },
+          "Friendly": {
+            "dc": 35,
+            "cellText": "35"
+          },
+          "Helpful": {
+            "dc": 50,
+            "cellText": "50"
+          }
+        },
+        "Unfriendly": {
+          "Hostile": {
+            "dc": null,
+            "cellText": "Less than 5",
+            "unreachable": true
+          },
+          "Unfriendly": {
+            "dc": 5,
+            "cellText": "5"
+          },
+          "Indifferent": {
+            "dc": 15,
+            "cellText": "15"
+          },
+          "Friendly": {
+            "dc": 25,
+            "cellText": "25"
+          },
+          "Helpful": {
+            "dc": 40,
+            "cellText": "40"
+          }
+        },
+        "Indifferent": {
+          "Hostile": {
+            "dc": null,
+            "cellText": "—"
+          },
+          "Unfriendly": {
+            "dc": null,
+            "cellText": "Less than 1",
+            "unreachable": true
+          },
+          "Indifferent": {
+            "dc": 1,
+            "cellText": "1"
+          },
+          "Friendly": {
+            "dc": 15,
+            "cellText": "15"
+          },
+          "Helpful": {
+            "dc": 30,
+            "cellText": "30"
+          }
+        },
+        "Friendly": {
+          "Hostile": {
+            "dc": null,
+            "cellText": "—"
+          },
+          "Unfriendly": {
+            "dc": null,
+            "cellText": "—"
+          },
+          "Indifferent": {
+            "dc": null,
+            "cellText": "Less than 1",
+            "unreachable": true
+          },
+          "Friendly": {
+            "dc": 1,
+            "cellText": "1"
+          },
+          "Helpful": {
+            "dc": 20,
+            "cellText": "20"
+          }
+        },
+        "Helpful": {
+          "Hostile": {
+            "dc": null,
+            "cellText": "—"
+          },
+          "Unfriendly": {
+            "dc": null,
+            "cellText": "—"
+          },
+          "Indifferent": {
+            "dc": null,
+            "cellText": "—"
+          },
+          "Friendly": {
+            "dc": null,
+            "cellText": "Less than 1",
+            "unreachable": true
+          },
+          "Helpful": {
+            "dc": 1,
+            "cellText": "1"
+          }
+        }
+      },
+      "behaviorsById": {
+        "hostile": {
+          "means": "Will take risks to hurt you",
+          "possibleActions": "Attack, interfere, berate, flee",
+          "source": {
+            "file": "SKILLS.txt",
+            "line": 320
+          }
+        },
+        "unfriendly": {
+          "means": "Wishes you ill",
+          "possibleActions": "Mislead, gossip, avoid, watch suspiciously, insult",
+          "source": {
+            "file": "SKILLS.txt",
+            "line": 321
+          }
+        },
+        "indifferent": {
+          "means": "Doesn’t much care",
+          "possibleActions": "Socially expected interaction",
+          "source": {
+            "file": "SKILLS.txt",
+            "line": 322
+          }
+        },
+        "friendly": {
+          "means": "Wishes you well",
+          "possibleActions": "Chat, advise, offer limited help, advocate",
+          "source": {
+            "file": "SKILLS.txt",
+            "line": 323
+          }
+        },
+        "helpful": {
+          "means": "Will take risks to help you",
+          "possibleActions": "Protect, back up, heal, aid",
+          "source": {
+            "file": "SKILLS.txt",
+            "line": 324
+          }
+        }
+      },
+      "actionText": "Action: Changing others’ attitudes with Diplomacy generally takes at least 1 full minute (10 consecutive full-round actions). In some situations, this time requirement may greatly increase. A rushed Diplomacy check can be made as a full-round action, but you take a –10 penalty on the check.",
+      "rushedText": "Action: Changing others’ attitudes with Diplomacy generally takes at least 1 full minute (10 consecutive full-round actions). In some situations, this time requirement may greatly increase. A rushed Diplomacy check can be made as a full-round action, but you take a –10 penalty on the check.",
+      "rushedPenalty": -10,
+      "source": {
+        "file": "SKILLS.txt",
+        "line": 309
+      }
+    },
+    "knowledgeMonsterIdentification": {
+      "dcBase": 10,
+      "dcPerHitDie": 1,
+      "oneMorePiecePer": 5,
+      "text": "In many cases, you can use this skill to identify monsters and their special powers or vulnerabilities. In general, the DC of such a check equals 10 + the monster’s HD. A successful check allows you to remember a bit of useful information about that monster. For every 5 points by which your check result exceeds the DC, you recall another piece of useful information.",
+      "source": {
+        "file": "SKILLS.txt",
+        "line": 754
+      }
+    },
     "animalTraining": {
       "skillId": "handle-animal",
       "tricksById": {
@@ -217864,6 +218402,706 @@
         }
       ]
     },
+    "overlandMovement": {
+      "speeds": {
+        "one round (tactical)": {
+          "walk": {
+            "bySpeedFt": {
+              "15": 15.0,
+              "20": 20.0,
+              "30": 30.0,
+              "40": 40.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 24
+            }
+          },
+          "hustle": {
+            "bySpeedFt": {
+              "15": 30.0,
+              "20": 40.0,
+              "30": 60.0,
+              "40": 80.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 25
+            }
+          },
+          "run": {
+            "bySpeedFt": {
+              "15": 60.0,
+              "20": 80.0,
+              "30": 120.0,
+              "40": 160.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 27
+            }
+          }
+        },
+        "one minute (local)": {
+          "walk": {
+            "bySpeedFt": {
+              "15": 150.0,
+              "20": 200.0,
+              "30": 300.0,
+              "40": 400.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 29
+            }
+          },
+          "hustle": {
+            "bySpeedFt": {
+              "15": 300.0,
+              "20": 400.0,
+              "30": 600.0,
+              "40": 800.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 30
+            }
+          },
+          "run": {
+            "bySpeedFt": {
+              "15": 600.0,
+              "20": 800.0,
+              "30": 1200.0,
+              "40": 1600.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 32
+            }
+          }
+        },
+        "one hour (overland)": {
+          "walk": {
+            "bySpeedFt": {
+              "15": 1.5,
+              "20": 2.0,
+              "30": 3.0,
+              "40": 4.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 34
+            }
+          },
+          "hustle": {
+            "bySpeedFt": {
+              "15": 3.0,
+              "20": 4.0,
+              "30": 6.0,
+              "40": 8.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 35
+            }
+          },
+          "run": {
+            "bySpeedFt": {
+              "15": 0.0,
+              "20": 0.0,
+              "30": 0.0,
+              "40": 0.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 36
+            }
+          }
+        },
+        "one day (overland)": {
+          "walk": {
+            "bySpeedFt": {
+              "15": 12.0,
+              "20": 16.0,
+              "30": 24.0,
+              "40": 32.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 38
+            }
+          },
+          "hustle": {
+            "bySpeedFt": {
+              "15": 0.0,
+              "20": 0.0,
+              "30": 0.0,
+              "40": 0.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 39
+            }
+          },
+          "run": {
+            "bySpeedFt": {
+              "15": 0.0,
+              "20": 0.0,
+              "30": 0.0,
+              "40": 0.0
+            },
+            "source": {
+              "file": "MOVEMENT & TRAVEL.txt",
+              "line": 40
+            }
+          }
+        }
+      },
+      "terrainById": {
+        "desert, sandy": {
+          "terrain": "Desert, sandy",
+          "multiplier": {
+            "highway": 1.0,
+            "road-or-trail": 0.5,
+            "trackless": 0.5
+          },
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 45
+          }
+        },
+        "forest": {
+          "terrain": "Forest",
+          "multiplier": {
+            "highway": 1.0,
+            "road-or-trail": 1.0,
+            "trackless": 0.5
+          },
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 46
+          }
+        },
+        "hills": {
+          "terrain": "Hills",
+          "multiplier": {
+            "highway": 1.0,
+            "road-or-trail": 0.75,
+            "trackless": 0.5
+          },
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 47
+          }
+        },
+        "jungle": {
+          "terrain": "Jungle",
+          "multiplier": {
+            "highway": 1.0,
+            "road-or-trail": 0.75,
+            "trackless": 0.25
+          },
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 48
+          }
+        },
+        "moor": {
+          "terrain": "Moor",
+          "multiplier": {
+            "highway": 1.0,
+            "road-or-trail": 1.0,
+            "trackless": 0.75
+          },
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 49
+          }
+        },
+        "mountains": {
+          "terrain": "Mountains",
+          "multiplier": {
+            "highway": 0.75,
+            "road-or-trail": 0.75,
+            "trackless": 0.5
+          },
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 50
+          }
+        },
+        "plains": {
+          "terrain": "Plains",
+          "multiplier": {
+            "highway": 1.0,
+            "road-or-trail": 1.0,
+            "trackless": 0.75
+          },
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 51
+          }
+        },
+        "swamp": {
+          "terrain": "Swamp",
+          "multiplier": {
+            "highway": 1.0,
+            "road-or-trail": 0.75,
+            "trackless": 0.5
+          },
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 52
+          }
+        },
+        "tundra, frozen": {
+          "terrain": "Tundra, frozen",
+          "multiplier": {
+            "highway": 1.0,
+            "road-or-trail": 0.75,
+            "trackless": 0.75
+          },
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 53
+          }
+        }
+      },
+      "hamperedById": {
+        "difficult terrain": {
+          "condition": "Difficult terrain",
+          "additionalCost": 2.0,
+          "special": "May require a skill check",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 58
+          }
+        },
+        "obstacle": {
+          "condition": "Obstacle",
+          "additionalCost": 2.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 59
+          }
+        },
+        "poor visibility": {
+          "condition": "Poor visibility",
+          "additionalCost": 2.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 60
+          }
+        },
+        "impassable": {
+          "condition": "Impassable",
+          "additionalCost": null,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 61
+          }
+        }
+      },
+      "mountsAndVehicles": [
+        {
+          "kind": "mount",
+          "name": "Light horse or light warhorse",
+          "perHourMiles": 6.0,
+          "perDayMiles": 48.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 67
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Light horse (151–450 lb.)",
+          "perHourMiles": 4.0,
+          "perDayMiles": 32.0,
+          "special": "Quadrupeds, such as horses, can carry heavier loads than characters can. See Carrying Capacity, above, for more information.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 68
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Light warhorse (231–690 lb.)",
+          "perHourMiles": 4.0,
+          "perDayMiles": 32.0,
+          "special": "Quadrupeds, such as horses, can carry heavier loads than characters can. See Carrying Capacity, above, for more information.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 69
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Heavy horse or heavy warhorse",
+          "perHourMiles": 5.0,
+          "perDayMiles": 40.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 70
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Heavy horse (201–600 lb.)",
+          "perHourMiles": 3.5,
+          "perDayMiles": 28.0,
+          "special": "Quadrupeds, such as horses, can carry heavier loads than characters can. See Carrying Capacity, above, for more information.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 71
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Heavy warhorse (301–900 lb.)",
+          "perHourMiles": 3.5,
+          "perDayMiles": 28.0,
+          "special": "Quadrupeds, such as horses, can carry heavier loads than characters can. See Carrying Capacity, above, for more information.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 72
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Pony or warpony",
+          "perHourMiles": 4.0,
+          "perDayMiles": 32.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 73
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Pony (76–225 lb.)",
+          "perHourMiles": 3.0,
+          "perDayMiles": 24.0,
+          "special": "Quadrupeds, such as horses, can carry heavier loads than characters can. See Carrying Capacity, above, for more information.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 74
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Warpony (101–300 lb.)",
+          "perHourMiles": 3.0,
+          "perDayMiles": 24.0,
+          "special": "Quadrupeds, such as horses, can carry heavier loads than characters can. See Carrying Capacity, above, for more information.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 75
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Donkey or mule",
+          "perHourMiles": 3.0,
+          "perDayMiles": 24.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 76
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Donkey (51–150 lb.)",
+          "perHourMiles": 2.0,
+          "perDayMiles": 16.0,
+          "special": "Quadrupeds, such as horses, can carry heavier loads than characters can. See Carrying Capacity, above, for more information.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 77
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Mule (231–690 lb.)",
+          "perHourMiles": 2.0,
+          "perDayMiles": 16.0,
+          "special": "Quadrupeds, such as horses, can carry heavier loads than characters can. See Carrying Capacity, above, for more information.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 78
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Dog, riding",
+          "perHourMiles": 4.0,
+          "perDayMiles": 32.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 79
+          }
+        },
+        {
+          "kind": "mount",
+          "name": "Dog, riding (101–300 lb.)",
+          "perHourMiles": 3.0,
+          "perDayMiles": 24.0,
+          "special": "Quadrupeds, such as horses, can carry heavier loads than characters can. See Carrying Capacity, above, for more information.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 80
+          }
+        },
+        {
+          "kind": "vehicle",
+          "name": "Cart or wagon",
+          "perHourMiles": 2.0,
+          "perDayMiles": 16.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 82
+          }
+        },
+        {
+          "kind": "ship",
+          "name": "Raft or barge (poled or towed)",
+          "perHourMiles": 0.5,
+          "perDayMiles": 5.0,
+          "special": "Rafts, barges, keelboats, and rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. In addition to 10 hours of being rowed, the vehicle can also float an additional 14 hours, if someone can guide it, so add an additional 42 miles to the daily distance traveled. These vehicles can’t be rowed against any significant current, but they can be pulled upstream by draft animals on the shores.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 84
+          }
+        },
+        {
+          "kind": "ship",
+          "name": "Keelboat (rowed)",
+          "perHourMiles": 1.0,
+          "perDayMiles": 10.0,
+          "special": "Rafts, barges, keelboats, and rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. In addition to 10 hours of being rowed, the vehicle can also float an additional 14 hours, if someone can guide it, so add an additional 42 miles to the daily distance traveled. These vehicles can’t be rowed against any significant current, but they can be pulled upstream by draft animals on the shores.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 85
+          }
+        },
+        {
+          "kind": "ship",
+          "name": "Rowboat (rowed)",
+          "perHourMiles": 1.5,
+          "perDayMiles": 15.0,
+          "special": "Rafts, barges, keelboats, and rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. In addition to 10 hours of being rowed, the vehicle can also float an additional 14 hours, if someone can guide it, so add an additional 42 miles to the daily distance traveled. These vehicles can’t be rowed against any significant current, but they can be pulled upstream by draft animals on the shores.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 86
+          }
+        },
+        {
+          "kind": "ship",
+          "name": "Sailing ship (sailed)",
+          "perHourMiles": 2.0,
+          "perDayMiles": 48.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 87
+          }
+        },
+        {
+          "kind": "ship",
+          "name": "Warship (sailed and rowed)",
+          "perHourMiles": 2.5,
+          "perDayMiles": 60.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 88
+          }
+        },
+        {
+          "kind": "ship",
+          "name": "Longship (sailed and rowed)",
+          "perHourMiles": 3.0,
+          "perDayMiles": 72.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 89
+          }
+        },
+        {
+          "kind": "ship",
+          "name": "Galley (rowed and sailed)",
+          "perHourMiles": 4.0,
+          "perDayMiles": 96.0,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 90
+          }
+        }
+      ],
+      "source": {
+        "file": "MOVEMENT & TRAVEL.txt",
+        "line": 19
+      }
+    },
+    "illumination": {
+      "sourcesById": {
+        "candle": {
+          "kind": "object",
+          "name": "Candle",
+          "footnote": null,
+          "brightRadiusFt": null,
+          "shadowyRadiusFt": 5.0,
+          "durationText": "1 hr.",
+          "cone": false,
+          "special": "A candle does not provide bright illumination, only shadowy illumination.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 6
+          }
+        },
+        "everburning-torch": {
+          "kind": "object",
+          "name": "Everburning Torch",
+          "footnote": null,
+          "brightRadiusFt": 20.0,
+          "shadowyRadiusFt": 40.0,
+          "durationText": "Permanent",
+          "cone": false,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 7
+          }
+        },
+        "lamp-common": {
+          "kind": "object",
+          "name": "Lamp, common",
+          "footnote": null,
+          "brightRadiusFt": 15.0,
+          "shadowyRadiusFt": 30.0,
+          "durationText": "6 hr./pint",
+          "cone": false,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 8
+          }
+        },
+        "lantern-bullseye": {
+          "kind": "object",
+          "name": "Lantern, bullseye",
+          "footnote": "2",
+          "brightRadiusFt": 60.0,
+          "shadowyRadiusFt": 120.0,
+          "durationText": "6 hr./pint",
+          "cone": true,
+          "special": "A bullseye lantern illuminates a cone, not a radius.",
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 9
+          }
+        },
+        "sunrod": {
+          "kind": "object",
+          "name": "Sunrod",
+          "footnote": null,
+          "brightRadiusFt": 30.0,
+          "shadowyRadiusFt": 60.0,
+          "durationText": "6 hr.",
+          "cone": false,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 11
+          }
+        },
+        "torch": {
+          "kind": "object",
+          "name": "Torch",
+          "footnote": null,
+          "brightRadiusFt": 20.0,
+          "shadowyRadiusFt": 40.0,
+          "durationText": "1 hr.",
+          "cone": false,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 12
+          }
+        },
+        "continual-flame": {
+          "kind": "spell",
+          "name": "Continual flame",
+          "footnote": null,
+          "brightRadiusFt": 20.0,
+          "shadowyRadiusFt": 40.0,
+          "durationText": "Permanent",
+          "cone": false,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 14
+          }
+        },
+        "dancing-lights-torches": {
+          "kind": "spell",
+          "name": "Dancing lights (torches)",
+          "footnote": null,
+          "brightRadiusFt": 20.0,
+          "shadowyRadiusFt": 40.0,
+          "durationText": "1 min.",
+          "cone": false,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 15
+          }
+        },
+        "daylight": {
+          "kind": "spell",
+          "name": "Daylight",
+          "footnote": null,
+          "brightRadiusFt": 60.0,
+          "shadowyRadiusFt": 120.0,
+          "durationText": "30 min.",
+          "cone": false,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 16
+          }
+        },
+        "light": {
+          "kind": "spell",
+          "name": "Light",
+          "footnote": null,
+          "brightRadiusFt": 20.0,
+          "shadowyRadiusFt": 40.0,
+          "durationText": "10 min.",
+          "cone": false,
+          "special": null,
+          "source": {
+            "file": "MOVEMENT & TRAVEL.txt",
+            "line": 17
+          }
+        }
+      },
+      "source": {
+        "file": "MOVEMENT & TRAVEL.txt",
+        "line": 3
+      }
+    },
     "lookups": {
       "spellcastingAbilityTable": {
         "note": "Universal spellcasting rule (BARD.txt / CLERIC.txt): spell level that can be cast/learned is limited by the spellcasting ability score: score 10 → 0-level only; each +1 score unlocks one higher spell level (11 → 1st, 12 → 2nd … 19 → 9th). Applies to Adepts/Paladins/Rangers/Clerics/Druids (Wisdom), Bards/Sorcerers (Charisma), Magewrights/Wizards (Intelligence).",
@@ -359005,6 +360243,195 @@
         "kind": "reference",
         "corePath": "/progression/races/14/effective/languages"
       },
+      "progression.vitalStatisticsByRaceId": {
+        "title": "Progression.vital statistics by race id",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/source"
+      },
+      "progression.vitalStatisticsByRaceId/startingAgesByRaceId": {
+        "title": "Starting ages by race id",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId"
+      },
+      "progression.vitalStatisticsByRaceId/startingAgesByRaceId/human": {
+        "title": "Human",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/human",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/human/source"
+      },
+      "progression.vitalStatisticsByRaceId/startingAgesByRaceId/dwarf": {
+        "title": "Dwarf",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/dwarf",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/dwarf/source"
+      },
+      "progression.vitalStatisticsByRaceId/startingAgesByRaceId/elf": {
+        "title": "Elf",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/elf",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/elf/source"
+      },
+      "progression.vitalStatisticsByRaceId/startingAgesByRaceId/gnome": {
+        "title": "Gnome",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/gnome",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/gnome/source"
+      },
+      "progression.vitalStatisticsByRaceId/startingAgesByRaceId/half-elf": {
+        "title": "Half elf",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/half-elf",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/half-elf/source"
+      },
+      "progression.vitalStatisticsByRaceId/startingAgesByRaceId/half-orc": {
+        "title": "Half orc",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/half-orc",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/half-orc/source"
+      },
+      "progression.vitalStatisticsByRaceId/startingAgesByRaceId/halfling": {
+        "title": "Halfling",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/halfling",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/startingAgesByRaceId/halfling/source"
+      },
+      "progression.vitalStatisticsByRaceId/agingByRaceId": {
+        "title": "Aging by race id",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/agingByRaceId"
+      },
+      "progression.vitalStatisticsByRaceId/agingByRaceId/human": {
+        "title": "Human",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/human",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/human/source"
+      },
+      "progression.vitalStatisticsByRaceId/agingByRaceId/dwarf": {
+        "title": "Dwarf",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/dwarf",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/dwarf/source"
+      },
+      "progression.vitalStatisticsByRaceId/agingByRaceId/elf": {
+        "title": "Elf",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/elf",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/elf/source"
+      },
+      "progression.vitalStatisticsByRaceId/agingByRaceId/gnome": {
+        "title": "Gnome",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/gnome",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/gnome/source"
+      },
+      "progression.vitalStatisticsByRaceId/agingByRaceId/half-elf": {
+        "title": "Half elf",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/half-elf",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/half-elf/source"
+      },
+      "progression.vitalStatisticsByRaceId/agingByRaceId/half-orc": {
+        "title": "Half orc",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/half-orc",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/half-orc/source"
+      },
+      "progression.vitalStatisticsByRaceId/agingByRaceId/halfling": {
+        "title": "Halfling",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/halfling",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/agingByRaceId/halfling/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById": {
+        "title": "Height and weight by id",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/human:male": {
+        "title": "Human:male",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/human:male",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/human:male/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/human:female": {
+        "title": "Human:female",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/human:female",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/human:female/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/dwarf:male": {
+        "title": "Dwarf:male",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/dwarf:male",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/dwarf:male/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/dwarf:female": {
+        "title": "Dwarf:female",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/dwarf:female",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/dwarf:female/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/elf:male": {
+        "title": "Elf:male",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/elf:male",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/elf:male/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/elf:female": {
+        "title": "Elf:female",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/elf:female",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/elf:female/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/gnome:male": {
+        "title": "Gnome:male",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/gnome:male",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/gnome:male/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/gnome:female": {
+        "title": "Gnome:female",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/gnome:female",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/gnome:female/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/half-elf:male": {
+        "title": "Half elf:male",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/half-elf:male",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/half-elf:male/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/half-elf:female": {
+        "title": "Half elf:female",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/half-elf:female",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/half-elf:female/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/half-orc:male": {
+        "title": "Half orc:male",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/half-orc:male",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/half-orc:male/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/half-orc:female": {
+        "title": "Half orc:female",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/half-orc:female",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/half-orc:female/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/halfling:male": {
+        "title": "Halfling:male",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/halfling:male",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/halfling:male/source"
+      },
+      "progression.vitalStatisticsByRaceId/heightAndWeightById/halfling:female": {
+        "title": "Halfling:female",
+        "kind": "reference",
+        "corePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/halfling:female",
+        "sourcePath": "/progression/vitalStatisticsByRaceId/heightAndWeightById/halfling:female/source"
+      },
       "progression.ruleIds": {
         "title": "Rule ids",
         "kind": "reference",
@@ -359720,6 +361147,209 @@
         "title": "To",
         "kind": "reference",
         "corePath": "/skills/synergies/28/to"
+      },
+      "skills.influencingAttitudes": {
+        "title": "Skills.influencing attitudes",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes",
+        "sourcePath": "/skills/influencingAttitudes/source"
+      },
+      "skills.influencingAttitudes/matrix": {
+        "title": "Matrix",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix"
+      },
+      "skills.influencingAttitudes/matrix/Hostile": {
+        "title": "Hostile",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Hostile"
+      },
+      "skills.influencingAttitudes/matrix/Hostile/Hostile": {
+        "title": "Hostile",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Hostile/Hostile"
+      },
+      "skills.influencingAttitudes/matrix/Hostile/Unfriendly": {
+        "title": "Unfriendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Hostile/Unfriendly"
+      },
+      "skills.influencingAttitudes/matrix/Hostile/Indifferent": {
+        "title": "Indifferent",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Hostile/Indifferent"
+      },
+      "skills.influencingAttitudes/matrix/Hostile/Friendly": {
+        "title": "Friendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Hostile/Friendly"
+      },
+      "skills.influencingAttitudes/matrix/Hostile/Helpful": {
+        "title": "Helpful",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Hostile/Helpful"
+      },
+      "skills.influencingAttitudes/matrix/Unfriendly": {
+        "title": "Unfriendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Unfriendly"
+      },
+      "skills.influencingAttitudes/matrix/Unfriendly/Hostile": {
+        "title": "Hostile",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Unfriendly/Hostile"
+      },
+      "skills.influencingAttitudes/matrix/Unfriendly/Unfriendly": {
+        "title": "Unfriendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Unfriendly/Unfriendly"
+      },
+      "skills.influencingAttitudes/matrix/Unfriendly/Indifferent": {
+        "title": "Indifferent",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Unfriendly/Indifferent"
+      },
+      "skills.influencingAttitudes/matrix/Unfriendly/Friendly": {
+        "title": "Friendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Unfriendly/Friendly"
+      },
+      "skills.influencingAttitudes/matrix/Unfriendly/Helpful": {
+        "title": "Helpful",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Unfriendly/Helpful"
+      },
+      "skills.influencingAttitudes/matrix/Indifferent": {
+        "title": "Indifferent",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Indifferent"
+      },
+      "skills.influencingAttitudes/matrix/Indifferent/Hostile": {
+        "title": "Hostile",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Indifferent/Hostile"
+      },
+      "skills.influencingAttitudes/matrix/Indifferent/Unfriendly": {
+        "title": "Unfriendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Indifferent/Unfriendly"
+      },
+      "skills.influencingAttitudes/matrix/Indifferent/Indifferent": {
+        "title": "Indifferent",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Indifferent/Indifferent"
+      },
+      "skills.influencingAttitudes/matrix/Indifferent/Friendly": {
+        "title": "Friendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Indifferent/Friendly"
+      },
+      "skills.influencingAttitudes/matrix/Indifferent/Helpful": {
+        "title": "Helpful",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Indifferent/Helpful"
+      },
+      "skills.influencingAttitudes/matrix/Friendly": {
+        "title": "Friendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Friendly"
+      },
+      "skills.influencingAttitudes/matrix/Friendly/Hostile": {
+        "title": "Hostile",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Friendly/Hostile"
+      },
+      "skills.influencingAttitudes/matrix/Friendly/Unfriendly": {
+        "title": "Unfriendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Friendly/Unfriendly"
+      },
+      "skills.influencingAttitudes/matrix/Friendly/Indifferent": {
+        "title": "Indifferent",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Friendly/Indifferent"
+      },
+      "skills.influencingAttitudes/matrix/Friendly/Friendly": {
+        "title": "Friendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Friendly/Friendly"
+      },
+      "skills.influencingAttitudes/matrix/Friendly/Helpful": {
+        "title": "Helpful",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Friendly/Helpful"
+      },
+      "skills.influencingAttitudes/matrix/Helpful": {
+        "title": "Helpful",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Helpful"
+      },
+      "skills.influencingAttitudes/matrix/Helpful/Hostile": {
+        "title": "Hostile",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Helpful/Hostile"
+      },
+      "skills.influencingAttitudes/matrix/Helpful/Unfriendly": {
+        "title": "Unfriendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Helpful/Unfriendly"
+      },
+      "skills.influencingAttitudes/matrix/Helpful/Indifferent": {
+        "title": "Indifferent",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Helpful/Indifferent"
+      },
+      "skills.influencingAttitudes/matrix/Helpful/Friendly": {
+        "title": "Friendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Helpful/Friendly"
+      },
+      "skills.influencingAttitudes/matrix/Helpful/Helpful": {
+        "title": "Helpful",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/matrix/Helpful/Helpful"
+      },
+      "skills.influencingAttitudes/behaviorsById": {
+        "title": "Behaviors by id",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/behaviorsById"
+      },
+      "skills.influencingAttitudes/behaviorsById/hostile": {
+        "title": "Hostile",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/behaviorsById/hostile",
+        "sourcePath": "/skills/influencingAttitudes/behaviorsById/hostile/source"
+      },
+      "skills.influencingAttitudes/behaviorsById/unfriendly": {
+        "title": "Unfriendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/behaviorsById/unfriendly",
+        "sourcePath": "/skills/influencingAttitudes/behaviorsById/unfriendly/source"
+      },
+      "skills.influencingAttitudes/behaviorsById/indifferent": {
+        "title": "Indifferent",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/behaviorsById/indifferent",
+        "sourcePath": "/skills/influencingAttitudes/behaviorsById/indifferent/source"
+      },
+      "skills.influencingAttitudes/behaviorsById/friendly": {
+        "title": "Friendly",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/behaviorsById/friendly",
+        "sourcePath": "/skills/influencingAttitudes/behaviorsById/friendly/source"
+      },
+      "skills.influencingAttitudes/behaviorsById/helpful": {
+        "title": "Helpful",
+        "kind": "reference",
+        "corePath": "/skills/influencingAttitudes/behaviorsById/helpful",
+        "sourcePath": "/skills/influencingAttitudes/behaviorsById/helpful/source"
+      },
+      "skills.knowledgeMonsterIdentification": {
+        "title": "Skills.knowledge monster identification",
+        "kind": "reference",
+        "corePath": "/skills/knowledgeMonsterIdentification",
+        "textPath": "/skills/knowledgeMonsterIdentification/text",
+        "sourcePath": "/skills/knowledgeMonsterIdentification/source"
       },
       "skills.animalTraining": {
         "title": "Skills.animal training",
@@ -451636,6 +453266,373 @@
         "title": "Dc",
         "kind": "reference",
         "corePath": "/mechanics/listenCheckDCs/rows/6/dc"
+      },
+      "mechanics.overlandMovement": {
+        "title": "Mechanics.overland movement",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement",
+        "sourcePath": "/mechanics/overlandMovement/source"
+      },
+      "mechanics.overlandMovement/speeds": {
+        "title": "Speeds",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds"
+      },
+      "mechanics.overlandMovement/speeds/one round (tactical)": {
+        "title": "One round (tactical)",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one round (tactical)"
+      },
+      "mechanics.overlandMovement/speeds/one round (tactical)/walk": {
+        "title": "Walk",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one round (tactical)/walk",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one round (tactical)/walk/source"
+      },
+      "mechanics.overlandMovement/speeds/one round (tactical)/walk/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one round (tactical)/walk/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one round (tactical)/hustle": {
+        "title": "Hustle",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one round (tactical)/hustle",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one round (tactical)/hustle/source"
+      },
+      "mechanics.overlandMovement/speeds/one round (tactical)/hustle/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one round (tactical)/hustle/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one round (tactical)/run": {
+        "title": "Run",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one round (tactical)/run",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one round (tactical)/run/source"
+      },
+      "mechanics.overlandMovement/speeds/one round (tactical)/run/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one round (tactical)/run/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one minute (local)": {
+        "title": "One minute (local)",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one minute (local)"
+      },
+      "mechanics.overlandMovement/speeds/one minute (local)/walk": {
+        "title": "Walk",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one minute (local)/walk",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one minute (local)/walk/source"
+      },
+      "mechanics.overlandMovement/speeds/one minute (local)/walk/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one minute (local)/walk/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one minute (local)/hustle": {
+        "title": "Hustle",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one minute (local)/hustle",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one minute (local)/hustle/source"
+      },
+      "mechanics.overlandMovement/speeds/one minute (local)/hustle/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one minute (local)/hustle/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one minute (local)/run": {
+        "title": "Run",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one minute (local)/run",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one minute (local)/run/source"
+      },
+      "mechanics.overlandMovement/speeds/one minute (local)/run/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one minute (local)/run/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one hour (overland)": {
+        "title": "One hour (overland)",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one hour (overland)"
+      },
+      "mechanics.overlandMovement/speeds/one hour (overland)/walk": {
+        "title": "Walk",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one hour (overland)/walk",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one hour (overland)/walk/source"
+      },
+      "mechanics.overlandMovement/speeds/one hour (overland)/walk/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one hour (overland)/walk/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one hour (overland)/hustle": {
+        "title": "Hustle",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one hour (overland)/hustle",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one hour (overland)/hustle/source"
+      },
+      "mechanics.overlandMovement/speeds/one hour (overland)/hustle/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one hour (overland)/hustle/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one hour (overland)/run": {
+        "title": "Run",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one hour (overland)/run",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one hour (overland)/run/source"
+      },
+      "mechanics.overlandMovement/speeds/one hour (overland)/run/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one hour (overland)/run/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one day (overland)": {
+        "title": "One day (overland)",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one day (overland)"
+      },
+      "mechanics.overlandMovement/speeds/one day (overland)/walk": {
+        "title": "Walk",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one day (overland)/walk",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one day (overland)/walk/source"
+      },
+      "mechanics.overlandMovement/speeds/one day (overland)/walk/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one day (overland)/walk/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one day (overland)/hustle": {
+        "title": "Hustle",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one day (overland)/hustle",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one day (overland)/hustle/source"
+      },
+      "mechanics.overlandMovement/speeds/one day (overland)/hustle/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one day (overland)/hustle/bySpeedFt"
+      },
+      "mechanics.overlandMovement/speeds/one day (overland)/run": {
+        "title": "Run",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one day (overland)/run",
+        "sourcePath": "/mechanics/overlandMovement/speeds/one day (overland)/run/source"
+      },
+      "mechanics.overlandMovement/speeds/one day (overland)/run/bySpeedFt": {
+        "title": "By speed ft",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/speeds/one day (overland)/run/bySpeedFt"
+      },
+      "mechanics.overlandMovement/terrainById": {
+        "title": "Terrain by id",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById"
+      },
+      "mechanics.overlandMovement/terrainById/desert, sandy": {
+        "title": "Desert, sandy",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/desert, sandy",
+        "sourcePath": "/mechanics/overlandMovement/terrainById/desert, sandy/source"
+      },
+      "mechanics.overlandMovement/terrainById/desert, sandy/multiplier": {
+        "title": "Multiplier",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/desert, sandy/multiplier"
+      },
+      "mechanics.overlandMovement/terrainById/forest": {
+        "title": "Forest",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/forest",
+        "sourcePath": "/mechanics/overlandMovement/terrainById/forest/source"
+      },
+      "mechanics.overlandMovement/terrainById/forest/multiplier": {
+        "title": "Multiplier",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/forest/multiplier"
+      },
+      "mechanics.overlandMovement/terrainById/hills": {
+        "title": "Hills",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/hills",
+        "sourcePath": "/mechanics/overlandMovement/terrainById/hills/source"
+      },
+      "mechanics.overlandMovement/terrainById/hills/multiplier": {
+        "title": "Multiplier",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/hills/multiplier"
+      },
+      "mechanics.overlandMovement/terrainById/jungle": {
+        "title": "Jungle",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/jungle",
+        "sourcePath": "/mechanics/overlandMovement/terrainById/jungle/source"
+      },
+      "mechanics.overlandMovement/terrainById/jungle/multiplier": {
+        "title": "Multiplier",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/jungle/multiplier"
+      },
+      "mechanics.overlandMovement/terrainById/moor": {
+        "title": "Moor",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/moor",
+        "sourcePath": "/mechanics/overlandMovement/terrainById/moor/source"
+      },
+      "mechanics.overlandMovement/terrainById/moor/multiplier": {
+        "title": "Multiplier",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/moor/multiplier"
+      },
+      "mechanics.overlandMovement/terrainById/mountains": {
+        "title": "Mountains",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/mountains",
+        "sourcePath": "/mechanics/overlandMovement/terrainById/mountains/source"
+      },
+      "mechanics.overlandMovement/terrainById/mountains/multiplier": {
+        "title": "Multiplier",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/mountains/multiplier"
+      },
+      "mechanics.overlandMovement/terrainById/plains": {
+        "title": "Plains",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/plains",
+        "sourcePath": "/mechanics/overlandMovement/terrainById/plains/source"
+      },
+      "mechanics.overlandMovement/terrainById/plains/multiplier": {
+        "title": "Multiplier",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/plains/multiplier"
+      },
+      "mechanics.overlandMovement/terrainById/swamp": {
+        "title": "Swamp",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/swamp",
+        "sourcePath": "/mechanics/overlandMovement/terrainById/swamp/source"
+      },
+      "mechanics.overlandMovement/terrainById/swamp/multiplier": {
+        "title": "Multiplier",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/swamp/multiplier"
+      },
+      "mechanics.overlandMovement/terrainById/tundra, frozen": {
+        "title": "Tundra, frozen",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/tundra, frozen",
+        "sourcePath": "/mechanics/overlandMovement/terrainById/tundra, frozen/source"
+      },
+      "mechanics.overlandMovement/terrainById/tundra, frozen/multiplier": {
+        "title": "Multiplier",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/terrainById/tundra, frozen/multiplier"
+      },
+      "mechanics.overlandMovement/hamperedById": {
+        "title": "Hampered by id",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/hamperedById"
+      },
+      "mechanics.overlandMovement/hamperedById/difficult terrain": {
+        "title": "Difficult terrain",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/hamperedById/difficult terrain",
+        "sourcePath": "/mechanics/overlandMovement/hamperedById/difficult terrain/source"
+      },
+      "mechanics.overlandMovement/hamperedById/obstacle": {
+        "title": "Obstacle",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/hamperedById/obstacle",
+        "sourcePath": "/mechanics/overlandMovement/hamperedById/obstacle/source"
+      },
+      "mechanics.overlandMovement/hamperedById/poor visibility": {
+        "title": "Poor visibility",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/hamperedById/poor visibility",
+        "sourcePath": "/mechanics/overlandMovement/hamperedById/poor visibility/source"
+      },
+      "mechanics.overlandMovement/hamperedById/impassable": {
+        "title": "Impassable",
+        "kind": "reference",
+        "corePath": "/mechanics/overlandMovement/hamperedById/impassable",
+        "sourcePath": "/mechanics/overlandMovement/hamperedById/impassable/source"
+      },
+      "mechanics.illumination": {
+        "title": "Mechanics.illumination",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination",
+        "sourcePath": "/mechanics/illumination/source"
+      },
+      "mechanics.illumination/sourcesById": {
+        "title": "Sources by id",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById"
+      },
+      "mechanics.illumination/sourcesById/candle": {
+        "title": "Candle",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/candle",
+        "sourcePath": "/mechanics/illumination/sourcesById/candle/source"
+      },
+      "mechanics.illumination/sourcesById/everburning-torch": {
+        "title": "Everburning Torch",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/everburning-torch",
+        "sourcePath": "/mechanics/illumination/sourcesById/everburning-torch/source"
+      },
+      "mechanics.illumination/sourcesById/lamp-common": {
+        "title": "Lamp, common",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/lamp-common",
+        "sourcePath": "/mechanics/illumination/sourcesById/lamp-common/source"
+      },
+      "mechanics.illumination/sourcesById/lantern-bullseye": {
+        "title": "Lantern, bullseye",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/lantern-bullseye",
+        "sourcePath": "/mechanics/illumination/sourcesById/lantern-bullseye/source"
+      },
+      "mechanics.illumination/sourcesById/sunrod": {
+        "title": "Sunrod",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/sunrod",
+        "sourcePath": "/mechanics/illumination/sourcesById/sunrod/source"
+      },
+      "mechanics.illumination/sourcesById/torch": {
+        "title": "Torch",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/torch",
+        "sourcePath": "/mechanics/illumination/sourcesById/torch/source"
+      },
+      "mechanics.illumination/sourcesById/continual-flame": {
+        "title": "Continual flame",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/continual-flame",
+        "sourcePath": "/mechanics/illumination/sourcesById/continual-flame/source"
+      },
+      "mechanics.illumination/sourcesById/dancing-lights-torches": {
+        "title": "Dancing lights (torches)",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/dancing-lights-torches",
+        "sourcePath": "/mechanics/illumination/sourcesById/dancing-lights-torches/source"
+      },
+      "mechanics.illumination/sourcesById/daylight": {
+        "title": "Daylight",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/daylight",
+        "sourcePath": "/mechanics/illumination/sourcesById/daylight/source"
+      },
+      "mechanics.illumination/sourcesById/light": {
+        "title": "Light",
+        "kind": "reference",
+        "corePath": "/mechanics/illumination/sourcesById/light",
+        "sourcePath": "/mechanics/illumination/sourcesById/light/source"
       },
       "mechanics.lookups": {
         "title": "Mechanics.lookups",

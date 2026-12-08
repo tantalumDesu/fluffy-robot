@@ -125,12 +125,12 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / 'dnd-core.json'
 GROUPS = {
-    'progression': ('classes', 'races'),
-    'skills': ('skills', 'synergies'),
+    'progression': ('classes', 'races', 'vitalStatisticsByRaceId'),
+    'skills': ('skills', 'synergies', 'influencingAttitudes', 'knowledgeMonsterIdentification'),
     'magic': ('spells', 'spellLists', 'domains'),
     'effects': ('conditions', 'specialAbilities', 'specialAbilityTypes', 'diseases', 'poisons'),
     'characterOptions': ('traitsById', 'flawsById'),
-    'mechanics': ('rules', 'listenCheckDCs'),
+    'mechanics': ('rules', 'listenCheckDCs', 'overlandMovement', 'illumination'),
     'referenceIndexes': ('stats', 'stateChanges'),
 }
 
@@ -434,6 +434,263 @@ def _variant_record(kind, file, name, line, body):
     else:
         record.update(effectText=field('Effect:'), specialText=field('Special:'))
     return record
+
+
+_SPEED_COLUMNS_ORDER = (15, 20, 30, 40)
+
+
+def influencing_attitudes_catalog():
+    """SKILLS.txt's Influencing NPC Attitudes: the DC matrix and the behavior
+    rows, plus the action-time and rushed-check prose."""
+    text = lines('SKILLS.txt')
+    header = text.index('Table: Influencing NPC Attitudes')
+    order = ['Hostile', 'Unfriendly', 'Indifferent', 'Friendly', 'Helpful']
+    matrix, row_order = {}, []
+    for offset in range(header + 1, min(header + 14, len(text))):
+        cells = [cell.strip() for cell in text[offset].split('\t')]
+        if cells and cells[0] in order and len(cells) == 6:
+            row_order.append(cells[0])
+            for target, cell in zip(order, cells[1:]):
+                if cell == '\u2014':
+                    dc = None
+                elif cell.startswith('Less than '):
+                    dc = None
+                else:
+                    dc = int(cell)
+                matrix.setdefault(cells[0], {})[target] = dict(
+                    dc=dc, cellText=cell)
+    if row_order != order:
+        raise ValueError(f'The attitude matrix rows are out of order: {row_order}')
+    # The 'Less than N' cells: no check reaches that attitude (it is already
+    # the current one, or the attitude cannot be lowered). Preserve verbatim.
+    for current, targets in matrix.items():
+        for target, cell in targets.items():
+            if cell['cellText'].startswith('Less than '):
+                cell['unreachable'] = True
+    actions_header = text.index('Table: NPC Attitude Actions')
+    behaviors = {}
+    for offset in range(actions_header + 1, min(actions_header + 8, len(text))):
+        cells = [cell.strip() for cell in text[offset].split('\t')]
+        if cells and cells[0] in order and len(cells) == 3:
+            behaviors[cells[0].casefold()] = dict(means=cells[1], possibleActions=cells[2],
+                                                  source=source('SKILLS.txt', line=offset + 1))
+    if set(behaviors) != {name.casefold() for name in order}:
+        raise ValueError(f'The attitude behavior rows are incomplete: {sorted(behaviors)}')
+    action_line = next(i for i, row in enumerate(text, 1)
+                       if row.startswith('Action: Changing others\u2019 attitudes with Diplomacy'))
+    rushed_line = next(i for i, row in enumerate(text, 1)
+                       if 'A rushed Diplomacy check can be made as a full-round action' in row)
+    return dict(orderedAttitudes=order, matrix=matrix, behaviorsById=behaviors,
+                actionText=text[action_line - 1], rushedText=text[rushed_line - 1],
+                rushedPenalty=-10,
+                source=source('SKILLS.txt', line=header + 1))
+
+
+def knowledge_identification_catalog():
+    """SKILLS.txt's Knowledge monster identification: DC = 10 + HD, one more
+    piece of useful information per 5 points over the DC."""
+    text = lines('SKILLS.txt')
+    line = next(i for i, row in enumerate(text, 1)
+                if 'the DC of such a check equals 10 + the monster' in row)
+    return dict(dcBase=10, dcPerHitDie=1, oneMorePiecePer=5, text=text[line - 1],
+                source=source('SKILLS.txt', line=line))
+
+
+def overland_movement_catalog():
+    """MOVEMENT & TRAVEL.txt's four tables: tactical/overland distances, the
+    terrain multipliers, the hampered-movement costs, and mounts & vehicles
+    with the downstream-current prose."""
+    text = lines('MOVEMENT & TRAVEL.txt')
+    speed_header = text.index('Table: MOVEMENT AND DISTANCE')
+    speeds = {}
+    mode = None
+    for offset in range(speed_header + 1, text.index('Table: TERRAIN AND OVERLAND MOVEMENT')):
+        row = text[offset]
+        if row.endswith('(Tactical)') or row.endswith('(Local)') or row.endswith('(Overland)'):
+            mode = row.casefold()
+            continue
+        cells = [cell.strip() for cell in row.split('\t')]
+        if mode and len(cells) == 5 and cells[0] in ('Walk', 'Hustle', 'Run (x3)', 'Run (x4)', 'Run'):
+            speeds.setdefault(mode, {})[cells[0].split(' (')[0].casefold()] = dict(
+                bySpeedFt={str(ft): float(_movement_fraction(cell))
+                           for ft, cell in zip(_SPEED_COLUMNS_ORDER, cells[1:])},
+                source=source('MOVEMENT & TRAVEL.txt', line=offset + 1))
+    terrain_header = text.index('Table: TERRAIN AND OVERLAND MOVEMENT')
+    terrain = []
+    for offset in range(terrain_header + 1, text.index('Table: HAMPERED MOVEMENT')):
+        cells = [cell.strip() for cell in text[offset].split('\t')]
+        if len(cells) == 4 and cells[1].startswith('x'):
+            terrain.append(dict(terrain=cells[0],
+                                multiplier={'highway': _movement_fraction(cells[1]),
+                                            'road-or-trail': _movement_fraction(cells[2]),
+                                            'trackless': _movement_fraction(cells[3])},
+                                source=source('MOVEMENT & TRAVEL.txt', line=offset + 1)))
+    hampered_header = text.index('Table: HAMPERED MOVEMENT')
+    hampered = []
+    for offset in range(hampered_header + 1, text.index('Table: MOUNTS AND VEHICLES')):
+        cells = [cell.strip() for cell in text[offset].split('\t')]
+        if len(cells) == 3 and (cells[1] == '\u2014' or cells[1].startswith('x')):
+            hampered.append(dict(condition=cells[0],
+                                 additionalCost=None if cells[1] == '\u2014' else _movement_fraction(cells[1]),
+                                 special=None if cells[2] == '\u2014' else cells[2],
+                                 source=source('MOVEMENT & TRAVEL.txt', line=offset + 1)))
+    vehicles_header = text.index('Table: MOUNTS AND VEHICLES')
+    mounts, section = [], None
+    for offset in range(vehicles_header + 1, len(text)):
+        row = text[offset]
+        if row.startswith('Mount (carrying load)') or row == 'Vehicle' or row == 'Ship':
+            section = row
+            continue
+        if row.startswith('Table: '):
+            break
+        if not row or '\t' not in row or not section:
+            continue
+        cells = [cell.strip() for cell in row.split('\t')]
+        if cells and not cells[0]:
+            cells = cells[1:]  # the section's rows all lead with a tab
+        if len(cells) not in (3, 4) or not cells[0]:
+            continue
+        special = None if len(cells) == 3 or cells[3] == '\u2014' else cells[3]
+        mounts.append(dict(kind=section.split(' (')[0].casefold(), name=cells[0],
+                           perHourMiles=_movement_fraction(cells[1]),
+                           perDayMiles=_movement_fraction(cells[2]), special=special,
+                           source=source('MOVEMENT & TRAVEL.txt', line=offset + 1)))
+    for row in terrain:
+        row['multiplier'] = {key: float(value) for key, value in row['multiplier'].items()}
+    for row in hampered:
+        row['additionalCost'] = None if row['additionalCost'] is None else float(row['additionalCost'])
+    for row in mounts:
+        row['perHourMiles'], row['perDayMiles'] = float(row['perHourMiles']), float(row['perDayMiles'])
+    return dict(speeds=speeds, terrainById={row['terrain'].casefold(): row for row in terrain},
+                hamperedById={row['condition'].casefold(): row for row in hampered},
+                mountsAndVehicles=mounts,
+                source=source('MOVEMENT & TRAVEL.txt', line=speed_header + 1))
+
+
+def _movement_fraction(cell):
+    """'x1', 'x3/4', 'x1/2', '1/2 mile', '1-1/2 miles', '6 miles' -> Fraction."""
+    text = cell.replace('x', '').replace('miles', '').replace('mile', '').replace('ft.', '').replace(',', '').strip()
+    for whole in ('1-1/2', '2-1/2', '3-1/2'):
+        if text == whole:
+            whole_value, _, fraction = whole.partition('-')
+            numerator, _, denominator = fraction.partition('/')
+            return int(whole_value) + Fraction(int(numerator), int(denominator))
+    if text == '\u2014':
+        return Fraction(0)
+    numerator, _, denominator = text.partition('/')
+    return Fraction(int(numerator.strip()), int(denominator.strip()) if denominator else 1)
+
+
+def illumination_catalog():
+    """MOVEMENT & TRAVEL.txt's light-source table: objects and spells with
+    bright/shadowy radii, durations, and the special notes (the bullseye
+    cone)."""
+    text = lines('MOVEMENT & TRAVEL.txt')
+    header = text.index('Table: LIGHT SOURCES AND ILLUMINATION')
+    sources, kind = {}, None
+    for offset in range(header + 1, min(header + 16, len(text))):
+        cells = [cell.strip() for cell in text[offset].split('\t')]
+        if cells[0] == 'Object' or cells[0] == 'Spell':
+            kind = cells[0].casefold()
+            continue
+        if kind is None or len(cells) < 5:
+            continue
+        cone = 'cone' in cells[1].casefold()
+        bright = None if cells[1].startswith('n/a') else _radius_ft(cells[1])
+        special = None if cells[4] == '\u2014' else cells[4]
+        # The footnote digit rides the printed name ('Lantern, bullseye2');
+        # the id carries the bare name and the footnote moves into it.
+        name = re.sub(r'\d+$', '', cells[0]).strip()
+        footnote = cells[0][len(name):] or None
+        sources[slug(name)] = dict(kind=kind, name=name, footnote=footnote, brightRadiusFt=bright,
+                                       shadowyRadiusFt=_radius_ft(cells[2]),
+                                       durationText=cells[3], cone=cone,
+                                       special=special,
+                                       source=source('MOVEMENT & TRAVEL.txt', line=offset + 1))
+    return dict(sourcesById=sources, source=source('MOVEMENT & TRAVEL.txt', line=header + 1))
+
+
+def _radius_ft(cell):
+    match = re.match(r'^([\d.]+)\s*ft', cell.replace('-ft. cone', ' ft.'))
+    if match is None:
+        raise ValueError(f'Unrecognised light radius: {cell!r}')
+    return float(match.group(1))
+
+
+def vital_statistics_catalog(race_names):
+    """VITAL STATISTICS.txt: random starting ages (three transcribed class
+    columns), the aging steps, and random heights and weights per race and
+    gender. Races outside the tables stay absent — the caller is never
+    guessed for."""
+    text = lines('VITAL STATISTICS.txt')
+    ages_header = text.index('Table: Random Starting Ages')
+    class_columns = (('barbarian', 'rogue', 'sorcerer'), ('bard', 'fighter', 'paladin', 'ranger'),
+                     ('cleric', 'druid', 'monk'))
+    ages = {}
+    for offset in range(ages_header + 1, min(ages_header + 12, len(text))):
+        cells = [cell.strip() for cell in text[offset].split('\t')]
+        if not cells or not cells[0]:
+            continue
+        name = cells[0].casefold()
+        if name not in race_names:
+            continue
+        if len(cells) != 5:
+            raise ValueError(f'Malformed starting-age row for {name}: {text[offset]!r}')
+        adulthood = int(re.match(r'^(\d+) years$', cells[1]).group(1))
+        ages[name] = dict(adulthoodYears=adulthood,
+                                     columnDiceByColumn=list(cell for cell in cells[2:]),
+                                     source=source('VITAL STATISTICS.txt', line=offset + 1))
+    aging_header = text.index('Table: Aging Effects')
+    aging = {}
+    for offset in range(aging_header + 1, aging_header + 12):
+        cells = [cell.strip() for cell in text[offset].split('\t')]
+        if not cells or not cells[0] or cells[0].casefold() not in ages:
+            continue
+        if len(cells) != 5:
+            raise ValueError(f'Malformed aging row for {cells[0]}: {text[offset]!r}')
+        def _years(cell):
+            return int(re.match(r'^(\d+) years$', cell).group(1))
+        aging[cells[0].casefold()] = dict(
+            middleAgeYears=_years(cells[1]), oldYears=_years(cells[2]),
+            venerableYears=_years(cells[3]), maximumAgeDice=cells[4],
+            source=source('VITAL STATISTICS.txt', line=offset + 1))
+    step_lines = [i for i, row in enumerate(text, 1) if re.match(r'^At \w+ age,', row)]
+    if len(step_lines) != 3:
+        raise ValueError(f'Expected three aging-step lines, found {step_lines}')
+    steps = []
+    for line_no in step_lines:
+        match = re.match(r'^At (\w+ age), \u2013(\d) to Str, Dex, and Con; \+(\d) to Int, Wis, and Cha\.$',
+                         text[line_no - 1])
+        steps.append(dict(stage=match.group(1).casefold(), physicalPenalty=int(match.group(2)),
+                          mentalBonus=int(match.group(3)),
+                          source=source('VITAL STATISTICS.txt', line=line_no)))
+    height_header = text.index('Table: Random Height and Weight')
+    heights = {}
+    for offset in range(height_header + 1, min(height_header + 20, len(text))):
+        cells = [cell.strip() for cell in text[offset].split('\t')]
+        if len(cells) != 5 or ',' not in cells[0]:
+            continue
+        race, _, gender = cells[0].partition(', ')
+        key = race.casefold() + ':' + gender.casefold()
+        base_match = re.match(r"^(\d+)\u00b4\s*(\d+)", cells[1])
+        if base_match is None:
+            raise ValueError(f'Unrecognised base height: {cells[1]!r}')
+        heights[key] = dict(baseHeightInches=int(base_match.group(1)) * 12 + int(base_match.group(2)),
+                            heightDice=cells[2].lstrip('+'),
+                            baseWeightLb=float(re.match(r'^([\d.]+) lb\.$', cells[3]).group(1)),
+                            weightMultiplier=_weight_multiplier(cells[4]),
+                            source=source('VITAL STATISTICS.txt', line=offset + 1))
+    return dict(startingAgesByRaceId=ages, agingByRaceId=aging, agingSteps=steps,
+                heightAndWeightById=heights,
+                classColumns=[list(column) for column in class_columns],
+                source=source('VITAL STATISTICS.txt', line=ages_header + 1))
+
+
+def _weight_multiplier(cell):
+    match = re.match(r'^\u00d7\s*(?:\(([1-3]d\d)\)\s*lb\.|1 lb\.)$', cell)
+    if match is None:
+        raise ValueError(f'Unrecognised weight multiplier: {cell!r}')
+    return match.group(1) or '0'
 
 
 def character_traits():
@@ -2226,6 +2483,12 @@ def build(old):
             race[block] = {key: value for key, value in race[block].items() if key != 'size'}
         races.append(race)
     groups['progression']['races'] = races
+    race_names = {record['name'].casefold() for record in races}
+    groups['skills']['influencingAttitudes'] = influencing_attitudes_catalog()
+    groups['skills']['knowledgeMonsterIdentification'] = knowledge_identification_catalog()
+    groups['mechanics']['overlandMovement'] = overland_movement_catalog()
+    groups['mechanics']['illumination'] = illumination_catalog()
+    groups['progression']['vitalStatisticsByRaceId'] = vital_statistics_catalog(race_names)
     groups["mechanics"]["timing"]["usageIndex"] = usage_index(classes, races)
     companions = index(dict({key: value for key, value in creature.items() if key not in ('size', 'combatTrained')},
                             sizeId=creature['size'], naturalWeapons=creature_roster(creature.get('statBlockText', '')),

@@ -1701,3 +1701,48 @@ feat choices, and carrying capacity. Extend `tools/test_creature_duplication.py`
 examples, including conditional bonuses and missing data. Existing tests compare all currently
 parseable ordinary, companion and familiar stat blocks; they cannot establish that every printed
 total or future import is correct.
+
+## DM scene rules
+
+The scene-facing tables run through dedicated machines, every number source-true from the bake; the
+caller rolls, the machines compose.
+
+**Influencing NPC attitudes** ([`tools/attitudes.py`](tools/attitudes.py)): SKILLS.txt's Influencing
+NPC Attitudes table bakes as the full DC matrix (`skills.influencingAttitudes`) with the behavior
+rows and the rushed-check −10. `improve_attitude(core, current=…, check_result=…)` attempts one step
+up the ladder — the DC comes from the canon row, success moves the NPC, failure leaves the attitude
+as it is (the canon states no worsening rule, and the machine invents none); `improve_attitude`
+refuses to lower an attitude the matrix marks unreachable. `attitude_actions` returns what an
+attitude means and what the NPC might do at it. Wild empathy rides the same table per the canon's
+own sentence.
+
+**Knowledge identifies monsters** ([`tools/knowledge.py`](tools/knowledge.py)):
+`identify_monster(core, hit_dice=…, check_result=…)` — DC 10 + Hit Dice, one bit of useful
+information on a success plus one more per 5 full points over the DC. Where a future combat engine
+grows, it composes with this.
+
+**Overland travel** ([`tools/overland.py`](tools/overland.py)):
+`travel_day(core, terrain=…, path=…, speed_ft=…|mount=…, hampered=…)` — the movement-and-distance
+table's day and hour rates, terrain multipliers, and hampered costs (a multiplied cost covers _less_
+ground: ×2 difficult terrain is half the miles; impassable ends the journey), mounts and vehicles at
+their own listed rates, and the downstream-current prose only for the rowed boats it names (+42
+miles, the canon's own arithmetic). Off-table speeds refuse rather than interpolate. Overland
+encounters and travel pacing are **deferred** — the corpus carries no encounter tables; see the
+pending-rules note.
+
+**Illumination** ([`tools/illumination.py`](tools/illumination.py)):
+`illumination_at(core, sources=…, distance_ft=…)` is context-aware by design — the caller describes
+the scene (which sources are lit, each one's distance from the point being queried, whether the
+point stands within a cone source's spread) and the machine answers the band there: bright over
+shadowy over darkness, the candle shadowy-only per its own special text, the bullseye lantern a
+cone. `visibility` composes the viewer's darkvision reach as scene facts; what concealment a shadowy
+or darkened target grants is the combat machines' ruling.
+
+**Vital statistics** ([`tools/vital_statistics.py`](tools/vital_statistics.py)): `starting_age_plan`
+reads Table: Random Starting Ages with the three transcribed class columns (a class on no column —
+the wizard — refuses rather than guess); `aging_effect` applies the cumulative step deltas (old age
+totals −3 physical/+2 mental, venerable −6/+3) with the canon's never-below-1 note; `maximum_age`
+takes the DM's secret roll; `height_and_weight` follows the canon's multiplication rule (extra
+weight = height roll × multiplier roll) and **the player overrides win**: pass
+`overrides=dict(heightInches=…, weightLb=…)` for the canon's choose-first posture, and with neither
+rolls nor overrides the call refuses — the engine never invents a body.

@@ -100,6 +100,15 @@ caller's `reputation_deeds` ledger, with `reputation_columns` for off-table clas
 emitted: `reputation-bonus` (what the feats modify, what recognition scales from) and
 `reputation-check` (the roll Distinctive modifies) stay separate on purpose.
 
+**Deferred (2026-12-07, the owner's notes on the DM-gaps pass): two development directions.**
+Overland encounters and travel pacing — random encounter tables, hazard resolution, the pacing of
+wilderness journeys — are future work: the corpus carries no encounter tables, so
+`tools/overland.py` moves the party but nothing ever attacks it; caller-side until transcribed or
+ruled. And a **combat engine** — the corpus's combat chapters are typed and the tactical surfaces
+(initiative, surprise, maneuvers, concealment) have machines, but there is no single turn-driven
+combat resolution; building one is a design decision the owner has noted for consideration, not a
+transcription. Both stay fail-closed: nothing is inferred from adjacent rules.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,

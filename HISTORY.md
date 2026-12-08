@@ -2297,3 +2297,20 @@ released), and release_personality_conflict (the day elapsed, or a critical situ
 ledger gains the bind-intelligence operation (ruling-logged, day-stamped), registered in the
 operations facade. The sheet composes the penalty through the existing negative_levels input. Suite
 2488 OK. All --checks 0.
+
+## The DM-gaps pass: scene rules (2026-12-07)
+
+Five owner-approved gaps plugged in one slice, all canon already in the corpus. The bake gains the
+Influencing NPC Attitudes matrix and behavior rows, the Knowledge monster-identification rule, the
+four overland tables (movement and distance, terrain, hampered, mounts and vehicles with the
+downstream-current prose), the light-source table (objects and spells, the bullseye's footnote split
+from its name), and VITAL STATISTICS' starting ages, aging steps, and fourteen height-and-weight
+rows - each catalog with source pointers and bake-time validation. The machines: tools/attitudes.py
+(the one-step ladder, no invented worsening rule), tools/knowledge.py (DC 10 + HD, a piece per 5
+over), tools/overland.py (day and hour rates; multiplied costs cover less ground; impassable ends
+the journey; off-table speeds refuse; the +42 downstream miles only for the rowed boats),
+tools/illumination.py (context-aware bands from the caller's scene, cone-aware,
+darkvision-composed), and tools/vital_statistics.py (cumulative aging totals, the DM's secret
+maximum age, and heights and weights where the player overrides win and the engine never invents a
+body). The owner's two development notes - overland encounters and a combat engine - land as
+deferred entries in pending-rules. Suite 2510 OK. All --checks 0.
