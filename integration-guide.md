@@ -1436,18 +1436,26 @@ authority, and its receipts pass through verbatim with the operation and attempt
   their location** — looting afterwards is ordinary custody. The receipt's `ruling` block feeds
   `record_ruling`. A shrunken encounter still reaches its end-state and closes.
 
-- The TotM scene kit ([`tools/scene_kit.py`](tools/scene_kit.py)) composes **one receipt for the
-  scene the DM describes** — nothing rolls, nothing decides; every section reads the baked canon
-  tables and names its source: `compose_scene(core, *, viewers, listeners, pairs)` returns
-  illumination × darkvision per viewer (each viewer's own point, sources' distances measured from
-  it), the composed Listen DC per sound (`listen_dc` — activity row + the table's +1 per 10 feet +
-  at most one obstacle; Move Silently rows consume the creature's result with the re-derived
-  modifiers), shared languages, and per pair the attitude-shift matrix cell (`attitude_shift`) and
-  the reputation interaction (`reputation_interaction` — recognition is the gate at the baked
-  standard DC 25; positive opinions bonus Bluff/Diplomacy/Gather Information/Perform, negative ones
-  penalize Bluff/Intimidate, by the character's reputation bonus, only when the recognizer has
-  placed them and meets the Int 5+ minimum). Languages and reputation bonuses are caller facts — the
-  languages and reputation modules derive them from the build.
+- The TotM scene kit ([`tools/scene_kit.py`](tools/scene_kit.py)) composes \*\*one receipt for the
+- The interaction sweep (the owner's 2026-12-08 "sweep away") propagates the mediation envelope to
+  the areas its audit found: first, in-encounter Handle Animal —
+  [`tools/animal_training.py`](tools/animal_training.py)
+  `command_animal(rules, state, *, trick_id, handler_ranks, check_total=None, wounded=False, animal_companion_of=None, capable=None)`
+  composes the canon's handle-or-push tasks (known trick = handle, DC 10, a move action; unknown but
+  capable = push, DC 25, a full-round action — the kind follows from what the animal knows), the
+  wounded +2 is the caller's confirmation, a push awaits the DM's capability confirmation
+  (`needs-review` until `capable=True`), a druid's or ranger's companion handles free and pushes as
+  a move action, and on a success the receipt names `performsOnNextAction` for the caller to thread
+  to the animal's own initiative slot. The receipt's `ruling` block feeds `record_ruling`.
+
+  scene the DM describes\*_ — nothing rolls, nothing decides; every section reads the baked canon
+  tables and names its source: `compose_scene(core, _, viewers, listeners,
+  pairs)` returns illumination × darkvision per viewer (each viewer's own point, sources' distances measured from it), the composed Listen DC per sound (`listen_dc` — activity row + the table's +1 per 10 feet + at most one obstacle; Move Silently rows consume the creature's result with the re-derived modifiers), shared languages, and per pair the attitude-shift matrix cell (`attitude_shift`) and the reputation interaction (`reputation_interaction`
+  — recognition is the gate at the baked standard DC 25; positive opinions bonus
+  Bluff/Diplomacy/Gather Information/Perform, negative ones penalize Bluff/Intimidate, by the
+  character's reputation bonus, only when the recognizer has placed them and meets the Int 5+
+  minimum). Languages and reputation bonuses are caller facts — the languages and reputation modules
+  derive them from the build.
 
   allowlisted inventory, and their own XP, because builds live caller-side.
 

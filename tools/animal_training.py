@@ -172,3 +172,83 @@ def work_command(rules, state, *, injured=False, trick_id='work'):
     trained = trick_id in known_tricks(state)
     return dict(action='move' if trained else 'full-round',
                 dc=rules['handleDc' if trained else 'pushDc'] + (rules['injuredDcIncrease'] if injured else 0))
+
+
+_COMPANION_CLASSES = frozenset({'druid', 'ranger'})
+
+
+def command_animal(rules, state, *, trick_id, handler_ranks, check_total=None,
+                   wounded=False, animal_companion_of=None, capable=None):
+    """Command an animal mid-encounter: the canon's handle-or-push tasks.
+
+    SKILLS.txt's own sentences govern: handling commands a task or trick the
+    animal **knows** (DC 10, a move action); pushing gets a task or trick it
+    **doesn't know but is physically capable of performing** (DC 25, a
+    full-round action) — which task applies follows from what the animal
+    knows, so the kind is inferred, never argued. An animal that is wounded
+    or has taken nonlethal or ability score damage raises either DC by 2
+    (the caller's `wounded` — hit points and ability damage are the
+    caller's ledger). On a success "the animal performs the task or trick
+    on its next action" — the receipt names the trick and
+    `performsOnNextAction`; the caller threads it to the animal's own
+    initiative slot, as everywhere else. A druid's or ranger's animal
+    companion reduces the cost (`animal_companion_of` in ('druid',
+    'ranger'); the caller attests the link): handle as a free action, push
+    as a move action. The skill is trained only — ranks are required to
+    attempt anything.
+
+    The push's "physically capable of performing" is the DM's mediation:
+    `capable` True confirms it, False rules it out, None leaves the plan at
+    status `needs-review` (never resolvable until confirmed). Forced
+    marches and long hustles are the overland machines' pushes, not this
+    envelope's. The receipt's `ruling` block feeds `record_ruling`.
+    """
+    if handler_ranks <= 0:
+        raise TrainingIneligible('handler-ranks', 'Commanding an animal requires ranks in Handle Animal')
+    if animal_companion_of is not None and animal_companion_of not in _COMPANION_CLASSES:
+        raise ValueError("animal_companion_of is 'druid' or 'ranger', or None")
+    record = rules['tricksById'].get(trick_id)
+    if record is None:
+        raise ValueError(f'Unknown trick: {trick_id}')
+    known = trick_id in known_tricks(state)
+    if type(wounded) is not bool:
+        raise ValueError("wounded is the caller's confirmation — a boolean")
+    base_dc = rules['handleDc' if known else 'pushDc']
+    dc = base_dc + (rules['injuredDcIncrease'] if wounded else 0)
+    if known:
+        action = 'free' if animal_companion_of else 'move'
+        mediation = None
+    else:
+        if capable is None:
+            action = 'full-round' if animal_companion_of is None else 'move'
+            return dict(status='needs-review', trickId=trick_id, kind='push', action=action, dc=dc,
+                        wounded=wounded, source=record['source'],
+                        ruling=dict(text=f"A push of {trick_id} awaits the DM's capability "
+                                         'confirmation before any check',
+                                    context=dict(kind='animal-command', trickId=trick_id,
+                                                 kindOfTask='push', status='needs-review')))
+        if capable is not True:
+            raise TrainingIneligible('push-capability', 'The DM rules the animal is not capable of the trick')
+        action = 'move' if animal_companion_of else 'full-round'
+        mediation = 'dm-confirmed-capability'
+    if check_total is None:
+        plan = dict(status='planned', trickId=trick_id, kind='handle' if known else 'push',
+                    action=action, dc=dc, wounded=wounded, source=record['source'])
+        if mediation:
+            plan['mediation'] = mediation
+        return plan
+    if type(check_total) is not int:
+        raise ValueError('The Handle Animal check total is a whole number')
+    performed = check_total >= dc
+    text = (f"Handle Animal {trick_id} ({'handle' if known else 'push'}, DC {dc}): "
+            f"{'the animal performs it on its next action' if performed else 'failed'}")
+    receipt = dict(status='performed' if performed else 'failed', trickId=trick_id,
+                   kind='handle' if known else 'push', action=action, dc=dc,
+                   wounded=wounded, checkTotal=check_total,
+                   performsOnNextAction=performed, source=record['source'])
+    if mediation:
+        receipt['mediation'] = mediation
+    receipt['ruling'] = dict(text=text, context=dict(
+        kind='animal-command', trickId=trick_id, kindOfTask='handle' if known else 'push',
+        dc=dc, checkTotal=check_total, status=receipt['status']))
+    return receipt

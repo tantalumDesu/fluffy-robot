@@ -119,6 +119,14 @@ attitude and reputation modifiers composed into the check, downtime requests (tr
 research), and the scene-kit composition. Nothing builds unprompted; each area lands as its own
 slice when the owner calls it.
 
+**The owner called the sweep (2026-12-08): "sweep away."** The audit found commit machinery already
+behind every candidate: in-encounter Handle Animal (the bake carries the DCs and action costs — only
+the work trick was wrapped), NPC conversations (`improve_attitude` commits the one step; the scene
+kit composes the pair's modifiers), and downtime requests (language purchase, crafting, and training
+machines exist with no request envelope over them). Area 1 (the in-encounter command envelope) lands
+first; conversations and downtime queue as their own slices. The scene-kit composition was already
+covered by its slice.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,

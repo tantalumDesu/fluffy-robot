@@ -2,7 +2,8 @@ import copy
 import json
 import unittest
 
-from tools.animal_training import plan_training, training_choices, training_status, work_command
+from tools.animal_training import (command_animal, plan_training, training_choices,
+                                   training_status, work_command)
 from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.mounted import acquisition_training
@@ -92,3 +93,69 @@ class AnimalTrainingTest(unittest.TestCase):
         choice = subject['trainingChoices']['purposesById']['combat-riding']
         self.assertEqual((choice['status'], choice['dc'], choice['totalHours']), ('available', 25, 126))
         self.assertIsNone(subject['training']['purposeId'])
+
+
+class CommandAnimalTest(unittest.TestCase):
+    """2026-12-08 interaction sweep, area 1: the in-encounter Handle Animal
+    envelope — the canon's handle-or-push tasks as one machine."""
+
+    def setUp(self):
+        core = load_core()
+        self.rules = core['skills']['animalTraining']
+        self.state = dict(purposeId=None, learnedTrickIds=['attack', 'come'], bonusTrickIds=[])
+
+    def test_handling_a_known_trick_is_a_move_action_at_dc_10(self):
+        plan = command_animal(self.rules, self.state, trick_id='attack', handler_ranks=4)
+        self.assertEqual((plan['status'], plan['kind'], plan['action'], plan['dc']),
+                         ('planned', 'handle', 'move', 10))
+        receipt = command_animal(self.rules, self.state, trick_id='attack',
+                                 handler_ranks=4, check_total=10)
+        self.assertEqual(receipt['status'], 'performed')
+        self.assertTrue(receipt['performsOnNextAction'])
+        self.assertEqual(receipt['ruling']['context']['kind'], 'animal-command')
+
+    def test_wounded_raises_either_dc_by_two(self):
+        wounded = command_animal(self.rules, self.state, trick_id='attack',
+                                 handler_ranks=4, wounded=True)
+        self.assertEqual(wounded['dc'], 12)
+        pushed = command_animal(self.rules, self.state, trick_id='down', handler_ranks=4,
+                                check_total=27, capable=True, wounded=True)
+        self.assertEqual(pushed['dc'], 27)
+
+    def test_a_push_awaits_the_dm_capability_confirmation(self):
+        plan = command_animal(self.rules, self.state, trick_id='down', handler_ranks=4)
+        self.assertEqual((plan['status'], plan['kind'], plan['action'], plan['dc']),
+                         ('needs-review', 'push', 'full-round', 25))
+        with self.assertRaisesRegex(ValueError, 'not capable'):
+            command_animal(self.rules, self.state, trick_id='down', handler_ranks=4,
+                           check_total=30, capable=False)
+        receipt = command_animal(self.rules, self.state, trick_id='down', handler_ranks=4,
+                                 check_total=25, capable=True)
+        self.assertEqual(receipt['status'], 'performed')
+        self.assertEqual(receipt['mediation'], 'dm-confirmed-capability')
+
+    def test_a_companion_handler_reduces_the_action_cost(self):
+        free = command_animal(self.rules, self.state, trick_id='attack', handler_ranks=4,
+                              animal_companion_of='druid')
+        self.assertEqual(free['action'], 'free')
+        moved = command_animal(self.rules, self.state, trick_id='down', handler_ranks=4,
+                               animal_companion_of='ranger', check_total=26, capable=True)
+        self.assertEqual((moved['action'], moved['dc']), ('move', 25))
+        with self.assertRaisesRegex(ValueError, "'druid' or 'ranger'"):
+            command_animal(self.rules, self.state, trick_id='attack', handler_ranks=4,
+                           animal_companion_of='paladin')
+
+    def test_the_trained_only_gate_and_the_unknown_trick_refuse(self):
+        with self.assertRaisesRegex(ValueError, 'requires ranks'):
+            command_animal(self.rules, self.state, trick_id='attack', handler_ranks=0)
+        with self.assertRaisesRegex(ValueError, 'Unknown trick'):
+            command_animal(self.rules, self.state, trick_id='juggle', handler_ranks=4)
+        with self.assertRaisesRegex(ValueError, 'whole number'):
+            command_animal(self.rules, self.state, trick_id='attack', handler_ranks=4,
+                           check_total='natural 20')
+
+    def test_a_failed_check_leaves_the_animal_uncommanded(self):
+        receipt = command_animal(self.rules, self.state, trick_id='attack',
+                                 handler_ranks=4, check_total=9)
+        self.assertEqual((receipt['status'], receipt['performsOnNextAction']), ('failed', False))
+        self.assertIn('failed', receipt['ruling']['text'])
