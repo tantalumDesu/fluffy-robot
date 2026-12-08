@@ -144,6 +144,13 @@ arrive: intake first (drop .txt in the repo root — the bake globs it automatic
 parsers and audits), then the generator (pick by CR) and manager (sheet projection, advancement,
 encounter wiring). The parked encounter-difficulty/XP item unblocks with those tables.
 
+**Intake has begun (2026-12-08):** the owner delivered MONSTER MANUAL A.txt (Aboleth through Azer,
+including the Angel and Archon trait families and the multi-column Animated Object and Arrowhawk
+tables). The bake parses it into companions.monstersById (24 structured creature records) and
+monsterFamiliesById (2 families), CR typed as a number, quirks verbatim. Still awaited: the
+encounter/XP tables (Encounter Levels, Experience Point Awards) for the difficulty surface, and
+further bestiary files.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,
