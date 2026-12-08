@@ -147,9 +147,12 @@ encounter wiring). The parked encounter-difficulty/XP item unblocks with those t
 **Intake has begun (2026-12-08):** the owner delivered MONSTER MANUAL A.txt (Aboleth through Azer,
 including the Angel and Archon trait families and the multi-column Animated Object and Arrowhawk
 tables). The bake parses it into companions.monstersById (24 structured creature records) and
-monsterFamiliesById (2 families), CR typed as a number, quirks verbatim. Still awaited: the
-encounter/XP tables (Encounter Levels, Experience Point Awards) for the difficulty surface, and
-further bestiary files.
+monsterFamiliesById (2 families), CR typed as a number, quirks verbatim. **MONSTER MANUAL B followed
+the same day** (Barghest through Couatl, 21 more records and 8 more prose entries; 45 creatures and
+10 families total) — its transcription quirks type where they yield, never rewritten: run-together
+labels adopted when unambiguous, the untabbed barghest type row, the plain-hyphen and cohort-note
+Level Adjustments, the beholder's `touch11`. Still awaited: the encounter/XP tables (Encounter
+Levels, Experience Point Awards) for the difficulty surface, and further bestiary files.
 
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 

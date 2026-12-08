@@ -2420,6 +2420,24 @@ remove-fear run-on, the aboleth's missing comma) stays verbatim, never rewritten
 (monster_record, monster_records) serves the records; selection by CR, the encounter manager, and
 the difficulty tables wait for the owner's remaining canon. Suite 2599 OK. All --checks 0.
 
+## The second bestiary volume (2026-12-08)
+
+MONSTER MANUAL B arrives (Barghest through Couatl): 21 more creature records and 8 more prose-only
+entries - the catalog now holds 45 creatures and 10 families across the two volumes, parsed per file
+with a fail-closed duplicate guard across volumes. The volume exercises the parser's new tolerances,
+each typed where it yields and never rewritten: the choker's StealthyEnvironment run-together label
+(adopted when it occurs exactly once, refused as ambiguous otherwise); the barghest's type row
+arriving without its leading tab; the basilisk's Armor Class missing the comma before touch and the
+beholder's touch11; Level Adjustment printing as a plain hyphen (the gauth) and as a cohort note
+(the blink dog and chimera type from the leading figure); the cockatrice's negative grapple. A
+prose-only entry's body may carry a folded AS CHARACTERS sidebar (BUGBEAR SOCIETY ends on the
+sidebar's last bullet) - its 'Racial Hit Dice: A bugbear begins' line must not read as a stat block,
+so the block probe now requires a dice count after the label. The society and template sections
+(BEHOLDER SOCIETY, CREATING A CELESTIAL CREATURE, with its resistance/damage-reduction table kept
+verbatim prose) record as family-kind entries. The greater barghest and abyssal greater basilisk get
+their stats from their table columns and their companion prose from the family records. Suite 2608
+OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.
