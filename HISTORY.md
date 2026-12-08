@@ -2389,6 +2389,20 @@ the caller threads it, as everywhere else. The receipt's ruling block feeds reco
 push's capability confirmation is the DM's mediation, needs-review until confirmed. Conversations
 and downtime requests queue as their own slices. Suite 2574 OK. All --checks 0.
 
+## Downtime becomes mediated requests (2026-12-08)
+
+Sweep area 3 completes the sweep: tools/downtime.py keeps the player layer's shape between
+adventures. propose_downtime surfaces the existing plan surfaces without committing - craft-item's
+composition verdict and price quote, train-animal's program DC and hours or the training machine's
+blocked/needs-review verdict, learn-language's slug validation with the canon's purchase rule
+stated. adjudicate_downtime is the DM's door: approval runs what commits (a crafting job opens,
+supplies and XP spend at the start, the canon's one-job rule enforced, the workdays the caller's
+through work_on_job), authorizes a training program (the work stays the training machine's), records
+a language allowance (the caller spends the skill point - builds live caller-side); refusal changes
+nothing; the reason records either way. The sweep is complete: command envelope, conversation
+envelope, downtime envelope, all riding machinery that already existed. Suite 2584 OK. All
+--checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

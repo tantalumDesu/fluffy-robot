@@ -1459,6 +1459,18 @@ authority, and its receipts pass through verbatim with the operation and attempt
   `npc_attitudes` mapping updated in place on success. The receipt carries the behavior text of the
   resulting attitude.
 
+- The downtime envelope (sweep area 3 — [`tools/downtime.py`](tools/downtime.py)):
+  `propose_downtime` surfaces the existing plan surfaces without committing — `craft-item`'s
+  composition verdict and price quote (the same surface an approval consumes), `train-animal`'s
+  program DC and hours or the training machine's blocked/needs-review verdict, `learn-language`'s
+  slug validation against the Common Languages table (Druidic is secret and refuses) with the
+  canon's purchase rule stated. `adjudicate_downtime` is the DM's door: approval runs what commits
+  (a crafting job opens — supplies and XP spend at the start, the canon's one-job rule enforced —
+  and the workdays are the caller's through `work_on_job`), authorizes a training program (the work
+  stays the training machine's), records a language allowance (the caller spends the skill point —
+  builds live caller-side); refusal changes nothing; **the reason records either way**
+  (`downtime-request-approved` / `downtime-request-refused`).
+
   scene the DM describes\*_ — nothing rolls, nothing decides; every section reads the baked canon
   tables and names its source: `compose_scene(core, _, viewers, listeners,
   pairs)` returns illumination × darkvision per viewer (each viewer's own point, sources' distances measured from it), the composed Listen DC per sound (`listen_dc` — activity row + the table's +1 per 10 feet + at most one obstacle; Move Silently rows consume the creature's result with the re-derived modifiers), shared languages, and per pair the attitude-shift matrix cell (`attitude_shift`) and the reputation interaction (`reputation_interaction`
