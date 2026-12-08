@@ -1416,7 +1416,18 @@ authority, and its receipts pass through verbatim with the operation and attempt
   families and purchases (`describe_player_actions` lists them); a proposal is always the player's
   own action — the actor is the proposer. The returned encounter threads back caller-held, as
   everywhere else. Character facts never cross the seam: the player view stays day, party, their own
+- The DM's hand ([`tools/dm_hand.py`](tools/dm_hand.py)) changes characters with the canon's own
+  guards: `grant_trait` enforces the post-creation rules TRAITS.txt states (the cap of two, no
+  repeats, the once-every-five-levels cadence measured from the last grant's character level, and
+  the Special-line gates against the character's current facts); `grant_flaw` is the game master's
+  specific allowance FLAWS.txt demands, with the gates re-run and **the bonus-feat entitlement
+  accruing per flaw** (`character_bonus_feats` totals it for the feat budget). `set_alignment`
+  routes through the alignment machinery (falls, atonement locks, cleric domain conflicts) and
+  `atone` confirms the restoration once the live alignment supports the class. Every function
+  returns (updated_character, ruling) with a mandatory reason, ready for `record_ruling`.
+
   allowlisted inventory, and their own XP, because builds live caller-side.
+
 - Intelligent items bind DM-side: roll the generation tables
   (`tools.intelligent_items.resolve_generation`), then
   `bind_intelligence(core, ledger, instance_id, receipt=…, scores_by_ability=…, enhancement_bonus=…)`

@@ -2334,3 +2334,15 @@ player's own view stays deliberately thin (day, party, allowlisted inventory, XP
 live caller-side. The owner's standing direction - look for more areas where this level of
 interaction is appropriate to simulate - lands as a Deferred entry in pending-rules, with the
 candidates named and nothing building unprompted. Suite 2522 OK. All --checks 0.
+
+## The DM's hand lands (2026-12-07)
+
+Slice B of the interaction pass: the DM changes characters through the canon's own guards.
+tools/dm_hand.py grants post-creation traits (cap of two, no repeats, the once-every-five-levels
+cadence from the last grant's character level, the Special-line gates re-run against current facts)
+and allows post-creation flaws (the specific allowance FLAWS.txt demands, gates re-run, the
+bonus-feat entitlement accruing per flaw and totalled for the feat budget). set_alignment routes
+through the alignment machinery - falls, atonement locks, cleric domain conflicts - and atone
+confirms the restoration only when the live alignment supports the class. Every function returns
+(updated_character, ruling) with a mandatory reason, ready for record_ruling: a hand that changes a
+character without saying why is not a hand, it's a glitch. Suite 2534 OK. All --checks 0.
