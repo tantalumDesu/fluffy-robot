@@ -1810,10 +1810,23 @@ total or future import is correct.
   skills, natural armor, languages, favored class, level adjustment), full `own`/`effective` blocks,
   and descriptions from the creature entries' lore paragraphs. A race the canon already carries (the
   bugbear) stays as-is; bestiary-derived options are rebuilt fresh each bake.
-- [`tools/monster_manual.py`](tools/monster_manual.py) reads the records back:
-  `monster_record(core, monster_id)` (validated copy), `monster_records(core)` (name-ordered).
-  Selection by CR, the encounter manager, and the difficulty tables queue behind the owner's
-  remaining canon.
+- **The combat wiring — the entries are functional miniature character sheets.** The records carry
+  the companion-record contract's typed structures: attack rows (`meleeAttack`/`fullAttack` with
+  count/name/bonus/damage, `attackAlternatives` and `fullAttackMultiweapon` explaining why a
+  single-weapon row is absent), typed skills (name, subname, modifier, note, footnote star) and
+  feats (with the bonus-feat flag), the ability-name lists, and the defenses typed out of the
+  Special Qualities line (spell resistance, damage reduction, energy resistance, immunities,
+  vulnerabilities). The combat prose's ability paragraphs type out as `specialAbilities`
+  (`{name, kind, text}` — a paragraph without the header folds into the previous ability), the
+  spell-like abilities parse into `{atWill, perDay, casterLevel}` entries with their save DCs, and
+  every spell entry cross-references the baked spell catalog by `spellId` (the inverted-form names
+  like 'greater dispel magic' resolve too; a name that is not a core spell keeps `None`).
+- [`tools/monster_manual.py`](tools/monster_manual.py) reads them back:
+  `monster_record(core, monster_id)` (validated copy), `monster_records(core)` (name-ordered), and
+  `monster_sheet(core, monster_id)` — the miniature character sheet: ability mods beside the scores,
+  the attack rows, skills, feats, defenses, the merged ability list (own combat prose plus the
+  section prose riding the record), all read-only over the bake. Selection by CR, the encounter
+  manager, and the difficulty tables queue behind the owner's remaining canon.
 
 ## DM scene rules
 

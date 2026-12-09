@@ -2,7 +2,7 @@
 import unittest
 
 from tools.core_cache import load_core
-from tools.monster_manual import monster_record, monster_records
+from tools.monster_manual import monster_record, monster_records, monster_sheet
 
 CORE = load_core()
 
@@ -340,6 +340,137 @@ class MonsterRaceOptionTest(unittest.TestCase):
         self.assertEqual(bugbear['source'], 'RACES.txt')
         self.assertEqual(sum(1 for race in CORE['progression']['races']
                              if race['id'] == 'bugbear'), 1)
+
+
+class MonsterSheetWiringTest(unittest.TestCase):
+    """The combat wiring: attacks, skills, feats, abilities, and spells typed
+    onto the records and composed by monster_sheet as a miniature character
+    sheet (the corpus's companion-record contract)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.monsters = CORE['companions']['monstersById']
+
+    def test_the_attack_rows_type_like_the_companion_records(self):
+        aboleth = self.monsters['aboleth']
+        self.assertEqual(aboleth['meleeAttack'],
+                         dict(count=1, name='tentacle', attackBonus=12,
+                              damageText='1d6+8 plus slime'))
+        # The transcription's Full Attack line is the single 4-tentacle routine.
+        self.assertEqual(aboleth['fullAttack'],
+                         dict(count=4, name='tentacles', attackBonus=12,
+                              damageText='1d6+8 plus slime'))
+        self.assertFalse(aboleth['attackAlternatives'])
+        self.assertFalse(aboleth['fullAttackMultiweapon'])
+        # A single-weapon full attack types its row; the bugbear's
+        # 'Morningstar … or javelin' flags the alternatives.
+        barghest = self.monsters['barghest']
+        self.assertEqual(barghest['meleeAttack'],
+                         dict(count=1, name='bite', attackBonus=9, damageText='1d6+3'))
+        self.assertFalse(barghest['attackAlternatives'])
+        self.assertTrue(self.monsters['bugbear']['attackAlternatives'])
+        gauth = self.monsters['gauth']
+        self.assertIsNone(gauth['meleeAttack'])  # 'ranged touch and bite' types no row
+        self.assertTrue(gauth['fullAttackMultiweapon'])
+
+    def test_the_skills_and_feats_type_into_rows(self):
+        aboleth = self.monsters['aboleth']
+        self.assertEqual(aboleth['skills'][0],
+                         dict(name='Concentration', subname=None, modifier=16,
+                              note=None, footnote=False))
+        knowledge = next(row for row in aboleth['skills'] if row['name'].startswith('Knowledge'))
+        self.assertEqual((knowledge['name'], knowledge['modifier']),
+                         ('Knowledge (any one)', 13))
+        self.assertIn(dict(name='Iron Will', bonusFeat=False), aboleth['feats'])
+        blink_dog = self.monsters['blink-dog']
+        self.assertIn(dict(name='Track', bonusFeat=True), blink_dog['feats'])
+        # The note rides its row; the footnote star flags the Hide entry.
+        greater = self.monsters['greater-barghest']
+        disguise = next(row for row in greater['skills'] if row['name'] == 'Disguise')
+        self.assertEqual((disguise['note'], disguise['footnote']), ('+6 acting', False))
+        hide = next(row for row in greater['skills'] if row['name'] == 'Hide')
+        self.assertTrue(hide['footnote'])
+
+    def test_the_defenses_type_out_of_the_special_qualities_line(self):
+        azer = self.monsters['azer']
+        self.assertEqual((azer['spellResistance'], azer['immunities'],
+                          azer['vulnerabilities']), (13, ['fire'], ['cold']))
+        bodak = self.monsters['bodak']
+        self.assertEqual(bodak['damageReduction'],
+                         dict(amount=10, damageType='cold iron'))
+        self.assertEqual(self.monsters['chaos-beast']['immunities'],
+                         ['critical hits', 'transformation'])
+        self.assertIsNone(self.monsters['aboleth']['spellResistance'])
+
+    def test_the_special_abilities_type_from_the_combat_prose(self):
+        aboleth = self.monsters['aboleth']
+        names = [ability['name'] for ability in aboleth['specialAbilities']]
+        self.assertEqual(names, ['Enslave', 'Psionics', 'Slime', 'Mucus Cloud'])
+        enslave = next(ability for ability in aboleth['specialAbilities']
+                       if ability['name'] == 'Enslave')
+        self.assertEqual((enslave['kind'], enslave['text'].startswith('Enslave (Su):')),
+                         ('Su', True))
+
+    def test_the_spell_like_abilities_type_with_their_dcs_and_caster(self):
+        barghest = self.monsters['barghest']
+        sla = next(ability for ability in barghest['specialAbilities']
+                   if ability['name'] == 'Spell-Like Abilities')
+        parsed = sla['spellLikeAbilities']
+        self.assertEqual([(entry['name'], entry['dc']) for entry in parsed['atWill']],
+                         [('blink', None), ('levitate', None), ('misdirection', 14),
+                          ('rage', 15)])
+        self.assertEqual([(entry['name'], entry['dc'], entry['count'])
+                          for entry in parsed['perDay']],
+                         [('charm monster', 16, 1), ('crushing despair', 16, 1),
+                          ('dimension door', None, 1)])
+        self.assertEqual(parsed['casterLevelText'], 'the barghest’s HD')
+        solar = self.monsters['angel-solar']
+        solar_sla = next(ability for ability in solar['specialAbilities']
+                         if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual(len(solar_sla['atWill']), 17)
+        self.assertEqual(len(solar_sla['perDay']), 13)
+
+    def test_the_spell_entries_cross_reference_the_spell_catalog(self):
+        couatl = self.monsters['couatl']
+        known = next(ability for ability in couatl['specialAbilities']
+                     if ability['name'] == 'Spells')['spellsKnown']
+        self.assertEqual(known['slotsText'], '6/7/7/7/4')
+        self.assertEqual(sorted(known['levels']), ['0', '1', '2', '3', '4'])
+        self.assertEqual([entry['spellId'] for entry in known['levels']['1']],
+                         ['endure-elements', 'mage-armor', 'protection-from-chaos',
+                          'true-strike', 'wind-wall'])
+        unmatched = [(monster_id, entry['name'])
+                     for monster_id, record in self.monsters.items()
+                     for ability in [*record.get('specialAbilities', ()),
+                                     *record.get('sectionSpecialAbilities', ())]
+                     for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
+                                        ability.get('spellLikeAbilities', {}).get('perDay', ()),
+                                        *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values())
+                     for entry in collection if entry['spellId'] is None]
+        self.assertEqual(unmatched, [])
+
+    def test_the_sheet_composes_the_miniature_character_sheet(self):
+        sheet = monster_sheet(CORE, 'aboleth')
+        self.assertEqual(sheet['abilityMods'],
+                         {'str': 8, 'dex': 1, 'con': 5, 'int': 2, 'wis': 3, 'cha': 3})
+        self.assertEqual((sheet['hitPoints'], sheet['challengeRating'],
+                          sheet['saves']['will']), (76, 7, 11))
+        self.assertEqual(sheet['meleeAttack']['attackBonus'], 12)
+        self.assertEqual([ability['name'] for ability in sheet['abilities']],
+                         ['Enslave', 'Psionics', 'Slime', 'Mucus Cloud'])
+        self.assertEqual(len(sheet['skills']), 5)
+        beholder = monster_sheet(CORE, 'beholder')
+        self.assertEqual([ability['name'] for ability in beholder['abilities']],
+                         ['Eye Rays', 'Antimagic Cone', 'Eye Rays', 'All-Around Vision',
+                          'Flight'])
+        self.assertEqual(beholder['defenses']['spellResistance'], None)
+        with self.assertRaisesRegex(ValueError, 'Unknown monster'):
+            monster_sheet(CORE, 'goblin')
+
+    def test_the_sheet_projection_never_mutates_the_bake(self):
+        sheet = monster_sheet(CORE, 'aboleth')
+        sheet['abilityMods']['str'] = 99
+        self.assertEqual(monster_sheet(CORE, 'aboleth')['abilityMods']['str'], 8)
 
 
 class MonsterRecordReaderTest(unittest.TestCase):

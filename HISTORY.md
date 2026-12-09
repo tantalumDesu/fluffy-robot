@@ -2459,6 +2459,29 @@ COMBAT/FEATURES/TRAITS headers split sections; blank-line paragraph structure su
 descriptionText. The source audit's race-trait containment check now reads each race's own source
 file instead of hardcoding RACES.txt. Suite 2614 OK. All --checks 0.
 
+## The monster entries become functional character sheets (2026-12-08)
+
+The owner asked whether the COMBAT sections' attacks, abilities, and spells were wired in and asked
+for the monster entries to work as miniature character sheets. The records now carry the
+companion-record contract's typed structures (the elementals/undead shape): attack rows
+(meleeAttack/fullAttack with count/name/bonus/damageText, with attackAlternatives and
+fullAttackMultiweapon recording why a single-weapon row is absent - 29 of 45 type rows directly),
+typed skills (name, subname, modifier, note, footnote star) and feats (bonus-feat flag from the
+spaced B marker), the specialAttack/specialQuality name lists, and the defenses typed out of the
+Special Qualities line via statblock_fields.defenses (spell resistance, damage reduction, energy
+resistance, immunities, vulnerabilities - the bodak's cold iron DR, the azer's SR 13 with fire
+immunity and cold vulnerability). The combat prose's ability paragraphs type out as specialAbilities
+({name, kind, text} - a paragraph without the header folds into the previous ability), spell-like
+abilities parse into {atWill, perDay, casterLevel} entries with save DCs (the barghest's at-will
+blink/levitate/misdirection DC 14/rage DC 15; the solar's 17 at-will and 13 per-day), and every
+spell entry cross-references the baked spell catalog by spellId at bake time - 127 entries, all
+resolving (the inverted-form catalog names like 'Dispel Magic, Greater' resolve from the SLA lists'
+leading form; a name that is not a core spell keeps None). monster_sheet(core, monster_id) composes
+the miniature character sheet read-only: ability mods beside the scores, the attack rows, skills,
+feats, defenses, and the merged ability list (own combat prose plus the section prose riding the
+record - the beholder's sheet reads both its own combat paragraphs and the shared entry's eye-ray
+rules). Suite 2622 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

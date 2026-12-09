@@ -2751,6 +2751,33 @@ def build(old):
                 raise ValueError(f'Duplicate bestiary family: {record_id}')
             monster_families[record_id] = record
         monster_race_options.extend(volume_race_options)
+    # The spell-like abilities and known-spells lists cross-reference the
+    # baked spell catalog: each entry gains the spell's id where the name
+    # resolves, and keeps its name verbatim where it does not (a creature's
+    # unique ability is not a core spell).
+    spell_ids = {slug(spell['name']): spell['id'] for spell in groups['magic']['spells']}
+
+    def spell_ref(name):
+        base_name = re.sub(r'\s*\([^)]*\)$', '', name).strip()
+        candidates = [slug(base_name)]
+        # The catalog names subspells in the inverted form ('Dispel Magic,
+        # Greater'); the SLA lists print the leading form.
+        inverted = re.match(r'^(greater|lesser|mass|quickened) (.+)$', base_name, re.IGNORECASE)
+        if inverted:
+            candidates.append(slug(f'{inverted.group(2)}, {inverted.group(1)}'))
+        for candidate in candidates:
+            if candidate in spell_ids:
+                return spell_ids[candidate]
+        return None
+
+    for record in monster_creatures.values():
+        for ability in [*record.get('specialAbilities', ()),
+                        *record.get('sectionSpecialAbilities', ())]:
+            for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
+                               ability.get('spellLikeAbilities', {}).get('perDay', ()),
+                               *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values()):
+                for entry in collection:
+                    entry['spellId'] = spell_ref(entry['name'])
     # The '[monster]S AS CHARACTERS' sections join the player-facing race
     # catalog. Bestiary-derived options are rebuilt fresh each bake (stale
     # ones from an earlier bake are dropped first); a race the canon already

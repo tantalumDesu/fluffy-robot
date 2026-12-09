@@ -209,7 +209,140 @@ def _split_fields(block, owner):
     return values, ordered[0][1]
 
 
-def _typed(record, values, anomalies):
+def _split_top_level(text, separator=', '):
+    """Split on a separator that is not inside parentheses."""
+    parts, depth, start = [], 0, 0
+    for index, char in enumerate(text):
+        if char == '(':
+            depth += 1
+        elif char == ')':
+            depth -= 1
+        elif depth == 0 and text.startswith(separator, index):
+            parts.append(text[start:index])
+            start = index + len(separator)
+    parts.append(text[start:])
+    return [part.strip() for part in parts if part.strip()]
+
+
+def _skills(skills_text):
+    """The Skills line typed into rows: name, parenthesized subname or note,
+    modifier, and the footnote star (its prose lives in the combat text)."""
+    if skills_text is None:
+        return None
+    if skills_text.strip() in _DASH_NONE:
+        return []
+    rows = []
+    for part in _split_top_level(skills_text):
+        match = re.match(r'^(.+?) ([+–-]?\d+)(\*)?( \(([^)]+)\))?(\*)?$', part)
+        if match is None:
+            raise ValueError(f'Unparseable skill entry: {part!r}')
+        name, note_or_subname = match.group(1).strip(), match.group(5)
+        footnote = bool(match.group(3) or match.group(6))
+        subname, note = None, None
+        if note_or_subname is not None:
+            if re.match(r'^[+–-]', note_or_subname):
+                note = note_or_subname
+            else:
+                subname, note = note_or_subname, None
+        rows.append(dict(name=name, subname=subname, modifier=_signed(match.group(2)),
+                         note=note, footnote=bool(footnote)))
+    return rows
+
+
+def _feats(feats_text):
+    """The Feats line typed into rows; the superscript-B bonus-feat marker
+    (corrected to a spaced ' B' at intake) flags bonusFeat."""
+    if feats_text is None:
+        return None
+    if feats_text.strip() in _DASH_NONE:
+        return []
+    rows = []
+    for part in _split_top_level(feats_text):
+        bonus = part.endswith(' B')
+        rows.append(dict(name=part[:-2].strip() if bonus else part, bonusFeat=bonus))
+    return rows
+
+
+def _sla_body(text):
+    """A spell-like-ability body typed out: 'At will—blink, levitate
+    (DC 14); 1/day—charm monster (DC 16). Caster level …'. The cadence
+    segments and the caster-level clause may come in either order (the
+    aboleth states the caster level first, the barghest last)."""
+    at_will, per_day = [], []
+    caster_level, caster_level_text = None, None
+    caster_match = re.search(r'Caster level (?:equals ([^.]+?)\.|(\d+)(?:st|nd|rd|th))', text)
+    if caster_match:
+        if caster_match.group(1):
+            caster_level_text = caster_match.group(1).strip()
+        else:
+            caster_level = int(caster_match.group(2))
+    for cadence, segment in re.findall(
+            r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)—([^;.]+)', text):
+        for entry in _split_top_level(segment):
+            match = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
+            row = dict(name=match.group(1).strip(),
+                       dc=int(match.group(2)) if match.group(2) else None)
+            if cadence == 'At will':
+                at_will.append(row)
+            else:
+                per_day.append(dict(row, count=int(cadence.split('/', 1)[0])))
+    if not at_will and not per_day:
+        raise ValueError(f'Unparseable spell-like-ability body: {text[:80]!r}')
+    return dict(atWill=at_will, perDay=per_day, casterLevel=caster_level,
+                casterLevelText=caster_level_text)
+
+
+_SPELLS_KNOWN = re.compile(r'Typical Spells Known \(([^;)]+); save DC ([^)]+)\):')
+
+
+def _known_spells(text):
+    """The couatl's Spells block: slots and save DC, one list per spell level."""
+    slots, dc = _SPELLS_KNOWN.search(text).groups()
+    levels = {}
+    for level, names in re.findall(r'(?m)^(\d+(?:st|nd|rd|th)?|0)\s*[—-]\s*([^;\n]+)', text):
+        key = re.sub(r'(st|nd|rd|th)$', '', level)
+        levels[key] = [dict(name=name.strip()) for name in _split_top_level(names)]
+    if not levels:
+        raise ValueError(f'Unparseable spells-known block: {text[:80]!r}')
+    return dict(slotsText=slots.strip(), saveDcText=dc.strip(), levels=levels)
+
+
+def _special_abilities(combat_text):
+    """The combat prose's ability paragraphs typed out: 'Name (Ex): text' —
+    a paragraph without the header folds into the previous ability (the
+    couatl's Psionics list continues across paragraphs). Spell-like bodies
+    and the spells-known block type into their structures; everything stays
+    in `text` verbatim as well."""
+    abilities, current = [], None
+    for paragraph in [part for part in combat_text.split('\n\n') if part.strip()]:
+        header = re.match(r'^(.+?) \((Ex|Su|Sp)\): (.*)$', paragraph, re.DOTALL)
+        bare_header = re.match(r'^(Spell-Like Abilities|Spells): (.*)$', paragraph, re.DOTALL)
+        if header is not None:
+            current = dict(name=header.group(1).strip(), kind=header.group(2),
+                           text=paragraph.strip())
+            abilities.append(current)
+            continue
+        if bare_header is not None:
+            # The SLA lists print without the (Sp) kind marker in the vol A
+            # entries and the vol B barghests.
+            current = dict(name=bare_header.group(1), kind=None,
+                           text=paragraph.strip())
+            abilities.append(current)
+            continue
+        if current is None:
+            continue  # the section's lead prose — stays in combatText
+        current['text'] = current['text'] + '\n\n' + paragraph.strip()
+    for ability in abilities:
+        if ability['name'] in ('Spell-Like Abilities', 'Psionics'):
+            ability['spellLikeAbilities'] = _sla_body(ability['text'])
+        elif ability['name'] == 'Spells' and _SPELLS_KNOWN.search(ability['text']):
+            # The vol A Spells sections are prose-only; the couatl's carries
+            # the typical-spells-known list.
+            ability['spellsKnown'] = _known_spells(ability['text'])
+    return abilities
+
+
+def _typed(record, values, anomalies, classification=None):
     """The typed fields over one entry's verbatim stat values."""
     count, sides, bonus, hit_points, fractional = statblock_fields.hit_dice(values['Hit Dice'])
     record.update(hitDice=dict(count=count, sides=sides, bonus=bonus,
@@ -248,6 +381,22 @@ def _typed(record, values, anomalies):
         if adjustment not in _DASH_NONE:
             anomalies.append('levelAdjustment')
         record['levelAdjustment'] = None
+    # The functional companion-record fields (the elementals/undead records'
+    # contract): typed attack rows, the or/and flags that explain why a
+    # single-weapon row is absent, the ability-name lists, and the typed
+    # defenses read out of the Special Qualities line.
+    attack_text, full_attack_text = values['Attack'], values['Full Attack']
+    record.update(
+        meleeAttack=statblock_fields.attacks(attack_text),
+        fullAttack=statblock_fields.attacks(full_attack_text),
+        attackAlternatives=' or ' in attack_text,
+        fullAttackMultiweapon=' and ' in full_attack_text,
+        specialAttackNames=statblock_fields.names_list(values['Special Attacks']),
+        specialQualityNames=statblock_fields.names_list(values['Special Qualities']),
+        skills=_skills(values['Skills']), feats=_feats(values['Feats']),
+        **statblock_fields.defenses(values['Special Qualities']))
+    if classification is not None:
+        record['classification'] = classification
     if anomalies:
         record['anomalies'] = anomalies
 
@@ -255,7 +404,8 @@ def _typed(record, values, anomalies):
 def _prose_record(heading, entry_line, body, file_name):
     start, end, block = _prose_block(body)
     values, descriptor_end = _split_fields(block, heading)
-    size, type_word, subtypes = statblock_fields.size_type(block[:descriptor_end].strip())
+    classification = block[:descriptor_end].strip()
+    size, type_word, subtypes = statblock_fields.size_type(classification)
     record = dict(
         id=_slug(heading), name=_title_case(heading), kind='creature',
         sizeId=size, typeId=type_word, subtypes=subtypes,
@@ -273,7 +423,7 @@ def _prose_record(heading, entry_line, body, file_name):
         alignmentText=values['Alignment'], advancementText=values['Advancement'],
         levelAdjustmentText=values['Level Adjustment'], statBlockText=block,
         source={'file': file_name, 'line': entry_line + start})
-    _typed(record, values, [])
+    _typed(record, values, [], classification)
     for key, text in _split_sections(body[end:]).items():
         record[key] = text
     return record
@@ -355,7 +505,8 @@ def _one_table(heading, source_line, pending_title, header_rows, rows, file_name
                       source={'file': file_name, 'line': source_line})
         if types_row is not None:
             size, type_word, subtypes = statblock_fields.size_type(types_row[column])
-            record.update(sizeId=size, typeId=type_word, subtypes=subtypes)
+            record.update(sizeId=size, typeId=type_word, subtypes=subtypes,
+                          classification=types_row[column])
         records.append(record)
     values_by_column = {record['id']: {} for record in records}
     for label, values in rows:
@@ -679,6 +830,12 @@ def catalog(lines, file_name):
         for key in ('descriptionText', 'combatText', 'featuresText', 'traitsText'):
             if key in family:
                 creatures[family_id]['section' + key[0].upper() + key[1:]] = family[key]
+    # The combat prose's ability paragraphs type out on every record.
+    for record in creatures.values():
+        if record.get('combatText'):
+            record['specialAbilities'] = _special_abilities(record['combatText'])
+        if record.get('sectionCombatText'):
+            record['sectionSpecialAbilities'] = _special_abilities(record['sectionCombatText'])
     return families, creatures, race_options
 
 
@@ -697,3 +854,51 @@ def monster_records(core):
     """Every bestiary record, in name order."""
     catalogues = core['companions']['monstersById']
     return [dict(catalogues[monster_id]) for monster_id in sorted(catalogues)]
+
+
+def monster_sheet(core, monster_id):
+    """The monster as a miniature character sheet: the record's typed figures
+    composed the way a creature sheet reads — ability mods beside the scores,
+    the attack rows with the or/multi-weapon flags that explain a missing
+    row, the merged ability list (own combat prose plus the section prose
+    that rides the record), the spell-like entries with their baked spell ids,
+    and the defenses typed out of the Special Qualities line. A read-only
+    projection over the bake — nothing here rolls or commits."""
+    record = monster_record(core, monster_id)
+    from .companion_sheet import ability_mod
+
+    scores = record['abilityScores']
+    sheet = dict(
+        id=record['id'], name=record['name'],
+        sizeId=record['sizeId'], typeId=record['typeId'], subtypes=record['subtypes'],
+        classification=record.get('classification'),
+        challengeRating=record['challengeRating'], levelAdjustment=record['levelAdjustment'],
+        hitDice=record['hitDice'], hitPoints=record['hitPoints'],
+        initiative=record['initiative'], speeds=record['speeds'],
+        armorClass=record['armorClass'], baseAttackBonus=record['baseAttackBonus'],
+        grappleBonus=record['grappleBonus'], spaceReach=record['spaceReach'],
+        saves=record['saves'],
+        abilityScores=scores,
+        abilityMods={ability: ability_mod(scores[ability]) for ability in scores},
+        meleeAttack=record['meleeAttack'], fullAttack=record['fullAttack'],
+        attackAlternatives=record['attackAlternatives'],
+        fullAttackMultiweapon=record['fullAttackMultiweapon'],
+        attackText=record['attackText'], fullAttackText=record['fullAttackText'],
+        skills=record['skills'], feats=record['feats'],
+        specialAttackNames=record['specialAttackNames'],
+        specialQualityNames=record['specialQualityNames'],
+        defenses=dict(spellResistance=record['spellResistance'],
+                      damageReduction=record['damageReduction'],
+                      energyResistance=record['energyResistance'],
+                      immunities=record['immunities'],
+                      vulnerabilities=record['vulnerabilities']),
+        abilities=[*record.get('specialAbilities', ()),
+                   *record.get('sectionSpecialAbilities', ())],
+        source=record['source'],
+        descriptionText=record.get('descriptionText', ''),
+        combatText=record.get('combatText', ''))
+    if record.get('sectionCombatText'):
+        sheet['sectionCombatText'] = record['sectionCombatText']
+    if record.get('anomalies'):
+        sheet['anomalies'] = record['anomalies']
+    return sheet
