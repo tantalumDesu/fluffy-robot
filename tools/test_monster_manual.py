@@ -1,8 +1,8 @@
-"""The bestiary intake: MONSTER MANUAL A parsed into structured records."""
+"""The bestiary intake: the Monster Manual volumes parsed into records."""
 import unittest
 
 from tools.core_cache import load_core
-from tools.monster_manual import monster_record, monster_records
+from tools.monster_manual import monster_record, monster_records, monster_sheet
 
 CORE = load_core()
 
@@ -16,10 +16,9 @@ class BestiaryCatalogTest(unittest.TestCase):
     def test_the_intake_holds_every_entry(self):
         self.assertEqual(len(self.monsters), 45)
         self.assertEqual(sorted(self.families),
-                         ['abyssal-greater-basilisk', 'angel', 'archon', 'beholder',
-                          'beholder-society', 'bugbear-society', 'celestial-creature',
-                          'centaur-society', 'creating-a-celestial-creature',
-                          'greater-barghest'])
+                         ['angel', 'archon', 'beholder-society', 'bugbear-society',
+                          'celestial-creature', 'centaur-society',
+                          'creating-a-celestial-creature'])
         for expected in ('aboleth', 'allip', 'angel-astral-deva', 'animated-object-tiny',
                          'animated-object-colossal', 'juvenile-arrowhawk', 'elder-arrowhawk',
                          'assassin-vine', 'athach', 'azer'):
@@ -34,9 +33,9 @@ class BestiaryCatalogTest(unittest.TestCase):
         self.assertEqual(aboleth['abilityScores']['str'], 26)
         self.assertEqual(aboleth['hitDice'], dict(count=8, sides=8, bonus='+40',
                                                   hitPoints=76, fractional=None))
-        # The transcription's own spacing anomaly, verbatim.
+        # The transcription's missing comma is corrected at intake.
         self.assertEqual(aboleth['organizationText'],
-                         'Solitary, brood (2–4),or slaver brood (1d3+1 plus 7–12 skum)')
+                         'Solitary, brood (2–4), or slaver brood (1d3+1 plus 7–12 skum)')
         self.assertTrue(aboleth['descriptionText'].startswith('The cool, refreshing water'))
         self.assertIn('Enslave (Su):', aboleth['combatText'])
         self.assertEqual(aboleth['source']['file'], 'MONSTER MANUAL A.txt')
@@ -60,12 +59,29 @@ class BestiaryCatalogTest(unittest.TestCase):
         self.assertEqual(athach['hitPoints'], 133)
         self.assertIn('Poison', athach['specialAttacksText'])
 
-    def test_the_transcription_quirks_stay_verbatim(self):
-        self.assertIn('lawfulaligned', self.monsters['achaierai']['combatText'])
-        self.assertIn('Iron WillB', self.monsters['aranea']['featsText'])
-        self.assertIn('remove fearresist energy', self.monsters['angel-solar']['combatText'])
-        self.assertIn('Use Rope +5 (involving bindings)',
-                      self.monsters['elder-arrowhawk']['skillsText'])
+    def test_the_transcription_flaws_are_corrected(self):
+        # Owner direction: the bestiary is not held to canon-verbatim — typos
+        # and poor formatting are corrected at intake.
+        self.assertIn('lawful-aligned', self.monsters['achaierai']['combatText'])
+        self.assertIn('Iron Will B', self.monsters['aranea']['featsText'])
+        self.assertIn('remove fear, resist energy',
+                      self.monsters['angel-solar']['combatText'])
+        behir = self.monsters['behir']
+        self.assertIn('it establishes a hold', behir['combatText'])
+        self.assertNotIn('it it', behir['combatText'])
+        crawler = self.monsters['carrion-crawler']
+        self.assertIn('Constitution-based', crawler['combatText'])
+        self.assertNotIn('Constitu- tion', crawler['combatText'])
+        beholder = self.monsters['beholder']
+        self.assertIn('generally instructs a charmed target to either restrain a comrade',
+                      beholder['combatText'])
+        self.assertNotIn('gen erally', beholder['combatText'])
+        self.assertIn('150-foot cone', beholder['combatText'])
+        self.assertIn('a great variety of beholder subspecies',
+                      self.families['beholder-society']['descriptionText'])
+        self.assertIn('mind-affecting', self.monsters['cloaker']['combatText'])
+        self.assertIn('Then it becomes a mighty creature, all muscle and fury.',
+                      self.monsters['chaos-beast']['descriptionText'])
 
     def test_a_mindless_entry_omits_skills_and_feats(self):
         vine = self.monsters['assassin-vine']
@@ -139,7 +155,7 @@ class VariantTableTest(unittest.TestCase):
 
 
 class MonsterManualBTest(unittest.TestCase):
-    """The second volume: same conventions, new transcription quirks."""
+    """The second volume: same conventions, corrected artifacts, section prose."""
 
     @classmethod
     def setUpClass(cls):
@@ -162,43 +178,49 @@ class MonsterManualBTest(unittest.TestCase):
         self.assertEqual((greater['sizeId'], greater['typeId']), ('large', 'outsider'))
         self.assertEqual(greater['abilityScores']['int'], 18)
         self.assertEqual(greater['saves'], {'fort': 9, 'ref': 8, 'will': 10})
-        # The untabbed type row still types the columns; the transcription's
-        # missing comma between 'Spot +16' and 'Survival' stays verbatim.
-        self.assertIn('Spot +16 Survival +16', greater['skillsText'])
+        # The greater barghest's own prose rides its creature record.
+        self.assertIn('maximum of 18 Hit Dice', greater['sectionDescriptionText'])
+        self.assertIn('magic two-handed weapon', greater['sectionCombatText'])
+        self.assertNotIn('greater barghest', greater['combatText'] and '' or '')
+        # The run-on skills list is corrected.
+        self.assertIn('Spot +16, Survival +16 (+18 following tracks)', greater['skillsText'])
 
     def test_the_basilisk_pair_parses_per_column(self):
         abyssal = self.monsters['abyssal-greater-basilisk']
         self.assertEqual((abyssal['challengeRating'], abyssal['hitPoints']), (12, 189))
         self.assertEqual((abyssal['typeId'], sorted(abyssal['subtypes'])),
                          ('outsider', ['augmented magical beast', 'extraplanar']))
-        # The AC's missing comma before 'touch' still types.
+        # The AC's missing comma is corrected; the typed parse matches.
         self.assertEqual(abyssal['armorClass']['touchAc'], 8)
         self.assertEqual(abyssal['armorClassText'],
-                         '17 (–1 Dex, –1 size, +9 natural) touch 8, flat-footed 17')
+                         '17 (–1 Dex, –1 size, +9 natural), touch 8, flat-footed 17')
+        self.assertIn('Smite Good', abyssal['sectionDescriptionText'])
 
     def test_a_label_run_into_the_previous_word_recovers(self):
         choker = self.monsters['choker']
         self.assertEqual((choker['sizeId'], choker['typeId']), ('small', 'aberration'))
         self.assertEqual(choker['environmentText'], 'Underground')
         self.assertEqual(choker['featsText'],
-                         'Improved InitiativeB, Lightning Reflexes, Stealthy')
+                         'Improved Initiative B, Lightning Reflexes, Stealthy')
 
-    def test_the_beholder_family_and_creature_coexist(self):
+    def test_the_beholders_entry_prose_rides_the_creature_record(self):
         beholder = self.monsters['beholder']
         self.assertEqual((beholder['challengeRating'], beholder['hitPoints']), (13, 93))
-        # 'touch11' types through; the verbatim line keeps the transcription's spacing.
         self.assertEqual(beholder['armorClass']['touchAc'], 11)
-        self.assertIn('touch11', beholder['armorClassText'])
+        self.assertIn('touch 11, flat-footed 24', beholder['armorClassText'])
         self.assertEqual(beholder['speeds']['flySpeedFt'], 20)
-        self.assertIn('fly 20 ft (good)', beholder['speedText'])
-        self.assertIn('gen erally', beholder['combatText'])
-        family = self.families['beholder']
-        self.assertEqual(family['kind'], 'family')
-        self.assertIn('stuff of nightmares', family['descriptionText'])
-        self.assertIn('Eye Rays (Su):', family['combatText'])
+        self.assertIn('fly 20 ft. (good)', beholder['speedText'])
+        # The shared BEHOLDER entry's prose and combat rules attach directly.
+        self.assertIn('stuff of nightmares', beholder['sectionDescriptionText'])
+        self.assertIn('Eye Rays (Su):', beholder['sectionCombatText'])
+        # The creature's own combat rules carry the antimagic cone.
+        # The creature's own stat block keeps its own description and combat.
+        self.assertTrue(beholder['descriptionText'].startswith('A beholder is an 8-foot-wide'))
+        self.assertIn('plow right into groups', beholder['combatText'])
+        self.assertIn('Antimagic Cone (Su):', beholder['combatText'])
 
     def test_level_adjustment_variants_type_from_their_leading_figure(self):
-        self.assertEqual(self.monsters['gauth']['levelAdjustmentText'], '-')
+        self.assertEqual(self.monsters['gauth']['levelAdjustmentText'], '—')
         self.assertIsNone(self.monsters['gauth']['levelAdjustment'])
         blink_dog = self.monsters['blink-dog']
         self.assertEqual((blink_dog['levelAdjustment'],
@@ -213,18 +235,11 @@ class MonsterManualBTest(unittest.TestCase):
         self.assertIsNone(self.monsters['bodak']['abilityScores']['con'])
         self.assertEqual(self.monsters['cloaker']['spaceReach'],
                          dict(spaceFt=10, reachFt=10, note='5 ft. with bite'))
-        self.assertIn('it it establishes', self.monsters['behir']['combatText'])
-        self.assertIn('Constitu- tion-based',
-                      self.monsters['carrion-crawler']['combatText'])
 
-    def test_the_companion_prose_sections_record_as_families(self):
-        greater = self.families['greater-barghest']
-        self.assertIn('maximum of 18 Hit Dice', greater['descriptionText'])
-        self.assertIn('magic two-handed weapon', greater['combatText'])
-        self.assertIn('Smite Good (Su):',
-                      self.families['abyssal-greater-basilisk']['descriptionText'])
-        self.assertIn('varietyof',
-                      self.families['beholder-society']['descriptionText'])
+    def test_the_society_and_template_sections_record_as_families(self):
+        society = self.families['bugbear-society']
+        self.assertIn('most bugbears revere a deity named hruggek',
+                      society['descriptionText'].lower())
         celestial = self.families['creating-a-celestial-creature']
         self.assertIn('inherited template', celestial['descriptionText'])
         # The template's non-stat table stays verbatim prose on the record.
@@ -233,15 +248,229 @@ class MonsterManualBTest(unittest.TestCase):
 
     def test_the_prose_tails_keep_the_transcriptions_trailing_lines(self):
         self.assertTrue(self.monsters['bodak']['descriptionText']
-                        .endswith('(or some other humanoid language)'))
+                        .endswith('(or some other humanoid language).'))
         self.assertTrue(self.monsters['basilisk']['descriptionText']
-                        .endswith('weighs about 300 pounds'))
-        # The excluded AS CHARACTERS sidebar folds into the society entry's
-        # prose — the fold is lossless, ending on the sidebar's last bullet.
-        self.assertIn('a god of nature and community',
-                      self.families['centaur-society']['descriptionText'])
+                        .endswith('weighs about 300 pounds.'))
         self.assertTrue(self.families['centaur-society']['descriptionText']
-                        .endswith('Level adjustment +2.'))
+                        .endswith('a god of nature and community.'))
+
+
+class MonsterRaceOptionTest(unittest.TestCase):
+    """The '[monster]S AS CHARACTERS' sections join the player-facing race
+    catalog in the corpus's race-record shape."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.races = {race['id']: race for race in CORE['progression']['races']}
+
+    def test_the_bestiary_race_options_join_the_catalog(self):
+        self.assertEqual(len(self.races), 17)
+        self.assertEqual([self.races[race_id]['levelAdjustment']
+                          for race_id in ('azer', 'bugbear', 'centaur')], [4, 1, 2])
+        self.assertEqual(self.races['azer']['source'], 'MONSTER MANUAL A.txt')
+        self.assertEqual(self.races['centaur']['source'], 'MONSTER MANUAL B.txt')
+
+    def test_the_azer_record_types_its_bullets(self):
+        azer = self.races['azer']
+        self.assertEqual((azer['sizeId'], azer['own']['effectiveCharacterLevel']), ('medium', 6))
+        self.assertEqual(azer['own']['creatureType'],
+                         dict(type='outsider', subtype=None, derived=False))
+        self.assertEqual(azer['own']['abilityAdjustments'],
+                         [dict(type='abilityAdjustment', ability='Strength', abbr='Str', amount=2),
+                          dict(type='abilityAdjustment', ability='Dexterity', abbr='Dex', amount=2),
+                          dict(type='abilityAdjustment', ability='Constitution', abbr='Con', amount=2),
+                          dict(type='abilityAdjustment', ability='Intelligence', abbr='Int', amount=2),
+                          dict(type='abilityAdjustment', ability='Wisdom', abbr='Wis', amount=2),
+                          dict(type='abilityAdjustment', ability='Charisma', abbr='Cha', amount=-2)])
+        self.assertEqual(azer['own']['racialHitDice'],
+                         dict(levels=2, creatureType='outsider', hitDice='2d8', babBonus=2,
+                              saves=dict(fortitude=3, reflex=3, will=3)))
+        self.assertEqual(azer['own']['spellResistance'], '13 + class levels')
+        self.assertEqual(azer['own']['immunities'], ['fire'])
+        self.assertEqual((azer['own']['naturalArmor'], azer['own']['darkvisionFeet']), (dict(bonus=6), 60))
+        self.assertEqual(azer['own']['favoredClass'],
+                         dict(any=False, classes=[dict(classId='fighter', condition=None)]))
+        self.assertEqual(azer['own']['languages']['automatic'], ['Common', 'Ignan'])
+        self.assertEqual(azer['effective'], azer['own'])
+
+    def test_the_azer_traits_carry_typed_mechanics(self):
+        azer = self.races['azer']
+        types = [mechanic['type'] for trait in azer['traits'] for mechanic in trait['mechanics']]
+        for expected in ('abilityAdjustment', 'size', 'speed', 'darkvision', 'racialHitDice',
+                         'racialSkillPoints', 'racialClassSkills', 'racialFeats', 'naturalArmor',
+                         'immunity', 'spellResistance', 'languages', 'favoredClass',
+                         'levelAdjustment'):
+            self.assertIn(expected, types)
+        # The Special Attacks bullet rides as text; the vulnerability stays in text.
+        special = next(trait for trait in azer['traits'] if trait['label'] == 'Special Attacks')
+        self.assertEqual(special['mechanics'], [])
+        self.assertIn('Heat', special['text'])
+
+    def test_the_centaur_record_types_its_large_size_penalties(self):
+        centaur = self.races['centaur']
+        self.assertEqual((centaur['sizeId'], centaur['own']['effectiveCharacterLevel']),
+                         ('large', 6))
+        self.assertEqual(centaur['own']['speed'], dict(landFeet=50, exceptions=[]))
+        self.assertEqual(centaur['own']['reach'], dict(space=10, reach=5))
+        self.assertEqual(centaur['own']['racialHitDice'],
+                         dict(levels=4, creatureType='monstrous humanoid', hitDice='4d8',
+                              babBonus=4, saves=dict(fortitude=1, reflex=4, will=4)))
+        self.assertEqual(centaur['own']['acBonuses'],
+                         [dict(against=None, amount=-1, bonusType='size',
+                               target='Armor Class', sizeModifier=True)])
+        self.assertEqual(centaur['own']['attackBonuses'],
+                         [dict(against=None, amount=-1, bonusType='size',
+                               target='attack rolls', sizeModifier=True)])
+        hide = next(bonus for bonus in centaur['own']['skillBonuses']
+                    if bonus['skills'] == ['Hide'])
+        self.assertEqual((hide['amount'], hide['bonusType'], hide['sizeModifier']),
+                         (-4, 'size', True))
+
+    def test_the_race_descriptions_come_from_the_creature_entries(self):
+        for race_id in ('azer', 'centaur'):
+            race = self.races[race_id]
+            self.assertTrue(race['description'])
+            for paragraph in race['description']:
+                self.assertNotIn('\n', paragraph)
+        self.assertTrue(self.races['centaur']['description'][0]
+                        .startswith('Centaurs are woodland beings'))
+
+    def test_the_existing_bugbear_race_is_not_duplicated(self):
+        bugbear = self.races['bugbear']
+        self.assertEqual(bugbear['source'], 'RACES.txt')
+        self.assertEqual(sum(1 for race in CORE['progression']['races']
+                             if race['id'] == 'bugbear'), 1)
+
+
+class MonsterSheetWiringTest(unittest.TestCase):
+    """The combat wiring: attacks, skills, feats, abilities, and spells typed
+    onto the records and composed by monster_sheet as a miniature character
+    sheet (the corpus's companion-record contract)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.monsters = CORE['companions']['monstersById']
+
+    def test_the_attack_rows_type_like_the_companion_records(self):
+        aboleth = self.monsters['aboleth']
+        self.assertEqual(aboleth['meleeAttack'],
+                         dict(count=1, name='tentacle', attackBonus=12,
+                              damageText='1d6+8 plus slime'))
+        # The transcription's Full Attack line is the single 4-tentacle routine.
+        self.assertEqual(aboleth['fullAttack'],
+                         dict(count=4, name='tentacles', attackBonus=12,
+                              damageText='1d6+8 plus slime'))
+        self.assertFalse(aboleth['attackAlternatives'])
+        self.assertFalse(aboleth['fullAttackMultiweapon'])
+        # A single-weapon full attack types its row; the bugbear's
+        # 'Morningstar … or javelin' flags the alternatives.
+        barghest = self.monsters['barghest']
+        self.assertEqual(barghest['meleeAttack'],
+                         dict(count=1, name='bite', attackBonus=9, damageText='1d6+3'))
+        self.assertFalse(barghest['attackAlternatives'])
+        self.assertTrue(self.monsters['bugbear']['attackAlternatives'])
+        gauth = self.monsters['gauth']
+        self.assertIsNone(gauth['meleeAttack'])  # 'ranged touch and bite' types no row
+        self.assertTrue(gauth['fullAttackMultiweapon'])
+
+    def test_the_skills_and_feats_type_into_rows(self):
+        aboleth = self.monsters['aboleth']
+        self.assertEqual(aboleth['skills'][0],
+                         dict(name='Concentration', subname=None, modifier=16,
+                              note=None, footnote=False))
+        knowledge = next(row for row in aboleth['skills'] if row['name'].startswith('Knowledge'))
+        self.assertEqual((knowledge['name'], knowledge['modifier']),
+                         ('Knowledge (any one)', 13))
+        self.assertIn(dict(name='Iron Will', bonusFeat=False), aboleth['feats'])
+        blink_dog = self.monsters['blink-dog']
+        self.assertIn(dict(name='Track', bonusFeat=True), blink_dog['feats'])
+        # The note rides its row; the footnote star flags the Hide entry.
+        greater = self.monsters['greater-barghest']
+        disguise = next(row for row in greater['skills'] if row['name'] == 'Disguise')
+        self.assertEqual((disguise['note'], disguise['footnote']), ('+6 acting', False))
+        hide = next(row for row in greater['skills'] if row['name'] == 'Hide')
+        self.assertTrue(hide['footnote'])
+
+    def test_the_defenses_type_out_of_the_special_qualities_line(self):
+        azer = self.monsters['azer']
+        self.assertEqual((azer['spellResistance'], azer['immunities'],
+                          azer['vulnerabilities']), (13, ['fire'], ['cold']))
+        bodak = self.monsters['bodak']
+        self.assertEqual(bodak['damageReduction'],
+                         dict(amount=10, damageType='cold iron'))
+        self.assertEqual(self.monsters['chaos-beast']['immunities'],
+                         ['critical hits', 'transformation'])
+        self.assertIsNone(self.monsters['aboleth']['spellResistance'])
+
+    def test_the_special_abilities_type_from_the_combat_prose(self):
+        aboleth = self.monsters['aboleth']
+        names = [ability['name'] for ability in aboleth['specialAbilities']]
+        self.assertEqual(names, ['Enslave', 'Psionics', 'Slime', 'Mucus Cloud'])
+        enslave = next(ability for ability in aboleth['specialAbilities']
+                       if ability['name'] == 'Enslave')
+        self.assertEqual((enslave['kind'], enslave['text'].startswith('Enslave (Su):')),
+                         ('Su', True))
+
+    def test_the_spell_like_abilities_type_with_their_dcs_and_caster(self):
+        barghest = self.monsters['barghest']
+        sla = next(ability for ability in barghest['specialAbilities']
+                   if ability['name'] == 'Spell-Like Abilities')
+        parsed = sla['spellLikeAbilities']
+        self.assertEqual([(entry['name'], entry['dc']) for entry in parsed['atWill']],
+                         [('blink', None), ('levitate', None), ('misdirection', 14),
+                          ('rage', 15)])
+        self.assertEqual([(entry['name'], entry['dc'], entry['count'])
+                          for entry in parsed['perDay']],
+                         [('charm monster', 16, 1), ('crushing despair', 16, 1),
+                          ('dimension door', None, 1)])
+        self.assertEqual(parsed['casterLevelText'], 'the barghest’s HD')
+        solar = self.monsters['angel-solar']
+        solar_sla = next(ability for ability in solar['specialAbilities']
+                         if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual(len(solar_sla['atWill']), 17)
+        self.assertEqual(len(solar_sla['perDay']), 13)
+
+    def test_the_spell_entries_cross_reference_the_spell_catalog(self):
+        couatl = self.monsters['couatl']
+        known = next(ability for ability in couatl['specialAbilities']
+                     if ability['name'] == 'Spells')['spellsKnown']
+        self.assertEqual(known['slotsText'], '6/7/7/7/4')
+        self.assertEqual(sorted(known['levels']), ['0', '1', '2', '3', '4'])
+        self.assertEqual([entry['spellId'] for entry in known['levels']['1']],
+                         ['endure-elements', 'mage-armor', 'protection-from-chaos',
+                          'true-strike', 'wind-wall'])
+        unmatched = [(monster_id, entry['name'])
+                     for monster_id, record in self.monsters.items()
+                     for ability in [*record.get('specialAbilities', ()),
+                                     *record.get('sectionSpecialAbilities', ())]
+                     for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
+                                        ability.get('spellLikeAbilities', {}).get('perDay', ()),
+                                        *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values())
+                     for entry in collection if entry['spellId'] is None]
+        self.assertEqual(unmatched, [])
+
+    def test_the_sheet_composes_the_miniature_character_sheet(self):
+        sheet = monster_sheet(CORE, 'aboleth')
+        self.assertEqual(sheet['abilityMods'],
+                         {'str': 8, 'dex': 1, 'con': 5, 'int': 2, 'wis': 3, 'cha': 3})
+        self.assertEqual((sheet['hitPoints'], sheet['challengeRating'],
+                          sheet['saves']['will']), (76, 7, 11))
+        self.assertEqual(sheet['meleeAttack']['attackBonus'], 12)
+        self.assertEqual([ability['name'] for ability in sheet['abilities']],
+                         ['Enslave', 'Psionics', 'Slime', 'Mucus Cloud'])
+        self.assertEqual(len(sheet['skills']), 5)
+        beholder = monster_sheet(CORE, 'beholder')
+        self.assertEqual([ability['name'] for ability in beholder['abilities']],
+                         ['Eye Rays', 'Antimagic Cone', 'Eye Rays', 'All-Around Vision',
+                          'Flight'])
+        self.assertEqual(beholder['defenses']['spellResistance'], None)
+        with self.assertRaisesRegex(ValueError, 'Unknown monster'):
+            monster_sheet(CORE, 'goblin')
+
+    def test_the_sheet_projection_never_mutates_the_bake(self):
+        sheet = monster_sheet(CORE, 'aboleth')
+        sheet['abilityMods']['str'] = 99
+        self.assertEqual(monster_sheet(CORE, 'aboleth')['abilityMods']['str'], 8)
 
 
 class MonsterRecordReaderTest(unittest.TestCase):

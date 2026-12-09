@@ -1,7 +1,7 @@
 MONSTER MANUAL A
 
 ABOLETH
-Huge Aberration (Aquatic) Hit Dice: 8d8+40 (76 hp) Initiative: +1 Speed: 10 ft. (2 squares), swim 60 ft. Armor Class: 16 (–2 size, +1 Dex, +7 natural), touch 9, flat-footed 15 Base Attack/Grapple: +6/+22 Attack: Tentacle +12 melee (1d6+8 plus slime) Full Attack: 4 tentacles +12 melee (1d6+8 plus slime) Space/Reach: 15 ft./10 ft. Special Attacks: Enslave, psionics, slime Special Qualities: Aquatic subtype, darkvision 60 ft., mucus cloud Saves: Fort +7, Ref +3, Will +11 Abilities: Str 26, Dex 12, Con 20, Int 15, Wis 17, Cha 17 Skills: Concentration +16, Knowledge (any one) +13, Listen +16, Spot +16, Swim +8 Feats: Alertness, Combat Casting, Iron Will Environment: Underground Organization: Solitary, brood (2–4),or slaver brood (1d3+1 plus 7–12 skum) Challenge Rating: 7 Treasure: Double standard Alignment: Usually lawful evil Advancement: 9–16 HD (Huge); 17–24 HD (Gargantuan) Level Adjustment: —
+Huge Aberration (Aquatic) Hit Dice: 8d8+40 (76 hp) Initiative: +1 Speed: 10 ft. (2 squares), swim 60 ft. Armor Class: 16 (–2 size, +1 Dex, +7 natural), touch 9, flat-footed 15 Base Attack/Grapple: +6/+22 Attack: Tentacle +12 melee (1d6+8 plus slime) Full Attack: 4 tentacles +12 melee (1d6+8 plus slime) Space/Reach: 15 ft./10 ft. Special Attacks: Enslave, psionics, slime Special Qualities: Aquatic subtype, darkvision 60 ft., mucus cloud Saves: Fort +7, Ref +3, Will +11 Abilities: Str 26, Dex 12, Con 20, Int 15, Wis 17, Cha 17 Skills: Concentration +16, Knowledge (any one) +13, Listen +16, Spot +16, Swim +8 Feats: Alertness, Combat Casting, Iron Will Environment: Underground Organization: Solitary, brood (2–4), or slaver brood (1d3+1 plus 7–12 skum) Challenge Rating: 7 Treasure: Double standard Alignment: Usually lawful evil Advancement: 9–16 HD (Huge); 17–24 HD (Gargantuan) Level Adjustment: —
 
     The cool, refreshing water suddenly erupts in a storm of reaching, grasping tentacles. The tentacles connect to a primeval fish, 20 feet in length from its bulbous head to its crescent-shaped tail. Three slit-shaped eyes, protected by bony ridges, are set one atop the other in the front of its head, which remains just beneath the surface as it attacks.
 
@@ -25,7 +25,7 @@ Enslave (Su): Three times per day, an aboleth can attempt to enslave any one liv
 
 Psionics (Sp): Effective caster level 16th. The save DCs are Charisma-based.
 
-At will - hypnotic pattern (DC 15), illusory wall (DC 17), mirage arcana (DC 18), persistent image (DC 18), programmed image (DC 19), project image (DC 19), veil (DC 20).
+At will—hypnotic pattern (DC 15), illusory wall (DC 17), mirage arcana (DC 18), persistent image (DC 18), programmed image (DC 19), project image (DC 19), veil (DC 20).
 
 Slime (Ex): A blow from an aboleth’s tentacle can cause a terrible affliction. A creature hit by a tentacle must succeed on a DC 19 Fortitude save or begin to transform over the next 1d4+1 minutes, the skin gradually becoming a clear, slimy membrane. An afflicted creature must remain moistened with cool, fresh water or take 1d12 points of damage every 10 minutes. The slime reduces the creature’s natural armor bonus by 1 (but never to less than 0). The save DC is Constitution-based.
 
@@ -47,7 +47,7 @@ COMBAT
 
 In close combat, an achaierai lashes out with two of its four legs and snaps with its powerful beak. It makes frequent use of its Spring Attack feat to strike quickly and then retreat out of range before an enemy can counterattack.
 
-An achaierai’s natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawfulaligned for the purpose of overcoming damage reduction.
+An achaierai’s natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction.
 
 Black Cloud (Ex): Up to three times per day an achaierai can release a choking, toxic black cloud. Those other than achaierai within 10 feet instantly take 2d6 points of damage. They must also succeed on a DC 15 Fortitude save or be affected for 3 hours as though by an insanity spell (caster level 16th). The save DC is Constitution-based.
 
@@ -114,11 +114,11 @@ Change Shape (Su): An astral deva can assume the form of any Small or Medium hum
 
 Spell-Like Abilities: Caster level 12th. The save DCs are Charisma-based.
 
-At will - aid, continual flame, detect evil, discern lies (DC 19), dispel evil (DC 20), dispel magic, holy aura (DC 23), holy smite (DC 19), holy word (DC 22), invisibility (self only), plane shift (DC 22), remove curse (DC 18), remove disease (DC 18), remove fear (DC 16);
+At will—aid, continual flame, detect evil, discern lies (DC 19), dispel evil (DC 20), dispel magic, holy aura (DC 23), holy smite (DC 19), holy word (DC 22), invisibility (self only), plane shift (DC 22), remove curse (DC 18), remove disease (DC 18), remove fear (DC 16);
 
-7/day - cure light wounds (DC 16), see invisibility;
+7/day—cure light wounds (DC 16), see invisibility;
 
-1/day - blade barrier (DC 21), heal (DC 21).
+1/day—blade barrier (DC 21), heal (DC 21).
 
 Stun (Su): If an astral deva strikes an opponent twice in one round with its mace, that creature must succeed on a DC 22 Fortitude save or be stunned for 1d6 rounds. The save DC is Strength-based.
 
@@ -140,9 +140,9 @@ Regeneration: A planetar takes damage from evil-aligned weapons and from spells 
 
 Spell-Like Abilities: Caster level 17th. The save DCs are Charisma-based.
 
-At will - continual flame, dispel magic, holy smite (DC 20), invisibility (self only), lesser restoration (DC 18), remove curse (DC 19), remove disease (DC 19), remove fear (DC 17), speak with dead (DC 19); 3/day—blade barrier (DC 22), flame strike (DC 21), polymorph (self only), power word stun, raise dead, waves of fatigue;
+At will—continual flame, dispel magic, holy smite (DC 20), invisibility (self only), lesser restoration (DC 18), remove curse (DC 19), remove disease (DC 19), remove fear (DC 17), speak with dead (DC 19); 3/day—blade barrier (DC 22), flame strike (DC 21), polymorph (self only), power word stun, raise dead, waves of fatigue;
 
-1/day - earthquake (DC 24), greater restoration (DC 23), mass charm monster (DC 24), waves of exhaustion.
+1/day—earthquake (DC 24), greater restoration (DC 23), mass charm monster (DC 24), waves of exhaustion.
 
 The following abilities are always active on the planetar’s person, as the spells (caster level 17th): detect evil, detect snares and pits, discern lies (DC 20), see invisibility, and true seeing. They can be dispelled, but the planetar can reactivate them as a free action.
 
@@ -190,11 +190,11 @@ Regeneration (Ex): A solar takes normal damage from epic evil-aligned weapons, a
 
 Spell-Like Abilities: Caster level 20th. The save DCs are Charisma-based.
 
-At will - aid, animate objects, commune, continual flame, dimensional anchor, greater dispel magic, holy smite (DC 21), imprisonment (DC 26), invisibility (self only), lesser restoration (DC 19), remove curse (DC 20), remove disease (DC 20), remove fearresist energy, summon monster VII, speak with dead (DC 20), waves of fatigue (DC 18);
+At will—aid, animate objects, commune, continual flame, dimensional anchor, greater dispel magic, holy smite (DC 21), imprisonment (DC 26), invisibility (self only), lesser restoration (DC 19), remove curse (DC 20), remove disease (DC 20), remove fear, resist energy, summon monster VII, speak with dead (DC 20), waves of fatigue (DC 18);
 
-3/day - blade barrier (DC 23), earthquake (DC 25), heal (DC 23), mass charm monster (DC 25), permanency, resurrection, waves of exhaustion;
+3/day—blade barrier (DC 23), earthquake (DC 25), heal (DC 23), mass charm monster (DC 25), permanency, resurrection, waves of exhaustion;
 
-1/day - greater restoration (DC 24), power word blind, power word kill, power word stun, prismatic spray (DC 24), wish.
+1/day—greater restoration (DC 24), power word blind, power word kill, power word stun, prismatic spray (DC 24), wish.
 
 The following abilities are always active on a solar’s person, as the spells (caster level 20th): detect evil, detect snares and pits, discern lies (DC 21), see invisibility, true seeing. They can be dispelled, but the solar can reactivate them as a free action.
 
@@ -346,7 +346,7 @@ Spit Acid (Ex): 30-ft. line, once every 6 hours; damage 4d4 acid, Reflex DC 14 h
 An ankheg does not use this ability unless it is desperate or frustrated. It most often spits acid when reduced to fewer than half its full normal hit points or when it has not successfully grabbed an opponent.
 
 ARANEA
-Medium Magical Beast (Shapechanger) Hit Dice: 3d10+6 (22 hp) Initiative: +6 Speed: 50 ft. (10 squares), climb 25 ft. Armor Class: 13 (+2 Dex, +1 natural), touch 12, flat-footed 11 Base Attack/Grapple: +3/+3 Attack: Bite +5 melee (1d6 plus poison) or web +5 ranged Full Attack: Bite +5 melee (1d6 plus poison) or web +5 ranged Space/Reach: 5 ft./5 ft. Special Attacks: Poison, spells, web Special Qualities: Change shape, darkvision 60 ft., low-light vision Saves: Fort +5, Ref +5, Will +4 Abilities: Str 11, Dex 15, Con 14, Int 14, Wis 13, Cha 14 Skills: Climb +14, Concentration +8, Escape Artist +5, Jump +13, Listen +6, Spot +6 Feats: Improved Initiative, Iron WillB, Weapon Finesse Environment: Temperate forests Organization: Solitary or colony (3–6) Challenge Rating: 4 Treasure: Standard coins; double goods; standard items Alignment: Usually neutral Advancement: By character class Level Adjustment: +4
+Medium Magical Beast (Shapechanger) Hit Dice: 3d10+6 (22 hp) Initiative: +6 Speed: 50 ft. (10 squares), climb 25 ft. Armor Class: 13 (+2 Dex, +1 natural), touch 12, flat-footed 11 Base Attack/Grapple: +3/+3 Attack: Bite +5 melee (1d6 plus poison) or web +5 ranged Full Attack: Bite +5 melee (1d6 plus poison) or web +5 ranged Space/Reach: 5 ft./5 ft. Special Attacks: Poison, spells, web Special Qualities: Change shape, darkvision 60 ft., low-light vision Saves: Fort +5, Ref +5, Will +4 Abilities: Str 11, Dex 15, Con 14, Int 14, Wis 13, Cha 14 Skills: Climb +14, Concentration +8, Escape Artist +5, Jump +13, Listen +6, Spot +6 Feats: Improved Initiative, Iron Will B, Weapon Finesse Environment: Temperate forests Organization: Solitary or colony (3–6) Challenge Rating: 4 Treasure: Standard coins; double goods; standard items Alignment: Usually neutral Advancement: By character class Level Adjustment: +4
 
     The creature appears to be a monstrous spider, but it has two small humanlike arms below its mandibles.
 
@@ -440,7 +440,7 @@ A hound archon’s natural weapons, as well as any weapons it wields, are treate
 
 Spell-Like Abilities: Caster level 6th.
 
-At will - aid, continual flame, detect evil, message.
+At will—aid, continual flame, detect evil, message.
 
 Aura of Menace (Su): Will DC 16 negates.
 
@@ -484,7 +484,7 @@ A trumpet archon’s natural weapons, as well as any weapons it wields, are trea
 
 Spell-Like Abilities: Caster level 12th.
 
-At will - detect evil, continual flame, message.
+At will—detect evil, continual flame, message.
 
 Aura of Menace (Su): Will DC 21 negates.
 

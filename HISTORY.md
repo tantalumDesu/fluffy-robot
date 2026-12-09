@@ -2438,6 +2438,50 @@ verbatim prose) record as family-kind entries. The greater barghest and abyssal 
 their stats from their table columns and their companion prose from the family records. Suite 2608
 OK. All --checks 0.
 
+## The bestiary leaves verbatim behind (2026-12-08)
+
+Owner direction reshapes the bestiary's handling, reversing canon-verbatim for this part: typos and
+poor formatting in the transcription are corrected at intake - both volumes cleaned (run-on words
+like 'lawfulaligned' and 'it it establishes', word-break artifacts 'gen erally'/'Constitu-
+tion-based', missing commas and periods, the flattened superscript-B feat markers 'Iron WillB' to
+'Iron Will B', the SLA list dash conventions), and future volumes get the same treatment. Mechanical
+content is never rewritten beyond such corrections. The '[monster]S AS CHARACTERS' sections now
+parse into player race options: azer (LA +4) and centaur (LA +2) join progression.races in the
+corpus's race-record shape - traits with typed mechanics (the RACES.txt bugbear record's contract:
+abilityAdjustment, racialHitDice, racialSkillPoints, racialClassSkills, racialFeats, naturalArmor,
+immunity, spellResistance, languages, favoredClass, levelAdjustment), own/effective blocks with
+effectiveCharacterLevel, and descriptions from the creature entries' lore paragraphs with the flavor
+quotes excluded; the bugbear stays as the canon record, and bestiary-derived options rebuild fresh
+each bake so debug-baked staleness cannot persist. Prose sections whose slug matches a creature
+record attach to it directly (sectionDescriptionText/sectionCombatText) - the beholder's shared
+entry and the greater barghest's/abyssal basilisk's own prose now ride their creature records;
+COMBAT/FEATURES/TRAITS headers split sections; blank-line paragraph structure survives into
+descriptionText. The source audit's race-trait containment check now reads each race's own source
+file instead of hardcoding RACES.txt. Suite 2614 OK. All --checks 0.
+
+## The monster entries become functional character sheets (2026-12-08)
+
+The owner asked whether the COMBAT sections' attacks, abilities, and spells were wired in and asked
+for the monster entries to work as miniature character sheets. The records now carry the
+companion-record contract's typed structures (the elementals/undead shape): attack rows
+(meleeAttack/fullAttack with count/name/bonus/damageText, with attackAlternatives and
+fullAttackMultiweapon recording why a single-weapon row is absent - 29 of 45 type rows directly),
+typed skills (name, subname, modifier, note, footnote star) and feats (bonus-feat flag from the
+spaced B marker), the specialAttack/specialQuality name lists, and the defenses typed out of the
+Special Qualities line via statblock_fields.defenses (spell resistance, damage reduction, energy
+resistance, immunities, vulnerabilities - the bodak's cold iron DR, the azer's SR 13 with fire
+immunity and cold vulnerability). The combat prose's ability paragraphs type out as specialAbilities
+({name, kind, text} - a paragraph without the header folds into the previous ability), spell-like
+abilities parse into {atWill, perDay, casterLevel} entries with save DCs (the barghest's at-will
+blink/levitate/misdirection DC 14/rage DC 15; the solar's 17 at-will and 13 per-day), and every
+spell entry cross-references the baked spell catalog by spellId at bake time - 127 entries, all
+resolving (the inverted-form catalog names like 'Dispel Magic, Greater' resolve from the SLA lists'
+leading form; a name that is not a core spell keeps None). monster_sheet(core, monster_id) composes
+the miniature character sheet read-only: ability mods beside the scores, the attack rows, skills,
+feats, defenses, and the merged ability list (own combat prose plus the section prose riding the
+record - the beholder's sheet reads both its own combat paragraphs and the shared entry's eye-ray
+rules). Suite 2622 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

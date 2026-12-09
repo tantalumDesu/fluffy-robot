@@ -7,28 +7,26 @@ fields follow as ` Label: value` sentences rather than tab-separated lines —
 and grouped variants (the Animated Object sizes, the Arrowhawk age steps, the
 Barghest and Basilisk pairs) are **multi-column tables**: `Label:\tvalue` rows
 carrying one column per variant, with the variant names and type lines in
-header rows above them. Prose-only entries — the trait families (ANGEL,
-ARCHON), the companion prose of a table variant (GREATER BARGHEST, ABYSSAL
-GREATER BASILISK), the society and template sections (BEHOLDER SOCIETY,
-CREATING A CELESTIAL CREATURE) — record as family-kind records so nothing in
-the transcription is dropped; their non-stat tables stay verbatim prose.
+header rows above them.
 
-Field parsing reuses statblock_fields where the shapes match (size_type,
-abilities, hit_dice, saves, speeds, space_reach); the armor-class and
-base-attack parsers here extend the corpus ones to read the negative figures
-the bestiary prints with en dashes (the Colossal animated object's
-'touch –1', the cockatrice's '+5/–1'). Everything fails closed: a block
-missing a required label raises, and a field whose typed parse the
-transcription defeats (the animated objects' doubled Space/Reach notes) stays
-verbatim on the record, flagged in `anomalies` — recorded, never silently
-rewritten. Volume B's transcription quirks are typed where they yield, never
-rewritten: a stat label run into the previous word (the choker's
-'StealthyEnvironment:') is adopted when it occurs exactly once; an Armor
-Class missing the comma before 'touch' ('…+9 natural) touch 8') and the
-beholder's 'touch11' still type; a Level Adjustment of '—' or a plain '-'
-records None, and a cohort note ('+2 (cohort)') types from its leading
-figure; the barghest's type row arrives without its leading tab and still
-types its columns.
+By owner direction the bestiary is NOT held to canon-verbatim: typos and poor
+formatting in the transcription are corrected at intake (so far: run-together
+words, word-break artifacts, missing commas and periods, flattened
+superscript-B bonus-feat markers), and future volumes are corrected the same
+way. What remains verbatim is the *mechanical content* — figures, lists, and
+wording are never rewritten beyond such corrections. Tolerances for
+transcription damage (a label run into the previous word, an AC missing the
+comma before 'touch', a missing tab on a type row) stay as safety nets for
+future volumes; everything still fails closed.
+
+Prose-only sections are processed, not dropped: a table variant's companion
+prose (GREATER BARGHEST, ABYSSAL GREATER BASILISK) attaches to that creature's
+record as `companionDescriptionText`/`companionCombatText`; the society and
+template sections record as family-kind records; COMBAT/FEATURES/TRAITS
+sections split into their own text fields; and the '[monster]S AS CHARACTERS'
+sections parse into **player race options** — full progression.races records
+in the corpus's race-record shape (traits with typed mechanics, own/effective
+blocks) that join the existing catalog.
 """
 import re
 
@@ -36,8 +34,6 @@ try:
     from . import statblock_fields
 except ImportError:  # bare-import fallback
     import statblock_fields
-
-FILE_NAME = 'MONSTER MANUAL A.txt'
 
 # The bestiary block's twenty stat fields — statblock_fields' twenty-two
 # minus Size/Type, which runs into the descriptor ahead of `Hit Dice:`.
@@ -47,7 +43,9 @@ _LABEL_LINE = re.compile(r'^(%s):\s*\t' % '|'.join(FIELD_LABELS))
 _LABEL_SCAN = re.compile(r'(?<![A-Za-z])(%s):' % '|'.join(FIELD_LABELS))
 _CAPS_TITLE = re.compile(r"^[A-Z][A-Z '()0-9,-]*$")
 _HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS)$')
+_SECTION_HEADER = ('COMBAT', 'Combat', 'FEATURES', 'TRAITS')
 _TYPE_ROW = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) ')
+_RACE_SECTION = re.compile(r'^(.+)S AS CHARACTERS$')
 _COMBAT_LINE = ('COMBAT', 'Combat')
 # A mindless entry (Int —) prints no Skills or Feats lines; the transcription
 # preserves the omission (the assassin vine).
@@ -57,6 +55,10 @@ _OPTIONAL_LABELS = ('Skills', 'Feats')
 _DASH_NONE = ('—', '–', '-')
 _AC = re.compile(r'^([-–]?\d+) \((.+)\),? ?touch ?([-–]?\d+), flat-footed ?([-–]?\d+)$')
 _BAB = re.compile(r'^([+–-]?\d+|[—–])(?:/([+–-]?\d+|[—–]))?$')
+_ABILITY_ABBRS = {'Strength': 'Str', 'Dexterity': 'Dex', 'Constitution': 'Con',
+                  'Intelligence': 'Int', 'Wisdom': 'Wis', 'Charisma': 'Cha'}
+_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
+          'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
 
 
 def _slug(text):
@@ -75,28 +77,69 @@ def _title_case(heading):
     return ' '.join(part.capitalize() for part in heading.split(' '))
 
 
-def _split_prose_combat(prose_lines):
-    """The entry's prose split at its COMBAT heading (either casing)."""
-    for index, line in enumerate(prose_lines):
-        if line in _COMBAT_LINE:
-            return ('\n'.join(prose_lines[:index]).strip(),
-                    '\n'.join(prose_lines[index + 1:]).strip())
-    return '\n'.join(prose_lines).strip(), ''
+def _paragraphs(text):
+    """The paragraph list: blank-line delimited, wrapped lines reflowed."""
+    return [' '.join(part.split('\n')) for part in text.split('\n\n') if part.strip()]
+
+
+def _entry_description_paragraphs(prose_lines):
+    """The entry's lore paragraphs for a race-option description: the prose
+    before the COMBAT header, blank-line delimited, reflowed, with the
+    flavor-quote paragraph (the four-space indented one) excluded."""
+    paragraphs, current, flavor = [], [], False
+    for line in prose_lines:
+        if line.strip() in _SECTION_HEADER:
+            break
+        if not line.strip():
+            if current:
+                paragraphs.append((current, flavor))
+            current, flavor = [], False
+            continue
+        current.append(line.strip())
+        if line.startswith('    '):
+            flavor = True
+    if current:
+        paragraphs.append((current, flavor))
+    return [' '.join(lines) for lines, is_flavor in paragraphs if not is_flavor]
+
+
+def _split_sections(prose_lines):
+    """Split the entry's prose at its COMBAT/FEATURES/TRAITS headers. Blank
+    lines survive so the paragraph structure stays recoverable; the
+    description side is always present, the others only when their header is."""
+    order = ['descriptionText', 'combatText', 'featuresText', 'traitsText']
+    current, buffers = 'descriptionText', {key: [] for key in order}
+    for line in prose_lines:
+        stripped = line.strip()
+        if stripped in ('COMBAT', 'Combat'):
+            current = 'combatText'
+        elif stripped == 'FEATURES':
+            current = 'featuresText'
+        elif stripped == 'TRAITS':
+            current = 'traitsText'
+        else:
+            buffers[current].append(line)
+    result = {}
+    for key in order:
+        text = '\n'.join(buffers[key]).strip()
+        if key == 'descriptionText' or text:
+            result[key] = text
+    return result
 
 
 def _entries(text):
     """Split the file into (heading, heading_line, body_lines) entries.
 
-    Entry headings are the all-caps lines that are not the file title, not
-    the COMBAT/FEATURES/TRAITS headers, and not the character-rules sidebars
-    ('AZERS AS CHARACTERS') — those stay verbatim inside their entry's prose.
+    Entry headings are the all-caps lines that are not the file title and not
+    the COMBAT/FEATURES/TRAITS headers. The character-rules sidebars ('AZERS
+    AS CHARACTERS') are entries of their own kind — the race-option sections.
     """
     title = text[0].strip()
     headings = []
     for index, line in enumerate(text, 1):
         if not _CAPS_TITLE.fullmatch(line) or _HEADER_EXCLUDED.fullmatch(line):
             continue
-        if line.strip() == title or line.endswith('AS CHARACTERS'):
+        if line.strip() == title:
             continue
         headings.append((index, line))
     entries = []
@@ -141,9 +184,9 @@ def _split_fields(block, owner):
     Skills and Feats are optional: a mindless entry (Int —) prints neither
     line and the transcription preserves the omission — the assassin vine
     carries no Skills or Feats at all. Absent optional fields record None.
-    A required label run into the previous word (the choker's
-    'StealthyEnvironment:') defeats the word-boundary scan; it is adopted
-    when it occurs exactly once, and refused as ambiguous otherwise.
+    A required label run into the previous word defeats the word-boundary
+    scan; it is adopted when it occurs exactly once, and refused as ambiguous
+    otherwise.
     """
     positions = {match.group(1): match.start() for match in _LABEL_SCAN.finditer(block)}
     for label in [label for label in FIELD_LABELS if label not in positions]:
@@ -166,7 +209,140 @@ def _split_fields(block, owner):
     return values, ordered[0][1]
 
 
-def _typed(record, values, anomalies):
+def _split_top_level(text, separator=', '):
+    """Split on a separator that is not inside parentheses."""
+    parts, depth, start = [], 0, 0
+    for index, char in enumerate(text):
+        if char == '(':
+            depth += 1
+        elif char == ')':
+            depth -= 1
+        elif depth == 0 and text.startswith(separator, index):
+            parts.append(text[start:index])
+            start = index + len(separator)
+    parts.append(text[start:])
+    return [part.strip() for part in parts if part.strip()]
+
+
+def _skills(skills_text):
+    """The Skills line typed into rows: name, parenthesized subname or note,
+    modifier, and the footnote star (its prose lives in the combat text)."""
+    if skills_text is None:
+        return None
+    if skills_text.strip() in _DASH_NONE:
+        return []
+    rows = []
+    for part in _split_top_level(skills_text):
+        match = re.match(r'^(.+?) ([+–-]?\d+)(\*)?( \(([^)]+)\))?(\*)?$', part)
+        if match is None:
+            raise ValueError(f'Unparseable skill entry: {part!r}')
+        name, note_or_subname = match.group(1).strip(), match.group(5)
+        footnote = bool(match.group(3) or match.group(6))
+        subname, note = None, None
+        if note_or_subname is not None:
+            if re.match(r'^[+–-]', note_or_subname):
+                note = note_or_subname
+            else:
+                subname, note = note_or_subname, None
+        rows.append(dict(name=name, subname=subname, modifier=_signed(match.group(2)),
+                         note=note, footnote=bool(footnote)))
+    return rows
+
+
+def _feats(feats_text):
+    """The Feats line typed into rows; the superscript-B bonus-feat marker
+    (corrected to a spaced ' B' at intake) flags bonusFeat."""
+    if feats_text is None:
+        return None
+    if feats_text.strip() in _DASH_NONE:
+        return []
+    rows = []
+    for part in _split_top_level(feats_text):
+        bonus = part.endswith(' B')
+        rows.append(dict(name=part[:-2].strip() if bonus else part, bonusFeat=bonus))
+    return rows
+
+
+def _sla_body(text):
+    """A spell-like-ability body typed out: 'At will—blink, levitate
+    (DC 14); 1/day—charm monster (DC 16). Caster level …'. The cadence
+    segments and the caster-level clause may come in either order (the
+    aboleth states the caster level first, the barghest last)."""
+    at_will, per_day = [], []
+    caster_level, caster_level_text = None, None
+    caster_match = re.search(r'Caster level (?:equals ([^.]+?)\.|(\d+)(?:st|nd|rd|th))', text)
+    if caster_match:
+        if caster_match.group(1):
+            caster_level_text = caster_match.group(1).strip()
+        else:
+            caster_level = int(caster_match.group(2))
+    for cadence, segment in re.findall(
+            r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)—([^;.]+)', text):
+        for entry in _split_top_level(segment):
+            match = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
+            row = dict(name=match.group(1).strip(),
+                       dc=int(match.group(2)) if match.group(2) else None)
+            if cadence == 'At will':
+                at_will.append(row)
+            else:
+                per_day.append(dict(row, count=int(cadence.split('/', 1)[0])))
+    if not at_will and not per_day:
+        raise ValueError(f'Unparseable spell-like-ability body: {text[:80]!r}')
+    return dict(atWill=at_will, perDay=per_day, casterLevel=caster_level,
+                casterLevelText=caster_level_text)
+
+
+_SPELLS_KNOWN = re.compile(r'Typical Spells Known \(([^;)]+); save DC ([^)]+)\):')
+
+
+def _known_spells(text):
+    """The couatl's Spells block: slots and save DC, one list per spell level."""
+    slots, dc = _SPELLS_KNOWN.search(text).groups()
+    levels = {}
+    for level, names in re.findall(r'(?m)^(\d+(?:st|nd|rd|th)?|0)\s*[—-]\s*([^;\n]+)', text):
+        key = re.sub(r'(st|nd|rd|th)$', '', level)
+        levels[key] = [dict(name=name.strip()) for name in _split_top_level(names)]
+    if not levels:
+        raise ValueError(f'Unparseable spells-known block: {text[:80]!r}')
+    return dict(slotsText=slots.strip(), saveDcText=dc.strip(), levels=levels)
+
+
+def _special_abilities(combat_text):
+    """The combat prose's ability paragraphs typed out: 'Name (Ex): text' —
+    a paragraph without the header folds into the previous ability (the
+    couatl's Psionics list continues across paragraphs). Spell-like bodies
+    and the spells-known block type into their structures; everything stays
+    in `text` verbatim as well."""
+    abilities, current = [], None
+    for paragraph in [part for part in combat_text.split('\n\n') if part.strip()]:
+        header = re.match(r'^(.+?) \((Ex|Su|Sp)\): (.*)$', paragraph, re.DOTALL)
+        bare_header = re.match(r'^(Spell-Like Abilities|Spells): (.*)$', paragraph, re.DOTALL)
+        if header is not None:
+            current = dict(name=header.group(1).strip(), kind=header.group(2),
+                           text=paragraph.strip())
+            abilities.append(current)
+            continue
+        if bare_header is not None:
+            # The SLA lists print without the (Sp) kind marker in the vol A
+            # entries and the vol B barghests.
+            current = dict(name=bare_header.group(1), kind=None,
+                           text=paragraph.strip())
+            abilities.append(current)
+            continue
+        if current is None:
+            continue  # the section's lead prose — stays in combatText
+        current['text'] = current['text'] + '\n\n' + paragraph.strip()
+    for ability in abilities:
+        if ability['name'] in ('Spell-Like Abilities', 'Psionics'):
+            ability['spellLikeAbilities'] = _sla_body(ability['text'])
+        elif ability['name'] == 'Spells' and _SPELLS_KNOWN.search(ability['text']):
+            # The vol A Spells sections are prose-only; the couatl's carries
+            # the typical-spells-known list.
+            ability['spellsKnown'] = _known_spells(ability['text'])
+    return abilities
+
+
+def _typed(record, values, anomalies, classification=None):
     """The typed fields over one entry's verbatim stat values."""
     count, sides, bonus, hit_points, fractional = statblock_fields.hit_dice(values['Hit Dice'])
     record.update(hitDice=dict(count=count, sides=sides, bonus=bonus,
@@ -205,6 +381,22 @@ def _typed(record, values, anomalies):
         if adjustment not in _DASH_NONE:
             anomalies.append('levelAdjustment')
         record['levelAdjustment'] = None
+    # The functional companion-record fields (the elementals/undead records'
+    # contract): typed attack rows, the or/and flags that explain why a
+    # single-weapon row is absent, the ability-name lists, and the typed
+    # defenses read out of the Special Qualities line.
+    attack_text, full_attack_text = values['Attack'], values['Full Attack']
+    record.update(
+        meleeAttack=statblock_fields.attacks(attack_text),
+        fullAttack=statblock_fields.attacks(full_attack_text),
+        attackAlternatives=' or ' in attack_text,
+        fullAttackMultiweapon=' and ' in full_attack_text,
+        specialAttackNames=statblock_fields.names_list(values['Special Attacks']),
+        specialQualityNames=statblock_fields.names_list(values['Special Qualities']),
+        skills=_skills(values['Skills']), feats=_feats(values['Feats']),
+        **statblock_fields.defenses(values['Special Qualities']))
+    if classification is not None:
+        record['classification'] = classification
     if anomalies:
         record['anomalies'] = anomalies
 
@@ -212,7 +404,8 @@ def _typed(record, values, anomalies):
 def _prose_record(heading, entry_line, body, file_name):
     start, end, block = _prose_block(body)
     values, descriptor_end = _split_fields(block, heading)
-    size, type_word, subtypes = statblock_fields.size_type(block[:descriptor_end].strip())
+    classification = block[:descriptor_end].strip()
+    size, type_word, subtypes = statblock_fields.size_type(classification)
     record = dict(
         id=_slug(heading), name=_title_case(heading), kind='creature',
         sizeId=size, typeId=type_word, subtypes=subtypes,
@@ -230,11 +423,9 @@ def _prose_record(heading, entry_line, body, file_name):
         alignmentText=values['Alignment'], advancementText=values['Advancement'],
         levelAdjustmentText=values['Level Adjustment'], statBlockText=block,
         source={'file': file_name, 'line': entry_line + start})
-    _typed(record, values, [])
-    description, combat = _split_prose_combat(
-        [line for line in body[end:] if line.strip()])
-    record['descriptionText'] = description
-    record['combatText'] = combat
+    _typed(record, values, [], classification)
+    for key, text in _split_sections(body[end:]).items():
+        record[key] = text
     return record
 
 
@@ -272,7 +463,7 @@ def _table_records(heading, entry_line, body, file_name):
             current['header_rows'].append(cells)
         elif '\t' in line and current is not None and not current['rows'] and all(
                 _TYPE_ROW.match(cell) for cell in line.split('\t')):
-            # The barghest's type row arrives without its leading tab.
+            # A type row that lost its leading tab.
             current['header_rows'].append([cell.strip() for cell in line.split('\t')])
         elif _LABEL_LINE.match(line):
             if current is None:
@@ -314,7 +505,8 @@ def _one_table(heading, source_line, pending_title, header_rows, rows, file_name
                       source={'file': file_name, 'line': source_line})
         if types_row is not None:
             size, type_word, subtypes = statblock_fields.size_type(types_row[column])
-            record.update(sizeId=size, typeId=type_word, subtypes=subtypes)
+            record.update(sizeId=size, typeId=type_word, subtypes=subtypes,
+                          classification=types_row[column])
         records.append(record)
     values_by_column = {record['id']: {} for record in records}
     for label, values in rows:
@@ -346,49 +538,305 @@ def _one_table(heading, source_line, pending_title, header_rows, rows, file_name
 
 
 def _table_prose(body):
-    """The prose around the tables: skip tab-led rows, field rows, untabbed
-    type rows, and the mixed-case table title directly above a header row."""
+    """The prose around the tables, blank lines preserved for paragraphs:
+    skip tab-led rows, field rows, untabbed type rows, and the mixed-case
+    table title directly above a header row."""
     prose = []
     for offset, line in enumerate(body):
-        if not line.strip() or line.startswith('\t') or _LABEL_LINE.match(line):
+        if line.startswith('\t') or _LABEL_LINE.match(line):
             continue
-        if '\t' in line and all(_TYPE_ROW.match(cell) for cell in line.split('\t')):
-            continue  # the barghest's untabbed type row
+        if line.strip() and '\t' in line and all(_TYPE_ROW.match(cell) for cell in line.split('\t')):
+            continue  # a type row that lost its leading tab
+        if not line.strip():
+            prose.append(line)
+            continue
         next_content = next((candidate for candidate in body[offset + 1:]
                              if candidate.strip()), '')
         if next_content.startswith('\t'):
             continue  # the single-column variant's title line
         prose.append(line)
-    return _split_prose_combat(prose)
+    return prose
+
+
+def _bullet_ability_adjustments(text):
+    """The '+4 Strength, –2 Charisma' ability bullet."""
+    adjustments = []
+    for amount, ability in re.findall(
+            r'([+–-]?\d+) (Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)', text):
+        adjustments.append(dict(type='abilityAdjustment', ability=ability,
+                                abbr=_ABILITY_ABBRS[ability], amount=_signed(amount)))
+    return adjustments
+
+
+def _bullet_size_penalties(text):
+    """The Large-size bullet's AC, attack, and skill adjustments."""
+    bonuses = []
+    for pattern, kind, target in (
+            (r'([+–-]?\d+) penalty to Armor Class', 'ac', 'Armor Class'),
+            (r'([+–-]?\d+) penalty on attack rolls', 'attack', 'attack rolls')):
+        match = re.search(pattern, text)
+        if match:
+            bonuses.append(dict(type='bonus', kind=kind, amount=_signed(match.group(1)),
+                                bonusType='size', target=target, raw=match.group(0),
+                                sizeModifier=True))
+    for match in re.finditer(r'([+–-]?\d+) (penalty|bonus) on ([^,.]+?) checks', text):
+        amount = _signed(match.group(1))  # the sign already encodes penalty vs bonus
+        skill = {'Hide': 'Hide', 'grapple': 'grapple'}.get(match.group(3), match.group(3))
+        bonuses.append(dict(type='bonus', kind='skill', amount=amount, bonusType='size',
+                            target=f'{match.group(3)} checks', raw=match.group(0),
+                            skills=[skill], qualifier=None, sizeModifier=True))
+    return bonuses
+
+
+class _RaceState:
+    """Accumulates a race option's typed facts as the bullets parse."""
+
+    def __init__(self):
+        self.adjustments = []
+        self.size_id = None
+        self.land_speed = None
+        self.darkvision_feet = None
+        self.racial_hit_dice = None
+        self.creature_type = None
+        self.racial_skill_points = None
+        self.class_skills = []
+        self.racial_feats = None
+        self.natural_armor = None
+        self.reach = None
+        self.immunities = []
+        self.spell_resistance = None
+        self.languages = {}
+        self.favored_class = None
+        self.level_adjustment = None
+        self.skill_bonuses = []
+        self.ac_bonuses = []
+        self.attack_bonuses = []
+
+
+def _parse_race_bullet(text, state):
+    """One racial-trait bullet → its trait mechanics (the bugbear record's
+    shapes); fail closed on a bullet nothing can type."""
+    mechanics, label = [], None
+    label_match = re.match(r'^([A-Z][A-Za-z/ ()]+?): ', text)
+    if label_match:
+        label = label_match.group(1).split(' (')[0]
+    adjustments = _bullet_ability_adjustments(text)
+    if adjustments and label is None:
+        state.adjustments = adjustments
+        mechanics = adjustments
+    elif text.startswith('Medium size'):
+        state.size_id = 'medium'
+        mechanics = [dict(type='size', size='Medium')]
+    elif text.startswith('Large size'):
+        state.size_id = 'large'
+        bonuses = _bullet_size_penalties(text)
+        for bonus in bonuses:
+            if bonus['kind'] == 'ac':
+                state.ac_bonuses.append(dict(against=None, amount=bonus['amount'],
+                                             bonusType='size', target=bonus['target'],
+                                             sizeModifier=True))
+            elif bonus['kind'] == 'attack':
+                state.attack_bonuses.append(dict(against=None, amount=bonus['amount'],
+                                                 bonusType='size', target=bonus['target'],
+                                                 sizeModifier=True))
+            else:
+                state.skill_bonuses.append(dict(skills=bonus['skills'], amount=bonus['amount'],
+                                                bonusType='size', qualifier=None,
+                                                sizeModifier=True, raw=bonus['raw']))
+        mechanics = [dict(type='size', size='Large')] + bonuses
+    elif label == 'Darkvision' or text.startswith('Darkvision'):
+        feet = int(re.search(r'(\d+) feet', text).group(1))
+        state.darkvision_feet = feet
+        mechanics = [dict(type='darkvision', feet=feet)]
+    elif re.search(r'base land speed is (\d+) feet', text):
+        state.land_speed = int(re.search(r'base land speed is (\d+) feet', text).group(1))
+        mechanics = [dict(type='speed', landFeet=state.land_speed)]
+    elif label == 'Space/Reach':
+        space, reach = (int(value) for value in
+                        re.search(r'(\d+) feet/(\d+) feet', text).groups())
+        state.reach = dict(space=space, reach=reach)
+        mechanics = [dict(type='reach', space=space, reach=reach)]
+    elif label == 'Racial Hit Dice':
+        levels_word, creature_type, dice = re.search(
+            r'begins with (\w+) levels of ([a-z ]+?), which provide (\d+d\d+) Hit Dice',
+            text).groups()
+        levels = {'two': 2, 'three': 3, 'four': 4}.get(levels_word)
+        bab = _signed(re.search(r'base attack bonus of ([+–-]?\d+)', text).group(1))
+        fort, ref, will = (_signed(value) for value in re.search(
+            r'Fort ([+–-]?\d+), Ref ([+–-]?\d+), and Will ([+–-]?\d+)', text).groups())
+        state.creature_type = creature_type.strip()
+        state.racial_hit_dice = dict(levels=levels, creatureType=state.creature_type,
+                                     hitDice=dice, babBonus=bab,
+                                     saves=dict(fortitude=fort, reflex=ref, will=will))
+        mechanics = [dict(type='racialHitDice', **state.racial_hit_dice)]
+    elif label == 'Racial Skills':
+        multiplier, int_score = (int(value) for value in re.search(
+            r'skill points equal to (\d+) x \((\d+) \+ Int modifier\)', text).groups())
+        skills = re.search(r'class skills are ([^.]+)\.', text).group(1)
+        names = [name.strip() for name in skills.replace(', and ', ', ').split(', ')]
+        state.racial_skill_points = dict(formula=f'{multiplier} x ({int_score} + Int modifier)',
+                                         multiplier=multiplier, ability='Int', minimum=None)
+        state.class_skills = names
+        mechanics = [dict(type='racialSkillPoints', **state.racial_skill_points),
+                     dict(type='racialClassSkills', skills=names)]
+    elif label == 'Racial Feats':
+        count_word = re.search(r'give it (\w+) feats?', text).group(1)
+        count = int(count_word) if count_word.isdigit() else _WORDS[count_word]
+        state.racial_feats = dict(count=count)
+        mechanics = [dict(type='racialFeats', count=count)]
+    elif re.match(r'^[+–-]?\d+ natural armor bonus', text):
+        state.natural_armor = dict(bonus=_signed(text.split(' ', 1)[0]))
+        mechanics = [dict(type='naturalArmor', **state.natural_armor)]
+    elif re.match(r'^[+–-]?\d+ racial bonus on', text):
+        match = re.match(r'^([+–-]?\d+) racial bonus on ([^.]+?) checks', text)
+        amount, target = _signed(match.group(1)), match.group(2)
+        state.skill_bonuses.append(dict(skills=[target], amount=amount, bonusType='racial',
+                                        qualifier=None, sizeModifier=False, raw=text.rstrip('.')))
+        mechanics = [dict(type='bonus', kind='skill', amount=amount, bonusType='racial',
+                          target=f'{target} checks', raw=text.rstrip('.'), skills=[target],
+                          qualifier=None, sizeModifier=False)]
+    elif label == 'Special Qualities':
+        for name in re.findall(r'Immunity to ([^,.]+?)(?:,|$)', text):
+            state.immunities.append(name.strip())
+            mechanics.append(dict(type='immunity', immunity=name.strip()))
+        resistance = re.search(r'spell resistance equal to ([^,.]+?)(?:,|$)', text)
+        if resistance:
+            state.spell_resistance = resistance.group(1).strip()
+            mechanics.append(dict(type='spellResistance', formula=state.spell_resistance))
+    elif label == 'Automatic Languages':
+        automatic, bonus = (part.strip() for part in
+                            re.search(r'Automatic Languages: ([^.]+)\. Bonus Languages: ([^.]+)\.',
+                                      text).groups())
+        state.languages = dict(
+            automatic=[name.strip() for name in automatic.split(', ')],
+            bonus=[name.strip() for name in bonus.split(', ')])
+        mechanics = [dict(type='languages', kind='automatic',
+                          languages=state.languages['automatic'], any=False, exclusions=[]),
+                     dict(type='languages', kind='bonus',
+                          languages=state.languages['bonus'], any=False, exclusions=[])]
+    elif label == 'Favored Class':
+        name = re.search(r'Favored Class: ([^.]+)\.', text).group(1).strip()
+        state.favored_class = dict(any=False,
+                                   classes=[dict(classId=_slug(name), condition=None)])
+        mechanics = [dict(type='favoredClass', entries=state.favored_class['classes'],
+                          raw=name)]
+    elif text.startswith('Level adjustment'):
+        state.level_adjustment = _signed(re.match(r'Level adjustment ([+–-]?\d+)', text).group(1))
+        mechanics = [dict(type='levelAdjustment', amount=state.level_adjustment)]
+    elif label in ('Special Attacks',):
+        pass  # the text-only special-attack traits carry no further mechanics
+    else:
+        raise ValueError(f'Unparseable racial-trait bullet: {text}')
+    return dict(label=label, mechanics=mechanics)
+
+
+def _race_option(race_id, body, creature, file_name, entry_tail):
+    """The '[monster]S AS CHARACTERS' section → a progression.races record in
+    the corpus's race-record shape (the RACES.txt bugbear record's contract)."""
+    state = _RaceState()
+    traits = []
+    description = _entry_description_paragraphs(entry_tail)
+    for raw in body:
+        if not raw.strip():
+            continue
+        text = raw.strip()
+        if raw.startswith('    '):
+            parsed = _parse_race_bullet(text, state)
+            traits.append(dict(id=f'{race_id}-trait-{len(traits) + 1:02d}',
+                               index=len(traits) + 1, label=parsed['label'], text=text,
+                               mechanics=parsed['mechanics'], conditions=[]))
+    if state.racial_hit_dice is None or state.level_adjustment is None:
+        raise ValueError(f'{race_id}: race option missing Hit Dice or level adjustment')
+    if creature['sizeId'] != state.size_id:
+        raise ValueError(f'{race_id}: race-option size {state.size_id} disagrees with the '
+                         f'stat block size {creature["sizeId"]}')
+    darkvision_trait = next((trait for trait in traits
+                             if any(m['type'] == 'darkvision' for m in trait['mechanics'])), None)
+    if darkvision_trait is not None:
+        darkvision_trait['specialAbilityRefs'] = [dict(specialAbilityId='darkvision',
+                                                       relation='mentions', source='text')]
+    levels = state.racial_hit_dice['levels']
+    own = dict(
+        creatureType=dict(type=state.creature_type, subtype=None, derived=False),
+        abilityAdjustments=state.adjustments, abilityFloors=[],
+        speed=dict(landFeet=state.land_speed, exceptions=[]),
+        reach=state.reach,
+        darkvisionFeet=state.darkvision_feet, lowLightVision=False,
+        carryingCapacity=None, racialHitDice=state.racial_hit_dice,
+        effectiveCharacterLevel=levels + state.level_adjustment,
+        levelAdjustment=state.level_adjustment,
+        racialSkillPoints=state.racial_skill_points, classSkills=state.class_skills,
+        racialFeats=state.racial_feats, bonusFeats=[], bonusSkillPoints=[],
+        naturalArmor=state.natural_armor, naturalWeapons=[],
+        skillBonuses=state.skill_bonuses, saveBonuses=[],
+        attackBonuses=state.attack_bonuses, acBonuses=state.ac_bonuses,
+        abilityCheckBonuses=[], dcBonuses=[], immunities=state.immunities,
+        energyResistance=[], spellResistance=state.spell_resistance,
+        spellLikeAbilities=[], weaponProficiency=[], weaponFamiliarity=[],
+        favoredClass=state.favored_class, multiclassXpExemption=[],
+        languages=dict(automatic=state.languages.get('automatic', []),
+                       bonus=state.languages.get('bonus', []), anyBonus=False,
+                       exclusions=[]), dodgeBonusLoss=False)
+    return dict(id=race_id, name=creature['name'], source=file_name,
+                description=description,
+                levelAdjustment=state.level_adjustment, inherits=None,
+                traits=traits, own=own, effective=dict(own), reviewFlags=[],
+                sizeId=state.size_id)
 
 
 def catalog(lines, file_name):
-    """Parse one bestiary volume into (families, creatures) by id."""
+    """Parse one bestiary volume into (families, creatures, race_options)."""
     text = [line.rstrip(' \r\n') for line in lines(file_name)]
-    creatures, families = {}, {}
+    creatures, families, race_options = {}, {}, []
+    prose_tails = {}
     for heading, entry_line, body in _entries(text):
-        if _field_rows(body):
+        race_match = _RACE_SECTION.match(heading)
+        if race_match:
+            race_id = _slug(race_match.group(1))
+            if race_id not in creatures:
+                raise ValueError(f'{heading}: race option without a creature entry')
+            race_options.append(_race_option(race_id, body, creatures[race_id], file_name,
+                                             prose_tails.get(race_id, [])))
+        elif _field_rows(body):
             records = _table_records(heading, entry_line, body, file_name)
-            description, combat = _table_prose(body)
+            sections = _split_sections(_table_prose(body))
             for record in records:
                 if record['id'] in creatures:
                     raise ValueError(f'Duplicate bestiary record: {record["id"]}')
-                record['descriptionText'] = description
-                record['combatText'] = combat
+                record.update(sections)
                 creatures[record['id']] = record
         elif _prose_block(body) is not None:
             record = _prose_record(heading, entry_line, body, file_name)
             if record['id'] in creatures:
                 raise ValueError(f'Duplicate bestiary record: {record["id"]}')
             creatures[record['id']] = record
+            prose_tails[record['id']] = body[_prose_block(body)[1]:]
         else:
-            description, combat = _split_prose_combat(
-                [line for line in body if line.strip()])
-            families[_slug(heading)] = dict(
-                id=_slug(heading), name=_title_case(heading), kind='family',
-                descriptionText=description, combatText=combat,
-                source={'file': file_name, 'line': entry_line})
-    return families, creatures
+            sections = _split_sections(body)
+            family = dict(id=_slug(heading), name=_title_case(heading), kind='family',
+                          descriptionText=sections.get('descriptionText', ''),
+                          combatText=sections.get('combatText', ''),
+                          source={'file': file_name, 'line': entry_line})
+            for key in ('featuresText', 'traitsText'):
+                if key in sections:
+                    family[key] = sections[key]
+            families[family['id']] = family
+    # A prose section whose slug matches a creature record (the greater
+    # barghest, the abyssal greater basilisk, the beholder's shared entry)
+    # attaches to that creature — its combat prose rides the creature record,
+    # not a side entry.
+    for family_id in [family_id for family_id in families if family_id in creatures]:
+        family = families.pop(family_id)
+        for key in ('descriptionText', 'combatText', 'featuresText', 'traitsText'):
+            if key in family:
+                creatures[family_id]['section' + key[0].upper() + key[1:]] = family[key]
+    # The combat prose's ability paragraphs type out on every record.
+    for record in creatures.values():
+        if record.get('combatText'):
+            record['specialAbilities'] = _special_abilities(record['combatText'])
+        if record.get('sectionCombatText'):
+            record['sectionSpecialAbilities'] = _special_abilities(record['sectionCombatText'])
+    return families, creatures, race_options
 
 
 def monster_record(core, monster_id):
@@ -406,3 +854,51 @@ def monster_records(core):
     """Every bestiary record, in name order."""
     catalogues = core['companions']['monstersById']
     return [dict(catalogues[monster_id]) for monster_id in sorted(catalogues)]
+
+
+def monster_sheet(core, monster_id):
+    """The monster as a miniature character sheet: the record's typed figures
+    composed the way a creature sheet reads — ability mods beside the scores,
+    the attack rows with the or/multi-weapon flags that explain a missing
+    row, the merged ability list (own combat prose plus the section prose
+    that rides the record), the spell-like entries with their baked spell ids,
+    and the defenses typed out of the Special Qualities line. A read-only
+    projection over the bake — nothing here rolls or commits."""
+    record = monster_record(core, monster_id)
+    from .companion_sheet import ability_mod
+
+    scores = record['abilityScores']
+    sheet = dict(
+        id=record['id'], name=record['name'],
+        sizeId=record['sizeId'], typeId=record['typeId'], subtypes=record['subtypes'],
+        classification=record.get('classification'),
+        challengeRating=record['challengeRating'], levelAdjustment=record['levelAdjustment'],
+        hitDice=record['hitDice'], hitPoints=record['hitPoints'],
+        initiative=record['initiative'], speeds=record['speeds'],
+        armorClass=record['armorClass'], baseAttackBonus=record['baseAttackBonus'],
+        grappleBonus=record['grappleBonus'], spaceReach=record['spaceReach'],
+        saves=record['saves'],
+        abilityScores=scores,
+        abilityMods={ability: ability_mod(scores[ability]) for ability in scores},
+        meleeAttack=record['meleeAttack'], fullAttack=record['fullAttack'],
+        attackAlternatives=record['attackAlternatives'],
+        fullAttackMultiweapon=record['fullAttackMultiweapon'],
+        attackText=record['attackText'], fullAttackText=record['fullAttackText'],
+        skills=record['skills'], feats=record['feats'],
+        specialAttackNames=record['specialAttackNames'],
+        specialQualityNames=record['specialQualityNames'],
+        defenses=dict(spellResistance=record['spellResistance'],
+                      damageReduction=record['damageReduction'],
+                      energyResistance=record['energyResistance'],
+                      immunities=record['immunities'],
+                      vulnerabilities=record['vulnerabilities']),
+        abilities=[*record.get('specialAbilities', ()),
+                   *record.get('sectionSpecialAbilities', ())],
+        source=record['source'],
+        descriptionText=record.get('descriptionText', ''),
+        combatText=record.get('combatText', ''))
+    if record.get('sectionCombatText'):
+        sheet['sectionCombatText'] = record['sectionCombatText']
+    if record.get('anomalies'):
+        sheet['anomalies'] = record['anomalies']
+    return sheet

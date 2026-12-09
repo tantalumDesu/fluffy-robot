@@ -70,8 +70,11 @@ def audit_source(core):
         for ability in record.get('abilities', []):
             compare('classAbilityDescription', f"{record['id']}:{ability['id']}", ability['description'], source,
                     contained=True)
-    race_source = '\n'.join(read_lines('RACES.txt'))
     for record in core['progression']['races']:
+        source = record.get('source', 'RACES.txt')
+        if isinstance(source, dict):
+            source = source['file']
+        race_source = '\n'.join(read_lines(source))
         for trait in record.get('traits', []):
             compare('raceTraitDescription', trait['id'], trait['text'], race_source, contained=True)
     special_source = '\n'.join(read_lines('SPECIAL ABILITIES.txt'))
