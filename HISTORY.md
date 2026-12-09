@@ -2482,6 +2482,28 @@ feats, defenses, and the merged ability list (own combat prose plus the section 
 record - the beholder's sheet reads both its own combat paragraphs and the shared entry's eye-ray
 rules). Suite 2622 OK. All --checks 0.
 
+## The third bestiary volume: the fiends arrive (2026-12-08)
+
+MONSTER MANUAL CD (Darkmantle through Devourer): 28 more creature records and the Demon and Devil
+trait families - the catalog now holds 73 creatures and 9 families across the three volumes. The
+volume exercises the parser's next conventions: TACTICS ROUND-BY-ROUND sections record as
+tacticsText on their creatures (the balor's and pit fiend's round-by-round scripts) instead of
+becoming stray entries; the devourer's spell-like pool prints as 'Once per round ... following
+abilities:' and types as an at-will-shaped list with a cadenceText note; the horned devil's at-will
+list ends without its semicolon and the paragraph-scanned cadence lists type it fully; alias
+headings ('BARBED DEVIL (HAMATULA)') keep their parenthetical capitalized in the record name; the
+lemure's absent Skills/Feats record None while the retriever's dash lines type as empty lists; the
+derro's asterisked ability scores (Wis 5*, Cha 16*) type through the corpus parser with the stars
+verbatim on the line, and its '— (+2 if sane)' Level Adjustment types None with the note verbatim.
+Corrections applied at intake per the standing direction: the babau's 'going into plans' to
+'action', the dretch's 'then' to 'than', the devil family's 'possesses' to 'possess' and 'batezu' to
+'baatezu', the devourer's 'The he save DC', the marilith's 'Search 23' to '+23', the barbed devil's
+missing 'HD' in Advancement, the missing AC commas, the doubled period, the erinyes 'litterered' and
+flattened 'DodgeB', the horned devil's '+ 22' spacing and the semicolon-before-persistent-image, the
+quasit's Oxford 'and' in the SLA list, and the SLA dash conventions. Canon inconsistencies stay
+verbatim (the balor's longsword attack versus greatsword treasure; the hezrou and nalfeshnee lacking
+the Tanar'ri subtype). Suite 2630 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

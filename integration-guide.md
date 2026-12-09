@@ -1779,15 +1779,16 @@ total or future import is correct.
 
 ## The bestiary
 
-- The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`) are parsed by
-  the bake into `companions.monstersById` (one structured record per creature — 45 across the two
-  volumes) and `companions.monsterFamiliesById` (the prose-only sections that have no creature
-  record: the trait families Angel and Archon, and the society/template sections such as Beholder
-  Society and Creating a Celestial Creature). By owner direction the bestiary is **not held to
-  canon-verbatim**: typos and poor formatting in the transcription are corrected at intake
-  (run-together words, word-break artifacts, missing commas and periods, flattened superscript-B
-  bonus-feat markers), and future volumes are corrected the same way. Mechanical content — figures,
-  lists, wording — is never rewritten beyond such corrections.
+- The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`,
+  `MONSTER MANUAL CD.txt`) are parsed by the bake into `companions.monstersById` (one structured
+  record per creature — 73 across the three volumes) and `companions.monsterFamiliesById` (the
+  prose-only sections that have no creature record: the trait families Angel, Archon, Demon, and
+  Devil, and the society/template sections such as Beholder Society and Creating a Celestial
+  Creature). By owner direction the bestiary is **not held to canon-verbatim**: typos and poor
+  formatting in the transcription are corrected at intake (run-together words, word-break artifacts,
+  missing commas and periods, flattened superscript-B bonus-feat markers), and future volumes are
+  corrected the same way. Mechanical content — figures, lists, wording — is never rewritten beyond
+  such corrections.
 - The transcriber's convention is the **inline prose block** (the size/type descriptor runs into
   `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
   Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs — one record per
@@ -1795,10 +1796,11 @@ total or future import is correct.
   typed figures (challengeRating as a number — the Tiny animated object's 0.5; ability scores with
   `None` for the dash scores; saves with their poison notes; the negative touch and grapple figures
   the tables print with en dashes). Fields the corrected transcription still defeats for typing (the
-  doubled Space/Reach notes) stay text-only, flagged in the record's `anomalies`. A mindless entry
-  (Int —) prints no Skills/Feats lines; the omission records as `None`. Tolerances for transcription
-  damage (a label run into the previous word, an AC missing the comma before `touch`, a type row
-  missing its tab) remain as safety nets for future volumes; everything still fails closed.
+  doubled Space/Reach notes) stay text-only, flagged in the record's `anomalies`. The round-by-round
+  tactics sections record as `tacticsText` on their creatures. A mindless entry (Int —) prints no
+  Skills/Feats lines; the omission records as `None`. Tolerances for transcription damage (a label
+  run into the previous word, an AC missing the comma before `touch`, a type row missing its tab)
+  remain as safety nets for future volumes; everything still fails closed.
 - **Combat prose rides the records**: every entry's COMBAT section is carried as prose
   (`combatText`, with `descriptionText` and paragraph structure preserved), and a prose section
   whose slug matches a creature record attaches to it directly (`sectionDescriptionText` /
