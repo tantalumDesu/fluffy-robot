@@ -2438,6 +2438,27 @@ verbatim prose) record as family-kind entries. The greater barghest and abyssal 
 their stats from their table columns and their companion prose from the family records. Suite 2608
 OK. All --checks 0.
 
+## The bestiary leaves verbatim behind (2026-12-08)
+
+Owner direction reshapes the bestiary's handling, reversing canon-verbatim for this part: typos and
+poor formatting in the transcription are corrected at intake - both volumes cleaned (run-on words
+like 'lawfulaligned' and 'it it establishes', word-break artifacts 'gen erally'/'Constitu-
+tion-based', missing commas and periods, the flattened superscript-B feat markers 'Iron WillB' to
+'Iron Will B', the SLA list dash conventions), and future volumes get the same treatment. Mechanical
+content is never rewritten beyond such corrections. The '[monster]S AS CHARACTERS' sections now
+parse into player race options: azer (LA +4) and centaur (LA +2) join progression.races in the
+corpus's race-record shape - traits with typed mechanics (the RACES.txt bugbear record's contract:
+abilityAdjustment, racialHitDice, racialSkillPoints, racialClassSkills, racialFeats, naturalArmor,
+immunity, spellResistance, languages, favoredClass, levelAdjustment), own/effective blocks with
+effectiveCharacterLevel, and descriptions from the creature entries' lore paragraphs with the flavor
+quotes excluded; the bugbear stays as the canon record, and bestiary-derived options rebuild fresh
+each bake so debug-baked staleness cannot persist. Prose sections whose slug matches a creature
+record attach to it directly (sectionDescriptionText/sectionCombatText) - the beholder's shared
+entry and the greater barghest's/abyssal basilisk's own prose now ride their creature records;
+COMBAT/FEATURES/TRAITS headers split sections; blank-line paragraph structure survives into
+descriptionText. The source audit's race-trait containment check now reads each race's own source
+file instead of hardcoding RACES.txt. Suite 2614 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

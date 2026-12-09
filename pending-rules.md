@@ -154,6 +154,13 @@ labels adopted when unambiguous, the untabbed barghest type row, the plain-hyphe
 Level Adjustments, the beholder's `touch11`. Still awaited: the encounter/XP tables (Encounter
 Levels, Experience Point Awards) for the difficulty surface, and further bestiary files.
 
+**Bestiary handling direction (2026-12-08):** the owner lifted canon-verbatim FOR THE BESTIARY -
+typos and poor formatting in the transcription are corrected at intake, now and for every future
+volume (mechanical content is never rewritten beyond such corrections). The '[monster]S AS
+CHARACTERS' sections process as player race options (progression.races records in the corpus's
+race-record shape; a race the canon already carries stays as-is), and the combat sections process as
+prose on the records (section prose attaches to its creature's record).
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,

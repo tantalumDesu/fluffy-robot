@@ -1780,27 +1780,37 @@ total or future import is correct.
 ## The bestiary
 
 - The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`) are parsed by
-  the bake into `companions.monsterFamiliesById` (prose-only entries: the trait families Angel and
-  Archon, a table variant's companion prose such as Greater Barghest, and the society/template
-  sections such as Beholder Society and Creating a Celestial Creature — recorded so nothing in the
-  transcription is dropped) and `companions.monstersById` (one structured record per creature — 45
-  across the two volumes). The transcriber's convention is the **inline prose block** (the size/type
-  descriptor runs into `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column
-  variant tables** (the Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs —
-  one record per column). Field parsing reuses `statblock_fields`; the record carries the verbatim
-  field texts alongside the typed figures (challengeRating as a number — the Tiny animated object's
-  0.5; ability scores with `None` for the dash scores; saves with the poison notes kept verbatim;
-  the negative touch and grapple figures the tables print with en dashes). Fields the transcription
-  defeats for typing (the doubled Space/Reach notes) stay verbatim-only, flagged in the record's
-  `anomalies`. A mindless entry (Int —) prints no Skills/Feats lines; the omission records as
-  `None`. Volume B's quirks type where they yield, never rewritten: a stat label run into the
-  previous word (the choker's `StealthyEnvironment:`) is adopted when it occurs exactly once; an
-  Armor Class missing the comma before `touch` and the beholder's `touch11` still type; a Level
-  Adjustment of `-` records `None` and a cohort note (`+2 (cohort)`) types from its leading figure;
-  the barghest's untabbed type row still types its columns. Every transcription quirk
-  (`lawfulaligned`, `Iron WillB`, the run-on rays, the missing commas) stays verbatim on the
-  records.
-- [`tools/monster_manual.py`](tools/monster_manual.py) reads them back:
+  the bake into `companions.monstersById` (one structured record per creature — 45 across the two
+  volumes) and `companions.monsterFamiliesById` (the prose-only sections that have no creature
+  record: the trait families Angel and Archon, and the society/template sections such as Beholder
+  Society and Creating a Celestial Creature). By owner direction the bestiary is **not held to
+  canon-verbatim**: typos and poor formatting in the transcription are corrected at intake
+  (run-together words, word-break artifacts, missing commas and periods, flattened superscript-B
+  bonus-feat markers), and future volumes are corrected the same way. Mechanical content — figures,
+  lists, wording — is never rewritten beyond such corrections.
+- The transcriber's convention is the **inline prose block** (the size/type descriptor runs into
+  `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
+  Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs — one record per
+  column). Field parsing reuses `statblock_fields`; the record carries the field texts alongside the
+  typed figures (challengeRating as a number — the Tiny animated object's 0.5; ability scores with
+  `None` for the dash scores; saves with their poison notes; the negative touch and grapple figures
+  the tables print with en dashes). Fields the corrected transcription still defeats for typing (the
+  doubled Space/Reach notes) stay text-only, flagged in the record's `anomalies`. A mindless entry
+  (Int —) prints no Skills/Feats lines; the omission records as `None`. Tolerances for transcription
+  damage (a label run into the previous word, an AC missing the comma before `touch`, a type row
+  missing its tab) remain as safety nets for future volumes; everything still fails closed.
+- **Combat prose rides the records**: every entry's COMBAT section is carried as prose
+  (`combatText`, with `descriptionText` and paragraph structure preserved), and a prose section
+  whose slug matches a creature record attaches to it directly (`sectionDescriptionText` /
+  `sectionCombatText`) — the beholder's shared entry, the greater barghest's and abyssal greater
+  basilisk's own prose.
+- **The '[monster]S AS CHARACTERS' sections join the player-facing race catalog**:
+  `progression.races` grows azer (LA +4) and centaur (LA +2) in the corpus's race-record shape —
+  traits with typed mechanics (ability adjustments, racial Hit Dice, racial skill points and class
+  skills, natural armor, languages, favored class, level adjustment), full `own`/`effective` blocks,
+  and descriptions from the creature entries' lore paragraphs. A race the canon already carries (the
+  bugbear) stays as-is; bestiary-derived options are rebuilt fresh each bake.
+- [`tools/monster_manual.py`](tools/monster_manual.py) reads the records back:
   `monster_record(core, monster_id)` (validated copy), `monster_records(core)` (name-ordered).
   Selection by CR, the encounter manager, and the difficulty tables queue behind the owner's
   remaining canon.

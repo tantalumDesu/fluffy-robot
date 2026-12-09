@@ -2738,8 +2738,10 @@ def build(old):
     fey_shared, fey_sections, fey_creatures = fey.catalog(lines)
     vermin_shared, vermin_sections, vermin_creatures = vermin.catalog(lines)
     monster_families, monster_creatures = {}, {}
+    monster_race_options = []
     for bestiary_file in sorted(path.name for path in ROOT.glob('MONSTER MANUAL*.txt')):
-        volume_families, volume_creatures = monster_manual.catalog(lines, bestiary_file)
+        volume_families, volume_creatures, volume_race_options = monster_manual.catalog(
+            lines, bestiary_file)
         for record_id, record in volume_creatures.items():
             if record_id in monster_creatures:
                 raise ValueError(f'Duplicate bestiary record: {record_id}')
@@ -2748,6 +2750,20 @@ def build(old):
             if record_id in monster_families:
                 raise ValueError(f'Duplicate bestiary family: {record_id}')
             monster_families[record_id] = record
+        monster_race_options.extend(volume_race_options)
+    # The '[monster]S AS CHARACTERS' sections join the player-facing race
+    # catalog. Bestiary-derived options are rebuilt fresh each bake (stale
+    # ones from an earlier bake are dropped first); a race the canon already
+    # carries (the bugbear) stays as-is.
+    catalog_races = groups['progression']['races']
+    for stale in [race for race in catalog_races
+                  if str(race.get('source', '')).startswith('MONSTER MANUAL ')]:
+        catalog_races.remove(stale)
+    race_ids = {race['id'] for race in catalog_races}
+    for option in monster_race_options:
+        if option['id'] in race_ids:
+            continue
+        catalog_races.append(option)
     validate_summon_creature_rows(spell_effects,
                                   creaturesById=companions,
                                   verminById=vermin_creatures,
