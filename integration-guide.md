@@ -1780,15 +1780,15 @@ total or future import is correct.
 ## The bestiary
 
 - The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`,
-  `MONSTER MANUAL CD.txt`) are parsed by the bake into `companions.monstersById` (one structured
-  record per creature — 73 across the three volumes) and `companions.monsterFamiliesById` (the
-  prose-only sections that have no creature record: the trait families Angel, Archon, Demon, and
-  Devil, and the society/template sections such as Beholder Society and Creating a Celestial
-  Creature). By owner direction the bestiary is **not held to canon-verbatim**: typos and poor
-  formatting in the transcription are corrected at intake (run-together words, word-break artifacts,
-  missing commas and periods, flattened superscript-B bonus-feat markers), and future volumes are
-  corrected the same way. Mechanical content — figures, lists, wording — is never rewritten beyond
-  such corrections.
+  `MONSTER MANUAL CD.txt`, `MONSTER MANUAL DRAGONS.txt`) are parsed by the bake into
+  `companions.monstersById` (one structured record per creature — 195 across the four volumes) and
+  `companions.monsterFamiliesById` (the prose-only sections that have no creature record: the trait
+  families Angel, Archon, Demon, and Devil, and the society/template sections such as Beholder
+  Society, Creating a Celestial Creature, and DRAGON, TRUE). By owner direction the bestiary is
+  **not held to canon-verbatim**: typos and poor formatting in the transcription are corrected at
+  intake (run-together words, word-break artifacts, missing commas and periods, flattened
+  superscript-B bonus-feat markers), and future volumes are corrected the same way. Mechanical
+  content — figures, lists, wording — is never rewritten beyond such corrections.
 - The transcriber's convention is the **inline prose block** (the size/type descriptor runs into
   `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
   Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs — one record per
@@ -1797,10 +1797,18 @@ total or future import is correct.
   `None` for the dash scores; saves with their poison notes; the negative touch and grapple figures
   the tables print with en dashes). Fields the corrected transcription still defeats for typing (the
   doubled Space/Reach notes) stay text-only, flagged in the record's `anomalies`. The round-by-round
-  tactics sections record as `tacticsText` on their creatures. A mindless entry (Int —) prints no
-  Skills/Feats lines; the omission records as `None`. Tolerances for transcription damage (a label
-  run into the previous word, an AC missing the comma before `touch`, a type row missing its tab)
-  remain as safety nets for future volumes; everything still fails closed.
+  tactics sections record as `tacticsText` on their creatures. The dragon volume's **age-category
+  rows** invert the variant table: each variety section carries a one-line shared header (the
+  `Dragon (Water) Environment: …` fields) above the two by-age tables, and every table ROW becomes a
+  record (`black-dragon-wyrmling` … `black-dragon-great-wyrm`, twelve per variety) with the figures
+  typed — HP, saves, attack/grapple, the AC breakdown, the breath weapon's damage and DC, frightful
+  presence DC, the age's caster level and SR, defenses read out of the Special Abilities cell, and
+  the per-age Challenge Rating and Level Adjustment maps cut from the header. The spell-like lists
+  print age-gated entries (`darkness (juvenile or older; radius …)`) and type with the gate kept
+  verbatim as `ageGate`; the cleric-spell footnote types as `clericSpellDomains`. A mindless entry
+  (Int —) prints no Skills/Feats lines; the omission records as `None`. Tolerances for transcription
+  damage (a label run into the previous word, an AC missing the comma before `touch`, a type row
+  missing its tab) remain as safety nets for future volumes; everything still fails closed.
 - **Combat prose rides the records**: every entry's COMBAT section is carried as prose
   (`combatText`, with `descriptionText` and paragraph structure preserved), and a prose section
   whose slug matches a creature record attaches to it directly (`sectionDescriptionText` /
