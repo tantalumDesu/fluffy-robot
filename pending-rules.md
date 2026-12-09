@@ -159,7 +159,11 @@ typos and poor formatting in the transcription are corrected at intake, now and 
 volume (mechanical content is never rewritten beyond such corrections). The '[monster]S AS
 CHARACTERS' sections process as player race options (progression.races records in the corpus's
 race-record shape; a race the canon already carries stays as-is), and the combat sections process as
-prose on the records (section prose attaches to its creature's record).
+
+**MONSTER MANUAL CD intaked (2026-12-08):** 28 more creatures and the Demon/Devil trait families (73
+creatures, 9 families total); TACTICS ROUND-BY-ROUND sections record as tacticsText, the devourer's
+once-per-round SLA pool types, and the standing corrections direction applied throughout. prose on
+the records (section prose attaches to its creature's record).
 
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 

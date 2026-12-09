@@ -14,11 +14,11 @@ class BestiaryCatalogTest(unittest.TestCase):
         cls.families = CORE['companions']['monsterFamiliesById']
 
     def test_the_intake_holds_every_entry(self):
-        self.assertEqual(len(self.monsters), 45)
+        self.assertEqual(len(self.monsters), 73)
         self.assertEqual(sorted(self.families),
                          ['angel', 'archon', 'beholder-society', 'bugbear-society',
                           'celestial-creature', 'centaur-society',
-                          'creating-a-celestial-creature'])
+                          'creating-a-celestial-creature', 'demon', 'devil'])
         for expected in ('aboleth', 'allip', 'angel-astral-deva', 'animated-object-tiny',
                          'animated-object-colossal', 'juvenile-arrowhawk', 'elder-arrowhawk',
                          'assassin-vine', 'athach', 'azer'):
@@ -342,6 +342,131 @@ class MonsterRaceOptionTest(unittest.TestCase):
                              if race['id'] == 'bugbear'), 1)
 
 
+class MonsterManualCDTest(unittest.TestCase):
+    """The third volume: the fiends, the round-by-round tactics sections,
+    and the once-per-round spell-like pool."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.monsters = CORE['companions']['monstersById']
+        cls.families = CORE['companions']['monsterFamiliesById']
+
+    def test_the_third_volume_intakes_alongside_the_first_two(self):
+        self.assertEqual(self.monsters['darkmantle']['source']['file'],
+                         'MONSTER MANUAL CD.txt')
+        self.assertEqual((self.monsters['darkmantle']['challengeRating'],
+                          self.monsters['devourer']['hitPoints']), (1, 78))
+        cd_ids = [mid for mid in self.monsters
+                  if self.monsters[mid]['source']['file'] == 'MONSTER MANUAL CD.txt']
+        self.assertEqual(len(cd_ids), 28)
+        self.assertEqual(self.monsters['balor']['name'], 'Balor')
+        self.assertEqual(self.monsters['barbed-devil-hamatula']['name'],
+                         'Barbed Devil (Hamatula)')
+
+    def test_the_fiend_powers_type_out(self):
+        balor = self.monsters['balor']
+        self.assertEqual((balor['challengeRating'], balor['hitPoints']), (20, 290))
+        self.assertEqual(balor['meleeAttack']['name'], '+1 vorpal longsword')
+        self.assertTrue(balor['fullAttackMultiweapon'])
+        self.assertEqual(balor['damageReduction'],
+                         dict(amount=15, damageType='cold iron and good'))
+        sla = next(ability for ability in balor['specialAbilities']
+                   if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual(sla['casterLevel'], 20)
+        self.assertEqual([(entry['name'], entry['dc']) for entry in sla['atWill']][:3],
+                         [('blasphemy', 25), ('dominate monster', 27),
+                          ('greater dispel magic', None)])
+        self.assertEqual([(entry['name'], entry['count']) for entry in sla['perDay']],
+                         [('fire storm', 1), ('implosion', 1)])
+        # The fiend trait families record with their bullet lists verbatim.
+        self.assertIn('Tanar’ri Traits:', self.families['demon']['descriptionText'])
+        self.assertIn('Immunity to electricity and poison.',
+                      self.families['demon']['descriptionText'])
+        self.assertIn('See in Darkness (Su): All baatezu can see',
+                      self.families['devil']['descriptionText'])
+
+    def test_the_round_by_round_tactics_sections_ride_the_records(self):
+        for monster_id, first_round in (('balor', 'Round 1: Fire storm or implosion'),
+                                        ('pit-fiend', 'Round 1: Quickened fireball')):
+            record = self.monsters[monster_id]
+            self.assertIn(first_round, record['tacticsText'])
+            self.assertIn('Prior to combat:', record['tacticsText'])
+            self.assertNotIn('tactics-round-by-round', self.families)
+
+    def test_the_devourers_once_per_round_spell_pool_types(self):
+        devourer = self.monsters['devourer']
+        sla = next(ability for ability in devourer['specialAbilities']
+                   if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual(sla['cadenceText'], 'Once per round')
+        self.assertEqual(sla['casterLevel'], 18)
+        self.assertEqual([(entry['name'], entry['dc']) for entry in sla['atWill']][:4],
+                         [('confusion', 17), ('control undead', 20),
+                          ('ghoul touch', 15), ('lesser planar ally', None)])
+        self.assertEqual(sla['perDay'], [])
+
+    def test_the_volume_transcription_flaws_are_corrected(self):
+        babau = self.monsters['babau']
+        self.assertIn('before going into action—always making sure',
+                      babau['descriptionText'])
+        self.assertIn('Summon Tanar’ri (Sp): Once per day', babau['combatText'])
+        self.assertIn('stronger than even', self.monsters['dretch']['combatText'])
+        self.assertIn('Most baatezu possess the following traits',
+                      self.families['devil']['descriptionText'])
+        self.assertIn('The save DC is Charisma-based.\n\nA slain creature',
+                      self.monsters['devourer']['combatText'])
+        self.assertIn('Search +23', self.monsters['marilith']['skillsText'])
+        self.assertIn('13–24 HD (Medium)',
+                      self.monsters['barbed-devil-hamatula']['advancementText'])
+        self.assertEqual(
+            self.monsters['barbed-devil-hamatula']['advancementText'].count('13–24 HD'), 1)
+
+    def test_the_mindless_and_quirky_records_type(self):
+        lemure = self.monsters['lemure']
+        self.assertIsNone(lemure['skills'])
+        self.assertIsNone(lemure['feats'])
+        self.assertIsNone(lemure['abilityScores']['int'])
+        retriever = self.monsters['retriever']
+        self.assertEqual(retriever['skills'], [])
+        self.assertEqual(retriever['feats'], [])
+        self.assertEqual(retriever['typeId'], 'construct')
+        self.assertIsNone(retriever['abilityScores']['con'])
+        self.assertEqual(retriever['abilityScores']['cha'], 1)
+        derro = self.monsters['derro']
+        self.assertEqual((derro['abilityScores']['wis'], derro['abilityScores']['cha']),
+                         (5, 16))  # the footnote stars stay on the line, type through
+        self.assertEqual(derro['vulnerabilities'], ['sunlight'])
+        self.assertEqual((derro['levelAdjustmentText'], derro['levelAdjustment']),
+                         ('— (+2 if sane)', None))
+        for monster_id in ('quasit', 'imp'):
+            self.assertEqual(self.monsters[monster_id]['levelAdjustmentText'],
+                             '— (Improved Familiar)')
+            self.assertIsNone(self.monsters[monster_id]['levelAdjustment'])
+        self.assertEqual(self.monsters['hezrou']['levelAdjustment'], 9)
+        self.assertEqual(sorted(self.monsters['succubus']['subtypes']),
+                         ['chaotic', 'evil', 'extraplanar', 'tanar\'ri'])
+
+    def test_the_semicolonless_at_will_list_types_fully(self):
+        horned = self.monsters['horned-devil-cornugon']
+        sla = next(ability for ability in horned['specialAbilities']
+                   if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual([entry['name'] for entry in sla['atWill']],
+                         ['dispel chaos', 'dispel good', 'magic circle against good',
+                          'greater teleport (self plus 50 pounds of objects only)',
+                          'persistent image'])
+        self.assertEqual([(entry['name'], entry['count']) for entry in sla['perDay']],
+                         [('fireball', 3), ('lightning bolt', 3)])
+
+    def test_the_volume_spell_entries_resolve(self):
+        unmatched = [(monster_id, entry['name'])
+                     for monster_id, record in self.monsters.items()
+                     if record['source']['file'] == 'MONSTER MANUAL CD.txt'
+                     for ability in record.get('specialAbilities', ())
+                     for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
+                                        ability.get('spellLikeAbilities', {}).get('perDay', ()))
+                     for entry in collection if entry['spellId'] is None]
+        self.assertEqual(unmatched, [])
+
+
 class MonsterSheetWiringTest(unittest.TestCase):
     """The combat wiring: attacks, skills, feats, abilities, and spells typed
     onto the records and composed by monster_sheet as a miniature character
@@ -489,7 +614,7 @@ class MonsterRecordReaderTest(unittest.TestCase):
 
     def test_the_listing_is_name_ordered_and_complete(self):
         records = monster_records(self.core)
-        self.assertEqual(len(records), 45)
+        self.assertEqual(len(records), 73)
         names = [record['name'] for record in records]
         self.assertEqual(names, sorted(names))
         self.assertEqual(names[0], 'Aboleth')

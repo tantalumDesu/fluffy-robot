@@ -42,8 +42,12 @@ FIELD_LABELS = tuple(label for label in statblock_fields.REQUIRED_LABELS
 _LABEL_LINE = re.compile(r'^(%s):\s*\t' % '|'.join(FIELD_LABELS))
 _LABEL_SCAN = re.compile(r'(?<![A-Za-z])(%s):' % '|'.join(FIELD_LABELS))
 _CAPS_TITLE = re.compile(r"^[A-Z][A-Z '()0-9,-]*$")
-_HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS)$')
-_SECTION_HEADER = ('COMBAT', 'Combat', 'FEATURES', 'TRAITS')
+_HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS|TACTICS ROUND-BY-ROUND)$')
+# A section header maps to its text field on the record; the volume CD
+# entries add the round-by-round tactics sections.
+_SECTION_HEADERS = {'COMBAT': 'combatText', 'Combat': 'combatText',
+                    'FEATURES': 'featuresText', 'TRAITS': 'traitsText',
+                    'TACTICS ROUND-BY-ROUND': 'tacticsText'}
 _TYPE_ROW = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) ')
 _RACE_SECTION = re.compile(r'^(.+)S AS CHARACTERS$')
 _COMBAT_LINE = ('COMBAT', 'Combat')
@@ -74,7 +78,10 @@ def _signed(text):
 
 
 def _title_case(heading):
-    return ' '.join(part.capitalize() for part in heading.split(' '))
+    name = ' '.join(part.capitalize() for part in heading.split(' '))
+    # An alias heading keeps its parenthetical capitalized too
+    # ('BARBED DEVIL (HAMATULA)' names 'Barbed Devil (Hamatula)').
+    return re.sub(r'\(([^)]+)\)', lambda match: '(' + match.group(1).capitalize() + ')', name)
 
 
 def _paragraphs(text):
@@ -88,7 +95,7 @@ def _entry_description_paragraphs(prose_lines):
     flavor-quote paragraph (the four-space indented one) excluded."""
     paragraphs, current, flavor = [], [], False
     for line in prose_lines:
-        if line.strip() in _SECTION_HEADER:
+        if line.strip() in _SECTION_HEADERS:
             break
         if not line.strip():
             if current:
@@ -107,16 +114,13 @@ def _split_sections(prose_lines):
     """Split the entry's prose at its COMBAT/FEATURES/TRAITS headers. Blank
     lines survive so the paragraph structure stays recoverable; the
     description side is always present, the others only when their header is."""
-    order = ['descriptionText', 'combatText', 'featuresText', 'traitsText']
+    order = ['descriptionText', 'combatText', 'featuresText', 'traitsText',
+             'tacticsText']
     current, buffers = 'descriptionText', {key: [] for key in order}
     for line in prose_lines:
         stripped = line.strip()
-        if stripped in ('COMBAT', 'Combat'):
-            current = 'combatText'
-        elif stripped == 'FEATURES':
-            current = 'featuresText'
-        elif stripped == 'TRAITS':
-            current = 'traitsText'
+        if stripped in _SECTION_HEADERS:
+            current = _SECTION_HEADERS[stripped]
         else:
             buffers[current].append(line)
     result = {}
@@ -276,20 +280,36 @@ def _sla_body(text):
             caster_level_text = caster_match.group(1).strip()
         else:
             caster_level = int(caster_match.group(2))
-    for cadence, segment in re.findall(
-            r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)—([^;.]+)', text):
-        for entry in _split_top_level(segment):
-            match = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
-            row = dict(name=match.group(1).strip(),
-                       dc=int(match.group(2)) if match.group(2) else None)
-            if cadence == 'At will':
-                at_will.append(row)
-            else:
-                per_day.append(dict(row, count=int(cadence.split('/', 1)[0])))
+    cadence_text = None
+    # The cadence lists scan per paragraph: a list may end without its
+    # semicolon (the horned devil's at-will run), so a blank line must end
+    # the segment instead of being swallowed into it.
+    for paragraph in text.split('\n\n'):
+        for cadence, segment in re.findall(
+                r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)—([^;.]+)', paragraph):
+            for entry in _split_top_level(segment):
+                match = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
+                row = dict(name=match.group(1).strip(),
+                           dc=int(match.group(2)) if match.group(2) else None)
+                if cadence == 'At will':
+                    at_will.append(row)
+                else:
+                    per_day.append(dict(row, count=int(cadence.split('/', 1)[0])))
     if not at_will and not per_day:
-        raise ValueError(f'Unparseable spell-like-ability body: {text[:80]!r}')
+        # The devourer's trapped-essence list prints as a once-per-round
+        # pool: 'Once per round, a devourer can use one of the following
+        # abilities: confusion (DC 17), …'. The entries are usable each
+        # round while the essence fuels them.
+        match = re.search(r'Once per (round|day|week),? [^.]*?following abilities?: ([^;.]+)', text)
+        if match is None:
+            raise ValueError(f'Unparseable spell-like-ability body: {text[:80]!r}')
+        cadence_text = f'Once per {match.group(1)}'
+        for entry in _split_top_level(match.group(2)):
+            parsed = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
+            at_will.append(dict(name=parsed.group(1).strip(),
+                                dc=int(parsed.group(2)) if parsed.group(2) else None))
     return dict(atWill=at_will, perDay=per_day, casterLevel=caster_level,
-                casterLevelText=caster_level_text)
+                casterLevelText=caster_level_text, cadenceText=cadence_text)
 
 
 _SPELLS_KNOWN = re.compile(r'Typical Spells Known \(([^;)]+); save DC ([^)]+)\):')
