@@ -14,7 +14,7 @@ class BestiaryCatalogTest(unittest.TestCase):
         cls.families = CORE['companions']['monsterFamiliesById']
 
     def test_the_intake_holds_every_entry(self):
-        self.assertEqual(len(self.monsters), 435)
+        self.assertEqual(len(self.monsters), 479)
         self.assertEqual(sorted(self.families),
                          ['angel', 'archon', 'beholder-society', 'bugbear-society',
                           'celestial-creature', 'centaur-society', 'chromatic-dragons',
@@ -22,34 +22,37 @@ class BestiaryCatalogTest(unittest.TestCase):
                           'creating-a-celestial-creature', 'creating-a-fiendish-creature',
                           'creating-a-ghost', 'creating-a-half-celestial',
                           'creating-a-half-dragon', 'creating-a-half-fiend', 'creating-a-lich',
-                          'creating-a-lycanthrope', 'creating-a-skeleton', 'cryohydra', 'demon',
-                          'devil', 'dragon-true', 'dragonhide', 'dwarf-society', 'dwarf-subraces',
-                          'eladrin', 'elemental', 'elf-society', 'elf-subraces', 'ettin-society',
-                          'fiendish-creature', 'fire-giant-characters', 'fire-giant-society',
-                          'formian-society', 'frost-giant-characters', 'frost-giant-society',
-                          'genie', 'ghost', 'ghostly-equipment', 'giant', 'giant-society',
-                          'giants-bags', 'githyanki-silver-sword', 'githyanki-society',
-                          'githzerai-society', 'gnoll-characters', 'gnoll-society',
-                          'gnome-society', 'gnome-subraces', 'goblin-society', 'golem',
-                          'golem-construction', 'guardinal', 'hag', 'hag-covey', 'half-celestial',
-                          'half-celestial-characters', 'half-dragon', 'half-fiend',
-                          'half-fiend-characters', 'half-orcs', 'halfling-society',
-                          'halfling-subraces', 'heartstone', 'hill-giant-society',
-                          'hobgoblin-characters', 'hobgoblin-society', 'inevitable', 'kapoacinth',
-                          'kobold-society', 'kuo-toa-characters', 'kuo-toa-society', 'lacedon',
-                          'lich', 'lich-characters', 'lizardfolk-society', 'locathah-characters',
+                          'creating-a-lycanthrope', 'creating-a-skeleton', 'creating-a-vampire',
+                          'creating-a-zombie', 'cryohydra', 'demon', 'devil', 'dragon-true',
+                          'dragonhide', 'dwarf-society', 'dwarf-subraces', 'eladrin', 'elemental',
+                          'elf-society', 'elf-subraces', 'ettin-society', 'fiendish-creature',
+                          'fire-giant-characters', 'fire-giant-society', 'formian-society',
+                          'frost-giant-characters', 'frost-giant-society', 'genie', 'ghost',
+                          'ghostly-equipment', 'giant', 'giant-society', 'giants-bags',
+                          'githyanki-silver-sword', 'githyanki-society', 'githzerai-society',
+                          'gnoll-characters', 'gnoll-society', 'gnome-society', 'gnome-subraces',
+                          'goblin-society', 'golem', 'golem-construction', 'guardinal', 'hag',
+                          'hag-covey', 'half-celestial', 'half-celestial-characters',
+                          'half-dragon', 'half-fiend', 'half-fiend-characters', 'half-orcs',
+                          'halfblood-variants', 'halfling-society', 'halfling-subraces',
+                          'heartstone', 'hill-giant-society', 'hobgoblin-characters',
+                          'hobgoblin-society', 'inevitable', 'kapoacinth', 'kobold-society',
+                          'kuo-toa-characters', 'kuo-toa-society', 'lacedon', 'lich',
+                          'lich-characters', 'lizardfolk-society', 'locathah-characters',
                           'locathah-society', 'lycanthrope', 'lycanthropes-as-characters',
                           'lycanthropy-as-an-affliction', 'mephit', 'merfolk-characters',
                           'merfolk-society', 'merrow', 'metallic-dragons', 'mind-flayer-society',
                           'naga', 'nightshade', 'noble-djinn', 'ooze', 'orc-society',
                           'planetouched', 'pseudodragon-companions', 'pyrohydra',
-                          'sahuagin-characters', 'sahuagin-mutants', 'sahuagin-society',
+                          'sahuagin-characters', 'sahuagin-mutants', 'sahuagin-society', 'scrag',
                           'skeleton', 'slaad', 'slaadi-characters', 'sphinx', 'sprite',
                           'stone-giant-elders', 'stone-giant-society', 'storm-giant-characters',
                           'storm-giant-society', 'swarm', 'the-lichs-phylactery',
                           'training-a-giant-eagle', 'training-a-giant-owl', 'training-a-griffon',
                           'training-a-hippogriff', 'training-a-howler', 'training-a-pegasus',
-                          'training-a-spider-eater'])
+                          'training-a-spider-eater', 'troglodyte-society', 'vampire-characters',
+                          'vampire-spawn-weaknesses', 'vampire-weaknesses', 'xill-characters',
+                          'yuan-ti', 'yuan-ti-characters', 'yuan-ti-society', 'zombie'])
         for expected in ('aboleth', 'allip', 'angel-astral-deva', 'animated-object-tiny',
                          'animated-object-colossal', 'juvenile-arrowhawk', 'elder-arrowhawk',
                          'assassin-vine', 'athach', 'azer'):
@@ -295,7 +298,7 @@ class MonsterRaceOptionTest(unittest.TestCase):
         cls.races = {race['id']: race for race in CORE['progression']['races']}
 
     def test_the_bestiary_race_options_join_the_catalog(self):
-        self.assertEqual(len(self.races), 33)
+        self.assertEqual(len(self.races), 36)
         self.assertEqual([self.races[race_id]['levelAdjustment']
                           for race_id in ('azer', 'bugbear', 'centaur')], [4, 1, 2])
         self.assertEqual(self.races['azer']['source'], 'MONSTER MANUAL A.txt')
@@ -516,7 +519,7 @@ class MonsterManualDragonsTest(unittest.TestCase):
     def test_the_fourth_volume_intakes_as_age_rows(self):
         dragon_ids = self._volume_records()
         self.assertEqual(len(dragon_ids), 122)
-        self.assertEqual(len(self.monsters), 435)
+        self.assertEqual(len(self.monsters), 479)
         for variety in ('black', 'blue', 'green', 'red', 'white', 'brass', 'bronze',
                         'copper', 'gold', 'silver'):
             ages = [monster_id for monster_id in dragon_ids
@@ -668,7 +671,7 @@ class MonsterManualDEFTest(unittest.TestCase):
 
     def test_the_fifth_volume_intakes_alongside_the_first_four(self):
         self.assertEqual(len(self._volume_records()), 45)
-        self.assertEqual(len(self.monsters), 435)
+        self.assertEqual(len(self.monsters), 479)
         self.assertEqual((self.monsters['drider']['challengeRating'],
                           self.monsters['drider']['levelAdjustment']), (7, 4))
         self.assertEqual(self.monsters['frost-worm']['challengeRating'], 12)
@@ -853,7 +856,7 @@ class MonsterManualGTest(unittest.TestCase):
 
     def test_the_sixth_volume_intakes_alongside_the_first_five(self):
         self.assertEqual(len(self._volume_records()), 34)
-        self.assertEqual(len(self.monsters), 435)
+        self.assertEqual(len(self.monsters), 479)
         for expected in ('gargoyle', 'djinni', 'efreeti', 'janni', 'sample-ghost', 'ghoul',
                          'ghast', 'cloud-giant', 'frost-giant-jarl-8th-level-blackguard',
                          'storm-giant', 'gnome-1st-level-warrior',
@@ -1032,7 +1035,7 @@ class MonsterManualHITest(unittest.TestCase):
 
     def test_the_seventh_volume_intakes_alongside_the_first_six(self):
         self.assertEqual(len(self._volume_records()), 27)
-        self.assertEqual(len(self.monsters), 435)
+        self.assertEqual(len(self.monsters), 479)
         for expected in ('annis', 'green-hag', 'sea-hag', 'sample-half-celestial',
                          'sample-half-dragon', 'sample-half-fiend', 'halfling',
                          'harpy-archer-7th-level-fighter', 'nessian-warhound', 'homunculus',
@@ -1150,7 +1153,7 @@ class MonsterManualJKLTest(unittest.TestCase):
 
     def test_the_eighth_volume_intakes_alongside_the_first_seven(self):
         self.assertEqual(len(self._volume_records()), 32)
-        self.assertEqual(len(self.monsters), 435)
+        self.assertEqual(len(self.monsters), 479)
         for expected in ('kobold', 'kraken', 'krenshar', 'kuo-toa', 'lamia', 'lammasu',
                          'golden-protector', 'sample-lich', 'lillend', 'lizardfolk',
                          'locathah'):
@@ -1294,7 +1297,7 @@ class MonsterManualMNTest(unittest.TestCase):
 
     def test_the_ninth_volume_intakes_alongside_the_first_eight(self):
         self.assertEqual(len(self._volume_records()), 32)
-        self.assertEqual(len(self.monsters), 435)
+        self.assertEqual(len(self.monsters), 479)
         for expected in ('magmin', 'manticore', 'medusa', 'air-mephit', 'water-mephit',
                          'merfolk', 'mimic', 'mind-flayer', 'mind-flayer-sorcerer', 'minotaur',
                          'mohrg', 'mummy', 'mummy-lord', 'dark-naga', 'water-naga', 'night-hag',
@@ -1387,7 +1390,7 @@ class MonsterManualOPQRTest(unittest.TestCase):
 
     def test_the_tenth_volume_intakes_alongside_the_first_nine(self):
         self.assertEqual(len(self._volume_records()), 27)
-        self.assertEqual(len(self.monsters), 435)
+        self.assertEqual(len(self.monsters), 479)
         for expected in ('ogre', 'ogre-4th-level-barbarian', 'ogre-mage', 'black-pudding',
                          'elder-black-pudding', 'gelatinous-cube', 'gray-ooze', 'ochre-jelly',
                          'orc', 'otyugh', 'owl-giant', 'owlbear', 'pegasus', 'phantom-fungus',
@@ -1502,7 +1505,7 @@ class MonsterManualSTest(unittest.TestCase):
 
     def test_the_eleventh_volume_intakes_alongside_the_first_ten(self):
         self.assertEqual(len(self._volume_records()), 43)
-        self.assertEqual(len(self.monsters), 435)
+        self.assertEqual(len(self.monsters), 479)
         for expected in ('sahuagin', 'flamebrother-salamander', 'average-salamander',
                          'noble-salamander', 'satyr', 'sea-cat', 'shadow', 'greater-shadow',
                          'shadow-mastiff', 'shambling-mound', 'shield-guardian',
@@ -1640,6 +1643,210 @@ class MonsterManualSTest(unittest.TestCase):
                                         *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values())
                      for entry in collection if entry['spellId'] is None]
         self.assertEqual(unmatched, [])
+
+
+class MonsterManualTUVWXYZTest(unittest.TestCase):
+    """The twelfth and closing volume: the tarrasque through the zombies;
+    the CREATING A VAMPIRE and CREATING A ZOMBIE templates (the zombie's
+    eight samples in three tables), the troglodyte, troll and yuan-ti
+    pureblood race options, the three-column tojanida and xorn tables, the
+    two-column troll, umber hulk, unicorn, vampire and wraith tables with
+    their variant sections, and the yuan-ti family."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.monsters = CORE['companions']['monstersById']
+        cls.families = CORE['companions']['monsterFamiliesById']
+        cls.races = {race['id']: race for race in CORE['progression']['races']}
+
+    def _volume_records(self):
+        return [monster_id for monster_id in self.monsters
+                if self.monsters[monster_id]['source']['file'] == 'MONSTER MANUAL TUVWXYZ.txt']
+
+    def test_the_twelfth_volume_intakes_alongside_the_first_eleven(self):
+        self.assertEqual(len(self._volume_records()), 44)
+        self.assertEqual(len(self.monsters), 479)
+        for expected in ('tarrasque', 'tendriculos', 'thoqqua', 'titan', 'juvenile-tojanida',
+                         'adult-tojanida', 'elder-tojanida', 'treant', 'triton', 'troglodyte',
+                         'troll', 'troll-hunter-6th-level-ranger', 'umber-hulk',
+                         'truly-horrid-umber-hulk', 'unicorn',
+                         'celestial-charger-7th-level-cleric', 'vampire-human-5th-level-fighter',
+                         'elite-vampire-half-elf-9th-level-monk-4th-level-shadowdancer',
+                         'vampire-spawn', 'vargouille', 'wight', 'will-o-wisp', 'winter-wolf',
+                         'worg', 'wraith', 'dread-wraith', 'wyvern', 'xill', 'minor-xorn',
+                         'average-xorn', 'elder-xorn', 'yeth-hound', 'yrthak',
+                         'yuan-ti-pureblood', 'yuan-ti-halfblood', 'yuan-ti-abomination'):
+            self.assertIn(expected, self.monsters)
+        for family in ('troglodyte-society', 'scrag', 'creating-a-vampire', 'vampire-weaknesses',
+                       'vampire-characters', 'vampire-spawn-weaknesses', 'xill-characters',
+                       'yuan-ti', 'yuan-ti-characters', 'yuan-ti-society', 'halfblood-variants',
+                       'zombie', 'creating-a-zombie'):
+            self.assertIn(family, self.families)
+        # The variant and sample sections ride their columns.
+        for section in ('troll-hunter', 'truly-horrid-umber-hulk', 'celestial-charger',
+                        'sample-vampire', 'sample-elite-vampire', 'wraith', 'dread-wraith'):
+            self.assertNotIn(section, self.families)
+        self.assertEqual(self.monsters['titan']['tacticsText'][:48],
+                         'Titans enjoy combat and usually close with their')
+        self.assertEqual(self.monsters['will-o-wisp']['name'], 'Will-o’-wisp')
+
+    def test_the_zombie_template_and_samples_type(self):
+        samples = ('kobold-zombie', 'human-commoner-zombie', 'troglodyte-zombie',
+                   'bugbear-zombie', 'ogre-zombie', 'minotaur-zombie', 'wyvern-zombie',
+                   'gray-render-zombie')
+        self.assertEqual([self.monsters[monster_id]['challengeRating'] for monster_id in samples],
+                         [0.5, 0.5, 1, 2, 3, 4, 4, 6])
+        for monster_id in samples:
+            record = self.monsters[monster_id]
+            self.assertEqual((record['typeId'], record['templateFamilyId'], record['skills'],
+                              record['feats'], record['damageReduction']),
+                             ('undead', 'creating-a-zombie', [],
+                              [dict(name='Toughness', bonusFeat=False)],
+                              dict(amount=5, damageType='slashing')))
+        template = self.families['creating-a-zombie']['descriptionText']
+        self.assertTrue(template.startswith('“Zombie” is an acquired template'))
+        self.assertIn('Size\tAC Bonus', template)
+        self.assertIn('Hit Dice\tChallenge Rating', template)
+        # The bugbear table's broken Saves row rejoins its three columns.
+        self.assertEqual([self.monsters[monster_id]['saves']
+                          for monster_id in ('bugbear-zombie', 'ogre-zombie', 'minotaur-zombie')],
+                         [dict(fort=2, ref=2, will=5), dict(fort=2, ref=0, will=6),
+                          dict(fort=4, ref=3, will=8)])
+        self.assertEqual(self.monsters['human-commoner-zombie']['fullAttackText'],
+                         'Slam +2 melee (1d6+1) or club +2 melee (1d6+1)')
+        self.assertEqual(self.monsters['ogre-zombie']['armorClass'],
+                         dict(total=15, components='-1 size, -2 Dex, +8 natural', touchAc=7,
+                              flatFootedAc=15))
+
+    def test_the_troglodyte_troll_and_pureblood_join_the_races(self):
+        self.assertEqual(sorted(race_id for race_id, race in self.races.items()
+                                if race['source'] == 'MONSTER MANUAL TUVWXYZ.txt'),
+                         ['troglodyte', 'troll', 'yuan-ti-pureblood'])
+        troglodyte, troll, pureblood = (self.races[race_id] for race_id in (
+            'troglodyte', 'troll', 'yuan-ti-pureblood'))
+        self.assertEqual([(race['levelAdjustment'], race['sizeId'],
+                           race['own']['effectiveCharacterLevel'], race['own']['darkvisionFeet'],
+                           race['reviewFlags'])
+                          for race in (troglodyte, troll, pureblood)],
+                         [(2, 'medium', 4, 90, []), (5, 'large', 11, 60, []),
+                          (2, 'medium', 6, 60, [])])
+        self.assertEqual(troglodyte['own']['bonusFeats'],
+                         [dict(name='Multiattack', condition=None)])
+        self.assertEqual(troll['own']['reach'], dict(space=10, reach=10))
+        self.assertEqual(pureblood['own']['bonusFeats'],
+                         [dict(name='Alertness', condition=None),
+                          dict(name='Blind-Fight', condition=None)])
+        self.assertEqual(pureblood['own']['spellResistance'], '14 + class levels')
+        self.assertEqual(pureblood['own']['racialSkillPoints'],
+                         dict(formula='7 x (2 + Int modifier)', multiplier=7, ability='Int',
+                              minimum=None))
+        # The yuan-ti's CHARACTERS section is prose, not a race.
+        self.assertNotIn('yuan-ti', self.races)
+
+    def test_the_vampire_samples_ride_their_columns(self):
+        fighter = self.monsters['vampire-human-5th-level-fighter']
+        elite = self.monsters['elite-vampire-half-elf-9th-level-monk-4th-level-shadowdancer']
+        self.assertEqual((fighter['sectionHeading'], elite['sectionHeading']),
+                         ('Sample Vampire', 'Sample Elite Vampire'))
+        self.assertTrue(fighter['sectionDescriptionText'].startswith(
+            'This sinister-looking warrior'))
+        self.assertEqual(fighter['possessions'],
+                         ['+1 spiked chain', 'masterwork chain shirt', 'potion of haste'])
+        self.assertEqual([ability['name'] for ability in elite['sectionSpecialAbilities']][:4],
+                         ['Flurry of Blows', 'Ki Strike', 'Shadow Illusion', 'Summon Shadow'])
+        self.assertIsNone(fighter['abilityScores']['con'])
+        self.assertTrue(self.families['creating-a-vampire']['descriptionText'].startswith(
+            '“Vampire” is an acquired template'))
+        self.assertIn('looking into his or her eyes',
+                      self.families['creating-a-vampire']['descriptionText'])
+
+    def test_the_spell_lists_type(self):
+        titan = next(ability['spellLikeAbilities']
+                     for ability in self.monsters['titan']['specialAbilities']
+                     if ability['name'] == 'Spell-Like Abilities')
+        self.assertEqual([(row['name'], row.get('alignmentCondition')) for row in titan['atWill']
+                          if row.get('alignmentCondition')],
+                         [('daylight', 'good or neutral'), ('holy smite', 'good or neutral'),
+                          ('remove curse', 'good or neutral'), ('bestow curse', 'evil'),
+                          ('deeper darkness', 'evil'), ('unholy blight', 'evil')])
+        self.assertEqual(titan['casterLevel'], 20)
+        unicorn = next(ability['spellLikeAbilities']
+                       for ability in self.monsters['unicorn']['specialAbilities']
+                       if ability['name'] == 'Spell-Like Abilities')
+        self.assertEqual([row['spellId'] for row in unicorn['atWill']], ['detect-evil'])
+        self.assertEqual([(row['spellId'], row['count'], row.get('casterLevel'), row['dc'])
+                          for row in unicorn['perDay']],
+                         [('teleport-greater', 1, None, None),
+                          ('cure-light-wounds', 3, 5, None), ('cure-moderate-wounds', 1, 5, None),
+                          ('neutralize-poison', 1, 8, 21)])
+        hunter = self.monsters['troll-hunter-6th-level-ranger']['sectionSpecialAbilities'][0]
+        self.assertEqual((hunter['spellsKnown']['slotsText'],
+                          [row['spellId'] for row in hunter['spellsKnown']['levels']['1']]),
+                         ('2', ['entangle', 'resist-energy']))
+        charger = next(ability['spellsKnown'] for ability in
+                       self.monsters['celestial-charger-7th-level-cleric']['sectionSpecialAbilities']
+                       if ability['name'] == 'Spells')
+        self.assertEqual(charger['levels']['2'][0],
+                         dict(name='aid (2)', domainSpell=True, spellId='aid'))
+        unmatched = [(monster_id, entry['name'])
+                     for monster_id in self._volume_records()
+                     for ability in [*self.monsters[monster_id].get('specialAbilities', ()),
+                                     *self.monsters[monster_id].get('sectionSpecialAbilities', ())]
+                     for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
+                                        ability.get('spellLikeAbilities', {}).get('perDay', ()),
+                                        *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values())
+                     for entry in collection if entry['spellId'] is None]
+        self.assertEqual(unmatched, [])
+
+    def test_a_section_named_for_its_creature_types_its_abilities(self):
+        self.assertEqual([(ability['name'], ability['kind'])
+                          for ability in self.monsters['wraith']['sectionSpecialAbilities']],
+                         [('Constitution Drain', 'Su'), ('Create Spawn', 'Su')])
+        self.assertEqual([ability['name']
+                          for ability in self.monsters['dread-wraith']['sectionSpecialAbilities']],
+                         ['Lifesense', 'Constitution Drain', 'Create Spawn'])
+        self.assertEqual([ability['name'] for ability in monster_sheet(CORE, 'wraith')['abilities']],
+                         ['Unnatural Aura', 'Daylight Powerlessness', 'Constitution Drain',
+                          'Create Spawn'])
+        # The earlier volumes' same-name sections type the same way.
+        self.assertEqual([ability['name'] for ability in
+                          self.monsters['abyssal-greater-basilisk']['sectionSpecialAbilities']],
+                         ['Smite Good'])
+        self.assertEqual([ability['name'] for ability in
+                          self.monsters['nessian-warhound']['sectionSpecialAbilities']],
+                         ['Breath Weapon', 'Fiery Bite'])
+
+    def test_the_tables_and_corrections_type(self):
+        hunter = self.monsters['troll-hunter-6th-level-ranger']
+        self.assertEqual((hunter['hitDice']['count'], hunter['hitDice']['sides'],
+                          hunter['hitPoints'], hunter['sectionHeading']),
+                         (12, 8, 130, 'Troll Hunter'))
+        self.assertEqual(self.monsters['troll']['armorClass']['components'],
+                         '-1 size, +2 Dex, +5 natural')
+        self.assertEqual(self.monsters['troll']['environmentText'],
+                         'Cold mountains (Scrag: Cold aquatic)')
+        horrid = self.monsters['truly-horrid-umber-hulk']
+        self.assertEqual((horrid['hitDice']['bonus'], horrid['hitPoints'], horrid['sizeId']),
+                         ('+180', 270, 'huge'))
+        self.assertEqual([(self.monsters[monster_id]['challengeRating'],
+                           self.monsters[monster_id]['sizeId'])
+                          for monster_id in ('juvenile-tojanida', 'adult-tojanida',
+                                             'elder-tojanida', 'minor-xorn', 'average-xorn',
+                                             'elder-xorn')],
+                         [(3, 'small'), (5, 'medium'), (9, 'large'), (3, 'small'), (6, 'medium'),
+                          (8, 'large')])
+        self.assertEqual(self.monsters['celestial-charger-7th-level-cleric']['energyResistance'],
+                         {'acid': 10, 'cold': 10, 'electricity': 10})
+        halfblood = self.monsters['yuan-ti-halfblood']
+        self.assertEqual((halfblood['levelAdjustmentText'], halfblood['levelAdjustment'],
+                          halfblood['anomalies']), ('By character class', None, ['levelAdjustment']))
+        table = self.families['halfblood-variants']['percentileTable']
+        self.assertEqual([(row['low'], row['high']) for row in table['rows']],
+                         [(1, 40), (41, 60), (61, 80), (81, 100)])
+        self.assertEqual(self.monsters['xill']['feats'][0],
+                         dict(name='Improved Initiative', bonusFeat=False))
+        self.assertIn('winter wolves try to pin', self.monsters['winter-wolf']['combatText'])
+        self.assertIn('remain within 60 feet', self.monsters['tarrasque']['combatText'])
 
 
 class MonsterSheetWiringTest(unittest.TestCase):
@@ -1798,7 +2005,7 @@ class MonsterRecordReaderTest(unittest.TestCase):
 
     def test_the_listing_is_name_ordered_and_complete(self):
         records = monster_records(self.core)
-        self.assertEqual(len(records), 435)
+        self.assertEqual(len(records), 479)
         names = [record['name'] for record in records]
         self.assertEqual(names, sorted(names))
         self.assertEqual(names[0], 'Aasimar')

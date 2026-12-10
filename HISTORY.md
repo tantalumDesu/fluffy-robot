@@ -2635,6 +2635,49 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
+## The twelfth bestiary volume: tarrasque through zombie (2026-12-10)
+
+MONSTER MANUAL TUVWXYZ (Tarrasque through Zombie), the closing volume: 44 more creature records and
+13 prose families - the tarrasque, tendriculos, thoqqua, titan (its TACTICS ROUND-BY-ROUND on
+`tacticsText`), the juvenile, adult, and elder tojanida (one record per column), the treant, triton,
+troglodyte with TROGLODYTE SOCIETY, the troll with SCRAG and the troll hunter (a two-column table;
+TROLL HUNTER attaches to its column), the umber hulk and truly horrid umber hulk, the unicorn and
+celestial charger, CREATING A VAMPIRE with VAMPIRE WEAKNESSES, VAMPIRE CHARACTERS, and the sample
+vampire and elite vampire, the vampire spawn with VAMPIRE SPAWN WEAKNESSES, the vargouille, wight,
+will-o'-wisp, winter wolf, worg, the wraith and dread wraith, the wyvern, the xill with XILL
+CHARACTERS, the minor, average, and elder xorn, the yeth hound, yrthak, YUAN-TI with YUAN-TI
+CHARACTERS, YUAN-TI SOCIETY, HALFBLOOD VARIANTS (its d% table on `percentileTable`), and the
+pureblood, halfblood, and abomination, and ZOMBIE with CREATING A ZOMBIE and its eight samples
+(kobold through gray render, three tables, each linking `templateFamilyId`). The catalog now holds
+479 creatures and 130 families across twelve volumes. The troglodyte (LA +2), troll (LA +5), and
+yuan-ti pureblood (LA +2) join the races (36 races). Machinery: the ranger joins the spells-known
+classes (the troll hunter's 'Typical Ranger Spells'); a cleric list's 'aid* (2)' reads as the
+domain-starred 'aid (2)*'; the titan's 'A titan of good or neutral alignment can use the following
+additional spell-like abilities' gates the rows that follow, which carry `alignmentCondition` ('good
+or neutral' / 'evil'); the unicorn's counted prose ('can use cure light wounds three times per day
+and cure moderate wounds once per day (caster level 5th)', 'Once per day it can use neutralize
+poison (DC 21, caster level 8th)') types as per-day rows instead of falling back to untyped text; a
+'Sample X' section attaches to the classed column named 'X, ...'; a section heading that names its
+own creature (the second WRAITH heading, DREAD WRAITH) now types its abilities - which also types
+three earlier-volume sections that had stayed text: the abyssal greater basilisk's Smite Good, the
+Nessian warhound's Breath Weapon and Fiery Bite, and the greater stone golem's section (no
+abilities; an empty list, as the greater barghest's); and a race's 'receives Alertness and
+Blind-Fight as bonus feats' bullet types on `bonusFeats`. Every TUVWXYZ spell entry resolves.
+Corrections at intake per the standing direction: the tables' doubled tabs and trailing spaces,
+en-dash ranges and the d% row '81-100' (printed '81-00'), the CR table's wrapped 'Challenge Rating'
+header, the bugbear zombie's broken Saves row, '5 ft./5 ft.' periods, spaced or unspaced Hit Dice
+made uniform (the troll hunter's two pools spaced so they read), the titan's 'slam +34 melee' and
+the troll hunter's 'bite +12 melee', 'Spear +1'/'Slam +2', '+8 natural), touch', 'Con —', the cleric
+and ranger levels' em dashes ('0—detect magic'), prose ' - ' as em dashes, the bonus-feat markers,
+'remain within 60 feet', 'Its burrowing', 'self-assured' and the titan's description set off as two
+paragraphs, 'Constitution-based', 'Knowledge (the planes)', 'arms and legs. The legs',
+'out-thinking', 'horrid', 'looking into his or her eyes', 'hit points', '5th-level caster', 'winter
+wolves try to pin', 'Improved Initiative', 'a single hornlike protrusion', 'A yrthak', 'masterwork',
+'themselves', 'yuan-ti', 'different', 'dangerous', 'on Climb checks', the pureblood's '7 x (2 + Int
+modifier)' (printed with a multiplication sign the race reader does not take) and doubled full stop,
+and the mixed-case 'Vampire Weaknesses' and 'Vampire Characters' headings capitalized like every
+other prose section. Suite 2697 OK. All --checks 0.
+
 ## The eleventh bestiary volume: sahuagin through swarm (2026-12-10)
 
 MONSTER MANUAL S (Sahuagin through Swarm): 43 more creature records and 11 prose families - the

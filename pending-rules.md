@@ -229,6 +229,22 @@ when its swapped cells were restored (the cell was empty); and the death slaad's
 repeats the gray slaad's word for word (the text says they look exactly alike, so it may be
 deliberate).
 
+**MONSTER MANUAL TUVWXYZ intaked (2026-12-10), the closing volume:** 44 creatures and 13 families
+(479 creatures, 130 families) and three race options, the troglodyte, troll, and yuan-ti pureblood
+(36 races); CREATING A VAMPIRE and CREATING A ZOMBIE (eight samples on `templateFamilyId`), the
+yuan-ti family with its HALFBLOOD VARIANTS d% table, the titan's alignment-gated spell-like
+abilities (`alignmentCondition`), and the three-column tojanida and xorn tables. Every spell entry
+in the volume resolves. **Awaiting owner rulings** (transcribed as printed): the troll race's
+darkvision 60 ft. against its stat block's 90 ft.; the truly horrid umber hulk's Full Attack
+repeating the base umber hulk's numbers, its flat-footed 24 above its AC 22, and its initiative '0';
+the umber hulk's '8d8+35'; the minotaur zombie's 12d8+3 and gray render zombie's 20d8+3 (zombie Hit
+Dice are d12); the wyvern zombie's '–2 size' on a Large creature; the kobold zombie's Attack +1/+2
+against its Full Attack +0/+1; the troll hunter's flat-footed 20; the elite vampire's AC '+1 Monk'
+and the titan's '+11 +4 half-plate armor' AC components; the yuan-ti halfblood's Level Adjustment
+'By character class' (recorded as an anomaly); the celestial charger's neutralize poison DC 20
+against the unicorn's DC 21; the pureblood race's skill points with no printed minimum; the
+yuan-ti's 'page 280' snake cross-reference; and the xorn's '+3/+1'.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,
