@@ -159,21 +159,30 @@ typos and poor formatting in the transcription are corrected at intake, now and 
 volume (mechanical content is never rewritten beyond such corrections). The '[monster]S AS
 CHARACTERS' sections process as player race options (progression.races records in the corpus's
 race-record shape; a race the canon already carries stays as-is), and the combat sections process as
+prose on the records (section prose attaches to its creature's record).
 
 **MONSTER MANUAL CD intaked (2026-12-08):** 28 more creatures and the Demon/Devil trait families (73
+creatures, 9 families total); TACTICS ROUND-BY-ROUND sections record as tacticsText, the devourer's
+once-per-round SLA pool types, and the standing corrections direction applied throughout.
 
 **MONSTER MANUAL DRAGONS intaked (2026-12-09):** the ten true dragon varieties as twelve
 age-category records each (122 new records; 195 creatures, 13 families), the dragon turtle and
 dragonne as standard entries, age-gated SLA lists typed with verbatim ageGate notes, and
-clericSpellDomains from the table footnotes. creatures, 9 families total); TACTICS ROUND-BY-ROUND
+clericSpellDomains from the table footnotes.
 
 **MONSTER MANUAL DEF intaked (2026-12-09):** 45 creatures and 11 families (240 creatures, 24
 families); classed-warrior and elemental variant tables, alternate AC forms, dash saves,
 spells-prepared typing with domainSpell flags, plain-form spell resolution (Evard's), and the
-planetar's 'circle of doom' documented as the catalog's only unresolved monster-list spell. sections
-record as tacticsText, the devourer's once-per-round SLA pool types, and the standing corrections
-direction applied throughout. prose on the records (section prose attaches to its creature's
-record).
+planetar's 'circle of doom' documented as the catalog's only unresolved monster-list spell.
+
+**MONSTER MANUAL G intaked (2026-12-10):** 34 creatures and 33 families (274 creatures, 57 families)
+and 8 race options (25 races); variant ratings and adjustments ('5 (noble 8)', '+4 (elder +6)', the
+goblin's 1/3), the frost giant jarl's pooled hit dice and blackguard spells, the golems' typed
+construction lines, the Giants' Bags d% table, and the githyanki/githzerai psionics as resolved
+racial spell-like abilities. The djinni's 'create wine' and the efreeti's wish-granting stay
+unresolved (genie powers, not catalog spells). The svirfneblin stays prose in GNOME SUBRACES
+(subrace deltas do not become races, per the DEF dwarf/elf precedent); the goblin's AS CHARACTERS
+section defers to the RACES.txt record.
 
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 

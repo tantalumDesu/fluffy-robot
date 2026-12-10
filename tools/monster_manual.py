@@ -41,15 +41,18 @@ FIELD_LABELS = tuple(label for label in statblock_fields.REQUIRED_LABELS
                      if label != 'Size/Type')
 _LABEL_LINE = re.compile(r'^(%s):\s*\t' % '|'.join(FIELD_LABELS))
 _LABEL_SCAN = re.compile(r'(?<![A-Za-z])(%s):' % '|'.join(FIELD_LABELS))
-_CAPS_TITLE = re.compile(r"^[A-Z][A-Z '()0-9,-]*$")
+_CAPS_TITLE = re.compile(r"^[A-Z][A-Z '’()0-9,-]*$")
 _HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS|TACTICS ROUND-BY-ROUND)$')
 # A section header maps to its text field on the record; the volume CD
 # entries add the round-by-round tactics sections.
 _SECTION_HEADERS = {'COMBAT': 'combatText', 'Combat': 'combatText',
                     'FEATURES': 'featuresText', 'TRAITS': 'traitsText',
-                    'TACTICS ROUND-BY-ROUND': 'tacticsText'}
+                    'TACTICS ROUND-BY-ROUND': 'tacticsText',
+                    # The volume G golems close on a 'Construction' section
+                    # (body materials, Craft DC, and the magic-item summary).
+                    'Construction': 'constructionText'}
 _TYPE_ROW = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) ')
-_RACE_SECTION = re.compile(r'^(.+)S AS CHARACTERS$')
+_RACE_SECTION = re.compile(r'^(.+?) AS CHARACTERS$')
 # The volume of true dragons: each variety section carries a one-line header
 # of shared stat fields, then the two by-age tables whose ROWS are the
 # creatures — one record per age category (twelve per variety).
@@ -81,7 +84,21 @@ _BAB = re.compile(r'^([+–-]?\d+|[—–])(?:/([+–-]?\d+|[—–]))?$')
 _ABILITY_ABBRS = {'Strength': 'Str', 'Dexterity': 'Dex', 'Constitution': 'Con',
                   'Intelligence': 'Int', 'Wisdom': 'Wis', 'Charisma': 'Cha'}
 _WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
-          'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
+          'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11,
+          'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15,
+          'sixteen': 16}
+# The golems' magic-item summary: 'CL 11th; Craft Construct, animate objects,
+# …, caster must be at least 11th level; Price 40,000 gp; Cost 21,500 gp +
+# 1,540 XP.'
+_CONSTRUCTION = re.compile(r'CL (\d+)(?:st|nd|rd|th); (.+?); Price ([\d,]+) gp; '
+                           r'Cost ([\d,]+) gp \+ ([\d,]+) XP\.')
+# A Challenge Rating or Level Adjustment may carry a variant note:
+# '5 (noble 8)', '8 (elder 9)', '+4 (elder +6)', '+5 (cohort)'.
+_VARIANT_NOTE = re.compile(r'^(.+?) \(([^()]+)\)$')
+_FRACTIONAL_CR = {'1/2': 0.5, '1/3': 1 / 3, '1/4': 0.25, '1/6': 1 / 6, '1/8': 0.125}
+# The volume G two-HD-pool stat block (the frost giant jarl's racial plus
+# class dice): '14d8+84 plus 8d10+48 (231 hp)'.
+_HD_POOL = re.compile(r'(\d+)d(\d+)([+-]\d+)?')
 
 
 def _slug(text):
@@ -134,7 +151,7 @@ def _split_sections(prose_lines):
     lines survive so the paragraph structure stays recoverable; the
     description side is always present, the others only when their header is."""
     order = ['descriptionText', 'combatText', 'featuresText', 'traitsText',
-             'tacticsText']
+             'tacticsText', 'constructionText']
     current, buffers = 'descriptionText', {key: [] for key in order}
     for line in prose_lines:
         stripped = line.strip()
@@ -494,16 +511,30 @@ def _sla_body(text):
         else:
             caster_level = int(caster_match.group(2))
     cadence_text = None
+    # A body may restate the caster level partway (the storm giant's '2/day
+    # - control weather, levitate. Caster level 15th. … 1/day - call
+    # lightning …'); the entries after a restated clause carry it.
+    clause_positions = [(match.start(), int(match.group(1)))
+                        for match in re.finditer(r'Caster level (\d+)(?:st|nd|rd|th)', text)]
+    restated = [(position, level) for position, level in clause_positions[1:]
+                if level != caster_level]
+    offset = 0
     # The cadence lists scan per paragraph: a list may end without its
     # semicolon (the horned devil's at-will run), so a blank line must end
     # the segment instead of being swallowed into it.
     for paragraph in text.split('\n\n'):
+        paragraph_start = text.index(paragraph, offset)
+        offset = paragraph_start + len(paragraph)
         # The segment pattern carries balanced flat paren groups so an age
         # gate's internal ';'/'.' (the black dragon's 'radius 10 feet per age
         # category') does not truncate the list.
-        for cadence, segment in re.findall(
+        for segment_match in re.finditer(
                 r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)\s*[—–-]\s*'
                 r'((?:[^;.()]|\([^)]*\))+)', paragraph):
+            cadence, segment = segment_match.groups()
+            position = paragraph_start + segment_match.start()
+            entry_level = next((level for clause, level in reversed(restated)
+                                if clause < position), None)
             for entry in _split_top_level(segment):
                 match = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
                 row = dict(name=match.group(1).strip(),
@@ -515,6 +546,8 @@ def _sla_body(text):
                     # name ('darkness (juvenile or older; radius …)').
                     row['ageGate'] = gate.group(1)
                     row['name'] = row['name'][:gate.start()].strip()
+                if entry_level is not None:
+                    row['casterLevel'] = entry_level
                 if cadence == 'At will':
                     at_will.append(row)
                 else:
@@ -536,7 +569,7 @@ def _sla_body(text):
                 casterLevelText=caster_level_text, cadenceText=cadence_text)
 
 
-_SPELLS_KNOWN = re.compile(r'Typical (?:Sorcerer|Cleric)? ?Spells (?:Known|Prepared) '
+_SPELLS_KNOWN = re.compile(r'Typical (?:Sorcerer|Cleric|Blackguard)? ?Spells (?:Known|Prepared) '
                            r'\(([^;)]+?)(?:;|,)\s*(?:base )?save DC ([^)]+)\):')
 
 
@@ -578,6 +611,16 @@ def _special_abilities(combat_text):
                            text=paragraph.strip())
             abilities.append(current)
             continue
+        if _SPELLS_KNOWN.match(paragraph) and (current is None or current['name'] != 'Spells'):
+            # The jarl's 'Typical Blackguard Spells Prepared (3/1; …):' list
+            # prints with no 'Spells:' header of its own (elsewhere the list
+            # folds into the open Spells ability).
+            current = dict(name='Spells', kind=None, text=paragraph.strip())
+            abilities.append(current)
+            continue
+        if paragraph.startswith('Possessions: '):
+            current = None  # the gear line closes the ability run
+            continue
         if bare_header is not None:
             # The SLA lists print without the (Sp) kind marker in the vol A
             # entries and the vol B barghests.
@@ -604,11 +647,80 @@ def _special_abilities(combat_text):
     return abilities
 
 
+def _hit_dice_pools(text):
+    """'14d8+84 plus 8d10+48 (231 hp)' — the racial and class dice pools of
+    an advanced stat block (the frost giant jarl), summed for count and
+    bonus; `sides` is None when the pools differ."""
+    hp_match = re.search(r'\(([\d,]+) hp\)$', text.strip())
+    if hp_match is None:
+        raise ValueError(f'Unreadable Hit Dice: {text!r}')
+    pools = []
+    for part in text[:hp_match.start()].split(' plus '):
+        match = _HD_POOL.fullmatch(part.strip().replace('–', '-'))
+        if match is None:
+            raise ValueError(f'Unreadable Hit Dice pool: {part!r} in {text!r}')
+        pools.append(dict(count=int(match.group(1)), sides=int(match.group(2)),
+                          bonus=int(match.group(3) or 0)))
+    sides = {pool['sides'] for pool in pools}
+    bonus = sum(pool['bonus'] for pool in pools)
+    return dict(count=sum(pool['count'] for pool in pools),
+                sides=sides.pop() if len(sides) == 1 else None,
+                bonus=f'{bonus:+d}' if bonus else '',
+                hitPoints=int(hp_match.group(1).replace(',', '')), fractional=None,
+                pools=pools)
+
+
+def _derived_armor_class(text):
+    """An AC printed without its touch and flat-footed figures: both derived
+    from the components, or None when the text is not that shape."""
+    match = re.match(r'^([-–]?\d+) \(([^()]+)\)$', text.strip())
+    if match is None:
+        return None
+    total = int(match.group(1).replace('–', '-'))
+    components = []
+    for part in match.group(2).split(', '):
+        part_match = re.match(r'^([+-]\d+) (.+)$', part.strip().replace('–', '-'))
+        if part_match is None:
+            return None
+        components.append((int(part_match.group(1)), part_match.group(2)))
+    if total != 10 + sum(amount for amount, _ in components):
+        return None
+    not_touch = sum(amount for amount, kind in components
+                    if kind in ('natural', 'armor', 'shield') or 'armor' in kind
+                    or 'shield' in kind or kind in ('buckler',))
+    not_flat = sum(amount for amount, kind in components if kind in ('Dex', 'dodge')
+                   and amount > 0)
+    return dict(total=total, components=match.group(2).strip(),
+                touchAc=total - not_touch, flatFootedAc=total - not_flat,
+                touchFlatFootedDerived=True)
+
+
+def _construction(text):
+    """The golem's magic-item summary typed: caster level, the prerequisite
+    list (feats, spells, and the caster-level floor verbatim), market price,
+    and cost to create (gold plus XP). None when the text carries none."""
+    match = _CONSTRUCTION.search(text or '')
+    if match is None:
+        return None
+    level, requirements, price, cost_gp, cost_xp = match.groups()
+    return dict(casterLevel=int(level),
+                requirements=[part.strip() for part in requirements.split(', ')],
+                priceGp=int(price.replace(',', '')),
+                costGp=int(cost_gp.replace(',', '')),
+                costXp=int(cost_xp.replace(',', '')),
+                text=match.group(0))
+
+
 def _typed(record, values, anomalies, classification=None):
     """The typed fields over one entry's verbatim stat values."""
-    count, sides, bonus, hit_points, fractional = statblock_fields.hit_dice(values['Hit Dice'])
-    record.update(hitDice=dict(count=count, sides=sides, bonus=bonus,
-                               hitPoints=hit_points, fractional=fractional),
+    if ' plus ' in values['Hit Dice']:
+        hit_dice = _hit_dice_pools(values['Hit Dice'])
+        hit_points = hit_dice['hitPoints']
+    else:
+        count, sides, bonus, hit_points, fractional = statblock_fields.hit_dice(values['Hit Dice'])
+        hit_dice = dict(count=count, sides=sides, bonus=bonus,
+                        hitPoints=hit_points, fractional=fractional)
+    record.update(hitDice=hit_dice,
                   hitPoints=hit_points,
                   initiative=_signed(values['Initiative']),
                   speeds=statblock_fields.speeds(values['Speed']),
@@ -625,7 +737,16 @@ def _typed(record, values, anomalies, classification=None):
             ac_match, alternate_match = None, None
     if ac_match is None:
         ac_match = _AC.match(armor_class_text)
-    if ac_match is not None and alternate_match is not None:
+    derived_ac = None
+    if ac_match is None and alternate_match is None:
+        derived_ac = _derived_armor_class(armor_class_text)
+    if derived_ac is not None:
+        # The leonal prints 'Armor Class: 27 (+3 Dex, +14 natural)' with no
+        # touch or flat-footed figures; both follow from the components
+        # (touch drops armor, shield, and natural; flat-footed drops Dex and
+        # dodge) and are flagged as derived.
+        record['armorClass'] = derived_ac
+    elif ac_match is not None and alternate_match is not None:
         total, components, touch, flat = ac_match.groups()
         record['armorClass'] = dict(total=int(total), components=components.strip(),
                                     touchAc=int(touch), flatFootedAc=int(flat))
@@ -652,13 +773,22 @@ def _typed(record, values, anomalies, classification=None):
         record['spaceReach'] = dict(spaceFt=space, reachFt=reach, note=note)
     except ValueError:
         anomalies.append('spaceReach')
-    rating = values['Challenge Rating']
-    record['challengeRating'] = (0.5 if rating == '1/2'
-                                 else int(re.sub(r' \(see text\)$', '', rating)))
+    rating = re.sub(r' \(see text\)$', '', values['Challenge Rating'].strip())
+    rating_note = _VARIANT_NOTE.match(rating)
+    if rating_note is not None:
+        # The variant CR ('5 (noble 8)', '8 (elder 9)') rides beside the
+        # base figure.
+        rating = rating_note.group(1)
+        record['challengeRatingNote'] = rating_note.group(2)
+    record['challengeRating'] = (_FRACTIONAL_CR[rating] if rating in _FRACTIONAL_CR
+                                 else int(rating))
     adjustment = values['Level Adjustment'].strip()
     leading = re.match(r'^[+–-]?\d+', adjustment)
     if leading is not None:
         record['levelAdjustment'] = _signed(leading.group(0))
+        adjustment_note = _VARIANT_NOTE.match(adjustment)
+        if adjustment_note is not None and adjustment_note.group(2) != 'cohort':
+            record['levelAdjustmentNote'] = adjustment_note.group(2)
     else:
         if adjustment not in _DASH_NONE:
             anomalies.append('levelAdjustment')
@@ -672,7 +802,8 @@ def _typed(record, values, anomalies, classification=None):
         meleeAttack=statblock_fields.attacks(attack_text),
         fullAttack=statblock_fields.attacks(full_attack_text),
         attackAlternatives=' or ' in attack_text,
-        fullAttackMultiweapon=' and ' in full_attack_text,
+        fullAttackMultiweapon=(' and ' in full_attack_text
+                               or re.search(r'; (?!or )', full_attack_text) is not None),
         specialAttackNames=statblock_fields.names_list(values['Special Attacks']),
         specialQualityNames=statblock_fields.names_list(values['Special Qualities']),
         skills=_skills(values['Skills']), feats=_feats(values['Feats']),
@@ -705,6 +836,12 @@ def _prose_record(heading, entry_line, body, file_name):
         alignmentText=values['Alignment'], advancementText=values['Advancement'],
         levelAdjustmentText=values['Level Adjustment'], statBlockText=block,
         source={'file': file_name, 'line': entry_line + start})
+    title = body[start - 1] if start > 0 else ''
+    if title.strip() and not title.startswith(' ') and ',' in title:
+        title = title.strip()
+        # A variant name row above the descriptor ('Goblin, 1st-Level
+        # Warrior'; 'Ghost, Human 5th-Level Fighter').
+        record['statBlockTitle'] = title
     _typed(record, values, [], classification)
     for key, text in _split_sections(body[end:]).items():
         record[key] = text
@@ -847,6 +984,13 @@ def _bullet_ability_adjustments(text):
             r'([+–-]?\d+) (Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)', text):
         adjustments.append(dict(type='abilityAdjustment', ability=ability,
                                 abbr=_ABILITY_ABBRS[ability], amount=_signed(amount)))
+    if not adjustments and re.match(
+            r'^(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) [+–-]\d+', text):
+        # The gnoll prints the name-first form: 'Strength +4, Constitution +2, …'.
+        for ability, amount in re.findall(
+                r'(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) ([+–-]\d+)', text):
+            adjustments.append(dict(type='abilityAdjustment', ability=ability,
+                                    abbr=_ABILITY_ABBRS[ability], amount=_signed(amount)))
     return adjustments
 
 
@@ -854,8 +998,8 @@ def _bullet_size_penalties(text):
     """The Large-size bullet's AC, attack, and skill adjustments."""
     bonuses = []
     for pattern, kind, target in (
-            (r'([+–-]?\d+) penalty to Armor Class', 'ac', 'Armor Class'),
-            (r'([+–-]?\d+) penalty on attack rolls', 'attack', 'attack rolls')):
+            (r'([+–-]?\d+) (?:penalty|bonus) to Armor Class', 'ac', 'Armor Class'),
+            (r'([+–-]?\d+) (?:penalty|bonus) on attack rolls', 'attack', 'attack rolls')):
         match = re.search(pattern, text)
         if match:
             bonuses.append(dict(type='bonus', kind=kind, amount=_signed(match.group(1)),
@@ -893,6 +1037,28 @@ class _RaceState:
         self.skill_bonuses = []
         self.ac_bonuses = []
         self.attack_bonuses = []
+        self.low_light_vision = False
+        self.fly = None
+        self.bonus_feats = []
+        self.spell_like_abilities = []
+        self.weapon_proficiency = []
+        self.armor_proficiency = []
+        self.energy_resistance = []
+        self.carrying_capacity = None
+
+
+def _class_level_spell_resistance(formula):
+    """'class levels +5', 'class levels + 5' and '11 + class levels' → the
+    trait mechanic {'formula': 'N + class levels', 'perClassLevel': 1,
+    'bonus': N}; the formula is the canonical string the drow and azer
+    sheets carry as own.spellResistance."""
+    formula = formula.strip()
+    match = (re.fullmatch(r'(?:its )?class levels \+ ?(\d+)', formula)
+             or re.fullmatch(r'(\d+) \+ (?:its )?class levels', formula))
+    if not match:
+        raise ValueError(f'Unreadable racial spell resistance: {formula!r}')
+    bonus = int(match.group(1))
+    return dict(formula=f'{bonus} + class levels', perClassLevel=1, bonus=bonus)
 
 
 def _parse_race_bullet(text, state):
@@ -906,11 +1072,17 @@ def _parse_race_bullet(text, state):
     if adjustments and label is None:
         state.adjustments = adjustments
         mechanics = adjustments
-    elif text.startswith('Medium size'):
+    elif text.startswith('Medium size') or text.startswith('Size Medium'):
         state.size_id = 'medium'
         mechanics = [dict(type='size', size='Medium')]
-    elif text.startswith('Large size'):
-        state.size_id = 'large'
+    elif text.startswith('Large size') or text.startswith('Small size'):
+        size = 'Large' if text.startswith('Large') else 'Small'
+        state.size_id = size.lower()
+        mechanics = [dict(type='size', size=size)]
+        if size == 'Small' and '3/4' in text:
+            # The corpus goblin's Small-size row carries the carrying multiplier.
+            state.carrying_capacity = 0.75
+            mechanics.append(dict(type='carryingCapacity', multiplier=0.75))
         bonuses = _bullet_size_penalties(text)
         for bonus in bonuses:
             if bonus['kind'] == 'ac':
@@ -925,14 +1097,27 @@ def _parse_race_bullet(text, state):
                 state.skill_bonuses.append(dict(skills=bonus['skills'], amount=bonus['amount'],
                                                 bonusType='size', qualifier=None,
                                                 sizeModifier=True, raw=bonus['raw']))
-        mechanics = [dict(type='size', size='Large')] + bonuses
+        mechanics = mechanics + bonuses
     elif label == 'Darkvision' or text.startswith('Darkvision'):
         feet = int(re.search(r'(\d+) feet', text).group(1))
         state.darkvision_feet = feet
         mechanics = [dict(type='darkvision', feet=feet)]
+        if 'low-light vision' in text:
+            # 'Darkvision out to 60 feet and low-light vision.' (stone giant)
+            state.low_light_vision = True
+            mechanics.append(dict(type='lowLightVision'))
+    elif text.rstrip('.') == 'Low-light vision':
+        state.low_light_vision = True
+        mechanics = [dict(type='lowLightVision')]
     elif re.search(r'base land speed is (\d+) feet', text):
         state.land_speed = int(re.search(r'base land speed is (\d+) feet', text).group(1))
         mechanics = [dict(type='speed', landFeet=state.land_speed)]
+        fly = re.search(r'fly speed of (\d+) feet \((\w+)\)', text)
+        if fly:
+            # The gargoyle's and janni's winged races add a fly speed.
+            state.fly = dict(feet=int(fly.group(1)), maneuverability=fly.group(2))
+            mechanics[0].update(flyFeet=state.fly['feet'],
+                                flyManeuverability=state.fly['maneuverability'])
     elif label == 'Space/Reach':
         space, reach = (int(value) for value in
                         re.search(r'(\d+) feet/(\d+) feet', text).groups())
@@ -942,7 +1127,7 @@ def _parse_race_bullet(text, state):
         levels_word, creature_type, dice = re.search(
             r'begins with (\w+) levels of ([a-z ]+?), which provide (\d+d\d+) Hit Dice',
             text).groups()
-        levels = {'two': 2, 'three': 3, 'four': 4}.get(levels_word)
+        levels = _WORDS.get(levels_word)
         bab = _signed(re.search(r'base attack bonus of ([+–-]?\d+)', text).group(1))
         fort, ref, will = (_signed(value) for value in re.search(
             r'Fort ([+–-]?\d+), Ref ([+–-]?\d+), and Will ([+–-]?\d+)', text).groups())
@@ -952,39 +1137,100 @@ def _parse_race_bullet(text, state):
                                      saves=dict(fortitude=fort, reflex=ref, will=will))
         mechanics = [dict(type='racialHitDice', **state.racial_hit_dice)]
     elif label == 'Racial Skills':
-        multiplier, int_score = (int(value) for value in re.search(
-            r'skill points equal to (\d+) x \((\d+) \+ Int modifier\)', text).groups())
+        multiplier, int_score, minimum = re.search(
+            r'skill points equal to (\d+) x \((\d+) \+ Int modifier(?:, minimum (\d+))?\)',
+            text).groups()
+        multiplier, int_score = int(multiplier), int(int_score)
         skills = re.search(r'class skills are ([^.]+)\.', text).group(1)
-        names = [name.strip() for name in skills.replace(', and ', ', ').split(', ')]
+        names = [name.strip() for name in re.sub(r',? and ', ', ', skills).split(', ')]
         state.racial_skill_points = dict(formula=f'{multiplier} x ({int_score} + Int modifier)',
-                                         multiplier=multiplier, ability='Int', minimum=None)
+                                         multiplier=multiplier, ability='Int',
+                                         minimum=int(minimum) if minimum else None)
         state.class_skills = names
         mechanics = [dict(type='racialSkillPoints', **state.racial_skill_points),
                      dict(type='racialClassSkills', skills=names)]
     elif label == 'Racial Feats':
-        count_word = re.search(r'give it (\w+) feats?', text).group(1)
-        count = int(count_word) if count_word.isdigit() else _WORDS[count_word]
-        state.racial_feats = dict(count=count)
-        mechanics = [dict(type='racialFeats', count=count)]
+        count_match = re.search(r'give it (\w+) feats?', text)
+        if count_match is None:
+            # 'A githyanki character gains feats according to its character
+            # class.' — no racial levels, so no racial feats.
+            if 'according to its character class' not in text:
+                raise ValueError(f'Unparseable racial-trait bullet: {text}')
+        else:
+            count_word = count_match.group(1)
+            count = int(count_word) if count_word.isdigit() else _WORDS[count_word]
+            state.racial_feats = dict(count=count)
+            mechanics = [dict(type='racialFeats', count=count)]
+        for feat in re.findall(r'receives ([A-Z][A-Za-z ]+?) as a bonus feat', text):
+            state.bonus_feats.append(dict(name=feat, condition=None))
+            mechanics.append(dict(type='bonusFeat', name=feat))
     elif re.match(r'^[+–-]?\d+ natural armor bonus', text):
         state.natural_armor = dict(bonus=_signed(text.split(' ', 1)[0]))
         mechanics = [dict(type='naturalArmor', **state.natural_armor)]
     elif re.match(r'^[+–-]?\d+ racial bonus on', text):
         match = re.match(r'^([+–-]?\d+) racial bonus on ([^.]+?) checks', text)
         amount, target = _signed(match.group(1)), match.group(2)
-        state.skill_bonuses.append(dict(skills=[target], amount=amount, bonusType='racial',
+        # '+4 racial bonus on Move Silently and Ride checks' names two skills.
+        skills = [name.strip() for name in re.split(r',? and |, ', target)]
+        state.skill_bonuses.append(dict(skills=skills, amount=amount, bonusType='racial',
                                         qualifier=None, sizeModifier=False, raw=text.rstrip('.')))
         mechanics = [dict(type='bonus', kind='skill', amount=amount, bonusType='racial',
-                          target=f'{target} checks', raw=text.rstrip('.'), skills=[target],
+                          target=f'{target} checks', raw=text.rstrip('.'), skills=skills,
                           qualifier=None, sizeModifier=False)]
+    elif label == 'Psionics':
+        # The gith psionics: the cadence list types like a spell-like body;
+        # the level-gated additions stay in the trait text.
+        body = _sla_body(text)
+        caster = re.search(r'Effective caster level equals the \w+’s ([^.]+)\.', text)
+        for row in body['atWill'] + body['perDay']:
+            state.spell_like_abilities.append(dict(
+                name=row['name'], frequency=f"{row['count']}/day" if 'count' in row else 'at will',
+                requires=None, spellId=None, qualifier=None,
+                casterLevel=caster.group(1) if caster else None, source='(Sp)',
+                saveDC=row['dc']))
+        mechanics = [dict(type='spellLikeAbility', **row) for row in
+                     state.spell_like_abilities]
+    elif text.startswith('Spell resistance equal to'):
+        resistance = _class_level_spell_resistance(
+            re.match(r'Spell resistance equal to ([^.]+)\.', text).group(1))
+        state.spell_resistance = resistance['formula']
+        mechanics = [dict(type='spellResistance', **resistance)]
+    elif label == 'Inertial Armor':
+        amount = int(re.search(r'\+(\d+) armor bonus to AC', text).group(1))
+        state.ac_bonuses.append(dict(against=None, amount=amount, bonusType='armor',
+                                     target='Armor Class', sizeModifier=False))
+        mechanics = [dict(type='bonus', kind='ac', amount=amount, bonusType='armor',
+                          target='Armor Class', raw=f'+{amount} armor bonus to AC',
+                          sizeModifier=False)]
+    elif label in ('Weapon Proficiency', 'Weapon and Armor Proficiency'):
+        listed = re.search(r'proficient with (?:the )?([^.]+)\.', text).group(1)
+        names = []
+        for part in [part.strip() for part in re.split(r',\s*(?:and\s+)?', listed)]:
+            # 'light and medium armor' names two armor categories.
+            shared = re.fullmatch(r'(\w+) and (\w+) (armor|weapons)', part)
+            names += ([f'{shared.group(1)} {shared.group(3)}', f'{shared.group(2)} {shared.group(3)}']
+                      if shared else [part])
+        for name in names:
+            if 'armor' in name or name == 'shields':
+                state.armor_proficiency.append(name)
+            else:
+                state.weapon_proficiency.append(name)
+        mechanics = [dict(type='weaponProficiency', weapons=list(state.weapon_proficiency))]
+        if state.armor_proficiency:
+            mechanics.append(dict(type='armorProficiency', armor=list(state.armor_proficiency)))
     elif label == 'Special Qualities':
         for name in re.findall(r'Immunity to ([^,.]+?)(?:,|$)', text):
             state.immunities.append(name.strip())
             mechanics.append(dict(type='immunity', immunity=name.strip()))
+        for energy, amount in re.findall(r'resistance to (\w+) (\d+)', text):
+            state.energy_resistance.append(dict(damageType=energy, amount=int(amount)))
+            mechanics.append(dict(type='energyResistance', damageType=energy,
+                                  amount=int(amount)))
         resistance = re.search(r'spell resistance equal to ([^,.]+?)(?:,|$)', text)
         if resistance:
-            state.spell_resistance = resistance.group(1).strip()
-            mechanics.append(dict(type='spellResistance', formula=state.spell_resistance))
+            resistance = _class_level_spell_resistance(resistance.group(1))
+            state.spell_resistance = resistance['formula']
+            mechanics.append(dict(type='spellResistance', **resistance))
     elif label == 'Automatic Languages':
         automatic, bonus = (part.strip() for part in
                             re.search(r'Automatic Languages: ([^.]+)\. Bonus Languages: ([^.]+)\.',
@@ -1027,8 +1273,18 @@ def _race_option(race_id, body, creature, file_name, entry_tail):
             traits.append(dict(id=f'{race_id}-trait-{len(traits) + 1:02d}',
                                index=len(traits) + 1, label=parsed['label'], text=text,
                                mechanics=parsed['mechanics'], conditions=[]))
-    if state.racial_hit_dice is None or state.level_adjustment is None:
-        raise ValueError(f'{race_id}: race option missing Hit Dice or level adjustment')
+    review_flags = []
+    if state.level_adjustment is None:
+        # The githyanki and goblin sections print no level-adjustment bullet;
+        # the stat block's Level Adjustment line stands in, flagged.
+        if creature.get('levelAdjustment') is None:
+            raise ValueError(f'{race_id}: race option missing a level adjustment')
+        state.level_adjustment = creature['levelAdjustment']
+        review_flags.append('levelAdjustmentFromStatBlock')
+    if state.racial_hit_dice is None and state.creature_type is None:
+        # A race with no racial Hit Dice (the 1st-level-warrior humanoids)
+        # takes its creature type from the stat block.
+        state.creature_type = creature['typeId']
     if creature['sizeId'] != state.size_id:
         raise ValueError(f'{race_id}: race-option size {state.size_id} disagrees with the '
                          f'stat block size {creature["sizeId"]}')
@@ -1037,33 +1293,65 @@ def _race_option(race_id, body, creature, file_name, entry_tail):
     if darkvision_trait is not None:
         darkvision_trait['specialAbilityRefs'] = [dict(specialAbilityId='darkvision',
                                                        relation='mentions', source='text')]
-    levels = state.racial_hit_dice['levels']
+    levels = state.racial_hit_dice['levels'] if state.racial_hit_dice else 0
+    speed = dict(landFeet=state.land_speed, exceptions=[])
+    if state.fly is not None:
+        speed.update(flyFeet=state.fly['feet'], flyManeuverability=state.fly['maneuverability'])
     own = dict(
         creatureType=dict(type=state.creature_type, subtype=None, derived=False),
         abilityAdjustments=state.adjustments, abilityFloors=[],
-        speed=dict(landFeet=state.land_speed, exceptions=[]),
+        speed=speed,
         reach=state.reach,
-        darkvisionFeet=state.darkvision_feet, lowLightVision=False,
-        carryingCapacity=None, racialHitDice=state.racial_hit_dice,
+        darkvisionFeet=state.darkvision_feet, lowLightVision=state.low_light_vision,
+        carryingCapacity=state.carrying_capacity, racialHitDice=state.racial_hit_dice,
         effectiveCharacterLevel=levels + state.level_adjustment,
         levelAdjustment=state.level_adjustment,
         racialSkillPoints=state.racial_skill_points, classSkills=state.class_skills,
-        racialFeats=state.racial_feats, bonusFeats=[], bonusSkillPoints=[],
+        racialFeats=state.racial_feats, bonusFeats=state.bonus_feats, bonusSkillPoints=[],
         naturalArmor=state.natural_armor, naturalWeapons=[],
         skillBonuses=state.skill_bonuses, saveBonuses=[],
         attackBonuses=state.attack_bonuses, acBonuses=state.ac_bonuses,
         abilityCheckBonuses=[], dcBonuses=[], immunities=state.immunities,
-        energyResistance=[], spellResistance=state.spell_resistance,
-        spellLikeAbilities=[], weaponProficiency=[], weaponFamiliarity=[],
+        energyResistance=state.energy_resistance, spellResistance=state.spell_resistance,
+        spellLikeAbilities=state.spell_like_abilities,
+        weaponProficiency=state.weapon_proficiency, weaponFamiliarity=[],
         favoredClass=state.favored_class, multiclassXpExemption=[],
         languages=dict(automatic=state.languages.get('automatic', []),
                        bonus=state.languages.get('bonus', []), anyBonus=False,
                        exclusions=[]), dodgeBonusLoss=False)
+    if state.armor_proficiency:
+        own['armorProficiency'] = state.armor_proficiency
     return dict(id=race_id, name=creature['name'], source=file_name,
                 description=description,
                 levelAdjustment=state.level_adjustment, inherits=None,
-                traits=traits, own=own, effective=dict(own), reviewFlags=[],
+                traits=traits, own=own, effective=dict(own), reviewFlags=review_flags,
                 sizeId=state.size_id)
+
+
+def _percentile_table(body):
+    """A family section's d% table ('d%\tItem' header, '01–02\tBerries or
+    fruit' rows) typed into roll ranges; None when the section has none.
+    The ranges must tile 1–100 without gaps."""
+    header = next((offset for offset, line in enumerate(body)
+                   if re.match(r'^d%\t', line)), None)
+    if header is None:
+        return None
+    rows = []
+    for line in body[header + 1:]:
+        match = re.match(r'^(\d+)(?:[–-](\d+))?\t(.+)$', line)
+        if match is None:
+            break
+        low = int(match.group(1))
+        high = int(match.group(2)) if match.group(2) else low
+        rows.append(dict(low=low, high=high, result=match.group(3).strip()))
+    expected = 1
+    for row in rows:
+        if row['low'] != expected or row['high'] < row['low']:
+            raise ValueError(f'd% table gap at {row}')
+        expected = row['high'] + 1
+    if expected != 101:
+        raise ValueError(f'd% table ends at {expected - 1}, not 100')
+    return dict(column=body[header].split('\t', 1)[1].strip(), rows=rows)
 
 
 def catalog(lines, file_name):
@@ -1074,8 +1362,14 @@ def catalog(lines, file_name):
     for heading, entry_line, body in _entries(text):
         race_match = _RACE_SECTION.match(heading)
         if race_match:
-            race_id = _slug(race_match.group(1))
-            if race_id not in creatures:
+            # 'GNOLLS AS CHARACTERS' names the plural; 'GITHYANKI AS
+            # CHARACTERS' and 'JANNI AS CHARACTERS' the invariant form.
+            candidates = [_slug(race_match.group(1))]
+            if race_match.group(1).endswith('S'):
+                candidates.insert(0, _slug(race_match.group(1)[:-1]))
+            race_id = next((candidate for candidate in candidates
+                            if candidate in creatures), None)
+            if race_id is None:
                 raise ValueError(f'{heading}: race option without a creature entry')
             race_options.append(_race_option(race_id, body, creatures[race_id], file_name,
                                              prose_tails.get(race_id, [])))
@@ -1107,6 +1401,9 @@ def catalog(lines, file_name):
             for key in ('featuresText', 'traitsText'):
                 if key in sections:
                     family[key] = sections[key]
+            table = _percentile_table(body)
+            if table is not None:
+                family['percentileTable'] = table
             families[family['id']] = family
     # A prose section whose slug matches a creature record (the greater
     # barghest, the abyssal greater basilisk, the beholder's shared entry)
@@ -1117,12 +1414,44 @@ def catalog(lines, file_name):
         for key in ('descriptionText', 'combatText', 'featuresText', 'traitsText'):
             if key in family:
                 creatures[family_id]['section' + key[0].upper() + key[1:]] = family[key]
+    # A section headed by a variant's short name attaches to the one variant
+    # whose full column name extends it ('FROST GIANT JARL' → 'Frost Giant
+    # Jarl, 8th-Level Blackguard'). Its ability paragraphs print without a
+    # Combat header, so they type out of the section's description.
+    described_sections = set()
+    for family_id in list(families):
+        extended = [creature_id for creature_id in creatures
+                    if creature_id.startswith(family_id + '-')
+                    and creatures[creature_id]['source']['file'] == file_name]
+        if len(extended) != 1 or not families[family_id]['descriptionText']:
+            continue
+        family = families.pop(family_id)
+        record = creatures[extended[0]]
+        for key in ('descriptionText', 'combatText', 'featuresText', 'traitsText'):
+            if family.get(key):
+                record['section' + key[0].upper() + key[1:]] = family[key]
+        record['sectionHeading'] = family['name']
+        if not family.get('combatText'):
+            described_sections.add(extended[0])
     # The combat prose's ability paragraphs type out on every record.
-    for record in creatures.values():
+    for record_id, record in creatures.items():
         if record.get('combatText'):
             record['specialAbilities'] = _special_abilities(record['combatText'])
         if record.get('sectionCombatText'):
             record['sectionSpecialAbilities'] = _special_abilities(record['sectionCombatText'])
+        elif record_id in described_sections:
+            record['sectionSpecialAbilities'] = _special_abilities(
+                record['sectionDescriptionText'])
+        possessions = re.search(r'^Possessions: (.+?)\.(?: \(|$)',
+                                record.get('sectionDescriptionText') or '', re.MULTILINE)
+        if possessions:
+            record['possessions'] = _split_top_level(possessions.group(1))
+        # A table variant's own section summary (the greater stone golem's)
+        # outranks the Construction prose the table's columns share.
+        construction = _construction(record.get('sectionDescriptionText')) \
+            or _construction(record.get('constructionText'))
+        if construction is not None:
+            record['construction'] = construction
     return families, creatures, race_options
 
 
@@ -1165,7 +1494,10 @@ def monster_sheet(core, monster_id):
         hitDice=record['hitDice'], hitPoints=record['hitPoints'],
         initiative=record['initiative'], speeds=record['speeds'],
         armorClass=record['armorClass'], baseAttackBonus=record['baseAttackBonus'],
-        grappleBonus=record['grappleBonus'], spaceReach=record['spaceReach'],
+        # The long/tall animated objects carry two space/reach pairs; their
+        # record keeps the text only (flagged 'spaceReach' in anomalies).
+        grappleBonus=record['grappleBonus'], spaceReach=record.get('spaceReach'),
+        spaceReachText=record.get('spaceReachText'),
         saves=record['saves'],
         abilityScores=scores,
         abilityMods={ability: ability_mod(scores[ability]) for ability in scores},

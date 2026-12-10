@@ -14,16 +14,26 @@ class BestiaryCatalogTest(unittest.TestCase):
         cls.families = CORE['companions']['monsterFamiliesById']
 
     def test_the_intake_holds_every_entry(self):
-        self.assertEqual(len(self.monsters), 240)
+        self.assertEqual(len(self.monsters), 274)
         self.assertEqual(sorted(self.families),
                          ['angel', 'archon', 'beholder-society', 'bugbear-society',
                           'celestial-creature', 'centaur-society', 'chromatic-dragons',
+                          'cloud-giant-characters', 'cloud-giant-society',
                           'creating-a-celestial-creature', 'creating-a-fiendish-creature',
-                          'demon', 'devil', 'dragon-true', 'dragonhide', 'dwarf-society',
-                          'dwarf-subraces', 'eladrin', 'elemental', 'elf-society',
-                          'elf-subraces', 'ettin-society', 'fiendish-creature',
-                          'formian-society', 'metallic-dragons',
-                          'training-a-giant-eagle'])
+                          'creating-a-ghost', 'demon', 'devil', 'dragon-true', 'dragonhide',
+                          'dwarf-society', 'dwarf-subraces', 'eladrin', 'elemental',
+                          'elf-society', 'elf-subraces', 'ettin-society', 'fiendish-creature',
+                          'fire-giant-characters', 'fire-giant-society', 'formian-society',
+                          'frost-giant-characters', 'frost-giant-society', 'genie', 'ghost',
+                          'ghostly-equipment', 'giant', 'giant-society', 'giants-bags',
+                          'githyanki-silver-sword', 'githyanki-society', 'githzerai-society',
+                          'gnoll-characters', 'gnoll-society', 'gnome-society',
+                          'gnome-subraces', 'goblin-society', 'golem', 'golem-construction',
+                          'guardinal', 'hill-giant-society', 'kapoacinth', 'lacedon',
+                          'metallic-dragons', 'noble-djinn', 'stone-giant-elders',
+                          'stone-giant-society', 'storm-giant-characters',
+                          'storm-giant-society', 'training-a-giant-eagle',
+                          'training-a-griffon'])
         for expected in ('aboleth', 'allip', 'angel-astral-deva', 'animated-object-tiny',
                          'animated-object-colossal', 'juvenile-arrowhawk', 'elder-arrowhawk',
                          'assassin-vine', 'athach', 'azer'):
@@ -269,7 +279,7 @@ class MonsterRaceOptionTest(unittest.TestCase):
         cls.races = {race['id']: race for race in CORE['progression']['races']}
 
     def test_the_bestiary_race_options_join_the_catalog(self):
-        self.assertEqual(len(self.races), 17)
+        self.assertEqual(len(self.races), 25)
         self.assertEqual([self.races[race_id]['levelAdjustment']
                           for race_id in ('azer', 'bugbear', 'centaur')], [4, 1, 2])
         self.assertEqual(self.races['azer']['source'], 'MONSTER MANUAL A.txt')
@@ -490,7 +500,7 @@ class MonsterManualDragonsTest(unittest.TestCase):
     def test_the_fourth_volume_intakes_as_age_rows(self):
         dragon_ids = self._volume_records()
         self.assertEqual(len(dragon_ids), 122)
-        self.assertEqual(len(self.monsters), 240)
+        self.assertEqual(len(self.monsters), 274)
         for variety in ('black', 'blue', 'green', 'red', 'white', 'brass', 'bronze',
                         'copper', 'gold', 'silver'):
             ages = [monster_id for monster_id in dragon_ids
@@ -642,7 +652,7 @@ class MonsterManualDEFTest(unittest.TestCase):
 
     def test_the_fifth_volume_intakes_alongside_the_first_four(self):
         self.assertEqual(len(self._volume_records()), 45)
-        self.assertEqual(len(self.monsters), 240)
+        self.assertEqual(len(self.monsters), 274)
         self.assertEqual((self.monsters['drider']['challengeRating'],
                           self.monsters['drider']['levelAdjustment']), (7, 4))
         self.assertEqual(self.monsters['frost-worm']['challengeRating'], 12)
@@ -810,6 +820,182 @@ class MonsterManualDEFTest(unittest.TestCase):
         self.assertEqual(unmatched, [])
 
 
+class MonsterManualGTest(unittest.TestCase):
+    """The sixth volume: the genies, giants, golems, and guardinals; the
+    variant ratings and adjustments, the pooled hit dice of a classed giant,
+    the golem construction lines, and the eight new race options."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.monsters = CORE['companions']['monstersById']
+        cls.families = CORE['companions']['monsterFamiliesById']
+        cls.races = {race['id']: race for race in CORE['progression']['races']}
+
+    def _volume_records(self):
+        return [monster_id for monster_id in self.monsters
+                if self.monsters[monster_id]['source']['file'] == 'MONSTER MANUAL G.txt']
+
+    def test_the_sixth_volume_intakes_alongside_the_first_five(self):
+        self.assertEqual(len(self._volume_records()), 34)
+        self.assertEqual(len(self.monsters), 274)
+        for expected in ('gargoyle', 'djinni', 'efreeti', 'janni', 'sample-ghost', 'ghoul',
+                         'ghast', 'cloud-giant', 'frost-giant-jarl-8th-level-blackguard',
+                         'storm-giant', 'gnome-1st-level-warrior',
+                         'svirfneblin-1st-level-warrior', 'goblin', 'greater-stone-golem',
+                         'avoral', 'leonal'):
+            self.assertIn(expected, self.monsters)
+
+    def test_the_variant_ratings_and_adjustments_type(self):
+        djinni = self.monsters['djinni']
+        self.assertEqual((djinni['challengeRating'], djinni['challengeRatingNote'],
+                          djinni['levelAdjustment']), (5, 'noble 8', 6))
+        stone = self.monsters['stone-giant']
+        self.assertEqual((stone['challengeRating'], stone['challengeRatingNote'],
+                          stone['levelAdjustment'], stone['levelAdjustmentNote']),
+                         (8, 'elder 9', 4, 'elder +6'))
+        self.assertAlmostEqual(self.monsters['goblin']['challengeRating'], 1 / 3)
+        self.assertIsNone(self.monsters['efreeti']['levelAdjustment'])
+        self.assertEqual(self.monsters['gray-render']['levelAdjustment'], 5)
+        self.assertNotIn('levelAdjustmentNote', self.monsters['gray-render'])
+
+    def test_the_classed_giant_carries_both_hit_die_pools(self):
+        jarl = self.monsters['frost-giant-jarl-8th-level-blackguard']
+        self.assertEqual((jarl['hitDice']['count'], jarl['hitDice']['sides'],
+                          jarl['hitPoints']), (22, None, 231))
+        self.assertEqual(jarl['hitDice']['pools'],
+                         [dict(count=14, sides=8, bonus=84), dict(count=8, sides=10, bonus=48)])
+        self.assertEqual([ability['name'] for ability in jarl['sectionSpecialAbilities']],
+                         ['Aura of Despair', 'Aura of Evil', 'Command Undead', 'Dark Blessing',
+                          'Detect Good', 'Smite Good', 'Spells'])
+        known = jarl['sectionSpecialAbilities'][-1]['spellsKnown']
+        self.assertEqual((known['slotsText'], known['saveDcText']), ('3/1', '11 + spell level'))
+        self.assertEqual([entry['spellId'] for entry in known['levels']['1']],
+                         ['cause-fear', 'doom', 'magic-weapon'])
+        self.assertEqual(jarl['possessions'][0], '+2 frost greataxe')
+
+    def test_the_spell_like_abilities_carry_their_casters(self):
+        def sla(monster_id):
+            return next(ability for ability in self.monsters[monster_id]['specialAbilities']
+                        if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        storm = sla('storm-giant')
+        self.assertEqual(storm['casterLevel'], 20)
+        self.assertEqual([(entry['name'], entry['dc'], entry.get('casterLevel'))
+                          for entry in storm['perDay']],
+                         [('control weather', None, None), ('levitate', None, None),
+                          ('call lightning', 15, 15), ('chain lightning', 18, 15)])
+        cloud = sla('cloud-giant')
+        self.assertEqual([(entry['name'], entry['count']) for entry in cloud['perDay']],
+                         [('levitate (self plus 2,000 pounds)', 3), ('obscuring mist', 3),
+                          ('fog cloud', 1)])
+        self.assertEqual(len(sla('avoral')['atWill']), 12)
+
+    def test_the_defenses_type(self):
+        clay = self.monsters['clay-golem']
+        self.assertEqual((clay['damageReduction'], clay['immunities']),
+                         (dict(amount=10, damageType='adamantine and bludgeoning'), ['magic']))
+        self.assertEqual(self.monsters['avoral']['damageReduction'],
+                         dict(amount=10, damageType='evil or silver'))
+        leonal = self.monsters['leonal']
+        self.assertEqual((leonal['spellResistance'], leonal['energyResistance']),
+                         (28, {'cold': 10, 'sonic': 10}))
+        self.assertEqual(leonal['armorClass'],
+                         dict(total=27, components='+3 Dex, +14 natural', touchAc=13,
+                              flatFootedAc=24, touchFlatFootedDerived=True))
+        ghost = self.monsters['sample-ghost']
+        self.assertEqual((ghost['armorClass']['total'], ghost['armorClassAlternate']['total'],
+                          ghost['abilityScores']['str'], ghost['abilityScores']['con']),
+                         (12, 21, None, None))
+        self.assertEqual(ghost['statBlockTitle'], 'Ghost, Human 5th-Level Fighter')
+        render = self.monsters['gray-render']
+        self.assertEqual((render['fullAttack'], render['fullAttackMultiweapon']), (None, True))
+        self.assertEqual(self.monsters['janni']['speeds'], dict(flySpeedFt=15, landSpeedFt=20))
+
+    def test_the_golems_type_their_construction(self):
+        prices = {monster_id: (record['construction']['casterLevel'],
+                               record['construction']['priceGp'],
+                               record['construction']['costGp'],
+                               record['construction']['costXp'])
+                  for monster_id, record in self.monsters.items()
+                  if record.get('construction')}
+        self.assertEqual(prices, {
+            'clay-golem': (11, 40000, 21500, 1540),
+            'flesh-golem': (8, 20000, 10500, 780),
+            'iron-golem': (16, 150000, 80000, 5600),
+            'stone-golem': (14, 90000, 50000, 3400),
+            'greater-stone-golem': (14, 196000, 105000, 7640)})
+        self.assertEqual(self.monsters['iron-golem']['construction']['requirements'],
+                         ['Craft Construct', 'cloudkill', 'geas/quest', 'limited wish',
+                          'caster must be at least 16th level'])
+
+    def test_the_giants_bag_table_tiles_the_percentile_range(self):
+        table = self.families['giants-bags']['percentileTable']
+        rows = table['rows']
+        self.assertEqual((len(rows), rows[0]['low'], rows[-1]['high']), (29, 1, 100))
+        for previous, current in zip(rows, rows[1:]):
+            self.assertEqual(current['low'], previous['high'] + 1)
+
+    def test_the_new_race_options_join_the_catalog(self):
+        added = [race['id'] for race in CORE['progression']['races']
+                 if race['source'] == 'MONSTER MANUAL G.txt']
+        self.assertEqual(added, ['gargoyle', 'janni', 'hill-giant', 'stone-giant', 'githyanki',
+                                 'githzerai', 'gnoll', 'grimlock'])
+        # The goblin's AS CHARACTERS section defers to the RACES.txt record.
+        self.assertEqual(self.races['goblin']['source'], 'RACES.txt')
+        hill = self.races['hill-giant']['own']
+        self.assertEqual((self.races['hill-giant']['levelAdjustment'],
+                          hill['effectiveCharacterLevel'], hill['racialHitDice']['hitDice']),
+                         (4, 16, '12d8'))
+        self.assertEqual((hill['weaponProficiency'], hill['armorProficiency']),
+                         (['simple weapons', 'martial weapons'],
+                          ['light armor', 'medium armor', 'shields']))
+        gargoyle = self.races['gargoyle']['own']
+        self.assertEqual((gargoyle['speed']['flyFeet'], gargoyle['speed']['flyManeuverability']),
+                         (60, 'average'))
+        githzerai = self.races['githzerai']
+        self.assertEqual(githzerai['reviewFlags'], [])
+        self.assertEqual(githzerai['own']['spellResistance'], '5 + class levels')
+        self.assertEqual([(entry['spellId'], entry['frequency'])
+                          for entry in githzerai['own']['spellLikeAbilities']],
+                         [('daze', '3/day'), ('feather-fall', '3/day'), ('shatter', '3/day')])
+        self.assertEqual(self.races['githyanki']['reviewFlags'],
+                         ['levelAdjustmentFromStatBlock'])
+        self.assertEqual(self.races['janni']['own']['energyResistance'],
+                         [dict(damageType='fire', amount=10)])
+        self.assertEqual(self.races['grimlock']['own']['racialSkillPoints']['minimum'], 1)
+
+    def test_the_githzerai_inertial_armor_applies_to_the_sheet(self):
+        from tools.derived_stats import derive_sheet
+        history = dict(characterLevel=3, classBaseCombat=dict(bab=3, fort=3, ref=1, will=1))
+        scores = dict(str=14, dex=16, con=12, int=10, wis=10, cha=10)
+        def ac(**kwargs):
+            sheet = derive_sheet(CORE, history, 'githzerai', scores, **kwargs)
+            return tuple(sheet['ac'][key]['total'] for key in ('normal', 'touch', 'flatFooted'))
+        self.assertEqual(ac(), (17, 13, 14))
+        # An armor bonus does not stack with worn armor's: the higher applies.
+        self.assertEqual(ac(equipment=[dict(instanceId='a', itemId='armor:leather')]), (17, 13, 14))
+        self.assertEqual(ac(equipment=[dict(instanceId='a', itemId='armor:breastplate')]),
+                         (18, 13, 15))
+
+    def test_every_record_projects_a_sheet(self):
+        for monster_id in self.monsters:
+            monster_sheet(CORE, monster_id)
+        self.assertIsNone(monster_sheet(CORE, 'animated-object-large')['spaceReach'])
+
+    def test_the_volume_spell_entries_resolve(self):
+        unmatched = [(monster_id, entry['name'])
+                     for monster_id, record in self.monsters.items()
+                     if record['source']['file'] == 'MONSTER MANUAL G.txt'
+                     for ability in [*record.get('specialAbilities', ()),
+                                     *record.get('sectionSpecialAbilities', ())]
+                     for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
+                                        ability.get('spellLikeAbilities', {}).get('perDay', ()),
+                                        *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values())
+                     for entry in collection if entry['spellId'] is None]
+        self.assertEqual(unmatched,
+                         [('djinni', 'create wine (as create water, but wine instead)'),
+                          ('efreeti', 'grant up to three wishes (to nongenies only)')])
+
+
 class MonsterSheetWiringTest(unittest.TestCase):
     """The combat wiring: attacks, skills, feats, abilities, and spells typed
     onto the records and composed by monster_sheet as a miniature character
@@ -917,8 +1103,13 @@ class MonsterSheetWiringTest(unittest.TestCase):
                      for entry in collection if entry['spellId'] is None]
         # The planetar's domain spell 'circle of doom' is not in the corpus
         # spell catalog — the entry keeps its name verbatim with no spellId,
-        # the designed treatment for a spell the catalog does not carry.
-        self.assertEqual(unmatched, [('angel-planetar', 'circle of doom')])
+        # the designed treatment for a spell the catalog does not carry. The
+        # djinni's 'create wine' and the efreeti's wish-granting are genie
+        # powers, not catalog spells, and stay unresolved the same way.
+        self.assertEqual(unmatched,
+                         [('angel-planetar', 'circle of doom'),
+                          ('djinni', 'create wine (as create water, but wine instead)'),
+                          ('efreeti', 'grant up to three wishes (to nongenies only)')])
 
     def test_the_sheet_composes_the_miniature_character_sheet(self):
         sheet = monster_sheet(CORE, 'aboleth')
@@ -936,7 +1127,7 @@ class MonsterSheetWiringTest(unittest.TestCase):
                           'Flight'])
         self.assertEqual(beholder['defenses']['spellResistance'], None)
         with self.assertRaisesRegex(ValueError, 'Unknown monster'):
-            monster_sheet(CORE, 'goblin')
+            monster_sheet(CORE, 'kobold')
 
     def test_the_sheet_projection_never_mutates_the_bake(self):
         sheet = monster_sheet(CORE, 'aboleth')
@@ -956,11 +1147,11 @@ class MonsterRecordReaderTest(unittest.TestCase):
         self.assertEqual(self.core['companions']['monstersById']['aboleth']['challengeRating'],
                          7)  # the copy, not the bake
         with self.assertRaisesRegex(ValueError, 'Unknown monster'):
-            monster_record(self.core, 'goblin')
+            monster_record(self.core, 'kobold')
 
     def test_the_listing_is_name_ordered_and_complete(self):
         records = monster_records(self.core)
-        self.assertEqual(len(records), 240)
+        self.assertEqual(len(records), 274)
         names = [record['name'] for record in records]
         self.assertEqual(names, sorted(names))
         self.assertEqual(names[0], 'Aboleth')

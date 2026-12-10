@@ -1780,16 +1780,16 @@ total or future import is correct.
 ## The bestiary
 
 - The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`,
-  `MONSTER MANUAL CD.txt`, `MONSTER MANUAL DRAGONS.txt`, `MONSTER MANUAL DEF.txt`) are parsed by the
-  bake into `companions.monstersById` (one structured record per creature — 240 across the five
-  volumes) and `companions.monsterFamiliesById` (the prose-only sections that have no creature
-  record: the trait families Angel, Archon, Demon, Devil, Eladrin, and Elemental, and the
-  society/template sections such as Beholder Society, Creating a Fiendish Creature, and DRAGON,
-  TRUE). By owner direction the bestiary is **not held to canon-verbatim**: typos and poor
-  formatting in the transcription are corrected at intake (run-together words, word-break artifacts,
-  missing commas and periods, flattened superscript-B bonus-feat markers), and future volumes are
-  corrected the same way. Mechanical content — figures, lists, wording — is never rewritten beyond
-  such corrections.
+  `MONSTER MANUAL CD.txt`, `MONSTER MANUAL DRAGONS.txt`, `MONSTER MANUAL DEF.txt`,
+  `MONSTER MANUAL G.txt`) are parsed by the bake into `companions.monstersById` (one structured
+  record per creature — 274 across the six volumes) and `companions.monsterFamiliesById` (the
+  prose-only sections that have no creature record: the trait families Angel, Archon, Demon, Devil,
+  Eladrin, and Elemental, and the society/template sections such as Beholder Society, Creating a
+  Fiendish Creature, and DRAGON, TRUE). By owner direction the bestiary is **not held to
+  canon-verbatim**: typos and poor formatting in the transcription are corrected at intake
+  (run-together words, word-break artifacts, missing commas and periods, flattened superscript-B
+  bonus-feat markers), and future volumes are corrected the same way. Mechanical content — figures,
+  lists, wording — is never rewritten beyond such corrections.
 - The transcriber's convention is the **inline prose block** (the size/type descriptor runs into
   `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
   Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs — one record per
@@ -1813,9 +1813,16 @@ total or future import is correct.
   list, and the fungi's combat prose type on the creatures themselves. The eladrin's two AC forms
   type as `armorClass` plus `armorClassAlternate` (the ghaele's globe form); a `Ref —` save types
   `None`; a `1 (see text)` Challenge Rating types 1 with the parenthetical verbatim on
-  `challengeRatingText`. A mindless entry (Int —) prints no Skills/Feats lines; the omission records
-  as `None`. Tolerances for transcription damage (a label run into the previous word, an AC missing
-  the comma before `touch`, a type row missing its tab) remain as safety nets for future volumes;
+  `challengeRatingText`. The sixth volume's variant ratings type the number with the parenthetical
+  on `challengeRatingNote` / `levelAdjustmentNote` (the djinni's `5 (noble 8)`, the stone giant's
+  `+4 (elder +6)`; fractional ratings such as the goblin's 1/3 type as numbers); a classed
+  creature's `plus` hit dice keep their per-class `pools` (the frost giant jarl's d8 and d10 pools,
+  `sides` `None`); an AC printed without touch/flat-footed derives them, flagged
+  `touchFlatFootedDerived`; and the golems' Construction lines type as `construction` (caster level,
+  requirements, price, and gp/XP cost). The GIANTS' BAGS d% table types on its family as
+  `percentileTable`. A mindless entry (Int —) prints no Skills/Feats lines; the omission records as
+  `None`. Tolerances for transcription damage (a label run into the previous word, an AC missing the
+  comma before `touch`, a type row missing its tab) remain as safety nets for future volumes;
   everything still fails closed.
 - **Spells blocks type from any of the transcribed forms**: the couatl's inline list, the drider's
   `Typical Sorcerer Spells Known (…, base save DC …): 0—…`, and the ghaele's/queen's per-level
@@ -1833,7 +1840,13 @@ total or future import is correct.
   traits with typed mechanics (ability adjustments, racial Hit Dice, racial skill points and class
   skills, natural armor, languages, favored class, level adjustment), full `own`/`effective` blocks,
   and descriptions from the creature entries' lore paragraphs. A race the canon already carries (the
-  bugbear) stays as-is; bestiary-derived options are rebuilt fresh each bake.
+  bugbear, the goblin) stays as-is; bestiary-derived options are rebuilt fresh each bake. The sixth
+  volume adds gargoyle, janni, hill giant, stone giant, githyanki, githzerai, gnoll, and grimlock,
+  and the bullets also type fly speeds, low-light vision, bonus feats, weapon and armor
+  proficiencies, energy resistance, class-level spell resistance (`N + class levels`), and the gith
+  Psionics as `spellLikeAbilities` resolved by `spellId`. A race with no racial Hit Dice takes its
+  creature type from the stat block; a missing LA bullet falls back to the stat block, flagged
+  `levelAdjustmentFromStatBlock`. Subrace deltas (the svirfneblin in GNOME SUBRACES) stay prose.
 - **The combat wiring — the entries are functional miniature character sheets.** The records carry
   the companion-record contract's typed structures: attack rows (`meleeAttack`/`fullAttack` with
   count/name/bonus/damage, `attackAlternatives` and `fullAttackMultiweapon` explaining why a

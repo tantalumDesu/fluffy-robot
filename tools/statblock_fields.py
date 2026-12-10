@@ -79,7 +79,8 @@ def abilities(text):
     # The dash standing for 'no score' is an em dash in most files and an en
     # dash in VERMIN.txt ('Int –, ...').
     scores = {}
-    for match in re.finditer(r'(Str|Dex|Con|Int|Wis|Cha) (\d+|[—–])', text):
+    # A plain hyphen ('Con -') is the same dash typed on a keyboard.
+    for match in re.finditer(r'(Str|Dex|Con|Int|Wis|Cha) (\d+|[—–]|-(?=,|$))', text):
         scores[match.group(1).lower()] = number(match.group(2))
     if len(scores) != 6:
         raise ValueError(f'Incomplete ability scores: {text!r}')
@@ -170,6 +171,11 @@ def attacks(text):
     text = text.strip()
     if ' or ' in text or ' and ' in text:
         return None
+    if '; ' in text:
+        # The gray render's and grick's routines join their weapons with a
+        # semicolon ('Bite +15 melee (2d6+6); 2 claws +10 melee (1d6+3)') —
+        # a multi-weapon routine like the 'and' form.
+        return None
     match = re.match(r'(.+?) ([+-]\d+) melee \(([^()]+)\)$', text)
     if not match:
         return None
@@ -233,7 +239,10 @@ IMMUNITY_TAGS = ENERGY_TAGS + ('poison', 'petrification', 'critical hits',
                                'transformation', 'disease', 'death effects',
                                'energy drain', 'mind-affecting effects', 'paralysis',
                                'sleep effects', 'sleep', 'stunning', 'charm', 'fear',
-                               'weapon damage')
+                               'weapon damage',
+                               # The golems' 'immunity to magic' (their
+                               # Immunity to Magic (Ex) ability, volume G).
+                               'magic')
 
 
 def defenses(special_qualities_text):

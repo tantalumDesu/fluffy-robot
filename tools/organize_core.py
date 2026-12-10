@@ -2805,6 +2805,11 @@ def build(old):
     for option in monster_race_options:
         if option['id'] in race_ids:
             continue
+        # The githyanki/githzerai Psionics bullets type as spell-like
+        # abilities; they resolve against the spell catalog like the drow's.
+        for block in ('own', 'effective'):
+            for entry in option[block].get('spellLikeAbilities') or ():
+                entry['spellId'] = spell_ref(entry['name'])
         catalog_races.append(option)
     validate_summon_creature_rows(spell_effects,
                                   creaturesById=companions,
