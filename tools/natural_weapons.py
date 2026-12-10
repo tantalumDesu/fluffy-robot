@@ -8,9 +8,11 @@ TYPES = {
     'stamp': ('bludgeoning',), 'tail-slap': ('bludgeoning',),
     'arm': ('bludgeoning',), 'tentacle': ('bludgeoning',), 'sting': ('piercing',),
     'quill': ('piercing',), 'rake': ('piercing', 'slashing'), 'wing': ('bludgeoning',),
+    'head-butt': ('bludgeoning',),
 }
 ALIASES = {'quills': 'quill', 'claws': 'claw', 'foreclaws': 'claw', 'talons': 'talon', 'hooves': 'hoof',
-           'stamps': 'stamp', 'arms': 'arm', 'tentacles': 'tentacle', 'tail slap': 'tail-slap'}
+           'stamps': 'stamp', 'arms': 'arm', 'tentacles': 'tentacle', 'tail slap': 'tail-slap',
+           'head butt': 'head-butt'}
 FEAT = 'improved-natural-attack'
 
 
