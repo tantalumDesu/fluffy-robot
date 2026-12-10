@@ -198,6 +198,12 @@ kuo-toa/lizardfolk shield-pair armor classes, the werewolf lord's and dire wereb
 dice, the lammasu's and golden protector's cleric lists, and the sample lich's prepared wizard
 spells. Every spell entry in the volume resolves.
 
+**MONSTER MANUAL MN intaked (2026-12-10):** 32 creatures and 7 families (365 creatures, 98 families)
+and one race option, the mind flayer (28 races); the mephit, naga, and nightshade families, the
+mephits' prose and hourly spell-like cadences (perHour, untypedUses), the merfolk, mind flayer
+sorcerer, and mummy lord samples, the never-flat-footed minotaur, and the two-column nightmare table
+with its CAUCHEMAR section. Every spell entry in the volume resolves.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,

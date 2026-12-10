@@ -2635,6 +2635,37 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
+## The ninth bestiary volume: magmin through nymph (2026-12-10)
+
+MONSTER MANUAL MN (Magmin through Nymph): 32 more creature records and 7 prose families - the
+magmin, manticore, medusa, the twelve mephits with MEPHIT, the merfolk warrior with MERFOLK SOCIETY
+and MERFOLK CHARACTERS, the mimic, the mind flayer and its 9th-level sorcerer with MIND FLAYER
+SOCIETY, the minotaur, mohrg, mummy and mummy lord, the dark, guardian, spirit and water nagas with
+NAGA, the night hag with HEARTSTONE, the nightmare and cauchemar (one record per column of the
+two-column table; the CAUCHEMAR section attaches to the 'Nightmare, Cauchemar' column), the
+nightcrawler, nightwalker and nightwing with NIGHTSHADE, and the nymph. The catalog now holds 365
+creatures and 98 families across nine volumes. The mind flayer (LA +7) joins the races (28 races);
+its bullets print no size line, so the stat block's size stands in, flagged `sizeFromStatBlock`.
+MINOTAURS AS CHARACTERS parses but RACES.txt's minotaur stays, as with the bugbear. Machinery: the
+mephits' prose cadences ('Once per hour … duplicating the effect of a blur spell (caster level 3rd).
+Once per day it can use gust of wind (DC 14, caster level 6th).') type into the spell-like body,
+with a `1/hour` cadence on `perHour` (present only when printed) and the runs that name no spell
+(the salt mephit's moisture draw, the steam mephit's boiling rainstorm) kept on `untypedUses` with
+their cadence, DC and caster level; a spell-like entry keeps a per-entry caster level and casting
+note ('scorching ray (DC 14) as the spell cast by a 3rd-level sorcerer'); the nightwalker's closing
+'and unholy blight' drops its conjunction; the minotaur's 'flat-footed — (see text)' types
+`flatFootedAc` None with the printed cell on `flatFootedText`; a capitalized natural-weapon bullet
+('Gore (1d8)') and plural names type through natural_weapons' aliases; and the bake resolves
+`perHour` entries against the spell catalog. Every MN spell entry resolves. Corrections at intake
+per the standing direction: the mind flayer's interleaved skills and feats separated from its
+sorcerer's, the mummy lord's stray 'Spot +8', 'Constitution-based', 'Spell-Like Abilities: Once'
+spacing, 'marine-dwelling', "mohrg's", 'chaotic evil', missing and doubled periods (the mind
+flayer's Extract, the night hag's '8th. .', 'yellow teeth'), the water mephit's and nightwalker's
+speed punctuation, 'green-gold', the fire mephit's '1d3 and 1d4 fire' as '1d3 plus 1d4 fire' (its
+magma and steam siblings' form), the nymph's 'calm animal' as 'calm animals', the flattened
+bonus-feat markers (Track, Eschew Materials), and the classed samples' title lines moved under their
+headings. Suite 2678 OK. All --checks 0.
+
 ## The eighth bestiary volume: kobolds through lycanthropes (2026-12-10)
 
 MONSTER MANUAL JKL (Kobold through Lycanthrope): 32 more creature records and 15 prose families -

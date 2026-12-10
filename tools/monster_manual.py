@@ -88,6 +88,7 @@ _OPTIONAL_LABELS = ('Skills', 'Feats')
 # hyphen depending on the entry (the gauth's 'Level Adjustment: -').
 _DASH_NONE = ('—', '–', '-')
 _AC = re.compile(r'^([-–]?\d+) \((.+?)\),? ?touch ?([-–]?\d+), flat-footed ?([-–]?\d+)$')
+_AC_NO_FLAT = re.compile(r'^(-?\d+) \((.+?)\), touch (-?\d+), flat-footed (— \(see text\))$')
 _AC_SHIELD_PAIR = re.compile(r'^(-?\d+) \(([^()]+)\) or (-?\d+) \(([^()]+)\), touch (-?\d+), '
                              r'flat-footed (-?\d+) or (-?\d+)$')
 _BAB = re.compile(r'^([+–-]?\d+|[—–])(?:/([+–-]?\d+|[—–]))?$')
@@ -516,12 +517,61 @@ def _dragon_records(heading, entry_line, body, file_name):
     return records
 
 
+_SLA_ENTRY = re.compile(r'^(?:and )?(.+?)(?: \((?:DC (\d+))?(?:, )?(?:caster level (\d+)(?:st|nd|rd|th))?\))?'
+                        r'(?: (as the spell cast by .+))?$')
+_SLA_PROSE_SPELL = re.compile(r'(?:can use|effect of|functions like)\s+(?:an?\s+)?'
+                              r'([a-z][a-z ’/]+?)(?: spell)?\s*\(([^)]*)\)')
+
+
+def _sla_entry(entry):
+    """One spell-like entry: the name with its save DC, and the per-entry
+    caster level and casting note the mephits print ('magic missile (caster
+    level 3rd)', 'chill metal (DC 14, caster level 6th)', 'scorching ray
+    (DC 14) as the spell cast by a 3rd-level sorcerer'). The nightwalker's
+    list closes on 'and unholy blight'; the conjunction drops."""
+    match = _SLA_ENTRY.match(entry)
+    row = dict(name=match.group(1).strip(), dc=int(match.group(2)) if match.group(2) else None)
+    if match.group(3):
+        row['casterLevel'] = int(match.group(3))
+    if match.group(4):
+        row['note'] = match.group(4)
+    return row
+
+
+def _sla_prose(text):
+    """The mephits' prose cadences: 'Once per hour an air mephit can …
+    duplicating the effect of a blur spell (caster level 3rd). Once per day
+    it can use gust of wind (DC 14, caster level 6th).' Each sentence run
+    types its spell with the DC and caster level from its parenthetical; a
+    run naming no spell (the salt mephit's moisture draw, the steam mephit's
+    boiling rainstorm) is an untyped use, kept with its cadence."""
+    lists, untyped = dict(hour=[], day=[], week=[]), []
+    for run in re.finditer(r'Once per (hour|day|week),?\s+(.*?)(?=Once per (?:hour|day|week)|\Z)',
+                           text, re.DOTALL):
+        cadence, body = run.groups()
+        spell = _SLA_PROSE_SPELL.search(body)
+        if spell is None:
+            dc = re.search(r'DC (\d+)', body)
+            level = re.search(r'caster level (\d+)(?:st|nd|rd|th)', body)
+            untyped.append(dict(cadence=f'1/{cadence}', count=1,
+                                text=f'Once per {cadence} {body.strip()}',
+                                dc=int(dc.group(1)) if dc else None,
+                                casterLevel=int(level.group(1)) if level else None))
+            continue
+        row = _sla_entry(f'{spell.group(1).strip()} ({spell.group(2)})')
+        if not re.fullmatch(r'(?:DC \d+)?(?:, )?(?:caster level \d+(?:st|nd|rd|th))?',
+                            spell.group(2)):
+            row = dict(name=spell.group(1).strip(), dc=None)
+        lists[cadence].append(dict(row, count=1))
+    return lists, untyped
+
+
 def _sla_body(text):
     """A spell-like-ability body typed out: 'At will—blink, levitate
     (DC 14); 1/day—charm monster (DC 16). Caster level …'. The cadence
     segments and the caster-level clause may come in either order (the
     aboleth states the caster level first, the barghest last)."""
-    at_will, per_day, per_week = [], [], []
+    at_will, per_day, per_week, per_hour = [], [], [], []
     caster_level, caster_level_text = None, None
     caster_match = re.search(r'Caster level (?:equals ([^.]+?)\.|(\d+)(?:st|nd|rd|th))', text)
     if caster_match:
@@ -555,9 +605,7 @@ def _sla_body(text):
             entry_level = next((level for clause, level in reversed(restated)
                                 if clause < position), None)
             for entry in _split_top_level(segment):
-                match = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
-                row = dict(name=match.group(1).strip(),
-                           dc=int(match.group(2)) if match.group(2) else None)
+                row = _sla_entry(entry)
                 gate = _AGE_GATE.search(row['name'])
                 if gate is not None and ('older' in gate.group(1)
                                          or gate.group(1).strip() == 'great wyrm'):
@@ -572,9 +620,17 @@ def _sla_body(text):
                 elif cadence.endswith('/week'):
                     # The inevitables' '1/week - geas/quest' list.
                     per_week.append(dict(row, count=int(cadence.split('/', 1)[0])))
+                elif cadence.endswith('/hour'):
+                    # The fire and ice mephits' '1/hour - …' lists.
+                    per_hour.append(dict(row, count=int(cadence.split('/', 1)[0])))
                 else:
                     per_day.append(dict(row, count=int(cadence.split('/', 1)[0])))
-    if not at_will and not per_day and not per_week:
+    untyped = []
+    if not at_will and not per_day and not per_week and not per_hour \
+            and re.search(r'Once per (?:hour|day|week),?\s+(?!.*following abilit)', text):
+        prose, untyped = _sla_prose(text)
+        per_hour, per_day, per_week = prose['hour'], prose['day'], prose['week']
+    if not at_will and not per_day and not per_week and not per_hour and not untyped:
         # The devourer's trapped-essence list prints as a once-per-round
         # pool: 'Once per round, a devourer can use one of the following
         # abilities: confusion (DC 17), …'. The entries are usable each
@@ -591,6 +647,10 @@ def _sla_body(text):
                 casterLevelText=caster_level_text, cadenceText=cadence_text)
     if per_week:
         body['perWeek'] = per_week
+    if per_hour:
+        body['perHour'] = per_hour
+    if untyped:
+        body['untypedUses'] = untyped
     return body
 
 
@@ -814,9 +874,17 @@ def _typed(record, values, anomalies, classification=None):
     if ac_match is None:
         ac_match = _AC.match(armor_class_text)
     derived_ac = None
-    if ac_match is None and alternate_match is None:
+    no_flat = _AC_NO_FLAT.match(armor_class_text) if ac_match is None else None
+    if ac_match is None and alternate_match is None and no_flat is None:
         derived_ac = _derived_armor_class(armor_class_text)
-    if derived_ac is not None:
+    if no_flat is not None:
+        # The minotaur is never caught flat-footed: 'flat-footed — (see
+        # text)'. The figure types None with the printed cell kept.
+        total, components, touch, flat_text = no_flat.groups()
+        record['armorClass'] = dict(total=int(total), components=components.strip(),
+                                    touchAc=int(touch), flatFootedAc=None,
+                                    flatFootedText=flat_text)
+    elif derived_ac is not None:
         # The leonal prints 'Armor Class: 27 (+3 Dex, +14 natural)' with no
         # touch or flat-footed figures; both follow from the components
         # (touch drops armor, shield, and natural; flat-footed drops Dex and
@@ -1389,11 +1457,13 @@ def _parse_race_bullet(text, state):
         # The lizardfolk's 'Natural Weapons: 2 claws (1d4) and bite (1d4).'
         listed = re.match(r'Natural Weapons: (.+?)\.?$', text).group(1)
         for part in re.split(r',\s*(?:and\s+)?|\s+and\s+', listed):
-            match = re.fullmatch(r'(?:(\d+) )?([a-z]+) \((\d+d\d+)\)', part.strip())
+            # The minotaur's 'Gore (1d8)' opens the list capitalized.
+            match = re.fullmatch(r'(?:(\d+) )?([A-Za-z]+) \((\d+d\d+)\)', part.strip())
             if match is None:
                 raise ValueError(f'Unparseable natural weapon: {part!r} in {text}')
             count, name, damage = match.groups()
-            name = {'claws': 'claw'}.get(name, name)
+            name = name.lower()
+            name = natural_weapons.ALIASES.get(name, name)
             state.natural_weapons.append(natural_weapons.weapon(name, damage,
                                                                 count=int(count or 1)))
             mechanics.append(dict(type='naturalWeapon', name=name, damage=damage,
@@ -1432,6 +1502,11 @@ def _race_option(race_id, body, creature, file_name, entry_tail):
         # A race with no racial Hit Dice (the 1st-level-warrior humanoids)
         # takes its creature type from the stat block.
         state.creature_type = creature['typeId']
+    if state.size_id is None:
+        # The mind flayer's bullets print no size line; the stat block's
+        # size stands in, flagged (the level-adjustment fallback's shape).
+        state.size_id = creature['sizeId']
+        review_flags.append('sizeFromStatBlock')
     if creature['sizeId'] != state.size_id:
         raise ValueError(f'{race_id}: race-option size {state.size_id} disagrees with the '
                          f'stat block size {creature["sizeId"]}')
@@ -1586,8 +1661,12 @@ def catalog(lines, file_name):
     # Combat header, so they type out of the section's description.
     described_sections = set()
     for family_id in list(families):
+        # The nightmare table's 'Nightmare, Cauchemar' column takes the
+        # CAUCHEMAR section the same way, by the name after its comma.
+        family_name = families[family_id]['name'].casefold()
         extended = [creature_id for creature_id in creatures
-                    if creature_id.startswith(family_id + '-')
+                    if (creature_id.startswith(family_id + '-')
+                        or creatures[creature_id]['name'].casefold().endswith(', ' + family_name))
                     and creatures[creature_id]['source']['file'] == file_name]
         if len(extended) != 1 or not families[family_id]['descriptionText']:
             continue
