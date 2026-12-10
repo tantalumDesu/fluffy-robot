@@ -2756,6 +2756,14 @@ def build(old):
     # resolves, and keeps its name verbatim where it does not (a creature's
     # unique ability is not a core spell).
     spell_ids = {slug(spell['name']): spell['id'] for spell in groups['magic']['spells']}
+    # The monster lists print named spells in the plain form ('black
+    # tentacles'); the catalog carries the inventor form ("Evard's Black
+    # Tentacles"). A secondary key drops a leading possessive.
+    plain_ids = {}
+    for spell in groups['magic']['spells']:
+        possessive = re.match(r"^\S+[’']s (.+)$", spell['name'])
+        if possessive:
+            plain_ids.setdefault(slug(possessive.group(1)), spell['id'])
 
     def spell_ref(name):
         base_name = re.sub(r'\s*\([^)]*\)$', '', name).strip()
@@ -2775,7 +2783,7 @@ def build(old):
         for candidate in candidates:
             if candidate in spell_ids:
                 return spell_ids[candidate]
-        return None
+        return plain_ids.get(slug(base_name))
 
     for record in monster_creatures.values():
         for ability in [*record.get('specialAbilities', ()),

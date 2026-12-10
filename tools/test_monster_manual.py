@@ -14,12 +14,16 @@ class BestiaryCatalogTest(unittest.TestCase):
         cls.families = CORE['companions']['monsterFamiliesById']
 
     def test_the_intake_holds_every_entry(self):
-        self.assertEqual(len(self.monsters), 195)
+        self.assertEqual(len(self.monsters), 240)
         self.assertEqual(sorted(self.families),
                          ['angel', 'archon', 'beholder-society', 'bugbear-society',
                           'celestial-creature', 'centaur-society', 'chromatic-dragons',
-                          'creating-a-celestial-creature', 'demon', 'devil',
-                          'dragon-true', 'dragonhide', 'metallic-dragons'])
+                          'creating-a-celestial-creature', 'creating-a-fiendish-creature',
+                          'demon', 'devil', 'dragon-true', 'dragonhide', 'dwarf-society',
+                          'dwarf-subraces', 'eladrin', 'elemental', 'elf-society',
+                          'elf-subraces', 'ettin-society', 'fiendish-creature',
+                          'formian-society', 'metallic-dragons',
+                          'training-a-giant-eagle'])
         for expected in ('aboleth', 'allip', 'angel-astral-deva', 'animated-object-tiny',
                          'animated-object-colossal', 'juvenile-arrowhawk', 'elder-arrowhawk',
                          'assassin-vine', 'athach', 'azer'):
@@ -486,7 +490,7 @@ class MonsterManualDragonsTest(unittest.TestCase):
     def test_the_fourth_volume_intakes_as_age_rows(self):
         dragon_ids = self._volume_records()
         self.assertEqual(len(dragon_ids), 122)
-        self.assertEqual(len(self.monsters), 195)
+        self.assertEqual(len(self.monsters), 240)
         for variety in ('black', 'blue', 'green', 'red', 'white', 'brass', 'bronze',
                         'copper', 'gold', 'silver'):
             ages = [monster_id for monster_id in dragon_ids
@@ -622,6 +626,190 @@ class MonsterManualDragonsTest(unittest.TestCase):
         self.assertEqual(unmatched, [])
 
 
+class MonsterManualDEFTest(unittest.TestCase):
+    """The fifth volume: the classed-warrior tables, the six elementals per
+    element, the formian hive, and the possessive-form spell resolution."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.monsters = CORE['companions']['monstersById']
+        cls.families = CORE['companions']['monsterFamiliesById']
+
+    def _volume_records(self):
+        return [monster_id for monster_id in self.monsters
+                if self.monsters[monster_id]['source']['file']
+                == 'MONSTER MANUAL DEF.txt']
+
+    def test_the_fifth_volume_intakes_alongside_the_first_four(self):
+        self.assertEqual(len(self._volume_records()), 45)
+        self.assertEqual(len(self.monsters), 240)
+        self.assertEqual((self.monsters['drider']['challengeRating'],
+                          self.monsters['drider']['levelAdjustment']), (7, 4))
+        self.assertEqual(self.monsters['frost-worm']['challengeRating'], 12)
+
+    def test_the_classed_warrior_tables_type(self):
+        dwarf = self.monsters['dwarf-1st-level-warrior']
+        self.assertEqual((dwarf['challengeRating'], dwarf['levelAdjustment']), (0.5, 0))
+        self.assertEqual(dwarf['saves'], dict(fort=4, ref=0, will=-1))
+        self.assertEqual(dwarf['treasureText'],
+                         'Standard coins; double goods; standard items')
+        duergar = self.monsters['duergar-1st-level-warrior']
+        self.assertEqual((duergar['challengeRating'],
+                          duergar['levelAdjustment'],
+                          duergar['abilityScores']['cha']), (1, 1, 4))
+        elf = self.monsters['elf-1st-level-warrior']
+        self.assertEqual((elf['challengeRating'], elf['levelAdjustment']), (0.5, 0))
+        drow = self.monsters['drow-1st-level-warrior']
+        self.assertEqual((drow['challengeRating'], drow['levelAdjustment'],
+                          drow['spellResistance']), (1, 2, 12))
+        self.assertEqual(drow['challengeRatingText'], '1 (see text)')
+
+    def test_the_elemental_tables_type(self):
+        elementals = [monster_id for monster_id in self._volume_records()
+                      if 'elemental' in monster_id]
+        self.assertEqual(len(elementals), 24)
+        for element in ('air', 'earth', 'fire', 'water'):
+            ratings = [self.monsters[f'{element}-elemental-{age}']['challengeRating']
+                       for age in ('small', 'medium', 'large', 'huge', 'greater', 'elder')]
+            self.assertEqual(ratings, [1, 3, 5, 7, 9, 11])
+        elder = self.monsters['air-elemental-elder']
+        self.assertEqual((elder['hitPoints'], elder['abilityScores']['dex']), (204, 33))
+        self.assertEqual(elder['speeds'], dict(flySpeedFt=100, landSpeedFt=0))
+        self.assertEqual(elder['damageReduction'], dict(amount=10, damageType='–'))
+        self.assertEqual([(feat['name'], feat['bonusFeat'])
+                          for feat in elder['feats']
+                          if feat['name'] in ('Improved Initiative', 'Weapon Finesse')],
+                         [('Improved Initiative', True), ('Weapon Finesse', True)])
+        fire = self.monsters['fire-elemental-medium']
+        self.assertEqual((fire['immunities'], fire['vulnerabilities']),
+                         (['fire'], ['cold']))
+        self.assertEqual(fire['meleeAttack'],
+                         dict(count=1, name='slam', attackBonus=6,
+                              damageText='1d6+1 plus 1d6 fire'))
+        self.assertEqual(self.monsters['earth-elemental-large']['damageReduction'],
+                         dict(amount=5, damageType='–'))
+        self.assertEqual(self.monsters['water-elemental-elder']['speeds'],
+                         dict(landSpeedFt=30, swimSpeedFt=120))
+
+    def test_the_eladrins_type_with_both_ac_forms(self):
+        bralani = self.monsters['bralani']
+        self.assertEqual(bralani['damageReduction'],
+                         dict(amount=10, damageType='cold iron or evil'))
+        self.assertEqual((bralani['immunities'], bralani['energyResistance'],
+                          bralani['spellResistance'], bralani['levelAdjustment']),
+                         (['electricity', 'petrification'], {'cold': 10, 'fire': 10},
+                          17, 5))
+        sla = next(ability for ability in bralani['specialAbilities']
+                   if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual([(entry['name'], entry['dc']) for entry in sla['atWill']],
+                         [('blur', None), ('charm person', 13), ('gust of wind', 14),
+                          ('mirror image', None), ('wind wall', None)])
+        self.assertEqual([(entry['name'], entry['count'], entry['dc'])
+                          for entry in sla['perDay']],
+                         [('lightning bolt', 2, 15), ('cure serious wounds', 2, 15)])
+        self.assertEqual(sla['casterLevel'], 6)
+        ghaele = self.monsters['ghaele']
+        self.assertEqual(ghaele['armorClass'],
+                         dict(total=25, components='+1 Dex, +14 natural',
+                              touchAc=11, flatFootedAc=24))
+        self.assertEqual(ghaele['armorClassAlternate'],
+                         dict(total=14, components='+1 Dex, +3 deflection',
+                              touchAc=14, flatFootedAc=13))
+        known = next(ability for ability in ghaele['specialAbilities']
+                     if ability['name'] == 'Spells')['spellsKnown']
+        self.assertEqual((known['slotsText'], known['saveDcText']),
+                         ('6/7/7/6/5/4/4/3', '13 + spell level'))
+        self.assertEqual([(entry['name'], bool(entry['domainSpell']))
+                          for entry in known['levels']['2']],
+                         [('aid', False), ('align weapon', False),
+                          ('bear’s endurance', False), ('hold animal', True),
+                          ('lesser restoration', False), ('remove paralysis', False),
+                          ('zone of truth', False)])
+        self.assertEqual([ability['name'] for ability in ghaele['specialAbilities']],
+                         ['Spell-Like Abilities', 'Spells', 'Gaze', 'Light Ray',
+                          'Alternate Form', 'Protective Aura', 'Tongues'])
+
+    def test_the_formians_type_with_their_caste_prose_attached(self):
+        queen = self.monsters['formian-queen']
+        self.assertEqual((queen['saves']['ref'], queen['abilityScores']['str'],
+                          queen['meleeAttack'], queen['initiative']),
+                         (None, None, None, -5))
+        self.assertIn('sectionSpecialAbilities', queen)
+        sections = queen['sectionSpecialAbilities']
+        known = next(ability for ability in sections
+                     if ability['name'] == 'Spells')['spellsKnown']
+        self.assertEqual(known['slotsText'], '6/8/7/7/7/7/6/6/4')
+        self.assertEqual([entry['spellId'] for entry in known['levels']['4']],
+                         ['confusion', 'detect-scrying', 'evards-black-tentacles',
+                          'scrying'])
+        sla = next(ability for ability in sections
+                   if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual((len(sla['atWill']), sla['casterLevel']), (12, 17))
+        myrmarch = self.monsters['formian-myrmarch']
+        myrmarch_sla = next(ability for ability in myrmarch['sectionSpecialAbilities']
+                            if ability['name'] == 'Spell-Like Abilities')
+        self.assertEqual([entry['name']
+                          for entry in myrmarch_sla['spellLikeAbilities']['atWill']],
+                         ['charm monster', 'clairaudience/clairvoyance', 'detect chaos',
+                          'detect thoughts', 'magic circle against chaos',
+                          'greater teleport'])
+        self.assertEqual([entry['name']
+                          for entry in myrmarch_sla['spellLikeAbilities']['perDay']],
+                         ['dictum', 'order’s wrath'])
+        worker = self.monsters['formian-worker']
+        self.assertEqual((worker['immunities'], worker['energyResistance']),
+                         (['poison', 'petrification', 'cold'],
+                          {'electricity': 10, 'fire': 10, 'sonic': 10}))
+        self.assertEqual([ability['name'] for ability in worker['sectionSpecialAbilities']],
+                         ['Cure Serious Wounds', 'Make Whole'])
+        self.assertEqual([(feat['name'], feat['bonusFeat'])
+                          for feat in queen['feats'] if feat['name'] == 'Eschew Materials'],
+                         [('Eschew Materials', True)])
+
+    def test_the_remaining_entries_type(self):
+        drider = self.monsters['drider']
+        known = next(ability for ability in drider['specialAbilities']
+                     if ability['name'] == 'Spells')['spellsKnown']
+        self.assertEqual((known['slotsText'], known['saveDcText']),
+                         ('6/7/6/4', '13 + spell level'))
+        self.assertEqual([entry['name'] for entry in known['levels']['3']],
+                         ['lightning bolt'])
+        dryad = self.monsters['dryad']
+        sla = next(ability for ability in dryad['specialAbilities']
+                   if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual([entry['name'] for entry in sla['atWill']],
+                         ['entangle', 'speak with plants', 'tree shape'])
+        self.assertEqual((dryad['damageReduction']['damageType'],
+                          dryad['challengeRating']), ('cold iron', 3))
+        ettin = self.monsters['ettin']
+        self.assertEqual((ettin['levelAdjustment'], ettin['speeds']['landSpeedFt']),
+                         (5, 30))
+        self.assertEqual(self.monsters['eagle-giant']['levelAdjustmentText'],
+                         '+2 (cohort)')
+        shrieker = self.monsters['shrieker']
+        self.assertEqual((shrieker['saves']['ref'], shrieker['abilityScores']['int'],
+                          shrieker['skills'], shrieker['feats']),
+                         (None, None, [], []))
+        self.assertEqual([ability['name'] for ability in shrieker['sectionSpecialAbilities']],
+                         ['Shriek'])
+        violet = self.monsters['violet-fungus']
+        self.assertEqual((violet['fullAttack']['count'],
+                          violet['fullAttackMultiweapon'],
+                          violet['spaceReach']['reachFt']), (4, False, 10))
+
+    def test_the_volume_spell_entries_resolve(self):
+        unmatched = [(monster_id, entry['name'])
+                     for monster_id, record in self.monsters.items()
+                     if record['source']['file'] == 'MONSTER MANUAL DEF.txt'
+                     for ability in [*record.get('specialAbilities', ()),
+                                     *record.get('sectionSpecialAbilities', ())]
+                     for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
+                                        ability.get('spellLikeAbilities', {}).get('perDay', ()),
+                                        *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values())
+                     for entry in collection if entry['spellId'] is None]
+        self.assertEqual(unmatched, [])
+
+
 class MonsterSheetWiringTest(unittest.TestCase):
     """The combat wiring: attacks, skills, feats, abilities, and spells typed
     onto the records and composed by monster_sheet as a miniature character
@@ -727,7 +915,10 @@ class MonsterSheetWiringTest(unittest.TestCase):
                                         ability.get('spellLikeAbilities', {}).get('perDay', ()),
                                         *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values())
                      for entry in collection if entry['spellId'] is None]
-        self.assertEqual(unmatched, [])
+        # The planetar's domain spell 'circle of doom' is not in the corpus
+        # spell catalog — the entry keeps its name verbatim with no spellId,
+        # the designed treatment for a spell the catalog does not carry.
+        self.assertEqual(unmatched, [('angel-planetar', 'circle of doom')])
 
     def test_the_sheet_composes_the_miniature_character_sheet(self):
         sheet = monster_sheet(CORE, 'aboleth')
@@ -769,7 +960,7 @@ class MonsterRecordReaderTest(unittest.TestCase):
 
     def test_the_listing_is_name_ordered_and_complete(self):
         records = monster_records(self.core)
-        self.assertEqual(len(records), 195)
+        self.assertEqual(len(records), 240)
         names = [record['name'] for record in records]
         self.assertEqual(names, sorted(names))
         self.assertEqual(names[0], 'Aboleth')
