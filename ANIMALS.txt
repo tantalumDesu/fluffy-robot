@@ -709,7 +709,7 @@ Organization:	Solitary or pair
 Challenge Rating:	9
 Treasure:	None
 Alignment:	Always neutral
-Advancement:	19–32 HD (Gargantuan); 33–54 (Colossal)
+Advancement:	19–32 HD (Gargantuan); 33–54 HD (Colossal)
 Level Adjustment:	—
 
 A roc’s plumage is either dark brown or golden from head to tail. These enormous creatures are 30 feet long from the beak to the base of the tail, with wingspans as wide as 80 feet. A roc weighs about 8,000 pounds.

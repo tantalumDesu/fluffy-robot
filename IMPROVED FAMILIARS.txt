@@ -887,7 +887,7 @@ Speed
 Armor Class
     16, touch 10, flat-footed 16
 Base Attack / Grapple
-    +3/-2
+    +3/+2
 Attack
     Claw +7 melee (1d3+3)
 Full Attack
@@ -977,7 +977,7 @@ Speed
 Armor Class
     16, touch 12, flat-footed 15
 Base Attack / Grapple
-    +3/-2
+    +3/-1
 Attack
     Claw +4 melee (1d3 and 1d4 fire)
 Full Attack
@@ -1065,7 +1065,7 @@ Speed
 Armor Class
     18, touch 14, flat-footed 15
 Base Attack / Grapple
-    +3/-2
+    +3/-1
 Attack
     Claw +4 melee (1d3 plus 1d4 cold)
 Full Attack
@@ -1243,7 +1243,7 @@ Speed
 Armor Class
     16, touch 11, flat-footed 16
 Base Attack / Grapple
-    +3/-1
+    +3/+1
 Attack
     Claw +6 melee (1d3+2)
 Full Attack
@@ -1423,7 +1423,7 @@ Speed
 Armor Class
     16, touch 12, flat-footed 15
 Base Attack / Grapple
-    +3/+2
+    +3/-1
 Attack
     Claw +4 melee (1d3 plus 1d4 fire)
 Full Attack
@@ -1903,11 +1903,11 @@ Initiative
 Speed
     Land 20 ft
 Armor Class
-    20, touch 15, flat-footed 17
+    18, touch 15, flat-footed 15
 Base Attack / Grapple
-    +3/-5
+    +3/-6
 Attack
-    Sting +8 melee (1d4 plus poison)
+    Claw +8 melee (1d3-1 plus poison)
 Full Attack
     2 claws +8 melee (1d3-1 plus poison) and bite +3 melee (1d4-1)
 STR
@@ -1921,7 +1921,7 @@ INT
 WIS
     12
 CHA
-    14
+    10
 Fort / Ref / Will
     +3 / +6 / +4
 Caster Level

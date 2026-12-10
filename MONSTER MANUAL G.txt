@@ -86,9 +86,9 @@ Air Mastery (Ex): Airborne creatures take a –1 penalty on attack and damage ro
 
 Spell-Like Abilities: Caster level 20th. The save DCs are Charisma-based.
 
-At will - invisibility (self only);
+At will—invisibility (self only);
 
-1/day - create food and water, create wine (as create water, but wine instead), major creation (created vegetable matter is permanent), persistent image (DC 17), wind walk.
+1/day—create food and water, create wine (as create water, but wine instead), major creation (created vegetable matter is permanent), persistent image (DC 17), wind walk.
 
 Once per day, a djinni can assume gaseous form (as the spell) for up to 1 hour.
 
@@ -139,11 +139,11 @@ Heat (Ex): An efreeti’s red-hot body deals 1d6 points of extra fire damage whe
 
 Spell-Like Abilities: Caster level 12th. The save DCs are Charisma-based.
 
-At will - detect magic, produce flame, pyrotechnics (DC 14), scorching ray (1 ray only);
+At will—detect magic, produce flame, pyrotechnics (DC 14), scorching ray (1 ray only);
 
-3/day - invisibility, wall of fire (DC 16);
+3/day—invisibility, wall of fire (DC 16);
 
-1/day - grant up to three wishes (to nongenies only), gaseous form, permanent image (DC 18).
+1/day—grant up to three wishes (to nongenies only), gaseous form, permanent image (DC 18).
 
 JANNI
 Medium Outsider (Native) Hit Dice: 6d8+6 (33 hp) Initiative: +6 Speed: 20 ft. (4 squares), fly 15 ft. (perfect) in chainmail; base land speed 30 ft., base fly speed 20 ft. (perfect) Armor Class: 18 (+2 Dex, +1 natural, +5 chainmail), touch 12, flat-footed 16 Base Attack/Grapple: +6/+9 Attack: Scimitar +9 melee (1d6+4/18–20) or longbow +8 ranged (1d8/x3) Full Attack: Scimitar +9/+4 melee (1d6+4/18–20) or longbow +8/+3 ranged (1d8/x3) Space/Reach: 5 ft./5 ft. Special Attacks: Change size, spell-like abilities Special Qualities: Darkvision 60 ft., elemental endurance, plane shift, resistance to fire 10, telepathy 100 ft. Saves: Fort +6, Ref +7, Will +7 Abilities: Str 16, Dex 15, Con 12, Int 14, Wis 15, Cha 13 Skills: Appraise +11, Concentration +10, Craft (any two) +11, Diplomacy +3, Escape Artist +6, Listen +11, Move Silently +6, Ride +11, Sense Motive +11, Spot +11, Use Rope +2 (+4 with bindings) Feats: Combat Reflexes, Dodge, Improved Initiative B, Mobility Environment: Warm deserts Organization: Solitary, company (2–4), or band (6–15) Challenge Rating: 4 Treasure: Standard Alignment: Usually neutral Advancement: 7–9 HD (Medium); 10–18 HD (Large) Level Adjustment: +5
@@ -154,7 +154,7 @@ The jann (singular janni) are the weakest of the genies. Jann are formed out of 
 
 Jann society is very open, treating males and females as equals. Each tribe is ruled by a sheik and one or two viziers. Exceptionally powerful sheiks are given the title of amir, and in times of need they gather and command large forces of jann (and sometimes allied humans).
 
-Many jann bands are nomadic, traveling with herds of camels, goats, or sheep from oasis to oasis. These itinerant jann are often mistaken for humans - until they are attacked. The territory of a jann tribe can extend for hundreds of miles.
+Many jann bands are nomadic, traveling with herds of camels, goats, or sheep from oasis to oasis. These itinerant jann are often mistaken for humans—until they are attacked. The territory of a jann tribe can extend for hundreds of miles.
 
 Jann speak Common, one elemental language (Aquan, Auran, Ignan, or Terran) and one alignment language (Abyssal, Celestial, or Infernal).
 Combat
@@ -165,7 +165,7 @@ Change Size (Sp): Twice per day, a janni can magically change a creature’s siz
 
 Spell-Like Abilities: Caster level 12th. The save DCs are Charisma-based.
 
-3/day - invisibility (self only), speak with animals.
+3/day—invisibility (self only), speak with animals.
 
 Once per day a janni can create food and water (caster level 7th) and can use ethereal jaunt (caster level 12th) for 1 hour.
 
@@ -206,9 +206,9 @@ Ghosts are the spectral remnants of intelligent beings who, for one reason or an
 
 Some ghosts go about their business with little or no interest in the living. Others, however, are malevolent spirits who loathe all life and seek to destroy it whenever possible. Although ghosts can often be driven off or destroyed, they return again and again until they deal with the reason for their existence.
 
-A ghost greatly resembles its corporeal form in life, but in some cases the spiritual form is somewhat altered. Some ghosts look angelic and sweet, while others are twisted and horrible things, showing clearly the agony of the undead. There is often - but not always - a correlation between a ghost’s appearance and its alignment. Assumptions are dangerous.
+A ghost greatly resembles its corporeal form in life, but in some cases the spiritual form is somewhat altered. Some ghosts look angelic and sweet, while others are twisted and horrible things, showing clearly the agony of the undead. There is often—but not always—a correlation between a ghost’s appearance and its alignment. Assumptions are dangerous.
 
-A ghost’s behavior usually matches its life. The spirit of a miserly person, for example, might continue to hoard wealth even though it has no use for such treasures. Similarly, a ghost is generally tied to the place where it died. If the aforementioned miser had died in a robbery, the ghost might remain in the counting house, tormenting the new owner and all who do business there. This is not a hard and fast rule, though - many ghosts wander freely.
+A ghost’s behavior usually matches its life. The spirit of a miserly person, for example, might continue to hoard wealth even though it has no use for such treasures. Similarly, a ghost is generally tied to the place where it died. If the aforementioned miser had died in a robbery, the ghost might remain in the counting house, tormenting the new owner and all who do business there. This is not a hard and fast rule, though—many ghosts wander freely.
 SAMPLE GHOST
 Ghost, Human 5th-Level Fighter
 Medium Undead (Augmented Humanoid, Incorporeal) Hit Dice: 5d12 (32 hp) Initiative: +5 Speed: Fly 30 ft. (perfect) (6 squares) Armor Class: 12 (+1 Dex, +1 deflection), touch 12, flat-footed 11, or 21 (+1 Dex, +8 full plate, +2 heavy shield), touch 11, flat-footed 20 Base Attack/Grapple: +5/+8 Attack: Incorporeal touch +6 melee or +8 against ethereal foes (1d6 or 1d6+3 against ethereal foes); or masterwork bastard sword +10 melee (1d10+3/19–20); or masterwork shortbow +7 ranged (1d6/×3) Full Attack: Incorporeal touch +6 melee or +8 against ethereal foes (1d6 or 1d6+3 against ethereal foes); or masterwork bastard sword +10 melee (1d10+3/19–20); or masterwork shortbow +7 ranged (1d6/×3) Space/Reach: 5 ft./5 ft. Special Attacks: Corrupting touch, malevolence, manifestation Special Qualities: Darkvision 60 ft., incorporeal traits, rejuvenation, +4 turn resistance, undead traits Saves: Fort +4, Ref +2, Will +2 Abilities: Str —, Dex 13, Con —, Int 10, Wis 12, Cha 12 Skills: Climb +1, Hide –1, Listen +11, Ride +9, Search +8, Spot +11 Feats: Blind-Fight, Cleave, Exotic Weapon Proficiency (bastard sword), Improved Initiative, Power Attack, Weapon Focus (bastard sword) Environment: Temperate plains Organization: Solitary Challenge Rating: 7 Treasure: None Alignment: Neutral Advancement: By character class Level Adjustment: +5
@@ -323,7 +323,7 @@ COMBAT
 
 Ghouls try to attack with surprise whenever possible. They strike from behind tombstones and burst from shallow graves.
 
-Ghoul Fever (Su): Disease - bite, Fortitude DC 12, incubation period 1 day, damage 1d3 Con and 1d3 Dex. The save DC is Charisma-based.
+Ghoul Fever (Su): Disease—bite, Fortitude DC 12, incubation period 1 day, damage 1d3 Con and 1d3 Dex. The save DC is Charisma-based.
 
 An afflicted humanoid who dies of ghoul fever rises as a ghoul at the next midnight. A humanoid who becomes a ghoul in this way retains none of the abilities it possessed in life. It is not under the control of any other ghouls, but it hungers for the flesh of the living and behaves like a normal ghoul in all respects. A humanoid of 4 Hit Dice or more rises as a ghast, not a ghoul.
 
@@ -336,7 +336,7 @@ GHAST
 Although these creatures look just like their lesser kin, they are far more deadly and cunning.
 Combat
 
-Ghoul Fever (Su): Disease - bite, Fortitude DC 15, incubation period 1 day, damage 1d3 Con and 1d3 Dex. The save DC is Charisma-based.
+Ghoul Fever (Su): Disease—bite, Fortitude DC 15, incubation period 1 day, damage 1d3 Con and 1d3 Dex. The save DC is Charisma-based.
 
 Paralysis (Ex): Those hit by a ghast’s bite or claw attack must succeed on a DC 15 Fortitude save or be paralyzed for 1d4+1 rounds. Even elves can be affected by this paralysis. The save DC is Charisma-based.
 
@@ -418,9 +418,9 @@ Oversized Weapon (Ex): A cloud giant wields a great, two-handed morningstar (big
 
 Spell-Like Abilities: Caster level 15th.
 
-3/day - levitate (self plus 2,000 pounds), obscuring mist;
+3/day—levitate (self plus 2,000 pounds), obscuring mist;
 
-1/day - fog cloud.
+1/day—fog cloud.
 CLOUD GIANT SOCIETY
 
 The majority of cloud giants dwell on cloud-shrouded mountain peaks, making their lairs in crude castles. They live in small groups but know the location of 1d8 other groups and come together with some of these other tribes for celebrations, battles, or trade.
@@ -528,9 +528,9 @@ Smite Good (Su): Twice per day, this jarl may attempt to smite good with one nor
 
 Typical Blackguard Spells Prepared (3/1; save DC 11 + spell level):
 
-1st - cause fear, doom, magic weapon;
+1st—cause fear, doom, magic weapon;
 
-2nd - bull’s strength.
+2nd—bull’s strength.
 
 Possessions: +2 frost greataxe, +2 full plate armor, cloak of charisma +2, ring of minor energy resistance (fire), 2 doses of bloodroot poison. (Benefits of these items are included in the statistics block.)
 HILL GIANT
@@ -674,10 +674,10 @@ Storm giants use weapons and spell-like abilities instead of throwing rocks. The
 
 Spell-Like Abilities: Caster level 20th.
 
-2/day - control weather, levitate.
+2/day—control weather, levitate.
 
 Caster level 15th. The save DCs are Charisma-based.
-1/day - call lightning (DC 15), chain lightning (DC 18).
+1/day—call lightning (DC 15), chain lightning (DC 18).
 
 Freedom of Movement (Su): Storm giants have a continuous freedom of movement ability as the spell (caster level 20th). The effect can be dispelled, but the storm giant can create it again on its next turn as a free action.
 
@@ -987,16 +987,16 @@ Gnome Traits (Ex): Gnomes possess the following racial traits.
 
     Automatic Languages: Common, Gnome. Bonus Languages: Draconic, Dwarven, Elven, Giant, Goblin, Orc.
     Spell-Like Abilities: Caster level 1st; save DC 10 + gnome’s Cha modifier + spell level.
-    1/day - speak with animals (burrowing mammal only, duration 1 minute).
+    1/day—speak with animals (burrowing mammal only, duration 1 minute).
     A gnome with a Charisma score of at least 10 also has the following spell-like abilities:
-    1/day - dancing lights, ghost sound, prestidigitation.
+    1/day—dancing lights, ghost sound, prestidigitation.
 
     Favored Class: Bard.
 
 The gnome warrior presented here had the following ability scores before racial adjustments: Str 13, Dex 11, Con 12, Int 10, Wis 9, Cha 8.
 GNOME SOCIETY
 
-Gnomes get along well with dwarves, who share their love of precious things, their curiosity about mechanical devices, and their hatred of goblins and giants. They enjoy the company of halflings, especially those who are easygoing enough to put up with pranks and jests. Most gnomes are a little suspicious of the taller races - humans, elves, half-elves, and half-orcs - but they are rarely hostile or malicious.
+Gnomes get along well with dwarves, who share their love of precious things, their curiosity about mechanical devices, and their hatred of goblins and giants. They enjoy the company of halflings, especially those who are easygoing enough to put up with pranks and jests. Most gnomes are a little suspicious of the taller races—humans, elves, half-elves, and half-orcs—but they are rarely hostile or malicious.
 
 Gnomes make their homes in hilly, wooded lands. They live underground but get more fresh air than dwarves, enjoying the natural, living world on the surface whenever they can. Their homes are well hidden, both by clever construction and illusions. Those who come to visit and are welcome are ushered into the bright, warm burrows. Those who are not welcome never find the burrows in the first place.
 
@@ -1036,7 +1036,7 @@ Svirfneblin Traits (Ex): These traits are in addition to the rock gnome traits, 
 
     Automatic Languages: Undercommon, Gnome, Common. Bonus Languages: Dwarven, Elven, Giant, Goblin, Orc, Terran. This trait replaces the rock gnome’s automatic and bonus languages.
 
-    Spell-Like Abilities: 1/day - blindness/deafness (typical save DC 13), blur, disguise self. Caster level equals the svirfneblin’s class levels. The save DC is Charisma-based and include a +4 racial modifier. This trait replaces the rock gnome’s spell-like abilities.
+    Spell-Like Abilities: 1/day—blindness/deafness (typical save DC 13), blur, disguise self. Caster level equals the svirfneblin’s class levels. The save DC is Charisma-based and include a +4 racial modifier. This trait replaces the rock gnome’s spell-like abilities.
 
     Nondetection (Su): A svirfneblin has a continuous nondetection ability as the spell (caster level equal to class levels).
 
@@ -1197,7 +1197,7 @@ A magical attack that deals cold or fire damage slows a flesh golem (as the slow
 A magical attack that deals electricity damage breaks any slow effect on the golem and heals 1 point of damage for every 3 points of damage the attack would otherwise deal. If the amount of healing would cause the golem to exceed its full normal hit points, it gains any excess as temporary hit points. For example, a flesh golem hit by a lightning bolt heals 3 points of damage if the attack would have dealt 11 points of damage. A flesh golem gets no saving throw against attacks that deal electricity damage.
 Construction
 
-The pieces of a flesh golem must come from normal human corpses that have not decayed significantly. Assembly requires a minimum of six different bodies - one for each limb, the torso (including head), and the brain. In some cases, more bodies may be necessary. Special unguents and bindings worth 500 gp are also required. Note that creating a flesh golem requires casting a spell with the evil descriptor.
+The pieces of a flesh golem must come from normal human corpses that have not decayed significantly. Assembly requires a minimum of six different bodies—one for each limb, the torso (including head), and the brain. In some cases, more bodies may be necessary. Special unguents and bindings worth 500 gp are also required. Note that creating a flesh golem requires casting a spell with the evil descriptor.
 
 Assembling the body requires a DC 13 Craft (leatherworking) check or a DC 13 Heal check.
 
@@ -1375,7 +1375,7 @@ Medium Monstrous Humanoid Hit Dice: 2d8+2 (11 hp) Initiative: +1 Speed: 30 ft. (
 
     This muscular humanoid is about as tall as a human. It has thick, gray, scaly skin and blank, eyeless eye sockets.
 
-Grimlocks are natives of the deep places beneath the earth but come to the surface to raid for slaves and pillage. While there, they lurk in mountainous terrain, which hides them well. They prefer raw, fresh meat - preferably human.
+Grimlocks are natives of the deep places beneath the earth but come to the surface to raid for slaves and pillage. While there, they lurk in mountainous terrain, which hides them well. They prefer raw, fresh meat—preferably human.
 
 Extremely xenophobic, grimlocks are normally encountered in small patrols or packs on the surface. Underground, they may form larger communities that are led by powerful grimlocks or by some more intelligent creature, such as a medusa or a mind flayer.
 
@@ -1454,9 +1454,9 @@ An avoral’s natural weapons, as well as any weapons it wields, are treated as 
 
 Spell-Like Abilities: Caster level 8th. The save DCs are Charisma-based.
 
-At will - aid, blur (self only), command (DC 14), detect magic, dimension door, dispel magic, gust of wind (DC 15), hold person (DC 16), light, magic circle against evil (self only), magic missile, see invisibility;
+At will—aid, blur (self only), command (DC 14), detect magic, dimension door, dispel magic, gust of wind (DC 15), hold person (DC 16), light, magic circle against evil (self only), magic missile, see invisibility;
 
-3/day - lightning bolt (DC 16).
+3/day—lightning bolt (DC 16).
 
 Fear Aura (Su): Once per day an avoral can create an aura of fear in a 20-foot radius. It is otherwise identical with fear from an 8th-level caster (save DC 17). The save DC is Charisma-based.
 
@@ -1468,7 +1468,7 @@ True Seeing (Su): This ability is identical with true seeing (caster level 14th)
 
 Skills: An avoral’s sharp eyes give it a +8 racial bonus on Spot checks.
 LEONAL
-Medium Outsider (Extraplanar, Good) Hit Dice: 12d8+60 (114 hp) Initiative: +3 Speed: 60 ft. (12 squares) Armor Class: 27 (+3 Dex, +14 natural) Base Attack/Grapple: +12/+20 Attack: Claw +20 melee (1d6+8) Full Attack: 2 claws +20 melee (1d6+8) and bite +15 melee (1d8+4) Space/Reach: 5 ft./5 ft. Special Attacks: Roar, pounce, improved grab, rake 1d6+8, spell-like abilities Special Qualities: Damage reduction 10/evil and silver, darkvision 60 ft., immunity to electricity and petrification, lay on hands, low-light vision, protective aura, resistance to cold 10 and sonic 10, speak with animals, spell resistance 28 Saves: Fort +13 (+17 against poison), Ref +11, Will +10 Abilities: Str 27, Dex 17, Con 20, Int 14, Wis 14, Cha 15 Skills: Balance +22, Concentration +12, Diplomacy +4, Hide +22, Intimidate +10, Jump +35, Knowledge (any) +17, Listen +17, Move Silently +22, Sense Motive +17, Spot +17, Survival +17 Feats: Ability Focus (roar), Dodge, Mobility, Spring Attack, Track Environment: Blessed Fields of Elysium Organization: Solitary or pride (4–9) Challenge Rating: 12 Treasure: No coins; double goods; standard items Alignment: Always neutral good Advancement: 13–18 HD (Medium); 19–36 HD (Large) Level Adjustment: —
+Medium Outsider (Extraplanar, Good) Hit Dice: 12d8+60 (114 hp) Initiative: +3 Speed: 60 ft. (12 squares) Armor Class: 27 (+3 Dex, +14 natural), touch 13, flat-footed 24 Base Attack/Grapple: +12/+20 Attack: Claw +20 melee (1d6+8) Full Attack: 2 claws +20 melee (1d6+8) and bite +15 melee (1d8+4) Space/Reach: 5 ft./5 ft. Special Attacks: Roar, pounce, improved grab, rake 1d6+8, spell-like abilities Special Qualities: Damage reduction 10/evil and silver, darkvision 60 ft., immunity to electricity and petrification, lay on hands, low-light vision, protective aura, resistance to cold 10 and sonic 10, speak with animals, spell resistance 28 Saves: Fort +13 (+17 against poison), Ref +11, Will +10 Abilities: Str 27, Dex 17, Con 20, Int 14, Wis 14, Cha 15 Skills: Balance +22, Concentration +12, Diplomacy +4, Hide +22, Intimidate +10, Jump +35, Knowledge (any) +17, Listen +17, Move Silently +22, Sense Motive +17, Spot +17, Survival +17 Feats: Ability Focus (roar), Dodge, Mobility, Spring Attack, Track Environment: Blessed Fields of Elysium Organization: Solitary or pride (4–9) Challenge Rating: 12 Treasure: No coins; double goods; standard items Alignment: Always neutral good Advancement: 13–18 HD (Medium); 19–36 HD (Large) Level Adjustment: —
 
     This creature looks like a powerful humanoid about 6 feet tall, covered in short, golden fur. Its head is leonine in appearance, with a short muzzle and a lush, dark gold mane. Its arms end in powerful claws, and its mouth holds rows of long, sharp teeth.
 
@@ -1489,11 +1489,11 @@ Rake (Ex): Attack bonus +20 melee, damage 1d6+8.
 
 Spell-Like Abilities: Caster level 10th. The save DCs are Charisma-based.
 
-At will - detect thoughts, fireball (DC 15), hold monster (DC 17), wall of force;
+At will—detect thoughts, fireball (DC 15), hold monster (DC 17), wall of force;
 
-3/day - cure critical wounds (DC 16), neutralize poison, remove disease;
+3/day—cure critical wounds (DC 16), neutralize poison, remove disease;
 
-1/day - heal (DC 18).
+1/day—heal (DC 18).
 
 Lay on Hands (Su): As the paladin class feature, except that each day, a leonal can heal an amount of damage equal to its full normal hit points.
 

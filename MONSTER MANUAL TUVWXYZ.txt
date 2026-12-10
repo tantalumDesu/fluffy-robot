@@ -115,23 +115,23 @@ Oversized Weapon (Ex): A titan wields a great, two-handed warhammer (big enough 
 
 Spell-Like Abilities: Caster level 20th. The save DCs are Charisma-based.
 
-At will - chain lightning (DC 23), charm monster (DC 21), cure critical wounds (DC 21), fire storm (DC 24), greater dispel magic, hold monster (DC 22), invisibility, invisibility purge, levitate, persistent image (DC 22);
+At will—chain lightning (DC 23), charm monster (DC 21), cure critical wounds (DC 21), fire storm (DC 24), greater dispel magic, hold monster (DC 22), invisibility, invisibility purge, levitate, persistent image (DC 22);
 
-3/day - etherealness, word of chaos (DC 22), summon nature’s ally IX;
+3/day—etherealness, word of chaos (DC 22), summon nature’s ally IX;
 
-1/day - gate, maze, meteor swarm (DC 26).
+1/day—gate, maze, meteor swarm (DC 26).
 
 In addition, titans of good or neutral alignment can use the following additional spell-like abilities. Caster level 20th. The save DCs are Charisma-based:
 
-At will - daylight, holy smite (DC 21), remove curse (DC 21);
+At will—daylight, holy smite (DC 21), remove curse (DC 21);
 
-1/day - greater restoration.
+1/day—greater restoration.
 
 Titans of evil alignment can use the following additional spell-like abilities. Caster level 20th. The save DCs are Charisma-based:
 
-At will - bestow curse (DC 21), deeper darkness, unholy blight (DC 21);
+At will—bestow curse (DC 21), deeper darkness, unholy blight (DC 21);
 
-1/day - crushing hand (DC 26).
+1/day—crushing hand (DC 26).
 TACTICS ROUND-BY-ROUND
 
 Titans enjoy combat and usually close with their foes. If that proves ineffective, they swiftly back off and pelt the foe with spell-like abilities and magical effects. Because of a titan’s Quicken Spell-Like Ability feat, it can use chain lightning as a free action, and frequently attacks in melee while lashing out with this ability at the same time.
@@ -241,7 +241,7 @@ The reclusive tritons prefer to avoid combat, but they fiercely defend their hom
 
 Spell-Like Abilities: Caster level 7th. Tritons often choose water elementals for their companions.
 
-1/day - summon nature’s ally IV.
+1/day—summon nature’s ally IV.
 
 Skills: A triton has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 TROGLODYTE

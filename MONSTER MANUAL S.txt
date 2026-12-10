@@ -48,7 +48,7 @@ About one in two hundred sahuagin has four arms. Such creatures can make four cl
 If a community of aquatic elves is located within 100 miles of a sahuagin community, about one in one hundred sahuagin looks just like an aquatic elf. These creatures, called malenti, have a swim speed of 40 feet, can remain out of water for 1 hour per point of Constitution, and have freshwater sensitivity and light sensitivity (dazzled in bright light). Malenti have no natural attacks. They are otherwise identical with sahuagin.
 SAHUAGIN SOCIETY
 
-The sea devils live by a code of ritualized behavior developed over millennia. Every member of a sahuagin community knows its place well - and remains there. The sahuagin pride themselves on self-sufficiency and strict adherence to their social code. Unfortunately for others, one of their core beliefs is that the survival of the sahuagin depends on ruthlessly eradicating anything that is not sahuagin.
+The sea devils live by a code of ritualized behavior developed over millennia. Every member of a sahuagin community knows its place well—and remains there. The sahuagin pride themselves on self-sufficiency and strict adherence to their social code. Unfortunately for others, one of their core beliefs is that the survival of the sahuagin depends on ruthlessly eradicating anything that is not sahuagin.
 
 Sahuagin dwell in communities of varying sizes, from villages to cities, built of stone and other natural materials deep beneath the ocean waves. The creatures employ a variety of defenses, both passive (such as seaweed camouflage) and active (such as traps and tame sharks), to protect their communities. Elite groups of senior males (especially the four-armed ones) rule each community: A baron governs a village, while a prince rules approximately twenty villages. Sahuagin kings rule much larger territories and dwell within cities having as many as six thousand inhabitants. A sahuagin kingdom generally covers an entire seacoast, with villages and towns at least 100 miles apart. Sahuagin clerics function as teachers and keepers of lore, controlling religious life in their communities. Despite the presence of these priestesses within their society, the superstitious sea devils distrust and fear magic.
 
@@ -104,9 +104,9 @@ Improved Grab (Ex): To use this ability, a salamander must hit a creature of up 
 
 Spell-Like Abilities: (Noble salamanders only) Caster level 15th. The save DCs are Charisma-based.
 
-3/day - burning hands (DC 13), fireball (DC 15), flaming sphere (DC 14), wall of fire (DC 16);
+3/day—burning hands (DC 13), fireball (DC 15), flaming sphere (DC 14), wall of fire (DC 16);
 
-1/day - dispel magic, summon monster VII (Huge fire elemental).
+1/day—dispel magic, summon monster VII (Huge fire elemental).
 
 Skills: Salamanders have a +4 racial bonus on Craft (blacksmithing) checks.
 
@@ -704,13 +704,13 @@ Spells: An androsphinx casts divine spells as a 6th-level cleric from the cleric
 
 Typical Cleric Spells Prepared (5/5/5/4; save DC 13 + spell level):
 
-0 - cure minor wounds, detect magic, guidance, light, resistance;
+0—cure minor wounds, detect magic, guidance, light, resistance;
 
-1st - divine favor, protection from evil*, shield of faith, remove fear, summon monster I;
+1st—divine favor, protection from evil*, shield of faith, remove fear, summon monster I;
 
-2nd - bull’s strength, remove paralysis, resist energy, shield other*, summon monster II;
+2nd—bull’s strength, remove paralysis, resist energy, shield other*, summon monster II;
 
-3rd - cure serious wounds*, daylight, invisibility purge, searing light.
+3rd—cure serious wounds*, daylight, invisibility purge, searing light.
 
 *Domain spell. Domains: Good and Healing.
 CRIOSPHINX
@@ -742,9 +742,9 @@ Rake (Ex): Attack bonus +11 melee, damage 1d6+2.
 
 Spell-Like Abilities: Caster level 14th. The save DC is Charisma-based.
 
-3/day - clairaudience/clairvoyance, detect magic, read magic, see invisibility;
+3/day—clairaudience/clairvoyance, detect magic, read magic, see invisibility;
 
-1/day - comprehend languages, locate object, dispel magic, remove curse (DC 18), legend lore.
+1/day—comprehend languages, locate object, dispel magic, remove curse (DC 18), legend lore.
 
 Once per week a gynosphinx can create a symbol of death, a symbol of fear, a symbol of insanity, a symbol of pain, a symbol of persuasion, a symbol of sleep, and a symbol of stunning as the spells (caster level 18th), except that all save DCs are 22 and each symbol remains a maximum of one week once scribed. The save DCs are Charisma-based.
 HIERACOSPHINX
@@ -812,7 +812,7 @@ Grigs are fierce by sprite standards, attacking opponents fearlessly with bow an
 
 Spell-Like Abilities: Caster level 9th. The save DCs are Charisma-based.
 
-3/day - disguise self, entangle (DC 13), invisibility (self only), pyrotechnics (DC 14), ventriloquism (DC 13).
+3/day—disguise self, entangle (DC 13), invisibility (self only), pyrotechnics (DC 14), ventriloquism (DC 13).
 
 Fiddle (Su): One grig in each band carries a tiny, grig-sized fiddle. When the fiddler plays, any nonsprite within 30 feet of the instrument must succeed on a DC 12 Will save or be affected as though by irresistible dance for as long as the playing continues. The save DC is Charisma-based.
 
@@ -866,7 +866,7 @@ Greater Invisibility (Su): A pixie remains invisible even when it attacks. This 
 
 Spell-Like Abilities: Caster level 8th. The save DCs are Charisma-based.
 
-1/day - lesser confusion (DC 14), dancing lights, detect chaos, detect good, detect evil, detect law, detect thoughts (DC 15), dispel magic, entangle (DC 14), permanent image (DC 19; visual and auditory elements only).
+1/day—lesser confusion (DC 14), dancing lights, detect chaos, detect good, detect evil, detect law, detect thoughts (DC 15), dispel magic, entangle (DC 14), permanent image (DC 19; visual and auditory elements only).
 
 One pixie in ten can use irresistible dance (caster level 8th) once per day.
 

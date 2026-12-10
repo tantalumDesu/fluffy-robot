@@ -131,7 +131,7 @@ Breath Weapon (Su): 15-foot cone of rock shards and pebbles, damage 1d8, Reflex 
 
 Spell-Like Abilities: Caster level 6th.
 
-1/day - soften earth and stone.
+1/day—soften earth and stone.
 
 Change Size (Sp): Once per hour, an earth mephit can magically change its size. This works just like an enlarge person spell, except that the power works only on the earth mephit. This is the equivalent of a 2nd-level spell.
 
@@ -152,9 +152,9 @@ Breath Weapon (Su): 15-foot cone, damage 1d8 fire, Reflex half DC 12. The save D
 
 Spell-Like Abilities: Caster level 6th. The save DC is Charisma-based.
 
-1/hour - scorching ray (DC 14) as the spell cast by a 3rd-level sorcerer;
+1/hour—scorching ray (DC 14) as the spell cast by a 3rd-level sorcerer;
 
-1/day - heat metal (DC 14).
+1/day—heat metal (DC 14).
 
 Fast Healing (Ex): A fire mephit heals only if it is touching a flame at least as large as a torch.
 ICE MEPHIT
@@ -173,9 +173,9 @@ Breath Weapon (Su): 10-foot cone of ice shards, damage 1d4 cold, Reflex DC 12 ha
 
 Spell-Like Abilities: The save DC is Charisma-based.
 
-1/hour - magic missile (caster level 3rd);
+1/hour—magic missile (caster level 3rd);
 
-1/day - chill metal (DC 14, caster level 6th).
+1/day—chill metal (DC 14, caster level 6th).
 
 Fast Healing (Ex): An ice mephit heals only if it is touching a piece of ice of at least Tiny size or if the ambient temperature is 32°F. or below.
 MAGMA MEPHIT
@@ -377,7 +377,7 @@ A mind flayer works well as a “boss monster.” If it has minions, it varies i
 
 Prior to combat: Dispatch minions with orders to assault foes from one side of the battlefield. Use levitate and cover to take a safe command position, preferably out of obvious sight.
 
-Round 1: Order minions into optimal positions using telepathy. If the opportunity presents itself, use mind blast on foes (without hitting minions if possible - but they’re all expendable). If the battlefield is too congested, use charm monster or suggestion to sow confusion in foes.
+Round 1: Order minions into optimal positions using telepathy. If the opportunity presents itself, use mind blast on foes (without hitting minions if possible—but they’re all expendable). If the battlefield is too congested, use charm monster or suggestion to sow confusion in foes.
 
 Round 2: Identify enemy spellcasters and order minions telepathically to assault them at all costs. Focus spell-like abilities on lesser foes.
 
@@ -395,15 +395,15 @@ The save DCs for this mind flayer sorcerer’s mind blast (DC 21) and its psioni
 
 Typical Sorcerer Spells Known (6/8/8/8/5; save DC 17 + spell level, 10% arcane spell failure chance):
 
-0 - arcane mark, daze, detect magic, disrupt undead, flare, ghost sound, light, read magic;
+0—arcane mark, daze, detect magic, disrupt undead, flare, ghost sound, light, read magic;
 
-1st - chill touch, mage armor, magic missile, ray of enfeeblement, shocking grasp;
+1st—chill touch, mage armor, magic missile, ray of enfeeblement, shocking grasp;
 
-2nd - minor image, resist energy, see invisibility, touch of idiocy;
+2nd—minor image, resist energy, see invisibility, touch of idiocy;
 
-3rd - fly, haste, ray of exhaustion;
+3rd—fly, haste, ray of exhaustion;
 
-4th - greater invisibility, stoneskin.
+4th—greater invisibility, stoneskin.
 MIND FLAYER SOCIETY
 
 Mind flayers congregate in underground cities of 200 to 2,000 inhabitants, plus at least two slaves for each resident. Slaves obey their masters without question. The center of a community is its elder brain, a pool of briny fluid that contains the brains of the city’s deceased mind flayers.
@@ -447,7 +447,7 @@ Large Monstrous Humanoid Hit Dice: 6d8+12 (39 hp) Initiative: +0 Speed: 30 ft. (
 
 Minotaurs are strong, fiercely territorial creatures often found in vast underground labyrinths.
 
-A minotaur’s natural cunning and feral instincts enable it to find its way easily through even the most confusing tunnel complexes - an ability it puts to great use in hunting, tormenting, and ultimately destroying intruders.
+A minotaur’s natural cunning and feral instincts enable it to find its way easily through even the most confusing tunnel complexes—an ability it puts to great use in hunting, tormenting, and ultimately destroying intruders.
 
 A minotaur stands more than 7 feet tall and weighs about 700 pounds.
 
@@ -499,7 +499,7 @@ Minotaur characters possess the following racial traits.
 MOHRG
 Medium Undead Hit Dice: 14d12 (91 hp) Initiative: +9 Speed: 30 ft. (6 squares) Armor Class: 23 (+4 Dex, +9 natural), touch 14, flat-footed 14 Base Attack/Grapple: +7/+12 Attack: Slam +12 melee (1d6+7) or tongue +12 melee touch (paralysis) Full Attack: Slam +12 melee (1d6+7) and tongue +12 melee touch (paralysis) Space/Reach: 5 ft./5 ft. Special Attacks: Improved grab, paralyzing touch, create spawn Special Qualities: Darkvision 60 ft., undead traits Saves: Fort +4, Ref +10, Will +9 Abilities: Str 21, Dex 19, Con —, Int 11, Wis 10, Cha 10 Skills: Climb +13, Hide +21, Listen +11, Move Silently +21, Spot +15, Swim +9 Feats: Alertness, Dodge, Improved Initiative, Lightning Reflexes, Mobility Environment: Any Organization: Solitary, gang (2–4), or mob (2–4 plus 5–10 zombies) Challenge Rating: 8 Treasure: None Alignment: Always chaotic evil Advancement: 15–21 HD (Medium); 22–28 HD (Large) Level Adjustment: —
 
-    This creature looks like a gaunt, nearly skeletal corpse, its rib cage filled with horrid, writhing viscera. The creature’s tongue is its most noteworthy feature - long, cartilaginous, and clawed.
+    This creature looks like a gaunt, nearly skeletal corpse, its rib cage filled with horrid, writhing viscera. The creature’s tongue is its most noteworthy feature—long, cartilaginous, and clawed.
 
 Mohrgs are the animated corpses of mass murderers or similar villains who died without atoning for their crimes. Tortured by an all-consuming hatred of living things, they long to live again.
 
@@ -533,7 +533,7 @@ In melee combat, a mummy delivers a powerful blow. Even if it had no other abili
 
 Despair (Su): At the mere sight of a mummy, the viewer must succeed on a DC 16 Will save or be paralyzed with fear for 1d4 rounds. Whether or not the save is successful, that creature cannot be affected again by the same mummy’s despair ability for 24 hours. The save DC is Charisma-based.
 
-Mummy Rot (Su): Supernatural disease - slam, Fortitude DC 16, incubation period 1 minute; damage 1d6 Con and 1d6 Cha. The save DC is Charisma-based.
+Mummy Rot (Su): Supernatural disease—slam, Fortitude DC 16, incubation period 1 minute; damage 1d6 Con and 1d6 Cha. The save DC is Charisma-based.
 
 Unlike normal diseases, mummy rot continues until the victim reaches Constitution 0 (and dies) or is cured as described below.
 
@@ -546,7 +546,7 @@ MUMMY LORD
 Mummy, 10th-Level Cleric
 Medium Undead Hit Dice: 8d12 plus 10d8 (97 hp) Initiative: +5 Speed: 15 ft. in half-plate armor (3 squares); base speed 20 ft. Armor Class: 30 (+1 Dex, +10 natural, +9 +2 half-plate armor), touch 11, flat-footed 29 Base Attack/Grapple: +11/+19 Attack: Slam +20 melee (1d6+12/19–20 plus mummy rot) Full Attack: Slam +20 melee (1d6+12/19–20 plus mummy rot) Space/Reach: 5 ft./5 ft. Special Attacks: Despair, mummy rot, rebuke undead 6/day, spells Special Qualities: Damage reduction 5/–, darkvision 60 ft., resistance to fire 10, undead traits, vulnerability to fire Saves: Fort +13, Ref +8, Will +20 Abilities: Str 26, Dex 12, Con —, Int 8, Wis 20, Cha 17 Skills: Concentration +8, Knowledge (religion) +4, Listen +18, Move Silently +5, Spot +18 Feats: Alertness, Combat Casting, Great Fortitude, Improved Critical (slam), Improved Initiative, Weapon Focus (slam) Environment: Any Organization: Solitary or tomb guard (1 mummy lord and 6–10 mummies) Challenge Rating: 11 Treasure: Standard plus possessions noted below Alignment: Lawful evil Advancement: By character class Level Adjustment: —
 
-Unusually powerful or evil individuals preserved as mummies sometimes rise as greater mummies after death. A mummy lord resembles its lesser fellows, but often wears or carries equipment it used in life - ancient bronze armor, a runemarked sword, or a magic staff.
+Unusually powerful or evil individuals preserved as mummies sometimes rise as greater mummies after death. A mummy lord resembles its lesser fellows, but often wears or carries equipment it used in life—ancient bronze armor, a runemarked sword, or a magic staff.
 
 Mummy lords are often potent spellcasters. They are found as guardians of the tombs of high lords, priests, and mages. Most are sworn to defend for eternity the resting place of those whom they served in life, but in some cases a mummy lord’s unliving state is the result of a terrible curse or rite designed to punish treason, infidelity, or crimes of an even more abhorrent nature. A mummy lord of this sort is usually imprisoned in a tomb that is never meant to be opened again.
 Combat
@@ -559,17 +559,17 @@ Spells: A mummy lord casts spells as a 10th-level cleric.
 
 Typical Cleric Spells Prepared (6/7/6/5/5/4; save DC 15 + spell level):
 
-0 - detect magic (2), guidance, read magic, resistance, virtue;
+0—detect magic (2), guidance, read magic, resistance, virtue;
 
-1st - bane, command, deathwatch, divine favor, doom, sanctuary*, shield of faith;
+1st—bane, command, deathwatch, divine favor, doom, sanctuary*, shield of faith;
 
-2nd - bull’s strength, death knell*, hold person, resist energy, silence, spiritual weapon;
+2nd—bull’s strength, death knell*, hold person, resist energy, silence, spiritual weapon;
 
-3rd - animate dead*, deeper darkness, dispel magic, invisibility purge, searing light;
+3rd—animate dead*, deeper darkness, dispel magic, invisibility purge, searing light;
 
-4th - air walk, dismissal, divine power, giant vermin, spell immunity*;
+4th—air walk, dismissal, divine power, giant vermin, spell immunity*;
 
-5th - insect plague, slay living*, spell resistance, symbol of pain.
+5th—insect plague, slay living*, spell resistance, symbol of pain.
 
 *Domain Spell. Domains: Death and Protection.
 
@@ -600,13 +600,13 @@ Spells: Dark nagas cast spells as 7th-level sorcerers.
 
 Typical Sorcerer Spells Known (6/7/7/5; save DC 13 + spell level):
 
-0 - daze, detect magic, light, mage hand, open/close, ray of frost, read magic;
+0—daze, detect magic, light, mage hand, open/close, ray of frost, read magic;
 
-1st - expeditious retreat, magic missile, ray of enfeeblement, shield, silent image;
+1st—expeditious retreat, magic missile, ray of enfeeblement, shield, silent image;
 
-2nd - cat’s grace, invisibility, scorching ray;
+2nd—cat’s grace, invisibility, scorching ray;
 
-3rd - displacement, lightning bolt.
+3rd—displacement, lightning bolt.
 
 Resistance to Charm: Dark nagas have a +2 racial bonus on saving throws against all charm effects (not included in the statistics block).
 
@@ -635,15 +635,15 @@ Spells: Guardian nagas cast spells as 9th-level sorcerers, and can also cast spe
 
 Typical Spells Known (6/7/7/7/5; save DC 14 + spell level):
 
-0 - cure minor wounds, daze, detect magic, light, mage hand, open/close, ray of frost, read magic;
+0—cure minor wounds, daze, detect magic, light, mage hand, open/close, ray of frost, read magic;
 
-1st - cure light wounds, divine favor, expeditious retreat, mage armor, magic missile;
+1st—cure light wounds, divine favor, expeditious retreat, mage armor, magic missile;
 
-2nd - detect thoughts, lesser restoration, see invisibility, scorching ray;
+2nd—detect thoughts, lesser restoration, see invisibility, scorching ray;
 
-3rd - cure serious wounds, dispel magic, lightning bolt;
+3rd—cure serious wounds, dispel magic, lightning bolt;
 
-4th - divine power, greater invisibility.
+4th—divine power, greater invisibility.
 SPIRIT NAGA
 Large Aberration Hit Dice: 9d8+36 (76 hp) Initiative: +1 Speed: 40 ft. (8 squares) Armor Class: 16 (–1 size, +1 Dex, +6 natural), touch 10, flat-footed 15 Base Attack/Grapple: +6/+14 Attack: Bite +9 melee (2d6+6 plus poison) Full Attack: Bite +9 melee (2d6+6 plus poison) Space/Reach: 10 ft./5 ft. Special Attacks: Charming gaze, poison, spells Special Qualities: Darkvision 60 ft. Saves: Fort +7, Ref +6, Will +9 Abilities: Str 18, Dex 13, Con 18, Int 12, Wis 17, Cha 17 Skills: Concentration +13, Listen +14, Spellcraft +10, Spot +14 Feats: Ability Focus (charming gaze), Alertness, Combat Casting, Eschew Materials B, Lightning Reflexes Environment: Temperate marshes Organization: Solitary or nest (2–4) Challenge Rating: 9 Treasure: Standard Alignment: Usually chaotic evil Advancement: 10–13 HD (Large); 14–27 HD (Huge) Level Adjustment: —
 
@@ -664,13 +664,13 @@ Spells: Spirit nagas cast spells as 7th-level sorcerers, and can also cast spell
 
 Typical Spells Known (6/7/7/5; save DC 13 + spell level):
 
-0 - cure minor wounds, daze, detect magic, mage hand, open/close, ray of frost, read magic;
+0—cure minor wounds, daze, detect magic, mage hand, open/close, ray of frost, read magic;
 
-1st - charm person, cure light wounds, divine favor, magic missile, shield of faith;
+1st—charm person, cure light wounds, divine favor, magic missile, shield of faith;
 
-2nd - cat’s grace, invisibility, summon swarm;
+2nd—cat’s grace, invisibility, summon swarm;
 
-3rd - displacement, fireball.
+3rd—displacement, fireball.
 WATER NAGA
 Large Aberration (Aquatic) Hit Dice: 7d8+28 (59 hp) Initiative: +1 Speed: 30 ft. (6 squares), swim 50 ft. Armor Class: 15 (–1 size, +1 Dex, +5 natural), touch 10, flat-footed 14 Base Attack/Grapple: +5/+12 Attack: Bite +7 melee (2d6+4 plus poison) Full Attack: Bite +7 melee (2d6+4 plus poison) Space/Reach: 10 ft./5 ft. Special Attacks: Poison, spells Special Qualities: Darkvision 60 ft. Saves: Fort +6, Ref +5, Will +8 Abilities: Str 16, Dex 13, Con 18, Int 10, Wis 17, Cha 15 Skills: Concentration +12, Listen +7, Spellcraft +8, Spot +7, Swim +11 Feats: Alertness, Combat Casting, Eschew Materials B, Lightning Reflexes Environment: Temperate aquatic Organization: Solitary, pair, or nest (3–4) Challenge Rating: 7 Treasure: Standard Alignment: Usually neutral Advancement: 8–10 HD (Large); 11–21 HD (Huge) Level Adjustment: —
 
@@ -691,13 +691,13 @@ Spells: Water nagas cast spells as 7th-level sorcerers but never use fire spells
 
 Typical Sorcerer Spells Known (6/7/7/4; save DC 12 + spell level):
 
-0 - acid splash, daze, detect magic, light, mage hand, open/close, read magic;
+0—acid splash, daze, detect magic, light, mage hand, open/close, read magic;
 
-1st - expeditious retreat, magic missile, obscuring mist, shield, true strike;
+1st—expeditious retreat, magic missile, obscuring mist, shield, true strike;
 
-2nd - invisibility, acid arrow, mirror image;
+2nd—invisibility, acid arrow, mirror image;
 
-3rd - protection from energy, suggestion.
+3rd—protection from energy, suggestion.
 
 Skills: A water naga has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 NIGHT HAG
@@ -720,11 +720,11 @@ A night hag’s natural weapons, as well as any weapons it wields, are treated a
 
 Change Shape (Su): A night hag can assume the form of any Small or Medium humanoid.
 
-Disease (Ex): Demon fever - bite, Fortitude DC 18, incubation period 1 day, damage 1d6 Con. Each day after the first, on a failed save, an afflicted creature must immediately succeed on another DC 18 Fortitude save or take 1 point of Constitution drain. The save DC is Constitution-based.
+Disease (Ex): Demon fever—bite, Fortitude DC 18, incubation period 1 day, damage 1d6 Con. Each day after the first, on a failed save, an afflicted creature must immediately succeed on another DC 18 Fortitude save or take 1 point of Constitution drain. The save DC is Constitution-based.
 
 Spell-Like Abilities: Caster level 8th. The save DCs are Charisma-based.
 
-At will - detect chaos, detect evil, detect good, detect law, detect magic, magic missile, ray of enfeeblement (DC 12), sleep (DC 12).
+At will—detect chaos, detect evil, detect good, detect law, detect magic, magic missile, ray of enfeeblement (DC 12), sleep (DC 12).
 
 A night hag can use etherealness at will (caster level 16th) so long as it possesses its heartstone (see below).
 
@@ -826,11 +826,11 @@ Poison (Ex): Injury, Fortitude DC 22, initial and secondary damage 2d6 Str. The 
 
 Spell-Like Abilities: Caster level 25th. The save DCs are Charisma-based.
 
-At will - contagion (DC 18), deeper darkness, detect magic, greater dispel magic, haste, invisibility, see invisibility, unholy blight (DC 18);
+At will—contagion (DC 18), deeper darkness, detect magic, greater dispel magic, haste, invisibility, see invisibility, unholy blight (DC 18);
 
-3/day - cone of cold (DC 19), confusion (DC 18), hold monster (DC 19);
+3/day—cone of cold (DC 19), confusion (DC 18), hold monster (DC 19);
 
-1/day - finger of death (DC 21), mass hold monster (DC 23), plane shift (DC 21).
+1/day—finger of death (DC 21), mass hold monster (DC 23), plane shift (DC 21).
 
 Summon Undead (Su): A nightcrawler can summon undead creatures once per night: 9–16 shadows, 3–6 greater shadows, or 2–4 dread wraiths. The undead arrive in 1d10 rounds and serve for 1 hour or until released.
 
@@ -857,11 +857,11 @@ Evil Gaze (Su): Fear, 30 feet. A creature that meets the nightwalker’s gaze mu
 
 Spell-Like Abilities: Caster level 21st. The save DCs are Charisma-based.
 
-At will - contagion (DC 18), deeper darkness, detect magic, greater dispel magic, haste, see invisibility, and unholy blight (DC 18);
+At will—contagion (DC 18), deeper darkness, detect magic, greater dispel magic, haste, see invisibility, and unholy blight (DC 18);
 
-3/day - confusion (DC 18), hold monster (DC 19), invisibility;
+3/day—confusion (DC 18), hold monster (DC 19), invisibility;
 
-1/day - cone of cold (DC 19), finger of death (DC 21), plane shift (DC 21).
+1/day—cone of cold (DC 19), finger of death (DC 21), plane shift (DC 21).
 
 Summon Undead (Su): A nightwalker can summon undead creatures once per night: 7–12 shadows, 2–5 greater shadows, or 1–2 dread wraiths. The undead arrive in 1d10 rounds and serve for 1 hour or until released.
 
@@ -899,11 +899,11 @@ Magic Drain (Su): A nightwing can weaken magic armor, weapons, and shields by ma
 
 Spell-Like Abilities: Caster level 17th. The save DCs are Charisma-based.
 
-At will - contagion (DC 18), deeper darkness, detect magic, haste, see invisibility, unholy blight (DC 18);
+At will—contagion (DC 18), deeper darkness, detect magic, haste, see invisibility, unholy blight (DC 18);
 
-3/day - confusion (DC 18), greater dispel magic, hold monster (DC 19), invisibility;
+3/day—confusion (DC 18), greater dispel magic, hold monster (DC 19), invisibility;
 
-1/day - cone of cold (DC 19), finger of death (DC 21), plane shift (DC 21).
+1/day—cone of cold (DC 19), finger of death (DC 21), plane shift (DC 21).
 
 Summon Undead (Su): A nightwing can summon undead creatures once per night: 5–12 shadows, 2–4 greater shadows, or 1 dread wraith. The undead arrive in 1d10 rounds and serve for 1 hour or until released.
 
@@ -922,7 +922,7 @@ A nymph is about the height and weight of a female elf.
 Nymphs speak Sylvan and Common.
 COMBAT
 
-A nymph usually avoids contact with nonfey, but she often has a place she holds sacred and defends against all intrusion - a grove, a pool, or sometimes a hilltop or peak. She uses her spells and animal allies to drive intruders away from the spot she defends, preferring to use nonlethal attacks first and resorting to deadly attacks only when faced by evil creatures or intruders who reply to her efforts with deadly attacks of their own.
+A nymph usually avoids contact with nonfey, but she often has a place she holds sacred and defends against all intrusion—a grove, a pool, or sometimes a hilltop or peak. She uses her spells and animal allies to drive intruders away from the spot she defends, preferring to use nonlethal attacks first and resorting to deadly attacks only when faced by evil creatures or intruders who reply to her efforts with deadly attacks of their own.
 
 Nymphs are better disposed toward elves, half-elves, and druids, individuals they recognize as friends of nature. They are likely to offer such people a chance to explain their presence instead of driving them away. Nymphs have also been known to aid good heroes who approach them in a courteous and respectful manner.
 
@@ -930,21 +930,21 @@ Blinding Beauty (Su): This ability affects all humanoids within 30 feet of a nym
 
 Spell-Like Abilities: Caster level 7th.
 
-1/day - dimension door.
+1/day—dimension door.
 
 Spells: A nymph casts divine spells as a 7th-level druid.
 
 Typical Druid Spells Prepared (6/5/4/3/1, save DC 13 + spell level):
 
-0 - cure minor wounds, detect magic, flare, guidance, light, resistance;
+0—cure minor wounds, detect magic, flare, guidance, light, resistance;
 
-1st - calm animals, cure light wounds, entangle, longstrider, speak with animals;
+1st—calm animals, cure light wounds, entangle, longstrider, speak with animals;
 
-2nd - barkskin, heat metal, lesser restoration, tree shape;
+2nd—barkskin, heat metal, lesser restoration, tree shape;
 
-3rd - call lightning, cure moderate wounds, protection from energy;
+3rd—call lightning, cure moderate wounds, protection from energy;
 
-4th - rusting grasp.
+4th—rusting grasp.
 
 Stunning Glance (Su): As a standard action, a wrathful nymph can stun a creature within 30 feet with a look. The target creature must succeed on a DC 17 Fortitude save or be stunned for 2d4 rounds. The save DC is Charisma-based.
 
