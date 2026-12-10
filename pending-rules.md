@@ -215,6 +215,20 @@ darkvision is 60 ft., and the elder black pudding constricts for 3d6+12 plus 3d6
 records carry no typed field for regeneration, damage reduction, or the rakshasa's racial sorcerer
 casting; those stay trait text.
 
+**MONSTER MANUAL S intaked (2026-12-10):** 43 creatures and 11 families (435 creatures, 117
+families) and two race options, the satyr and pixie (33 races); the slaad, sphinx, sprite, and swarm
+families, the CREATING A SKELETON template with its nine samples (`templateFamilyId`), the
+three-column salamander and two-column shadow tables, the shield guardian's construction and amulet,
+and the androsphinx's cleric list. Every spell entry in the volume resolves. **Awaiting owner
+rulings** (transcribed as printed): the satyr race's 'which provide 5d8 Hit Dice' against its stat
+block's 5d6 (fey Hit Dice are d6); the shadow's 'Fly 30 ft. (good) (8 squares)' (30 ft. is 6
+squares; the greater shadow prints 40 ft. for 8); the criosphinx's 'Spot +1' beside 'Listen +11'
+with Alertness; the androsphinx's spell line naming the Good, Healing, and Protection domains while
+its footnote says 'Domains: Good and Healing'; the blue slaad's Treasure, supplied as 'Standard'
+when its swapped cells were restored (the cell was empty); and the death slaad's description, which
+repeats the gray slaad's word for word (the text says they look exactly alike, so it may be
+deliberate).
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,

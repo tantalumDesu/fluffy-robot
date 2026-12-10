@@ -2635,6 +2635,44 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
+## The eleventh bestiary volume: sahuagin through swarm (2026-12-10)
+
+MONSTER MANUAL S (Sahuagin through Swarm): 43 more creature records and 11 prose families - the
+sahuagin with SAHUAGIN MUTANTS, SAHUAGIN SOCIETY, and SAHUAGIN CHARACTERS, the flamebrother,
+average, and noble salamanders (one record per column of the three-column table), the satyr, sea
+cat, the shadow and greater shadow (a two-column table; GREATER SHADOW attaches to its column), the
+shadow mastiff, shambling mound, shield guardian (its AMULET section rides the record as
+`amuletText` beside `constructionText`), the shocker lizard, SKELETON with CREATING A SKELETON and
+the nine sample skeletons (three three-column tables), the skum, SLAAD with SLAADI CHARACTERS and
+the red, blue, green, gray, and death slaadi, the spectre, SPHINX with the andro-, crio-, gyno-, and
+hieracosphinx, the spider eater with TRAINING A SPIDER EATER, SPRITE with the grig, nixie, and
+pixie, the stirge, and SWARM with the bat, centipede, hellwasp, locust, rat, and spider swarms. The
+catalog now holds 435 creatures and 117 families across eleven volumes. The satyr (LA +2) and the
+pixie (LA +4) join the races (33 races). Machinery: CREATING A SKELETON prints its sample tables
+straight under the template heading (the earlier volumes give them a SAMPLE heading), so the rules
+ahead of the first table become the `creating-a-skeleton` family and each sample carries
+`templateFamilyId`; the satyr's 'Challenge Rating: 2 (without pipes) or 4 (with pipes)' types like
+the hydras' per-kind ratings (`challengeRatingVariants`); the stirge's 'Base Attack/Grapple: +1/–11
+(+1 when attached)' keeps the parenthetical on `grappleNote`; a race's natural weapon may be two
+words (the satyr's 'Head butt (1d6)' - `head-butt`, bludgeoning, joins the natural-weapon types);
+and the pixie's race bullets, which trade its 1 HD for the first class level, read a bare 'Skills:'
+racial-bonus bullet and a 'Racial Feats:' bullet that names only a bonus feat. Every S spell entry
+resolves. Corrections at intake per the standing direction: the tables' doubled tabs and trailing
+spaces, en-dash ranges ('gang (2–5)'), the skeleton table's misaligned Special Attacks row, its
+wrapped 'Challenge Rating' header, and its missing Skills rows ('A skeleton has no skills') as '—';
+the shield guardian's and spider swarm's missing mindless 'Skills: — Feats: —' / 'Feats: —'; '1
+round', 'sprout from', 'strength damage', 'mastiff's', 'terrier. It', 'low-power', 'half)', '+2
+Dex,', 'bite +7', '10 ft./10 ft.', the ettin skeleton's doubled darkvision and 'superior two-weapon
+fighting', 'telepathically.', 'implant', 'individually', the blue slaad's '30 ft. (6 squares)' and
+its swapped Organization/Treasure cells (Treasure 'Standard', as every other slaad but the gray and
+death), 'Dex 15, Con 19', 'At will—chaos', '3/day—dispel', 'A green slaad can', '5th-level spell.',
+'5 ft./5 ft.', the death slaad's 'Claw +20 melee', 'natural', 'challenges— riddles', 'flat-footed
+13', 'pint-sized', the pixie's '(1d6–2/x3)' and closing period, 'Track B' and the other bonus-feat
+markers, '10 ft. (2 squares)', '10 feet—gigantic', '(good)', 'Filth fever—swarm attack', 'in the
+Animals section', the androsphinx's Spells paragraph set off, and the mixed-case 'Pixies as
+Characters' capitalized like every other race heading (the pixie, unlike the aasimar and tiefling,
+is no RACES.txt race). Suite 2690 OK. All --checks 0.
+
 ## The tenth bestiary volume: ogre through rust monster (2026-12-10)
 
 MONSTER MANUAL OPQR (Ogre through Rust Monster): 27 more creature records and 8 prose families - the

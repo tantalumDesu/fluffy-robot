@@ -44,7 +44,7 @@ FIELD_LABELS = tuple(label for label in statblock_fields.REQUIRED_LABELS
 _LABEL_LINE = re.compile(r'^(%s):\s*\t' % '|'.join(FIELD_LABELS))
 _LABEL_SCAN = re.compile(r'(?<![A-Za-z])(%s):' % '|'.join(FIELD_LABELS))
 _CAPS_TITLE = re.compile(r"^[A-Z][A-Z '’()0-9,-]*$")
-_HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS|TACTICS ROUND-BY-ROUND|CONSTRUCTION)$')
+_HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS|TACTICS ROUND-BY-ROUND|CONSTRUCTION|AMULET)$')
 # A section header maps to its text field on the record; the volume CD
 # entries add the round-by-round tactics sections.
 _SECTION_HEADERS = {'COMBAT': 'combatText', 'Combat': 'combatText',
@@ -54,7 +54,10 @@ _SECTION_HEADERS = {'COMBAT': 'combatText', 'Combat': 'combatText',
                     # (body materials, Craft DC, and the magic-item summary).
                     'Construction': 'constructionText',
                     # The volume HI homunculus prints it in capitals.
-                    'CONSTRUCTION': 'constructionText'}
+                    'CONSTRUCTION': 'constructionText',
+                    # The volume S shield guardian follows it with its keyed
+                    # amulet's section.
+                    'AMULET': 'amuletText'}
 _TYPE_ROW = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) ')
 _RACE_SECTION = re.compile(r'^(.+?) AS CHARACTERS$')
 # 'KOBOLD CHARACTERS' (volume JKL) and 'HOBGOBLIN CHARACTERS' (volume HI)
@@ -91,7 +94,8 @@ _AC = re.compile(r'^([-–]?\d+) \((.+?)\),? ?touch ?([-–]?\d+), flat-footed ?
 _AC_NO_FLAT = re.compile(r'^(-?\d+) \((.+?)\), touch (-?\d+), flat-footed (— \(see text\))$')
 _AC_SHIELD_PAIR = re.compile(r'^(-?\d+) \(([^()]+)\) or (-?\d+) \(([^()]+)\), touch (-?\d+), '
                              r'flat-footed (-?\d+) or (-?\d+)$')
-_BAB = re.compile(r'^([+–-]?\d+|[—–])(?:/([+–-]?\d+|[—–]))?$')
+# The volume S stirge notes its attached grapple: '+1/–11 (+1 when attached)'.
+_BAB = re.compile(r'^([+–-]?\d+|[—–])(?:/([+–-]?\d+|[—–]))?(?: \(([^()]+)\))?$')
 _ABILITY_ABBRS = {'Strength': 'Str', 'Dexterity': 'Dex', 'Constitution': 'Con',
                   'Intelligence': 'Int', 'Wisdom': 'Wis', 'Charisma': 'Cha'}
 _WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
@@ -171,7 +175,7 @@ def _split_sections(prose_lines):
     lines survive so the paragraph structure stays recoverable; the
     description side is always present, the others only when their header is."""
     order = ['descriptionText', 'combatText', 'featuresText', 'traitsText',
-             'tacticsText', 'constructionText']
+             'tacticsText', 'constructionText', 'amuletText']
     current, buffers = 'descriptionText', {key: [] for key in order}
     for line in prose_lines:
         stripped = line.strip()
@@ -916,9 +920,11 @@ def _typed(record, values, anomalies, classification=None):
         anomalies.append('armorClass')
     bab_match = _BAB.match(values['Base Attack/Grapple'])
     if bab_match:
-        attack, grapple = bab_match.groups()
+        attack, grapple, grapple_note = bab_match.groups()
         record['baseAttackBonus'] = _signed(attack)
         record['grappleBonus'] = _signed(grapple) if grapple is not None else None
+        if grapple_note is not None:
+            record['grappleNote'] = grapple_note
     else:
         anomalies.append('baseAttackGrapple')
     try:
@@ -927,10 +933,11 @@ def _typed(record, values, anomalies, classification=None):
     except ValueError:
         anomalies.append('spaceReach')
     rating = re.sub(r' \(see text\)$', '', values['Challenge Rating'].strip())
-    variants = re.fullmatch(r'(\d+) \(([^()]+)\); (\d+) \(([^()]+)\)', rating)
+    variants = re.fullmatch(r'(\d+) \(([^()]+)\)(?:;| or) (\d+) \(([^()]+)\)', rating)
     if variants is not None:
         # The hydras print a rating per kind: '4 (normal); 6 (pyro- or
-        # cryo-)'. The first is the creature's own; the variant's rides on
+        # cryo-)'; the satyr per gear: '2 (without pipes) or 4 (with pipes)'.
+        # The first is the creature's own; the variant's rides on
         # challengeRatingNote and typed on challengeRatingVariants.
         base, base_kind, variant, variant_kind = variants.groups()
         record['challengeRatingNote'] = f'{variant} ({variant_kind})'
@@ -1323,7 +1330,8 @@ def _parse_race_bullet(text, state):
                                      hitDice=dice, babBonus=bab,
                                      saves=dict(fortitude=fort, reflex=ref, will=will))
         mechanics = [dict(type='racialHitDice', **state.racial_hit_dice)]
-    elif label == 'Racial Skills':
+    elif label in ('Racial Skills', 'Skills'):
+        # The pixie (no racial levels) labels its bonus-only bullet 'Skills'.
         points = re.search(
             r'skill points equal to (\d+) x \((\d+) \+ Int modifier(?:, minimum (\d+)| \[minimum (\d+)\])?\)',
             text)
@@ -1368,7 +1376,10 @@ def _parse_race_bullet(text, state):
         if count_match is None:
             # 'A githyanki character gains feats according to its character
             # class.' — no racial levels, so no racial feats.
-            if 'according to its character class' not in text:
+            # The pixie (its 1 HD traded for a class level) lists only its
+            # bonus feat.
+            if ('according to its character class' not in text
+                    and not re.search(r'receives [A-Z][A-Za-z ]+? as a bonus feat', text)):
                 raise ValueError(f'Unparseable racial-trait bullet: {text}')
         else:
             count_word = count_match.group(1)
@@ -1482,8 +1493,9 @@ def _parse_race_bullet(text, state):
         # The lizardfolk's 'Natural Weapons: 2 claws (1d4) and bite (1d4).'
         listed = re.match(r'Natural Weapons: (.+?)\.?$', text).group(1)
         for part in re.split(r',\s*(?:and\s+)?|\s+and\s+', listed):
-            # The minotaur's 'Gore (1d8)' opens the list capitalized.
-            match = re.fullmatch(r'(?:(\d+) )?([A-Za-z]+) \((\d+d\d+)\)', part.strip())
+            # The minotaur's 'Gore (1d8)' opens the list capitalized; the
+            # satyr's 'Head butt (1d6)' is two words.
+            match = re.fullmatch(r'(?:(\d+) )?([A-Za-z]+(?: [a-z]+)?) \((\d+d\d+)\)', part.strip())
             if match is None:
                 raise ValueError(f'Unparseable natural weapon: {part!r} in {text}')
             count, name, damage = match.groups()
@@ -1651,12 +1663,30 @@ def catalog(lines, file_name):
                     raise ValueError(f'Duplicate bestiary record: {record["id"]}')
                 creatures[record['id']] = record
         elif _field_rows(body):
+            template_id = None
+            if heading.startswith('CREATING A '):
+                # The volume S skeleton prints its sample tables straight
+                # under CREATING A SKELETON (the earlier volumes give them a
+                # SAMPLE heading): the rules ahead of the first table are the
+                # template's family, and the samples link to it.
+                first = next(offset for offset, line in enumerate(body)
+                             if line.startswith('\t') or _LABEL_LINE.match(line))
+                template = _split_sections(body[:first])
+                template_id = _slug(heading)
+                families[template_id] = dict(
+                    id=template_id, name=_title_case(heading), kind='family',
+                    descriptionText=template.get('descriptionText', ''),
+                    combatText=template.get('combatText', ''),
+                    source={'file': file_name, 'line': entry_line})
+                body = body[first:]
             records = _table_records(heading, entry_line, body, file_name)
             sections = _split_sections(_table_prose(body))
             for record in records:
                 if record['id'] in creatures:
                     raise ValueError(f'Duplicate bestiary record: {record["id"]}')
                 record.update(sections)
+                if template_id is not None:
+                    record['templateFamilyId'] = template_id
                 creatures[record['id']] = record
         elif _prose_block(body) is not None:
             record = _prose_record(heading, entry_line, body, file_name)
