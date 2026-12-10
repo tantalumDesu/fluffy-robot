@@ -2509,8 +2509,11 @@ def build(old):
         for block in ('own', 'effective'):
             entries = race[block].get('naturalWeapons')
             if entries:
+                # The bestiary race options (the lizardfolk's claws and bite)
+                # arrive already typed, with no raw 'damage'/'damageType'.
                 race[block] = dict(race[block], naturalWeapons=[dict(n, **natural_weapon(
-                    n['name'], n['damage'], damage_types=[n['damageType'].lower()])) for n in entries])
+                    n['name'], n['damage'], damage_types=[n['damageType'].lower()]))
+                    if 'damage' in n else n for n in entries])
         own_size = race['own'].get('size')
         if own_size:
             race['sizeId'] = own_size.lower()
