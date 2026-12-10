@@ -604,8 +604,17 @@ def _sla_body(text):
             position = paragraph_start + segment_match.start()
             entry_level = next((level for clause, level in reversed(restated)
                                 if clause < position), None)
+            entries = []
             for entry in _split_top_level(segment):
+                # The pegasus's 'detect good and detect evil within a 60-foot
+                # radius': two spells sharing one area note.
+                paired = re.fullmatch(r'(.+?) and (.+?) (within an? \d+-foot radius)', entry.strip())
+                entries += ([(paired.group(1), paired.group(3)), (paired.group(2), paired.group(3))]
+                            if paired else [(entry, None)])
+            for entry, area in entries:
                 row = _sla_entry(entry)
+                if area is not None:
+                    row['note'] = area
                 gate = _AGE_GATE.search(row['name'])
                 if gate is not None and ('older' in gate.group(1)
                                          or gate.group(1).strip() == 'great wyrm'):
@@ -1316,8 +1325,10 @@ def _parse_race_bullet(text, state):
         mechanics = [dict(type='racialHitDice', **state.racial_hit_dice)]
     elif label == 'Racial Skills':
         points = re.search(
-            r'skill points equal to (\d+) x \((\d+) \+ Int modifier(?:, minimum (\d+))?\)',
+            r'skill points equal to (\d+) x \((\d+) \+ Int modifier(?:, minimum (\d+)| \[minimum (\d+)\])?\)',
             text)
+        # The ogre mage's '8 x (2 + Int modifier [minimum 1])' brackets the
+        # minimum the others set off with a comma.
         # 'has a +8 racial bonus on Hide checks in rocky terrain' keeps its
         # condition as the qualifier (the dwarf's RACES.txt shape); the
         # gargoyle's ', and an additional +8 bonus on Hide checks when …'
@@ -1328,7 +1339,8 @@ def _parse_race_bullet(text, state):
         if points is None and not bonuses:
             raise ValueError(f'Unparseable racial-trait bullet: {text}')
         if points is not None:
-            multiplier, int_score, minimum = points.groups()
+            multiplier, int_score, minimum, bracketed = points.groups()
+            minimum = minimum or bracketed
             multiplier, int_score = int(multiplier), int(int_score)
             skills = re.search(r'class skills are ([^.]+)\.', text).group(1)
             names = [name.strip() for name in re.sub(r',? and ', ', ', skills).split(', ')]
@@ -1428,11 +1440,24 @@ def _parse_race_bullet(text, state):
             state.energy_resistance.append(dict(damageType=energy, amount=int(amount)))
             mechanics.append(dict(type='energyResistance', damageType=energy,
                                   amount=int(amount)))
-        resistance = re.search(r'spell resistance equal to ([^,.]+?)(?:,|$)', text)
+        # 'Spell resistance equal to 25 + class levels, telepathy 100 ft.'
+        # (mind flayer) opens the list capitalized; the rakshasa's closes it
+        # with the full stop.
+        resistance = re.search(r'[Ss]pell resistance equal to ([^,.]+?)(?:[,.]|$)', text)
         if resistance:
             resistance = _class_level_spell_resistance(resistance.group(1))
             state.spell_resistance = resistance['formula']
             mechanics.append(dict(type='spellResistance', **resistance))
+        flat = re.search(r'[Ss]pell resistance (\d+)(?:[,.]|$)', text)
+        if flat:
+            # The ogre mage's 'Regeneration 5, spell resistance 19.' prints a
+            # flat value that does not climb with class levels. Regeneration
+            # and damage reduction stay trait text (the gargoyle's damage
+            # reduction never typed either).
+            bonus = int(flat.group(1))
+            state.spell_resistance = str(bonus)
+            mechanics.append(dict(type='spellResistance', formula=str(bonus),
+                                  perClassLevel=0, bonus=bonus))
     elif label == 'Automatic Languages':
         automatic, bonus = (part.strip() for part in
                             re.search(r'Automatic Languages: ([^.]+)\. Bonus Languages: ([^.]+)\.',
@@ -1468,8 +1493,14 @@ def _parse_race_bullet(text, state):
                                                                 count=int(count or 1)))
             mechanics.append(dict(type='naturalWeapon', name=name, damage=damage,
                                   count=int(count or 1)))
-    elif label in ('Special Attacks',):
-        pass  # the text-only special-attack traits carry no further mechanics
+    elif label in ('Special Attacks', 'Detect Thoughts', 'Spells', 'Light Sensitivity'):
+        # The text-only special-attack traits carry no further mechanics; the
+        # rakshasa's 'Detect Thoughts (Su)' DC line and its 'Spells' bullet
+        # (casts as a 7th-level sorcerer, stacking with sorcerer levels) are
+        # rules text the race record has no typed field for. The orc's
+        # 'Light Sensitivity' bullet likewise (its option, like the
+        # bugbear's, gives way at bake to the RACES.txt orc).
+        pass
     else:
         raise ValueError(f'Unparseable racial-trait bullet: {text}')
     return dict(label=label, mechanics=mechanics)
@@ -1663,10 +1694,14 @@ def catalog(lines, file_name):
     for family_id in list(families):
         # The nightmare table's 'Nightmare, Cauchemar' column takes the
         # CAUCHEMAR section the same way, by the name after its comma.
+        # The ogre table's 'Ogre, 4th-Level Barbarian' column takes the OGRE
+        # BARBARIAN section: base name and class, the level dropped.
         family_name = families[family_id]['name'].casefold()
         extended = [creature_id for creature_id in creatures
                     if (creature_id.startswith(family_id + '-')
-                        or creatures[creature_id]['name'].casefold().endswith(', ' + family_name))
+                        or creatures[creature_id]['name'].casefold().endswith(', ' + family_name)
+                        or re.sub(r'^(.+?), \d+(?:st|nd|rd|th)-level (.+)$', r'\1 \2',
+                                  creatures[creature_id]['name'].casefold()) == family_name)
                     and creatures[creature_id]['source']['file'] == file_name]
         if len(extended) != 1 or not families[family_id]['descriptionText']:
             continue

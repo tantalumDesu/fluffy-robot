@@ -2635,6 +2635,40 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
+## The tenth bestiary volume: ogre through rust monster (2026-12-10)
+
+MONSTER MANUAL OPQR (Ogre through Rust Monster): 27 more creature records and 8 prose families - the
+ogre and its 4th-level barbarian (one record per column of the two-column table; the OGRE BARBARIAN
+section attaches to the 'Ogre, 4th-Level Barbarian' column) with MERROW, the ogre mage, OOZE with
+the black pudding and elder black pudding (a second two-column table; ELDER BLACK PUDDING attaches
+to its column), gelatinous cube, gray ooze, and ochre jelly, the orc warrior with ORC SOCIETY and
+HALF-ORCS, the otyugh, the giant owl with TRAINING A GIANT OWL, the owlbear, the pegasus with
+TRAINING A PEGASUS, the phantom fungus, phase spider, and phasm, PLANETOUCHED with the aasimar and
+tiefling warriors, the pseudodragon with PSEUDODRAGON COMPANIONS, the purple worm, rakshasa, rast,
+ravid, remorhaz, roc, roper, and rust monster. The catalog now holds 392 creatures and 106 families
+across ten volumes. The ogre (LA +2), ogre mage (LA +7), and rakshasa (LA +7) join the races (31
+races). ORCS AS CHARACTERS parses but RACES.txt's orc stays, as with the bugbear and minotaur; the
+aasimar's and tiefling's mixed-case 'Aasimar as Characters' / 'Tieflings as Characters' sections
+stay record prose, as with the hound archon (both are RACES.txt races too). Machinery: the ogre
+mage's bracketed '8 x (2 + Int modifier [minimum 1])' reads like the comma form; its flat 'spell
+resistance 19' types as `spellResistance` '19' (perClassLevel 0); the race-bullet spell-resistance
+formula now reads the capitalized and full-stop forms, so the rakshasa's '27 + class levels' and -
+newly - the MN mind flayer's '25 + class levels' type (the only change to an earlier volume's
+output); the rakshasa's 'Detect Thoughts (Su)' and 'Spells' bullets and the orc's 'Light
+Sensitivity' are trait text; a section named for a classed column's base name and class ('OGRE
+BARBARIAN' → 'Ogre, 4th-Level Barbarian') attaches to that column; and the pegasus's 'detect good
+and detect evil within a 60-foot radius' types as two at-will entries sharing the area as their
+`note`. Every OPQR spell entry resolves. Corrections at intake per the standing direction: the two
+tables' doubled tabs and trailing spaces, their ASCII hyphens as the volumes' en-dash minus signs
+and ranges and em-dash blanks, 'lasts', '0 hit points', 'otyugh spends', 'stalk', 'better chance.',
+the phase spider's broken 'Special Qualitiy:' line rejoined, 'weighs', 'Weapon Finesse B', '15 ft.',
+'Halfling, Sylvan', the ravid's Flight 'A ravid' and 'even though', 'at least one size',
+'flat-footed 15', '33–54 HD (Colossal)', 'humped body', the stray blank line in ORCS AS CHARACTERS,
+and the rakshasa's Spells paragraph set off. Left verbatim and flagged: the ogre mage's SQ
+darkvision 90 ft. against its race bullet's 60 feet, the rust monster's rangeless 'Darkvision', and
+the elder black pudding's constrict '3d6+12 plus 2d6 acid' against its slam's 3d6 acid. Suite 2684
+OK. All --checks 0.
+
 ## The ninth bestiary volume: magmin through nymph (2026-12-10)
 
 MONSTER MANUAL MN (Magmin through Nymph): 32 more creature records and 7 prose families - the

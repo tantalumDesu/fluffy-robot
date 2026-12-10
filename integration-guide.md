@@ -1782,15 +1782,15 @@ total or future import is correct.
 - The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`,
   `MONSTER MANUAL CD.txt`, `MONSTER MANUAL DRAGONS.txt`, `MONSTER MANUAL DEF.txt`,
   `MONSTER MANUAL G.txt`, `MONSTER MANUAL HI.txt`, `MONSTER MANUAL JKL.txt`,
-  `MONSTER MANUAL MN.txt`) are parsed by the bake into `companions.monstersById` (one structured
-  record per creature — 365 across the nine volumes) and `companions.monsterFamiliesById` (the
-  prose-only sections that have no creature record: the trait families Angel, Archon, Demon, Devil,
-  Eladrin, and Elemental, and the society/template sections such as Beholder Society, Creating a
-  Fiendish Creature, and DRAGON, TRUE). By owner direction the bestiary is **not held to
-  canon-verbatim**: typos and poor formatting in the transcription are corrected at intake
-  (run-together words, word-break artifacts, missing commas and periods, flattened superscript-B
-  bonus-feat markers), and future volumes are corrected the same way. Mechanical content — figures,
-  lists, wording — is never rewritten beyond such corrections.
+  `MONSTER MANUAL MN.txt`, `MONSTER MANUAL OPQR.txt`) are parsed by the bake into
+  `companions.monstersById` (one structured record per creature — 392 across the ten volumes) and
+  `companions.monsterFamiliesById` (the prose-only sections that have no creature record: the trait
+  families Angel, Archon, Demon, Devil, Eladrin, and Elemental, and the society/template sections
+  such as Beholder Society, Creating a Fiendish Creature, and DRAGON, TRUE). By owner direction the
+  bestiary is **not held to canon-verbatim**: typos and poor formatting in the transcription are
+  corrected at intake (run-together words, word-break artifacts, missing commas and periods,
+  flattened superscript-B bonus-feat markers), and future volumes are corrected the same way.
+  Mechanical content — figures, lists, wording — is never rewritten beyond such corrections.
 - The transcriber's convention is the **inline prose block** (the size/type descriptor runs into
   `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
   Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs — one record per
@@ -1844,10 +1844,16 @@ total or future import is correct.
   stays on `untypedUses` with its cadence, DC, and caster level; the minotaur's
   `flat-footed — (see text)` types `flatFootedAc` as `None` with the printed cell on
   `flatFootedText`; and the nightmare table's `Nightmare, Cauchemar` column takes the CAUCHEMAR
-  section by the name after its comma. A mindless entry (Int —) prints no Skills/Feats lines; the
-  omission records as `None`. Tolerances for transcription damage (a label run into the previous
-  word, an AC missing the comma before `touch`, a type row missing its tab) remain as safety nets
-  for future volumes; everything still fails closed.
+  section by the name after its comma. The tenth volume's ogre table attaches OGRE BARBARIAN to its
+  `Ogre, 4th-Level Barbarian` column by base name and class; the pegasus's
+  `detect good and detect evil within a 60-foot radius` types as two at-will entries sharing the
+  area as their `note`; and the race bullets read the ogre mage's bracketed
+  `8 x (2 + Int modifier [minimum 1])` and flat `spell resistance 19` (`spellResistance` `'19'`) as
+  well as the capitalized and full-stop `spell resistance equal to N + class levels` forms (the
+  rakshasa, the mind flayer). A mindless entry (Int —) prints no Skills/Feats lines; the omission
+  records as `None`. Tolerances for transcription damage (a label run into the previous word, an AC
+  missing the comma before `touch`, a type row missing its tab) remain as safety nets for future
+  volumes; everything still fails closed.
 - **Spells blocks type from any of the transcribed forms**: the couatl's inline list, the drider's
   `Typical Sorcerer Spells Known (…, base save DC …): 0—…`, and the ghaele's/queen's per-level
   paragraphs (`0 - cure minor wounds, …`), including the blackguard's and the half-celestial

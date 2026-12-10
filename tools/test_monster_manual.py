@@ -14,7 +14,7 @@ class BestiaryCatalogTest(unittest.TestCase):
         cls.families = CORE['companions']['monsterFamiliesById']
 
     def test_the_intake_holds_every_entry(self):
-        self.assertEqual(len(self.monsters), 365)
+        self.assertEqual(len(self.monsters), 392)
         self.assertEqual(sorted(self.families),
                          ['angel', 'archon', 'beholder-society', 'bugbear-society',
                           'celestial-creature', 'centaur-society', 'chromatic-dragons',
@@ -32,18 +32,21 @@ class BestiaryCatalogTest(unittest.TestCase):
                           'gnoll-characters', 'gnoll-society', 'gnome-society', 'gnome-subraces',
                           'goblin-society', 'golem', 'golem-construction', 'guardinal', 'hag',
                           'hag-covey', 'half-celestial', 'half-celestial-characters',
-                          'half-dragon', 'half-fiend', 'half-fiend-characters', 'halfling-society',
-                          'halfling-subraces', 'heartstone', 'hill-giant-society',
-                          'hobgoblin-characters', 'hobgoblin-society', 'inevitable', 'kapoacinth',
-                          'kobold-society', 'kuo-toa-characters', 'kuo-toa-society', 'lacedon',
-                          'lich', 'lich-characters', 'lizardfolk-society', 'locathah-characters',
-                          'locathah-society', 'lycanthrope', 'lycanthropes-as-characters',
+                          'half-dragon', 'half-fiend', 'half-fiend-characters', 'half-orcs',
+                          'halfling-society', 'halfling-subraces', 'heartstone',
+                          'hill-giant-society', 'hobgoblin-characters', 'hobgoblin-society',
+                          'inevitable', 'kapoacinth', 'kobold-society', 'kuo-toa-characters',
+                          'kuo-toa-society', 'lacedon', 'lich', 'lich-characters',
+                          'lizardfolk-society', 'locathah-characters', 'locathah-society',
+                          'lycanthrope', 'lycanthropes-as-characters',
                           'lycanthropy-as-an-affliction', 'mephit', 'merfolk-characters',
-                          'merfolk-society', 'metallic-dragons', 'mind-flayer-society', 'naga',
-                          'nightshade', 'noble-djinn', 'pyrohydra', 'stone-giant-elders',
-                          'stone-giant-society', 'storm-giant-characters', 'storm-giant-society',
-                          'the-lichs-phylactery', 'training-a-giant-eagle', 'training-a-griffon',
-                          'training-a-hippogriff', 'training-a-howler'])
+                          'merfolk-society', 'merrow', 'metallic-dragons', 'mind-flayer-society',
+                          'naga', 'nightshade', 'noble-djinn', 'ooze', 'orc-society',
+                          'planetouched', 'pseudodragon-companions', 'pyrohydra',
+                          'stone-giant-elders', 'stone-giant-society', 'storm-giant-characters',
+                          'storm-giant-society', 'the-lichs-phylactery', 'training-a-giant-eagle',
+                          'training-a-giant-owl', 'training-a-griffon', 'training-a-hippogriff',
+                          'training-a-howler', 'training-a-pegasus'])
         for expected in ('aboleth', 'allip', 'angel-astral-deva', 'animated-object-tiny',
                          'animated-object-colossal', 'juvenile-arrowhawk', 'elder-arrowhawk',
                          'assassin-vine', 'athach', 'azer'):
@@ -289,7 +292,7 @@ class MonsterRaceOptionTest(unittest.TestCase):
         cls.races = {race['id']: race for race in CORE['progression']['races']}
 
     def test_the_bestiary_race_options_join_the_catalog(self):
-        self.assertEqual(len(self.races), 28)
+        self.assertEqual(len(self.races), 31)
         self.assertEqual([self.races[race_id]['levelAdjustment']
                           for race_id in ('azer', 'bugbear', 'centaur')], [4, 1, 2])
         self.assertEqual(self.races['azer']['source'], 'MONSTER MANUAL A.txt')
@@ -510,7 +513,7 @@ class MonsterManualDragonsTest(unittest.TestCase):
     def test_the_fourth_volume_intakes_as_age_rows(self):
         dragon_ids = self._volume_records()
         self.assertEqual(len(dragon_ids), 122)
-        self.assertEqual(len(self.monsters), 365)
+        self.assertEqual(len(self.monsters), 392)
         for variety in ('black', 'blue', 'green', 'red', 'white', 'brass', 'bronze',
                         'copper', 'gold', 'silver'):
             ages = [monster_id for monster_id in dragon_ids
@@ -662,7 +665,7 @@ class MonsterManualDEFTest(unittest.TestCase):
 
     def test_the_fifth_volume_intakes_alongside_the_first_four(self):
         self.assertEqual(len(self._volume_records()), 45)
-        self.assertEqual(len(self.monsters), 365)
+        self.assertEqual(len(self.monsters), 392)
         self.assertEqual((self.monsters['drider']['challengeRating'],
                           self.monsters['drider']['levelAdjustment']), (7, 4))
         self.assertEqual(self.monsters['frost-worm']['challengeRating'], 12)
@@ -847,7 +850,7 @@ class MonsterManualGTest(unittest.TestCase):
 
     def test_the_sixth_volume_intakes_alongside_the_first_five(self):
         self.assertEqual(len(self._volume_records()), 34)
-        self.assertEqual(len(self.monsters), 365)
+        self.assertEqual(len(self.monsters), 392)
         for expected in ('gargoyle', 'djinni', 'efreeti', 'janni', 'sample-ghost', 'ghoul',
                          'ghast', 'cloud-giant', 'frost-giant-jarl-8th-level-blackguard',
                          'storm-giant', 'gnome-1st-level-warrior',
@@ -1026,7 +1029,7 @@ class MonsterManualHITest(unittest.TestCase):
 
     def test_the_seventh_volume_intakes_alongside_the_first_six(self):
         self.assertEqual(len(self._volume_records()), 27)
-        self.assertEqual(len(self.monsters), 365)
+        self.assertEqual(len(self.monsters), 392)
         for expected in ('annis', 'green-hag', 'sea-hag', 'sample-half-celestial',
                          'sample-half-dragon', 'sample-half-fiend', 'halfling',
                          'harpy-archer-7th-level-fighter', 'nessian-warhound', 'homunculus',
@@ -1144,7 +1147,7 @@ class MonsterManualJKLTest(unittest.TestCase):
 
     def test_the_eighth_volume_intakes_alongside_the_first_seven(self):
         self.assertEqual(len(self._volume_records()), 32)
-        self.assertEqual(len(self.monsters), 365)
+        self.assertEqual(len(self.monsters), 392)
         for expected in ('kobold', 'kraken', 'krenshar', 'kuo-toa', 'lamia', 'lammasu',
                          'golden-protector', 'sample-lich', 'lillend', 'lizardfolk',
                          'locathah'):
@@ -1288,7 +1291,7 @@ class MonsterManualMNTest(unittest.TestCase):
 
     def test_the_ninth_volume_intakes_alongside_the_first_eight(self):
         self.assertEqual(len(self._volume_records()), 32)
-        self.assertEqual(len(self.monsters), 365)
+        self.assertEqual(len(self.monsters), 392)
         for expected in ('magmin', 'manticore', 'medusa', 'air-mephit', 'water-mephit',
                          'merfolk', 'mimic', 'mind-flayer', 'mind-flayer-sorcerer', 'minotaur',
                          'mohrg', 'mummy', 'mummy-lord', 'dark-naga', 'water-naga', 'night-hag',
@@ -1357,6 +1360,115 @@ class MonsterManualMNTest(unittest.TestCase):
                      for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
                                         ability.get('spellLikeAbilities', {}).get('perDay', ()),
                                         ability.get('spellLikeAbilities', {}).get('perHour', ()),
+                                        *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values())
+                     for entry in collection if entry['spellId'] is None]
+        self.assertEqual(unmatched, [])
+
+
+class MonsterManualOPQRTest(unittest.TestCase):
+    """The tenth volume: the ogre through the rust monster; the ooze,
+    planetouched and orc families, the ogre, ogre mage and rakshasa race
+    options (the orc's section gives way to the canon race; the aasimar's
+    and tiefling's mixed-case sections stay prose), the two-column ogre and
+    black pudding tables, and the pegasus's paired detect spells."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.monsters = CORE['companions']['monstersById']
+        cls.families = CORE['companions']['monsterFamiliesById']
+        cls.races = {race['id']: race for race in CORE['progression']['races']}
+
+    def _volume_records(self):
+        return [monster_id for monster_id in self.monsters
+                if self.monsters[monster_id]['source']['file'] == 'MONSTER MANUAL OPQR.txt']
+
+    def test_the_tenth_volume_intakes_alongside_the_first_nine(self):
+        self.assertEqual(len(self._volume_records()), 27)
+        self.assertEqual(len(self.monsters), 392)
+        for expected in ('ogre', 'ogre-4th-level-barbarian', 'ogre-mage', 'black-pudding',
+                         'elder-black-pudding', 'gelatinous-cube', 'gray-ooze', 'ochre-jelly',
+                         'orc', 'otyugh', 'owl-giant', 'owlbear', 'pegasus', 'phantom-fungus',
+                         'phase-spider', 'phasm', 'aasimar', 'tiefling', 'pseudodragon',
+                         'purple-worm', 'rakshasa', 'rast', 'ravid', 'remorhaz', 'roc', 'roper',
+                         'rust-monster'):
+            self.assertIn(expected, self.monsters)
+        for family in ('ooze', 'merrow', 'orc-society', 'half-orcs', 'planetouched',
+                       'training-a-giant-owl', 'training-a-pegasus', 'pseudodragon-companions'):
+            self.assertIn(family, self.families)
+        # The OGRE BARBARIAN and ELDER BLACK PUDDING sections ride their columns.
+        self.assertNotIn('ogre-barbarian', self.families)
+        self.assertNotIn('orcs-as-characters', self.families)
+
+    def test_the_ogre_rakshasa_and_ogre_mage_join_the_races(self):
+        self.assertEqual(sorted(race_id for race_id, race in self.races.items()
+                                if race['source'] == 'MONSTER MANUAL OPQR.txt'),
+                         ['ogre', 'ogre-mage', 'rakshasa'])
+        ogre, mage, rakshasa = (self.races[race_id] for race_id in ('ogre', 'ogre-mage', 'rakshasa'))
+        self.assertEqual([(race['levelAdjustment'], race['sizeId'],
+                           race['own']['effectiveCharacterLevel'], race['reviewFlags'])
+                          for race in (ogre, mage, rakshasa)],
+                         [(2, 'large', 6, []), (7, 'large', 12, []), (7, 'medium', 14, [])])
+        self.assertEqual([race['own']['racialSkillPoints']['minimum']
+                          for race in (ogre, mage, rakshasa)], [1, 1, None])
+        self.assertEqual(mage['own']['speed'], dict(landFeet=40, exceptions=[], flyFeet=40,
+                                                    flyManeuverability='good'))
+        self.assertEqual(mage['own']['spellResistance'], '19')
+        self.assertEqual(rakshasa['own']['spellResistance'], '27 + class levels')
+        self.assertEqual([(weapon['naturalAttackId'], weapon['count'], weapon['damageDice'])
+                          for weapon in rakshasa['own']['naturalWeapons']],
+                         [('bite', 1, '1d6'), ('claw', 2, '1d4')])
+        self.assertEqual(ogre['own']['weaponProficiency'], ['simple weapons', 'martial weapons'])
+        # The mind flayer's capitalized 'Spell resistance equal to …' types too.
+        self.assertEqual(self.races['mind-flayer']['own']['spellResistance'],
+                         '25 + class levels')
+        # ORCS AS CHARACTERS parses, but RACES.txt's orc stays.
+        self.assertNotEqual(self.races['orc']['source'], 'MONSTER MANUAL OPQR.txt')
+
+    def test_the_two_column_tables_type(self):
+        ogre, barbarian = self.monsters['ogre'], self.monsters['ogre-4th-level-barbarian']
+        self.assertEqual((ogre['initiative'], ogre['armorClass']['total'],
+                          ogre['challengeRating'], ogre['levelAdjustment']), (-1, 16, 3, 2))
+        self.assertEqual((barbarian['name'], barbarian['hitPoints'],
+                          [pool['sides'] for pool in barbarian['hitDice']['pools']],
+                          barbarian['challengeRating'], barbarian['sectionHeading']),
+                         ('Ogre, 4th-Level Barbarian', 79, [8, 12], 7, 'Ogre Barbarian'))
+        self.assertEqual([ability['name'] for ability in barbarian['sectionSpecialAbilities']],
+                         ['Rage', 'Trap Sense', 'Uncanny Dodge'])
+        elder = self.monsters['elder-black-pudding']
+        self.assertEqual((elder['hitPoints'], elder['challengeRating'], elder['levelAdjustment'],
+                          elder['abilityScores']['int'], elder['feats']),
+                         (290, 12, None, None, []))
+        self.assertTrue(elder['sectionCombatText'].startswith(
+            'The save DC for the elder black pudding’s acid attack (DC 29)'))
+
+    def test_the_samples_and_corrections_type(self):
+        self.assertEqual([self.monsters[monster_id]['statBlockTitle']
+                          for monster_id in ('orc', 'aasimar', 'tiefling')],
+                         ['Orc, 1st-Level Warrior', 'Aasimar, 1st-Level Warrior',
+                          'Tiefling, 1st-Level Warrior'])
+        self.assertEqual(self.monsters['pseudodragon']['feats'],
+                         [dict(name='Alertness', bonusFeat=False),
+                          dict(name='Weapon Finesse', bonusFeat=True)])
+        self.assertEqual(self.monsters['phase-spider']['specialQualityNames'],
+                         ['Darkvision 60 ft.', 'ethereal jaunt', 'low-light vision'])
+        self.assertEqual(self.monsters['roc']['armorClass']['flatFootedAc'], 15)
+        self.assertEqual(self.monsters['rakshasa']['damageReduction'],
+                         dict(amount=15, damageType='good and piercing'))
+
+    def test_the_pegasus_detects_good_and_evil(self):
+        pegasus = next(ability for ability in self.monsters['pegasus']['specialAbilities']
+                       if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual([(entry['spellId'], entry['note']) for entry in pegasus['atWill']],
+                         [('detect-good', 'within a 60-foot radius'),
+                          ('detect-evil', 'within a 60-foot radius')])
+
+    def test_the_volume_spell_entries_resolve(self):
+        unmatched = [(monster_id, entry['name'])
+                     for monster_id in self._volume_records()
+                     for ability in [*self.monsters[monster_id].get('specialAbilities', ()),
+                                     *self.monsters[monster_id].get('sectionSpecialAbilities', ())]
+                     for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
+                                        ability.get('spellLikeAbilities', {}).get('perDay', ()),
                                         *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values())
                      for entry in collection if entry['spellId'] is None]
         self.assertEqual(unmatched, [])
@@ -1518,10 +1630,10 @@ class MonsterRecordReaderTest(unittest.TestCase):
 
     def test_the_listing_is_name_ordered_and_complete(self):
         records = monster_records(self.core)
-        self.assertEqual(len(records), 365)
+        self.assertEqual(len(records), 392)
         names = [record['name'] for record in records]
         self.assertEqual(names, sorted(names))
-        self.assertEqual(names[0], 'Aboleth')
+        self.assertEqual(names[0], 'Aasimar')
 
 
 if __name__ == '__main__':
