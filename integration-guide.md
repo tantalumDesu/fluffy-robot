@@ -1780,15 +1780,16 @@ total or future import is correct.
 ## The bestiary
 
 - The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`,
-  `MONSTER MANUAL CD.txt`, `MONSTER MANUAL DRAGONS.txt`) are parsed by the bake into
-  `companions.monstersById` (one structured record per creature — 195 across the four volumes) and
-  `companions.monsterFamiliesById` (the prose-only sections that have no creature record: the trait
-  families Angel, Archon, Demon, and Devil, and the society/template sections such as Beholder
-  Society, Creating a Celestial Creature, and DRAGON, TRUE). By owner direction the bestiary is
-  **not held to canon-verbatim**: typos and poor formatting in the transcription are corrected at
-  intake (run-together words, word-break artifacts, missing commas and periods, flattened
-  superscript-B bonus-feat markers), and future volumes are corrected the same way. Mechanical
-  content — figures, lists, wording — is never rewritten beyond such corrections.
+  `MONSTER MANUAL CD.txt`, `MONSTER MANUAL DRAGONS.txt`, `MONSTER MANUAL DEF.txt`) are parsed by the
+  bake into `companions.monstersById` (one structured record per creature — 240 across the five
+  volumes) and `companions.monsterFamiliesById` (the prose-only sections that have no creature
+  record: the trait families Angel, Archon, Demon, Devil, Eladrin, and Elemental, and the
+  society/template sections such as Beholder Society, Creating a Fiendish Creature, and DRAGON,
+  TRUE). By owner direction the bestiary is **not held to canon-verbatim**: typos and poor
+  formatting in the transcription are corrected at intake (run-together words, word-break artifacts,
+  missing commas and periods, flattened superscript-B bonus-feat markers), and future volumes are
+  corrected the same way. Mechanical content — figures, lists, wording — is never rewritten beyond
+  such corrections.
 - The transcriber's convention is the **inline prose block** (the size/type descriptor runs into
   `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
   Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs — one record per
@@ -1805,10 +1806,23 @@ total or future import is correct.
   presence DC, the age's caster level and SR, defenses read out of the Special Abilities cell, and
   the per-age Challenge Rating and Level Adjustment maps cut from the header. The spell-like lists
   print age-gated entries (`darkness (juvenile or older; radius …)`) and type with the gate kept
-  verbatim as `ageGate`; the cleric-spell footnote types as `clericSpellDomains`. A mindless entry
-  (Int —) prints no Skills/Feats lines; the omission records as `None`. Tolerances for transcription
-  damage (a label run into the previous word, an AC missing the comma before `touch`, a type row
-  missing its tab) remain as safety nets for future volumes; everything still fails closed.
+  verbatim as `ageGate`; the cleric-spell footnote types as `clericSpellDomains`. The fifth volume's
+  classed-warrior tables (Dwarf/Duergar, Elf/Drow) and the six-element tables type one record per
+  column like the earlier variant tables; a section whose heading names its creature attaches to it
+  (FORMIAN WORKER, SHRIEKER), so the formian castes' spell-like abilities, the queen's sorcerer
+  list, and the fungi's combat prose type on the creatures themselves. The eladrin's two AC forms
+  type as `armorClass` plus `armorClassAlternate` (the ghaele's globe form); a `Ref —` save types
+  `None`; a `1 (see text)` Challenge Rating types 1 with the parenthetical verbatim on
+  `challengeRatingText`. A mindless entry (Int —) prints no Skills/Feats lines; the omission records
+  as `None`. Tolerances for transcription damage (a label run into the previous word, an AC missing
+  the comma before `touch`, a type row missing its tab) remain as safety nets for future volumes;
+  everything still fails closed.
+- **Spells blocks type from any of the transcribed forms**: the couatl's inline list, the drider's
+  `Typical Sorcerer Spells Known (…, base save DC …): 0—…`, and the ghaele's/queen's per-level
+  paragraphs (`0 - cure minor wounds, …`). A trailing star types as `domainSpell` (the footnote
+  stays in combatText), and named spells resolve from the plain form the monster lists print
+  (`black tentacles` → the catalog's Evard's Black Tentacles); a spell the catalog does not carry
+  (the planetar's domain spell `circle of doom`) keeps its name verbatim with no `spellId`.
 - **Combat prose rides the records**: every entry's COMBAT section is carried as prose
   (`combatText`, with `descriptionText` and paragraph structure preserved), and a prose section
   whose slug matches a creature record attaches to it directly (`sectionDescriptionText` /

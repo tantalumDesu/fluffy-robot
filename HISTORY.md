@@ -2532,6 +2532,39 @@ sometimes forced', 'built-up', 'one-on-one', the green combat paragraph joined m
 missing periods on the green swim speeds, '2nd-level', and the dash-spacing in the green and silver
 SLA lists. Suite 2638 OK. All --checks 0.
 
+## The fifth bestiary volume: classed warriors, elementals, and the formian hive (2026-12-09)
+
+MONSTER MANUAL DEF (Drider through Fungus): 45 more creature records - the classed-warrior tables
+(Dwarf/Duergar and Elf/Drow first-level warriors), the four elements at six sizes each (24
+elementals), the formian hive (five castes), the eladrins (bralani and ghaele), and the standard
+entries (drider, dryad, giant eagle, ethereal filcher/marauder, ettercap, ettin, frost worm, the
+fungi). The catalog now holds 240 creatures and 24 families across the five volumes. Machinery:
+saves accept an em-dash save (the formian queen's 'Ref -', the shrieker's) and type None; the AC
+parser splits the ghaele's two forms into armorClass + armorClassAlternate (and the components group
+went non-greedy - the greedy form had silently mis-bound the globe form's touch/flat figures);
+Challenge Rating tolerates '1 (see text)' (the drow warrior's) with the parenthetical verbatim on
+the text field; combat-prose paragraphs containing tabs (the elemental size tables) stay verbatim
+combatText instead of folding into the ability they follow; the SLA cadence scan tolerates spaces
+and a plain hyphen around the dash (the eladrins' 'At will - aid', the drider's inline lists); and
+the Spells blocks type from every transcribed form - the couatl's inline list, the drider's 'Typical
+Sorcerer Spells Known (... base save DC ...)' inline, and the ghaele's/queen's 'Typical Cleric
+Spells Prepared' per-level paragraphs - with a trailing star typing domainSpell. spell_ref resolves
+named spells from the plain form the monster lists print ('black tentacles' -> the catalog's Evard's
+Black Tentacles; the possessive map handles the catalog's curly apostrophes). The widened Spells
+matcher also newly typed the vol A planetar/solar/aranea lists, surfacing a latent gap: the
+planetar's domain spell 'circle of doom' is not in the corpus spell catalog and keeps its name
+verbatim with no spellId (the designed treatment, now documented in the cross-reference test). The
+formian caste sections and the fungi name their creatures at intake (FORMIAN WORKER, SHRIEKER) so
+the prose attaches and the castes' SLAs and the queen's sorcerer list type on the records.
+Corrections at intake per the standing direction: the spaced-apostrophe possessives, 'fear- less',
+'paleskinned', 'waterbreathing', 'welltraveled', 'hivecities', 'humanoidshaped', 'though' for
+'through', 'Its has', 'A frost worn', 'a violet fungi's', 'come in of shades', the doubled 'is
+about', the missing periods, the 'aberration ,' space, '(Su) :', 'Constitution- based', the backtick
+apostrophe, the drow AC's missing comma, the ELF organization row joined, the degenerate
+elemental-size-table headers normalized (Whirlwind/Vortex/Burn spanning rows folded into single
+header rows), the taskmaster skills note attached, and the duplicate SUBRACES headings disambiguated
+(DWARF SUBRACES, ELF SUBRACES). Suite 2645 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

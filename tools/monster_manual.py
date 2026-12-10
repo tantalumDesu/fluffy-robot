@@ -76,7 +76,7 @@ _OPTIONAL_LABELS = ('Skills', 'Feats')
 # A Level Adjustment of no value prints as an em dash, an en dash, or a plain
 # hyphen depending on the entry (the gauth's 'Level Adjustment: -').
 _DASH_NONE = ('—', '–', '-')
-_AC = re.compile(r'^([-–]?\d+) \((.+)\),? ?touch ?([-–]?\d+), flat-footed ?([-–]?\d+)$')
+_AC = re.compile(r'^([-–]?\d+) \((.+?)\),? ?touch ?([-–]?\d+), flat-footed ?([-–]?\d+)$')
 _BAB = re.compile(r'^([+–-]?\d+|[—–])(?:/([+–-]?\d+|[—–]))?$')
 _ABILITY_ABBRS = {'Strength': 'Str', 'Dexterity': 'Dex', 'Constitution': 'Con',
                   'Intelligence': 'Int', 'Wisdom': 'Wis', 'Charisma': 'Cha'}
@@ -502,7 +502,7 @@ def _sla_body(text):
         # gate's internal ';'/'.' (the black dragon's 'radius 10 feet per age
         # category') does not truncate the list.
         for cadence, segment in re.findall(
-                r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)—'
+                r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)\s*[—–-]\s*'
                 r'((?:[^;.()]|\([^)]*\))+)', paragraph):
             for entry in _split_top_level(segment):
                 match = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
@@ -536,16 +536,27 @@ def _sla_body(text):
                 casterLevelText=caster_level_text, cadenceText=cadence_text)
 
 
-_SPELLS_KNOWN = re.compile(r'Typical Spells Known \(([^;)]+); save DC ([^)]+)\):')
+_SPELLS_KNOWN = re.compile(r'Typical (?:Sorcerer|Cleric)? ?Spells (?:Known|Prepared) '
+                           r'\(([^;)]+?)(?:;|,)\s*(?:base )?save DC ([^)]+)\):')
 
 
 def _known_spells(text):
-    """The couatl's Spells block: slots and save DC, one list per spell level."""
-    slots, dc = _SPELLS_KNOWN.search(text).groups()
+    """The Spells block: slots and save DC, one list per spell level —
+    the couatl's inline list, the drider's sorcerer list on the colon's own
+    line, and the ghaele's/queen's per-level paragraphs ('0 - cure minor
+    wounds, …'). A trailing star marks a domain spell."""
+    match = _SPELLS_KNOWN.search(text)
+    slots, dc = match.groups()
     levels = {}
-    for level, names in re.findall(r'(?m)^(\d+(?:st|nd|rd|th)?|0)\s*[—-]\s*([^;\n]+)', text):
+    for level, names in re.findall(r'(\d+)(?:st|nd|rd|th)?\s*[—–-]\s*([^;]+)',
+                                   text[match.end():]):
         key = re.sub(r'(st|nd|rd|th)$', '', level)
-        levels[key] = [dict(name=name.strip()) for name in _split_top_level(names)]
+        rows = []
+        for name in _split_top_level(names.strip().rstrip('.')):
+            domain_spell = name.endswith('*')
+            rows.append(dict(name=name.rstrip('*').strip(),
+                             domainSpell=domain_spell or None))
+        levels[key] = rows
     if not levels:
         raise ValueError(f'Unparseable spells-known block: {text[:80]!r}')
     return dict(slotsText=slots.strip(), saveDcText=dc.strip(), levels=levels)
@@ -577,7 +588,7 @@ def _special_abilities(combat_text):
         if current is None:
             continue  # the section's lead prose — stays in combatText
         if re.match(r'^(Skills|Feats|Carrying Capacity): ', paragraph) \
-                or paragraph.startswith('*'):
+                or paragraph.startswith('*') or '\t' in paragraph:
             # The trailing class-skill notes and footnote lines stay in
             # combatText — they are not part of the last ability.
             continue
@@ -603,8 +614,27 @@ def _typed(record, values, anomalies, classification=None):
                   speeds=statblock_fields.speeds(values['Speed']),
                   saves=statblock_fields.saves(values['Saves']),
                   abilityScores=statblock_fields.abilities(values['Abilities']))
-    ac_match = _AC.match(values['Armor Class'].replace('–', '-'))
-    if ac_match:
+    armor_class_text = values['Armor Class'].replace('–', '-')
+    ac_match = None
+    alternate_match = None
+    if ', or ' in armor_class_text:
+        first, second = armor_class_text.split(', or ', 1)
+        ac_match = _AC.match(first.strip())
+        alternate_match = _AC.match(second.strip())
+        if ac_match is None or alternate_match is None:
+            ac_match, alternate_match = None, None
+    if ac_match is None:
+        ac_match = _AC.match(armor_class_text)
+    if ac_match is not None and alternate_match is not None:
+        total, components, touch, flat = ac_match.groups()
+        record['armorClass'] = dict(total=int(total), components=components.strip(),
+                                    touchAc=int(touch), flatFootedAc=int(flat))
+        total, components, touch, flat = alternate_match.groups()
+        record['armorClassAlternate'] = dict(total=int(total),
+                                            components=components.strip(),
+                                            touchAc=int(touch),
+                                            flatFootedAc=int(flat))
+    elif ac_match is not None:
         total, components, touch, flat = ac_match.groups()
         record['armorClass'] = dict(total=int(total), components=components.strip(),
                                     touchAc=int(touch), flatFootedAc=int(flat))
@@ -623,7 +653,8 @@ def _typed(record, values, anomalies, classification=None):
     except ValueError:
         anomalies.append('spaceReach')
     rating = values['Challenge Rating']
-    record['challengeRating'] = 0.5 if rating == '1/2' else int(rating)
+    record['challengeRating'] = (0.5 if rating == '1/2'
+                                 else int(re.sub(r' \(see text\)$', '', rating)))
     adjustment = values['Level Adjustment'].strip()
     leading = re.match(r'^[+–-]?\d+', adjustment)
     if leading is not None:

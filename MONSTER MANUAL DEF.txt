@@ -1,0 +1,1252 @@
+MONSTER MANUAL DEF
+
+Drider - Fungus
+
+DRIDER
+Large Aberration Hit Dice: 6d8+18 (45 hp) Initiative: +2 Speed: 30 ft. (6 squares), climb 15 ft. Armor Class: 17 (–1 size, +2 Dex, +6 natural), touch 11, flat-footed 15 Base Attack/Grapple: +4/+10 Attack: Dagger +5 melee (1d6+2/19–20) or bite +6 melee (1d4+1 plus poison) or shortbow +5 ranged (1d8/x3) Full Attack: 2 daggers +3 melee (1d6+2/19–20, 1d6+1/19–20) and bite +1 melee (1d4+1 plus poison); or shortbow +5 ranged (1d8/x3) Space/Reach: 10 ft./5 ft. Special Attacks: Spells, spell-like abilities, poison Special Qualities: Darkvision 60 ft., spell resistance 17 Saves: Fort +5, Ref +4, Will +8 Abilities: Str 15, Dex 15, Con 16, Int 15, Wis 16, Cha 16 Skills: Climb +14, Concentration +9, Hide +10, Listen +9, Move Silently +12, Spot +9 Feats: Combat Casting, Two-Weapon Fighting, Weapon Focus (bite) Environment: Underground Organization: Solitary, pair, or troupe (1–2 plus 7–12 Medium monstrous spiders) Challenge Rating: 7 Treasure: Double standard Alignment: Always chaotic evil Advancement: By character class Level Adjustment: +4
+
+    This strange being has the head and torso of a dark elf and the legs and lower body of a giant spider.
+
+Driders are bloodthirsty creatures that lurk in the depths of the earth, seeking warm-blooded prey of any kind.
+
+Driders are created by the drow’s dark goddess, Lolth. When a dark elf of above average ability reaches 6th level, the goddess may put him or her through a special test. Those who fail the test become driders.
+
+Because they have failed their goddess’s test, driders are outcasts from their own communities. Drow and driders hate one another passionately.
+
+Driders speak Elven, Common, and Undercommon.
+COMBAT
+
+Driders seldom pass up an opportunity to attack other creatures, especially from ambush. They usually begin with a spell assault and often levitate out of the enemy’s reach.
+
+Poison (Ex): Injury, Fortitude DC 16, initial and secondary damage 1d6 Str. The save DC is Constitution based.
+
+Spell-Like Abilities: 1/day—dancing lights (DC 13), clairaudience/clairvoyance, darkness, detect good, detect law, detect magic, dispel magic, faerie fire, levitate, suggestion (DC 16). Caster level 6th. The save DCs are Charisma-based.
+
+Spells: Driders cast spells as 6th-level clerics, wizards, or sorcerers. Drider clerics can choose from the following domains: Chaos, Destruction, Evil, and Trickery. The typical spells prepared shown here are for a drider sorcerer.
+
+Typical Sorcerer Spells Known (6/7/6/4, base save DC 13 + spell level): 0—daze, detect magic, ghost sound, mage hand, ray of frost, read magic, resistance; 1st—mage armor, magic missile, ray of enfeeblement, silent image; 2nd— invisibility, web; 3rd—lightning bolt.
+
+Skills: A drider has a +4 racial bonus on Hide and Move Silently checks. It has a +8 racial bonus on Climb checks and can always choose to take 10 on a Climb check, even if rushed or threatened.
+DRYAD
+Medium Fey Hit Dice: 4d6 (14 hp) Initiative: +4 Speed: 30 ft. (6 squares) Armor Class: 17 (+4 Dex, +3 natural), touch 14, flat-footed 13 Base Attack/Grapple: +2/+2 Attack: Dagger +6 melee (1d4/19–20) or masterwork longbow +7 ranged (1d8/x3) Full Attack: Dagger +6 melee (1d4/19–20) or masterwork longbow +7 ranged (1d8/x3) Space/Reach: 5 ft./5 ft. Special Attacks: Spell-like abilities Special Qualities: Damage reduction 5/cold iron, tree dependent, wild empathy Saves: Fort +3, Ref +8, Will +6 Abilities: Str 10, Dex 19, Con 11, Int 14, Wis 15, Cha 18 Skills: Escape Artist +11, Handle Animal +11, Hide +11, Knowledge (nature) +11, Listen +9, Move Silently +11, Ride +6, Spot +9, Survival +9, Use Rope +4 (+6 with bindings) Feats: Great Fortitude, Weapon Finesse Environment: Temperate forests Organization: Solitary or grove (4–7) Challenge Rating: 3 Treasure: Standard Alignment: Usually chaotic good Advancement: By character class Level Adjustment: —
+
+    The creature blossoms out of the bark of the ancient tree, at first appearing as a new branch before solidifying into a decidedly female shape. She has a wild, unfathomable look in her large, almond-shaped eyes, and her hair has a pronounced, leafy texture, while her skin looks like burnished wood.
+
+Dryads are wild, mysterious entities found deep in secluded woodlands. They defend the trees from any who would fell them and sometimes come into conflict with humans and others who take wood from the forests. Dryads have been known to charm adventurers into helping them defend their homes or hunting down the forest’s enemies—even if those enemies are human loggers and woodcutters.
+
+Dryads remain something of a mystery even to other woodland beings. Tales tell of dryads who took a fancy to handsome elf or human men, charmed them, and held them captive. But since dryads rarely associate with any outside their own kind, these stories may be purely apocryphal. Dryads are more likely to ensnare intruders and then send their charmed “guests” out to deal with threats the dryads cannot handle.
+
+A dryad’s delicate features are much like a female elf’s, though her flesh is like bark or fine wood, and her hair is like a canopy of leaves that changes color with the seasons.
+
+Although they are generally solitary, up to seven dryads have been encountered in one place on rare occasions.
+
+Dryads speak Common, Elven, and Sylvan.
+COMBAT
+
+Shy, intelligent, and resolute, dryads are as elusive as they are alluring—they avoid physical combat and are rarely seen unless they wish to be. If threatened, or in need of an ally, a dryad uses charm person or suggestion, attempting to gain control of the attacker(s) who could help the most against the rest. Any attack on her tree, however, provokes the dryad into a frenzied defense.
+
+Spell-Like Abilities: At will—entangle (DC 13), speak with plants, tree shape; 3/day— charm person (DC 13), deep slumber (DC 15), tree stride; 1/day—suggestion (DC 15). Caster level 6th. The save DCs are Wisdom-based.
+
+Tree Dependent (Su): Each dryad is mystically bound to a single, enormous oak tree and must never stray more than 300 yards from it. Any who do become ill and die within 4d6 hours. A dryad’s oak does not radiate magic.
+
+Wild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that the dryad has a +6 racial bonus on the check.
+DWARF
+	Dwarf, 1st-Level Warrior	Duergar, 1st-Level Warrior
+	Medium Humanoid (Dwarf)	Medium Humanoid (Dwarf)
+Hit Dice:	1d8+2 (6 hp)	1d8+5 (9 hp)
+Initiative:	+0	+0
+Speed:	20 ft. in scale mail (4 squares); base speed 20 ft.	20 ft. in chainmail (4 squares); base speed 20 ft.
+Armor Class:	16 (+4 scale mail, +2 heavy shield), touch 10, flat-footed 16	17 (+5 chainmail, +2 heavy shield), touch 10, flat-footed 17
+Base Attack/Grapple:	+1/+2	+1/+2
+Attack:	Dwarven waraxe +3 melee (1d10+1/x3) or shortbow +1 ranged (1d6/x3)	Warhammer +2 melee (1d8+1/x3) or light crossbow +1 ranged (1d8/19–20)
+Full Attack:	Dwarven waraxe +3 melee (1d10+1/x3) or shortbow +1 ranged (1d6/x3)	Warhammer +2 melee (1d8+1/x3) or light crossbow +1 ranged (1d8/19–20)
+Space/Reach:	5 ft./5 ft.	5 ft./5 ft.
+Special Attacks:	Dwarf traits	Duergar traits, spell-like abilities
+Special Qualities:	Darkvision 60 ft., dwarf traits	Darkvision 60 ft., duergar traits
+Saves:	Fort +4*, Ref +0*, Will –1*	Fort +4*, Ref +0*, Will –1*
+Abilities:	Str 13, Dex 11, Con 14, Int 10, Wis 9, Cha 6	Str 13, Dex 11, Con 14, Int 10, Wis 9, Cha 4
+Skills:	Appraise +2, Craft (blacksmithing) +2, Craft (stonemasonry) +2, Listen +2, Spot +2	Appraise +2, Craft (blacksmithing) +2, Craft (stonemasonry) +2, Listen +3, Move Silently –4, Spot +2
+Feats:	Weapon Focus (dwarven waraxe)	Toughness
+Environment:	Temperate mountains (Deep: Underground)	Underground
+Organization:	Team (2–4), squad (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or clan (30–100 plus 30% noncombatants plus 1 3rd-level sergeant per 10 adults, 5 5th-level lieutenants, and 3 7th-level captains)	Team (2–4), squad (9–16 plus 3 3rd-level sergeants and 1 leader of 3rd–8th level) or clan (20–80 plus 25% noncombatants plus 1 3rd-level sergeant per 5 adults, 3–6 6th-level lieutenants, and 1–4 9th-level captains)
+Challenge Rating:	1/2	1
+Treasure:	Standard coins; double goods; standard items	Standard coins, double goods, standard items
+Alignment:	Often lawful good (Deep: Usually lawful neutral or neutral)	Often lawful evil
+Advancement:	By character class	By character class
+Level Adjustment:	+0	+1
+
+    Stocky, broad of body and extremely muscular, the short figure before you may lack in height but not in physical strength or presence. Wrapped in metal armor and armed with a waraxe, the humanoid has light brown skin, ruddy cheeks, and bright eyes, with black hair and a long, carefully groomed beard and mustache.
+
+Dwarves are noble warriors who excel at metalcraft, stoneworking, and war. They tend to be serious, determined, and very honorable.
+
+Dwarves favor earth tones in their clothing and prefer simple and functional garb. The skin can be very dark, but it is always some shade of tan or brown. Hair color can be black, gray, or brown. Dwarves average 4 feet tall and weigh as much as adult humans.
+
+Dwarves prefer to spend their time making masterpieces of stone, steel, and precious metals. They create durable weapons, craft beautiful jewelry, and cut superior gems. However, they consider it bad taste to flaunt wealth, so few wear jewelry other than one simple piece.
+
+Dwarves speak Dwarven. Most who travel outside dwarven lands (as traders, mercenaries, or adventurers) know the Common tongue, while warriors in the dwarven cities usually learn Goblin to better interrogate and spy on those evil denizens of the deep caves.
+
+Most dwarves encountered outside their home are warriors.
+
+DWARF SOCIETY
+
+Dwarves prefer living in underground cities that they build around mines (although some live on surface outposts). Carved into solid stone, these cities take centuries to complete but remain for ages.
+
+Dwarf society is organized into clans, with distinct family lines within each. A clan is led by a hereditary ruler, usually a king or queen who is a direct descendant of the clan’s founder. Dwarves are strongly loyal to their family, clan, monarch, and people as a whole; in conflicts with other races, even objective dwarves tend to side with their kinfolk. These ties have helped dwarves survive generations of warfare against the evil creatures that live under the earth.
+
+A dwarven city has noncombatant members (usually the young, elderly, and a few adults) equal to 30% of the fighting population; female dwarves are as numerous as males and are accepted in any part of dwarf society, including warriors.
+
+Dwarf clans usually focus on one or two types of craft, such as blacksmithing, making weapons or armor, creating jewelry, engineering, or stonemasonry. To avoid becoming overspecialized, dwarves apprentice some of their young ones to other clans; this practice also helps foster unity. Since dwarves live a long time, these apprenticeships can last many years, even well into adulthood. The chief dwarven deity is Moradin, the god who created their race and the patron of smiths and other skilled craftworkers.
+COMBAT
+
+Dwarves are experts in combat, effectively using their environment and executing well-planned group attacks. They rarely use magic in fights, since they have few wizards or sorcerers (but dwarven clerics throw themselves into battle as heartily as their fellow warriors). If they have time to prepare, they may build deadfalls or other traps involving stone. In addition to the dwarven waraxe and thrown hammer, dwarves also use warhammers, picks, shortbows, heavy crossbows, and maces.
+
+Dwarf Traits (Ex): Dwarves possess the following racial traits.
+
+    +2 Constitution, –2 Charisma.
+
+    Medium size.
+
+    A dwarf’s base land speed is 20 feet. However, dwarves can move at this speed even when wearing medium or heavy armor or when carrying a medium or heavy load.
+
+    Darkvision out to 60 feet.
+
+    Stonecunning: This ability grants a dwarf a +2 racial bonus on Search checks to notice unusual stonework, such as sliding walls, stonework traps, new construction (even when built to match the old), unsafe stone surfaces, shaky stone ceilings, and the like. Something that isn’t stone but that is disguised as stone also counts as unusual stonework. A dwarf who merely comes within 10 feet of unusual stonework can make a Search check as if he were actively searching, and a dwarf can use the Search skill to find stonework traps as a rogue can. A dwarf can also intuit depth, sensing his approximate depth underground as naturally as a human can sense which way is up. Dwarves have a sixth sense about stonework, an innate ability that they get plenty of opportunity to practice and hone in their underground homes.
+
+    Weapon Familiarity: Dwarves treat dwarven waraxes and dwarven urgroshes as martial weapons, rather than exotic weapons.
+
+    Stability: Dwarves are exceptionally stable on their feet. A dwarf has a +4 bonus on ability checks made to resist being bull rushed or tripped when standing on the ground (but not when climbing, flying, riding, or otherwise not standing firmly on the ground).
+
+    +2 racial bonus on saving throws against poison. *Not reflected in the saving throw numbers given here.
+
+    +2 racial bonus on saving throws against spells and spell-like effects. *Not reflected in the saving throw numbers given here.
+
+    +1 racial bonus on attack rolls against orcs (including halforcs) and goblinoids (including goblins, hobgoblins, and bugbears).
+
+    +4 dodge bonus to Armor Class against creatures of the giant type (such as ogres, trolls, and hill giants).
+
+    +2 racial bonus on Appraise checks that are related to stone or metal items.
+
+    +2 racial bonus on Craft checks that are related to stone or metal.
+
+    Automatic Languages: Common, Dwarven. Bonus Languages: Giant, Gnome, Goblin, Orc, Terran, Undercommon.
+
+    Favored Class: Fighter.
+
+The dwarf warrior presented here had the following ability scores before racial adjustments: Str 13, Dex 11, Con 12, Int 10, Wis 9, Cha 8.
+DWARF SUBRACES
+
+The information above is for hill dwarves, the most common variety. There are three other major dwarven subraces, which differ from hill dwarves as follows.
+Deep Dwarf
+
+These dwarves live far underground and tend to be more standoffish with non-dwarves.
+
+Deep dwarves are the same height as other dwarves, but leaner. Their skin sometimes has a reddish tinge, and their large eyes lack the brightness of those of their kindred, being a washed-out blue. Their hair color ranges from bright red to straw blond. They have little contact with surface dwellers, relying on hill dwarves or mountain dwarves to trade goods for them.
+
+Deep dwarves speak Dwarven and Goblin, and occasionally Draconic or Undercommon.
+
+Deep Dwarf Traits (Ex): These traits are in addition to the hill dwarf traits, except where noted.
+
+    Racial bonus on saves against spells and spell-like abilities increases to +3.
+
+    Racial bonus on Fortitude saves against poisons increases to +3.
+
+    Darkvision out to 90 feet.
+
+    Light Sensitivity: Deep dwarves are dazzled in bright sunlight or within the radius of a daylight spell.
+
+Duergar
+
+Sometimes called gray dwarves, these evil beings dwell in the underground.
+
+Most duergar are bald (even the females), and they dress in drab clothing that is designed to blend into stone. In their lairs they may wear jewelry, but it is always kept dull. They war with other dwarves, even allying with other underground creatures from time to time.
+
+Duergar speak Dwarven and Undercommon.
+
+Duergar Traits (Ex): These traits are in addition to the hill dwarf traits, except where noted.
+
+    –4 Charisma instead of –2.
+
+    Darkvision out to 120 feet.
+
+    Immunity to paralysis, phantasms, and poison. This trait replaces the hill dwarf’s +2 racial bonus on saving throws against poison.
+
+    +2 racial bonus on saves against spells and spell-like abilities.
+
+    Spell-Like Abilities: 1/day - enlarge person and invisibility as a wizard of twice the duergar’s class level (minimum caster level 3rd); these abilities affect only the duergar and whatever it carries.
+
+    Light Sensitivity: Duergar are dazzled in bright sunlight or within the radius of a daylight spell.
+
+    +4 racial bonus on Move Silently checks.
+
+    +1 racial bonus on Listen and Spot checks.
+
+    Automatic Languages: Common, Dwarven, Undercommon.
+
+    Bonus Languages: Draconic, Giant, Goblin, Orc, Terran. This trait replaces the hill dwarf’s automatic and bonus languages.
+
+    Favored Class: Fighter.
+
+    Level adjustment +1
+
+    Unlike other dwarves, duergar do not have weapon familiarity with the dwarven waraxe and dwarven urgrosh.
+
+The duergar warrior presented here had the following ability scores before racial adjustments: Str 13, Dex 11, Con 12, Int 10, Wis 9, Cha 8.
+
+Challenge Rating: Duergar with levels in NPC classes have a CR equal to their character level. Duergar with levels in PC classes have a CR equal to their character level +1.
+Mountain Dwarf
+
+Mountain dwarves live deeper under the mountains than hill dwarves but generally not as far underground as deep dwarves. They average about 4-1/2 feet tall and have lighter skin and hair than hill dwarves, but the same general appearance.
+
+EAGLE, GIANT
+Large Magical Beast Hit Dice: 4d10+4 (26 hp) Initiative: +3 Speed: 10 ft. (2 squares), fly 80 ft. (average) Armor Class: 15 (–1 size, +3 Dex, +3 natural), touch 12, flat-footed 12 Base Attack/Grapple: +4/+12 Attack: Claw +7 melee (1d6+4) Full Attack: 2 claws +7 melee (1d6+4) and bite +2 melee (1d8+2) Space/Reach: 10 ft./5 ft. Special Attacks: — Special Qualities: Low-light vision, evasion Saves: Fort +5, Ref +7, Will +3 Abilities: Str 18, Dex 17, Con 12, Int 10, Wis 14, Cha 10 Skills: Knowledge (nature) +2, Listen +6, Sense Motive +4, Spot +15, Survival +3 Feats: Alertness, Flyby Attack Environment: Temperate mountains Organization: Solitary, pair, or eyrie (5–12) Challenge Rating: 3 Treasure: None Alignment: Usually neutral good Advancement: 5–8 HD (Large); 9–12 HD (Huge) Level Adjustment: +2 (cohort)
+
+Giant eagles are intelligent, keen-eyed birds of prey that sometimes associate with good creatures.
+
+Giant eagles attack creatures that appear threatening, especially those intent on raiding the eagles’ nest for eggs or fledglings, which fetch a handsome price in many civilized areas. Young eagles can be trained and are prized as aerial mounts.
+
+A typical giant eagle stands about 10 feet tall, has a wingspan of up to 20 feet, and resembles its smaller cousins in nearly every way except size. It weighs about 500 pounds.
+
+Giant eagles speak Common and Auran.
+COMBAT
+
+A giant eagle typically attacks from a great height, diving earthward at tremendous speed. When it cannot dive, it uses its powerful talons and slashing beak to strike at its target’s head and eyes.
+
+A solitary giant eagle is typically hunting or patrolling in the vicinity of its nest and generally ignores creatures that do not appear threatening. A mated pair attacks in concert, making repeated diving attacks to drive away intruders, and fights to the death to defend their nest or hatchlings.
+
+Evasion (Ex): With a successful Reflex save against an attack that allows a Reflex save for half damage, a giant eagle takes no damage.
+
+Skills: Giant eagles have a +4 racial bonus on Spot checks.
+TRAINING A GIANT EAGLE
+
+Although intelligent, a giant eagle requires training before it can bear a rider in combat. To be trained, a giant eagle must have a friendly attitude toward the trainer (this can be achieved through a successful Diplomacy check). Training a friendly giant eagle requires six weeks of work and a DC 25 Handle Animal check.
+
+Riding a giant eagle requires an exotic saddle. A giant eagle can fight while carrying a rider, but the rider cannot also attack unless he or she succeeds on a Ride check. Giant eagle eggs are worth 2,500 gp apiece on the open market, while chicks are worth 4,000 gp each. Professional trainers charge 1,000 gp to rear or train a giant eagle.
+
+Carrying Capacity: A light load for a giant eagle is up to 300 pounds; a medium load, 301–600 pounds; and a heavy load, 601–900 pounds.
+ELADRIN
+
+The eladrins are a celestial race native to the plane of Arborea. They are knights and lords who roam the cosmos in search of good folk to aid. Eladrins are free-spirited, but they are also mighty champions of good.
+COMBAT
+
+Eladrins are deadly and resolute foes of evil, fearless and clever in battle.
+
+Eladrin Traits: An eladrin possesses the following traits (unless otherwise noted in a creature’s entry).
+
+—Darkvision out to 60 feet and low-light vision.
+
+—Immunity to electricity and petrification.
+
+—Resistance to cold 10 and fire 10.
+
+—Tongues (Su): All eladrins can speak with any creature that has a language, as though using a tongues spell (caster level 14th). This ability is always active.
+BRALANI
+Medium Outsider (Chaotic, Eladrin, Extraplanar, Good) Hit Dice: 6d8+18 (45 hp) Initiative: +8 Speed: 40 ft. (8 squares), fly 100 ft. (perfect) Armor Class: 20 (+4 Dex, +6 natural), touch 14, flat-footed 16 Base Attack/Grapple: +6/+10 Attack: +1 holy scimitar +11 melee (1d6+4/18–20) or +1 holy composite longbow (+4 Str bonus) +11 ranged (1d8+5/x3) or slam +10 melee (1d6+4) Full Attack: +1 holy scimitar +11/+6 melee (1d6+4/18–20) or +1 holy composite longbow (+4 Str bonus) +11/+6 ranged (1d8+5/x3) or slam +10 melee (1d6+4) Space/Reach: 5 ft./5 ft. Special Attacks: Spell-like abilities, whirlwind blast Special Qualities: Alternate form, damage reduction 10/cold iron or evil, darkvision 60 ft., immunity to electricity and petrification, low-light vision, resistance to cold 10 and fire 10, spell resistance 17, tongues Saves: Fort +8, Ref +9, Will +7 Abilities: Str 18, Dex 18, Con 17, Int 13, Wis 14, Cha 14 Skills: Concentration +12, Diplomacy +4, Escape Artist +13, Handle Animal +11, Hide +13, Jump +10, Listen +13, Move Silently +13, Ride +6, Sense Motive +11, Spot +13, Tumble +13, Use Rope +4 (+6 with bindings) Feats: Alertness, Blind-Fight, Improved Initiative Environment: Olympian Glades of Arborea Organization: Solitary, pair, or squad (3–5) Challenge Rating: 6 Treasure: No coins; double goods; standard items Alignment: Always chaotic good Advancement: 7–12 HD (Medium); 13–18 HD (Large) Level Adjustment: +5
+
+    The being before you resembles a short, stocky elf, broad in the shoulders but quick and nimble. Its hair is a bright silver-white, and its eyes are an ever-changing rainbow of hues.
+
+The bralanis are the wildest and most feral of their kind, existing from heartbeat to heartbeat in a glorious, never-ending passion. In addition to their natural form, bralanis can assume the shape of a whirlwind or zephyr of dust, snow, or sand.
+
+Bralanis speak Celestial, Infernal, and Draconic, but can communicate with almost any creature, thanks to their tongues ability.
+Combat
+
+Bralanis prefer the scimitar and bow, the weapons of the desert nomads they most closely resemble.
+
+A bralani’s natural weapons, as well as any weapons it wields, are treated as chaotic-aligned and good-aligned for the purpose of overcoming damage reduction.
+
+Spell-Like Abilities: Caster level 6th. The save DCs are Charisma-based.
+
+At will —blur, charm person (DC 13), gust of wind (DC 14), mirror image, wind wall;
+
+2/day —lightning bolt (DC 15), cure serious wounds (DC 15).
+
+Whirlwind Blast (Su): When in whirlwind form, a bralani can attack with a scouring blast of wind, dealing 3d6 points of damage in a 20-foot line (Reflex DC 16 half). The save DC is Constitution-based.
+
+Alternate Form (Su): A bralani can shift between its humanoid and whirlwind forms as a standard action. In humanoid form, it cannot fly or use its whirlwind blast, but it can use its spell-like abilities and its weapons. In whirlwind form, it can fly, make slam attacks and whirlwind blast attacks, and use spell-like abilities.
+
+A bralani remains in one form until it chooses to assume a new one. A change in form cannot be dispelled, nor does the bralani revert to any particular form when killed. A true seeing spell, however, reveals both forms simultaneously.
+
+Tongues (Su): Bralanis can speak with any creature that has a language, as though using a tongues spell (caster level 14th). This ability is always active.
+GHAELE
+Medium Outsider (Chaotic, Eladrin, Extraplanar, Good) Hit Dice: 10d8+20 (65 hp) Initiative: +5 Speed: 50 ft. (10 squares), fly 150 ft. (perfect) Armor Class: 25 (+1 Dex, +14 natural), touch 11, flat-footed 24, or 14 (+1 Dex, +3 deflection), touch 14, flat-footed 13 Base Attack/Grapple: +10/+17 Attack: +4 holy greatsword +21 melee (2d6+14/19–20) or light ray +11 ranged touch (2d12) Full Attack: +4 holy greatsword +21/+16 melee (2d6+14/19–20) or 2 light rays +11 ranged touch (2d12) Space/Reach: 5 ft./5 ft. Special Attacks: Spell-like abilities, spells, gaze Special Qualities: Alternate form, damage reduction 10/evil and cold iron, darkvision 60 ft., immunity to electricity and petrification, low-light vision, protective aura, resistance to cold 10 and fire 10, spell resistance 28, tongues Saves: Fort +9, Ref +8, Will +10 Abilities: Str 25, Dex 12, Con 15, Int 16, Wis 17, Cha 16 Skills: Concentration +15, Diplomacy +5, Escape Artist +14, Handle Animal +16, Hide +14, Knowledge (any two) +16, Listen +16, Move Silently +14, Ride +16, Sense Motive +16, Spot +16, Use Rope +1 (+3 with bindings) Feats: Combat Expertise, Improved Disarm, Improved Initiative, Improved Trip Environment: Olympian Glades of Arborea Organization: Solitary, pair, or squad (3–5) Challenge Rating: 13 Treasure: No coins; double goods; standard items Alignment: Always chaotic good Advancement: 11–15 HD (Medium); 16–30 HD (Large) Level Adjustment: —
+
+    This creature resembles an elf with a noble bearing. It has pearly, opalescent eyes and seems to give off a radiant aura.
+
+Ghaeles are the knights-errant of the celestials. Wherever evil and tyranny raise their ugly heads, the ghaeles respond. Working behind the scenes more than other eladrins, ghaeles quietly muster resistance and offer guidance to any of good heart with the courage to stand against their oppressors.
+
+A ghaele can take the form of an incorporeal globe of eldritch colors, 5 feet in diameter. A ghaele is about 6 feet tall and weighs about 170 pounds.
+
+Ghaeles speak Celestial, Infernal, and Draconic, but can communicate with almost any creature, thanks to their tongues ability.
+Combat
+
+Ghaeles who enter combat prefer direct confrontation and damaging attacks to more subtle or insidious methods. They usually fight in their humanoid form, wielding incandescent +4 holy greatswords. If a ghaele desires mobility, it assumes its globe form and blasts the enemy with light rays.
+
+A ghaele’s natural weapons, as well as any weapons it wields, are treated as chaotic-aligned and good-aligned for the purpose of overcoming damage reduction.
+
+Spell-Like Abilities: Caster level 12th. The save DCs are Charisma-based.
+
+At will - aid, charm monster (DC 17), color spray (DC 14), comprehend languages, continual flame, cure light wounds (DC 14), dancing lights, detect evil, detect thoughts (DC 15), disguise self, dispel magic, hold monster (DC 18), greater invisibility (self only), major image (DC 16), see invisibility, greater teleport (self plus 50 pounds of objects only);
+
+1/day - chain lightning (DC 19), prismatic spray (DC 20), wall of force.
+
+Spells: Ghaeles in humanoid form can cast divine spells as 14th-level clerics. A ghaele has access to two of the following domains: Air, Animal, Chaos, Good, or Plant (plus any others from its deity). The save DCs are Wisdom-based.
+
+Typical Cleric Spells Prepared (6/7/7/6/5/4/4/3; save DC 13 + spell level):
+
+0 - cure minor wounds, detect magic, guidance, light, resistance, virtue;
+
+1st - bless, calm animals*, command, divine favor, obscuring mist, sanctuary, shield of faith;
+
+2nd - aid, align weapon, bear’s endurance, hold animal*, lesser restoration, remove paralysis, zone of truth;
+
+3rd - daylight, gaseous form*, prayer, remove curse, searing light, water breathing;
+
+4th - death ward, dismissal, divine power, restoration, summon nature’s ally IV (animal)*;
+
+5th - control winds*, flame strike, raise dead, true seeing;
+
+6th - banishment, blade barrier, chain lightning*, heal;
+
+7th - animal shapes*, holy word, summon monster VII.
+
+*Domain spell. Domains: Air and Animal.
+
+Gaze (Su): In humanoid form - slay evil creatures of 5 or less HD, range 60 feet, Will DC 18 negates. Even if the save succeeds, the creature is affected as though by a fear spell for 2d10 rounds. Nonevil creatures, and evil creatures with more than 5 HD, must succeed on a DC 18 Will save or suffer the fear effect. The save DCs are Charisma-based.
+
+Light Ray (Ex): A ghaele in globe form can project light rays with a range of 300 feet. This attack overcomes damage reduction of any type.
+
+Alternate Form (Su): A ghaele can shift between its humanoid and globe forms as a standard action. In humanoid form, it cannot fly or use its light rays, but it can use its gaze attack and spell-like abilities, make physical attacks, and cast spells. In globe form, it can fly, use its light rays, and use spell-like abilities, but it cannot cast spells or use its gaze attack. The globe form is incorporeal, and the ghaele has no Strength score while in that form.
+
+A ghaele remains in one form until it chooses to assume a new one. A change in form cannot be dispelled, nor does the ghaele revert to any particular form when killed. A true seeing spell or ability, however, reveals both forms simultaneously.
+
+Protective Aura (Su): Against attacks made or effects created by evil creatures, this ability provides a +4 deflection bonus to AC and a +4 resistance bonus on saving throws to anyone within 20 feet of the ghaele. Otherwise, it functions as a magic circle against evil effect and a lesser globe of invulnerability, both with a radius of 20 feet (caster level equals ghaele’s HD). (The defensive benefits from the circle are not included in a ghaele’s statistics block.)
+
+Tongues (Su): Ghaeles can speak with any creature that has a language, as though using a tongues spell (caster level 14th). This ability is always active.
+ELEMENTAL
+
+Elementals are incarnations of the elements that compose existence.
+COMBAT
+
+Elementals have varied combat abilities and tactics, but all have the same elemental qualities.
+AIR ELEMENTAL
+	Air Elemental, Small	Air Elemental, Medium	Air Elemental, Large
+	Small Elemental (Air, Extraplanar)	Medium Elemental (Air, Extraplanar)	Large Elemental (Air, Extraplanar)
+Hit Dice:	2d8 (9 hp)	4d8+8 (26 hp)	8d8+24 (60 hp)
+Initiative:	+7	+9	+11
+Speed:	Fly 100 ft. (perfect) (20 squares)	Fly 100 ft. (perfect) (20 squares)	Fly 100 ft. (perfect) (20 squares)
+Armor Class:	17 (+1 size, +3 Dex, +3 natural), touch 14, flat-footed 14	18 (+5 Dex, +3 natural), touch 15, flat-footed 13	20 (–1 size, +7 Dex, +4 natural), touch 16, flat-footed 13
+Base Attack/Grapple:	+1/–3	+3/+4	+6/+12
+Attack:	Slam +5 melee (1d4)	Slam +8 melee (1d6+1)	Slam +12 melee (2d6+2)
+Full Attack:	Slam +5 melee (1d4)	Slam +8 melee (1d6+1)	2 slams +12 melee (2d6+2)
+Space/Reach:	5 ft./5 ft.	5 ft./5 ft.	10 ft./10 ft.
+Special Attacks:	Air mastery, whirlwind	Air mastery, whirlwind	Air mastery, whirlwind
+Special Qualities:	Darkvision 60 ft., elemental traits	Darkvision 60 ft., elemental traits	Damage reduction 5/–, darkvision 60 ft., elemental traits
+Saves:	Fort +0, Ref +6, Will +0	Fort +3, Ref +9, Will +1	Fort +5, Ref +13, Will +2
+Abilities:	Str 10, Dex 17, Con 10, Int 4, Wis 11, Cha 11	Str 12, Dex 21, Con 14, Int 4, Wis 11, Cha 11	Str 14, Dex 25, Con 16, Int 6, Wis 11, Cha 11
+Skills:	Listen +2, Spot +3	Listen +3, Spot +4	Listen +5, Spot +6
+Feats:	Flyby Attack, Improved Initiative B, Weapon Finesse B	Dodge, Flyby Attack, Improved Initiative B, Weapon Finesse B	Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Weapon Finesse B
+Environment:	Elemental Plane of Air	Elemental Plane of Air	Elemental Plane of Air
+Organization:	Solitary	Solitary	Solitary
+Challenge Rating:	1	3	5
+Treasure:	None	None	None
+Alignment:	Usually neutral	Usually neutral	Usually neutral
+Advancement:	3 HD (Small)	5–7 HD (Medium)	9–15 HD (Large)
+Level Adjustment:	—	—	—
+
+	Air Elemental, Huge	Air Elemental, Greater	Air Elemental, Elder
+	Huge Elemental (Air, Extraplanar)	Huge Elemental (Air, Extraplanar)	Huge Elemental (Air, Extraplanar)
+Hit Dice:	16d8+64 (136 hp)	21d8+84 (178 hp)	24d8+96 (204 hp)
+Initiative:	+13	+14	+15
+Speed:	Fly 100 ft. (perfect) (20 squares)	Fly 100 ft. (perfect) (20 squares)	Fly 100 ft. (perfect) (20 squares)
+Armor Class:	21 (–2 size, +9 Dex, +4 natural), touch 17, flat-footed 12	26 (–2 size, +10 Dex, +8 natural), touch 18, flat-footed 16	27 (–2 size, +11 Dex, +8 natural), touch 19, flat-footed 16
+Base Attack/Grapple:	+12/+24	+15/+28	+18/+32
+Attack:	Slam +19 melee (2d8+4)	Slam +23 melee (2d8+5)	Slam +27 melee (2d8+6)
+Full Attack:	2 slams +19 melee (2d8+4)	2 slams +23 melee (2d8+5)	2 slams +27 melee (2d8+6)
+Space/Reach:	15 ft./15 ft.	15 ft./15 ft.	15 ft./15 ft.
+Special Attacks:	Air mastery, whirlwind	Air mastery, whirlwind	Air mastery, whirlwind
+Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits	Damage reduction 10/–, darkvision 60 ft., elemental traits	Damage reduction 10/–, darkvision 60 ft., elemental traits
+Saves:	Fort +9, Ref +19, Will +5	Fort +11, Ref +22, Will +9	Fort +12, Ref +25, Will +10
+Abilities:	Str 18, Dex 29, Con 18, Int 6, Wis 11, Cha 11	Str 20, Dex 31, Con 18, Int 8, Wis 11, Cha 11	Str 22, Dex 33, Con 18, Int 10, Wis 11, Cha 11
+Skills:	Listen +11, Spot +12	Listen +14, Spot +14	Listen +29, Spot +29
+Feats:	Alertness, Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Mobility, Spring Attack, Weapon Finesse B	Alertness, Blind-Fight, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon Finesse B	Alertness, Blind-Fight, Cleave, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon Finesse B
+Environment:	Elemental Plane of Air	Elemental Plane of Air	Elemental Plane of Air
+Organization:	Solitary	Solitary	Solitary
+Challenge Rating:	7	9	11
+Treasure:	None	None	None
+Alignment:	Usually neutral	Usually neutral	Usually neutral
+Advancement:	17–20 HD (Huge)	22–23 HD (Huge)	25–48 HD (Huge)
+Level Adjustment:	—	—	—
+
+    This creature appears to be an amorphous, shifting cloud surrounded by fast-moving currents of air. Darker bits of twirling vapor form the suggestion of two eyes and a mouth, but this could be a trick of the swirling air.
+
+Air elementals are among the swiftest and most agile creatures in existence. They seldom leave their home plane except when summoned elsewhere by a spell.
+
+Air elementals speak Auran, though they rarely choose to do so. The voice of an air elemental sounds like the high-pitched screech of a tornado or the low moan of a midnight storm.
+Combat
+
+Their rapid speed makes air elementals useful on vast battlefields or in extended aerial combat.
+
+Air Mastery (Ex): Airborne creatures take a –1 penalty on attack and damage rolls against an air elemental.
+
+Whirlwind (Su): The elemental can transform itself into a whirlwind once every 10 minutes and remain in that form for up to 1 round for every 2 HD it has. In this form, the elemental can move through the air or along a surface at its fly speed.
+
+The whirlwind is 5 feet wide at the base, up to 30 feet wide at the top, and up to 50 feet tall, depending on the elemental’s size. The elemental controls the exact height, but it must be at least 10 feet.
+
+The elemental’s movement while in whirlwind form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the whirlwind if it touches or enters the whirlwind, or if the elemental moves into or through the creature’s space.
+
+Creatures one or more size categories smaller than the elemental might take damage when caught in the whirlwind (see the table below for details) and may be lifted into the air. An affected creature must succeed on a Reflex save when it comes into contact with the whirlwind or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful winds, automatically taking the indicated damage each round. A creature that can fly is allowed a Reflex save each round to escape the whirlwind. The creature still takes damage but can leave if the save is successful. The DC for saves against the whirlwind’s effects varies with the elemental’s size (see the table). The save DC is Strength based.
+
+Creatures trapped in the whirlwind cannot move except to go where the elemental carries them or to escape the whirlwind. Creatures caught in the whirlwind can otherwise act normally, but must succeed on a Concentration check (DC 15 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the whirlwind at one time as will fit inside the whirlwind’s volume.
+
+The elemental can eject any carried creatures whenever it wishes, depositing them wherever the whirlwind happens to be. A summoned elemental always ejects trapped creatures before returning to its home plane.
+
+If the whirlwind’s base touches the ground, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the whirlwind’s height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment. Those caught in the cloud must succeed on a Concentration check (DC 15 + spell level) to cast a spell.
+
+An elemental in whirlwind form cannot make slam attacks and does not threaten the area around it.
+
+Air Elemental Sizes
+Elemental	Height	Weight	Whirlwind Save DC	Whirlwind Damage	Whirlwind Height
+Small	4 ft.	1 lb.	11	1d4	10–20 ft.
+Medium	8 ft.	2 lb.	13	1d6	10–30 ft.
+Large	16 ft.	4 lb.	16	2d6	10–40 ft.
+Huge	32 ft.	8 lb.	22	2d8	10–50 ft.
+Greater	36 ft.	10 lb.	25	2d8	10–60 ft.
+Elder	40 ft.	12 lb.	28	2d8	10–60 ft.
+EARTH ELEMENTAL
+	Earth Elemental, Small	Earth Elemental, Medium	Earth Elemental, Large
+	Small Elemental (Earth, Extraplanar)	Medium Elemental (Earth, Extraplanar)	Large Elemental (Earth, Extraplanar)
+Hit Dice:	2d8+2 (11 hp)	4d8+12 (30 hp)	8d8+32 (68 hp)
+Initiative:	–1	–1	–1
+Speed:	20 ft. (4 squares)	20 ft. (4 squares)	20 ft. (4 squares)
+Armor Class:	17 (+1 size, –1 Dex, +7 natural), touch 10, flat-footed 17	18 (–1 Dex, +9 natural), touch 9, flat-footed 18	18 (–1 size, –1 Dex, +10 natural), touch 8, flat-footed 18
+Base Attack/Grapple:	+1/+0	+3/+8	+6/+17
+Attack:	Slam +5 melee (1d6+4)	Slam +8 melee (1d8+7)	Slam +12 melee (2d8+7)
+Full Attack:	Slam +5 melee (1d6+4)	Slam +8 melee (1d8+7)	2 slams +12 melee (2d8+7)
+Space/Reach:	5 ft./5 ft.	5 ft./5 ft.	10 ft./10 ft.
+Special Attacks:	Earth mastery, push	Earth mastery, push	Earth mastery, push
+Special Qualities:	Darkvision 60 ft., earth glide, elemental traits	Darkvision 60 ft., earth glide, elemental traits	Damage reduction 5/–, earth glide, darkvision 60 ft., elemental traits
+Saves:	Fort +4, Ref –1, Will +0	Fort +7, Ref +0, Will +1	Fort +10, Ref +1, Will +2
+Abilities:	Str 17, Dex 8, Con 13, Int 4, Wis 11, Cha 11	Str 21, Dex 8, Con 17, Int 4, Wis 11, Cha 11	Str 25, Dex 8, Con 19, Int 6, Wis 11, Cha 11
+Skills:	Listen +3, Spot +2	Listen +4, Spot +3	Listen +6, Spot +5
+Feats:	Power Attack	Cleave, Power Attack	Cleave, Great Cleave, Power Attack
+Environment:	Elemental Plane of Earth	Elemental Plane of Earth	Elemental Plane of Earth
+Organization:	Solitary	Solitary	Solitary
+Challenge Rating:	1	3	5
+Treasure:	None	None	None
+Alignment:	Usually neutral	Usually neutral	Usually neutral
+Advancement:	3 HD (Small)	5–7 HD (Medium)	9–15 HD (Large)
+Level Adjustment:	—	—	—
+
+	Earth Elemental, Huge	Earth Elemental, Greater	Earth Elemental, Elder
+	Huge Elemental (Earth, Extraplanar)	Huge Elemental (Earth, Extraplanar)	Huge Elemental (Earth, Extraplanar)
+Hit Dice:	16d8+80 (152 hp)	21d8+105 (199 hp)	24d8+120 (228 hp)
+Initiative:	–1	–1	–1
+Speed:	30 ft. (6 squares)	30 ft. (6 squares)	30 ft. (6 squares)
+Armor Class:	18 (–2 size, –1 Dex, +11 natural), touch 7, flat-footed 18	20 (–2 size, –1 Dex, +13 natural), touch 7, flat-footed 20	22 (–2 size, –1 Dex, +15 natural), touch 7, flat-footed 22
+Base Attack/Grapple:	+12/+29	+15/+33	+18/+37
+Attack:	Slam +19 melee (2d10+9)	Slam +23 melee (2d10+10)	Slam +27 melee (2d10+11/19–20)
+Full Attack:	2 slams +19 melee (2d10+9)	2 slams +23 melee (2d10+10)	2 slams +27 melee (2d10+11/19–20)
+Space/Reach:	15 ft./15 ft.	15 ft./15 ft.	15 ft./15 ft.
+Special Attacks:	Earth mastery, push	Earth mastery, push	Earth mastery, push
+Special Qualities:	Damage reduction 5/–, earth glide, darkvision 60 ft., elemental traits	Damage reduction 10/–, earth glide, darkvision 60 ft., elemental traits	Damage reduction 10/–, earth glide, darkvision 60 ft., elemental traits
+Saves:	Fort +15, Ref +4, Will +7	Fort +17, Ref +6, Will +9	Fort +19, Ref +7, Will +10
+Abilities:	Str 29, Dex 8, Con 21, Int 6, Wis 11, Cha 11	Str 31, Dex 8, Con 21, Int 8, Wis 11, Cha 11	Str 33, Dex 8, Con 21, Int 10, Wis 11, Cha 11
+Skills:	Listen +10, Spot +9	Listen +14, Spot +14	Listen +29, Spot +29
+Feats:	Awesome Blow, Cleave, Great Cleave, Improved Bull Rush, Iron Will, Power Attack	Alertness, Awesome Blow, Cleave, Great Cleave, Improved Bull Rush, Improved Sunder, Iron Will, Power Attack	Alertness, Awesome Blow, Cleave, Great Cleave, Improved Bull Rush, Improved Critical (slam), Improved Sunder, Iron Will, Power Attack
+Environment:	Elemental Plane of Earth	Elemental Plane of Earth	Elemental Plane of Earth
+Organization:	Solitary	Solitary	Solitary
+Challenge Rating:	7	9	11
+Treasure:	None	None	None
+Alignment:	Usually neutral	Usually neutral	Usually neutral
+Advancement:	17–20 HD (Huge)	22–23 HD (Huge)	25–48 HD (Huge)
+Level Adjustment:	—	—	—
+
+    Like a walking hill, the creature plods nearer on two featureless legs of rock and earth, its clublike arms of jagged stone swinging at its sides, and its featureless head staring blankly in your direction.
+
+Earth elementals are immensely strong and tough. The larger ones can pound almost anything into rubble. They seldom leave their home plane except when summoned elsewhere by a spell.
+
+When summoned to the Material Plane, an earth elemental consists of whatever types of dirt, stones, precious metals, and gems it was conjured from.
+
+Earth elementals speak Terran but rarely choose to do so. An earth elemental’s voice sounds like an echo in a deep tunnel, the rumbling of an earthquake, or the grinding of plates of stone.
+
+Combat
+
+Though an earth elemental moves slowly, it is a relentless opponent. It can travel through solid ground or stone as easily as humans walk on the earth’s surface. It cannot swim, however, and must either walk around a body of water or go through the ground under it. An earth elemental can move along the bottom of a body of water but prefers not to.
+
+Earth Mastery (Ex): An earth elemental gains a +1 bonus on attack and damage rolls if both it and its foe are touching the ground. If an opponent is airborne or waterborne, the elemental takes a –4 penalty on attack and damage rolls. (These modifiers are not included in the statistics block.)
+
+Push (Ex): An earth elemental can start a bull rush maneuver without provoking an attack of opportunity. The combat modifiers given in Earth Mastery, above, also apply to the elemental’s opposed Strength checks.
+
+Earth Glide (Ex): An earth elemental can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing earth elemental flings the elemental back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save.
+
+Earth Elemental Sizes
+Elemental	Height	Weight
+Small	4 ft.	80 lb.
+Medium	8 ft.	750 lb.
+Large	16 ft.	6,000 lb.
+Huge	32 ft.	48,000 lb.
+Greater	36 ft.	54,000 lb.
+Elder	40 ft.	60,000 lb.
+FIRE ELEMENTAL
+	Fire Elemental, Small	Fire Elemental, Medium	Fire Elemental, Large
+	Small Elemental (Fire, Extraplanar)	Medium Elemental (Fire, Extraplanar)	Large Elemental (Fire, Extraplanar)
+Hit Dice:	2d8 (9 hp)	4d8+8 (26 hp)	8d8+24 (60 hp)
+Initiative:	+5	+7	+9
+Speed:	50 ft. (10 squares)	50 ft. (10 squares)	50 ft. (10 squares)
+Armor Class:	15 (+1 size, +1 Dex, +3 natural), touch 12, flat-footed 14	16 (+3 Dex, +3 natural), touch 13, flat-footed 13	18 (–1 size, +5 Dex, +4 natural), touch 14, flat-footed 13
+Base Attack/Grapple:	+1/–3	+3/+4	+6/+12
+Attack:	Slam +3 melee (1d4 plus 1d4 fire)	Slam +6 melee (1d6+1 plus 1d6 fire)	Slam +10 melee (2d6+2 plus 2d6 fire)
+Full Attack:	Slam +3 melee (1d4 plus 1d4 fire)	Slam +6 melee (1d6+1 plus 1d6 fire)	2 slams +10 melee (2d6+2 plus 2d6 fire)
+Space/Reach:	5 ft./5 ft.	5 ft./5 ft.	10 ft./10 ft.
+Special Attacks:	Burn	Burn	Burn
+Special Qualities:	Darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold	Darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold	Damage reduction 5/–, darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold
+Saves:	Fort +0, Ref +4, Will +0	Fort +3, Ref +7, Will +1	Fort +5, Ref +11, Will +2
+Abilities:	Str 10, Dex 13, Con 10, Int 4, Wis 11, Cha 11	Str 12, Dex 17, Con 14, Int 4, Wis 11, Cha 11	Str 14, Dex 21, Con 16, Int 6, Wis 11, Cha 11
+Skills:	Listen +2, Spot +3	Listen +3, Spot +4	Listen +5, Spot +6
+Feats:	Dodge, Improved Initiative B, Weapon Finesse B	Dodge, Improved Initiative B, Mobility, Weapon Finesse B	Dodge, Improved Initiative B, Mobility, Spring Attack, Weapon Finesse B
+Environment:	Elemental Plane of Fire	Elemental Plane of Fire	Elemental Plane of Fire
+Organization:	Solitary	Solitary	Solitary
+Challenge Rating:	1	3	5
+Treasure:	None	None	None
+Alignment:	Usually neutral	Usually neutral	Usually neutral
+Advancement:	3 HD (Small)	5–7 HD (Medium)	9–15 HD (Large)
+Level Adjustment:	—	—	—
+
+	Fire Elemental, Huge	Fire Elemental, Greater	Fire Elemental, Elder
+	Huge Elemental (Fire, Extraplanar)	Huge Elemental (Fire, Extraplanar)	Huge Elemental (Fire, Extraplanar)
+Hit Dice:	16d8+64 (136 hp)	21d8+84 (178 hp)	24d8+96 (204 hp)
+Initiative:	+11	+12	+13
+Speed:	60 ft. (12 squares)	60 ft. (12 squares)	60 ft. (12 squares)
+Armor Class:	19 (–2 size, +7 Dex, +4 natural), touch 15, flat-footed 12	24 (–2 size, +8 Dex, +8 natural), touch 16, flat-footed 16	25 (–2 size, +9 Dex, +8 natural), touch 17, flat-footed 16
+Base Attack/Grapple:	+12/+24	+15/+28	+18/+32
+Attack:	Slam +17 melee (2d8+4 plus 2d8 fire)	Slam +22 melee (2d8+5 plus 2d8 fire)	Slam +26 melee (2d8+6 plus 2d8 fire)
+Full Attack:	2 slams +17 melee (2d8+4 plus 2d8 fire)	2 slams +22 melee (2d8+5 plus 2d8 fire)	2 slams +26 melee (2d8+6 plus 2d8 fire)
+Space/Reach:	15 ft./15 ft.	15 ft./15 ft.	15 ft./15 ft.
+Special Attacks:	Burn	Burn	Burn
+Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold	Damage reduction 10/–, darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold	Damage reduction 10/–, darkvision 60 ft., elemental traits, immunity to fire, vulnerability to cold
+Saves:	Fort +9, Ref +17, Will +7	Fort +11, Ref +20, Will +9	Fort +14, Ref +23, Will +10
+Abilities:	Str 18, Dex 25, Con 18, Int 6, Wis 11, Cha 11	Str 20, Dex 27, Con 18, Int 6, Wis 11, Cha 11	Str 22, Dex 29, Con 18, Int 6, Wis 11, Cha 11
+Skills:	Listen +11, Spot +12	Listen +14, Spot +14	Listen +28, Spot +29
+Feats:	Alertness, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon Finesse B	Alertness, Blind-Fight, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon Finesse B, Weapon Focus (slam)	Alertness, Blind-Fight, Combat Reflexes, Dodge, Improved Initiative B, Great Fortitude, Iron Will, Mobility, Spring Attack, Weapon Finesse B, Weapon Focus (slam)
+Environment:	Elemental Plane of Fire	Elemental Plane of Fire	Elemental Plane of Fire
+Organization:	Solitary	Solitary	Solitary
+Challenge Rating:	7	9	11
+Treasure:	None	None	None
+Alignment:	Usually neutral	Usually neutral	Usually neutral
+Advancement:	17–20 HD (Huge)	22–23 HD (Huge)	25–48 HD (Huge)
+Level Adjustment:	—	—	—
+
+    A mass of ambulatory flame races across the ground, seeming to flicker and spark from a central, humanoid-shaped conflagration. Like a living inferno, the fire-creature’s burning dance of heat and flame brings it ever closer.
+
+Fire elementals are fast and agile. The merest touch from their fiery bodies is sufficient to set many materials aflame.
+
+A fire elemental cannot enter water or any other nonflammable liquid. A body of water is an impassible barrier unless the fire elemental can step or jump over it.
+
+Fire elementals speak Ignan, though they rarely choose to do so. When one speaks, its voice sounds like the crackle and hiss of a great fire.
+Combat
+
+A fire elemental is a fierce opponent that attacks its enemies directly and savagely. It takes joy in burning the creatures and objects of the Material Plane to ashes.
+
+Burn (Ex): A fire elemental’s slam attack deals bludgeoning damage plus fire damage from the elemental’s flaming body. Those hit by a fire elemental’s slam attack also must succeed on a Reflex save or catch on fire. The flame burns for 1d4 rounds. The save DC varies with the elemental’s size (see the table below). A burning creature can take a move action to put out the flame. The save DC is Constitution-based.
+
+Creatures hitting a fire elemental with natural weapons or unarmed attacks take fire damage as though hit by the elemental’s attack, and also catch on fire unless they succeed on a Reflex save.
+
+Fire Elemental Sizes
+Elemental	Height	Weight	Burn Save DC
+Small	4 ft.	1 lb.	11
+Medium	8 ft.	2 lb.	14
+Large	16 ft.	4 lb.	17
+Huge	32 ft.	8 lb.	22
+Greater	36 ft.	10 lb.	24
+Elder	40 ft.	12 lb.	26
+
+WATER ELEMENTAL
+	Water Elemental, Small	Water Elemental, Medium	Water Elemental, Large
+	Small Elemental (Water, Extraplanar)	Medium Elemental (Water, Extraplanar)	Large Elemental (Water, Extraplanar)
+Hit Dice:	2d8+2 (11 hp)	4d8+12 (30 hp)	8d8+32 (68 hp)
+Initiative:	+0	+1	+2
+Speed:	20 ft. (4 squares), swim 90 ft.	20 ft. (4 squares), swim 90 ft.	20 ft. (4 squares), swim 90 ft.
+Armor Class:	17 (+1 size, +6 natural), touch 11, flat-footed 17	19 (+1 Dex, +8 natural), touch 11, flat-footed 18	20 (–1 size, +2 Dex, +9 natural), touch 11, flat-footed 18
+Base Attack/Grapple:	+1/–1	+3/+6	+6/+15
+Attack:	Slam +4 melee (1d6+3)	Slam +6 melee (1d8+4)	Slam +10 melee (2d8+5)
+Full Attack:	Slam +4 melee (1d6+3)	Slam +6 melee (1d8+4)	2 slams +10 melee (2d8+5)
+Space/Reach:	5 ft./5 ft.	5 ft./5 ft.	10 ft./10 ft.
+Special Attacks:	Water mastery, drench, vortex	Water mastery, drench, vortex	Water mastery, drench, vortex
+Special Qualities:	Darkvision 60 ft., elemental traits	Darkvision 60 ft., elemental traits	Damage reduction 5/–, darkvision 60 ft., elemental traits
+Saves:	Fort +4, Ref +0, Will +0	Fort +7, Ref +2, Will +1	Fort +10, Ref +4, Will +2
+Abilities:	Str 14, Dex 10, Con 13, Int 4, Wis 11, Cha 11	Str 16, Dex 12, Con 17, Int 4, Wis 11, Cha 11	Str 20, Dex 14, Con 19, Int 6, Wis 11, Cha 11
+Skills:	Listen +2, Spot +3	Listen +3, Spot +4	Listen +5, Spot +6
+Feats:	Power Attack	Cleave, Power Attack	Cleave, Great Cleave, Power Attack
+Environment:	Elemental Plane of Water	Elemental Plane of Water	Elemental Plane of Water
+Organization:	Solitary	Solitary	Solitary
+Challenge Rating:	1	3	5
+Treasure:	None	None	None
+Alignment:	Usually neutral	Usually neutral	Usually neutral
+Advancement:	3 HD (Small)	5–7 HD (Medium)	9–15 HD (Large)
+Level Adjustment:	—	—	—
+
+	Water Elemental, Huge	Water Elemental, Greater	Water Elemental, Elder
+	Huge Elemental (Water, Extraplanar)	Huge Elemental (Water, Extraplanar)	Huge Elemental (Water, Extraplanar)
+Hit Dice:	16d8+80 (152 hp)	21d8+105 (199 hp)	24d8+120 (228 hp)
+Initiative:	+4	+5	+6
+Speed:	30 ft. (6 squares), swim 120 ft.	30 ft. (6 squares), swim 120 ft.	30 ft. (6 squares), swim 120 ft.
+Armor Class:	21 (–2 size, +4 Dex, +9 natural), touch 12, flat-footed 17	22 (–2 size, +5 Dex, +9 natural), touch 13, flat-footed 17	23 (–2 size, +6 Dex, +9 natural), touch 14, flat-footed 17
+Base Attack/Grapple:	+12/+27	+15/+31	+18/+35
+Attack:	Slam +17 melee (2d10+7)	Slam +21 melee (2d10+8)	Slam +25 melee (2d10+9/19–20)
+Full Attack:	2 slams +17 melee (2d10+7)	2 slams +21 melee (2d10+8)	2 slams +25 melee (2d10+9/19–20)
+Space/Reach:	15 ft./15 ft.	15 ft./15 ft.	15 ft./15 ft.
+Special Attacks:	Water mastery, drench, vortex	Water mastery, drench, vortex	Water mastery, drench, vortex
+Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits	Damage reduction 10/–, darkvision 60 ft., elemental traits	Damage reduction 10/–, darkvision 60 ft., elemental traits
+Saves:	Fort +15, Ref +9, Will +7	Fort +17, Ref +14, Will +9	Fort +19, Ref +16, Will +10
+Abilities:	Str 24, Dex 18, Con 21, Int 6, Wis 11, Cha 11	Str 26, Dex 20, Con 21, Int 8, Wis 11, Cha 11	Str 28, Dex 22, Con 21, Int 10, Wis 11, Cha 11
+Skills:	Listen +11, Spot +12	Listen +14, Spot +14	Listen +29, Spot +29
+Feats:	Alertness, Cleave, Great Cleave, Power Attack, Improved Bull Rush, Iron Will	Alertness, Cleave, Great Cleave, Improved Bull Rush, Improved Sunder, Iron Will, Lightning Reflexes, Power Attack	Alertness, Cleave, Great Cleave, Improved Critical (slam), Improved Bull Rush, Improved Sunder, Iron Will, Lightning Reflexes, Power Attack
+Environment:	Elemental Plane of Water	Elemental Plane of Water	Elemental Plane of Water
+Organization:	Solitary	Solitary	Solitary
+Challenge Rating:	7	9	11
+Treasure:	None	None	None
+Alignment:	Usually neutral	Usually neutral	Usually neutral
+Advancement:	17–20 HD (Huge)	22–23 HD (Huge)	25–48 HD (Huge)
+Level Adjustment:	—	—	—
+
+    A vortex of water rolls across the ground, though it never seems to crash or lose its shape. The waves cascade and storm around a central, humanoid-shaped whirlpool, with watery appendages that pound with the force of an ocean storm.
+
+A water elemental can be as ferocious and powerful as a stormy sea.
+
+A water elemental can’t venture more than 180 feet from the body of water from which it was conjured.
+
+Water elementals speak Aquan but rarely choose to do so. When one speaks, its voice sounds like the crashing of waves on a rocky shore or the howls of an ocean gale.
+Combat
+
+A water elemental prefers to fight in a large body of water where it can disappear beneath the waves and suddenly swell up behind its opponents.
+
+Water Mastery (Ex): A water elemental gains a +1 bonus on attack and damage rolls if both it and its opponent are touching water. If the opponent or the elemental is touching the ground, the elemental takes a –4 penalty on attack and damage rolls. (These modifiers are not included in the statistics block.)
+
+A water elemental can be a serious threat to a ship that crosses its path. An elemental can easily overturn small craft (5 feet of length per Hit Die of the elemental) and stop larger vessels (10 feet long per HD). Even large ships (20 feet long per HD) can be slowed to half speed.
+
+Drench (Ex): The elemental’s touch puts out torches, campfires, exposed lanterns, and other open flames of nonmagical origin if these are of Large size or smaller. The creature can dispel magical fire it touches as dispel magic (caster level equals elemental’s HD).
+
+Vortex (Su): The elemental can transform itself into a whirlpool once every 10 minutes, provided it is underwater, and remain in that form for up to 1 round for every 2 HD it has. In vortex form, the elemental can move through the water or along the bottom at its swim speed. The vortex is 5 feet wide at the base, up to 30 feet wide at the top, and 10 feet or more tall, depending on the elemental’s size. The elemental controls the exact height, but it must be at least 10 feet.
+
+The elemental’s movement while in vortex form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the vortex if it touches or enters the vortex, or if the elemental moves into or through the creature’s space.
+
+Creatures one or more size categories smaller than the elemental might take damage when caught in the vortex (see the table below for details) and may be swept up by it. An affected creature must succeed on a Reflex save when it comes into contact with the vortex or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful currents, automatically taking damage each round. An affected creature is allowed a Reflex save each round to escape the vortex. The creature still takes damage, but can leave if the save is successful. The DC for saves against the vortex’s effects varies with the elemental’s size. The save DC is Strength-based.
+
+Creatures trapped in the vortex cannot move except to go where the elemental carries them or to escape the whirlwind. Creatures caught in the whirlwind can otherwise act normally, but must make a Concentration check (DC 10 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the vortex at one time as will fit inside the vortex’s volume.
+
+The elemental can eject any carried creatures whenever it wishes, depositing them wherever the vortex happens to be. A summoned elemental always ejects trapped creatures before returning to its home plane.
+
+If the vortex’s base touches the bottom, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the vortex’s height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment. Those caught in the cloud must make a Concentration check (DC 15 + spell level) to cast a spell.
+
+An elemental in vortex form cannot make slam attacks and does not threaten the area around it.
+
+Skills: A water elemental has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
+
+Water Elemental Sizes
+Elemental	Height	Weight	Vortex Save DC	Vortex Damage	Vortex Height
+Small	4 ft.	34 lb.	13	1d4	10–20 ft.
+Medium	8 ft.	280 lb.	15	1d6	10–30 ft.
+Large	16 ft.	2,250 lb.	19	2d6	10–40 ft.
+Huge	32 ft.	18,000 lb.	25	2d8	10–50 ft.
+Greater	36 ft.	21,000 lb.	28	2d8	10–60 ft.
+Elder	40 ft.	24,000 lb.	31	2d8	10–60 ft.
+
+ELF
+	Elf, 1st-Level Warrior	Drow, 1st-Level Warrior
+	Medium Humanoid (Elf)	Medium Humanoid (Elf)
+Hit Dice:	1d8 (4 hp)	1d8 (4 hp)
+Initiative:	+1	+1
+Speed:	30 ft. (6 squares)	30 ft. (6 squares)
+Armor Class:	15 (+1 Dex, +3 studded leather, +1 light shield), touch 11, flat-footed 14	16 (+1 Dex, +4 chain shirt, +1 light shield), touch 11, flat-footed 15
+Base Attack/Grapple:	+1/+2	+1/+2
+Attack:	Longsword +2 melee (1d8+1/19–20) or longbow +3 ranged (1d8/x3)	Rapier +3 melee (1d6+1/18–20) or hand crossbow +2 ranged (1d4/19–20)
+Full Attack:	Longsword +2 melee (1d8+1/19–20) or longbow +3 ranged (1d8/x3)	Rapier +3 melee (1d6+1/18–20) or hand crossbow +2 ranged (1d4/19–20)
+Space/Reach:	5 ft./5 ft.	5 ft./5 ft.
+Special Attacks:	None	Poison, spell-like abilities
+Special Qualities:	Elven traits	Drow traits, spell resistance 12
+Saves:	Fort +2, Ref +1, Will –1*	Fort +2, Ref +1, Will –1*
+Abilities:	Str 13, Dex 13, Con 10, Int 10, Wis 9, Cha 8	Str 13, Dex 13, Con 10, Int 12, Wis 9, Cha 10
+Skills:	Hide +1, Listen +2, Search +3, Spot +2	Hide +0, Listen +2, Search +4, Spot +3
+Feats:	Weapon Focus (longbow)	Weapon Focus (rapier)
+Environment:	Temperate forest (Half-elf: Temperate forests) (Aquatic: Temperate aquatic) (Gray: Temperate mountains) (Wild: Warm forests) (Wood: Temperate forests)	Underground
+Organization:	Squad (2–4), company (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or band (30–100 plus 20% noncombatants plus 1 3rd-level sergeant per 10 adults, 5 5th-level lieutenants, and 3 7th-level captains)	Squad (2–4), patrol (5–8 plus 2 2nd-level sergeants and 1 leader of 3rd–6th level), or band (20–50 plus 10% noncombatants plus 1 2nd-level sergeant per 5 adults, 2d4 6th-level lieutenants, and 1d4 9th-level captains)
+Challenge Rating:	1/2	1 (see text)
+Treasure:	Standard	Standard
+Alignment:	Usually chaotic good (Wood: Usually neutral)	Usually neutral evil
+Advancement:	By character class	By character class
+Level Adjustment:	+0	+2
+
+    This humanoid, slender and slightly shorter than a human, has pale skin and dark hair. Pointed ears grace the sides of its elongated head. It wears armor with a natural, forest-themed design that appears organic instead of worked and crafted.
+
+Elves are aloof guardians of the forests, studying magic and swordplay for the duration of their long lives.
+
+Elves average 5 feet tall and typically weigh just over 100 pounds. They live on fruits and grains, though they occasionally hunt for fresh meat. Elves prefer colorful clothes, usually with a green-and-gray cloak that blends well with the colors of the forest. They appreciate beautiful things, from elegant jewelry to attractive flowers to decorated clothing and tools.
+
+Like dwarves, elves are craftmasters, although they work in wood and metal rather than metal and stone. Elven items are prized by other races, and many elven communities have become prosperous by trading crafted goods with other peoples in and out of the forests.
+
+Elves speak Elven, and most also know Common and Sylvan.
+
+Most elves encountered outside their homes are warriors; the information presented here is for one of 1st level.
+
+ELF SOCIETY
+
+Elves believe that independence and freedom for the individual are more important than the rigid structures of civilization, so they tend to live and travel in small bands. These bands accept the loose authority of a noble, who in turn owes allegiance to an elven monarch (who rules his or her own band directly).
+
+Elves live in harmony with nature, building temporary camps that blend into the trees—or are in the branches of the trees, away from prying eyes. They frequently have animal guardians or giant eagles watching their homes. An elven settlement contains noncombatants (mostly children) equal to 20% of the fighting population. Elf society is egalitarian, and males or females may be found in almost any role.
+
+Their long life span gives elves a patient perspective and allows them to take pleasure in the enduring beauty of the natural world. They don’t see the point in short-term gains and instead learn things that will provide joy for years to come, such as stories, music, art, and dance. Treasures such as elven music and crafts disguise the fact that elves are dedicated warriors determined to check the spread of evil in the forests.
+
+Elves eat little, and although they are omnivorous, they eat more plants than meat. This is partly because of their affinity with nature (they believe a harvested plant causes less disruption to nature than a slain animal) and partly because their fondness for roving requires food that is preserved more easily.
+
+The chief elf deity is Corellon Larethian, who is the creator and protector of the race.
+COMBAT
+
+Elves are cautious warriors and take time to analyze their opponents and the location of the fight if at all possible, maximizing their advantage by using ambushes, snipers, and camouflage. They prefer to fire from cover and retreat before they are found, repeating this maneuver until all of their enemies are dead.
+
+They prefer longbows, shortbows, rapiers, and longswords. In melee, elves are graceful and deadly, using complex maneuvers that are beautiful to observe. Their wizards often use sleep spells during combat because these won’t affect other elves.
+
+Elf Traits (Ex): Elves possess the following racial traits.
+
+    +2 Dexterity, –2 Constitution.
+
+    Medium size.
+
+    An elf’s base land speed is 30 feet.
+
+    Immunity to sleep spells and effects, and a +2 racial saving throw bonus against enchantment spells or effects. (Not reflected in the saving throw modifiers given here.)
+
+    Low-light vision.
+
+    Weapon Proficiency: Elves are automatically proficient with the longsword, rapier, longbow, composite longbow, shortbow, and composite shortbow.
+
+    +2 racial bonus on Listen, Search, and Spot checks. An elf who merely passes within 5 feet of a secret or concealed door is entitled to a Search check to notice it as if she were actively looking for it.
+
+    Automatic Languages: Common, Elven. Bonus Languages: Draconic, Gnoll, Gnome, Goblin, Orc, Sylvan.
+
+    Favored Class: Wizard.
+
+The elf warrior presented here had the following ability scores before racial adjustments: Str 13, Dex 11, Con 12, Int 10, Wis 9, Cha 8.
+ELF SUBRACES
+
+The above information describes the high elf, the most common variety. There are five other major subraces of elf, in addition to half-elves, who share enough elven characteristics to be included here.
+Half-Elf
+
+Half-elves are not truly an elf subrace, but they are often mistaken for elves. Half-elves usually inherit a good blend of their parents’ physical characteristics.
+
+Half-Elf Traits (Ex): Half-elves possess the following racial traits.
+
+    Medium size.
+
+    A half-elf’s base land speed is 30 feet.
+
+    Immunity to sleep spells and similar magical effects, and a +2 racial bonus on saving throws against enchantment spells or effects.
+
+    Low-light vision.
+
+    +1 racial bonus on Listen, Search, and Spot checks. A half-elf does not have the elf’s ability to notice secret doors simply by passing near them.
+
+    +2 racial bonus on Diplomacy and Gather Information checks: Half-elves get along naturally with all people. This bonus may not apply in situations or settings where half-elves are viewed with distrust.
+
+    Elven Blood: For all effects related to race, a half-elf is considered an elf. Half-elves, for example, are just as vulnerable to special effects that affect elves as their elf ancestors are, and they can use magic items that are only usable by elves.
+
+    Automatic Languages: Common, Elven. Bonus Languages: Any (other than secret languages, such as Druidic).
+
+    Favored Class: Any. When determining whether a multiclass half-elf takes an experience point penalty for multiclassing, her highest-level class does not count.
+
+Aquatic Elf
+
+    This humanoid is slender and slightly shorter than a human. It has pale, greenish silver skin and emerald green hair. Its ears are pointed, and its fingers and toes are partially webbed.
+
+Also called sea elves, these creatures are water-breathing cousins to land-dwelling elves. They cavort amid the waves and the ocean depths with allies such as dolphins and whales. Aquatic elves fight underwater with tridents, spears, and nets. Many aquatic elves revere Deep Sashelas, an undersea god of knowledge and beauty.
+
+Aquatic Elf Traits (Ex): These traits are in addition to the high elf traits, except where noted.
+
+    +2 Dexterity, –2 Intelligence. These adjustments replace the high elf’s ability score adjustments.
+
+    An aquatic elf has the aquatic subtype.
+
+    An aquatic elf has a swim speed of 40 feet.
+
+    Gills: Aquatic elves can survive out of the water for 1 hour per point of Constitution (after that, refer to the suffocation rules).
+
+    Superior Low-Light Vision: Aquatic elves can see four times as far as a human in starlight, moonlight, torchlight, and similar conditions of low illumination. This trait replaces the high elf’s low-light vision.
+
+    Favored Class: Fighter. This trait replaces the high elf’s favored class.
+
+
+Drow
+
+    This humanoid is slender and shorter than a human. It has jet black skin and white hair.
+
+Also known as dark elves, drow are a depraved and evil subterranean offshoot.
+
+White is the most common hair color among drow, but almost any pale shade is possible. Drow tend to be smaller and thinner than other sorts of elves, and their eyes are often a vivid red. Their society is matriarchal and rigidly controlled by the priesthood.
+
+The drow’s patron deity is the spider goddess Lolth. Female drow favor the cleric class rather than wizard and have access to two of the following domains: Chaos, Destruction, Evil, or Trickery. Drow usually coat their arrows with a potent venom.
+
+Poison (Ex): An opponent hit by a drow’s poisoned weapon must succeed on a DC 13 Fortitude save or fall unconscious. After 1 minute, the subject must succeed on another DC 13 Fortitude save or remain unconscious for 2d4 hours. A typical drow carries 1d4–1 doses of drow knockout poison. Drow typically coat arrows and crossbow bolts with this poison, but it can also be applied to a melee weapon. Note that drow have no special ability to apply poison without risking being poisoned themselves. Since this poison is not a magical effect, drow and other elves are susceptible to it.
+
+Drow Traits (Ex): These traits are in addition to the high elf traits, except where noted.
+
+    +2 Intelligence, +2 Charisma.
+
+    Darkvision out to 120 feet. This trait replaces the high elf’s low-light vision.
+
+    Spell resistance equal to 11 + class levels.
+
+    +2 racial bonus on Will saves against spells and spell-like abilities.
+
+    Spell-Like Abilities: Drow can use the following spell-like abilities once per day: dancing lights, darkness, faerie fire. Caster level equals the drow’s class levels.
+
+    Weapon Proficiency: A drow is automatically proficient with the hand crossbow, the rapier, and the short sword. This trait replaces the high elf’s weapon proficiency.
+
+    Automatic Languages: Common, Elven, Undercommon. Bonus Languages: Abyssal, Aquan, Draconic, Drow Sign Language, Gnome, Goblin. This trait replaces the high elf’s automatic and bonus languages.
+
+    Light Blindness: Abrupt exposure to bright light (such as sunlight or a daylight spell) blinds drow for 1 round. On subsequent rounds, they are dazzled as long as they remain in the affected area.
+
+    Favored Class: Wizard (male) or cleric (female). This trait replaces the high elf’s favored class.
+
+    Level adjustment +2.
+
+The drow warrior presented here had the following ability scores before racial adjustments: Str 13, Dex 11, Con 12, Int 10, Wis 9, Cha 8.
+
+Challenge Rating: Drow with levels in NPC classes have a CR equal to their character level. Drow with levels in PC classes have a CR equal to their character level +1.
+Gray Elf
+
+    This humanoid is slender and nearly as tall as a human. It is paleskinned and dark-haired, with pointed ears.
+
+Gray elves are the most noble and regal of all elves. Taller and grander in physical appearance than others of their race, gray elves have a reputation for being aloof and arrogant (even by elven standards). They certainly are more reclusive than high elves, living in isolated mountain citadels and allowing entry only to a select few outsiders. They have either silver hair and amber eyes or pale golden hair and violet eyes. They prefer clothing of white, silver, yellow, or gold, with cloaks of deep blue or purple.
+
+Gray Elf Traits (Ex): These traits are in addition to the high elf traits.
+
+    +2 Intelligence, –2 Strength.
+
+Wild Elf
+
+    This humanoid is slender and shorter than a human. It has dark brown skin, pointed ears, and black hair.
+
+Wild elves, also known as grugach, are barbaric and tribal. Wild elves’ hair color ranges from black to light brown, lightening to silvery white with age. They dress in simple clothing of animal skins and basic plant weaves. Though other elves consider them savages, they contend that they are the true elves, for the rest have lost their primal elven essence in needing to build. Nomadic and rugged, wild elves favor the sorcerer class rather than wizard, although many are barbarians as well.
+
+Wild Elf Traits (Ex): These traits are in addition to the high elf traits, except where noted.
+
+    +2 Dexterity, –2 Intelligence. These adjustments replace the high elf’s ability score adjustments.
+
+    Favored Class: Sorcerer. This trait replaces the high elf’s favored class.
+
+Wood Elf
+
+Also called sylvan elves, members of this subrace live deep in primordial forests. Their hair color ranges from yellow to a coppery red, and they are more muscular than other elves. Their clothing is in dark shades of green and earth tones to better blend in with their natural surroundings. Their homes are sometimes guarded by giant owls or leopards.
+
+Wood Elf Traits (Ex): These traits are in addition to the high elf traits, except where noted.
+
+    +2 Strength, –2 Intelligence.
+
+    Favored Class: Ranger. This trait replaces the high elf’s favored class.
+
+ETHEREAL FILCHER
+Medium Aberration Hit Dice: 5d8 (22 hp) Initiative: +8 Speed: 40 ft. (8 squares) Armor Class: 17 (+4 Dex, +3 natural), touch 14, flat-footed 13 Base Attack/Grapple: +3/+3 Attack: Bite +3 melee (1d4) Full Attack: Bite +3 melee (1d4) Space/Reach: 5 ft./5 ft. Special Attacks: — Special Qualities: Darkvision 60 ft., detect magic, ethereal jaunt Saves: Fort +1, Ref +5, Will +5 Abilities: Str 10, Dex 18, Con 11, Int 7, Wis 12, Cha 10 Skills: Listen +9, Sleight of Hand +12, Spot +9 Feats: Dodge, Improved Initiative Environment: Underground Organization: Solitary Challenge Rating: 3 Treasure: No coins; standard goods; double items Alignment: Usually neutral Advancement: 6–7 HD (Medium); 8–15 HD (Large) Level Adjustment: —
+
+    This bizarre creature stands nearly as tall as a human, but that’s where the similarity ends. It has a baglike body that balances on a single, powerful leg that ends in a prehensile foot. Its face is located in the center of its body, with four eyes and a large mouth. Four long, multijointed arms extend from the body, each ending in long, slender fingers.
+
+Ethereal filchers are bizarre-looking creatures with a penchant for snatching trinkets from passersby. Their ability to move quickly between the Ethereal Plane and the Material Plane makes them spectacular pickpockets.
+
+Ethereal filchers dwell on the Material Plane, where they stuff their lairs with all manner of refuse. They prefer secluded, inaccessible spots, such as the bottom of an abandoned well or mine shaft, an alpine cave, or the basement of a ruined building.
+
+Ethereal filchers do not speak.
+COMBAT
+
+An ethereal filcher prowls about, using its ethereal jaunt ability to move about unseen (and often through solid objects). Upon locating a likely mark, it shifts to the Material Plane, attempting to catch its victim unaware. The creature attempts to seize an item, then retreats quickly back to the Ethereal Plane. It is not above delivering a bite to distract its target. Once it secures a trinket, it scurries back to its lair to admire its prize. When badly wounded, a filcher escapes rather than continuing the fight.
+
+Any number of simple ruses can blunt a filcher’s attack.
+
+Detect Magic (Su): Ethereal filchers can detect magic as the spell (caster level 5th) at will.
+
+Ethereal Jaunt (Su): An ethereal filcher can shift from the Ethereal Plane to the Material Plane as part of any move action, and shift back again as a free action. It can remain on the Ethereal Plane for 1 round before returning to the Material Plane. The ability is otherwise identical with the ethereal jaunt spell (caster level 15th).
+
+Skills: Ethereal filchers have a +8 racial bonus on Sleight of Hand checks, and a +4 racial bonus on Listen and Spot checks.
+ETHEREAL MARAUDER
+Medium Magical Beast (Extraplanar) Hit Dice: 2d10 (11 hp) Initiative: +5 Speed: 40 ft. (8 squares) Armor Class: 14 (+1 Dex, +3 natural), touch 11, flat-footed 13 Base Attack/Grapple: +2/+4 Attack: Bite +4 melee (1d6+3) Full Attack: Bite +4 melee (1d6+3) Space/Reach: 5 ft./5 ft. Special Attacks: — Special Qualities: Darkvision 60 ft., ethereal jaunt Saves: Fort +3, Ref +4, Will +1 Abilities: Str 14, Dex 12, Con 11, Int 7, Wis 12, Cha 10 Skills: Listen +5, Move Silently +5, Spot +4 Feats: Improved Initiative Environment: Ethereal Plane Organization: Solitary Challenge Rating: 3 Treasure: None Alignment: Always neutral Advancement: 3–4 HD (Medium); 5–6 HD (Large) Level Adjustment: —
+
+    This creature resembles a bipedal lizard with a sinuous tail. Its most disturbing feature is its lack of a head. Instead it has a gaping maw surrounded by three powerful mandibles; gleaming, jet-black teeth line the inner mouth. Three small eyes ring the maw, interspersed with the mandibles.
+
+Ethereal marauders are aggressive predators that can move quickly from the Ethereal Plane to attack opponents on the Material Plane.
+
+Ethereal marauders live and hunt on the Ethereal Plane. Their ecology and habits are obscure at best—few have observed them in their natural habitat for any length of time, and their appearances on the Material Plane are limited to those occasions when they are attacking prey. They are assumed to have no society or culture in the traditional sense, being motivated solely by the need for sustenance and survival.
+
+Ethereal marauders’ coloration ranges from bright blue to deep violet. An ethereal marauder stands about 4 feet tall, but its overall length is about 7 feet. It weighs about 200 pounds.
+
+Ethereal marauders speak no known languages. Survivors of their attacks on the Material Plane claim that they emit an eerie, high whine that varies in pitch depending on the creature’s speed and health.
+COMBAT
+
+Once a marauder locates prey, it shifts to the Material Plane to attack, attempting to catch its victim flat-footed. The creature bites its victim, then retreats quickly back to the Ethereal Plane. When badly hurt or wounded, a marauder escapes to its home plane rather than continuing the fight.
+
+Ethereal Jaunt (Su): An ethereal marauder can shift from the Ethereal Plane to the Material Plane as a free action, and shift back again as a move action. The ability is otherwise identical with the ethereal jaunt spell (caster level 15th).
+
+Skills: Ethereal marauders have a +2 racial bonus on Listen, Move Silently, and Spot checks.
+ETTERCAP
+Medium Aberration Hit Dice: 5d8+5 (27 hp) Initiative: +3 Speed: 30 ft. (6 squares), climb 30 ft. Armor Class: 14 (+3 Dex, +1 natural), touch 13, flat-footed 11 Base Attack/Grapple: +3/+5 Attack: Bite +5 melee (1d8+2 plus poison) Full Attack: Bite +5 melee (1d8+2 plus poison) and 2 claws +3 melee (1d3+1) Space/Reach: 5 ft./5 ft. Special Attacks: Poison, web Special Qualities: Low-light vision Saves: Fort +4, Ref +4, Will +6 Abilities: Str 14, Dex 17, Con 13, Int 6, Wis 15, Cha 8 Skills: Climb +10, Craft (trapmaking) +4, Hide +9, Listen +4, Spot +8 Feats: Great Fortitude, Multiattack Environment: Warm forests Organization: Solitary, pair, or troupe (1–2 plus 2–4 Medium monstrous spiders) Challenge Rating: 3 Treasure: Standard Alignment: Usually neutral evil Advancement: 6–7 HD (Medium); 8–15 HD (Large) Level Adjustment: +4
+
+    This revolting creature resembles a cross between a gangly human and a bloated spider. It has long, slender arms and legs protruding from a rounded, fleshy body. It has a spider’s head with a pair of bulbous black eyes.
+
+Although not very intelligent, ettercaps are cunning predators. Like the monstrous spiders in whose company they are often found, they are skilled hunters and trappers.
+
+Lurking in dark shadows, ettercaps are solitary creatures that exist only to eat and breed. They often make their homes near well-traveled paths or game trails, where food is plentiful. They savor the taste of still-living flesh, often consuming incapacitated prey before it dies.
+
+Ettercaps are very fond of spiders and often keep them as others keep bees. Some ettercaps have a number of monstrous spiders as pets, which are as loyal to it as a dog is to a human master. An ettercap is about 6 feet tall and weighs about 200 pounds.
+
+Ettercaps speak Common.
+COMBAT
+
+Ettercaps are not brave creatures, but their cunning traps often ensure that the enemy never draws a weapon. When an ettercap does engage its enemies, it attacks with its keen-edged claws and venomous bite. It usually will not come within melee reach of any foe that is still able to move.
+
+Poison (Ex): Injury, Fortitude DC 15, initial damage 1d6 Dex, secondary damage 2d6 Dex. The save DC is Constitution based and includes a +2 racial bonus.
+
+Web (Ex): An ettercap can throw a web eight times per day. This is similar to an attack with a net but has a maximum range of 50 feet, with a range increment of 10 feet, and is effective against targets of up to Medium size. The web anchors the target in place, allowing no movement.
+
+An entangled creature can escape with a DC 13 Escape Artist check or burst the web with a DC 17 Strength check. The check DCs are Constitution-based, and the Strength check DC includes a +4 racial bonus. The web has 6 hit points, hardness 0, and takes double damage from fire.
+
+Ettercaps can also create sheets of sticky webbing from 5 to 60 feet square. They usually position these to snare flying creatures but can also try to trap prey on the ground. Approaching creatures must succeed on a DC 20 Spot check to notice a web, or they stumble into it and become trapped as though by a successful web attack. Attempts to escape or burst the webbing receive a +5 bonus if the trapped creature has something to walk on or grab while pulling free. Each 5-foot-square section has 6 hit points, hardness 0, and takes double damage from fire.
+
+An ettercap can move across its own sheet web at its climb speed and can determine the exact location of any creature touching the web.
+
+Skills: Ettercaps have a +4 racial bonus on Craft (trapmaking), Hide, and Spot checks. They have a +8 racial bonus on Climb checks and can always choose to take 10 on Climb checks, even if rushed or threatened.
+ETTIN
+Large Giant Hit Dice: 10d8+20 (65 hp) Initiative: +3 Speed: 30 ft. in hide armor (6 squares); base speed 40 ft. Armor Class: 18 (–1 size, –1 Dex, +7 natural, +3 hide), touch 8, flat-footed 18 Base Attack/Grapple: +7/+17 Attack: Morningstar +12 melee (2d6+6) or javelin +5 ranged (1d8+6) Full Attack: 2 morningstars +12/+7 melee (2d6+6) or 2 javelins +5 ranged (1d8+6) Space/Reach: 10 ft./10 ft. Special Attacks: — Special Qualities: Low-light vision, superior two-weapon fighting Saves: Fort +9, Ref +2, Will +5 Abilities: Str 23, Dex 8, Con 15, Int 6, Wis 10, Cha 11 Skills: Listen +10, Search +1, Spot +10 Feats: Alertness, Improved Initiative, Iron Will, Power Attack Environment: Cold hills Organization: Solitary, gang (2–4), troupe (1–2 plus 1–2 brown bears), band (3–5 plus 1–2 brown bears), or colony (3–5 plus 1–2 brown bears and 7–12 orcs or 9–16 goblins) Challenge Rating: 6 Treasure: Standard Alignment: Usually chaotic evil Advancement: By character class Level Adjustment: +5
+
+    This hulking giant has two heads. Each head has a porcine face with a shovel jaw and protruding lower canines like a boar’s tusks. The rest of its teeth are large and rotten. Its stringy hair is filthy, just like the rest of the creature.
+
+Ettins, or two-headed giants, are vicious and unpredictable hunters that stalk the night. Their two heads make them exceptionally sharp-eyed and alert. They are excellent guardians and scouts.
+
+An ettin never bathes if it can help it, which usually leaves it so grimy and dirty its skin resembles thick, gray hide (ettins that don’t smell bad are rare indeed). Adult ettins are about 13 feet tall and weigh 5,200 pounds. They live about 75 years.
+
+Ettins have no language of their own but speak a pidgin of Orc, Goblin, and Giant. Creatures that can speak any of these languages must succeed on a DC 15 Intelligence check to communicate with an ettin. Check once for each bit of information: If the other creature speaks two of these languages, the DC is 10, and for someone who speaks all three, the DC is 5. Ettins talk among themselves without difficulty, despite their low Intelligence, and a lone ettin often whiles away the hours chatting with itself.
+COMBAT
+
+Though ettins aren’t very intelligent, they are cunning fighters. They prefer to ambush their victims rather than charge into a straight fight, but once the battle has started, an ettin usually fights furiously until all enemies are dead.
+
+Superior Two-Weapon Fighting (Ex): An ettin fights with a morningstar or javelin in each hand. Because each of its two heads controls an arm, the ettin does not take a penalty on attack or damage rolls for attacking with two weapons.
+
+Skills: An ettin’s two heads give it a +2 racial bonus on Listen, Spot, and Search checks.
+ETTIN SOCIETY
+
+Ettins like to establish their lairs in remote, rocky areas. They dwell in dark, underground caves that stink of decaying food and offal. They tolerate other creatures, such as orcs, if these can be useful in some way. Otherwise, ettins tend to be violently isolationist, crushing trespassers without question.
+
+Ettins are generally solitary, and mated pairs stay together for only a few months after a child is born. Young ettins mature quickly. Within eight to ten months after birth, they are self-sufficient enough to go off on their own.
+
+On rare occasions, a particularly strong ettin may gather a small group, or gang, of ettins. This gang stays together only as long as the leader is undefeated. Any major defeat shatters the leader’s hold over the others, and they go their separate ways.
+
+Ettins place little value on wealth but are smart enough to understand its value to others. They collect treasure only because it can buy them the services of goblins or orcs. These lesser creatures sometimes build traps around ettins’ lairs, or help them fight off powerful opponents.
+FIENDISH CREATURE
+
+Fiendish creatures dwell on the lower planes, the realms of evil, although they resemble beings found on the Material Plane. They are more fearsome in appearance than their earthly counterparts.
+CREATING A FIENDISH CREATURE
+
+“Fiendish” is an inherited template that can be added to any corporeal aberration, animal, dragon, fey, giant, humanoid, magical beast, monstrous humanoid, ooze, plant, or vermin of nongood alignment (referred to hereafter as the base creature).
+
+A fiendish creature uses all the base creature’s statistics and abilities except as noted here. Do not recalculate the creature’s Hit Dice, base attack bonus, saves, or skill points if its type changes.
+
+Size and Type: Animals or vermin with this template become magical beasts, but otherwise the creature type is unchanged. Size is unchanged. Fiendish creatures encountered on the Material Plane have the extraplanar subtype.
+
+Special Attacks: A fiendish creature retains all the special attacks of the base creature and also gains the following special attack.
+
+Smite Good (Su): Once per day the creature can make a normal melee attack to deal extra damage equal to its HD total (maximum of +20) against a good foe.
+
+Special Qualities: A fiendish creature retains all the special qualities of the base creature and also gains the following.
+
+    Darkvision out to 60 feet.
+
+    Damage reduction (see the table below).
+
+    Resistance to cold and fire (see the table below).
+
+    Spell resistance equal to the creature’s HD + 5 (maximum 25).
+
+If the base creature already has one or more of these special qualities, use the better value.
+
+If a fiendish creature gains damage reduction, its natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+
+Abilities: Same as the base creature, but Intelligence is at least 3.
+
+Environment: Any evil-aligned plane.
+
+Challenge Rating: HD 3 or less, as base creature; HD 4 to 7, as base creature +1; HD 8 or more, as base creature +2.
+
+Alignment: Always evil (any).
+
+Level Adjustment: Same as the base creature +2.
+Hit Dice	Resistance to Cold and Fire	Damage Reduction
+1–3	5	—
+4–7	5	5/magic
+8–11	10	5/magic
+12 or more	10	10/magic
+
+FORMIAN
+	Formian Worker	Formian Warrior	Formian Taskmaster
+	Small Outsider (Lawful, Extraplanar)	Medium Outsider (Lawful, Extraplanar)	Medium Outsider (Lawful, Extraplanar)
+Hit Dice:	1d8+1 (5 hp)	4d8+8 (26 hp)	6d8+12 (39 hp)
+Initiative:	+2	+3	+7
+Speed:	40 ft. (8 squares)	40 ft. (8 squares)	40 ft. (8 squares)
+Armor Class:	17 (+1 size, +2 Dex, +4 natural), touch 13, flat-footed 15	18 (+3 Dex, +5 natural), touch 13, flat-footed 15	19 (+3 Dex, +6 natural), touch 13, flat-footed 16
+Base Attack/Grapple:	+1/–2	+4/+7	+6/+10
+Attack:	Bite +3 melee (1d4+1)	Sting +7 melee (2d4+3 plus poison)	Sting +10 melee (2d4+4 plus poison)
+Full Attack:	Bite +3 melee (1d4+1)	Sting +7 melee (2d4+3 plus poison) and 2 claws +5 melee (1d6+1) and bite +5 melee (1d4+1)	Sting +10 melee (2d4+4 plus poison) and 2 claws +8 melee (1d6+2)
+Space/Reach:	5 ft./5 ft.	5 ft./5 ft.	5 ft./5 ft.
+Special Attacks:	—	Poison	Dominate monster, dominated creature, poison
+Special Qualities:	Cure serious wounds, hive mind, immunity to poison, petrification, and cold, make whole, resistance to electricity 10, fire 10, and sonic 10	Hive mind, immunity to poison, petrification, and cold, resistance to electricity 10, fire 10, and sonic 10, spell resistance 18	Hive mind, immunity to poison, petrification, and cold, resistance to electricity 10, fire 10, and sonic 10, spell resistance 21, telepathy 100 ft.
+Saves:	Fort +3, Ref +4, Will +2	Fort +6, Ref +7, Will +5	Fort +7, Ref +8, Will +8
+Abilities:	Str 13, Dex 14, Con 13, Int 6, Wis 10, Cha 9	Str 17, Dex 16, Con 14, Int 10, Wis 12, Cha 11	Str 18, Dex 16, Con 14, Int 11, Wis 16, Cha 19
+Skills:	Climb +10, Craft (any one) +5, Hide +6, Listen +4, Search +2, Spot +4	Climb +10, Hide +10, Jump +14, Listen +8, Move Silently +10 (+3 following tracks), Tumble +12	Climb +13, Diplomacy +6, Hide +12, Intimidate +13, Listen +12, Move Silently +12, Search +9, Sense Motive +12, Spot +12, Survival +3 (+5 following tracks)
+Feats:	Skill Focus (Craft [selected skill])	Dodge, Multiattack	Dodge, Improved Initiative, Multiattack
+Environment:	Clockwork Nirvana of Mechanus	Clockwork Nirvana of Mechanus	Clockwork Nirvana of Mechanus
+Organization:	Team (2–4) or crew (7–18)	Solitary, team (2–4), or troop (6–11)	Solitary (1 plus 1 dominated creature) or conscription team (2–4 plus 1 dominated creature per team member)
+Challenge Rating:	1/2	3	7
+Treasure:	None	None	Standard
+Alignment:	Always lawful neutral	Always lawful neutral	Always lawful neutral
+Advancement:	2–3 HD (Medium)	5–8 HD (Medium); 9–12 HD (Large)	7–9 HD (Medium); 10–12 HD (Large)
+Level Adjustment:	—	—	—
+
+	Formian Myrmarch	Formian Queen
+	Large Outsider (Lawful, Extraplanar)	Large Outsider (Lawful, Extraplanar)
+Hit Dice:	12d8+48 (102 hp)	20d8+100 (190 hp)
+Initiative:	+8	–5
+Speed:	50 ft. (10 squares)	0 ft.
+Armor Class:	28 (–1 size, +4 Dex, +15 natural), touch 13, flat-footed 24	23 (–1 size, +14 natural), touch 9, flat-footed 23
+Base Attack/Grapple:	+12/+20	+20/+24
+Attack:	Sting +15 melee (2d4+4 plus poison) or javelin +15 ranged (1d6+4)	—
+Full Attack:	Sting +15 melee (2d4+4 plus poison) and bite +13 melee (2d6+2); or javelin +15/+10 ranged (1d6+4)	—
+Space/Reach:	10 ft./5 ft.	10 ft./5 ft.
+Special Attacks:	Poison, spell-like abilities	Spell-like abilities, spells
+Special Qualities:	Fast healing 2, hive mind, immunity to poison, petrification, and cold, resistance to electricity 10, fire 10, and sonic 10, spell resistance 25	Fast healing 2, hive mind, immunity to poison, petrification, and cold, resistance to electricity 10, fire 10, and sonic 10, spell resistance 30, telepathy
+Saves:	Fort +12, Ref +12, Will +11	Fort +19, Ref —, Will +19
+Abilities:	Str 19, Dex 18, Con 18, Int 16, Wis 16, Cha 17	Str —, Dex —, Con 20, Int 20, Wis 20, Cha 21
+Skills:	Climb +19, Concentration +18, Diplomacy +20, Hide +15, Knowledge (any one) +18, Listen +18, Move Silently +19, Search +18, Sense Motive +18, Spot +18, Survival +3 (+5 following tracks)	Appraise +28, Bluff +28, Concentration +28, Diplomacy +32, Disguise +5 (+7 acting), Intimidate +30, Knowledge (any three) +28, Listen +30, Sense Motive +28, Spellcraft +28 (+30 scrolls), Spot +30, Use Magic Device +28 (+30 scrolls)
+Feats:	Dodge, Improved Initiative, Mobility, Multiattack, Spring Attack	Alertness, Eschew Materials B, Great Fortitude, Improved Counterspell, Iron Will, item creation feat (any one), Maximize Spell, Spell Focus (enchantment)
+Environment:	Clockwork Nirvana of Mechanus	Clockwork Nirvana of Mechanus
+Organization:	Solitary, team (2–4), or platoon (1 plus 7–18 workers and 6–11 warriors)	Hive (1 plus 100–400 workers, 11–40 warriors, 4–7 taskmasters with 1 dominated creature each, and 5–8 myrmarchs)
+Challenge Rating:	10	17
+Treasure:	Standard	Double standard
+Alignment:	Always lawful neutral	Always lawful neutral
+Advancement:	13–18 HD (Large); 19–24 HD (Huge)	21–30 HD (Huge); 31–40 HD (Gargantuan)
+Level Adjustment:	—	—
+
+Formians hail from the plane of Mechanus. They seek to colonize all that they see and incorporate all living things into their hive as workers.
+
+Expansionist in the extreme, formians are dedicated to spreading their colonies until they have taken over everything and their order is unquestioned. To further this end, they attack all other creatures, usually to put them to work building and expanding cities. Formians maintain these “conscripted” workers as well as those mentally dominated by the power of their taskmasters.
+
+A formian resembles a cross between an ant and a centaur. All formians are covered in a brownish-red carapace; size and appearance differs for each variety.
+
+COMBAT
+
+Formians are generally aggressive, seeking to subdue all they encounter. If they perceive even the slightest threat to their hive-city or to their queen, they attack immediately and fight to the death. Any formian also attacks immediately if ordered to do so by a superior.
+
+Hive Mind (Ex): All formians within 50 miles of their queen are in constant communication. If one is aware of a particular danger, they all are. If one in a group is not flat-footed, none of them are. No formian in a group is considered flanked unless all of them are.
+FORMIAN SOCIETY
+
+Formians build fabulous hive-cities in which hundreds of the creatures dwell. They are born into their station, with no ability to progress. Workers obey orders given by warriors, myrmarchs, or the queen. Warriors carry out the will of their myrmarch commanders or the queen. Myrmarchs take orders only from the queen herself, although they have different ranks depending on services rendered. These are not positions of power but of prestige. The most prestigious of the myrmarchs guard the queen. Taskmasters are equal in rank to warriors but seldom interact with other formians.
+FORMIAN WORKER
+
+    This creature is about the size of a jackal or bulldog. It looks like an ant, but holds its head and thorax upright. It has humanlike shoulders and arms ending in rudimentary hands with blunt claws.
+
+Workers are the lowest-ranking and most common formians. They exist only to serve, performing all the necessary, lowly tasks that the hive needs done.
+
+While workers cannot speak, they can convey simple concepts (such as danger) by body movements. Through the hive mind, however, they can communicate just fine—although their intelligence still limits the concepts that they can grasp.
+
+A worker is about 3 feet long and about 2-1/2 feet high at the front. It weighs about 60 pounds. Its hands are suitable only for manual labor.
+Combat
+
+Formian workers fight only to defend their hive-cities, using their mandibled bite.
+
+A formian worker’s natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
+
+Cure Serious Wounds (Sp): Eight workers together can heal a creature’s wounds as though using the cure serious wounds spell (caster level 7th). This is a full-round action for all eight workers.
+
+Make Whole (Sp): Three workers together can repair an object as though using the make whole spell (caster level 7th). This is a full-round action for all three workers.
+FORMIAN WARRIOR
+
+    This creature is about the size of a pony. It looks like an ant, but holds its head and thorax upright. Its mouth features powerful-looking mandibles. The creature has humanlike shoulders and arms ending in powerful hands with sharp claws. Its abdomen bears a stinger.
+
+Formian warriors exist only to fight.
+
+Warriors rank only slightly above workers. They communicate through the hive mind to convey battle plans and make reports to their commanders. They cannot speak otherwise.
+
+A warrior is about 5 feet long and about 4-1/2 feet high at the front. It weighs about 180 pounds.
+Combat
+
+Warriors are wicked combatants, using claws, bite, and a poisonous sting all at once. Through the hive mind, they attack with coordinated and extremely efficient tactics.
+
+A formian warrior’s natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
+
+Poison (Ex): Injury, Fortitude DC 14, initial and secondary damage 1d6 Str. The save DC is Constitution-based.
+FORMIAN TASKMASTER
+
+    This creature is about the size of a pony. It looks like an ant, but holds its head and thorax upright. It does not appear to have a mouth. The creature has humanlike shoulders and arms ending in powerful hands with sharp claws. Its abdomen bears a stinger.
+
+Taskmasters resemble warriors with no mandibles—no apparent mouth at all, in fact. These formians communicate only telepathically and derive sustenance from the mental energies of those they dominate.
+
+A taskmaster’s duty is to gather and control nonformians for integration into the hive. Put simply, taskmasters enslave other creatures. They do not enjoy controlling others but believe it is the only efficient way to spread the hive to all places, a desirable end for all rational creatures. If a taskmaster can manage to “conscript” a laborer without using its dominate monster ability, it will do so.
+
+Those few souls who have escaped refer to formian hive cities as “work pits.” While formians are not cruel, they are still emotionless—and pitiless.
+
+A taskmaster is about the same size as a warrior.
+Combat
+
+Taskmasters rely on their dominated slaves to fight for them if at all possible. If necessary, though, they can defend themselves with claws and a poison sting.
+
+A formian taskmaster’s natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
+
+Dominate Monster (Su): A taskmaster can use a dominate monster ability as the spell from a 10th-level caster (Will DC 17 negates), although the subject may be of any kind and may be up to Large size. Creatures that successfully save cannot be affected by the same taskmaster’s dominate monster ability for 24 hours. A single taskmaster can dominate up to four subjects at a time. The save DC is Charisma-based.
+
+Dominated Creature (Ex): A taskmaster is never encountered alone. One dominated nonformian creature always accompanies it (choose or determine randomly any creature of CR 4).
+
+Poison (Ex): Injury, Fortitude DC 15, initial and secondary damage 1d6 Str. The save DC is Constitution-based.
+FORMIAN MYRMARCH
+
+    This creature is about the size of a light horse. It looks like an ant, but holds its head and thorax upright. Its mouth features powerful-looking mandibles, and it wears an elaborate bronze helmet. The creature has humanlike shoulders and arms ending in humanlike hands. Its abdomen bears a stinger.
+
+Myrmarchs are the elite of formian society. Much more than those beneath them, these creatures are individuals, with goals, desires, and creative thought. Very rarely do these thoughts conflict with the wishes of the queen, though—most myrmarchs are still very loyal to her.
+
+Myrmarchs are commanders in formian armies and leaders in formian communities. They are the hands of the queen, carrying out her direct orders and making sure everything goes as she desires. Myrmarchs also have a secondary role: stamping out chaos wherever and whenever they can. Those who foment disorder, and particularly creatures that revere or exemplify it (such as slaadi), are the hated foes of myrmarchs.
+
+A myrmarch is about 7 feet long and about 5-1/2 feet high at the front. It weighs about 1,500 pounds. Its claws are capable of fine manipulation, like human hands. Each myrmarch wears a bronze helm to signify its position (the more elaborate the helm, the more prestigious the position).
+
+Myrmarchs speak Formian and Common.
+Combat
+
+Myrmarchs’ claws are like hands and thus serve no combat purpose. Myrmarchs occasionally employ javelins for ranged attacks, coated with poison from their own stingers.
+
+They fight intelligently, aiding those under them (if any such are present) and commanding them through the hive mind. If chaotic creatures are present, however, a myrmarch is singleminded in its quest to destroy them.
+
+A formian myrmarch’s natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
+
+Poison (Ex): Injury, Fortitude DC 20, initial and secondary damage 2d6 Dex. The save DC is Constitution-based.
+
+Spell-Like Abilities: Caster level 12th. The save DCs are Charisma-based.
+
+At will - charm monster (DC 17), clairaudience/clairvoyance, detect chaos, detect thoughts (DC 15), magic circle against chaos, greater teleport;
+
+1/day - dictum (DC 20), order’s wrath (DC 17).
+FORMIAN QUEEN
+
+    This creature looks like a gigantic, bloated ant. Its legs seem atrophied and nonfunctional.
+
+The formian queen sits at the center of the hive-city, her bloated form never moving from the royal chamber. She is served and guarded by the most loyal myrmarchs.
+
+The formian queen cannot move. With her telepathic abilities, though, she can send instructions to and get reports from any formian within her range. She is about 10 feet long, perhaps 4 feet high, and weighs about 3,500 pounds.
+
+The queen speaks Formian and Common, although she can communicate with any creature telepathically.
+Combat
+
+The queen does not fight. She has no ability to move. If necessary, a team of workers and myrmarchs (or dominated slaves) haul her enormous bulk to where she needs to go. This sort of occurrence is very rare, however, and most of the time the queen remains within her well-defended chambers.
+
+Despite her utter lack of physical activity, the queen can cast spells and use spell-like abilities to great effect in her own defense as well as the defense of the hive-city.
+
+Spells: The queen casts arcane spells as a 17th-level sorcerer.
+
+Typical Sorcerer Spells Known (6/8/7/7/7/7/6/6/4, base save DC 15 + spell level):
+
+0 - acid splash, arcane mark, daze, detect magic, light, mage hand, read magic, resistance, touch of fatigue;
+
+1st - comprehend languages, identify, mage armor, magic missile, shield;
+
+2nd - hypnotic pattern, invisibility, protection from arrows, resist energy, scorching ray;
+
+3rd - dispel magic, heroism, nondetection, slow;
+
+4th - confusion, detect scrying, black tentacles, scrying;
+
+5th - cone of cold, dismissal, teleport, wall of force;
+
+6th - analyze dweomer, geas/quest, repulsion;
+
+7th - summon monster VII, vision, waves of exhaustion;
+
+8th - prismatic wall, temporal stasis.
+
+Spell-Like Abilities: Caster level 17th. The save DCs are Charisma-based.
+
+At will - calm emotions (DC 17), charm monster (DC 19), clairaudience/clairvoyance, detect chaos, detect thoughts, dictum (DC 22), divination, hold monster (DC 20), magic circle against chaos, order’s wrath (DC 19), shield of law (DC 23), true seeing.
+
+Telepathy (Su): The queen can communicate telepathically with any intelligent creature within 50 miles whose presence she is aware of.
+FROST WORM
+Huge Magical Beast (Cold) Hit Dice: 14d10+70 (147 hp) Initiative: +4 Speed: 30 ft. (6 squares), burrow 10 ft. Armor Class: 18 (–2 size, +10 natural), touch 8, flat-footed 18 Base Attack/Grapple: +14/+30 Attack: Bite +21 melee (2d8+12 plus 1d8 cold) Full Attack: Bite +21 melee (2d8+12 plus 1d8 cold) Space/Reach: 15 ft./10 ft. Special Attacks: Trill, cold, breath weapon Special Qualities: Darkvision 60 ft., death throes, immunity to cold, low-light vision, vulnerability to fire Saves: Fort +14, Ref +9, Will +6 Abilities: Str 26, Dex 10, Con 20, Int 2, Wis 11, Cha 11 Skills: Hide +3*, Listen +5, Spot +5 Feats: Alertness, Improved Initiative, Improved Natural Attack (bite), Iron Will, Weapon Focus (bite) Environment: Cold plains Organization: Solitary Challenge Rating: 12 Treasure: None Alignment: Usually neutral Advancement: 15–21 HD (Huge); 22–42 HD (Gargantuan) Level Adjustment: —
+
+    This long, blue-white creature has huge mandibles and a strange nodule atop its head from which it generates a trilling sound.
+
+Terror of the frozen lands, the frost worm spends most of its life burrowing through the ice, snow, and even the frozen earth. It surfaces only to attack its prey. Frost worms eat yaks, polar bears, walruses, seals, moose, and mammoths.
+
+Sages cannot agree whether this horrible monster is related to the purple worm or to the remorhaz. Perhaps the answer is neither. It is true that frost worms hate remorhazes and attack them on sight in a colossal battle that might very well lay waste to a large area. Remorhazes are frequently the victors in such battles.
+
+A frost worm cannot burrow through stone, but can manage ice and frozen earth. When moving through such hard materials it leaves behind a usable tunnel about 5 feet in diameter.
+
+Frost worms lay eggs that to the untrained observer appear to be simply oval-shaped ice formations. Hatchling frost worms must immediately fend for themselves, growing to maturity in three to five years. Tribesfolk of the cold wastes can sometimes train young frost worms to help protect the community and even to be ridden using magic, cold-resistant saddles.
+
+A frost worm is about 40 feet long, 5 feet in diameter, and weighs about 8,000 pounds.
+COMBAT
+
+Frost worms lurk under the snow, waiting for prey to come near. They begin an attack with a trill and then set upon helpless prey with their bite.
+
+Trill (Su): A frost worm can emit a noise that forces its prey to stand motionless. This sonic mind-affecting compulsion affects all creatures other than frost worms within a 100-foot radius. Creatures must succeed on a DC 17 Will save or be stunned for as long as the worm trills and for 1d4 rounds thereafter, even if they are attacked. However, if attacked or violently shaken (a full-round action), a victim is allowed another saving throw. Once a creature has resisted or broken the effect, it cannot be affected again by that same frost worm’s trill for 24 hours. The effect’s caster level is 14th. The save DC is Charisma-based.
+
+Cold (Ex): A frost worm’s body generates intense cold, causing opponents to take an extra 1d8 points of cold damage every time the creature succeeds on a bite attack. Creatures attacking a frost worm unarmed or with natural weapons take this same cold damage each time one of their attacks hits.
+
+Breath Weapon (Su): 30-foot cone, once per hour, damage 15d6 cold, Reflex DC 22 half. Opponents held motionless by the frost worm’s trill get no saving throw. The save DC is Constitution-based.
+
+Death Throes (Ex): When killed, a frost worm turns to ice and shatters in an explosion that deals 12d6 points of cold damage and 8d6 points of piercing damage to everything within 100 feet (Reflex half DC 22). The save DC is Constitution-based.
+
+Skills: *A frost worm, due to its coloration and its affinity for burying itself in the snow, has a +10 racial bonus on Hide checks in its native environment.
+FUNGUS
+	Shrieker	Violet Fungus
+	Medium Plant	Medium Plant
+Hit Dice:	2d8+2 (11 hp)	2d8+6 (15 hp)
+Initiative:	–5	–1
+Speed:	0 ft.	10 ft. (2 squares)
+Armor Class:	8 (–5 Dex, +3 natural), touch 5, flat-footed 8	13 (–1 Dex, +4 natural), touch 9, flat-footed 13
+Base Attack/Grapple:	+1/–4	+1/+3
+Attack:	—	Tentacle +3 melee (1d6+2 plus poison)
+Full Attack:	—	4 tentacles +3 melee (1d6+2 plus poison)
+Space/Reach:	5 ft./0 ft.	5 ft./10 ft.
+Special Attacks:	Shriek	Poison
+Special Qualities:	Low-light vision, plant traits	Low-light vision, plant traits
+Saves:	Fort +4, Ref —, Will –4	Fort +6, Ref –1, Will +0
+Abilities:	Str —, Dex —, Con 13, Int —, Wis 2, Cha 1	Str 14, Dex 8, Con 16, Int —, Wis 11, Cha 9
+Skills:	—	—
+Feats:	—	—
+Environment:	Underground	Underground
+Organization:	Solitary or patch (3–5)	Solitary, patch (2–4), or mixed patch (2–4 violet fungi and 3–5 shriekers)
+Challenge Rating:	1	3
+Treasure:	None	None
+Alignment:	Always neutral	Always neutral
+Advancement:	3 HD (Medium)	3–6 HD (Medium)
+Level Adjustment:	—	—
+
+Unlike ordinary kinds of fungus, which are harmless to other living creatures, the two specimens described here—the shrieker and the violet fungus—can be dangerous to unwary adventurers.
+
+A fungus lacks chlorophyll, a true stem, roots, or leaves. Incapable of photosynthesis, it exists as a parasite, breaking down organic matter slowly. While both of the creatures described here occur individually, shriekers and violet fungi often coexist in the same environment.
+COMBAT
+
+Shriekers and violet fungi often work together to attract and kill prey. When the shriekers’ hellish racket attracts a curious creature, the violet fungus tries to kill it. Both creatures enjoy the fruits of a successful hunt.
+
+SHRIEKER
+
+    This creature looks like a human-sized mushroom.
+
+A shrieker is a stationary fungus that emits a loud noise to attract prey or when disturbed. Shriekers live in dark, subterranean places, often in the company of violet fungi, whose poison they are immune to.
+
+Shriekers come in shades of purple.
+Combat
+
+A shrieker has no means of attack. Instead, it lures prey to its vicinity by emitting a loud noise.
+
+Shriek (Ex): Movement or a light source within 10 feet of a shrieker causes the fungus to emit a piercing sound that lasts for 1d3 rounds. The sound attracts nearby creatures that are disposed to investigate it. Some creatures that live near shriekers come to learn that the fungus’s noise means there is food nearby.
+
+VIOLET FUNGUS
+
+    This human-sized mushroom has four tendrillike tentacles and a mass of small, rootlike feelers at its base that enable it to move slowly.
+
+Violet fungi resemble shriekers and are often found growing among them.
+
+A violet fungus’s coloration ranges from purple overall to dull gray or violet covered with purple spots.
+Combat
+
+A violet fungus flails about with its tentacles at living creatures that come within its reach.
+
+Poison (Ex): Injury, Fortitude DC 14, initial and secondary damage 1d4 Str and 1d4 Con. The save DC is Constitution-based.

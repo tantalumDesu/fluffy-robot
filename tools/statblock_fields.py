@@ -148,13 +148,14 @@ def saves(text):
     # 'Fort +12*, Ref +9*, Will +10*') and a parenthetical note rides on the
     # pit fiend's 'Fort +10 (+14 against poison)'; the verbatim line stays on
     # the record's statBlockText.
-    match = re.match(r'Fort ([+-\u2013-]\d+)(?: \([^()]*\))?\*?, '
-                     r'Ref ([+-\u2013-]\d+)(?: \([^()]*\))?\*?, '
-                     r'Will ([+-\u2013-]\d+)(?: \([^()]*\))?\*?$', text.strip())
+    match = re.match(r'Fort ([+-\u2013-]\d+|\u2014)(?: \([^()]*\))?\*?, '
+                     r'Ref ([+-\u2013-]\d+|\u2014)(?: \([^()]*\))?\*?, '
+                     r'Will ([+-\u2013-]\d+|\u2014)(?: \([^()]*\))?\*?$', text.strip())
     if not match:
         raise ValueError(f'Unreadable saves: {text!r}')
-    return {key: int(value.replace('\u2013', '-')) for key, value in
-            zip(('fort', 'ref', 'will'), match.groups())}
+    return {key: None if value == '\u2014'
+            else int(value.replace('\u2013', '-'))
+            for key, value in zip(('fort', 'ref', 'will'), match.groups())}
 
 
 def attacks(text):
