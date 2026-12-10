@@ -32,8 +32,10 @@ import re
 
 try:
     from . import statblock_fields
+    from . import natural_weapons
 except ImportError:  # bare-import fallback
     import statblock_fields
+    import natural_weapons
 
 # The bestiary block's twenty stat fields — statblock_fields' twenty-two
 # minus Size/Type, which runs into the descriptor ahead of `Hit Dice:`.
@@ -55,6 +57,10 @@ _SECTION_HEADERS = {'COMBAT': 'combatText', 'Combat': 'combatText',
                     'CONSTRUCTION': 'constructionText'}
 _TYPE_ROW = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) ')
 _RACE_SECTION = re.compile(r'^(.+?) AS CHARACTERS$')
+# 'KOBOLD CHARACTERS' (volume JKL) and 'HOBGOBLIN CHARACTERS' (volume HI)
+# drop the AS; they join the race catalog only when they carry the racial-
+# trait bullets (the half-celestial's CHARACTERS section is prose).
+_BARE_RACE_SECTION = re.compile(r'^(.+?) CHARACTERS$')
 # The volume of true dragons: each variety section carries a one-line header
 # of shared stat fields, then the two by-age tables whose ROWS are the
 # creatures — one record per age category (twelve per variety).
@@ -82,6 +88,8 @@ _OPTIONAL_LABELS = ('Skills', 'Feats')
 # hyphen depending on the entry (the gauth's 'Level Adjustment: -').
 _DASH_NONE = ('—', '–', '-')
 _AC = re.compile(r'^([-–]?\d+) \((.+?)\),? ?touch ?([-–]?\d+), flat-footed ?([-–]?\d+)$')
+_AC_SHIELD_PAIR = re.compile(r'^(-?\d+) \(([^()]+)\) or (-?\d+) \(([^()]+)\), touch (-?\d+), '
+                             r'flat-footed (-?\d+) or (-?\d+)$')
 _BAB = re.compile(r'^([+–-]?\d+|[—–])(?:/([+–-]?\d+|[—–]))?$')
 _ABILITY_ABBRS = {'Strength': 'Str', 'Dexterity': 'Dex', 'Constitution': 'Con',
                   'Intelligence': 'Int', 'Wisdom': 'Wis', 'Charisma': 'Cha'}
@@ -111,6 +119,8 @@ _HD_SUMMED = re.compile(r'^(\d+d\d+(?: \+ \d+d\d+)+)(?: ([+–-]) (\d+))? \(([\d
 
 
 def _slug(text):
+    # An apostrophe drops out ('THE LICH’S PHYLACTERY' → the-lichs-phylactery).
+    text = re.sub(r'(?<=\w)[’\'](?=\w)', '', text)
     return re.sub(r'[^a-z0-9]+', '-', re.sub(r'\s+', ' ', text).strip().lower()).strip('-')
 
 
@@ -584,7 +594,8 @@ def _sla_body(text):
     return body
 
 
-_SPELLS_KNOWN = re.compile(r'Typical (?:Sorcerer|Cleric|Blackguard|Paladin)? ?Spells (?:Known|Prepared) '
+# The sample lich prints 'Wizard Spells Prepared' with no 'Typical'.
+_SPELLS_KNOWN = re.compile(r'(?:Typical )?(?:Sorcerer|Cleric|Blackguard|Paladin|Bard|Wizard)? ?Spells (?:Known|Prepared) '
                            r'\(([^;)]+?)(?:;|,)\s*(?:base )?save DC ([^)]+)\):')
 
 
@@ -610,7 +621,7 @@ def _known_spells(text):
     return dict(slotsText=slots.strip(), saveDcText=dc.strip(), levels=levels)
 
 
-def _special_abilities(combat_text):
+def _special_abilities(combat_text, named=()):
     """The combat prose's ability paragraphs typed out: 'Name (Ex): text' —
     a paragraph without the header folds into the previous ability (the
     couatl's Psionics list continues across paragraphs). Spell-like bodies
@@ -618,12 +629,24 @@ def _special_abilities(combat_text):
     in `text` verbatim as well."""
     abilities, current = [], None
     for paragraph in [part for part in combat_text.split('\n\n') if part.strip()]:
-        header = re.match(r'^(.+?) \((Ex|Su|Sp)\): (.*)$', paragraph, re.DOTALL)
+        # The krenshar's 'Scare (Ex or Su)' keeps both markers as its kind.
+        header = re.match(r'^(.+?) \(((?:Ex|Su|Sp)(?: or (?:Ex|Su|Sp))?)\): (.*)$', paragraph,
+                          re.DOTALL)
         bare_header = re.match(r'^(Other Spell-Like Abilities|Spell-Like Abilities|Spells): (.*)$',
                                paragraph, re.DOTALL)
+        named_header = re.match(r'^([A-Z][\w’ -]+?): ', paragraph)
         if header is not None:
             current = dict(name=header.group(1).strip(), kind=header.group(2),
                            text=paragraph.strip())
+            abilities.append(current)
+            continue
+        if (named_header is not None and bare_header is None
+                and named_header.group(1).lower() in named):
+            # An ability printed without its kind marker but named on the
+            # stat block (the kuo-toa's 'Pincer Staff:', the lizardfolk's
+            # 'Hold Breath:') opens its own ability instead of folding into
+            # the previous one.
+            current = dict(name=named_header.group(1), kind=None, text=paragraph.strip())
             abilities.append(current)
             continue
         if _SPELLS_KNOWN.match(paragraph) and (current is None or current['name'] != 'Spells'):
@@ -645,6 +668,12 @@ def _special_abilities(combat_text):
             continue
         if current is None:
             continue  # the section's lead prose — stays in combatText
+        if paragraph.startswith('*') and current['name'] == 'Spells' \
+                and not paragraph.startswith('*Domain spell'):
+            # The sample lich's star marks its Spell Focus (evocation) DC,
+            # not a domain spell; the note rides the list it qualifies.
+            current['starNote'] = paragraph.strip()
+            continue
         if re.match(r'^(Skills|Feats|Carrying Capacity): ', paragraph) \
                 or paragraph.startswith('*') or '\t' in paragraph:
             # The trailing class-skill notes and footnote lines stay in
@@ -659,6 +688,15 @@ def _special_abilities(combat_text):
             # The vol A Spells sections are prose-only; the couatl's carries
             # the typical-spells-known list.
             ability['spellsKnown'] = _known_spells(ability['text'])
+            star_note = ability.pop('starNote', None)
+            if star_note is not None:
+                ability['spellsKnown']['starNoteText'] = star_note
+                for rows in ability['spellsKnown']['levels'].values():
+                    for row in rows:
+                        if row['domainSpell']:
+                            row['domainSpell'] = None
+                            row['starred'] = True
+        ability.pop('starNote', None)
     return abilities
 
 
@@ -764,6 +802,15 @@ def _typed(record, values, anomalies, classification=None):
         alternate_match = _AC.match(second.strip())
         if ac_match is None or alternate_match is None:
             ac_match, alternate_match = None, None
+    shared = _AC_SHIELD_PAIR.match(armor_class_text)
+    if ac_match is None and shared is not None:
+        # The kuo-toa's and lizardfolk's shield pair shares one touch figure:
+        # '16 (+6 natural) or 18 (+6 natural, +2 heavy wooden shield), touch
+        # 10, flat-footed 16 or 18'. The unshielded form is the base AC.
+        total, components, alt_total, alt_components, touch, flat, alt_flat = shared.groups()
+        ac_match = _AC.match(f'{total} ({components}), touch {touch}, flat-footed {flat}')
+        alternate_match = _AC.match(f'{alt_total} ({alt_components}), touch {touch}, '
+                                    f'flat-footed {alt_flat}')
     if ac_match is None:
         ac_match = _AC.match(armor_class_text)
     derived_ac = None
@@ -877,10 +924,13 @@ def _prose_record(heading, entry_line, body, file_name):
         levelAdjustmentText=values['Level Adjustment'], statBlockText=block,
         source={'file': file_name, 'line': entry_line + start})
     title = body[start - 1] if start > 0 else ''
-    if title.strip() and not title.startswith(' ') and ',' in title:
+    if title.strip() and not title.startswith(' ') and (
+            ',' in title or (start == 1 and not title.rstrip().endswith('.'))):
         title = title.strip()
         # A variant name row above the descriptor ('Goblin, 1st-Level
-        # Warrior'; 'Ghost, Human 5th-Level Fighter').
+        # Warrior'; 'Ghost, Human 5th-Level Fighter'; the golden
+        # protector's 'Celestial Half-Gold Dragon Lammasu' directly under
+        # its heading).
         record['statBlockTitle'] = title
     _typed(record, values, [], classification)
     for key, text in _split_sections(body[end:]).items():
@@ -960,8 +1010,19 @@ def _one_table(heading, source_line, pending_title, header_rows, rows, file_name
     records = []
     for column in range(column_count):
         name = names_row[column]
+        title = None
+        form = re.match(r'^(.+), ([\w ]+ Form)$', name)
+        if form is not None and not _slug(name).startswith(_slug(heading)) \
+                and re.search(r'\d+(?:st|nd|rd|th)-Level', form.group(1)):
+            # The werewolf lord's columns print the classed sample's full
+            # title ('Human Dire Werewolf, 10th-Level Fighter, Human Form');
+            # the record takes the heading's name and keeps the title.
+            title = name
+            name = f'{_title_case(heading)}, {form.group(2)}'
         record = dict(id=_slug(name), name=name, kind='creature', statBlockText=None,
                       source={'file': file_name, 'line': source_line})
+        if title is not None:
+            record['statBlockTitle'] = title
         if types_row is not None:
             size, type_word, subtypes = statblock_fields.size_type(types_row[column])
             record.update(sizeId=size, typeId=type_word, subtypes=subtypes,
@@ -973,7 +1034,15 @@ def _one_table(heading, source_line, pending_title, header_rows, rows, file_name
             raise ValueError(f'{heading}: {label!r} carries {len(values)} values for '
                              f'{column_count} columns')
         for column, record in enumerate(records):
-            values_by_column[record['id']][label] = values[column]
+            value = values[column]
+            if column and re.fullmatch(r'\(same as [\w ]+ form\)', value):
+                # The lycanthrope tables print '(same as human form)' for the
+                # Feats and Organization of the animal and hybrid columns;
+                # the record carries the first column's value, and the cross-
+                # reference stays on sameAsFirstColumn.
+                record.setdefault('sameAsFirstColumn', []).append(label)
+                value = values[0]
+            values_by_column[record['id']][label] = value
     for record in records:
         values = values_by_column[record['id']]
         record.update(
@@ -1085,6 +1154,7 @@ class _RaceState:
         self.armor_proficiency = []
         self.energy_resistance = []
         self.carrying_capacity = None
+        self.natural_weapons = []
 
 
 def _class_level_spell_resistance(formula):
@@ -1177,18 +1247,42 @@ def _parse_race_bullet(text, state):
                                      saves=dict(fortitude=fort, reflex=ref, will=will))
         mechanics = [dict(type='racialHitDice', **state.racial_hit_dice)]
     elif label == 'Racial Skills':
-        multiplier, int_score, minimum = re.search(
+        points = re.search(
             r'skill points equal to (\d+) x \((\d+) \+ Int modifier(?:, minimum (\d+))?\)',
-            text).groups()
-        multiplier, int_score = int(multiplier), int(int_score)
-        skills = re.search(r'class skills are ([^.]+)\.', text).group(1)
-        names = [name.strip() for name in re.sub(r',? and ', ', ', skills).split(', ')]
-        state.racial_skill_points = dict(formula=f'{multiplier} x ({int_score} + Int modifier)',
-                                         multiplier=multiplier, ability='Int',
-                                         minimum=int(minimum) if minimum else None)
-        state.class_skills = names
-        mechanics = [dict(type='racialSkillPoints', **state.racial_skill_points),
-                     dict(type='racialClassSkills', skills=names)]
+            text)
+        # 'has a +8 racial bonus on Hide checks in rocky terrain' keeps its
+        # condition as the qualifier (the dwarf's RACES.txt shape); the
+        # gargoyle's ', and an additional +8 bonus on Hide checks when …'
+        # is a second, conditional racial bonus.
+        bonuses = re.findall(r'(?:(?:has|have) an?|and an additional) ([+–-]\d+) (?:racial )?bonus '
+                             r'on ([^.]+?) checks(?: ((?:in|when|that|to|against|while) [^.,]+))?',
+                             text)
+        if points is None and not bonuses:
+            raise ValueError(f'Unparseable racial-trait bullet: {text}')
+        if points is not None:
+            multiplier, int_score, minimum = points.groups()
+            multiplier, int_score = int(multiplier), int(int_score)
+            skills = re.search(r'class skills are ([^.]+)\.', text).group(1)
+            names = [name.strip() for name in re.sub(r',? and ', ', ', skills).split(', ')]
+            state.racial_skill_points = dict(formula=f'{multiplier} x ({int_score} + Int modifier)',
+                                             multiplier=multiplier, ability='Int',
+                                             minimum=int(minimum) if minimum else None)
+            state.class_skills = names
+            mechanics = [dict(type='racialSkillPoints', **state.racial_skill_points),
+                         dict(type='racialClassSkills', skills=names)]
+        # The kobold's 'A kobold character has a +2 racial bonus on Craft
+        # (trapmaking), Profession (miner), and Search checks.' and the
+        # lizardfolk's trailing Balance/Jump/Swim sentence.
+        for amount, target, qualifier in bonuses:
+            amount = _signed(amount)
+            skills = [name.strip() for name in re.split(r',? and |, ', target)]
+            qualifier = qualifier or None
+            raw = f'{amount:+d} racial bonus on {target} checks' + (f' {qualifier}' if qualifier else '')
+            state.skill_bonuses.append(dict(skills=skills, amount=amount, bonusType='racial',
+                                            qualifier=qualifier, sizeModifier=False, raw=raw))
+            mechanics.append(dict(type='bonus', kind='skill', amount=amount, bonusType='racial',
+                                  target=f'{target} checks', raw=raw, skills=skills,
+                                  qualifier=qualifier, sizeModifier=False))
     elif label == 'Racial Feats':
         count_match = re.search(r'give it (\w+) feats?', text)
         if count_match is None:
@@ -1291,6 +1385,19 @@ def _parse_race_bullet(text, state):
     elif text.startswith('Level adjustment'):
         state.level_adjustment = _signed(re.match(r'Level adjustment ([+–-]?\d+)', text).group(1))
         mechanics = [dict(type='levelAdjustment', amount=state.level_adjustment)]
+    elif label == 'Natural Weapons':
+        # The lizardfolk's 'Natural Weapons: 2 claws (1d4) and bite (1d4).'
+        listed = re.match(r'Natural Weapons: (.+?)\.?$', text).group(1)
+        for part in re.split(r',\s*(?:and\s+)?|\s+and\s+', listed):
+            match = re.fullmatch(r'(?:(\d+) )?([a-z]+) \((\d+d\d+)\)', part.strip())
+            if match is None:
+                raise ValueError(f'Unparseable natural weapon: {part!r} in {text}')
+            count, name, damage = match.groups()
+            name = {'claws': 'claw'}.get(name, name)
+            state.natural_weapons.append(natural_weapons.weapon(name, damage,
+                                                                count=int(count or 1)))
+            mechanics.append(dict(type='naturalWeapon', name=name, damage=damage,
+                                  count=int(count or 1)))
     elif label in ('Special Attacks',):
         pass  # the text-only special-attack traits carry no further mechanics
     else:
@@ -1348,7 +1455,7 @@ def _race_option(race_id, body, creature, file_name, entry_tail):
         levelAdjustment=state.level_adjustment,
         racialSkillPoints=state.racial_skill_points, classSkills=state.class_skills,
         racialFeats=state.racial_feats, bonusFeats=state.bonus_feats, bonusSkillPoints=[],
-        naturalArmor=state.natural_armor, naturalWeapons=[],
+        naturalArmor=state.natural_armor, naturalWeapons=state.natural_weapons,
         skillBonuses=state.skill_bonuses, saveBonuses=[],
         attackBonuses=state.attack_bonuses, acBonuses=state.ac_bonuses,
         abilityCheckBonuses=[], dcBonuses=[], immunities=state.immunities,
@@ -1399,8 +1506,27 @@ def catalog(lines, file_name):
     text = [line.rstrip(' \r\n') for line in lines(file_name)]
     creatures, families, race_options = {}, {}, []
     prose_tails = {}
+    # The races RACES.txt already defines (hobgoblin, goblin): their bare
+    # 'X CHARACTERS' sections stay prose, never a second race option.
+    core_races = {_slug(line) for line in lines('RACES.txt')
+                  if line.strip() and line.strip().isupper()}
     for heading, entry_line, body in _entries(text):
         race_match = _RACE_SECTION.match(heading)
+        bare_match = _BARE_RACE_SECTION.match(heading)
+        if (race_match is None and bare_match is not None
+                and _slug(bare_match.group(1)) in creatures
+                and _slug(bare_match.group(1)) not in core_races
+                and any('possess the following racial traits' in line for line in body)):
+            race_match = bare_match
+        if race_match:
+            stem = race_match.group(1)
+            stems = [_slug(stem)] + ([_slug(stem[:-1])] if stem.endswith('S') else [])
+        if race_match and not any(candidate in creatures for candidate in stems) \
+                and any(candidate in families for candidate in stems):
+            # LYCANTHROPES AS CHARACTERS: a template's character section has
+            # no creature record to type against; it stays a prose family
+            # beside the template's own (LYCANTHROPE).
+            race_match = None
         if race_match:
             # 'GNOLLS AS CHARACTERS' names the plural; 'GITHYANKI AS
             # CHARACTERS' and 'JANNI AS CHARACTERS' the invariant form.
@@ -1475,10 +1601,13 @@ def catalog(lines, file_name):
             described_sections.add(extended[0])
     # The combat prose's ability paragraphs type out on every record.
     for record_id, record in creatures.items():
+        named = {name.lower() for name in [*(record.get('specialAttackNames') or ()),
+                                           *(record.get('specialQualityNames') or ())]}
         if record.get('combatText'):
-            record['specialAbilities'] = _special_abilities(record['combatText'])
+            record['specialAbilities'] = _special_abilities(record['combatText'], named)
         if record.get('sectionCombatText'):
-            record['sectionSpecialAbilities'] = _special_abilities(record['sectionCombatText'])
+            record['sectionSpecialAbilities'] = _special_abilities(record['sectionCombatText'],
+                                                                   named)
         elif record_id in described_sections:
             record['sectionSpecialAbilities'] = _special_abilities(
                 record['sectionDescriptionText'])

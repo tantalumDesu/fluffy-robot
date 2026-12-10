@@ -2635,6 +2635,38 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
+## The eighth bestiary volume: kobolds through lycanthropes (2026-12-10)
+
+MONSTER MANUAL JKL (Kobold through Lycanthrope): 32 more creature records and 15 prose families -
+the kobold warrior, kraken, krenshar, kuo-toa, lamia, lammasu and golden protector, the sample lich
+with LICH, CREATING A LICH, LICH CHARACTERS, and THE LICH'S PHYLACTERY, the lillend, lizardfolk, and
+locathah, and the lycanthropes: the werebear, wereboar, wererat, weretiger, werewolf, werewolf lord,
+and hill giant dire wereboar, one record per form column (21 records), with CREATING A LYCANTHROPE,
+LYCANTHROPY AS AN AFFLICTION, LYCANTHROPES AS CHARACTERS, and CONTROL SHAPE (WIS) as families. The
+catalog now holds 333 creatures and 91 families across eight volumes. Kobold (LA +0) and lizardfolk
+(LA +1) join the races from their bare 'X CHARACTERS' headings (27 races); the reading is gated on a
+creature record, the racial-traits bullets, and absence from RACES.txt, so the hobgoblin's bare
+section stays prose. Machinery: the Natural Weapons race bullet types through natural_weapons; the
+'has a +N racial bonus on X checks' sentences type into skillBonuses with a trailing condition as
+qualifier (the gargoyle's and stone giant's sentences, dropped by earlier bakes, now type too, with
+'in rocky terrain' and 'when it is concealed against a background of stone'); the shield-pair AC
+('16 (+6 natural) or 18 (+6 natural, +2 heavy wooden shield), touch 10, flat-footed 16 or 18') types
+on armorClass/armorClassAlternate; '(same as human form)' cells carry the first column's value with
+sameAsFirstColumn; the werewolf lord's classed column titles move to statBlockTitle; a title row
+under the heading (the golden protector) is a statBlockTitle; 'Wizard Spells Prepared' joins the
+spells-block forms, and the lich's Spell Focus star types as starred with its note, not as a domain
+spell; 'polymorph' joins the immunity vocabulary; an unmarked ability paragraph opens its own
+ability when the stat block names it (Pincer Staff, Hold Breath - and the destrachan's and
+grimlock's Immunities paragraphs, previously folded into the ability before them); 'Ex or Su' is
+kept as a kind; apostrophes drop out of slugs (the-lichs-phylactery); and the bake's race
+natural-weapon normalization passes the already-typed bestiary entries through. Every JKL spell
+entry resolves. Corrections at intake per the standing direction: 'Spell-Like Abilities:Caster',
+'Kuotoas', word-break hyphens, 'clertic', 'Int_13', 'Wearboar', missing commas, 'Listen 10', the
+kuo-toa society paragraph's period, 'taken more than once', the dire wereboar's dangling 'and
+stiff', the second Control Shape table header ('Voluntary Change'), the werewolf lord's stray
+longbow damage and its hybrid sword's missing damage, en dashes in table numerics, and lone '-'
+cells as em dashes; the wererat's alignment stays as printed. Suite 2672 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

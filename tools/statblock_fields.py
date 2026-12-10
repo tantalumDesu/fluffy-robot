@@ -242,7 +242,10 @@ IMMUNITY_TAGS = ENERGY_TAGS + ('poison', 'petrification', 'critical hits',
                                'weapon damage',
                                # The golems' 'immunity to magic' (their
                                # Immunity to Magic (Ex) ability, volume G).
-                               'magic')
+                               'magic',
+                               # The lich's 'immunity to cold, electricity,
+                               # polymorph, and mind-affecting effects'.
+                               'polymorph')
 
 
 def defenses(special_qualities_text):

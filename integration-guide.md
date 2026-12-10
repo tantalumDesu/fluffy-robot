@@ -1781,15 +1781,16 @@ total or future import is correct.
 
 - The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`,
   `MONSTER MANUAL CD.txt`, `MONSTER MANUAL DRAGONS.txt`, `MONSTER MANUAL DEF.txt`,
-  `MONSTER MANUAL G.txt`, `MONSTER MANUAL HI.txt`) are parsed by the bake into
-  `companions.monstersById` (one structured record per creature — 301 across the seven volumes) and
-  `companions.monsterFamiliesById` (the prose-only sections that have no creature record: the trait
-  families Angel, Archon, Demon, Devil, Eladrin, and Elemental, and the society/template sections
-  such as Beholder Society, Creating a Fiendish Creature, and DRAGON, TRUE). By owner direction the
-  bestiary is **not held to canon-verbatim**: typos and poor formatting in the transcription are
-  corrected at intake (run-together words, word-break artifacts, missing commas and periods,
-  flattened superscript-B bonus-feat markers), and future volumes are corrected the same way.
-  Mechanical content — figures, lists, wording — is never rewritten beyond such corrections.
+  `MONSTER MANUAL G.txt`, `MONSTER MANUAL HI.txt`, `MONSTER MANUAL JKL.txt`) are parsed by the bake
+  into `companions.monstersById` (one structured record per creature — 333 across the eight volumes)
+  and `companions.monsterFamiliesById` (the prose-only sections that have no creature record: the
+  trait families Angel, Archon, Demon, Devil, Eladrin, and Elemental, and the society/template
+  sections such as Beholder Society, Creating a Fiendish Creature, and DRAGON, TRUE). By owner
+  direction the bestiary is **not held to canon-verbatim**: typos and poor formatting in the
+  transcription are corrected at intake (run-together words, word-break artifacts, missing commas
+  and periods, flattened superscript-B bonus-feat markers), and future volumes are corrected the
+  same way. Mechanical content — figures, lists, wording — is never rewritten beyond such
+  corrections.
 - The transcriber's convention is the **inline prose block** (the size/type descriptor runs into
   `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
   Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs — one record per
@@ -1825,17 +1826,30 @@ total or future import is correct.
   (`4 (normal); 6 (pyro- or cryo-)`) type the first as `challengeRating`, the variant on
   `challengeRatingNote`, and both on `challengeRatingVariants`; a `1/week` cadence types on the
   spell-like body's `perWeek` list (present only when printed); and the homunculus's construction
-  line without caster level or price types those `None` with `neverSold` true. A mindless entry (Int
-  —) prints no Skills/Feats lines; the omission records as `None`. Tolerances for transcription
-  damage (a label run into the previous word, an AC missing the comma before `touch`, a type row
-  missing its tab) remain as safety nets for future volumes; everything still fails closed.
+  line without caster level or price types those `None` with `neverSold` true. The eighth volume's
+  shield pairs (the kuo-toa's
+  `16 (+6 natural) or 18 (+6 natural, +2 heavy wooden shield), touch 10, flat-footed 16 or 18`) type
+  the unshielded form as `armorClass` and the shielded one as `armorClassAlternate`; the lycanthrope
+  tables' `(same as human form)` cells carry the first column's value with the labels listed on
+  `sameAsFirstColumn`; the werewolf lord's classed column titles become `statBlockTitle` under the
+  heading's name (`Werewolf Lord, Hybrid Form`); a title row directly under the heading (the golden
+  protector's `Celestial Half-Gold Dragon Lammasu`) is a `statBlockTitle` too; and an ability
+  paragraph without a kind marker opens its own ability when the stat block names it (the kuo-toa's
+  `Pincer Staff:`, the lizardfolk's `Hold Breath:`, and the earlier volumes' `Immunities:`), with
+  `Ex or Su` kept as a two-marker kind. A mindless entry (Int —) prints no Skills/Feats lines; the
+  omission records as `None`. Tolerances for transcription damage (a label run into the previous
+  word, an AC missing the comma before `touch`, a type row missing its tab) remain as safety nets
+  for future volumes; everything still fails closed.
 - **Spells blocks type from any of the transcribed forms**: the couatl's inline list, the drider's
   `Typical Sorcerer Spells Known (…, base save DC …): 0—…`, and the ghaele's/queen's per-level
   paragraphs (`0 - cure minor wounds, …`), including the blackguard's and the half-celestial
-  paladin's `Typical … Spells Prepared` lists. A trailing star types as `domainSpell` (the footnote
-  stays in combatText), and named spells resolve from the plain form the monster lists print
-  (`black tentacles` → the catalog's Evard's Black Tentacles); a spell the catalog does not carry
-  (the planetar's domain spell `circle of doom`) keeps its name verbatim with no `spellId`.
+  paladin's `Typical … Spells Prepared` lists and the sample lich's `Wizard Spells Prepared`. A
+  trailing star types as `domainSpell` (the footnote stays in combatText) — except where the
+  footnote says otherwise: the sample lich's star marks its Spell Focus (evocation) DC, so its
+  entries type `starred` with the note on `starNoteText`; named spells resolve from the plain form
+  the monster lists print (`black tentacles` → the catalog's Evard's Black Tentacles); a spell the
+  catalog does not carry (the planetar's domain spell `circle of doom`) keeps its name verbatim with
+  no `spellId`.
 - **Combat prose rides the records**: every entry's COMBAT section is carried as prose
   (`combatText`, with `descriptionText` and paragraph structure preserved), and a prose section
   whose slug matches a creature record attaches to it directly (`sectionDescriptionText` /
@@ -1854,7 +1868,13 @@ total or future import is correct.
   creature type from the stat block; a missing LA bullet falls back to the stat block, flagged
   `levelAdjustmentFromStatBlock`. Subrace deltas (the svirfneblin in GNOME SUBRACES, HALFLING
   SUBRACES) stay prose; the seventh volume's halfling and hobgoblin defer to their RACES.txt
-  records.
+  records. The eighth volume adds kobold (LA +0) and lizardfolk (LA +1) from their bare
+  `X CHARACTERS` headings (accepted only for a creature with racial-trait bullets that RACES.txt
+  does not define), with natural weapons typed from the `Natural Weapons` bullet and the
+  `has a +N racial bonus on X checks` sentences typed into `skillBonuses` with any trailing
+  condition as `qualifier` (this also types the gargoyle's and stone giant's sentences, which
+  earlier bakes dropped); LYCANTHROPES AS CHARACTERS, a template's section with no creature record,
+  stays a family.
 - **The combat wiring — the entries are functional miniature character sheets.** The records carry
   the companion-record contract's typed structures: attack rows (`meleeAttack`/`fullAttack` with
   count/name/bonus/damage, `attackAlternatives` and `fullAttackMultiweapon` explaining why a

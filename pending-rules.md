@@ -191,6 +191,13 @@ summed hit-die pools, the hydras' per-kind ratings on challengeRatingVariants, t
 weekly spell-like abilities on perWeek, the paladin's prepared list, and the never-sold homunculus
 construction line. Every spell entry in the volume resolves.
 
+**MONSTER MANUAL JKL intaked (2026-12-10):** 32 creatures and 15 families (333 creatures, 91
+families) and two race options, kobold and lizardfolk (27 races); the lich and lycanthrope templates
+as families with the sample lich and the seven three-form lycanthropes (one record per form), the
+kuo-toa/lizardfolk shield-pair armor classes, the werewolf lord's and dire wereboar's pooled hit
+dice, the lammasu's and golden protector's cleric lists, and the sample lich's prepared wizard
+spells. Every spell entry in the volume resolves.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,
