@@ -2765,6 +2765,13 @@ def build(old):
         inverted = re.match(r'^(greater|lesser|mass|quickened) (.+)$', base_name, re.IGNORECASE)
         if inverted:
             candidates.append(slug(f'{inverted.group(2)}, {inverted.group(1)}'))
+        # A dual-form row names both spells ('transmute rock to mud or mud to
+        # rock' — the copper dragon's earth-shaping pool); either form's
+        # catalog entry resolves it.
+        for part in re.split(r'\bor\b', base_name):
+            candidate = slug(part)
+            if candidate and candidate not in candidates:
+                candidates.append(candidate)
         for candidate in candidates:
             if candidate in spell_ids:
                 return spell_ids[candidate]

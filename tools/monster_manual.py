@@ -50,6 +50,25 @@ _SECTION_HEADERS = {'COMBAT': 'combatText', 'Combat': 'combatText',
                     'TACTICS ROUND-BY-ROUND': 'tacticsText'}
 _TYPE_ROW = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) ')
 _RACE_SECTION = re.compile(r'^(.+)S AS CHARACTERS$')
+# The volume of true dragons: each variety section carries a one-line header
+# of shared stat fields, then the two by-age tables whose ROWS are the
+# creatures — one record per age category (twelve per variety).
+_DRAGON_HEADER = re.compile(r'^Dragon \((Water|Earth|Air|Fire|Cold)\) Environment: ')
+_AGE_NAMES = ('Wyrmling', 'Very young', 'Young', 'Juvenile', 'Young adult', 'Adult',
+              'Mature adult', 'Old', 'Very old', 'Ancient', 'Wyrm', 'Great wyrm')
+_DRAGON_SIZE = {'T': 'tiny', 'S': 'small', 'M': 'medium', 'L': 'large', 'H': 'huge',
+                'G': 'gargantuan', 'C': 'colossal'}
+_DRAGON_FIELDS = ('Environment', 'Organization', 'Challenge Rating', 'Challenge Ratings',
+                  'Treasure', 'Alignment', 'Advancement', 'Level Adjustment')
+_BY_AGE_COLUMNS = ['Age', 'Size', 'Hit Dice (hp)', 'Str', 'Dex', 'Con', 'Int', 'Wis',
+                   'Cha', 'Base Attack/Grapple', 'Attack', 'Fort Save', 'Ref Save',
+                   'Will Save', 'Breath Weapon DC', 'Frightful Presence DC']
+_ABILITIES_COLUMNS = ['Age', 'Speed', 'Initiative', 'Armor Class', 'Special Abilities',
+                      'Caster Level', 'SR']
+_AGE_GATE = re.compile(r' \(([^()]+)\)$')
+_CLERIC_DOMAINS = re.compile(
+    r'^\* Can also cast cleric spells and those from the (.+?) domains as arcane spells\.$')
+_CASTER_LEVEL = re.compile(r'^(\d+)(?:st|nd|rd|th)$')
 _COMBAT_LINE = ('COMBAT', 'Combat')
 # A mindless entry (Int —) prints no Skills or Feats lines; the transcription
 # preserves the omission (the assassin vine).
@@ -267,6 +286,200 @@ def _feats(feats_text):
     return rows
 
 
+def _dragon_header_offset(body):
+    return next((offset for offset, line in enumerate(body)
+                 if _DRAGON_HEADER.match(line)), None)
+
+
+def _split_dragon_header(line, owner):
+    """Cut the variety's one-line header at its stat labels; fail closed."""
+    positions = {}
+    for label in _DRAGON_FIELDS:
+        occurrences = [match.start()
+                       for match in re.finditer(re.escape(label) + ':', line)]
+        if label in ('Challenge Rating', 'Challenge Ratings') and not occurrences:
+            continue  # the header carries exactly one of the two forms
+        if len(occurrences) != 1:
+            raise ValueError(f'{owner}: expected one {label}: label '
+                             f'(found {len(occurrences)})')
+        positions[label] = occurrences[0]
+    if 'Challenge Rating' not in positions and 'Challenge Ratings' not in positions:
+        raise ValueError(f'{owner}: header without a Challenge Rating label')
+    ordered = sorted(positions.items(), key=lambda item: item[1])
+    values = {}
+    for index, (label, position) in enumerate(ordered):
+        end = ordered[index + 1][1] if index + 1 < len(ordered) else len(line)
+        values[label] = line[position + len(label) + 1:end].strip()
+    return line[:ordered[0][1]].strip(), values
+
+
+def _per_age_values(text, owner):
+    """'Wyrmling 3; very young 4; …' (and the Level Adjustment form with an
+    'others —' fallback) → {age-key: value}, fallback."""
+    values, fallback = {}, None
+    for segment in text.split(';'):
+        segment = segment.strip()
+        match = re.match(r'^(.+?) ([+–-]?\d+|—)$', segment)
+        if match is None:
+            raise ValueError(f'{owner}: unreadable per-age value {segment!r}')
+        value = None if match.group(2) in _DASH_NONE else _signed(match.group(2))
+        if match.group(1).strip().lower() == 'others':
+            fallback = value
+        else:
+            values[match.group(1).strip().lower()] = value
+    return values, fallback
+
+
+def _dragon_tables(body, owner):
+    """The by-age tables: one per '\tAge\t'-led header row, each data row
+    one age category. A wrapped or short row fails closed."""
+    tables, scan_from = [], 0
+    while True:
+        header_offset = next((offset for offset in range(scan_from, len(body))
+                              if body[offset].startswith('\tAge\t')), None)
+        if header_offset is None:
+            break
+        title_offset = next((offset for offset in range(header_offset - 1, -1, -1)
+                             if body[offset].strip()), None)
+        if title_offset is None:
+            raise ValueError(f'{owner}: age table without a title line')
+        columns = [cell.strip() for cell in body[header_offset].lstrip('\t').split('\t')]
+        rows, scan = [], header_offset + 1
+        while (scan < len(body) and body[scan].strip()
+               and not body[scan].startswith('\t') and '\t' in body[scan]):
+            cells = [cell.strip() for cell in body[scan].split('\t')]
+            if len(cells) != len(columns):
+                raise ValueError(f'{owner}: {cells[0]!r} row carries {len(cells)} cells '
+                                 f'for {len(columns)} columns')
+            rows.append(cells)
+            scan += 1
+        if not rows:
+            raise ValueError(f'{owner}: age table without data rows')
+        tables.append(dict(title=body[title_offset].strip(), columns=columns, rows=rows,
+                           start=title_offset, end=scan))
+        scan_from = scan
+    return tables
+
+
+def _dragon_records(heading, entry_line, body, file_name):
+    """One record per age-category row: the by-age table's figures typed over
+    the variety's shared header fields, prose, and combat section."""
+    header_offset = _dragon_header_offset(body)
+    classification, values = _split_dragon_header(body[header_offset], heading)
+    subtype = re.match(r'^Dragon \((\w+)\)', classification).group(1).lower()
+    cr_values, _ = _per_age_values(values.get('Challenge Ratings')
+                                   or values['Challenge Rating'], heading)
+    if sorted(cr_values) != sorted(age.lower() for age in _AGE_NAMES):
+        raise ValueError(f'{heading}: Challenge Rating map does not cover twelve ages')
+    la_values, la_fallback = _per_age_values(values['Level Adjustment'], heading)
+    tables = _dragon_tables(body, heading)
+    if len(tables) != 2 or tables[0]['columns'] != _BY_AGE_COLUMNS \
+            or tables[1]['columns'] != _ABILITIES_COLUMNS:
+        raise ValueError(f'{heading}: expected the two by-age tables')
+    for table in tables:
+        if [row[0] for row in table['rows']] != list(_AGE_NAMES):
+            raise ValueError(f'{heading}: {table["title"]!r} rows are not the twelve ages')
+    ability_rows = {row[0]: row[1:] for row in tables[1]['rows']}
+    skip = set()
+    for table in tables:
+        skip.update(range(table['start'], table['end']))
+    prose, footnote = [], None
+    for offset, line in enumerate(body):
+        if offset == header_offset or offset in skip:
+            continue
+        if line.startswith('* '):
+            domains = _CLERIC_DOMAINS.match(line.strip())
+            if domains is None:
+                raise ValueError(f'{heading}: unexpected table footnote {line.strip()!r}')
+            footnote = line.strip()
+            continue
+        prose.append(line)
+    sections = _split_sections(prose)
+    records = []
+    for row in tables[0]['rows']:
+        age = row[0]
+        (size_letter, hd_text, str_text, dex_text, con_text, int_text, wis_text,
+         cha_text, bab_text, attack_text, fort_text, ref_text, will_text,
+         breath_text, frightful_text) = row[1:]
+        (speed, initiative_text, ac_text, abilities_cell,
+         caster_text, sr_text) = ability_rows[age]
+        size = _DRAGON_SIZE[size_letter]
+        count, sides, bonus, hit_points, fractional = statblock_fields.hit_dice(
+            re.sub(r'\((\d+)\)$', r'(\1 hp)', hd_text))
+        bab_match = _BAB.match(bab_text)
+        if bab_match is None or bab_match.group(2) is None:
+            raise ValueError(f'{heading} ({age}): unreadable Base Attack/Grapple {bab_text!r}')
+        ac_match = _AC.match(ac_text.replace('–', '-'))
+        breath_match = re.match(r'^(\d+d\d+) \((\d+)\)$', breath_text)
+        if ac_match is None or breath_match is None:
+            raise ValueError(f'{heading} ({age}): unreadable AC or breath weapon')
+        caster_match = _CASTER_LEVEL.match(caster_text)
+        if caster_text not in _DASH_NONE and caster_match is None:
+            raise ValueError(f'{heading} ({age}): unreadable caster level {caster_text!r}')
+        la_value = la_values.get(age.lower(), la_fallback)
+        defenses = statblock_fields.defenses(abilities_cell)
+        defenses['spellResistance'] = None if sr_text in _DASH_NONE else int(sr_text)
+        record = dict(
+            id=_slug(f'{heading} ({age})'),
+            name=f'{_title_case(heading)} ({_title_case(age)})', kind='creature',
+            classification=classification,
+            sizeId=size, typeId='dragon', subtypes=[subtype],
+            statBlockText=body[header_offset],
+            hitDice=dict(count=count, sides=sides, bonus=bonus,
+                         hitPoints=hit_points, fractional=fractional),
+            hitPoints=hit_points, hitDiceText=hd_text,
+            initiativeText=initiative_text, initiative=_signed(initiative_text),
+            speedText=speed, speeds=statblock_fields.speeds(speed),
+            armorClassText=ac_text,
+            armorClass=dict(total=int(ac_match.group(1)),
+                            components=ac_match.group(2).strip(),
+                            touchAc=int(ac_match.group(3)),
+                            flatFootedAc=int(ac_match.group(4))),
+            baseAttackGrappleText=bab_text,
+            baseAttackBonus=_signed(bab_match.group(1)),
+            grappleBonus=_signed(bab_match.group(2)),
+            attackText=attack_text, fullAttackText=None,
+            attackBonus=_signed(attack_text),
+            meleeAttack=None, fullAttack=None,
+            attackAlternatives=False, fullAttackMultiweapon=False,
+            spaceReach=None,
+            savesText=f'Fort {fort_text}, Ref {ref_text}, Will {will_text}',
+            saves=dict(fort=_signed(fort_text), ref=_signed(ref_text),
+                       will=_signed(will_text)),
+            abilityScores=dict(str=int(str_text), dex=int(dex_text), con=int(con_text),
+                               int=int(int_text), wis=int(wis_text), cha=int(cha_text)),
+            abilityScoresText=(f'Str {str_text}, Dex {dex_text}, Con {con_text}, '
+                               f'Int {int_text}, Wis {wis_text}, Cha {cha_text}'),
+            breathWeapon=dict(damageText=breath_match.group(1),
+                              dc=int(breath_match.group(2))),
+            frightfulPresenceDC=None if frightful_text in _DASH_NONE
+            else int(frightful_text),
+            specialAbilitiesByAgeText=abilities_cell,
+            casterLevelText=caster_text,
+            casterLevel=int(caster_match.group(1)) if caster_match else None,
+            specialAttackNames=[], specialQualityNames=[], skills=None, feats=None,
+            **defenses,
+            environmentText=values['Environment'],
+            organizationText=values['Organization'],
+            treasureText=values['Treasure'], alignmentText=values['Alignment'],
+            challengeRatingText=str(cr_values[age.lower()]),
+            challengeRating=cr_values[age.lower()],
+            advancementText=values['Advancement'],
+            levelAdjustmentText='—' if la_value is None else f'+{la_value}',
+            levelAdjustment=la_value,
+            source={'file': file_name, 'line': entry_line + header_offset},
+            descriptionText=sections.get('descriptionText', ''),
+            combatText=sections.get('combatText', ''))
+        if footnote is not None:
+            record['clericSpellDomainsText'] = footnote
+            record['clericSpellDomains'] = [
+                part.removeprefix('and ').strip()
+                for part in _split_top_level(
+                    _CLERIC_DOMAINS.match(footnote).group(1), ', ')]
+        records.append(record)
+    return records
+
+
 def _sla_body(text):
     """A spell-like-ability body typed out: 'At will—blink, levitate
     (DC 14); 1/day—charm monster (DC 16). Caster level …'. The cadence
@@ -285,12 +498,23 @@ def _sla_body(text):
     # semicolon (the horned devil's at-will run), so a blank line must end
     # the segment instead of being swallowed into it.
     for paragraph in text.split('\n\n'):
+        # The segment pattern carries balanced flat paren groups so an age
+        # gate's internal ';'/'.' (the black dragon's 'radius 10 feet per age
+        # category') does not truncate the list.
         for cadence, segment in re.findall(
-                r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)—([^;.]+)', paragraph):
+                r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)—'
+                r'((?:[^;.()]|\([^)]*\))+)', paragraph):
             for entry in _split_top_level(segment):
                 match = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
                 row = dict(name=match.group(1).strip(),
                            dc=int(match.group(2)) if match.group(2) else None)
+                gate = _AGE_GATE.search(row['name'])
+                if gate is not None and ('older' in gate.group(1)
+                                         or gate.group(1).strip() == 'great wyrm'):
+                    # The dragons' age-gated lists print the gate after the
+                    # name ('darkness (juvenile or older; radius …)').
+                    row['ageGate'] = gate.group(1)
+                    row['name'] = row['name'][:gate.start()].strip()
                 if cadence == 'At will':
                     at_will.append(row)
                 else:
@@ -336,7 +560,8 @@ def _special_abilities(combat_text):
     abilities, current = [], None
     for paragraph in [part for part in combat_text.split('\n\n') if part.strip()]:
         header = re.match(r'^(.+?) \((Ex|Su|Sp)\): (.*)$', paragraph, re.DOTALL)
-        bare_header = re.match(r'^(Spell-Like Abilities|Spells): (.*)$', paragraph, re.DOTALL)
+        bare_header = re.match(r'^(Other Spell-Like Abilities|Spell-Like Abilities|Spells): (.*)$',
+                               paragraph, re.DOTALL)
         if header is not None:
             current = dict(name=header.group(1).strip(), kind=header.group(2),
                            text=paragraph.strip())
@@ -351,9 +576,15 @@ def _special_abilities(combat_text):
             continue
         if current is None:
             continue  # the section's lead prose — stays in combatText
+        if re.match(r'^(Skills|Feats|Carrying Capacity): ', paragraph) \
+                or paragraph.startswith('*'):
+            # The trailing class-skill notes and footnote lines stay in
+            # combatText — they are not part of the last ability.
+            continue
         current['text'] = current['text'] + '\n\n' + paragraph.strip()
     for ability in abilities:
-        if ability['name'] in ('Spell-Like Abilities', 'Psionics'):
+        if ability['name'] in ('Spell-Like Abilities', 'Other Spell-Like Abilities',
+                               'Psionics'):
             ability['spellLikeAbilities'] = _sla_body(ability['text'])
         elif ability['name'] == 'Spells' and _SPELLS_KNOWN.search(ability['text']):
             # The vol A Spells sections are prose-only; the couatl's carries
@@ -817,6 +1048,11 @@ def catalog(lines, file_name):
                 raise ValueError(f'{heading}: race option without a creature entry')
             race_options.append(_race_option(race_id, body, creatures[race_id], file_name,
                                              prose_tails.get(race_id, [])))
+        elif _dragon_header_offset(body) is not None:
+            for record in _dragon_records(heading, entry_line, body, file_name):
+                if record['id'] in creatures:
+                    raise ValueError(f'Duplicate bestiary record: {record["id"]}')
+                creatures[record['id']] = record
         elif _field_rows(body):
             records = _table_records(heading, entry_line, body, file_name)
             sections = _split_sections(_table_prose(body))
@@ -871,9 +1107,11 @@ def monster_record(core, monster_id):
 
 
 def monster_records(core):
-    """Every bestiary record, in name order."""
+    """Every bestiary record, in name order (the dragon age rows group under
+    their variety name)."""
     catalogues = core['companions']['monstersById']
-    return [dict(catalogues[monster_id]) for monster_id in sorted(catalogues)]
+    return [dict(catalogues[monster_id])
+            for monster_id in sorted(catalogues, key=lambda key: catalogues[key]['name'])]
 
 
 def monster_sheet(core, monster_id):

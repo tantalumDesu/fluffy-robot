@@ -161,9 +161,14 @@ CHARACTERS' sections process as player race options (progression.races records i
 race-record shape; a race the canon already carries stays as-is), and the combat sections process as
 
 **MONSTER MANUAL CD intaked (2026-12-08):** 28 more creatures and the Demon/Devil trait families (73
-creatures, 9 families total); TACTICS ROUND-BY-ROUND sections record as tacticsText, the devourer's
-once-per-round SLA pool types, and the standing corrections direction applied throughout. prose on
-the records (section prose attaches to its creature's record).
+
+**MONSTER MANUAL DRAGONS intaked (2026-12-09):** the ten true dragon varieties as twelve
+age-category records each (122 new records; 195 creatures, 13 families), the dragon turtle and
+dragonne as standard entries, age-gated SLA lists typed with verbatim ageGate notes, and
+clericSpellDomains from the table footnotes. creatures, 9 families total); TACTICS ROUND-BY-ROUND
+sections record as tacticsText, the devourer's once-per-round SLA pool types, and the standing
+corrections direction applied throughout. prose on the records (section prose attaches to its
+creature's record).
 
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 

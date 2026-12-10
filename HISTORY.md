@@ -2504,6 +2504,34 @@ quasit's Oxford 'and' in the SLA list, and the SLA dash conventions. Canon incon
 verbatim (the balor's longsword attack versus greatsword treasure; the hezrou and nalfeshnee lacking
 the Tanar'ri subtype). Suite 2630 OK. All --checks 0.
 
+## The true dragons arrive as age-category rows (2026-12-09)
+
+MONSTER MANUAL DRAGONS (DRAGON, TRUE through Dragonne): 122 more creature records - the ten true
+dragon varieties each type as TWELVE age-category rows (two by-age tables whose rows are the
+creatures, a first for the catalog: 240 table rows checked against the canon formulas - HP, saves,
+BAB, attack, grapple, AC - with zero discrepancies), plus the dragon turtle and dragonne as standard
+inline entries. The catalog now holds 195 creatures and 13 families across the four volumes. The
+dragon machinery: the one-line variety header cuts at its stat labels
+(Environment/Organization/Challenge Rating(s)/Treasure/Alignment/Advancement/Level Adjustment - both
+CR label forms tolerated), the per-age Challenge Rating and Level Adjustment maps type per record
+(the 'others -' fallback lands None), the age tables fail closed on wrapped or short rows, the
+Special Abilities cell types through statblock_fields.defenses (the brass very-old row's DR repaired
+back into its cell at intake), the age's caster level ('1st'/'-') and SR column type, and the
+spell-like lists carry their age gates verbatim as ageGate ('darkness (juvenile or older; radius 10
+feet per age category)' - the segment scanner now carries balanced paren groups so the gate's
+internal semicolon no longer truncates the list; the black dragon's insect plague entry was briefly
+lost to that truncation and is back). 'Other Spell-Like Abilities' joins the typed spell-like
+headers; Skills/Feats/Carrying Capacity paragraphs and footnote lines no longer fold into the last
+ability's text. organize_core's spell_ref splits dual-form rows ('transmute rock to mud or mud to
+rock' resolves to the transmute-rock-to-mud entry); all dragon SLA entries spellId-resolve, and the
+cleric-spell footnote types as clericSpellDomains (Air/Evil/Law on the blue, Chaos/Evil/Fire on the
+red, and so on - the black, green, and white varieties carry no footnote and record none).
+monster_records sorts by name (the documented contract) since the age names no longer sort like
+their ids. Corrections at intake per the standing direction: 'Black dragons are', 'They are
+sometimes forced', 'built-up', 'one-on-one', the green combat paragraph joined mid-sentence, the
+missing periods on the green swim speeds, '2nd-level', and the dash-spacing in the green and silver
+SLA lists. Suite 2638 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

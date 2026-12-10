@@ -14,11 +14,12 @@ class BestiaryCatalogTest(unittest.TestCase):
         cls.families = CORE['companions']['monsterFamiliesById']
 
     def test_the_intake_holds_every_entry(self):
-        self.assertEqual(len(self.monsters), 73)
+        self.assertEqual(len(self.monsters), 195)
         self.assertEqual(sorted(self.families),
                          ['angel', 'archon', 'beholder-society', 'bugbear-society',
-                          'celestial-creature', 'centaur-society',
-                          'creating-a-celestial-creature', 'demon', 'devil'])
+                          'celestial-creature', 'centaur-society', 'chromatic-dragons',
+                          'creating-a-celestial-creature', 'demon', 'devil',
+                          'dragon-true', 'dragonhide', 'metallic-dragons'])
         for expected in ('aboleth', 'allip', 'angel-astral-deva', 'animated-object-tiny',
                          'animated-object-colossal', 'juvenile-arrowhawk', 'elder-arrowhawk',
                          'assassin-vine', 'athach', 'azer'):
@@ -467,6 +468,160 @@ class MonsterManualCDTest(unittest.TestCase):
         self.assertEqual(unmatched, [])
 
 
+class MonsterManualDragonsTest(unittest.TestCase):
+    """The fourth volume: the true dragons arrive as age-category rows — two
+    tables per variety, one record per age — plus the dragon turtle and the
+    dragonne as standard entries."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.monsters = CORE['companions']['monstersById']
+        cls.families = CORE['companions']['monsterFamiliesById']
+
+    def _volume_records(self):
+        return [monster_id for monster_id in self.monsters
+                if self.monsters[monster_id]['source']['file']
+                == 'MONSTER MANUAL DRAGONS.txt']
+
+    def test_the_fourth_volume_intakes_as_age_rows(self):
+        dragon_ids = self._volume_records()
+        self.assertEqual(len(dragon_ids), 122)
+        self.assertEqual(len(self.monsters), 195)
+        for variety in ('black', 'blue', 'green', 'red', 'white', 'brass', 'bronze',
+                        'copper', 'gold', 'silver'):
+            ages = [monster_id for monster_id in dragon_ids
+                    if monster_id.startswith(f'{variety}-dragon-')]
+            self.assertEqual(len(ages), 12)
+        self.assertEqual(self.monsters['black-dragon-wyrmling']['name'],
+                         'Black Dragon (Wyrmling)')
+        self.assertEqual(self.monsters['black-dragon-great-wyrm']['name'],
+                         'Black Dragon (Great Wyrm)')
+
+    def test_the_by_age_figures_type_out(self):
+        wyrmling = self.monsters['black-dragon-wyrmling']
+        self.assertEqual((wyrmling['challengeRating'], wyrmling['hitPoints']), (3, 30))
+        self.assertEqual(wyrmling['abilityScores']['int'], 8)
+        self.assertEqual(wyrmling['armorClass'],
+                         dict(total=15, components='+2 size,+3 natural',
+                              touchAc=12, flatFootedAc=15))
+        self.assertEqual((wyrmling['attackBonus'], wyrmling['grappleBonus']), (6, -4))
+        self.assertEqual(wyrmling['saves'], dict(fort=5, ref=4, will=4))
+        self.assertEqual(wyrmling['breathWeapon'], dict(damageText='2d4', dc=13))
+        self.assertIsNone(wyrmling['frightfulPresenceDC'])
+        self.assertEqual((wyrmling['sizeId'], wyrmling['typeId'], wyrmling['subtypes']),
+                         ('tiny', 'dragon', ['water']))
+        self.assertEqual(wyrmling['speeds'],
+                         dict(flySpeedFt=100, swimSpeedFt=60, landSpeedFt=60))
+        self.assertEqual(wyrmling['specialAbilitiesByAgeText'],
+                         'Immunity to acid, water breathing')
+        self.assertEqual(wyrmling['immunities'], ['acid'])
+        self.assertEqual((wyrmling['levelAdjustmentText'], wyrmling['levelAdjustment']),
+                         ('+3', 3))
+        great_wyrm = self.monsters['black-dragon-great-wyrm']
+        self.assertEqual((great_wyrm['challengeRating'], great_wyrm['hitPoints']), (22, 536))
+        self.assertEqual((great_wyrm['spellResistance'], great_wyrm['casterLevel']), (28, 15))
+        self.assertEqual(great_wyrm['frightfulPresenceDC'], 33)
+        self.assertIsNone(great_wyrm['levelAdjustment'])
+        self.assertEqual(self.monsters['black-dragon-very-old']['damageReduction'],
+                         dict(amount=15, damageType='magic'))
+
+    def test_the_shared_variety_fields_ride_every_age(self):
+        for monster_id in ('red-dragon-wyrmling', 'red-dragon-adult',
+                           'red-dragon-great-wyrm'):
+            record = self.monsters[monster_id]
+            self.assertEqual(record['environmentText'], 'Warm mountains')
+            self.assertEqual(record['treasureText'], 'Triple standard')
+            self.assertTrue(record['statBlockText'].startswith(
+                'Dragon (Fire) Environment: Warm mountains'))
+        self.assertEqual(self.monsters['red-dragon-wyrmling']['levelAdjustment'], 4)
+        self.assertEqual(self.monsters['red-dragon-young']['levelAdjustment'], 6)
+        self.assertIsNone(self.monsters['red-dragon-old']['levelAdjustment'])
+        self.assertIn('breath weapon', self.monsters['red-dragon-adult']['combatText'])
+        self.assertIn('molten lava orbs',
+                      self.monsters['red-dragon-adult']['descriptionText'])
+
+    def test_the_white_dragons_early_ages_hold_no_casting(self):
+        juvenile = self.monsters['white-dragon-juvenile']
+        self.assertEqual((juvenile['casterLevelText'], juvenile['casterLevel'],
+                          juvenile['spellResistance']), ('—', None, None))
+        young_adult = self.monsters['white-dragon-young-adult']
+        self.assertEqual((young_adult['casterLevelText'], young_adult['spellResistance']),
+                         ('—', 16))
+        self.assertEqual(self.monsters['green-dragon-juvenile']['casterLevel'], 1)
+        self.assertEqual(self.monsters['green-dragon-juvenile']['specialAbilitiesByAgeText'],
+                         '')
+
+    def test_the_sla_lists_carry_their_age_gates(self):
+        black = next(ability for ability in
+                     self.monsters['black-dragon-wyrmling']['specialAbilities']
+                     if ability['name'] == 'Other Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual([(entry['name'], entry['count']) for entry in black['perDay']],
+                         [('darkness', 3), ('insect plague', 3), ('plant growth', 1)])
+        self.assertEqual(black['perDay'][0]['ageGate'],
+                         'juvenile or older; radius 10 feet per age category')
+        self.assertEqual([entry['spellId'] for entry in black['perDay']],
+                         ['darkness', 'insect-plague', 'plant-growth'])
+        brass = next(ability for ability in
+                     self.monsters['brass-dragon-adult']['specialAbilities']
+                     if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual([entry['name'] for entry in brass['atWill']],
+                         ['speak with animals'])
+        self.assertEqual(brass['perDay'][0]['ageGate'],
+                         'juvenile or older; radius 10 ft. x dragon’s age category')
+        copper = next(ability for ability in
+                      self.monsters['copper-dragon-old']['specialAbilities']
+                      if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        self.assertEqual([(entry['name'], entry['spellId']) for entry in copper['perDay']],
+                         [('stone shape', 'stone-shape'),
+                          ('transmute rock to mud or mud to rock', 'transmute-rock-to-mud'),
+                          ('wall of stone', 'wall-of-stone'), ('move earth', 'move-earth')])
+        self.assertEqual(sorted(self.monsters['silver-dragon-great-wyrm']['clericSpellDomains']),
+                         ['Air', 'Good', 'Law', 'Sun'])
+        self.assertNotIn('clericSpellDomains', self.monsters['black-dragon-great-wyrm'])
+
+    def test_the_dragon_turtle_and_dragonne_are_standard_entries(self):
+        turtle = self.monsters['dragon-turtle']
+        self.assertEqual(turtle['meleeAttack'],
+                         dict(count=1, name='bite', attackBonus=18, damageText='4d6+8'))
+        self.assertTrue(turtle['fullAttackMultiweapon'])
+        self.assertEqual(turtle['challengeRating'], 9)
+        self.assertTrue(turtle['skills'][1]['footnote'])  # Hide +7*
+        self.assertEqual([feat['name'] for feat in turtle['feats']],
+                         ['Blind-Fight', 'Cleave', 'Improved Bull Rush', 'Power Attack',
+                          'Snatch'])
+        self.assertIn('*Dragon turtles have a +8 racial bonus on Hide checks when submerged.',
+                      turtle['combatText'])
+        dragonne = self.monsters['dragonne']
+        self.assertEqual((dragonne['challengeRating'], dragonne['levelAdjustment']), (7, 4))
+        self.assertEqual(dragonne['levelAdjustmentText'], '+4 (cohort)')
+        self.assertEqual(dragonne['meleeAttack']['name'], 'bite')
+        self.assertFalse(dragonne['attackAlternatives'])
+        self.assertTrue(dragonne['fullAttackMultiweapon'])
+        self.assertIn('Roar (Su):', dragonne['combatText'])
+        self.assertIn('Carrying Capacity:', dragonne['combatText'])
+
+    def test_the_dragon_lore_records_as_prose_sections(self):
+        self.assertIn('Crush (Ex):', self.families['dragon-true']['combatText'])
+        self.assertIn('1 Wyrmling\t0–5', self.families['dragon-true']['combatText'])
+        self.assertIn('Tiny\t2-1/2 ft./0 ft. (5 ft. with bite)\t1d4',
+                      self.families['dragon-true']['combatText'])
+        self.assertEqual(self.families['dragonhide']['descriptionText'],
+                         'Armorsmiths can work with the hides of dragons to produce armor '
+                         'or shields of masterwork quality.')
+        self.assertIn('aggressive, greedy, vain, and nasty',
+                      self.families['chromatic-dragons']['descriptionText'])
+
+    def test_the_volume_spell_entries_resolve(self):
+        unmatched = [(monster_id, entry['name'])
+                     for monster_id, record in self.monsters.items()
+                     if record['source']['file'] == 'MONSTER MANUAL DRAGONS.txt'
+                     for ability in record.get('specialAbilities', ())
+                     for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
+                                        ability.get('spellLikeAbilities', {}).get('perDay', ()))
+                     for entry in collection if entry['spellId'] is None]
+        self.assertEqual(unmatched, [])
+
+
 class MonsterSheetWiringTest(unittest.TestCase):
     """The combat wiring: attacks, skills, feats, abilities, and spells typed
     onto the records and composed by monster_sheet as a miniature character
@@ -614,7 +769,7 @@ class MonsterRecordReaderTest(unittest.TestCase):
 
     def test_the_listing_is_name_ordered_and_complete(self):
         records = monster_records(self.core)
-        self.assertEqual(len(records), 73)
+        self.assertEqual(len(records), 195)
         names = [record['name'] for record in records]
         self.assertEqual(names, sorted(names))
         self.assertEqual(names[0], 'Aboleth')
