@@ -204,6 +204,17 @@ mephits' prose and hourly spell-like cadences (perHour, untypedUses), the merfol
 sorcerer, and mummy lord samples, the never-flat-footed minotaur, and the two-column nightmare table
 with its CAUCHEMAR section. Every spell entry in the volume resolves.
 
+**MONSTER MANUAL OPQR intaked (2026-12-10):** 27 creatures and 8 families (392 creatures, 106
+families) and three race options, the ogre, ogre mage, and rakshasa (31 races); the ooze and
+planetouched families, the two-column ogre and black pudding tables with their OGRE BARBARIAN and
+ELDER BLACK PUDDING sections, the orc, aasimar, and tiefling warrior samples (their character
+sections give way to the RACES.txt races), the rakshasa's sorcerer list, and the pegasus's paired
+detect spells. Every spell entry in the volume resolves. Resolved by owner ruling: the ogre mage's
+race darkvision is 90 feet (its greater darkvision, as the stat block prints), the rust monster's
+darkvision is 60 ft., and the elder black pudding constricts for 3d6+12 plus 3d6 acid. The race
+records carry no typed field for regeneration, damage reduction, or the rakshasa's racial sorcerer
+casting; those stay trait text.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,
