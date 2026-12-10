@@ -1781,16 +1781,16 @@ total or future import is correct.
 
 - The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`,
   `MONSTER MANUAL CD.txt`, `MONSTER MANUAL DRAGONS.txt`, `MONSTER MANUAL DEF.txt`,
-  `MONSTER MANUAL G.txt`, `MONSTER MANUAL HI.txt`, `MONSTER MANUAL JKL.txt`) are parsed by the bake
-  into `companions.monstersById` (one structured record per creature — 333 across the eight volumes)
-  and `companions.monsterFamiliesById` (the prose-only sections that have no creature record: the
-  trait families Angel, Archon, Demon, Devil, Eladrin, and Elemental, and the society/template
-  sections such as Beholder Society, Creating a Fiendish Creature, and DRAGON, TRUE). By owner
-  direction the bestiary is **not held to canon-verbatim**: typos and poor formatting in the
-  transcription are corrected at intake (run-together words, word-break artifacts, missing commas
-  and periods, flattened superscript-B bonus-feat markers), and future volumes are corrected the
-  same way. Mechanical content — figures, lists, wording — is never rewritten beyond such
-  corrections.
+  `MONSTER MANUAL G.txt`, `MONSTER MANUAL HI.txt`, `MONSTER MANUAL JKL.txt`,
+  `MONSTER MANUAL MN.txt`) are parsed by the bake into `companions.monstersById` (one structured
+  record per creature — 365 across the nine volumes) and `companions.monsterFamiliesById` (the
+  prose-only sections that have no creature record: the trait families Angel, Archon, Demon, Devil,
+  Eladrin, and Elemental, and the society/template sections such as Beholder Society, Creating a
+  Fiendish Creature, and DRAGON, TRUE). By owner direction the bestiary is **not held to
+  canon-verbatim**: typos and poor formatting in the transcription are corrected at intake
+  (run-together words, word-break artifacts, missing commas and periods, flattened superscript-B
+  bonus-feat markers), and future volumes are corrected the same way. Mechanical content — figures,
+  lists, wording — is never rewritten beyond such corrections.
 - The transcriber's convention is the **inline prose block** (the size/type descriptor runs into
   `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
   Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs — one record per
@@ -1836,7 +1836,15 @@ total or future import is correct.
   protector's `Celestial Half-Gold Dragon Lammasu`) is a `statBlockTitle` too; and an ability
   paragraph without a kind marker opens its own ability when the stat block names it (the kuo-toa's
   `Pincer Staff:`, the lizardfolk's `Hold Breath:`, and the earlier volumes' `Immunities:`), with
-  `Ex or Su` kept as a two-marker kind. A mindless entry (Int —) prints no Skills/Feats lines; the
+  `Ex or Su` kept as a two-marker kind. The ninth volume's mephits print their spell-like abilities
+  as prose cadences
+  (`Once per hour … blur spell (caster level 3rd). Once per day it can use gust of wind (DC 14, caster level 6th).`):
+  a `1/hour` cadence types on `perHour` (present only when printed), entries keep a per-entry
+  `casterLevel` and casting `note`, and a run naming no spell (the salt mephit's moisture draw)
+  stays on `untypedUses` with its cadence, DC, and caster level; the minotaur's
+  `flat-footed — (see text)` types `flatFootedAc` as `None` with the printed cell on
+  `flatFootedText`; and the nightmare table's `Nightmare, Cauchemar` column takes the CAUCHEMAR
+  section by the name after its comma. A mindless entry (Int —) prints no Skills/Feats lines; the
   omission records as `None`. Tolerances for transcription damage (a label run into the previous
   word, an AC missing the comma before `touch`, a type row missing its tab) remain as safety nets
   for future volumes; everything still fails closed.
@@ -1874,7 +1882,9 @@ total or future import is correct.
   `has a +N racial bonus on X checks` sentences typed into `skillBonuses` with any trailing
   condition as `qualifier` (this also types the gargoyle's and stone giant's sentences, which
   earlier bakes dropped); LYCANTHROPES AS CHARACTERS, a template's section with no creature record,
-  stays a family.
+  stays a family. The ninth volume adds the mind flayer (LA +7), whose bullets print no size line —
+  the stat block's size stands in, flagged `sizeFromStatBlock`; its MINOTAURS AS CHARACTERS section
+  defers to the RACES.txt minotaur.
 - **The combat wiring — the entries are functional miniature character sheets.** The records carry
   the companion-record contract's typed structures: attack rows (`meleeAttack`/`fullAttack` with
   count/name/bonus/damage, `attackAlternatives` and `fullAttackMultiweapon` explaining why a
