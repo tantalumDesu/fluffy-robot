@@ -128,7 +128,7 @@ Ogre mage characters possess the following racial traits.
 
     An ogre mage’s base land speed is 40 feet. It also has a fly speed of 40 feet (good).
 
-    Darkvision: Ogre mages can see in the dark up to 60 feet.
+    Darkvision: Ogre mages can see in the dark up to 90 feet.
 
     Racial Hit Dice: An ogre mage begins with five levels of giant, which provide 5d8 Hit Dice, a base attack bonus of +3, and base saving throw bonuses of Fort +4, Ref +1, and Will +1.
 
@@ -167,7 +167,7 @@ Base Attack/Grapple:	+7/+18	+15/+35
 Attack:	Slam +8 melee (2d6+4 plus 2d6 acid)	Slam +19 melee (3d6+12 plus 3d6 acid)
 Full Attack:	Slam +8 melee (2d6+4 plus 2d6 acid)	Slam +19 melee (3d6+12 plus 3d6 acid)
 Space/Reach:	15 ft./10 ft.	20 ft./20 ft.
-Special Attacks:	Acid, constrict 2d6+4 plus 2d6 acid, improved grab	Acid, constrict 3d6+12 plus 2d6 acid, improved grab
+Special Attacks:	Acid, constrict 2d6+4 plus 2d6 acid, improved grab	Acid, constrict 3d6+12 plus 3d6 acid, improved grab
 Special Qualities:	Blindsight 60 ft., split, ooze traits	Blindsight 60 ft., split, ooze traits
 Saves:	Fort +9, Ref –2, Will –2	Fort +15, Ref +1, Will +1
 Abilities:	Str 17, Dex 1, Con 22, Int —, Wis 1, Cha 1	Str 26, Dex 1, Con 28, Int —, Wis 1, Cha 1
@@ -807,7 +807,7 @@ Weakness (Ex): A roper’s strands can sap an opponent’s strength. Anyone grab
 
 Skills: *Ropers have a +8 racial bonus on Hide checks in stony or icy areas.
 RUST MONSTER
-Medium Aberration Hit Dice: 5d8+5 (27 hp) Initiative: +3 Speed: 40 ft. (8 squares) Armor Class: 18 (+3 Dex, +5 natural), touch 13, flat-footed 15 Base Attack/Grapple: +3/+3 Attack: Antennae touch +3 melee (rust) Full Attack: Antennae touch +3 melee (rust) and bite –2 melee (1d3) Space/Reach: 5 ft./5 ft. Special Attacks: Rust Special Qualities: Darkvision, scent Saves: Fort +2, Ref +4, Will +5 Abilities: Str 10, Dex 17, Con 13, Int 2, Wis 13, Cha 8 Skills: Listen +7, Spot +7 Feats: Alertness, Track Environment: Underground Organization: Solitary or pair Challenge Rating: 3 Treasure: None Alignment: Always neutral Advancement: 6–8 HD (Medium); 9–15 HD (Large) Level Adjustment: —
+Medium Aberration Hit Dice: 5d8+5 (27 hp) Initiative: +3 Speed: 40 ft. (8 squares) Armor Class: 18 (+3 Dex, +5 natural), touch 13, flat-footed 15 Base Attack/Grapple: +3/+3 Attack: Antennae touch +3 melee (rust) Full Attack: Antennae touch +3 melee (rust) and bite –2 melee (1d3) Space/Reach: 5 ft./5 ft. Special Attacks: Rust Special Qualities: Darkvision 60 ft., scent Saves: Fort +2, Ref +4, Will +5 Abilities: Str 10, Dex 17, Con 13, Int 2, Wis 13, Cha 8 Skills: Listen +7, Spot +7 Feats: Alertness, Track Environment: Underground Organization: Solitary or pair Challenge Rating: 3 Treasure: None Alignment: Always neutral Advancement: 6–8 HD (Medium); 9–15 HD (Large) Level Adjustment: —
 
     This creature seems to be about the size of a pony. It has four insectlike legs and a squat, humped body protected by a thick, lumpy hide. Its tail is covered with armor plates and ends in a bony projection that looks like a double-ended paddle. The creature sports two long antennae on its head, one beneath each eye.
 

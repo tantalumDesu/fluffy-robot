@@ -1413,6 +1413,8 @@ class MonsterManualOPQRTest(unittest.TestCase):
         self.assertEqual(mage['own']['speed'], dict(landFeet=40, exceptions=[], flyFeet=40,
                                                     flyManeuverability='good'))
         self.assertEqual(mage['own']['spellResistance'], '19')
+        # Owner ruling: the ogre mage's greater darkvision is its stat block's 90 ft.
+        self.assertEqual((mage['own']['darkvisionFeet'], ogre['own']['darkvisionFeet']), (90, 60))
         self.assertEqual(rakshasa['own']['spellResistance'], '27 + class levels')
         self.assertEqual([(weapon['naturalAttackId'], weapon['count'], weapon['damageDice'])
                           for weapon in rakshasa['own']['naturalWeapons']],
@@ -1438,6 +1440,10 @@ class MonsterManualOPQRTest(unittest.TestCase):
         self.assertEqual((elder['hitPoints'], elder['challengeRating'], elder['levelAdjustment'],
                           elder['abilityScores']['int'], elder['feats']),
                          (290, 12, None, None, []))
+        # Owner ruling: the elder constricts for its slam's 3d6 acid.
+        self.assertIn('constrict 3d6+12 plus 3d6 acid', elder['specialAttacksText'])
+        self.assertEqual(self.monsters['rust-monster']['specialQualityNames'],
+                         ['Darkvision 60 ft.', 'scent'])
         self.assertTrue(elder['sectionCombatText'].startswith(
             'The save DC for the elder black pudding’s acid attack (DC 29)'))
 

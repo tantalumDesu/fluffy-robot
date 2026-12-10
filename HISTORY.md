@@ -2664,10 +2664,11 @@ and ranges and em-dash blanks, 'lasts', '0 hit points', 'otyugh spends', 'stalk'
 the phase spider's broken 'Special Qualitiy:' line rejoined, 'weighs', 'Weapon Finesse B', '15 ft.',
 'Halfling, Sylvan', the ravid's Flight 'A ravid' and 'even though', 'at least one size',
 'flat-footed 15', '33–54 HD (Colossal)', 'humped body', the stray blank line in ORCS AS CHARACTERS,
-and the rakshasa's Spells paragraph set off. Left verbatim and flagged: the ogre mage's SQ
-darkvision 90 ft. against its race bullet's 60 feet, the rust monster's rangeless 'Darkvision', and
-the elder black pudding's constrict '3d6+12 plus 2d6 acid' against its slam's 3d6 acid. Suite 2684
-OK. All --checks 0.
+and the rakshasa's Spells paragraph set off. By owner ruling (the same day, after review): the ogre
+mage's race bullet reads 'up to 90 feet' (its greater darkvision, matching the stat block's 90 ft.,
+not the transcription's 60), the rust monster's rangeless 'Darkvision' reads 'Darkvision 60 ft.',
+and the elder black pudding's constrict reads '3d6+12 plus 3d6 acid' (its slam's acid, not the
+transcription's 2d6). Suite 2684 OK. All --checks 0.
 
 ## The ninth bestiary volume: magmin through nymph (2026-12-10)
 

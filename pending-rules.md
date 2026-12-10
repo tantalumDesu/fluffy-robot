@@ -209,11 +209,11 @@ families) and three race options, the ogre, ogre mage, and rakshasa (31 races); 
 planetouched families, the two-column ogre and black pudding tables with their OGRE BARBARIAN and
 ELDER BLACK PUDDING sections, the orc, aasimar, and tiefling warrior samples (their character
 sections give way to the RACES.txt races), the rakshasa's sorcerer list, and the pegasus's paired
-detect spells. Every spell entry in the volume resolves. Open for the owner: the ogre mage prints
-darkvision 90 ft. in its stat block but 60 feet in its race bullet, the rust monster's Darkvision
-prints no range, and the elder black pudding's constrict prints 2d6 acid against its slam's 3d6 -
-all kept verbatim. The race records carry no typed field for regeneration, damage reduction, or the
-rakshasa's racial sorcerer casting; those stay trait text.
+detect spells. Every spell entry in the volume resolves. Resolved by owner ruling: the ogre mage's
+race darkvision is 90 feet (its greater darkvision, as the stat block prints), the rust monster's
+darkvision is 60 ft., and the elder black pudding constricts for 3d6+12 plus 3d6 acid. The race
+records carry no typed field for regeneration, damage reduction, or the rakshasa's racial sorcerer
+casting; those stay trait text.
 
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
