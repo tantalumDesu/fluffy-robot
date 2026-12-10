@@ -570,6 +570,31 @@ def _sla_prose(text):
     return lists, untyped
 
 
+def _sla_counted_prose(text):
+    """The unicorn's prose list: 'Unicorns can use detect evil at will …
+    Once per day a unicorn can use greater teleport to move … A unicorn can
+    use cure light wounds three times per day and cure moderate wounds once
+    per day (caster level 5th) … Once per day it can use neutralize poison
+    (DC 21, caster level 8th)'. None when the body has no counted run."""
+    counted = re.search(r'can use ([a-z ]+?) (\w+) times per day and ([a-z ]+?) once per day'
+                        r' \(caster level (\d+)(?:st|nd|rd|th)\)', text)
+    if counted is None or counted.group(2) not in _WORDS:
+        return None
+    at_will = [dict(name=name, dc=None)
+               for name in re.findall(r'can use ([a-z ]+?) at will', text)]
+    per_day = [dict(name=name, dc=None, count=1)
+               for name in re.findall(r'Once per day [^.]*?can use ([a-z ]+?) to ', text)]
+    level = int(counted.group(4))
+    per_day += [dict(name=counted.group(1), dc=None, casterLevel=level,
+                     count=_WORDS[counted.group(2)]),
+                dict(name=counted.group(3), dc=None, casterLevel=level, count=1)]
+    for name, dc, caster in re.findall(r'Once per day it can use ([a-z ]+?) \((?:DC (\d+), )?'
+                                       r'caster level (\d+)(?:st|nd|rd|th)\)', text):
+        per_day.append(dict(name=name, dc=int(dc) if dc else None, casterLevel=int(caster),
+                            count=1))
+    return at_will, per_day
+
+
 def _sla_body(text):
     """A spell-like-ability body typed out: 'At will—blink, levitate
     (DC 14); 1/day—charm monster (DC 16). Caster level …'. The cadence
@@ -592,12 +617,22 @@ def _sla_body(text):
     restated = [(position, level) for position, level in clause_positions[1:]
                 if level != caster_level]
     offset = 0
+    # The titan's lists close on alignment-gated extras: 'In addition,
+    # titans of good or neutral alignment can use the following additional
+    # spell-like abilities' — the entries after that paragraph carry the
+    # gate as `alignmentCondition`.
+    condition = None
     # The cadence lists scan per paragraph: a list may end without its
     # semicolon (the horned devil's at-will run), so a blank line must end
     # the segment instead of being swallowed into it.
     for paragraph in text.split('\n\n'):
         paragraph_start = text.index(paragraph, offset)
         offset = paragraph_start + len(paragraph)
+        gate_match = re.match(r'^(?:In addition, )?\w+ of (.+?) alignment can use the following '
+                              r'additional spell-like abilities', paragraph)
+        if gate_match:
+            condition = gate_match.group(1)
+            continue
         # The segment pattern carries balanced flat paren groups so an age
         # gate's internal ';'/'.' (the black dragon's 'radius 10 feet per age
         # category') does not truncate the list.
@@ -628,6 +663,8 @@ def _sla_body(text):
                     row['name'] = row['name'][:gate.start()].strip()
                 if entry_level is not None:
                     row['casterLevel'] = entry_level
+                if condition is not None:
+                    row['alignmentCondition'] = condition
                 if cadence == 'At will':
                     at_will.append(row)
                 elif cadence.endswith('/week'):
@@ -639,7 +676,12 @@ def _sla_body(text):
                 else:
                     per_day.append(dict(row, count=int(cadence.split('/', 1)[0])))
     untyped = []
-    if not at_will and not per_day and not per_week and not per_hour \
+    counted = None
+    if not at_will and not per_day and not per_week and not per_hour:
+        counted = _sla_counted_prose(text)
+    if counted is not None:
+        at_will, per_day = counted
+    elif not at_will and not per_day and not per_week and not per_hour \
             and re.search(r'Once per (?:hour|day|week),?\s+(?!.*following abilit)', text):
         prose, untyped = _sla_prose(text)
         per_hour, per_day, per_week = prose['hour'], prose['day'], prose['week']
@@ -668,7 +710,8 @@ def _sla_body(text):
 
 
 # The sample lich prints 'Wizard Spells Prepared' with no 'Typical'.
-_SPELLS_KNOWN = re.compile(r'(?:Typical )?(?:Sorcerer|Cleric|Blackguard|Paladin|Bard|Wizard)? ?Spells (?:Known|Prepared) '
+# The volume TUVWXYZ troll hunter prints 'Typical Ranger Spells Prepared'.
+_SPELLS_KNOWN = re.compile(r'(?:Typical )?(?:Sorcerer|Cleric|Blackguard|Paladin|Bard|Wizard|Ranger)? ?Spells (?:Known|Prepared) '
                            r'\(([^;)]+?)(?:;|,)\s*(?:base )?save DC ([^)]+)\):')
 
 
@@ -685,6 +728,11 @@ def _known_spells(text):
         key = re.sub(r'(st|nd|rd|th)$', '', level)
         rows = []
         for name in _split_top_level(names.strip().rstrip('.')):
+            # The celestial charger's 'aid* (2)' stars the name ahead of
+            # its count.
+            counted = re.fullmatch(r'(.+?)\* (\(\d+\))', name.strip())
+            if counted:
+                name = f'{counted.group(1)} {counted.group(2)}*'
             domain_spell = name.endswith('*')
             rows.append(dict(name=name.rstrip('*').strip(),
                              domainSpell=domain_spell or None))
@@ -1241,6 +1289,12 @@ class _RaceState:
         self.natural_weapons = []
 
 
+# 'A troglodyte receives Multiattack as a bonus feat.'; the volume TUVWXYZ
+# yuan-ti pureblood's 'Yuan-ti purebloods receive Alertness and Blind-Fight
+# as bonus feats.' names two.
+_RACE_BONUS_FEATS = r'receives? ([A-Z][A-Za-z -]+?) as (?:a )?bonus feats?'
+
+
 def _class_level_spell_resistance(formula):
     """'class levels +5', 'class levels + 5' and '11 + class levels' → the
     trait mechanic {'formula': 'N + class levels', 'perClassLevel': 1,
@@ -1379,16 +1433,17 @@ def _parse_race_bullet(text, state):
             # The pixie (its 1 HD traded for a class level) lists only its
             # bonus feat.
             if ('according to its character class' not in text
-                    and not re.search(r'receives [A-Z][A-Za-z ]+? as a bonus feat', text)):
+                    and not re.search(_RACE_BONUS_FEATS, text)):
                 raise ValueError(f'Unparseable racial-trait bullet: {text}')
         else:
             count_word = count_match.group(1)
             count = int(count_word) if count_word.isdigit() else _WORDS[count_word]
             state.racial_feats = dict(count=count)
             mechanics = [dict(type='racialFeats', count=count)]
-        for feat in re.findall(r'receives ([A-Z][A-Za-z ]+?) as a bonus feat', text):
-            state.bonus_feats.append(dict(name=feat, condition=None))
-            mechanics.append(dict(type='bonusFeat', name=feat))
+        for feats in re.findall(_RACE_BONUS_FEATS, text):
+            for feat in re.split(r',? and |, ', feats):
+                state.bonus_feats.append(dict(name=feat, condition=None))
+                mechanics.append(dict(type='bonusFeat', name=feat))
     elif re.match(r'^[+–-]?\d+ natural armor bonus', text):
         state.natural_armor = dict(bonus=_signed(text.split(' ', 1)[0]))
         mechanics = [dict(type='naturalArmor', **state.natural_armor)]
@@ -1711,24 +1766,33 @@ def catalog(lines, file_name):
     # barghest, the abyssal greater basilisk, the beholder's shared entry)
     # attaches to that creature — its combat prose rides the creature record,
     # not a side entry.
+    attached_sections = set()
     for family_id in [family_id for family_id in families if family_id in creatures]:
         family = families.pop(family_id)
         for key in ('descriptionText', 'combatText', 'featuresText', 'traitsText'):
             if key in family:
                 creatures[family_id]['section' + key[0].upper() + key[1:]] = family[key]
+        if not family.get('combatText'):
+            attached_sections.add(family_id)
     # A section headed by a variant's short name attaches to the one variant
     # whose full column name extends it ('FROST GIANT JARL' → 'Frost Giant
     # Jarl, 8th-Level Blackguard'). Its ability paragraphs print without a
     # Combat header, so they type out of the section's description.
-    described_sections = set()
+    described_sections = set(attached_sections)
     for family_id in list(families):
         # The nightmare table's 'Nightmare, Cauchemar' column takes the
         # CAUCHEMAR section the same way, by the name after its comma.
         # The ogre table's 'Ogre, 4th-Level Barbarian' column takes the OGRE
         # BARBARIAN section: base name and class, the level dropped.
+        # The volume TUVWXYZ vampire table's 'Vampire, Human 5th-Level
+        # Fighter' column takes the SAMPLE VAMPIRE section after it, by the
+        # name ahead of its comma.
         family_name = families[family_id]['name'].casefold()
+        sample_name = family_name[len('sample '):] if family_name.startswith('sample ') else None
         extended = [creature_id for creature_id in creatures
                     if (creature_id.startswith(family_id + '-')
+                        or (sample_name is not None and creatures[creature_id]['name']
+                            .casefold().startswith(sample_name + ', '))
                         or creatures[creature_id]['name'].casefold().endswith(', ' + family_name)
                         or re.sub(r'^(.+?), \d+(?:st|nd|rd|th)-level (.+)$', r'\1 \2',
                                   creatures[creature_id]['name'].casefold()) == family_name)

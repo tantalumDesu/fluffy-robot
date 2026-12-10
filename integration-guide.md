@@ -1782,16 +1782,16 @@ total or future import is correct.
 - The owner-supplied bestiary sources (`MONSTER MANUAL A.txt`, `MONSTER MANUAL B.txt`,
   `MONSTER MANUAL CD.txt`, `MONSTER MANUAL DRAGONS.txt`, `MONSTER MANUAL DEF.txt`,
   `MONSTER MANUAL G.txt`, `MONSTER MANUAL HI.txt`, `MONSTER MANUAL JKL.txt`,
-  `MONSTER MANUAL MN.txt`, `MONSTER MANUAL OPQR.txt`, `MONSTER MANUAL S.txt`) are parsed by the bake
-  into `companions.monstersById` (one structured record per creature — 435 across the eleven
-  volumes) and `companions.monsterFamiliesById` (the prose-only sections that have no creature
-  record: the trait families Angel, Archon, Demon, Devil, Eladrin, and Elemental, and the
-  society/template sections such as Beholder Society, Creating a Fiendish Creature, and DRAGON,
-  TRUE). By owner direction the bestiary is **not held to canon-verbatim**: typos and poor
-  formatting in the transcription are corrected at intake (run-together words, word-break artifacts,
-  missing commas and periods, flattened superscript-B bonus-feat markers), and future volumes are
-  corrected the same way. Mechanical content — figures, lists, wording — is never rewritten beyond
-  such corrections.
+  `MONSTER MANUAL MN.txt`, `MONSTER MANUAL OPQR.txt`, `MONSTER MANUAL S.txt`,
+  `MONSTER MANUAL TUVWXYZ.txt`) are parsed by the bake into `companions.monstersById` (one
+  structured record per creature — 479 across the twelve volumes) and
+  `companions.monsterFamiliesById` (the prose-only sections that have no creature record: the trait
+  families Angel, Archon, Demon, Devil, Eladrin, and Elemental, and the society/template sections
+  such as Beholder Society, Creating a Fiendish Creature, and DRAGON, TRUE). By owner direction the
+  bestiary is **not held to canon-verbatim**: typos and poor formatting in the transcription are
+  corrected at intake (run-together words, word-break artifacts, missing commas and periods,
+  flattened superscript-B bonus-feat markers), and future volumes are corrected the same way.
+  Mechanical content — figures, lists, wording — is never rewritten beyond such corrections.
 - The transcriber's convention is the **inline prose block** (the size/type descriptor runs into
   `Hit Dice:`; the twenty stat fields follow as sentences) and **multi-column variant tables** (the
   Animated Object sizes, the Arrowhawk ages, the Barghest and Basilisk pairs — one record per
@@ -1860,9 +1860,19 @@ total or future import is correct.
   (natural-weapon type `head-butt`) and the pixie's bonus-only `Skills:` and `Racial Feats:`
   bullets. A mindless entry (Int —) that prints no Skills/Feats lines records the omission as
   `None`; where the intake supplies the volumes' `Skills: — Feats: —` (the shield guardian, the
-  spider swarm, the skeleton tables) the lists are empty. Tolerances for transcription damage (a
-  label run into the previous word, an AC missing the comma before `touch`, a type row missing its
-  tab) remain as safety nets for future volumes; everything still fails closed.
+  spider swarm, the skeleton tables) the lists are empty. The twelfth volume adds the ranger to the
+  spells-known classes; reads a cleric's `aid* (2)` as the domain-starred `aid (2)*`; gates the
+  titan's
+  `A titan of good or neutral alignment can use the following additional spell-like abilities` rows
+  with `alignmentCondition`; types the unicorn's counted prose
+  (`three times per day and … once per day (caster level 5th)`) as per-day rows; attaches a
+  `Sample X` section to the classed column named `X, …` and the CREATING A ZOMBIE samples to their
+  template; types the abilities of a section heading that names its own creature (the dread wraith,
+  and the earlier abyssal greater basilisk and Nessian warhound); and reads the yuan-ti pureblood's
+  `receives Alertness and Blind-Fight as bonus feats` race bullet on `bonusFeats`. Tolerances for
+  transcription damage (a label run into the previous word, an AC missing the comma before `touch`,
+  a type row missing its tab) remain as safety nets for future volumes; everything still fails
+  closed.
 - **Spells blocks type from any of the transcribed forms**: the couatl's inline list, the drider's
   `Typical Sorcerer Spells Known (…, base save DC …): 0—…`, and the ghaele's/queen's per-level
   paragraphs (`0 - cure minor wounds, …`), including the blackguard's and the half-celestial
