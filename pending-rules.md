@@ -184,6 +184,13 @@ unresolved (genie powers, not catalog spells). The svirfneblin stays prose in GN
 (subrace deltas do not become races, per the DEF dwarf/elf precedent); the goblin's AS CHARACTERS
 section defers to the RACES.txt record.
 
+**MONSTER MANUAL HI intaked (2026-12-10):** 27 creatures and 19 families (301 creatures, 76
+families) and no race options (the halfling and hobgoblin defer to RACES.txt; 25 races); the
+half-celestial/half-dragon/half-fiend templates as families with typed samples, the harpy archer's
+summed hit-die pools, the hydras' per-kind ratings on challengeRatingVariants, the inevitables'
+weekly spell-like abilities on perWeek, the paladin's prepared list, and the never-sold homunculus
+construction line. Every spell entry in the volume resolves.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,
