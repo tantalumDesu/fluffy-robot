@@ -77,7 +77,7 @@ Angels can be of any good alignment. Lawful good angels hail from the plane of C
 
 All angels are blessed with comely looks, though their actual appearances vary widely.
 
-Angels speak Celestial, Infernal, and Draconic, though they can speak with almost any creature because of their tongues ability
+Angels speak Celestial, Infernal, and Draconic, though they can speak with almost any creature because of their tongues ability.
 COMBAT
 
 Though they are honorable and good, angels don’t hesitate to back up their arguments with their weapons and other powers when necessary. Though they do not relish combat, they do not hesitate to take the battle to the enemy. In combat, most angels make full use of their mobility and their ability to attack at a distance.
@@ -337,7 +337,7 @@ COMBAT
 
 An ankheg usually lies 5 to 10 feet below the surface until its antennae detect the approach of prey. It then burrows up to attack. (Treat this as a charge, even though the ankheg does not need to move 10 feet before attacking.)
 
-Clusters of ankhegs share the same territory but do not cooperate. If several attack, each tries to grab a different foe. If there aren’t enough targets, two might grab the same creature in a tug-of-war
+Clusters of ankhegs share the same territory but do not cooperate. If several attack, each tries to grab a different foe. If there aren’t enough targets, two might grab the same creature in a tug-of-war.
 
 Improved Grab (Ex): To use this ability, an ankheg must hit with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If the ankheg is damaged after grabbing its prey, it retreats backward down its tunnel at its land speed (not its burrow speed), dragging the victim with it.
 
@@ -434,7 +434,7 @@ Hound archons look like well-muscled humans with canine heads. They seek to defe
 Their broad shoulders and meaty fists mark hound archons as able combatants. Likewise, their strong legs indicate that fleeing enemies won’t get very far.
 Combat
 
-Hound archons always fight with a will. They prefer to attack with their natural weapons but occasionally use greatswords
+Hound archons always fight with a will. They prefer to attack with their natural weapons but occasionally use greatswords.
 
 A hound archon’s natural weapons, as well as any weapons it wields, are treated as good-aligned and lawful-aligned for the purpose of overcoming damage reduction.
 
@@ -475,7 +475,7 @@ Medium Outsider (Archon, Extraplanar, Good, Lawful) Hit Dice: 12d8+72 (126 hp) I
 
     Appearing as a green, winged elf of supernatural goodness and beauty, the creature raises a massive silver trumpet and sounds a blast of piercing, soul-wrenching music.
 
-Trumpet archons serve as celestial messengers and heralds, though their martial skills are considerable. Each carries a gleaming silver trumpet about 6 feet long
+Trumpet archons serve as celestial messengers and heralds, though their martial skills are considerable. Each carries a gleaming silver trumpet about 6 feet long.
 Combat
 
 A trumpet archon usually disdains physical combat, preferring to obliterate foes with spells quickly and return to its duties. If forced into an extended battle, it sounds its trumpet and attacks with a vengeance.
@@ -532,7 +532,7 @@ Special Attacks:	Electricity ray	Electricity ray	Electricity ray
 Special Qualities:	Darkvision 60 ft., immunity to acid, electricity, and poison, resistance to cold 10 and fire 10	Darkvision 60 ft., immunity to acid, electricity, and poison, resistance to cold 10 and fire 10	Darkvision 60 ft., immunity to acid, electricity, and poison, resistance to cold 10 and fire 10
 Saves:	Fort +4, Ref +8, Will +4	Fort +6, Ref +10, Will +6	Fort +12, Ref +14, Will +10
 Abilities:	Str 12, Dex 21, Con 12, Int 10, Wis 13, Cha 13	Str 14, Dex 21, Con 12, Int 10, Wis 13, Cha 13	Str 22, Dex 21, Con 16, Int 10, Wis 13, Cha 13
-Skills:	Diplomacy +3, Escape Artist +11, Knowledge (the planes) +6, Listen +7, Move Silently +11, Search +6, Sense Motive +7, Spot +7, Survival +7 (+9 following tracks, +9 Plane of Air), Use Rope +5 (+7 with bindings)	Diplomacy +3, Escape Artist +15, Knowledge (the planes) +10, Listen +11, Move Silently +15, Search +10, Sense Motive +11, Spot +11, Survival +11 (+13 following tracks, +13 Plane of Air), Use Rope +5 (+7 with bindings)	Diplomacy +3, Escape Artist +23, Knowledge (the planes) +18, Listen +21, Move Silently +23, Search +18, Sense Motive +19, Spot +21, Survival +19 (+21 following tracks, +21 Plane of Air), Use Rope +5 (involving bindings)
+Skills:	Diplomacy +3, Escape Artist +11, Knowledge (the planes) +6, Listen +7, Move Silently +11, Search +6, Sense Motive +7, Spot +7, Survival +7 (+9 following tracks, +9 Plane of Air), Use Rope +5 (+7 with bindings)	Diplomacy +3, Escape Artist +15, Knowledge (the planes) +10, Listen +11, Move Silently +15, Search +10, Sense Motive +11, Spot +11, Survival +11 (+13 following tracks, +13 Plane of Air), Use Rope +5 (+7 with bindings)	Diplomacy +3, Escape Artist +23, Knowledge (the planes) +18, Listen +21, Move Silently +23, Search +18, Sense Motive +19, Spot +21, Survival +19 (+21 following tracks, +21 Plane of Air), Use Rope +5 (+7 involving bindings)
 Feats:	Dodge, Weapon Finesse	Dodge, Flyby Attack, Weapon Finesse	Alertness, Blind-Fight, Combat Reflexes, Dodge, Flyby Attack, Weapon Finesse, Weapon Focus (bite)B
 Environment:	Elemental Plane of Air	Elemental Plane of Air	Elemental Plane of Air
 Organization:	Solitary or clutch (2–4)	Solitary or clutch (2–4)	Solitary or clutch (2–4)

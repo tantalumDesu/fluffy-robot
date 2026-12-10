@@ -245,6 +245,45 @@ and the titan's '+11 +4 half-plate armor' AC components; the yuan-ti halfblood's
 against the unicorn's DC 21; the pureblood race's skill points with no printed minimum; the
 yuan-ti's 'page 280' snake cross-reference; and the xorn's '+3/+1'.
 
+**Bestiary audit (2026-12-10).** All 479 records were checked: no duplicate records. The ooze/water
+and magma/steam mephit pairs print identical stat lines, but their breath weapons and prose differ,
+so they stay separate.
+
+**Corrections applied, for the DM's canon review:**
+- MONSTER MANUAL A: periods restored on four lines; the elder arrowhawk's Use Rope note reads
+  "(+7 involving bindings)", as in OUTSIDERS.
+- MONSTER MANUAL B: the carrion crawler's Attack reads "Tentacle +3 melee (paralysis)", from its
+  own Full Attack.
+- MONSTER MANUAL CD: the glabrezu's advancement reads "19–36 HD (Gargantuan)", as in OUTSIDERS.
+- MONSTER MANUAL G: the leonal's AC gains its printed touch and flat-footed values from OUTSIDERS.
+- Eleven volumes: spaced hyphens set as em dashes.
+- IMPROVED FAMILIARS: the earth/fire/ice/ooze/steam mephit grapples now match BAB + size + Str.
+  The quasit's AC, grapple, Attack and Cha had been copied from the imp; they now match the MM and
+  OUTSIDERS quasit.
+- OUTSIDERS: missing signs and spaces ("Search 23", "+15/26", "Survival+10", "Use Rope+1"); the
+  ghaele's missing comma.
+- FEY: the doubled skill values ("Hide +16 +18") and the pixie's misplaced crit bracket.
+- ANIMALS: the roc's missing "HD".
+- UNDEAD: the commoner zombie's "Slam+2 melee,".
+
+**Awaiting owner rulings:**
+- OUTSIDERS prints generic environments ("A chaotic evil-aligned plane") and "summon
+  demon/devil", where MM prints the named planes and "summon Tanar'ri/baatezu". Both copies are
+  kept as printed.
+- Formatting only, left as printed in the older catalogs:
+  - "TrackB"-style bonus-feat markers;
+  - "Blind Fight";
+  - "Short Sword", "str bonus" and "Shortbow" capitals;
+  - VERMIN.txt printing no bonus-feat markers (the MM centipede swarm's "Weapon Finesse B").
+- Still undecided in the bestiary: × vs x crit multipliers, and straight vs curly quotes.
+
+**Gaps the source cannot fill (left as printed):**
+- Dragon skills and feats: the source gives only purchase guidance.
+- Per-sample prose for the skeleton/zombie samples (they link their template family) and for the
+  sample ghost's combat.
+- Dash-printed Level Adjustment (296), grapple (12), Con (57) and Int (43) values.
+- The mindless assassin vine's and lemure's unprinted Skills/Feats lines.
+
 ## Later source additions: intelligent, cursed, artifact, and epic magic items
 
 - [x] ~~Transcribe and add the intelligent item rules and tables.~~ **Already delivered (2026-12-07,

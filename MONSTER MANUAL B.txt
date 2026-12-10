@@ -344,7 +344,7 @@ The bulette has a foul temperament—stupid, mean, and fearless. The size, stren
 Leap (Ex): A bulette can jump into the air during combat. This allows it to make four claw attacks instead of two, each with a +15 attack bonus, but it cannot bite.
 
 CARRION CRAWLER
-Large Aberration Hit Dice: 3d8+6 (19 hp) Initiative: +2 Speed: 30 ft. (6 squares), climb 15 ft. Armor Class: 17 (–1 size, +2 Dex, +6 natural), touch 11, flat-footed 15 Base Attack/Grapple: +2/+8 Attack: 3 melee (paralysis) Full Attack: 8 tentacles +3 melee (paralysis) and bite –2 melee (1d4+1) Space/Reach: 10 ft./5 ft. Special Attacks: Paralysis Special Qualities: Darkvision 60 ft., scent Saves: Fort +3, Ref +3, Will +5 Abilities: Str 14, Dex 15, Con 14, Int 1, Wis 15, Cha 6 Skills: Climb +12, Listen +6, Spot +6 Feats: Alertness B, Combat Reflexes, Track Environment: Underground Organization: Solitary, pair, or cluster (3–5) Challenge Rating: 4 Treasure: None Alignment: Always neutral Advancement: 4–6 HD (Large); 7–9 HD (Huge) Level Adjustment: —
+Large Aberration Hit Dice: 3d8+6 (19 hp) Initiative: +2 Speed: 30 ft. (6 squares), climb 15 ft. Armor Class: 17 (–1 size, +2 Dex, +6 natural), touch 11, flat-footed 15 Base Attack/Grapple: +2/+8 Attack: Tentacle +3 melee (paralysis) Full Attack: 8 tentacles +3 melee (paralysis) and bite –2 melee (1d4+1) Space/Reach: 10 ft./5 ft. Special Attacks: Paralysis Special Qualities: Darkvision 60 ft., scent Saves: Fort +3, Ref +3, Will +5 Abilities: Str 14, Dex 15, Con 14, Int 1, Wis 15, Cha 6 Skills: Climb +12, Listen +6, Spot +6 Feats: Alertness B, Combat Reflexes, Track Environment: Underground Organization: Solitary, pair, or cluster (3–5) Challenge Rating: 4 Treasure: None Alignment: Always neutral Advancement: 4–6 HD (Large); 7–9 HD (Huge) Level Adjustment: —
 
     The stink of rotten meat surrounds this multilegged creature with a segmented, 10-foot-long body. Eight writhing tentacles protrude from its head, growing directly from below its clacking mandibles and toothfilled maw.
 
@@ -486,7 +486,7 @@ A chaos beast’s claw attacks, as well as any weapons it wields, are treated as
 
 Corporeal Instability (Su): A blow from a chaos beast against a living creature can cause a terrible transformation. The creature must succeed on a DC 15 Fortitude save or become a spongy, amorphous mass. Unless the victim manages to control the effect (see below), its shape melts, flows, writhes, and boils. The save DC is Constitution-based.
 
-An affected creature is unable to hold or use any item. Clothing, armor, rings, and helmets become useless. Large items worn or carried - armor, backpacks, even shirts - hamper more than help, reducing the victim’s Dexterity score by 4. Soft or misshapen feet and legs reduce speed to 10 feet or one-quarter normal, whichever is less. Searing pain courses along the nerves, so strong that the victim cannot act coherently. The victim cannot cast spells or use magic items, and it attacks blindly, unable to distinguish friend from foe (–4 penalty on attack rolls and a 50% miss chance, regardless of the attack roll).
+An affected creature is unable to hold or use any item. Clothing, armor, rings, and helmets become useless. Large items worn or carried—armor, backpacks, even shirts—hamper more than help, reducing the victim’s Dexterity score by 4. Soft or misshapen feet and legs reduce speed to 10 feet or one-quarter normal, whichever is less. Searing pain courses along the nerves, so strong that the victim cannot act coherently. The victim cannot cast spells or use magic items, and it attacks blindly, unable to distinguish friend from foe (–4 penalty on attack rolls and a 50% miss chance, regardless of the attack roll).
 
 Each round the victim spends in an amorphous state causes 1 point of Wisdom drain from mental shock. If the victim’s Wisdom score falls to 0, it becomes a chaos beast.
 
@@ -670,4 +670,4 @@ Typical Spells Known (6/7/7/7/4; save DC 13 + spell level):
 
 Ethereal Jaunt (Su): This ability works like the ethereal jaunt spell (caster level 16th).
 
-Telepathy (Su): A couatl can communicate telepathically with any creature within 90 feet that has an Intelligence score. The creature can respond to the couatl if it wishes - no common language is needed.
+Telepathy (Su): A couatl can communicate telepathically with any creature within 90 feet that has an Intelligence score. The creature can respond to the couatl if it wishes—no common language is needed.

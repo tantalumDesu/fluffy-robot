@@ -28,6 +28,7 @@ sections parse into **player race options** — full progression.races records
 in the corpus's race-record shape (traits with typed mechanics, own/effective
 blocks) that join the existing catalog.
 """
+import math
 import re
 
 try:
@@ -402,6 +403,63 @@ def _dragon_tables(body, owner):
     return tables
 
 
+_DRAGON_WEAPONS = {
+    # The DRAGON, TRUE combat prose: each weapon's Strength multiplier, and
+    # whether it is a secondary attack (–5) or a no-roll special attack.
+    '1 Bite': dict(name='bite', count=1, strength=1.0, kind='primary'),
+    '2 Claws': dict(name='claw', count=2, strength=0.5, kind='secondary'),
+    '2 Wings': dict(name='wing', count=2, strength=0.5, kind='secondary'),
+    '1 Tail Slap': dict(name='tail slap', count=1, strength=1.5, kind='secondary'),
+    '1 Crush': dict(name='crush', count=1, strength=1.5, kind='special'),
+    '1 Tail Sweep': dict(name='tail sweep', count=1, strength=1.5, kind='special'),
+}
+
+
+def _apply_dragon_size_table(text, creatures):
+    """The 'Dragon Space/Reach, Attacks, and Damage' table onto every
+    age record: space/reach and the natural weapons its size can employ,
+    bonuses derived from the table's rules (bite plus Str, secondary
+    attacks at –5 with half Str, tail slap/crush/sweep at 1-1/2 Str)."""
+    dragons = [record for record in creatures.values() if record.get('ageCategory')]
+    if not dragons:
+        return
+    title = text.index('Dragon Space/Reach, Attacks, and Damage')
+    columns = text[title + 1].split('\t')
+    if columns[:2] != ['Size', 'Space/Reach*'] or set(columns[2:]) != set(_DRAGON_WEAPONS):
+        raise ValueError(f'dragon size table header {columns}')
+    by_size = {}
+    for line in text[title + 2:]:
+        cells = line.split('\t')
+        if len(cells) != len(columns):
+            break
+        by_size[cells[0].lower()] = cells
+    if len(by_size) != 7:
+        raise ValueError(f'dragon size table rows {sorted(by_size)}')
+    for record in dragons:
+        cells = by_size[record['sizeId']]
+        space, reach, note = statblock_fields.space_reach(cells[1])
+        record['spaceReachText'] = cells[1]
+        record['spaceReach'] = dict(spaceFeet=space, reachFeet=reach, note=note,
+                                    derived='dragon-size-table')
+        strength_bonus = (record['abilityScores']['str'] - 10) // 2
+        attacks = []
+        for column, dice in zip(columns[2:], cells[2:]):
+            if dice in _DASH_NONE:
+                continue
+            weapon = _DRAGON_WEAPONS[column]
+            attack = dict(name=weapon['name'], count=weapon['count'], damageDice=dice,
+                          damageBonus=math.floor(strength_bonus * weapon['strength']),
+                          attackKind=weapon['kind'])
+            if weapon['kind'] == 'primary':
+                attack['attackBonus'] = record['attackBonus']
+            elif weapon['kind'] == 'secondary':
+                attack['attackBonus'] = record['attackBonus'] - 5
+            else:
+                attack['saveDc'] = record['breathWeapon']['dc']
+            attacks.append(attack)
+        record['dragonAttacks'] = attacks
+
+
 def _dragon_records(heading, entry_line, body, file_name):
     """One record per age-category row: the by-age table's figures typed over
     the variety's shared header fields, prose, and combat section."""
@@ -421,6 +479,23 @@ def _dragon_records(heading, entry_line, body, file_name):
         if [row[0] for row in table['rows']] != list(_AGE_NAMES):
             raise ValueError(f'{heading}: {table["title"]!r} rows are not the twelve ages')
     ability_rows = {row[0]: row[1:] for row in tables[1]['rows']}
+    # 'It gains the abilities indicated for its age plus all previous ones'
+    # (DRAGON, TRUE): each age carries every earlier age's cell too.
+    cumulative_cells, gained = {}, []
+    for row in tables[1]['rows']:
+        if row[4] not in _DASH_NONE and row[4].strip():
+            gained.append(row[4].strip())
+        cumulative_cells[row[0]] = list(gained)
+    # Each age's own stat block: the variety header line plus, for both
+    # by-age tables, the title, the header row, and that age's row.
+    own_rows = {age: [body[header_offset]] for age in _AGE_NAMES}
+    for table in tables:
+        span = body[table['start']:table['end']]
+        header_row = next(line for line in span if line.startswith('\tAge\t'))
+        for line in span:
+            age_cell = line.split('\t')[0]
+            if age_cell in own_rows:
+                own_rows[age_cell].extend([table['title'], header_row, line])
     skip = set()
     for table in tables:
         skip.update(range(table['start'], table['end']))
@@ -458,14 +533,16 @@ def _dragon_records(heading, entry_line, body, file_name):
         if caster_text not in _DASH_NONE and caster_match is None:
             raise ValueError(f'{heading} ({age}): unreadable caster level {caster_text!r}')
         la_value = la_values.get(age.lower(), la_fallback)
-        defenses = statblock_fields.defenses(abilities_cell)
+        # Latest cell first, so the age's highest damage reduction wins.
+        defenses = statblock_fields.defenses(', '.join(reversed(cumulative_cells[age])))
         defenses['spellResistance'] = None if sr_text in _DASH_NONE else int(sr_text)
         record = dict(
             id=_slug(f'{heading} ({age})'),
             name=f'{_title_case(heading)} ({_title_case(age)})', kind='creature',
             classification=classification,
             sizeId=size, typeId='dragon', subtypes=[subtype],
-            statBlockText=body[header_offset],
+            statBlockText='\n'.join(own_rows[age]),
+            ageCategory=age.lower(), ageCategoryIndex=_AGE_NAMES.index(age) + 1,
             hitDice=dict(count=count, sides=sides, bonus=bonus,
                          hitPoints=hit_points, fractional=fractional),
             hitPoints=hit_points, hitDiceText=hd_text,
@@ -496,6 +573,7 @@ def _dragon_records(heading, entry_line, body, file_name):
             frightfulPresenceDC=None if frightful_text in _DASH_NONE
             else int(frightful_text),
             specialAbilitiesByAgeText=abilities_cell,
+            specialAbilitiesCumulativeText=', '.join(cumulative_cells[age]),
             casterLevelText=caster_text,
             casterLevel=int(caster_match.group(1)) if caster_match else None,
             specialAttackNames=[], specialQualityNames=[], skills=None, feats=None,
@@ -1115,7 +1193,7 @@ def _table_records(heading, entry_line, body, file_name):
         elif line.strip():
             next_content = next((candidate for candidate in body[offset + 1:]
                                  if candidate.strip()), '')
-            if not next_content.startswith('\t'):
+            if not next_content.startswith('\t') or _is_sentence(line):
                 continue  # prose — the caller's shared tail
             if current is not None and current['rows']:
                 flush()
@@ -1161,6 +1239,16 @@ def _one_table(heading, source_line, pending_title, header_rows, rows, file_name
                           classification=types_row[column])
         records.append(record)
     values_by_column = {record['id']: {} for record in records}
+    # Each column's own stat block: its header cells and its value on every
+    # field row, as printed (before the '(same as …)' substitution).
+    own_lines = [[names_row[column]] + ([types_row[column]] if types_row is not None else [])
+                 for column in range(column_count)]
+    for label, values in rows:
+        if len(values) == column_count:
+            for column in range(column_count):
+                own_lines[column].append(f'{label}:\t{values[column]}')
+    for column, record in enumerate(records):
+        record['statBlockText'] = '\n'.join(own_lines[column])
     for label, values in rows:
         if len(values) != column_count:
             raise ValueError(f'{heading}: {label!r} carries {len(values)} values for '
@@ -1212,10 +1300,17 @@ def _table_prose(body):
             continue
         next_content = next((candidate for candidate in body[offset + 1:]
                              if candidate.strip()), '')
-        if next_content.startswith('\t'):
+        if next_content.startswith('\t') and not _is_sentence(line):
             continue  # the single-column variant's title line
         prose.append(line)
     return prose
+
+
+def _is_sentence(line):
+    """A prose sentence, not a variant title: the vampire's 'Vampires speak
+    any languages they knew in life.' sits directly above its table's header
+    row, where a single-column title ('Animated Object, Colossal') prints."""
+    return bool(re.search(r'[.!?]$', line.strip()))
 
 
 def _bullet_ability_adjustments(text):
@@ -1579,6 +1674,10 @@ def _race_option(race_id, body, creature, file_name, entry_tail):
     state = _RaceState()
     traits = []
     description = _entry_description_paragraphs(entry_tail)
+    # The section's own prose (the class advice, the 'possess the following
+    # racial traits' lead-in, the sample's pre-adjustment ability scores).
+    character_text = '\n\n'.join(raw.strip() for raw in body
+                                   if raw.strip() and not raw.startswith('    '))
     for raw in body:
         if not raw.strip():
             continue
@@ -1642,10 +1741,17 @@ def _race_option(race_id, body, creature, file_name, entry_tail):
     if state.armor_proficiency:
         own['armorProficiency'] = state.armor_proficiency
     return dict(id=race_id, name=creature['name'], source=file_name,
-                description=description,
+                description=description, characterText=character_text,
                 levelAdjustment=state.level_adjustment, inherits=None,
                 traits=traits, own=own, effective=dict(own), reviewFlags=review_flags,
                 sizeId=state.size_id)
+
+
+def _joined_section(body):
+    """A section body as one text: blank lines at either end dropped,
+    runs of blank lines collapsed to one paragraph break."""
+    text = '\n'.join(line.rstrip() for line in body).strip('\n')
+    return re.sub(r'\n{3,}', '\n\n', text)
 
 
 def _percentile_table(body):
@@ -1712,6 +1818,10 @@ def catalog(lines, file_name):
                 raise ValueError(f'{heading}: race option without a creature entry')
             race_options.append(_race_option(race_id, body, creatures[race_id], file_name,
                                              prose_tails.get(race_id, [])))
+            # The section rides its creature verbatim too: a race RACES.txt
+            # already defines (goblin, orc, bugbear, minotaur) is not merged
+            # from here, and its section would otherwise be lost.
+            creatures[race_id]['characterSectionText'] = _joined_section(body)
         elif _dragon_header_offset(body) is not None:
             for record in _dragon_records(heading, entry_line, body, file_name):
                 if record['id'] in creatures:
@@ -1807,6 +1917,23 @@ def catalog(lines, file_name):
         record['sectionHeading'] = family['name']
         if not family.get('combatText'):
             described_sections.add(extended[0])
+    # The DWARF and ELF tables' COMBAT header (the racial traits) prints
+    # after their SOCIETY section and lands on it; the table's columns that
+    # print no combat prose of their own share it, the family kept.
+    for family_id, family in families.items():
+        if not family_id.endswith('-society') or not family.get('combatText'):
+            continue
+        same_file = [record for record in creatures.values()
+                     if record['source']['file'] == family['source']['file']
+                     and record['source']['line'] < family['source']['line']]
+        if not same_file:
+            continue
+        table_line = max(record['source']['line'] for record in same_file)
+        for record in same_file:
+            if record['source']['line'] == table_line and not record.get('combatText') \
+                    and not record.get('sectionCombatText'):
+                record['sectionHeading'] = family['name']
+                record['sectionCombatText'] = family['combatText']
     # The combat prose's ability paragraphs type out on every record.
     for record_id, record in creatures.items():
         named = {name.lower() for name in [*(record.get('specialAttackNames') or ()),
@@ -1834,6 +1961,7 @@ def catalog(lines, file_name):
             or _construction(record.get('constructionText'))
         if construction is not None:
             record['construction'] = construction
+    _apply_dragon_size_table(text, creatures)
     return families, creatures, race_options
 
 
@@ -1902,6 +2030,13 @@ def monster_sheet(core, monster_id):
         combatText=record.get('combatText', ''))
     if record.get('sectionCombatText'):
         sheet['sectionCombatText'] = record['sectionCombatText']
+    # The true dragons' age, cumulative age abilities, and size-table
+    # weapons; every record's companion/summon/race roles.
+    for key in ('ageCategory', 'specialAbilitiesCumulativeText', 'dragonAttacks', 'roles',
+                'characterSectionText',
+                'crossReferences'):
+        if record.get(key) is not None:
+            sheet[key] = record[key]
     if record.get('anomalies'):
         sheet['anomalies'] = record['anomalies']
     return sheet

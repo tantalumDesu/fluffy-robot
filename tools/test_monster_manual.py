@@ -917,9 +917,11 @@ class MonsterManualGTest(unittest.TestCase):
         leonal = self.monsters['leonal']
         self.assertEqual((leonal['spellResistance'], leonal['energyResistance']),
                          (28, {'cold': 10, 'sonic': 10}))
+        # The leonal's touch and flat-footed values, missing from the volume,
+        # are supplied at intake from OUTSIDERS.txt's leonal block.
         self.assertEqual(leonal['armorClass'],
                          dict(total=27, components='+3 Dex, +14 natural', touchAc=13,
-                              flatFootedAc=24, touchFlatFootedDerived=True))
+                              flatFootedAc=24))
         ghost = self.monsters['sample-ghost']
         self.assertEqual((ghost['armorClass']['total'], ghost['armorClassAlternate']['total'],
                           ghost['abilityScores']['str'], ghost['abilityScores']['con']),
@@ -2013,3 +2015,158 @@ class MonsterRecordReaderTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BestiaryAuditTest(unittest.TestCase):
+    """The bestiary audit: per-column stat blocks, the dragon by-age fill,
+    the companion/summon/race role columns, the older-catalog cross-links,
+    and every bestiary source line carried somewhere in the bake."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.companions = CORE['companions']
+        cls.monsters = cls.companions['monstersById']
+
+    def test_a_table_column_keeps_only_its_own_stat_block(self):
+        elder = self.monsters['elder-arrowhawk']['statBlockText']
+        self.assertTrue(elder.startswith('Elder Arrowhawk\nLarge Outsider (Air, Extraplanar)\n'))
+        self.assertIn('Hit Dice:\t15d8+45 (112 hp)', elder)
+        self.assertNotIn('Juvenile', elder)
+        self.assertIn('Use Rope +5 (+7 involving bindings)', elder)
+        for record in self.monsters.values():
+            self.assertTrue(record['statBlockText'], record['id'])
+
+    def test_a_dragon_age_keeps_its_own_rows_and_gains_the_size_table(self):
+        wyrm = self.monsters['red-dragon-wyrm']
+        lines = wyrm['statBlockText'].split('\n')
+        self.assertEqual([line.split('\t')[0] for line in lines if line.startswith('Wyrm\t')],
+                         ['Wyrm', 'Wyrm'])
+        self.assertFalse(any(line.startswith('Ancient\t') for line in lines))
+        self.assertEqual((wyrm['ageCategory'], wyrm['ageCategoryIndex']), ('wyrm', 11))
+        # 'It gains the abilities indicated for its age plus all previous ones.'
+        self.assertEqual(wyrm['specialAbilitiesCumulativeText'],
+                         'Immunity to fire, vulnerability to cold, Locate object, DR 5/magic, '
+                         'DR 10/magic, Suggestion, DR 15/magic, Find the path, DR 20/magic')
+        self.assertEqual(wyrm['damageReduction'], {'amount': 20, 'damageType': 'magic'})
+        self.assertEqual((wyrm['immunities'], wyrm['vulnerabilities']), (['fire'], ['cold']))
+        self.assertEqual(wyrm['spaceReach'], dict(spaceFeet=20, reachFeet=15,
+                                                  note='20 ft. with bite',
+                                                  derived='dragon-size-table'))
+        attacks = {attack['name']: attack for attack in wyrm['dragonAttacks']}
+        self.assertEqual(attacks['bite'], dict(name='bite', count=1, damageDice='4d6',
+                                               damageBonus=15, attackKind='primary',
+                                               attackBonus=48))
+        self.assertEqual((attacks['claw']['attackBonus'], attacks['claw']['damageBonus']), (43, 7))
+        self.assertEqual(attacks['tail slap']['damageBonus'], 22)
+        self.assertEqual(attacks['tail sweep']['saveDc'], 38)
+        wyrmling = self.monsters['red-dragon-wyrmling']
+        self.assertEqual([attack['name'] for attack in wyrmling['dragonAttacks']],
+                         ['bite', 'claw', 'wing'])
+        self.assertIsNone(wyrmling['damageReduction'])
+
+    def test_role_columns_come_from_the_corpus_lists(self):
+        griffon = self.monsters['griffon']['roles']
+        self.assertEqual(griffon['mount']['role'], 'ordinary-mount')
+        self.assertTrue(griffon['paladinMount']['requiresDmApproval'])
+        self.assertEqual(griffon['unusualMount']['purchaseIds'], ['griffon-egg', 'griffon-young'])
+        self.assertEqual(griffon['cohort']['levelAdjustment'], 3)
+        self.assertEqual([(row['spellId'], row['templateId']) for row in griffon['summonMonster']],
+                         [('summon-monster-v', 'celestial-creature')])
+        air_mephit = self.monsters['air-mephit']['roles']
+        self.assertEqual(air_mephit['improvedFamiliar']['minimumEffectiveArcaneCasterLevel'], 7)
+        self.assertEqual(air_mephit['summonMonster'][0]['name'], 'Mephit (any)')
+        self.assertEqual(self.monsters['worg']['roles']['mount']['registry'],
+                         'improvedFamiliarOptionsById')
+        self.assertEqual(self.monsters['hound-archon']['roles']['summonMonster'][0]['listLevel'], 5)
+        self.assertEqual(self.monsters['elf-1st-level-warrior']['roles']['playableRace'],
+                         {'raceId': 'elf', 'source': 'RACES.txt'})
+        # Unlisted is null ('not listed'), never false.
+        self.assertTrue(all(value is None for value in self.monsters['aboleth']['roles'].values()))
+        mounts = sorted(monster_id for monster_id, record in self.monsters.items()
+                        if record['roles']['mount'])
+        self.assertEqual(mounts, ['celestial-charger-7th-level-cleric', 'eagle-giant', 'griffon',
+                                  'hippogriff', 'howler', 'owl-giant', 'pegasus', 'unicorn',
+                                  'winter-wolf', 'worg'])
+
+    def test_summon_rows_normalise_to_bestiary_ids(self):
+        from tools.organize_core import summon_row_monster_ids
+        ids = set(self.monsters)
+        self.assertEqual(summon_row_monster_ids('Archon, hound', ids), ['hound-archon'])
+        self.assertEqual(summon_row_monster_ids('Devil, barbed', ids), ['barbed-devil-hamatula'])
+        self.assertEqual(summon_row_monster_ids('Celestial sea cat1', ids), ['sea-cat'])
+        self.assertEqual(summon_row_monster_ids('Pixie* (sprite) [NG; with sleep arrows]', ids),
+                         ['pixie'])
+        self.assertEqual(summon_row_monster_ids('Elemental, Large (any)', ids),
+                         ['air-elemental-large', 'earth-elemental-large',
+                          'fire-elemental-large', 'water-elemental-large'])
+        self.assertEqual(len(summon_row_monster_ids('Mephit (any)', ids)), 10)
+        self.assertEqual(summon_row_monster_ids('Wolf (animal)', ids), [])
+
+    def test_older_catalog_copies_are_cross_linked(self):
+        links = [(monster_id, link['registry'], link['recordId'])
+                 for monster_id, record in self.monsters.items()
+                 for link in record.get('crossReferences', ())]
+        self.assertEqual(len(links), 125)
+        self.assertIn(('quasit', 'improvedFamiliarOptionsById', 'quasit'), links)
+        self.assertIn(('quasit', 'outsidersById', 'quasit'), links)
+        self.assertEqual(self.companions['outsidersById']['hellcat']['monsterId'],
+                         'hellcat-bezekira')
+        self.assertEqual(self.companions['improvedFamiliarOptionsById']['mephit-air']['monsterId'],
+                         'air-mephit')
+
+    def test_reconciled_copies_agree(self):
+        familiars = self.companions['improvedFamiliarOptionsById']
+        for option_id, monster_id in (('mephit-earth', 'earth-mephit'),
+                                      ('mephit-fire', 'fire-mephit'),
+                                      ('mephit-ice', 'ice-mephit'),
+                                      ('mephit-ooze', 'ooze-mephit'),
+                                      ('mephit-steam', 'steam-mephit'), ('quasit', 'quasit')):
+            self.assertEqual(familiars[option_id]['grappleBonus'],
+                             self.monsters[monster_id]['grappleBonus'], option_id)
+        self.assertEqual(familiars['quasit']['abilityScores']['cha'], 10)
+        self.assertEqual(self.monsters['carrion-crawler']['meleeAttack'],
+                         dict(count=1, name='tentacle', attackBonus=3, damageText='paralysis'))
+
+    def test_race_sections_and_shared_prose_ride_their_records(self):
+        goblin = self.monsters['goblin']['characterSectionText']
+        self.assertTrue(goblin.startswith('Goblin leaders tend to be rogues'))
+        self.assertTrue(goblin.endswith('Str 13, Dex 11, Con 12, Int 10, Wis 9, Cha 8.'))
+        self.assertIn('Light Sensitivity: Orcs are dazzled',
+                      self.monsters['orc']['characterSectionText'])
+        races = {race['id']: race for race in CORE['progression']['races']}
+        self.assertTrue(races['githyanki']['characterText'].startswith('Most githyanki are'))
+        for warrior in ('dwarf', 'duergar', 'elf', 'drow'):
+            record = self.monsters[f'{warrior}-1st-level-warrior']
+            self.assertTrue(record['sectionHeading'].endswith('Society'))
+        self.assertIn('Vampires speak any languages they knew in life.',
+                      self.monsters['vampire-human-5th-level-fighter']['descriptionText'])
+
+    def test_every_bestiary_prose_line_is_carried(self):
+        import glob
+        import re
+        strings = []
+
+        def walk(value):
+            if isinstance(value, str):
+                strings.append(value)
+            elif isinstance(value, dict):
+                for child in value.values():
+                    walk(child)
+            elif isinstance(value, list):
+                for child in value:
+                    walk(child)
+        walk(self.monsters)
+        walk(self.companions['monsterFamiliesById'])
+        walk(CORE['progression']['races'])
+        blob = re.sub(r'\s+', ' ', '\n'.join(strings))
+        missing = []
+        for path in sorted(glob.glob('MONSTER MANUAL*.txt')):
+            with open(path, encoding='utf-8') as handle:
+                for number, line in enumerate(handle, 1):
+                    text = re.sub(r'\s+', ' ', line).strip()
+                    if number <= 3 or '\t' in line or not text \
+                            or (text.isupper() and len(text) < 60):
+                        continue  # title lines, table rows (per column), headings
+                    if text not in blob:
+                        missing.append((path, number))
+        self.assertEqual(missing, [])

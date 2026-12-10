@@ -34,7 +34,7 @@ Rend (Ex): An annis that hits with both claw attacks latches onto the opponent�
 
 Spell-Like Abilities: Caster level 8th.
 
-3/day - disguise self, fog cloud.
+3/day—disguise self, fog cloud.
 
 GREEN HAG
 Medium Monstrous Humanoid Hit Dice: 9d8+9 (49 hp) Initiative: +1 Speed: 30 ft. (6 squares), swim 30 ft. Armor Class: 22 (+1 Dex, +11 natural), touch 11, flat-footed 21 Base Attack/Grapple: +9/+13 Attack: Claw +13 melee (1d4+4) Full Attack: 2 claws +13 melee (1d4+4) Space/Reach: 5 ft./5 ft. Special Attacks: Spell-like abilities, weakness, mimicry Special Qualities: Darkvision 90 ft., spell resistance 18 Saves: Fort +6, Ref +7, Will +7 Abilities: Str 19, Dex 12, Con 12, Int 13, Wis 13, Cha 14 Skills: Concentration +7, Craft or Knowledge (any one) +7, Hide +9, Listen +11, Spot +11, Swim +12 Feats: Alertness, Blind-Fight, Combat Casting, Great Fortitude Environment: Temperate marshes Organization: Solitary or covey (3 hags of any kind plus 1–8 ogres and 1–4 evil giants) Challenge Rating: 5 Treasure: Standard Alignment: Usually chaotic evil Advancement: By character class Level Adjustment: —
@@ -50,7 +50,7 @@ Green hags prefer to attack from hiding, usually after distracting foes. They of
 
 Spell-Like Abilities: Caster level 9th. The save DC is Charisma-based.
 
-At will - dancing lights, disguise self, ghost sound (DC 12), invisibility, pass without trace, tongues, water breathing.
+At will—dancing lights, disguise self, ghost sound (DC 12), invisibility, pass without trace, tongues, water breathing.
 
 Weakness (Su): A green hag can weaken a foe by making a special touch attack. The opponent must succeed on a DC 16 Fortitude save or take 2d4 points of Strength damage. The save DC is Charisma-based.
 
@@ -87,7 +87,7 @@ A covey of hags is 80% likely to be guarded by 1d8 ogres and 1d4 evil giants who
 
 Spell-Like Abilities: Caster level 9th. The save DCs are based on a Charisma score of 16. To use one of these abilities (which requires a full-round action), all three hags must be within 10 feet of one another, and all must participate.
 
-3/day - animate dead, bestow curse (DC 17), control weather, dream, forcecage, mind blank, mirage arcana (DC 18), veil (DC 19), vision.
+3/day—animate dead, bestow curse (DC 17), control weather, dream, forcecage, mind blank, mirage arcana (DC 18), veil (DC 19), vision.
 
 Once per month, a covey that does not have a hag eye can create one from a gem worth at least 20 gp (see below).
 Hag Eye
@@ -123,9 +123,9 @@ Also, once per day this half-celestial paladin can make a normal melee attack wi
 
 Spell-Like Abilities: Caster level 9th. The save DCs are Charisma-based.
 
-3/day - protection from evil;
+3/day—protection from evil;
 
-1/day - aid, bless, cure serious wounds (DC 17), dispel evil (DC 19), holy smite (DC 18), neutralize poison, remove disease.
+1/day—aid, bless, cure serious wounds (DC 17), dispel evil (DC 19), holy smite (DC 18), neutralize poison, remove disease.
 
 Turn Undead (Su): This paladin turns undead as a 6th-level cleric.
 
@@ -145,9 +145,9 @@ Remove Disease (Sp): Half-celestial paladins can use remove disease twice per we
 
 Typical Paladin Spells Prepared (2/1; save DC 13 + spell level):
 
-1st - bless weapon, divine favor;
+1st—bless weapon, divine favor;
 
-2nd - bull’s strength.
+2nd—bull’s strength.
 
 Possessions: +2 mithral breastplate, +2 large steel shield, +2 bastard sword, masterwork composite longbow (+4 Str bonus), 10 silvered arrows, 10 cold iron arrows. (Different half-celestials may have different possessions.)
 CREATING A HALF-CELESTIAL
@@ -199,7 +199,7 @@ Special Qualities: A half-celestial has all the special qualities of the base cr
 
 Abilities: Increase from the base creature as follows: Str +4, Dex +2, Con +4, Int +2, Wis +4, Cha +4.
 
-Skills: A half-celestial gains skill points as an outsider and has skill points equal to (8 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation - the half-celestial gains outsider skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature’s list as class skills, and other skills as cross-class.
+Skills: A half-celestial gains skill points as an outsider and has skill points equal to (8 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation—the half-celestial gains outsider skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature’s list as class skills, and other skills as cross-class.
 
 Challenge Rating: HD 5 or less, as base creature +1; HD 6 to 10, as base creature +2; HD 11 or more, as base creature +3.
 
@@ -281,7 +281,7 @@ White	Cold	Silver	Cold
 
 Abilities: Increase from the base creature as follows: Str +8, Con +2, Int +2, Cha +2.
 
-Skills: A half-dragon gains skill points as a dragon and has skill points equal to (6 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation - the half-dragon gains dragon skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature’s list as class skills, and other skills as cross-class.
+Skills: A half-dragon gains skill points as a dragon and has skill points equal to (6 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation—the half-dragon gains dragon skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature’s list as class skills, and other skills as cross-class.
 
 Environment: Same as either the base creature or the dragon variety.
 
@@ -316,21 +316,21 @@ Smite Good (Su): Once per day this half-fiend can make a normal melee attack to 
 
 Spell-Like Abilities: Caster level 7th. The save DCs are Charisma-based.
 
-3/day - darkness, poison (DC 15);
+3/day—darkness, poison (DC 15);
 
-1/day - desecrate, unholy blight (DC 15).
+1/day—desecrate, unholy blight (DC 15).
 
 Typical Cleric Spells Prepared (6/6/5/4/3; save DC 14 + spell level):
 
-0 - cure minor wounds, detect magic, guidance, light, read magic, resistance;
+0—cure minor wounds, detect magic, guidance, light, read magic, resistance;
 
-1st - command, cure light wounds, divine favor, doom, protection from good*, shield of faith;
+1st—command, cure light wounds, divine favor, doom, protection from good*, shield of faith;
 
-2nd - bear’s endurance, bull’s strength, hold person, sound burst, spiritual weapon*;
+2nd—bear’s endurance, bull’s strength, hold person, sound burst, spiritual weapon*;
 
-3rd - bestow curse, cure serious wounds, dispel magic, magic vestment*;
+3rd—bestow curse, cure serious wounds, dispel magic, magic vestment*;
 
-4th - cure critical wounds, summon monster IV, unholy blight*.
+4th—cure critical wounds, summon monster IV, unholy blight*.
 
 *Domain spell. Deity: Erythnul. Domains: Evil (cast evil spells at +1 caster level) and War (Weapon Focus bonus feat).
 
@@ -396,7 +396,7 @@ Special Qualities: A half-fiend has all the special qualities of the base creatu
 
 Abilities: Increase from the base creature as follows: Str +4, Dex +4, Con +2, Int +4, Cha +2.
 
-Skills: A half-fiend gains skill points as an outsider and has skill points equal to (8 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation - the half-fiend gains outsider skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature’s list as class skills, and other skills as cross-class.
+Skills: A half-fiend gains skill points as an outsider and has skill points equal to (8 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation—the half-fiend gains outsider skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature’s list as class skills, and other skills as cross-class.
 
 Challenge Rating: HD 4 or less, as base creature +1; HD 5 to 10, as base creature +2; HD 11 or more, as base creature +3.
 
@@ -696,7 +696,7 @@ Howlers live on planes where chaos and evil hold sway; they originate on the pla
 
 A howler is about 8 feet long and weighs about 2,000 pounds.
 
-Although they are surprisingly intelligent, howlers do not speak - they only howl. If there is a language within the howls, as some have suggested, even spells cannot decipher it. Howlers understand Abyssal.
+Although they are surprisingly intelligent, howlers do not speak—they only howl. If there is a language within the howls, as some have suggested, even spells cannot decipher it. Howlers understand Abyssal.
 COMBAT
 
 Howlers attack in groups, for they are cowardly and cruel. They prefer to charge into combat, race out, and then charge in again.
@@ -853,7 +853,7 @@ Medium Construct (Extraplanar, Lawful) Hit Dice: 13d10+20 (91 hp) Initiative: +1
 
     This creature looks like a red-skinned humanoid made up of mechanical parts. It is dressed in ornate golden armor and a flowing golden robe. It carries a gleaming sword and wears banded mail.
 
-Kolyaruts represent the ultimate enforcement clause in a contract - they mete out punishment to those who break bargains and oaths. Originally sent from Mechanus to avenge major betrayals, once on the Material Plane they hunt down everyone from unscrupulous merchants to army deserters. Anyone who reneges on a deal could draw the ire of a kolyarut, although the creature usually ignores inconsequential deals and rashly sworn oaths.
+Kolyaruts represent the ultimate enforcement clause in a contract—they mete out punishment to those who break bargains and oaths. Originally sent from Mechanus to avenge major betrayals, once on the Material Plane they hunt down everyone from unscrupulous merchants to army deserters. Anyone who reneges on a deal could draw the ire of a kolyarut, although the creature usually ignores inconsequential deals and rashly sworn oaths.
 
 Before beginning a mission against a deal-breaker, a kolyarut learns as much about the contract or oath as possible. It’s not interested in those who break deals accidentally or against their will—only those who willingly break contracts violate the principle that kolyaruts are created to uphold. If a written contract was broken, the kolyarut typically carries a copy of the contract with it.
 
@@ -870,11 +870,11 @@ Enervation Ray (Su): A kolyarut can fire a black enervation ray at targets withi
 
 Spell-Like Abilities: Caster level 13th. The save DCs are Charisma-based.
 
-At will - discern lies (DC 17), disguise self, fear (DC 17), hold person (DC 16), invisibility, locate creature, suggestion (DC 16);
+At will—discern lies (DC 17), disguise self, fear (DC 17), hold person (DC 16), invisibility, locate creature, suggestion (DC 16);
 
-1/day - hold monster (DC 17), mark of justice;
+1/day—hold monster (DC 17), mark of justice;
 
-1/week - geas/quest.
+1/week—geas/quest.
 
 Vampiric Touch (Su): As a melee touch attack, a kolyarut can steal life force from its foe, as the vampiric touch spell (caster level 13th).
 
@@ -899,11 +899,11 @@ Fists of Thunder and Lightning (Su): A marut’s left fist delivers a loud thund
 
 Spell-Like Abilities: Caster level 14th. The save DCs are Charisma-based.
 
-At will - air walk, dimension door, fear (DC 18), greater command (DC 19), greater dispel magic, mass inflict light wounds (DC 19), locate creature, true seeing;
+At will—air walk, dimension door, fear (DC 18), greater command (DC 19), greater dispel magic, mass inflict light wounds (DC 19), locate creature, true seeing;
 
-1/day - chain lightning (DC 20), circle of death (DC 20), mark of justice, wall of force;
+1/day—chain lightning (DC 20), circle of death (DC 20), mark of justice, wall of force;
 
-1/week - earthquake (DC 22), geas/quest, plane shift (DC 21).
+1/week—earthquake (DC 22), geas/quest, plane shift (DC 21).
 
 Skills: A marut has a +4 racial bonus on Concentration, Listen, and Spot checks.
 ZELEKHUT
@@ -922,11 +922,11 @@ A zelekhut’s natural weapons, as well as any weapons it wields, are treated as
 
 Spell-Like Abilities: Caster level 8th. The save DCs are Charisma-based.
 
-At will - clairaudience/clairvoyance, dimensional anchor, dispel magic, fear (DC 16), hold person (DC 15), locate creature, true seeing;
+At will—clairaudience/clairvoyance, dimensional anchor, dispel magic, fear (DC 16), hold person (DC 15), locate creature, true seeing;
 
-3/day - hold monster (DC 17), mark of justice;
+3/day—hold monster (DC 17), mark of justice;
 
-1/week - lesser geas (DC 16).
+1/week—lesser geas (DC 16).
 
 Skills: A zelekhut has a +4 racial bonus on Search and Sense Motive checks.
 

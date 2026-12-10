@@ -21,7 +21,7 @@ A kobold is 2 to 2-1/2 feet tall and weighs 35 to 45 pounds.
 Kobolds speak Draconic with a voice that sounds like that of a yapping dog.
 COMBAT
 
-Kobolds like to attack with overwhelming odds - at least two to one - or trickery; should the odds fall below this threshold, they usually flee. However, they attack gnomes on sight if their numbers are equal.
+Kobolds like to attack with overwhelming odds—at least two to one—or trickery; should the odds fall below this threshold, they usually flee. However, they attack gnomes on sight if their numbers are equal.
 
 They begin a fight by slinging bullets, closing only when they can see that their foes have been weakened. Whenever they can, kobolds set up ambushes near trapped areas. They aim to drive enemies into the traps, where other kobolds wait to pour flaming oil over them, shoot them, or drop poisonous vermin onto them.
 
@@ -91,7 +91,7 @@ Ink Cloud (Ex): A kraken can emit a cloud of jet-black ink in an 80-foot spread 
 
 Spell-Like Abilities: Caster level 9th. The save DC is Charisma-based.
 
-1/day - control weather, control winds, dominate animal (DC 18), resist energy.
+1/day—control weather, control winds, dominate animal (DC 18), resist energy.
 
 Skills: A kraken has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 KRENSHAR
@@ -166,11 +166,11 @@ Though a lamia is powerful and dangerous in close combat, it has no stomach for 
 
 Spell-Like Abilities: Caster level 9th. The save DCs are Charisma-based.
 
-At will - disguise self, ventriloquism;
+At will—disguise self, ventriloquism;
 
-3/day - charm monster (DC 15), major image (DC 14), mirror image, suggestion (DC 14);
+3/day—charm monster (DC 15), major image (DC 14), mirror image, suggestion (DC 14);
 
-1/day - deep slumber (DC 14).
+1/day—deep slumber (DC 14).
 
 Wisdom Drain (Su): A lamia drains 1d4 points of Wisdom each time it hits with its melee touch attack. (Unlike with other kinds of ability drain attacks, a lamia does not heal any damage when it uses its Wisdom drain.) Lamias try to use this power early in an encounter to make foes more susceptible to charm monster and suggestion.
 
@@ -197,15 +197,15 @@ Spells: A lammasu casts spells as a 7th-level cleric, and can choose spells from
 
 Typical Cleric Spells Prepared (6/6/5/4/2; save DC 13 + spell level):
 
-0 - detect magic, guidance (2), light, read magic, resistance;
+0—detect magic, guidance (2), light, read magic, resistance;
 
-1st - bless (2), detect evil, divine favor, entropic shield, protection from evil*;
+1st—bless (2), detect evil, divine favor, entropic shield, protection from evil*;
 
-2nd - aid*, bear’s endurance, bull’s strength, lesser restoration, resist energy;
+2nd—aid*, bear’s endurance, bull’s strength, lesser restoration, resist energy;
 
-3rd - daylight, dispel magic, magic circle against evil*, remove curse;
+3rd—daylight, dispel magic, magic circle against evil*, remove curse;
 
-4th - holy smite*, neutralize poison.
+4th—holy smite*, neutralize poison.
 
 *Domain spell. Domains: Good and Healing.
 
@@ -213,9 +213,9 @@ Magic Circle against Evil (Su): A lammasu radiates a continuous magic circle aga
 
 Spell-Like Abilities: Caster level 7th.
 
-2/day - greater invisibility (self only);
+2/day—greater invisibility (self only);
 
-1/day - dimension door.
+1/day—dimension door.
 
 Pounce (Ex): If a lammasu charges a foe, it can make a full attack, including two rake attacks.
 
@@ -237,15 +237,15 @@ Smite Evil (Su): Once per day a golden protector can make a normal melee attack 
 
 Typical Cleric Spells Prepared (6/7/5/4/3; save DC 15 + spell level):
 
-0 - detect magic, guidance (2), light, read magic, resistance;
+0—detect magic, guidance (2), light, read magic, resistance;
 
-1st - bless (2), detect evil, divine favor (2), entropic shield, protection from evil*;
+1st—bless (2), detect evil, divine favor (2), entropic shield, protection from evil*;
 
-2nd - aid*, bear’s endurance, bull’s strength, lesser restoration, resist energy;
+2nd—aid*, bear’s endurance, bull’s strength, lesser restoration, resist energy;
 
-3rd - daylight, dispel magic, magic circle against evil*, remove curse;
+3rd—daylight, dispel magic, magic circle against evil*, remove curse;
 
-4th - dismissal, holy smite*, neutralize poison.
+4th—dismissal, holy smite*, neutralize poison.
 
 *Domain spell. Domains: Good and Healing.
 
@@ -276,19 +276,19 @@ The Will save against this lich’s fear aura and damaging touch, and the Fortit
 
 Wizard Spells Prepared (4/5/5/5/4/2/1; save DC 14 + spell level):
 
-0 - acid splash, detect magic, ray of frost*, touch of fatigue;
+0—acid splash, detect magic, ray of frost*, touch of fatigue;
 
-1st - expeditious retreat, magic missile (3), ray of enfeeblement;
+1st—expeditious retreat, magic missile (3), ray of enfeeblement;
 
-2nd - mirror image, protection from arrows, scorching ray*, spectral hand, web;
+2nd—mirror image, protection from arrows, scorching ray*, spectral hand, web;
 
-3rd - dispel magic, fireball*, haste, lightning bolt*, vampiric touch;
+3rd—dispel magic, fireball*, haste, lightning bolt*, vampiric touch;
 
-4th - enervation, fear, ice storm*, shout*;
+4th—enervation, fear, ice storm*, shout*;
 
-5th - cone of cold*, teleport;
+5th—cone of cold*, teleport;
 
-6th - disintegrate.
+6th—disintegrate.
 
 *Because of Spell Focus (evocation), the save DC for these spells is 15 + spell level.
 
@@ -380,17 +380,17 @@ Spells: A lillend casts arcane spells as a 6th-level bard.
 
 Typical Bard Spells Known (3/4/3; save DC 14 + spell level):
 
-0 - dancing lights, daze, detect magic, lullaby, mage hand, read magic;
+0—dancing lights, daze, detect magic, lullaby, mage hand, read magic;
 
-1st - charm person, cure light wounds, identify, sleep;
+1st—charm person, cure light wounds, identify, sleep;
 
-2nd - hold person, invisibility, sound burst.
+2nd—hold person, invisibility, sound burst.
 
 Spell-Like Abilities: Caster level 10th. The save DCs are Charisma-based.
 
-3/day - darkness, hallucinatory terrain (DC 18), knock, light;
+3/day—darkness, hallucinatory terrain (DC 18), knock, light;
 
-1/day - charm person (DC 15), speak with animals, speak with plants.
+1/day—charm person (DC 15), speak with animals, speak with plants.
 
 A lillend also has the bardic music ability as a 6th-level bard.
 
@@ -460,7 +460,7 @@ Medium Humanoid (Aquatic) Hit Dice: 2d8 (9 hp) Initiative: +1 Speed: 10 ft. (2 s
 
 The nomadic locathahs dwell in warm coastal waters, hunting fish and gathering crustaceans for food. Although humanoid in shape, they are clearly more fish than human.
 
-Locathahs are not particularly aggressive but do not trust surface dwellers - far too many of their kind have been swept up in fishing nets.
+Locathahs are not particularly aggressive but do not trust surface dwellers—far too many of their kind have been swept up in fishing nets.
 
 The average locathah stands 5 feet tall and weighs 175 pounds. Females and males look very much alike, although the former can be recognized by the two ochre stripes marking their egg sacs.
 
@@ -474,7 +474,7 @@ Locathahs lack teeth, claws, and other natural weapons, so they are not especial
 Skills: A locathah has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 LOCATHAH SOCIETY
 
-Locathah tribes usually move with each change of season, going where they can find food. They make their encampments in caves, rocky areas, or seaweed beds - locales that afford some concealment and protection. Patrols are usually hunting parties after small game, but they also keep a lookout for enemies trespassing in the tribe’s hunting area. Larger patrols of locathah are sometimes found tracking big animals or engaged in similar activities. Entire tribes come together to trade or hold council.
+Locathah tribes usually move with each change of season, going where they can find food. They make their encampments in caves, rocky areas, or seaweed beds—locales that afford some concealment and protection. Patrols are usually hunting parties after small game, but they also keep a lookout for enemies trespassing in the tribe’s hunting area. Larger patrols of locathah are sometimes found tracking big animals or engaged in similar activities. Entire tribes come together to trade or hold council.
 
 Locathahs revere the deity Eadro, who created both them and the merfolk.
 LOCATHAH CHARACTERS

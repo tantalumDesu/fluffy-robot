@@ -107,9 +107,9 @@ Change Shape (Su): An ogre mage can assume the form of any Small, Medium, or Lar
 
 Spell-Like Abilities: Caster level 9th. The save DCs are Charisma-based.
 
-At will - darkness, invisibility;
+At will—darkness, invisibility;
 
-1/day - charm person (DC 14), cone of cold (DC 18), gaseous form, sleep (DC 14).
+1/day—charm person (DC 14), cone of cold (DC 18), gaseous form, sleep (DC 14).
 
 Flight (Su): An ogre mage can cease or resume flight as a free action. While using gaseous form it can fly at its normal speed and has perfect maneuverability.
 
@@ -353,7 +353,7 @@ An otyugh attacks living creatures if it feels threatened or if it is hungry; ot
 
 Constrict (Ex): An otyugh deals automatic tentacle damage with a successful grapple check.
 
-Disease (Ex): Filth fever - bite, Fortitude DC 14, incubation period 1d3 days; damage 1d3 Dex and 1d3 Con. The save DC is Constitution-based.
+Disease (Ex): Filth fever—bite, Fortitude DC 14, incubation period 1d3 days; damage 1d3 Dex and 1d3 Con. The save DC is Constitution-based.
 
 Improved Grab (Ex): To use this ability, an otyugh must hit with a tentacle attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can constrict.
 
@@ -398,7 +398,7 @@ Scholars have long debated the origins of the owlbear. The most common theory is
 Owlbears inhabit wilderness areas, making their lairs within tangled forests or in shallow underground caverns. They can be active during the day or night, depending on the habits of the available prey. Adults live in mated pairs and hunt in packs, leaving their young in the lair. A lair usually has 1d6 young, fetching a price of 3,000 gp each in many civilized areas. While owlbears cannot be domesticated, they can still be placed in strategically important areas as free-roaming guardians. Professional trainers charge 2,000 gp to rear or train an owlbear (DC 23 for a young creature, DC 30 for an adult).
 COMBAT
 
-Owlbears attack prey - any creature bigger than a mouse - on sight, always fighting to the death. They slash with claws and beak, trying to grab their prey and rip it apart.
+Owlbears attack prey—any creature bigger than a mouse—on sight, always fighting to the death. They slash with claws and beak, trying to grab their prey and rip it apart.
 
 Improved Grab (Ex): To use this ability, an owlbear must hit with a claw attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity.
 PEGASUS
@@ -419,7 +419,7 @@ Pegasi attack with their sharp hooves and powerful bite. Mated pairs and herds a
 
 Spell-Like Abilities: Caster level 5th.
 
-At will - detect good and detect evil within a 60-foot radius.
+At will—detect good and detect evil within a 60-foot radius.
 
 Skills: Pegasi have a +4 racial bonus on Listen and Spot checks.
 TRAINING A PEGASUS
@@ -658,13 +658,13 @@ Spells: A rakshasa casts spells as a 7th-level sorcerer.
 
 Typical Sorcerer Spells Known (6/7/7/5; save DC 13 + spell level):
 
-0 - detect magic, light, mage hand, message, read magic, resistance, touch of fatigue;
+0—detect magic, light, mage hand, message, read magic, resistance, touch of fatigue;
 
-1st - charm person, mage armor, magic missile, shield, silent image;
+1st—charm person, mage armor, magic missile, shield, silent image;
 
-2nd - bear’s endurance, invisibility, acid arrow;
+2nd—bear’s endurance, invisibility, acid arrow;
 
-3rd - haste, suggestion.
+3rd—haste, suggestion.
 
 Change Shape (Su): A rakshasa can assume any humanoid form, or revert to its own form, as a standard action. In humanoid form, a rakshasa loses its claw and bite attacks (although it often equips itself with weapons and armor instead). A rakshasa remains in one form until it chooses to assume a new one. A change in form cannot be dispelled, but the rakshasa reverts to its natural form when killed. A true seeing spell reveals its natural form.
 

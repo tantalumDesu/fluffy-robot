@@ -1921,6 +1921,34 @@ total or future import is correct.
   spell-like abilities parse into `{atWill, perDay, casterLevel}` entries with their save DCs, and
   every spell entry cross-references the baked spell catalog by `spellId` (the inverted-form names
   like 'greater dispel magic' resolve too; a name that is not a core spell keeps `None`).
+- **The bestiary audit (2026-12-10)** — no duplicate records; each record carries only its own
+  figures; missing values filled from the source; role columns added:
+  - Every table column's `statBlockText` is its own column (header cells plus its `Label:\tvalue`
+    rows), and every dragon age's is the variety header plus that age's two table rows.
+  - The true dragons add `ageCategory`/`ageCategoryIndex` and `specialAbilitiesCumulativeText`,
+    because each age gains "the abilities indicated for its age plus all previous ones". Defenses
+    are typed from the cumulative text, so the highest DR wins.
+  - The DRAGON, TRUE size table fills `spaceReach` (flagged `derived: 'dragon-size-table'`) and
+    `dragonAttacks`. These rows list name, count, dice and Strength-derived damage bonus, with an
+    attack bonus for the bite (primary) and the secondary attacks (−5). Crush and tail sweep carry
+    the breath-weapon DC instead. No printed Full Attack line is invented.
+  - A race section rides its creature verbatim as `characterSectionText`; this matters for the
+    goblin, orc, bugbear and minotaur, whose RACES.txt records win. Bestiary race options also gain
+    their section prose as `characterText`.
+  - The DWARF/ELF tables' COMBAT section, which prints after their SOCIETY section, rides the
+    warrior columns as `sectionCombatText`.
+  - Every record carries `roles`: `familiar`, `improvedFamiliar`, `animalCompanion`, `mount`,
+    `beastOfBurden`, `paladinMount`, `unusualMount`, `cohort`, `summonMonster`,
+    `summonNaturesAlly` and `playableRace`.
+    - They are read only from the corpus lists: CREATURE ROLES.txt rows, the improved-familiar
+      table, UNUSUAL MOUNTS.txt, the Level Adjustment `(cohort)` marker, the summon monster /
+      summon nature's ally lists (`summon_row_monster_ids` normalises the printed names), and the
+      race catalog.
+    - `null` means *not listed*, never *cannot*.
+  - The older catalogs' 125 copies of bestiary creatures stay. Each pair is cross-linked: the
+    monster lists them on `crossReferences` (`{registry, recordId}`), and each copy names its
+    `monsterId`.
+  - The sheet passes all of these fields through.
 - [`tools/monster_manual.py`](tools/monster_manual.py) reads them back:
   `monster_record(core, monster_id)` (validated copy), `monster_records(core)` (name-ordered), and
   `monster_sheet(core, monster_id)` — the miniature character sheet: ability mods beside the scores,

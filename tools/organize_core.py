@@ -2005,6 +2005,189 @@ def trade_catalog():
                           rounding=rounding, excludedCategories=[excluded], source=source(file, line=line)))
 
 
+# The summon-list and companion catalogs name a few bestiary creatures in a
+# form the monster ids do not slug to (a Monster Manual Greek-named devil,
+# the hellcat's bezekira, the sample celestial charger); the generic '(any)'
+# rows stand for every element's or every mephit's block.
+MONSTER_ROLE_ALIASES = {
+    'devil-barbed': ['barbed-devil-hamatula'], 'devil-bearded': ['bearded-devil-barbazu'],
+    'devil-bone': ['bone-devil-osyluth'], 'devil-chain': ['chain-devil-kyton'],
+    'hellcat': ['hellcat-bezekira'],
+    'unicorn-celestial-charger': ['celestial-charger-7th-level-cleric'],
+    'celestial-charger': ['celestial-charger-7th-level-cleric'],
+    'vargouille-without-kiss': ['vargouille'],
+}
+ROMAN_LEVELS = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9}
+
+
+def summon_row_monster_ids(name, monster_ids):
+    """The bestiary ids one summon-list row names: the template prefix,
+    footnote digits, asterisks, '(animal)'-style qualifiers and '[NG; …]'
+    tags dropped; 'Archon, hound' read as 'hound archon'; '(any)' and the
+    bare elder-elemental row expanded to every element (or every mephit)."""
+    base = re.sub(r'^(Celestial|Fiendish) ', '', name)
+    base = re.sub(r'\[[^\]]*\]', '', base)
+    any_kind = '(any)' in base
+    base = re.sub(r'\([^)]*\)', '', base).replace('*', '')
+    base = re.sub(r'(?<=[A-Za-z])\d+\b', '', base).strip(' ,')
+    if base.lower() == 'mephit' and any_kind:
+        return sorted(monster_id for monster_id in monster_ids if monster_id.endswith('-mephit'))
+    parts = [part.strip() for part in base.split(',')]
+    if parts[0].lower() == 'elemental' and len(parts) == 2:
+        size = slug(parts[1])
+        return [f'{element}-elemental-{size}' for element in ('air', 'earth', 'fire', 'water')
+                if f'{element}-elemental-{size}' in monster_ids]
+    candidates = [slug(base)]
+    if len(parts) == 2:
+        candidates.append(slug(f'{parts[1]} {parts[0]}'))
+    for candidate in candidates:
+        if candidate in MONSTER_ROLE_ALIASES:
+            return MONSTER_ROLE_ALIASES[candidate]
+        if candidate in monster_ids:
+            return [candidate]
+    return []
+
+
+def apply_monster_roles(monsters, companions, improved_familiars, unusual_mounts,
+                        spell_effects, races):
+    """Each bestiary record's companion, mount, cohort, summon and race
+    roles, read only from the corpus's own lists (CREATURE ROLES.txt rows,
+    the improved-familiar table, UNUSUAL MOUNTS.txt, the Level Adjustment
+    '(cohort)' marker, the summon monster / summon nature's ally lists, the
+    race catalog). A role the lists do not name is null — 'not listed',
+    not 'cannot'. Fails closed on a role id that names no bestiary record
+    only where the id was mapped explicitly."""
+    monster_ids = set(monsters)
+
+    def monster_targets(creature_id):
+        if creature_id in MONSTER_ROLE_ALIASES:
+            return MONSTER_ROLE_ALIASES[creature_id]
+        if creature_id in monster_ids:
+            return [creature_id]
+        mephit = re.match(r'^mephit-(\w+)$', creature_id)
+        if mephit and f'{mephit.group(1)}-mephit' in monster_ids:
+            return [f'{mephit.group(1)}-mephit']
+        return []
+
+    for alias_targets in MONSTER_ROLE_ALIASES.values():
+        for target in alias_targets:
+            if target not in monster_ids:
+                raise ValueError(f'Monster role alias names no bestiary record: {target}')
+    roles = {monster_id: dict(
+        familiar=None, improvedFamiliar=None, animalCompanion=None, mount=None,
+        beastOfBurden=None, paladinMount=None, unusualMount=None, cohort=None,
+        summonMonster=None, summonNaturesAlly=None, playableRace=None)
+        for monster_id in monsters}
+    for creature_id, creature in companions.items():
+        flags = set(creature.get('roleFlags') or ())
+        ref = dict(registry='creaturesById', creatureId=creature_id)
+        for target in monster_targets(creature_id):
+            entry = roles[target]
+            if 'familiar' in flags:
+                entry['familiar'] = dict(ref)
+            if 'animal-companion' in flags:
+                entry['animalCompanion'] = dict(
+                    ref, minimumEffectiveDruidLevel=creature.get('minimumEffectiveDruidLevel'))
+            if 'mount' in flags:
+                entry['mount'] = dict(ref, role=creature.get('role'))
+            if 'beast-of-burden' in flags:
+                entry['beastOfBurden'] = dict(ref)
+            if 'paladin-mount' in flags:
+                entry['paladinMount'] = dict(
+                    ref, requiresDmApproval=bool(creature.get('paladinMountRequiresApproval')))
+    for option_id, option in improved_familiars.items():
+        flags = set(option.get('roleFlags') or ())
+        ref = dict(registry='improvedFamiliarOptionsById', optionId=option_id)
+        for target in monster_targets(option.get('creatureId') or option_id):
+            entry = roles[target]
+            entry['improvedFamiliar'] = dict(
+                ref, alignmentId=option.get('alignmentId'),
+                minimumEffectiveArcaneCasterLevel=option.get('minimumEffectiveArcaneCasterLevel'))
+            # The CREATURE ROLES.txt row's other flags (the worg, winter
+            # wolf, howler and hippogriff are also mounts).
+            if 'mount' in flags and entry['mount'] is None:
+                entry['mount'] = dict(ref, role=None)
+            if 'paladin-mount' in flags and entry['paladinMount'] is None:
+                entry['paladinMount'] = dict(
+                    ref, requiresDmApproval=bool(option.get('paladinMountRequiresApproval')))
+    for purchase_id, purchase in unusual_mounts.items():
+        for target in monster_targets(purchase['creatureId']):
+            entry = roles[target]
+            entry['unusualMount'] = entry['unusualMount'] or dict(
+                registry='unusualMountPurchasesById', purchaseIds=[])
+            entry['unusualMount']['purchaseIds'].append(purchase_id)
+    for monster_id, record in monsters.items():
+        if '(cohort)' in (record.get('levelAdjustmentText') or ''):
+            roles[monster_id]['cohort'] = dict(levelAdjustment=record['levelAdjustment'],
+                                               levelAdjustmentText=record['levelAdjustmentText'])
+    for spell_id, rows in spell_effects.items():
+        family = re.match(r'^(summon-monster|summon-natures-ally)-([ivx]+)$', spell_id)
+        if family is None:
+            continue
+        key = 'summonMonster' if family.group(1) == 'summon-monster' else 'summonNaturesAlly'
+        for row in rows:
+            if row.get('operation') != 'summon-list':
+                continue
+            for list_level, entries in row['levels'].items():
+                for listed in entries:
+                    for target in summon_row_monster_ids(listed['name'], monster_ids):
+                        entry = roles[target]
+                        entry[key] = entry[key] or []
+                        level = int(list_level)
+                        if not any(found['listLevel'] == level and found['name'] == listed['name']
+                                   for found in entry[key]):
+                            entry[key].append(dict(spellId=spell_id, listLevel=level,
+                                                   name=listed['name'],
+                                                   templateId=listed.get('templateId')))
+    for race in races:
+        for target in (race['id'], f"{race['id']}-1st-level-warrior"):
+            if target in monster_ids:
+                roles[target]['playableRace'] = dict(raceId=race['id'],
+                                                     source=race.get('source'))
+    for monster_id, record in monsters.items():
+        for key in ('summonMonster', 'summonNaturesAlly'):
+            if roles[monster_id][key]:
+                roles[monster_id][key].sort(key=lambda found: (found['listLevel'], found['name']))
+        record['roles'] = roles[monster_id]
+
+
+
+CROSS_CATALOG_REGISTRIES = ('creaturesById', 'improvedFamiliarOptionsById', 'summonCreaturesById',
+                            'undeadCreaturesById', 'outsidersById', 'animalsById', 'feyById',
+                            'verminById')
+
+
+def link_monster_copies(monsters, registries):
+    """The older companion catalogs carry their own copies of 125 bestiary
+    creatures (OUTSIDERS.txt, ELEMENTALS.txt, IMPROVED FAMILIARS.txt, …).
+    Both copies stay; each pair is cross-linked — the monster record lists
+    its copies under crossReferences, each copy names its monsterId. A pair
+    matches by id, by the name's slug, by the improved-familiar creatureId,
+    by the 'mephit-air' → 'air-mephit' order, or by MONSTER_ROLE_ALIASES."""
+    def target(record_id, record):
+        candidates = [record.get('creatureId'), record_id, slug(record.get('name') or '')]
+        for candidate in filter(None, candidates):
+            if candidate in MONSTER_ROLE_ALIASES:
+                return MONSTER_ROLE_ALIASES[candidate][0]
+            if candidate in monsters:
+                return candidate
+            mephit = re.match(r'^mephit-(\w+)$', candidate)
+            if mephit and f'{mephit.group(1)}-mephit' in monsters:
+                return f'{mephit.group(1)}-mephit'
+        return None
+
+    for monster in monsters.values():
+        monster.pop('crossReferences', None)
+    for registry_name in CROSS_CATALOG_REGISTRIES:
+        for record_id, record in registries[registry_name].items():
+            monster_id = target(record_id, record)
+            if monster_id is None:
+                continue
+            record['monsterId'] = monster_id
+            monsters[monster_id].setdefault('crossReferences', []).append(
+                dict(registry=registry_name, recordId=record_id))
+
+
 def validate_summon_creature_rows(spell_effects, **registries):
     """Every summon-creature row's creatureChoices entry resolves in its
     named registry, and every awaitingTranscription name stays absent from
@@ -2816,6 +2999,13 @@ def build(old):
             for entry in option[block].get('spellLikeAbilities') or ():
                 entry['spellId'] = spell_ref(entry['name'])
         catalog_races.append(option)
+    apply_monster_roles(monster_creatures, companions, improved_familiars,
+                        unusual_mount_purchases, spell_effects, catalog_races)
+    link_monster_copies(monster_creatures, dict(
+        creaturesById=companions, improvedFamiliarOptionsById=improved_familiars,
+        summonCreaturesById=summon_creatures, undeadCreaturesById=undead_creatures,
+        outsidersById=outsider_creatures, animalsById=animal_creatures,
+        feyById=fey_creatures, verminById=vermin_creatures))
     validate_summon_creature_rows(spell_effects,
                                   creaturesById=companions,
                                   verminById=vermin_creatures,
