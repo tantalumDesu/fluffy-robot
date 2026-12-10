@@ -303,6 +303,11 @@ def racial_sheet_modifiers(core, race_id):
         if 'giant' in against:
             effects.append(_modifier('ac', amount, bonus_type=trait.get('bonusType'),
                                      requires={'attackerCreatureType': 'giant'}))
+        elif not against and trait.get('target') == 'Armor Class':
+            # An unconditional typed bonus (the githzerai's inertial armor,
+            # +4 armor) applies to the sheet; the bonus type's stacking rule
+            # sets it against worn armor.
+            effects.append(_modifier('ac', amount, bonus_type=trait.get('bonusType')))
         else:
             rows.append(dict(sourceId='race:' + race_id + ':ac', stat='armor class', amount=amount,
                              bonusType=trait.get('bonusType'), condition=trait.get('against')))

@@ -2565,6 +2565,47 @@ elemental-size-table headers normalized (Whirlwind/Vortex/Burn spanning rows fol
 header rows), the taskmaster skills note attached, and the duplicate SUBRACES headings disambiguated
 (DWARF SUBRACES, ELF SUBRACES). Suite 2645 OK. All --checks 0.
 
+## The sixth bestiary volume: genies, giants, golems, and guardinals (2026-12-10)
+
+MONSTER MANUAL G (Gargoyle through Guardinal): 34 more creature records and 33 prose families - the
+genies (djinni, efreeti, janni), the sample ghost with the CREATING A GHOST template, ghoul/ghast,
+the six giants plus the frost giant jarl, the golems (clay, flesh, iron, stone, greater stone), the
+avoral and leonal, and the standard entries (gargoyle, gibbering mouther, girallon, githyanki,
+githzerai, gnoll, the gnome/svirfneblin warriors, goblin, gorgon, gray render, grick, griffon,
+grimlock). The catalog now holds 274 creatures and 57 families across six volumes, and eight more
+race options join the catalog (gargoyle, janni, hill giant, stone giant, githyanki, githzerai,
+gnoll, grimlock; 25 races). Machinery: Challenge Rating and Level Adjustment variants type the
+number with the parenthetical as challengeRatingNote/levelAdjustmentNote ('5 (noble 8)', '+4 (elder
++6)'; a '(cohort)' note stays on the text field only), and the fractional ratings 1/2-1/8 map to
+numbers (the goblin's 1/3); a classed creature's 'plus' hit dice type as count/hitPoints with the
+per-class pools (the jarl's 14d8+84 plus 8d10+48; sides None when mixed); an AC printed without
+touch/flat-footed (the leonal's) derives them from the components, flagged touchFlatFootedDerived;
+the golems' Construction lines type casterLevel, requirements, price, and gp/XP cost (a table
+variant's own summary outranks the shared prose, so the greater stone golem carries its 196,000 gp);
+a restated caster level partway through an SLA list (the storm giant's) sets per-entry casterLevel;
+the blackguard's 'Typical ... Spells Prepared' list opens its own Spells ability when no Spells
+paragraph precedes it (and folds into one when it does, as before); 'Possessions:' types as a list;
+semicolon-joined full attacks (the gray render's, the grick's) flag multiweapon like the 'and' form;
+'immunity to magic' joins the immunity vocabulary; an ASCII-hyphen ability score types None; and the
+GIANTS' BAGS d% table types as a family percentileTable validated to tile 01-100. The race bullets
+gained the name-first ability form, Small size, low-light vision, fly speeds, racial bonus feats,
+Psionics (typed as spell-like abilities and resolved against the spell catalog at bake), class-level
+spell resistance (canonical 'N + class levels', with perClassLevel/bonus on the mechanic), inertial
+armor, weapon and armor proficiencies ('light and medium armor' splits into both categories), and
+energy resistance; a race with no racial hit dice takes its creature type from the stat block, and a
+missing LA bullet falls back to the stat block flagged levelAdjustmentFromStatBlock. Sheet wiring:
+an unconditional typed racial AC bonus (the githzerai's +4 armor) now applies as a sheet modifier,
+so it stands against worn armor by the stacking rule; and monster_sheet tolerates the long/tall
+animated objects' text-only space/reach (a latent vol A crash). The goblin's AS CHARACTERS section
+defers to the RACES.txt record; the svirfneblin stays prose in GNOME SUBRACES per the DEF subrace
+precedent; the djinni's 'create wine' and the efreeti's wish-granting stay unresolved (genie powers,
+not catalog spells). Corrections at intake per the standing direction: the run-together bonus-feat
+markers ('Improved InitiativeB', 'TrackB'), 'paralyis', 'arkvision', 'hair..', 'A could giant's',
+the doubled 'golem golem', 'body a resembles', 'must try move', 'where is it not', the efreeti's '10
+ft./ 10 ft.', the githyanki's unterminated Space/Reach and duplicate Favored Class bullet, trailing
+spaces, ASCII hyphens in table numerics as en dashes, lone '-' cells as em dashes, and the curly
+apostrophe in GIANTS' BAGS. Suite 2656 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.
