@@ -2635,6 +2635,36 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
+## The bestiary audit (2026-12-10)
+
+Commit: `5a24927`. An audit of all 479 monster records, run before the owner's pending rulings.
+
+- **No duplicate records.** The ooze/water and magma/steam mephits print identical stat lines, but
+  their breath weapons and prose differ.
+- **The older catalogs' 125 copies stay, cross-linked** (`crossReferences` / `monsterId`). Stat
+  conflicts were fixed on the wrong copy, with corpus evidence:
+  - The improved-familiar mephit grapples, checked against BAB + size + Str.
+  - The improved-familiar quasit, whose AC, grapple, Attack and Cha had been copied from the imp.
+  - OUTSIDERS, FEY, ANIMALS and UNDEAD typos.
+  - The MM elder arrowhawk's Use Rope note (from OUTSIDERS) and the carrion crawler's truncated
+    Attack line (from its own Full Attack).
+- **Formatting:**
+  - Em dashes throughout eleven volumes, plus four missing periods.
+  - The glabrezu's advancement and the leonal's AC, taken from OUTSIDERS.
+  - Every column record's `statBlockText` trimmed to its own column, and every dragon age's to its
+    own rows.
+- **Source-only fills:**
+  - The true dragons' cumulative by-age abilities and defenses, plus space/reach and
+    `dragonAttacks` from the size table.
+  - Race sections carried verbatim on their creatures (`characterSectionText`) and race options
+    (`characterText`).
+  - The DWARF/ELF SOCIETY combat prose on the warrior columns.
+  - The vampire's languages sentence.
+  - Every bestiary source line is now carried, pinned by test. The gaps the source cannot fill are
+    listed in [pending-rules.md](pending-rules.md).
+- **Role columns** on every record (`roles`), derived from the corpus lists only. `null` means not
+  listed.
+
 ## The twelfth bestiary volume: tarrasque through zombie (2026-12-10)
 
 MONSTER MANUAL TUVWXYZ (Tarrasque through Zombie), the closing volume: 44 more creature records and
