@@ -2790,6 +2790,7 @@ def build(old):
                         *record.get('sectionSpecialAbilities', ())]:
             for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
                                ability.get('spellLikeAbilities', {}).get('perDay', ()),
+                               ability.get('spellLikeAbilities', {}).get('perWeek', ()),
                                *(ability.get('spellsKnown', {}).get('levels', {}) or {}).values()):
                 for entry in collection:
                     entry['spellId'] = spell_ref(entry['name'])

@@ -2606,6 +2606,35 @@ ft./ 10 ft.', the githyanki's unterminated Space/Reach and duplicate Favored Cla
 spaces, ASCII hyphens in table numerics as en dashes, lone '-' cells as em dashes, and the curly
 apostrophe in GIANTS' BAGS. Suite 2656 OK. All --checks 0.
 
+## The seventh bestiary volume: hags, half-breeds, hydras, and inevitables (2026-12-10)
+
+MONSTER MANUAL HI (Hag through Invisible Stalker): 27 more creature records and 19 prose families -
+the annis, green hag, and sea hag with the HAG COVEY section; the half-celestial, half-dragon, and
+half-fiend samples with their CREATING A HALF-X templates (template sections become families, as
+with the ghost); the halfling and hobgoblin warriors; the harpy and harpy archer; the hell hound and
+Nessian warhound; the hippogriff, homunculus, and howler; the eight hydras (five- through
+twelve-headed) with the PYROHYDRA and CRYOHYDRA sections; the kolyarut, marut, and zelekhut; and the
+invisible stalker. The catalog now holds 301 creatures and 76 families across seven volumes. No race
+option joins: the halfling and hobgoblin are RACES.txt races already (the goblin precedent), so
+their CHARACTERS sections stay families, and HALFLING SUBRACES stays prose per the subrace precedent
+(25 races). Machinery: the harpy archer's summed pools ('7d8 + 7d10 + 28 (103 hp)') type
+count/hitPoints with the shared bonus on the total and pools carrying `bonus` None; the hydras'
+per-kind ratings ('4 (normal); 6 (pyro- or cryo-)') type the first as challengeRating, the variant's
+as challengeRatingNote, and both on challengeRatingVariants; a '1/week' cadence (the inevitables'
+geas/quest, earthquake, plane shift, lesser geas) types on a perWeek list, resolved by spellId at
+bake like the at-will/per-day lists; 'Typical Paladin Spells Prepared' joins the spells-block forms;
+the homunculus's capital CONSTRUCTION header reads as its constructionText, and its line without a
+caster level or price ('Price — (never sold)') types casterLevel/priceGp None with neverSold true
+(neverSold false on the golems); and 'Possessions:' now types from a section's Combat prose or the
+record's own (the harpy archer, the three half-X samples) as well as a section description. Every HI
+spell-like and prepared entry resolves (summon monster IV, mark of justice, geas/quest); the
+half-fiend's domain stars match the Evil/War domain lists. Corrections at intake per the standing
+direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Constitution-based',
+'Two-Weapon Fighting', the run-together bonus-feat markers ('Combat Reflexes B'), the missing commas
+(green hag skills, kolyarut AC), the unclosed '+4 (cohort)', the deep halfling's '2-1/2 feet tall',
+en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
+domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
+
 ## Conversations become mediated scenes (2026-12-08)
 
 Sweep area 2: tools/conversations.py wraps the interaction machines in the player layer's envelope.

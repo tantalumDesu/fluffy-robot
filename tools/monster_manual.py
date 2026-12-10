@@ -42,7 +42,7 @@ FIELD_LABELS = tuple(label for label in statblock_fields.REQUIRED_LABELS
 _LABEL_LINE = re.compile(r'^(%s):\s*\t' % '|'.join(FIELD_LABELS))
 _LABEL_SCAN = re.compile(r'(?<![A-Za-z])(%s):' % '|'.join(FIELD_LABELS))
 _CAPS_TITLE = re.compile(r"^[A-Z][A-Z '’()0-9,-]*$")
-_HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS|TACTICS ROUND-BY-ROUND)$')
+_HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS|TACTICS ROUND-BY-ROUND|CONSTRUCTION)$')
 # A section header maps to its text field on the record; the volume CD
 # entries add the round-by-round tactics sections.
 _SECTION_HEADERS = {'COMBAT': 'combatText', 'Combat': 'combatText',
@@ -50,7 +50,9 @@ _SECTION_HEADERS = {'COMBAT': 'combatText', 'Combat': 'combatText',
                     'TACTICS ROUND-BY-ROUND': 'tacticsText',
                     # The volume G golems close on a 'Construction' section
                     # (body materials, Craft DC, and the magic-item summary).
-                    'Construction': 'constructionText'}
+                    'Construction': 'constructionText',
+                    # The volume HI homunculus prints it in capitals.
+                    'CONSTRUCTION': 'constructionText'}
 _TYPE_ROW = re.compile(r'^(Fine|Diminutive|Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal) ')
 _RACE_SECTION = re.compile(r'^(.+?) AS CHARACTERS$')
 # The volume of true dragons: each variety section carries a one-line header
@@ -90,7 +92,11 @@ _WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
 # The golems' magic-item summary: 'CL 11th; Craft Construct, animate objects,
 # …, caster must be at least 11th level; Price 40,000 gp; Cost 21,500 gp +
 # 1,540 XP.'
-_CONSTRUCTION = re.compile(r'CL (\d+)(?:st|nd|rd|th); (.+?); Price ([\d,]+) gp; '
+# The homunculus prints no caster level and is never sold: 'Craft Construct,
+# arcane eye, …, caster must be at least 4th level; Price — (never sold);
+# Cost 1,050 gp + 78 XP.'
+_CONSTRUCTION = re.compile(r'(?:CL (\d+)(?:st|nd|rd|th); )?((?:Craft Construct|[^.;\n]*?Craft)[^;\n]*?); '
+                           r'Price (?:([\d,]+) gp|— \(never sold\)); '
                            r'Cost ([\d,]+) gp \+ ([\d,]+) XP\.')
 # A Challenge Rating or Level Adjustment may carry a variant note:
 # '5 (noble 8)', '8 (elder 9)', '+4 (elder +6)', '+5 (cohort)'.
@@ -99,6 +105,9 @@ _FRACTIONAL_CR = {'1/2': 0.5, '1/3': 1 / 3, '1/4': 0.25, '1/6': 1 / 6, '1/8': 0.
 # The volume G two-HD-pool stat block (the frost giant jarl's racial plus
 # class dice): '14d8+84 plus 8d10+48 (231 hp)'.
 _HD_POOL = re.compile(r'(\d+)d(\d+)([+-]\d+)?')
+# The volume HI harpy archer prints its pools summed with one shared bonus:
+# '7d8 + 7d10 + 28 (103 hp)'.
+_HD_SUMMED = re.compile(r'^(\d+d\d+(?: \+ \d+d\d+)+)(?: ([+–-]) (\d+))? \(([\d,]+) hp\)$')
 
 
 def _slug(text):
@@ -502,7 +511,7 @@ def _sla_body(text):
     (DC 14); 1/day—charm monster (DC 16). Caster level …'. The cadence
     segments and the caster-level clause may come in either order (the
     aboleth states the caster level first, the barghest last)."""
-    at_will, per_day = [], []
+    at_will, per_day, per_week = [], [], []
     caster_level, caster_level_text = None, None
     caster_match = re.search(r'Caster level (?:equals ([^.]+?)\.|(\d+)(?:st|nd|rd|th))', text)
     if caster_match:
@@ -529,7 +538,7 @@ def _sla_body(text):
         # gate's internal ';'/'.' (the black dragon's 'radius 10 feet per age
         # category') does not truncate the list.
         for segment_match in re.finditer(
-                r'(At will|\d+/day|\d+/round|\d+/minute|\d+/hour)\s*[—–-]\s*'
+                r'(At will|\d+/day|\d+/week|\d+/round|\d+/minute|\d+/hour)\s*[—–-]\s*'
                 r'((?:[^;.()]|\([^)]*\))+)', paragraph):
             cadence, segment = segment_match.groups()
             position = paragraph_start + segment_match.start()
@@ -550,9 +559,12 @@ def _sla_body(text):
                     row['casterLevel'] = entry_level
                 if cadence == 'At will':
                     at_will.append(row)
+                elif cadence.endswith('/week'):
+                    # The inevitables' '1/week - geas/quest' list.
+                    per_week.append(dict(row, count=int(cadence.split('/', 1)[0])))
                 else:
                     per_day.append(dict(row, count=int(cadence.split('/', 1)[0])))
-    if not at_will and not per_day:
+    if not at_will and not per_day and not per_week:
         # The devourer's trapped-essence list prints as a once-per-round
         # pool: 'Once per round, a devourer can use one of the following
         # abilities: confusion (DC 17), …'. The entries are usable each
@@ -565,11 +577,14 @@ def _sla_body(text):
             parsed = re.match(r'^(.+?)(?: \(DC (\d+)\))?$', entry)
             at_will.append(dict(name=parsed.group(1).strip(),
                                 dc=int(parsed.group(2)) if parsed.group(2) else None))
-    return dict(atWill=at_will, perDay=per_day, casterLevel=caster_level,
+    body = dict(atWill=at_will, perDay=per_day, casterLevel=caster_level,
                 casterLevelText=caster_level_text, cadenceText=cadence_text)
+    if per_week:
+        body['perWeek'] = per_week
+    return body
 
 
-_SPELLS_KNOWN = re.compile(r'Typical (?:Sorcerer|Cleric|Blackguard)? ?Spells (?:Known|Prepared) '
+_SPELLS_KNOWN = re.compile(r'Typical (?:Sorcerer|Cleric|Blackguard|Paladin)? ?Spells (?:Known|Prepared) '
                            r'\(([^;)]+?)(?:;|,)\s*(?:base )?save DC ([^)]+)\):')
 
 
@@ -651,6 +666,19 @@ def _hit_dice_pools(text):
     """'14d8+84 plus 8d10+48 (231 hp)' — the racial and class dice pools of
     an advanced stat block (the frost giant jarl), summed for count and
     bonus; `sides` is None when the pools differ."""
+    summed = _HD_SUMMED.match(text.strip())
+    if summed:
+        # One bonus for the whole stat block: the pools carry no share of it.
+        dice, sign, amount, hit_points = summed.groups()
+        pools = [dict(count=int(count), sides=int(sides), bonus=None)
+                 for count, sides in re.findall(r'(\d+)d(\d+)', dice)]
+        bonus = (-1 if sign in ('–', '-') else 1) * int(amount) if amount else 0
+        sides = {pool['sides'] for pool in pools}
+        return dict(count=sum(pool['count'] for pool in pools),
+                    sides=sides.pop() if len(sides) == 1 else None,
+                    bonus=f'{bonus:+d}' if bonus else '',
+                    hitPoints=int(hit_points.replace(',', '')), fractional=None,
+                    pools=pools)
     hp_match = re.search(r'\(([\d,]+) hp\)$', text.strip())
     if hp_match is None:
         raise ValueError(f'Unreadable Hit Dice: {text!r}')
@@ -703,9 +731,10 @@ def _construction(text):
     if match is None:
         return None
     level, requirements, price, cost_gp, cost_xp = match.groups()
-    return dict(casterLevel=int(level),
+    return dict(casterLevel=int(level) if level else None,
                 requirements=[part.strip() for part in requirements.split(', ')],
-                priceGp=int(price.replace(',', '')),
+                priceGp=int(price.replace(',', '')) if price else None,
+                neverSold=price is None,
                 costGp=int(cost_gp.replace(',', '')),
                 costXp=int(cost_xp.replace(',', '')),
                 text=match.group(0))
@@ -713,7 +742,7 @@ def _construction(text):
 
 def _typed(record, values, anomalies, classification=None):
     """The typed fields over one entry's verbatim stat values."""
-    if ' plus ' in values['Hit Dice']:
+    if ' plus ' in values['Hit Dice'] or _HD_SUMMED.match(values['Hit Dice']):
         hit_dice = _hit_dice_pools(values['Hit Dice'])
         hit_points = hit_dice['hitPoints']
     else:
@@ -774,6 +803,17 @@ def _typed(record, values, anomalies, classification=None):
     except ValueError:
         anomalies.append('spaceReach')
     rating = re.sub(r' \(see text\)$', '', values['Challenge Rating'].strip())
+    variants = re.fullmatch(r'(\d+) \(([^()]+)\); (\d+) \(([^()]+)\)', rating)
+    if variants is not None:
+        # The hydras print a rating per kind: '4 (normal); 6 (pyro- or
+        # cryo-)'. The first is the creature's own; the variant's rides on
+        # challengeRatingNote and typed on challengeRatingVariants.
+        base, base_kind, variant, variant_kind = variants.groups()
+        record['challengeRatingNote'] = f'{variant} ({variant_kind})'
+        record['challengeRatingVariants'] = [
+            dict(variant=base_kind, challengeRating=int(base)),
+            dict(variant=variant_kind, challengeRating=int(variant))]
+        rating = base
     rating_note = _VARIANT_NOTE.match(rating)
     if rating_note is not None:
         # The variant CR ('5 (noble 8)', '8 (elder 9)') rides beside the
@@ -1442,8 +1482,13 @@ def catalog(lines, file_name):
         elif record_id in described_sections:
             record['sectionSpecialAbilities'] = _special_abilities(
                 record['sectionDescriptionText'])
-        possessions = re.search(r'^Possessions: (.+?)\.(?: \(|$)',
-                                record.get('sectionDescriptionText') or '', re.MULTILINE)
+        # The jarl's line sits in its section's description; the harpy
+        # archer's after its section's Combat header, and the half-X samples'
+        # at the foot of their own combat prose.
+        possessions = None
+        for key in ('sectionDescriptionText', 'sectionCombatText', 'combatText'):
+            possessions = possessions or re.search(
+                r'^Possessions: (.+?)\.(?: \(|$)', record.get(key) or '', re.MULTILINE)
         if possessions:
             record['possessions'] = _split_top_level(possessions.group(1))
         # A table variant's own section summary (the greater stone golem's)
