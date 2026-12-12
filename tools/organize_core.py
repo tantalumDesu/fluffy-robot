@@ -2990,7 +2990,8 @@ def build(old):
 
     for record in monster_creatures.values():
         for ability in [*record.get('specialAbilities', ()),
-                        *record.get('sectionSpecialAbilities', ())]:
+                        *record.get('sectionSpecialAbilities', ()),
+                        *record.get('familySpecialAbilities', ())]:
             for collection in (ability.get('spellLikeAbilities', {}).get('atWill', ()),
                                ability.get('spellLikeAbilities', {}).get('perDay', ()),
                                ability.get('spellLikeAbilities', {}).get('perWeek', ()),

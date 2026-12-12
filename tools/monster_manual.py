@@ -91,6 +91,47 @@ _OPTIONAL_LABELS = ('Skills', 'Feats')
 # A Level Adjustment of no value prints as an em dash, an en dash, or a plain
 # hyphen depending on the entry (the gauth's 'Level Adjustment: -').
 _DASH_NONE = ('—', '–', '-')
+# The families whose shared rules (their COMBAT prose, or the 'X Traits:'
+# block of their description) govern every named variety, with those
+# varieties read off the canon headings. A string names a subtype: the
+# owner's demon and devil lists are exactly the creatures with it.
+_ELEMENTAL_SIZES = ('small', 'medium', 'large', 'huge', 'greater', 'elder')
+_LYCANTHROPE_FORMS = {'werebear': ('human', 'bear', 'hybrid'), 'wereboar': ('human', 'boar', 'hybrid'),
+                      'wererat': ('human', 'dire-rat', 'hybrid'),
+                      'weretiger': ('human', 'tiger', 'hybrid'), 'werewolf': ('human', 'wolf', 'hybrid'),
+                      'werewolf-lord': ('human', 'dire-wolf', 'hybrid')}
+_FAMILY_MEMBERS = {
+    'angel': ('angel-astral-deva', 'angel-planetar', 'angel-solar'),
+    'archon': ('lantern-archon', 'hound-archon', 'trumpet-archon'),
+    'demon': 'demon',
+    'devil': 'devil',
+    'eladrin': ('bralani', 'ghaele'),
+    'elemental': tuple(f'{element}-elemental-{size}' for element in ('air', 'earth', 'fire', 'water')
+                       for size in _ELEMENTAL_SIZES),
+    'genie': ('djinni', 'efreeti', 'janni'),
+    'giant': ('cloud-giant', 'fire-giant', 'frost-giant', 'frost-giant-jarl-8th-level-blackguard',
+              'hill-giant', 'stone-giant', 'storm-giant'),
+    'golem': ('clay-golem', 'flesh-golem', 'iron-golem', 'stone-golem', 'greater-stone-golem'),
+    'guardinal': ('avoral', 'leonal'),
+    'hag': ('annis', 'green-hag', 'sea-hag'),
+    'inevitable': ('kolyarut', 'marut', 'zelekhut'),
+    'lycanthrope': (*(f'{base}-{form}-form' for base, forms in _LYCANTHROPE_FORMS.items()
+                      for form in forms),
+                    'hill-giant-dire-wereboar-giant-form', 'hill-giant-dire-wereboar-dire-boar-form',
+                    'hill-giant-dire-wereboar-hybrid-boar-form'),
+    'mephit': tuple(f'{kind}-mephit' for kind in ('air', 'dust', 'earth', 'fire', 'ice', 'magma',
+                                                   'ooze', 'salt', 'steam', 'water')),
+    'naga': ('dark-naga', 'guardian-naga', 'spirit-naga', 'water-naga'),
+    'nightshade': ('nightcrawler', 'nightwalker', 'nightwing'),
+    'ooze': ('black-pudding', 'elder-black-pudding', 'gelatinous-cube', 'gray-ooze', 'ochre-jelly'),
+    'slaad': ('red-slaad', 'blue-slaad', 'green-slaad', 'gray-slaad', 'death-slaad'),
+    'sphinx': ('androsphinx', 'criosphinx', 'gynosphinx', 'hieracosphinx'),
+    'sprite': ('grig', 'nixie', 'pixie'),
+    'swarm': ('bat-swarm', 'centipede-swarm', 'hellwasp-swarm', 'locust-swarm', 'rat-swarm',
+              'spider-swarm'),
+    'yuan-ti': ('yuan-ti-pureblood', 'yuan-ti-halfblood', 'yuan-ti-abomination'),
+}
+_TRAITS_HEADING = re.compile(r"^[A-Z][\w' ]+ Traits: ", re.MULTILINE)
 _AC = re.compile(r'^([-–]?\d+) \((.+?)\),? ?touch ?([-–]?\d+), flat-footed ?([-–]?\d+)$')
 _AC_NO_FLAT = re.compile(r'^(-?\d+) \((.+?)\), touch (-?\d+), flat-footed (— \(see text\))$')
 _AC_SHIELD_PAIR = re.compile(r'^(-?\d+) \(([^()]+)\) or (-?\d+) \(([^()]+)\), touch (-?\d+), '
@@ -826,7 +867,198 @@ def _known_spells(text):
     return dict(slotsText=slots.strip(), saveDcText=dc.strip(), levels=levels)
 
 
-def _special_abilities(combat_text, named=()):
+_BREATH_HEAD = re.compile(r'^Breath Weapon \(Su\): (\d+)-foot (cone|line|cube)(?: of ([^,]+?))?, ')
+_BREATH_FREQUENCY = re.compile(r'\b(once every \d*d?\d+(?:\+\d+)? rounds|once per (?:hour|day)|\d+/day)')
+_BREATH_SAVE = re.compile(r'\b(Reflex|Fortitude|Will) (half )?DC (\d+)(?: (half|negates))?')
+_BREATH_RIDER = re.compile(r'imposes an? \u2013(\d+) penalty to AC and an? \u2013(\d+) penalty on '
+                           r'attack rolls for (\d+) rounds')
+
+
+def _breath_weapon(text):
+    """A 'Breath Weapon (Su): 10-foot cone of magma, damage 1d4 fire, Reflex
+    DC 12 half. Living creatures that fail ...' paragraph typed: the shape,
+    size and substance, the damage dice and energy, the save, any printed
+    frequency, and a failed-save rider (the mephits' AC and attack penalty).
+    `damageText` and `dc` keep the true dragons' field names. A paragraph in
+    another form (the chimera's table, the iron golem's gas) types None."""
+    head = _BREATH_HEAD.match(text)
+    cloud = _BREATH_CLOUD.match(text)
+    if head is None and cloud is None:
+        return None
+    first = text.split('\n\n')[0]
+    damage = re.search(r'(?<!initial )\bdamage (\d+d\d+(?:\+\d+)?)(?! (?:Str|Dex|Con|Int|Wis|Cha)\b)'
+                       r'(?: (acid|cold|electricity|fire|sonic))?', first)
+    save = _BREATH_SAVE.search(first)
+    frequency = _BREATH_FREQUENCY.search(first)
+    rider = _BREATH_RIDER.search(first)
+    basis = re.search(r'The save DC is [^.]+\.', first)
+    sentences = first[save.end():].strip() if save else ''
+    rider_text = sentences[:basis.start() - save.end()].strip() if basis and save else sentences
+    rider_text = rider_text.lstrip('. ').strip()
+    if cloud is not None:
+        # The dragon turtle's 'Cloud of superheated steam 20 feet high, 25
+        # feet wide, and 50 feet long'.
+        shape = dict(shape='cloud', sizeFt=int(cloud.group(4)), widthFt=int(cloud.group(3)),
+                     heightFt=int(cloud.group(2)), substanceText=cloud.group(1))
+    else:
+        shape = dict(shape=head.group(2), sizeFt=int(head.group(1)), substanceText=head.group(3))
+    return dict(**shape,
+                damageText=damage.group(1) if damage else None,
+                energyType=damage.group(2) if damage else None,
+                saveType=save.group(1).lower() if save else None,
+                dc=int(save.group(3)) if save else None,
+                saveEffect=((save.group(2) or '').strip() or save.group(4)) if save else None,
+                frequencyText=frequency.group(1) if frequency else None,
+                failedSaveRider=dict(acPenalty=-int(rider.group(1)),
+                                     attackPenalty=-int(rider.group(2)),
+                                     durationRounds=int(rider.group(3)),
+                                     text=rider_text) if rider else None,
+                saveDcBasisText=basis.group(0) if basis else None)
+
+
+_BREATH_CLOUD = re.compile(r'^Breath Weapon \(Su\): Cloud of ([^,]+?) (\d+) feet high, (\d+) feet wide, '
+                           r'and (\d+) feet long, ')
+_DRAGON_BREATH_ENERGY = {'acid': 'acid', 'lightning': 'electricity', 'corrosive (acid) gas': 'acid',
+                         'fire': 'fire', 'cold': 'cold'}
+_DRAGON_BREATH_KINDS = re.compile(r'(?:has|have) (?:one|two) types? of breath weapon, '
+                                  r'an? (line|cone) of ([^,.]+?)(?: and an? (line|cone) of ([^,.]+?))?\.')
+
+
+def _dragon_breath_sizes(family_combat_text):
+    """The DRAGON, TRUE 'Dragon Breath Weapons' table: size -> (line, cone)
+    lengths in feet. A line is 5 feet high and wide; a cone is as high and
+    wide as it is long (the table's footnotes)."""
+    return {size.lower(): (int(line), int(cone)) for size, line, cone in re.findall(
+        r'^(Tiny|Small|Medium|Large|Huge|Gargantuan|Colossal)\t(\d+) ft\.\t(\d+) ft\.$',
+        family_combat_text, re.MULTILINE)}
+
+
+def _dragon_breath_weapons(record, sizes, family_combat_text):
+    """A true dragon age's breath weapons typed in full: each type the
+    variety names ('a line of fire and a cone of sleep') with its shape and
+    area from the size table, the age row's damage and DC, the save (Reflex
+    half for damage; the variety's Will/Fortitude for a gas), the gas's
+    effect with its age-scaled duration or Strength damage, and the shared
+    'once every 1d4 rounds' standard-action cadence."""
+    ability = next((entry for entry in record.get('specialAbilities') or ()
+                    if entry['name'] == 'Breath Weapon'), None)
+    kinds = _DRAGON_BREATH_KINDS.search(ability['text']) if ability else None
+    if kinds is None or record['sizeId'] not in sizes:
+        return None
+    age = record['ageCategoryIndex']
+    line_ft, cone_ft = sizes[record['sizeId']]
+    basis = re.search(r'The save DC against a breath weapon is ([^.]+?)\.(?:\s|$)', family_combat_text)
+    underwater = None
+    for entry in record.get('specialAbilities') or ():
+        found = re.search(r'\(the (line|cone) of (\w+) becomes an? (?:line|cone) of ([^)]+?) underwater\)',
+                          entry['text'])
+        if found:
+            underwater = found.groups()
+    weapons = []
+    pairs = [(kinds.group(1), kinds.group(2))]
+    if kinds.group(3):
+        pairs.append((kinds.group(3), kinds.group(4)))
+    for shape, substance in pairs:
+        length = line_ft if shape == 'line' else cone_ft
+        weapon = dict(shape=shape, sizeFt=length, widthFt=5 if shape == 'line' else length,
+                      heightFt=5 if shape == 'line' else length, substanceText=substance,
+                      energyType=_DRAGON_BREATH_ENERGY.get(substance), damageText=None,
+                      saveType=None, dc=record['breathWeapon']['dc'], saveEffect=None,
+                      effectText=None, durationText=None, abilityDamage=None,
+                      descriptorText=None, underwaterSubstanceText=None,
+                      frequencyText='once every 1d4 rounds', actionText='standard action',
+                      saveDcBasisText=basis.group(1) if basis else None)
+        if weapon['energyType'] is not None:
+            weapon.update(damageText=record['breathWeapon']['damageText'], saveType='reflex',
+                          saveEffect='half')
+            if underwater and underwater[:2] == (shape, substance):
+                weapon['underwaterSubstanceText'] = underwater[2]
+        else:
+            effect = re.search(r'Creatures within (?:the|a) (?:line|cone)(?: of [^,]+?)? must succeed on '
+                               r'a (Will|Fortitude) save or ([^.]+?)\.(?: (This is [^.]+\.))?',
+                               ability['text'])
+            if effect:
+                weapon.update(saveType=effect.group(1).lower(), saveEffect='negates',
+                              effectText=effect.group(2), descriptorText=effect.group(3))
+                duration = re.search(r'for (\d+d\d+) rounds plus 1 round per age category',
+                                     effect.group(2))
+                if duration:
+                    weapon['durationText'] = f'{duration.group(1)}+{age} rounds'
+                damage = re.search(r'take 1 point of (Strength|Dexterity|Constitution) damage per age '
+                                   r'category', effect.group(2))
+                if damage:
+                    weapon['abilityDamage'] = dict(ability=damage.group(1)[:3].lower(), amount=age)
+        weapons.append(weapon)
+    if len(weapons) > 1:
+        for weapon in weapons:
+            weapon['sharesCooldown'] = True  # 'still can breathe only once every 1d4 rounds'
+    return weapons
+
+
+def _chimera_breath_options(combat_text):
+    """The chimera's head-colour table ('1–2\tBlack\t40-foot line of acid'):
+    each roll's head and breath weapon typed."""
+    options = []
+    for roll, head, length, shape, substance in re.findall(
+            r'^(\d+\u2013\d+)\t(\w+)\t(\d+)-foot (line|cone) of (.+)$', combat_text, re.MULTILINE):
+        energy = re.search(r'\b(acid|lightning|fire|cold)\b', substance).group(1)
+        options.append(dict(rollText=roll, headColor=head, shape=shape, sizeFt=int(length),
+                            substanceText=substance,
+                            energyType=_DRAGON_BREATH_ENERGY.get(energy, energy)))
+    return options
+
+
+def _fast_healing(text, quality_names):
+    """A 'Fast Healing (Ex)' paragraph typed: the amount from the Special
+    Qualities entry ('fast healing 2') and the condition the creature's own
+    prose sets ('heals only if in a wet or muddy environment')."""
+    amount = next((int(found.group(1)) for name in quality_names
+                   if (found := re.fullmatch(r'fast healing (\d+)', name.strip().lower()))),
+                  None)
+    # Only the one-sentence 'An X mephit heals only if ...' form types; a
+    # longer paragraph (the hydra's, the vampire spawn's) keeps its text.
+    condition = re.fullmatch(r'Fast Healing \(Ex\): An? [\w -]+? heals (?:\d+ points of damage each '
+                             r'round )?only if (.+?)\.', text.strip(), re.DOTALL)
+    return dict(amount=amount, conditionText=condition.group(1).strip() if condition else None)
+
+
+def _family_shared_text(family):
+    """A family's shared rules: its COMBAT prose, or (the demon, devil and
+    guardinal intros) its description from the 'X Traits:' block on."""
+    if family.get('combatText'):
+        return family['combatText']
+    description = family.get('descriptionText') or ''
+    heading = _TRAITS_HEADING.search(description)
+    return description[heading.start():] if heading else ''
+
+
+def _split_traits(text):
+    """Split an 'X Traits: ... possesses the following traits' block off the
+    shared prose: its items (indented, or led by an em dash, one per line or
+    paragraph) type as `{name, kind, text}` — `name`/`kind` only for a
+    'Summon (Sp):'-style item. Returns (traits or None, the remaining prose)."""
+    paragraphs = [part for part in text.split('\n\n') if part.strip()]
+    traits, rest, index = None, [], 0
+    while index < len(paragraphs):
+        paragraph = paragraphs[index]
+        if traits is None and _TRAITS_HEADING.match(paragraph):
+            items, index = [], index + 1
+            while index < len(paragraphs) and re.match(r'^(?:\s|\u2014)', paragraphs[index]):
+                for line in paragraphs[index].split('\n'):
+                    line = line.strip().lstrip('\u2014').strip()
+                    if line:
+                        header = re.match(r'^(.+?) \((Ex|Su|Sp)\): ', line)
+                        items.append(dict(name=header.group(1) if header else None,
+                                          kind=header.group(2) if header else None, text=line))
+                index += 1
+            traits = dict(headingText=paragraph.strip(), items=items)
+            continue
+        rest.append(paragraph)
+        index += 1
+    return traits, '\n\n'.join(rest)
+
+
+def _special_abilities(combat_text, named=(), strict=True):
     """The combat prose's ability paragraphs typed out: 'Name (Ex): text' —
     a paragraph without the header folds into the previous ability (the
     couatl's Psionics list continues across paragraphs). Spell-like bodies
@@ -888,7 +1120,15 @@ def _special_abilities(combat_text, named=()):
     for ability in abilities:
         if ability['name'] in ('Spell-Like Abilities', 'Other Spell-Like Abilities',
                                'Psionics'):
-            ability['spellLikeAbilities'] = _sla_body(ability['text'])
+            if ability['text'].endswith('See the individual descriptions for details.'):
+                continue  # a family's pointer (the mephits'): the varieties type their own
+            try:
+                ability['spellLikeAbilities'] = _sla_body(ability['text'])
+            except ValueError:
+                if strict:
+                    raise
+                # Family prose (strict=False) may describe its spell-like
+                # abilities generally; the text stays, untyped.
         elif ability['name'] == 'Spells' and _SPELLS_KNOWN.search(ability['text']):
             # The vol A Spells sections are prose-only; the couatl's carries
             # the typical-spells-known list.
@@ -1940,6 +2180,28 @@ def catalog(lines, file_name):
                     and not record.get('sectionCombatText'):
                 record['sectionHeading'] = family['name']
                 record['sectionCombatText'] = family['combatText']
+    # A family's shared rules ride each of its named varieties (the family
+    # kept): `familyId`, `familyCombatText`, the typed `familyTraits` block and
+    # `familySpecialAbilities`.
+    for family_id, members in _FAMILY_MEMBERS.items():
+        family = families.get(family_id)
+        if family is None or family['source']['file'] != file_name:
+            continue
+        shared = _family_shared_text(family)
+        if isinstance(members, str):
+            member_ids = [key for key, record in creatures.items()
+                          if members in (record.get('subtypes') or ())]
+        else:
+            missing = [key for key in members if key not in creatures]
+            if missing:
+                raise ValueError(f'{family_id} family members not in {file_name}: {missing}')
+            member_ids = list(members)
+        for key in member_ids:
+            creatures[key].update(familyId=family_id, familyHeading=family['name'],
+                                  familyCombatText=shared)
+    # The true dragons' breath-weapon areas come from their family's table.
+    dragon_text = (families.get('dragon-true') or {}).get('combatText') or ''
+    dragon_sizes = _dragon_breath_sizes(dragon_text)
     # The combat prose's ability paragraphs type out on every record.
     for record_id, record in creatures.items():
         named = {name.lower() for name in [*(record.get('specialAttackNames') or ()),
@@ -1952,6 +2214,59 @@ def catalog(lines, file_name):
         elif record_id in described_sections:
             record['sectionSpecialAbilities'] = _special_abilities(
                 record['sectionDescriptionText'])
+        if record.get('familyCombatText'):
+            traits, rest = _split_traits(record['familyCombatText'])
+            if traits is not None:
+                record['familyTraits'] = traits
+            record['familySpecialAbilities'] = _special_abilities(rest, named, strict=False)
+        # Breath weapons and fast healing type out of their paragraphs; a
+        # variety's breath weapon that prints no cadence takes its section's
+        # or family's (the mephits' 'once every 1d4 rounds'), flagged.
+        qualities = record.get('specialQualityNames') or ()
+        for key in ('specialAbilities', 'sectionSpecialAbilities', 'familySpecialAbilities'):
+            for ability in record.get(key) or ():
+                if ability['name'] == 'Breath Weapon' and _breath_weapon(ability['text']):
+                    ability['breathWeapon'] = _breath_weapon(ability['text'])
+                elif ability['name'] == 'Fast Healing':
+                    ability['fastHealing'] = _fast_healing(ability['text'], qualities)
+        section_breath = next((ability for key in ('sectionSpecialAbilities',
+                                                   'familySpecialAbilities')
+                               for ability in record.get(key) or ()
+                               if ability['name'] == 'Breath Weapon'), None)
+        if section_breath is not None:
+            cadence = _BREATH_FREQUENCY.search(section_breath['text'])
+            for ability in record.get('specialAbilities') or ():
+                typed = ability.get('breathWeapon')
+                if typed and typed['frequencyText'] is None and cadence:
+                    typed['frequencyText'] = cadence.group(1)
+                    typed['frequencyFromSection'] = True
+            section_breath.pop('breathWeapon', None)  # the section's names no figures
+        if record.get('ageCategoryIndex') and record.get('breathWeapon') and dragon_sizes:
+            weapons = _dragon_breath_weapons(record, dragon_sizes, dragon_text)
+            if weapons:
+                record['breathWeapons'] = weapons
+                record['breathWeapon'] = next(weapon for weapon in weapons
+                                              if weapon['damageText'] is not None)
+        for ability in record.get('specialAbilities') or ():
+            options = _chimera_breath_options(record.get('combatText') or '') \
+                if ability['name'] == 'Breath Weapon' and 'breathWeapon' not in ability else None
+            if options:
+                # 'Regardless of its type, a chimera's breath weapon is usable
+                # once every 1d4 rounds, deals 3d8 points of damage, and allows
+                # a DC 17 Reflex save for half damage.'
+                damage = re.search(r'deals (\d+d\d+) points of damage', ability['text'])
+                save = re.search(r'allows a DC (\d+) (Reflex|Fortitude|Will) save for half damage',
+                                 ability['text'])
+                frequency = _BREATH_FREQUENCY.search(ability['text'])
+                basis = re.search(r'The save DC is [^.]+\.', ability['text'])
+                ability['breathWeapon'] = dict(
+                    shape=None, sizeFt=None, substanceText=None,
+                    damageText=damage.group(1) if damage else None, energyType=None,
+                    saveType=save.group(2).lower() if save else None,
+                    dc=int(save.group(1)) if save else None, saveEffect='half' if save else None,
+                    frequencyText=frequency.group(1) if frequency else None,
+                    failedSaveRider=None, saveDcBasisText=basis.group(0) if basis else None,
+                    options=options)
         # The jarl's line sits in its section's description; the harpy
         # archer's after its section's Combat header, and the half-X samples'
         # at the foot of their own combat prose.
@@ -2030,7 +2345,8 @@ def monster_sheet(core, monster_id):
                       immunities=record['immunities'],
                       vulnerabilities=record['vulnerabilities']),
         abilities=[*record.get('specialAbilities', ()),
-                   *record.get('sectionSpecialAbilities', ())],
+                   *record.get('sectionSpecialAbilities', ()),
+                   *record.get('familySpecialAbilities', ())],
         source=record['source'],
         descriptionText=record.get('descriptionText', ''),
         combatText=record.get('combatText', ''))
@@ -2039,7 +2355,8 @@ def monster_sheet(core, monster_id):
     # The true dragons' age, cumulative age abilities, and size-table
     # weapons; every record's companion/summon/race roles.
     for key in ('ageCategory', 'specialAbilitiesCumulativeText', 'dragonAttacks', 'roles',
-                'characterSectionText',
+                'characterSectionText', 'familyId', 'familyHeading', 'familyTraits',
+                'familyCombatText', 'breathWeapon', 'breathWeapons',
                 'crossReferences'):
         if record.get(key) is not None:
             sheet[key] = record[key]
