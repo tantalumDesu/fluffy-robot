@@ -1,15 +1,14 @@
 """Summoning templates: the celestial and fiendish creature templates.
 
-Typed from the normalized standalone catalogue (dnd35_templates.json, sourced
-MM p31 and MM p107). The catalogue stays reference-only for character sheets
-(template-design.md); this module cites the two denizen templates the summon
-monster lists apply, and resolves them over base creature blocks. Every band
+Typed from the Monster Manual rules (MM p31 and MM p107), with the source
+records carried in dnd-core.json. The general template catalogue remains
+reference-only for character sheets (template-design.md); this module cites
+the two denizen templates the summon lists apply and resolves them over base
+creature blocks. Every band
 the catalogue states is a fail-closed datum the resolver selects by Hit Dice;
 eligibility gates refuse rather than guess.
 """
 import re
-
-CATALOGUE = 'dnd35_templates.json'
 
 
 def catalog():
@@ -85,8 +84,9 @@ def catalog():
             naturalWeaponsCountAsMagicWhenDamageReductionPresent=True,
         ),
     }
-    return {key: dict(record, source={'file': CATALOGUE, 'heading': record['name'],
-                                      'page': record['mmPage']})
+    return {key: dict(record, source={'file': 'dnd-core.json',
+                                      'corePath': f'/companions/templateCatalogue/templatesById/{key}',
+                                      'heading': record['name'], 'page': record['mmPage']})
             for key, record in records.items()}
 
 

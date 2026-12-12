@@ -249,6 +249,35 @@ yuan-ti's 'page 280' snake cross-reference; and the xorn's '+3/+1'.
 and magma/steam mephit pairs print identical stat lines, but their breath weapons and prose differ,
 so they stay separate.
 
+**Bestiary mechanics coverage audit (2026-12-12).** The Attack and Full Attack lines now produce
+source-faithful `attackProfiles` on all 359 non-dragon records with actual attack routines; all
+1,011 attack/full-attack profile branches parse completely, including alternatives, ranged/touch
+attacks, and multi-weapon routines. The 120 true-dragon age records keep their separately typed
+`dragonAttacks`. Seven earlier examples (ghost, half-celestial, half-dragon, half-fiend, lich, and
+the two vampires) now carry explicit `templateFamilyId` links to their printed template rules; these
+are references, not automatic template application. Spell references across the bestiary resolve to
+catalog spells except the three already documented unresolved entries: the planetar's "circle of
+doom", the djinni's "create wine", and the efreeti's wish-granting power. The source prose coverage
+regression remains in place for special-ability paragraphs and shared family/section text; no
+rulings were inferred from these checks.
+
+**Special attacks/qualities and DM template access (2026-12-12).** The 1,558 parsed special-ability
+paragraphs now say whether their mechanics have a supported typed projection or remain source-prose
+only. 289 currently have partial typed projections (spell-like abilities, spells known, breath
+weapons, or fast healing); 1,269 remain prose-only. Special-attack coverage classifies 661 printed
+names: 156 have a typed numeric suffix or matching typed ability paragraph, and 505 remain
+prose-only; 51 exact damage/use values have structured records while their combat rules stay in
+source text. Special-quality coverage classifies 1,578 names: 464 have typed-defense/ability fields
+and 1,114 remain prose-only. Typed projections retain source text and disclaim completeness; the
+supported quality fields include damage reduction, spell resistance, energy resistance, immunities,
+and vulnerabilities. No new unverified ability mechanics were inferred. `companions.dmTemplatesById`
+now makes the eleven sourced Monster Manual template rules available to DM-facing consumers:
+Celestial Creature, Fiendish Creature, Ghost, Half-Celestial, Half-Dragon, Half-Fiend, Lich,
+Lycanthrope, Skeleton, Vampire, and Zombie. Each links to the canonical family text, records printed
+acquisition modes where supplied, and keeps eligibility checks with the source rules. The first two
+identify their existing summon-template support; the other nine are manual DM application only. This
+is not a generic template applier, and no sample link implies application.
+
 **Corrections applied, for the DM's canon review:**
 
 - MONSTER MANUAL A: periods restored on four lines; the elder arrowhawk's Use Rope note reads "(+7

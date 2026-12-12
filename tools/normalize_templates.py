@@ -1,4 +1,4 @@
-"""Normalize standalone template stat lines into core-v2 race field shapes."""
+"""Normalize creature template records embedded in dnd-core.json."""
 if __package__:
     from .template_environment import attach_environment
 else:
@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PATH = ROOT / 'dnd35_templates.json'
+PATH = ROOT / 'dnd-core.json'
 ABILITIES = dict(zip(('Str', 'Dex', 'Con', 'Int', 'Wis', 'Cha'),
                      ('Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma')))
 
@@ -55,7 +55,10 @@ CONTEXTUAL_MODES = {
 
 
 def normalize_forms(catalogue):
-    by_id = {entry['id']: entry for entry in catalogue['templates']}
+    entries = catalogue.get('templatesById')
+    if entries is None:
+        entries = {entry['id']: entry for entry in catalogue['templates']}
+    by_id = entries
     for entry in by_id.values():
         for field in ('formProfiles', 'formGroupPatch', 'contextualModes'):
             entry.pop(field, None)
@@ -85,7 +88,10 @@ def normalize(catalogue):
         'formSelection': 'one-active-form-per-group',
         'selectionStorage': 'character-state',
     }
-    for entry in catalogue['templates']:
+    entries = catalogue.get('templatesById')
+    if entries is None:
+        entries = {entry['id']: entry for entry in catalogue['templates']}
+    for entry in entries.values():
         if entry.get('formOf'):
             entry['overrideLayer'] = 'activeForm'
             entry['formGroupId'] = entry['formOf']
@@ -133,14 +139,23 @@ def normalize(catalogue):
     return normalize_forms(catalogue)
 
 
+def normalize_core(core):
+    """Normalize the embedded template catalogue without changing its core path."""
+    companions = core.get('companions') or {}
+    if 'templateCatalogue' not in companions:
+        raise ValueError('dnd-core.json has no companions.templateCatalogue')
+    companions['templateCatalogue'] = normalize(companions['templateCatalogue'])
+    return core
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Verify derived data is current without writing')
     args = parser.parse_args()
-    original = PATH.read_text()
-    updated = json.dumps(normalize(json.loads(original)), ensure_ascii=False, indent=2) + '\n'
+    original = PATH.read_text(encoding='utf-8')
+    updated = json.dumps(normalize_core(json.loads(original)), ensure_ascii=False, indent=2) + '\n'
     if args.check:
         if original != updated:
-            raise SystemExit('Template catalogue normalization is stale; run tools/normalize_templates.py')
+            raise SystemExit('Embedded template normalization is stale; run tools/normalize_templates.py')
     else:
-        PATH.write_text(updated)
+        PATH.write_bytes(updated.replace('\n', '\r\n').encode('utf-8'))

@@ -103,7 +103,9 @@ class SummonTemplateTest(unittest.TestCase):
 
     def test_catalog_sources_the_standalone_file(self):
         for template_id, record in self.templates.items():
-            self.assertEqual(record['source']['file'], 'dnd35_templates.json', template_id)
+            self.assertEqual(record['source']['file'], 'dnd-core.json', template_id)
+            self.assertEqual(record['source']['corePath'],
+                             f'/companions/templateCatalogue/templatesById/{template_id}')
             self.assertEqual((record['alwaysAlignment'], record['darkvisionFeet'],
                               record['intelligenceMinimum'], record['levelAdjustment']),
                              ('good' if template_id == 'celestial-creature' else 'evil',

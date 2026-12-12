@@ -41,7 +41,8 @@ def _index_records(entries, value, path, namespace):
             entry['sourcePath'] = f'{path}/{key}'
             break
     for key, child in value.items():
-        if key not in {'source', 'sources', 'table', 'tables', 'text', 'raw', 'references', 'sourceById'} and (
+        if key not in {'source', 'sources', 'table', 'tables', 'text', 'raw', 'references',
+                       'sourceById', 'attackProfiles'} and (
                 isinstance(child, dict) or isinstance(child, list) and any(
                     isinstance(row, dict) and row.get('id') for row in child)):
             escaped = _escape(key)
@@ -77,6 +78,8 @@ def build_tooltips(core):
                                      'skillAdvancement', 'bonusHdAdvancement.featPrerequisitesNeedingReview', 'needsReview')),
         'creature-roles': ('Creature roles and default tricks', '/companions/creaturesById',
                            ('roleFlags', 'defaultTrickIds', 'paladinMountRequiresApproval')),
+        'bestiary-attacks': ('Creature attack options', '/companions/monstersById',
+                             ('attackProfiles.attack', 'attackProfiles.fullAttack', 'dragonAttacks')),
         'item-custody': ('Inventory and dropped gear', '/inventory/custodyRules',
                          ('carrierAvailable', 'carriedInstanceIds', 'droppedInstanceIds', 'storedInstanceIds',
                           'carriedWeightLb', 'unknownWeightInstanceIds', 'magicItemsByInstanceId')),

@@ -1,17 +1,17 @@
 # Creature template design
 
-The [standalone catalogue](dnd35_templates.json) is normalized separately and is not automatically
-applied to character sheets. The core can cite individual template rules (such as Vampire sunlight)
-without loading the catalogue as a character template engine. Lycanthropy and undead remain
-priorities for general template integration. The [integration guide](integration-guide.md) describes
-the existing sheet interfaces, including typed attack rosters for caller-supplied forms.
+The normalized template catalogue is embedded in `dnd-core.json` at `companions.templateCatalogue`;
+individual records are indexed under `templatesById`. Catalog availability is not automatic
+application to a character sheet. The [integration guide](integration-guide.md) describes the
+existing sheet interfaces, including typed attack rosters for caller-supplied forms.
 
-## Standalone catalogue
+## Embedded catalogue
 
-`dnd35_templates.json` now includes normalized `acquisitionModes` (`null` means unspecified),
-`formOf` links for lycanthrope form records, and `requiresTemplateId` links for the Ghost, Skeleton,
-Vampire and Zombie variant families. A parent link is not the full eligibility rule; read the
-original entry for additional restrictions.
+`companions.templateCatalogue` retains the catalogue sections, lycanthrope examples, override model,
+and 183 records in `templatesById`. Entries include normalized `acquisitionModes` (`null` means
+unspecified), `formOf` links for lycanthrope form records, and `requiresTemplateId` links for the
+Ghost, Skeleton, Vampire and Zombie variant families. A parent link is not the full eligibility
+rule; read the embedded record and its linked source rules for additional restrictions.
 
 `coreV2Reference.effectiveContributions` uses the field names and value shapes of
 `progression.races[].effective` in `dnd-core.json`: `abilityAdjustments`, `darkvisionFeet`,
@@ -24,7 +24,7 @@ Fixed and absent ability scores have no equivalent in the current race model. Th
 under `unsupportedAbilityChanges`, not disguised as adjustments or zeros. Conditional effects, HD
 tables and transformation costs remain reference-only. Run `python tools/normalize_templates.py`
 after editing source stat lines and `python tools/normalize_templates.py --check` to check for stale
-derived data.
+derived data in the embedded records.
 
 ## Template implementation checklist
 

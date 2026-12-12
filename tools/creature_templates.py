@@ -2,9 +2,8 @@
 
 Implements the recorded design (template-design.md): base creature →
 persistent template overrides → active form overrides → temporary effects.
-The normalized standalone catalogue (dnd35_templates.json) stays outside
-dnd-core.json; this engine reads it directly and derives — it never rewrites
-a build. Character state carries the acquisition events, choices, and the
+The normalized template catalogue lives in dnd-core.json; this engine reads
+its records and derives — it never rewrites a build. Character state carries the acquisition events, choices, and the
 active form per group; the original build is preserved by construction
 (overrides are composed at read time, not written onto the record), so a
 removal or cure returns everything and a rebuild never re-charges costs.
@@ -21,12 +20,12 @@ or zeros. Recheck rules (the skeleton's BAB = HD/2, its size-based claw table)
 and grant suppressions (loses all skills and feats) surface verbatim for the
 caller and the sheet: the engine does not recompute a build it cannot see.
 """
-import json
-import os
 from copy import deepcopy
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOGUE_FILE = os.path.join(ROOT, 'dnd35_templates.json')
+try:
+    from .core_cache import load_core
+except ImportError:  # bare-import fallback
+    from core_cache import load_core
 
 _SIZE_RANKS = {'fine': 0, 'diminutive': 1, 'tiny': 2, 'small': 3, 'medium': 4,
                'large': 5, 'huge': 6, 'gargantuan': 7, 'colossal': 8}
@@ -40,14 +39,13 @@ _ALIGNMENT_IDS = {'neutral evil': 'neutral-evil', 'lawful good': 'lawful-good',
 
 
 def catalogue():
-    with open(CATALOGUE_FILE, encoding='utf-8') as handle:
-        return json.load(handle)
+    return load_core()['companions']['templateCatalogue']
 
 
 def _entry(catalog, template_id):
-    entry = next((e for e in catalog['templates'] if e['id'] == template_id), None)
+    entry = catalog['templatesById'].get(template_id)
     if entry is None:
-        raise ValueError(f'Unknown template in the catalogue: {template_id}')
+        raise ValueError(f'Unknown template in the core catalogue: {template_id}')
     return entry
 
 
@@ -132,7 +130,8 @@ def acquire_template(core, state, actor_id, template_id, *, base_facts=None,
     catalog = catalogue()
     entry = _persistent(_entry(catalog, template_id), template_id)
     modes = entry.get('acquisitionModes')
-    if modes and acquisition_mode not in modes:
+    if modes and (acquisition_mode is None or
+                  acquisition_mode.casefold() not in {mode.casefold() for mode in modes}):
         raise ValueError(f'{template_id} records acquisition modes {modes}; '
                          f'confirm one (got {acquisition_mode!r})')
     actor = _actor_state(state, actor_id)

@@ -37,8 +37,8 @@ class StateChangesTest(unittest.TestCase):
         self.assertEqual(transition(CORE, 'vampire-sunlight', state, 'next-round-still-exposed')[0]['id'], 'destroyed')
 
     def test_catalogue_water_machine_uses_core_transition_helper(self):
-        catalogue = json.loads((Path(__file__).resolve().parents[1] / 'dnd35_templates.json').read_text())
-        vampire = next(t for t in catalogue['templates'] if t['id'] == 'vampire')
+        catalogue = CORE['companions']['templateCatalogue']
+        vampire = catalogue['templatesById']['vampire']
         core = {'effects': {'stateChangesById': vampire['environmentStatesById']}}
         key = 'running-water-immersion'
         self.assertEqual(transition(core, key, None, 'exposure-on')[0]['id'], 'clear')

@@ -3,9 +3,8 @@
 The recorded design (template-design.md): base creature → persistent template
 overrides → active form overrides → temporary effects, derived at read time
 and never written onto a build, so removal returns everything and a rebuild
-never re-charges. The standalone catalogue stays outside dnd-core.json; the
-engine reads it and fails closed on every gate it states. Canon:
-dnd35_templates.json (normalized), template-design.md.
+never re-charges. The embedded catalogue is read from dnd-core.json, and the engine fails closed
+on every gate it states. Canon: dnd-core.json (`companions.templateCatalogue`), template-design.md.
 """
 import unittest
 
@@ -60,17 +59,21 @@ class SkeletonTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'other than an undead'):
             acquire_template(CORE, self.state, 'lich', 'skeleton',
                              base_facts=dict(creatureType='undead', sizeId='medium',
-                                             corporeal=True, hasSkeletalSystem=True))
+                                             corporeal=True, hasSkeletalSystem=True),
+                             acquisition_mode='Acquired')
         with self.assertRaisesRegex(ValueError, 'corporeal'):
             acquire_template(CORE, self.state, 'ghost', 'skeleton',
                              base_facts=dict(creatureType='humanoid', sizeId='medium',
-                                             corporeal=False, hasSkeletalSystem=True))
+                                             corporeal=False, hasSkeletalSystem=True),
+                             acquisition_mode='Acquired')
         with self.assertRaisesRegex(ValueError, 'skeletal system'):
             acquire_template(CORE, self.state, 'ooze', 'zombie',
                              base_facts=dict(creatureType='ooze', sizeId='medium',
-                                             corporeal=True, hasSkeletalSystem=False))
+                                             corporeal=True, hasSkeletalSystem=False),
+                             acquisition_mode='Acquired')
         with self.assertRaisesRegex(ValueError, 'base creature\'s facts'):
-            acquire_template(CORE, self.state, 'bare', 'zombie')
+            acquire_template(CORE, self.state, 'bare', 'zombie',
+                             acquisition_mode='Acquired')
         with self.assertRaisesRegex(ValueError, 'not a persistent template'):
             acquire_template(CORE, self.state, 'shape', 'lycanthrope-humanoid-form',
                              base_facts=HUMANOID)
@@ -191,7 +194,7 @@ class CompositionTest(unittest.TestCase):
         acquire_template(CORE, state, 'hero', 'celestial-creature',
                          base_facts=dict(creatureType='humanoid', sizeId='medium',
                                          corporeal=True, alignment='neutral-good'),
-                         acquisition_mode='Acquired')
+                         acquisition_mode='Inherited')
         acquire_template(CORE, state, 'hero', 'skeleton', base_facts=HUMANOID,
                          acquisition_mode='Acquired')
         contributions = template_contributions(CORE, state, 'hero')
@@ -206,7 +209,7 @@ class CompositionTest(unittest.TestCase):
         acquire_template(CORE, state, 'hero', 'celestial-creature',
                          base_facts=dict(creatureType='humanoid', sizeId='medium',
                                          corporeal=True, alignment='neutral-good'),
-                         acquisition_mode='Acquired')
+                         acquisition_mode='Inherited')
         contributions = template_contributions(CORE, state, 'hero')
         self.assertNotIn('racialHitDice', contributions)
 
@@ -215,7 +218,7 @@ class CompositionTest(unittest.TestCase):
         acquire_template(CORE, state, 'hero', 'celestial-creature',
                          base_facts=dict(creatureType='humanoid', sizeId='medium',
                                          corporeal=True, alignment='neutral-good'),
-                         acquisition_mode='Acquired')
+                         acquisition_mode='Inherited')
         contributions = template_contributions(CORE, state, 'hero')
         self.assertEqual(contributions['energyResistance'], [])
 

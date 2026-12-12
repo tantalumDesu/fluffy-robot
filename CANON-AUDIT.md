@@ -344,7 +344,7 @@ The following are implementation suggestions, not additional decisions.
 
 | Priority                              | Finding                                                                                                                                                                                                         | Next step                                                                                                                                                                    |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Medium — transformations**          | Regular claw routines and the two extra claws on a confirmed pounce now share a weapon type. The standalone catalogue still does not apply templates or automate full form changes.                             | Integrate lycanthropy and undead separately; see [template design](template-design.md).                                                                                      |
+| **Medium — transformations**          | Regular claw routines and the two extra claws on a confirmed pounce now share a weapon type. The embedded template catalogue does not automate full template or form application.                               | Extend lycanthropy and undead separately; see [template design](template-design.md).                                                                                         |
 | **Medium — targeted effect coverage** | Many spells and feats lack entries in the checked effect catalogs. That does not mean every one needs automation: targeting, forced behavior, and other non-sheet effects may deliberately stay with the table. | Pick a frequently used spell or feat family and compare the source to its sheet and encounter behavior before adding effects. Do not prioritize by raw missing counts alone. |
 
 **Prior focus: the reference-only item tail, by grouped need.** Timing, activation and discovery are
@@ -1817,14 +1817,14 @@ text.
 **Summoning wiring.** The summon machinery is in place for the transcribed stat blocks to plug into:
 
 - `companions.summonTemplatesById` types the **celestial-creature** and **fiendish-creature**
-  templates from the normalized standalone catalogue (MM p31 / p107): the forced alignment axis and
-  the good/evil eligibility mirror, animals and vermin becoming magical beasts while other types
-  keep theirs, the extraplanar-on-the-Material-Plane trait, darkvision 60, the Intelligence minimum
-  of 3, the +2 level adjustment, the CR bands (+1 at 4–7 Hit Dice, +2 at 8+), the once-per-day smite
-  (+Hit Dice damage, maximum +20), spell resistance HD + 5 (maximum 25), the Hit-Dice-banded energy
-  resistance and damage reduction tables (celestial 5/5/10/10 against acid, cold, and electricity;
-  fiendish 5/10/15/20 against cold and fire; DR 5/magic from 4 Hit Dice and 10/magic from 12), and
-  the natural-weapons-count-as-magic rider.
+  templates from the normalized `companions.templateCatalogue` records in dnd-core.json (MM p31 /
+  p107): the forced alignment axis and the good/evil eligibility mirror, animals and vermin becoming
+  magical beasts while other types keep theirs, the extraplanar-on-the-Material-Plane trait,
+  darkvision 60, the Intelligence minimum of 3, the +2 level adjustment, the CR bands (+1 at 4–7 Hit
+  Dice, +2 at 8+), the once-per-day smite (+Hit Dice damage, maximum +20), spell resistance HD + 5
+  (maximum 25), the Hit-Dice-banded energy resistance and damage reduction tables (celestial
+  5/5/10/10 against acid, cold, and electricity; fiendish 5/10/15/20 against cold and fire; DR
+  5/magic from 4 Hit Dice and 10/magic from 12), and the natural-weapons-count-as-magic rider.
 - `tools.summon_templates.apply_summon_template` layers a template over a base creature block: it
   reads the creature type and Hit Dice from the block, refuses non-eligible types and unreadable
   blocks outright, selects the band, and returns an overlay that keeps the base creature untouched —
@@ -4058,8 +4058,8 @@ overrides → temporary effects, **derived at read time and never written onto a
 removal or cure returns everything by construction and rebuilding the sheet can never re-charge a
 cost (the acquisition event stores the caller-confirmed cost once; re-acquiring refuses until
 removal, and removal records its own consequence, which the catalogue notes is not always a simple
-undo). The normalized standalone catalogue stays outside dnd-core.json; the engine reads
-`dnd35_templates.json` directly and fails closed on every gate it states.
+undo). The normalized catalogue lives at `companions.templateCatalogue` in dnd-core.json; the engine
+reads its embedded records and fails closed on every gate it states.
 
 **Lycanthropy** (the recorded priority): `lycanthrope-common` acquires on a Humanoid or Giant base
 creature with an Animal base animal within one size category (the gate reads the shared size table's

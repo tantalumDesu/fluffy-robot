@@ -32,6 +32,20 @@ class TooltipTest(unittest.TestCase):
             self.assertEqual(result.get('source'), record.get('source'))
         self.assertIn('progression.classes/barbarian/abilities/fast-movement', entries)
 
+    def test_bestiary_attack_tooltip_reads_the_creature_sheet_projection(self):
+        from tools.monster_manual import monster_sheet
+
+        sheet = monster_sheet(self.core, 'lantern-archon')
+        result = tooltip(self.core, 'bestiary-attacks', sheet)
+        self.assertEqual(result['title'], 'Creature attack options')
+        self.assertEqual([row['value'] for row in result['rows']],
+                         [sheet['attackProfiles']['attack'],
+                          sheet['attackProfiles']['fullAttack']])
+        self.assertEqual(result['rows'][0]['value'][0]['attacks'][0]['mode'], 'ranged')
+        dragon_sheet = monster_sheet(self.core, 'red-dragon-wyrm')
+        dragon_result = tooltip(self.core, 'bestiary-attacks', dragon_sheet)
+        self.assertEqual(dragon_result['rows'][-1]['value'], dragon_sheet['dragonAttacks'])
+
     def test_encounter_tooltip_reads_the_actual_clock_projection(self):
         core = self.core
         state, _ = start_next_turn(new_encounter(['actor']))
