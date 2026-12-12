@@ -315,12 +315,23 @@ so they stay separate.
   keep their printed names.
 - _Mindless bonus feats:_ confirmed (Int — creatures' feats are bonus feats).
 - _Mephits — "should have different breath weapons, spell-like abilities and more":_
+
   - Each variety's own breath weapon, spell-like abilities and fast-healing condition now type on
     its record (`breathWeapon`, `spellLikeAbilities`, `fastHealing`).
-  - The MEPHIT family's shared COMBAT prose rides every variety as its section: the once-every-1d4-
-    rounds cadence, Summon Mephit, fast healing 2, and the spell-like DC formula.
+  - The MEPHIT family's shared COMBAT prose rides every variety (`familyCombatText`): the
+    once-every-1d4-rounds cadence, Summon Mephit, fast healing 2, and the spell-like DC formula.
   - All ten typed signatures are distinct, pinned by test.
   - The IMPROVED FAMILIARS magma mephit's "onstitution-based" typo is fixed.
+
+- _"Copy them over, and make sure Dragon breath weapons are typed fully too":_
+  - All 22 families with shared rules now ride their named varieties (142 records). The owner's
+    eight are joined by angel, demon, devil, eladrin, elemental, genie, guardinal, inevitable,
+    lycanthrope, nightshade, sphinx, sprite and yuan-ti. Trait blocks type as `familyTraits`.
+  - The hag covey's rules stay on the HAG COVEY family. The night hag is its own entry, not a member
+    of the hag family.
+  - Every true dragon age types its breath weapons in full (`breathWeapons`): areas from the size
+    table, damage and DC from its age row, the gases' saves and age-scaled effects, and the shared
+    cadence. The dragon turtle's steam cloud and the chimera's head-colour table type too.
 
 **Awaiting owner rulings:**
 

@@ -2635,6 +2635,24 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
+## Family rules on their varieties, and dragon breath typed in full (2026-12-13)
+
+At the owner's direction ("copy them over, and make sure Dragon breath weapons are typed fully"):
+
+- **Family rules.** The shared rules of 22 families ride each of their named varieties, 142 records
+  in all. Membership is an explicit table read off the canon headings; the demon and devil families
+  follow the owner's subtype lists.
+  - The fields are `familyId`, `familyCombatText`, `familySpecialAbilities` and `familyTraits` (the
+    "X Traits:" items, typed). The sheet merges family abilities with the creature's own.
+  - The mephits' shared prose moved from `sectionCombatText` to the family fields. The elder black
+    pudding keeps its own section beside its family's.
+- **Dragon breath.** Each of the 120 true-dragon age records carries `breathWeapons`. Areas come
+  from the DRAGON, TRUE size table; damage and DC come from the age row; the metallic dragons' gases
+  get their Will/Fortitude saves, effects, and age-scaled durations or Strength damage. The record
+  also carries the shared standard-action, once-every-1d4-rounds cadence, and the gold dragon's
+  underwater steam. `breathWeapon` is now the full damaging entry (its `damageText`/`dc` unchanged).
+  The dragon turtle's steam cloud and the chimera's five head colours type as well.
+
 ## Fiend subtypes per the MM, and the mephits typed apart (2026-12-13)
 
 The owner's follow-up rulings on PR 78:

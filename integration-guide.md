@@ -1955,9 +1955,27 @@ total or future import is correct.
     `substanceText`, `damageText`, `energyType`, `saveType`, `dc`, `saveEffect`, `frequencyText` and
     `failedSaveRider` (`{acPenalty, attackPenalty, durationRounds, text}` or `None`). A cadence
     taken from the family section is flagged `frequencyFromSection`. A `Fast Healing` ability
-    carries `fastHealing` (`{amount, conditionText}`).
-  - The ten mephits carry the MEPHIT family's shared combat prose as `sectionCombatText` /
-    `sectionSpecialAbilities` (Summon Mephit, the breath cadence, fast healing 2).
+    carries `fastHealing` (`{amount, conditionText}`). The dragon turtle's steam cloud types with
+    `shape: 'cloud'`, `widthFt` and `heightFt`. The chimera's breath carries `options`, one per head
+    colour (`{rollText, headColor, shape, sizeFt, substanceText, energyType}`).
+  - Each true dragon age carries `breathWeapons`, one entry per type its variety names, and
+    `breathWeapon` (the damaging one). Each entry types:
+    - `shape`, `sizeFt`, `widthFt` and `heightFt`, from the size table (a line is 5 by 5 feet; a
+      cone is as wide and high as it is long);
+    - `substanceText`, `energyType`, and the age row's `damageText` and `dc`;
+    - `saveType` and `saveEffect` (Reflex half for damage; the variety's Will or Fortitude negates
+      for a gas), plus `effectText`, `descriptorText`, and the age-scaled `durationText` ("1d6+6
+      rounds") or `abilityDamage` (`{ability, amount}`);
+    - `underwaterSubstanceText` (the gold dragon's steam), `frequencyText`, `actionText`,
+      `saveDcBasisText`, and `sharesCooldown` when a dragon has two types.
+  - A family's shared rules ride each of its named varieties (142 records in 22 families: angel,
+    archon, demon, devil, eladrin, elemental, genie, giant, golem, guardinal, hag, inevitable,
+    lycanthrope, mephit, naga, nightshade, ooze, slaad, sphinx, sprite, swarm, yuan-ti):
+    - `familyId`, `familyHeading` and `familyCombatText` (the COMBAT prose, or the description from
+      its "X Traits:" block on);
+    - `familyTraits` (`{headingText, items: [{name, kind, text}]}`) when the family lists traits;
+    - `familySpecialAbilities`, typed like `specialAbilities`, which the sheet merges into
+      `abilities`.
   - Text follows the canon house style: straight quotes, the letter x, and the en dash as the minus
     sign. A caller parsing a signed figure out of any text field must accept "–" (U+2013) as well as
     "-"; the typed numeric fields are plain integers.
