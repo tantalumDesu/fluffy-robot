@@ -55,7 +55,9 @@ def attach_environment(entry):
         if not all(0 <= i < len(entry['other_effects']) for i in indices):
             raise ValueError(f'Invalid environment source: {key}/{name}')
         machine = dict(initial='clear', referenceOnly=True,
-                       source=dict(file='dnd35_templates.json', templateId=key, effectIndexes=list(indices)),
+                       source=dict(file='dnd-core.json', templateId=key,
+                                    corePath=f'/companions/templateCatalogue/templatesById/{key}/other_effects',
+                                    effectIndexes=list(indices)),
                        transitions=[transition('exposure-on', 'clear', 'exposed'),
                                     transition('exposure-off', 'exposed', 'clear')],
                        statesById={'exposed': {'sourceEffectsActive': True}})

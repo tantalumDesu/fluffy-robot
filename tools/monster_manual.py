@@ -100,6 +100,71 @@ _LYCANTHROPE_FORMS = {'werebear': ('human', 'bear', 'hybrid'), 'wereboar': ('hum
                       'wererat': ('human', 'dire-rat', 'hybrid'),
                       'weretiger': ('human', 'tiger', 'hybrid'), 'werewolf': ('human', 'wolf', 'hybrid'),
                       'werewolf-lord': ('human', 'dire-wolf', 'hybrid')}
+
+# Explicit sample-to-template links from the volume headings and descriptions.
+# These are references to the template text, not automatic template application.
+_TEMPLATE_RULE_IDS = {
+    'creating-a-celestial-creature': 'celestial-creature',
+    'creating-a-fiendish-creature': 'fiendish-creature',
+    'creating-a-ghost': 'ghost',
+    'creating-a-half-celestial': 'half-celestial',
+    'creating-a-half-dragon': 'half-dragon',
+    'creating-a-half-fiend': 'half-fiend',
+    'creating-a-lich': 'lich',
+    'creating-a-lycanthrope': 'lycanthrope-common',
+    'creating-a-skeleton': 'skeleton',
+    'creating-a-vampire': 'vampire',
+    'creating-a-zombie': 'zombie',
+}
+def dm_template_catalog(families, template_entries):
+    """Expose sourced Monster Manual templates without claiming a generic applier.
+
+    The canonical creation text stays on its Monster Manual family record;
+    this catalog supplies stable links and distinguishes the two existing
+    summon-template paths from templates intended for manual DM application.
+    """
+    entries = {entry['id']: entry for entry in template_entries}
+    result = {}
+    for family_id, template_id in _TEMPLATE_RULE_IDS.items():
+        family = families.get(family_id)
+        entry = entries.get(template_id)
+        if family is None or entry is None:
+            continue
+        if not family.get('descriptionText'):
+            raise ValueError(f'{family_id} has no source creation rules')
+        if entry.get('overrideLayer') != 'persistentTemplate':
+            continue
+        summon_supported = template_id in ('celestial-creature', 'fiendish-creature')
+        result[template_id] = dict(
+            id=template_id, name=entry['name'], familyId=family_id,
+            ruleSourcePath=f'/companions/monsterFamiliesById/{family_id}/descriptionText',
+            ruleSourceField='descriptionText',
+            eligibilityText=entry.get('applies_to'),
+            acquisitionModes=entry.get('acquisitionModes'),
+            applicationSupport='summon' if summon_supported else 'manual-dm',
+            genericApplicationImplemented=False,
+            eligibilityMustBeCheckedFromRules=True,
+            referenceOnly=False)
+    return result
+
+
+_TEMPLATE_SAMPLES = {
+    'creating-a-ghost': ('sample-ghost',),
+    'creating-a-half-celestial': ('sample-half-celestial',),
+    'creating-a-half-dragon': ('sample-half-dragon',),
+    'creating-a-half-fiend': ('sample-half-fiend',),
+    'creating-a-lich': ('sample-lich',),
+    'creating-a-skeleton': (
+        'human-warrior-skeleton', 'wolf-skeleton', 'owlbear-skeleton', 'troll-skeleton',
+        'chimera-skeleton', 'ettin-skeleton', 'advanced-megaraptor-skeleton',
+        'cloud-giant-skeleton', 'young-adult-red-dragon-skeleton'),
+    'creating-a-vampire': (
+        'vampire-human-5th-level-fighter',
+        'elite-vampire-half-elf-9th-level-monk-4th-level-shadowdancer'),
+    'creating-a-zombie': (
+        'kobold-zombie', 'human-commoner-zombie', 'troglodyte-zombie', 'bugbear-zombie',
+        'ogre-zombie', 'minotaur-zombie', 'wyvern-zombie', 'gray-render-zombie'),
+}
 _FAMILY_MEMBERS = {
     'angel': ('angel-astral-deva', 'angel-planetar', 'angel-solar'),
     'archon': ('lantern-archon', 'hound-archon', 'trumpet-archon'),
@@ -1336,21 +1401,28 @@ def _typed(record, values, anomalies, classification=None):
         if adjustment not in _DASH_NONE:
             anomalies.append('levelAdjustment')
         record['levelAdjustment'] = None
-    # The functional companion-record fields (the elementals/undead records'
-    # contract): typed attack rows, the or/and flags that explain why a
-    # single-weapon row is absent, the ability-name lists, and the typed
-    # defenses read out of the Special Qualities line.
+    # Keep the compact single-weapon projection for existing consumers and
+    # add lossless attack profiles for alternatives, routines, ranged attacks,
+    # and touch attacks. The source strings remain authoritative.
     attack_text, full_attack_text = values['Attack'], values['Full Attack']
+    special_attacks = statblock_fields.names_list(values['Special Attacks'])
+    special_qualities = statblock_fields.names_list(values['Special Qualities'])
+    defenses = statblock_fields.defenses(values['Special Qualities'])
     record.update(
         meleeAttack=statblock_fields.attacks(attack_text),
         fullAttack=statblock_fields.attacks(full_attack_text),
         attackAlternatives=' or ' in attack_text,
         fullAttackMultiweapon=(' and ' in full_attack_text
                                or re.search(r'; (?!or )', full_attack_text) is not None),
-        specialAttackNames=statblock_fields.names_list(values['Special Attacks']),
-        specialQualityNames=statblock_fields.names_list(values['Special Qualities']),
-        skills=_skills(values['Skills']), feats=_feats(values['Feats']),
-        **statblock_fields.defenses(values['Special Qualities']))
+        specialAttackNames=special_attacks,
+        specialQualityNames=special_qualities,
+        specialAttackMechanics=statblock_fields.special_attack_mechanics(special_attacks),
+        specialQualityCoverage=statblock_fields.special_quality_coverage(special_qualities, defenses),
+        skills=_skills(values['Skills']), feats=_feats(values['Feats']), **defenses)
+    if not re.fullmatch(r'[+\-–−]?\d+', attack_text.strip()):
+        record['attackProfiles'] = dict(
+            attack=statblock_fields.attack_profiles(attack_text),
+            fullAttack=statblock_fields.attack_profiles(full_attack_text))
     if classification is not None:
         record['classification'] = classification
     if anomalies:
@@ -2163,6 +2235,22 @@ def catalog(lines, file_name):
         record['sectionHeading'] = family['name']
         if not family.get('combatText'):
             described_sections.add(extended[0])
+    # A template's example may precede the template entry in its volume (the
+    # ghost, lich, half-creature and vampire examples). Keep the explicit
+    # source relationship even when the samples were parsed earlier.
+    for family_id, sample_ids in _TEMPLATE_SAMPLES.items():
+        family = families.get(family_id)
+        if family is None or family['source']['file'] != file_name:
+            continue
+        missing = [sample_id for sample_id in sample_ids if sample_id not in creatures]
+        if missing:
+            raise ValueError(f'{family_id} samples not in {file_name}: {missing}')
+        for sample_id in sample_ids:
+            existing = creatures[sample_id].get('templateFamilyId')
+            if existing not in (None, family_id):
+                raise ValueError(f'{sample_id} links to conflicting templates: {existing}, {family_id}')
+            creatures[sample_id]['templateFamilyId'] = family_id
+            creatures[sample_id]['templateFamilyReferenceOnly'] = True
     # The DWARF and ELF tables' COMBAT header (the racial traits) prints
     # after their SOCIETY section and lands on it; the table's columns that
     # print no combat prose of their own share it, the family kept.
@@ -2267,6 +2355,52 @@ def catalog(lines, file_name):
                     frequencyText=frequency.group(1) if frequency else None,
                     failedSaveRider=None, saveDcBasisText=basis.group(0) if basis else None,
                     options=options)
+        for scope_key in ('specialAbilities', 'sectionSpecialAbilities', 'familySpecialAbilities'):
+            for ability in record.get(scope_key) or ():
+                typed_fields = [field for field in ('spellLikeAbilities', 'spellsKnown',
+                                                      'breathWeapon', 'fastHealing')
+                                if field in ability]
+                ability['mechanicsCoverage'] = dict(
+                    status='typed-with-source-prose' if typed_fields else 'source-prose-only',
+                    typedFields=typed_fields,
+                    sourceTextField='text',
+                    completeMechanicsClaim=False)
+        ability_rows = [ability for key in ('specialAbilities', 'sectionSpecialAbilities',
+                                              'familySpecialAbilities')
+                        for ability in record.get(key) or ()]
+
+        def ability_key(name):
+            return re.sub(r'[^a-z0-9]', '', name.lower())
+
+        typed_by_name = {ability_key(ability['name']): ability['mechanicsCoverage']['typedFields']
+                         for ability in ability_rows}
+        by_attack_name = {entry['sourceName']: entry
+                          for entry in record.get('specialAttackMechanics') or ()}
+        record['specialAttackCoverage'] = []
+        for source_name in record.get('specialAttackNames') or ():
+            typed_fields = []
+            typed = by_attack_name.get(source_name)
+            if typed:
+                typed_fields = [field for field in typed
+                                if field not in ('sourceName', 'name', 'mechanicsKind')]
+            else:
+                typed_fields = typed_by_name.get(ability_key(source_name), [])
+            record['specialAttackCoverage'].append(dict(
+                sourceName=source_name,
+                status='typed-with-source-prose' if typed_fields else 'source-prose-only',
+                typedFields=typed_fields,
+                completeMechanicsClaim=False))
+        for coverage in record.get('specialQualityCoverage') or ():
+            key = ability_key(coverage['sourceName'])
+            related = [fields for name, fields in typed_by_name.items()
+                       if name and (name == key or key.startswith(name))]
+            for fields in related:
+                for field in fields:
+                    if field not in coverage['typedFields']:
+                        coverage['typedFields'].append(field)
+            if coverage['typedFields']:
+                coverage['status'] = 'typed-with-source-prose'
+            coverage['completeMechanicsClaim'] = False
         # The jarl's line sits in its section's description; the harpy
         # archer's after its section's Combat header, and the half-X samples'
         # at the foot of their own combat prose.
@@ -2333,12 +2467,16 @@ def monster_sheet(core, monster_id):
         abilityScores=scores,
         abilityMods={ability: ability_mod(scores[ability]) for ability in scores},
         meleeAttack=record['meleeAttack'], fullAttack=record['fullAttack'],
+        attackProfiles=record.get('attackProfiles'),
         attackAlternatives=record['attackAlternatives'],
         fullAttackMultiweapon=record['fullAttackMultiweapon'],
         attackText=record['attackText'], fullAttackText=record['fullAttackText'],
         skills=record['skills'], feats=record['feats'],
         specialAttackNames=record['specialAttackNames'],
         specialQualityNames=record['specialQualityNames'],
+        specialAttackMechanics=record.get('specialAttackMechanics', []),
+        specialAttackCoverage=record.get('specialAttackCoverage', []),
+        specialQualityCoverage=record.get('specialQualityCoverage', []),
         defenses=dict(spellResistance=record['spellResistance'],
                       damageReduction=record['damageReduction'],
                       energyResistance=record['energyResistance'],
@@ -2355,7 +2493,8 @@ def monster_sheet(core, monster_id):
     # The true dragons' age, cumulative age abilities, and size-table
     # weapons; every record's companion/summon/race roles.
     for key in ('ageCategory', 'specialAbilitiesCumulativeText', 'dragonAttacks', 'roles',
-                'characterSectionText', 'familyId', 'familyHeading', 'familyTraits',
+                'characterSectionText', 'familyId', 'templateFamilyId',
+                'templateFamilyReferenceOnly', 'familyHeading', 'familyTraits',
                 'familyCombatText', 'breathWeapon', 'breathWeapons',
                 'crossReferences'):
         if record.get(key) is not None:

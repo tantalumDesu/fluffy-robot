@@ -159,6 +159,112 @@ def saves(text):
             for key, value in zip(('fort', 'ref', 'will'), match.groups())}
 
 
+def _top_level_splits(text, separators):
+    """Split on literal separators outside parenthetical notes."""
+    parts, start, depth, index = [], 0, 0, 0
+    while index < len(text):
+        char = text[index]
+        if char == '(':
+            depth += 1
+        elif char == ')':
+            depth = max(0, depth - 1)
+        if depth == 0:
+            separator = next((item for item in separators if text.startswith(item, index)), None)
+            if separator:
+                parts.append(text[start:index].strip())
+                start = index + len(separator)
+                index = start
+                continue
+        index += 1
+    parts.append(text[start:].strip())
+    return [part for part in parts if part]
+
+
+def attack_profiles(text):
+    """Type every readable weapon/attack in an Attack or Full Attack line.
+
+    Unlike :func:`attacks`, this retains alternative routines, multi-weapon
+    routines, ranged attacks, and touch attacks as separate profiles. Each
+    profile retains its exact source fragment; anything the conservative
+    reader cannot classify is listed in ``unparsedText`` rather than being
+    silently dropped. Attack bonuses and damage remain source-faithful text
+    plus normalized integer bonuses; this is a catalogue, not an attack
+    resolver.
+    """
+    text = text.strip()
+    if text in ('', '—', '–', '-'):
+        return []
+
+    alternatives, start, depth, index = [], 0, 0, 0
+    while index < len(text):
+        if text[index] == '(':
+            depth += 1
+        elif text[index] == ')':
+            depth = max(0, depth - 1)
+        if depth == 0 and text.startswith(' or ', index):
+            # The sample ghost gives an alternate attack bonus against
+            # ethereal foes, not a separate weapon routine.
+            suffix = text[index + 4:].lstrip()
+            if not re.match(r'[+\-–−]\d+ against\b', suffix, re.I):
+                alternatives.append(text[start:index].strip())
+                start = index + 4
+                index = start
+                continue
+        index += 1
+    alternatives.append(text[start:].strip())
+    profiles = []
+    pattern = re.compile(
+        r'^(?P<name>.+?)\s+(?P<bonuses>[+\-–−]\d+(?:/[+\-–−]\d+)*)'
+        r'\s+(?P<mode>melee|ranged)(?:/(?P<extraBonus>[+\-–−]\d+)\s+'
+        r'(?P<extraMode>melee|ranged))?(?:\s+(?P<touch>touch))?'
+        r'(?:\s+\((?P<damage>.*)\))?$', re.I)
+    conditional = re.compile(
+        r'^(?P<base>.+?) or (?P<bonus>[+\-–−]\d+) against '
+        r'(?P<condition>.+?) \((?P<damage>.*)\)$', re.I)
+    for alternative in alternatives:
+        components = _top_level_splits(alternative, (' and ', ', and ', '; '))
+        attacks, unparsed = [], []
+        for component in components:
+            component = component.strip().rstrip(';,').strip()
+            conditional_match = conditional.fullmatch(component)
+            conditional_note = None
+            if conditional_match:
+                conditional_note = dict(
+                    attackBonus=int(conditional_match.group('bonus').replace('–', '-').replace('−', '-')),
+                    conditionText=conditional_match.group('condition').strip(),
+                    damageText=conditional_match.group('damage').strip())
+                component = conditional_match.group('base').strip()
+            swarm = re.fullmatch(r'Swarm \((.+)\)', component, re.I)
+            if swarm:
+                attacks.append(dict(name='Swarm', count=1, attackBonuses=[], mode='swarm',
+                                    touch=False, damageText=swarm.group(1).strip()))
+                continue
+            match = pattern.fullmatch(component)
+            if match is None:
+                unparsed.append(component)
+                continue
+            name = match.group('name').strip()
+            count_match = re.match(r'^(\d+)\s+(.+)$', name)
+            count = int(count_match.group(1)) if count_match else 1
+            if count_match:
+                name = count_match.group(2).strip()
+            bonuses = [int(value.replace('–', '-').replace('−', '-'))
+                       for value in match.group('bonuses').split('/')]
+            extra_bonus = match.group('extraBonus')
+            if extra_bonus:
+                bonuses.append(int(extra_bonus.replace('–', '-').replace('−', '-')))
+            attack = dict(name=name, count=count, attackBonuses=bonuses,
+                          mode=match.group('mode').lower(),
+                          touch=bool(match.group('touch')) or 'touch' in name.casefold(),
+                          damageText=(match.group('damage') or '').strip() or None)
+            if conditional_note:
+                attack['conditionalAttack'] = conditional_note
+            attacks.append(attack)
+        profiles.append(dict(text=alternative, attacks=attacks, unparsedText=unparsed,
+                             complete=not unparsed))
+    return profiles
+
+
 def attacks(text):
     """Parse one single-weapon melee attack line: '2 slams +23 melee (2d8+5)'
     or 'Slam +5 melee (1d4)'.
@@ -246,6 +352,64 @@ IMMUNITY_TAGS = ENERGY_TAGS + ('poison', 'petrification', 'critical hits',
                                # The lich's 'immunity to cold, electricity,
                                # polymorph, and mind-affecting effects'.
                                'polymorph')
+
+
+_SPECIAL_ATTACK_DAMAGE = re.compile(
+    r'^(Rend|Rake|Constrict|Impale|Trample|Powerful charge)\s+'
+    r'(\d+d\d+(?:[+-]\d+)?(?:\s+(?:plus|or)\s+.+)?)$', re.I)
+_SPECIAL_ATTACK_BONUS_DAMAGE = re.compile(r'^(Sneak attack)\s+(\+\d+d\d+)$', re.I)
+_SPECIAL_ATTACK_DAILY_USES = re.compile(r'^(Turn undead|Rebuke undead|Rage)\s+(\d+)/day$', re.I)
+
+
+def special_attack_mechanics(names):
+    """Type only explicit numeric suffixes in a small, reviewed name set.
+
+    Values remain exact source strings; this does not implement the abilities' bonus-hit or
+    target rules. Every unrecognized special-attack name remains available in its original list.
+    """
+    result = []
+    for source_name in names:
+        match = _SPECIAL_ATTACK_DAMAGE.fullmatch(source_name)
+        if match:
+            result.append(dict(sourceName=source_name, name=match.group(1),
+                               mechanicsKind='damage-text', damageText=match.group(2)))
+            continue
+        match = _SPECIAL_ATTACK_BONUS_DAMAGE.fullmatch(source_name)
+        if match:
+            result.append(dict(sourceName=source_name, name=match.group(1),
+                               mechanicsKind='bonus-damage-text',
+                               bonusDamageText=match.group(2)))
+            continue
+        match = _SPECIAL_ATTACK_DAILY_USES.fullmatch(source_name)
+        if match:
+            result.append(dict(sourceName=source_name, name=match.group(1),
+                               mechanicsKind='daily-uses', usesPerDay=int(match.group(2))))
+    return result
+
+
+def special_quality_coverage(names, defenses):
+    """Mark each printed quality name as a typed defense or source-prose-only."""
+    result = []
+    for source_name in names:
+        lower = source_name.lower()
+        fields = []
+        if re.match(r'^(?:damage reduction|dr)\b', lower) and defenses['damageReduction']:
+            fields.append('damageReduction')
+        if re.match(r'^(?:spell resistance|sr)\b', lower) and defenses['spellResistance'] is not None:
+            fields.append('spellResistance')
+        if (re.match(r'^(?:immunity to|immune to|.+ immunit(?:y|ies)\b)', lower)
+                and defenses['immunities']):
+            fields.append('immunities')
+        if (re.match(r'^(?:energy )?resistance\b|^resistance to\b', lower)
+                and defenses['energyResistance']):
+            fields.append('energyResistance')
+        if (re.match(r'^(?:vulnerability to|.+ vulnerabilit(?:y|ies)\b)', lower)
+                and defenses['vulnerabilities']):
+            fields.append('vulnerabilities')
+        result.append(dict(sourceName=source_name,
+                           status='typed-defense' if fields else 'source-prose-only',
+                           typedFields=fields))
+    return result
 
 
 def defenses(special_qualities_text):

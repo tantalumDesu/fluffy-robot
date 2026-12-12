@@ -58,6 +58,26 @@ class BestiaryCatalogTest(unittest.TestCase):
                          'assassin-vine', 'athach', 'azer'):
             self.assertIn(expected, self.monsters)
 
+    def test_dm_template_catalog_links_source_rules_and_application_mode(self):
+        templates = CORE['companions']['dmTemplatesById']
+        self.assertEqual(set(templates), {
+            'celestial-creature', 'fiendish-creature', 'ghost', 'half-celestial',
+            'half-dragon', 'half-fiend', 'lich', 'lycanthrope-common',
+            'skeleton', 'vampire', 'zombie'})
+        for template_id, entry in templates.items():
+            self.assertIn(entry['familyId'], self.families)
+            self.assertTrue(self.families[entry['familyId']]['descriptionText'])
+            self.assertEqual(entry['ruleSourceField'], 'descriptionText')
+            self.assertFalse(entry['genericApplicationImplemented'])
+            self.assertIn(entry['familyId'], entry['ruleSourcePath'])
+            self.assertFalse(entry['referenceOnly'])
+            self.assertTrue(entry['eligibilityMustBeCheckedFromRules'])
+        self.assertEqual(templates['celestial-creature']['applicationSupport'], 'summon')
+        self.assertEqual(templates['fiendish-creature']['applicationSupport'], 'summon')
+        self.assertEqual(templates['ghost']['applicationSupport'], 'manual-dm')
+        self.assertEqual(templates['lycanthrope-common']['acquisitionModes'],
+                         ['inherited', 'acquired'])
+
     def test_an_inline_prose_block_parses_fully(self):
         aboleth = self.monsters['aboleth']
         self.assertEqual((aboleth['sizeId'], aboleth['typeId'], aboleth['subtypes']),
@@ -397,6 +417,34 @@ class MonsterManualCDTest(unittest.TestCase):
         self.assertEqual(self.monsters['barbed-devil-hamatula']['name'],
                          'Barbed Devil (Hamatula)')
 
+    def test_special_attack_and_quality_coverage_marks_only_supported_projections(self):
+        troll = self.monsters['troll']
+        rend = next(entry for entry in troll['specialAttackMechanics']
+                    if entry['name'].lower() == 'rend')
+        self.assertEqual((rend['sourceName'], rend['mechanicsKind'], rend['damageText']),
+                         ('Rend 2d6+9', 'damage-text', '2d6+9'))
+        self.assertNotIn('rend armor', {entry['sourceName']
+                                        for entry in self.monsters['bebilith']['specialAttackMechanics']})
+        attack_coverage = {entry['sourceName']: entry for entry in troll['specialAttackCoverage']}
+        self.assertEqual(attack_coverage['Rend 2d6+9']['status'], 'typed-with-source-prose')
+        balor = self.monsters['balor']
+        quality = {entry['sourceName']: entry for entry in balor['specialQualityCoverage']}
+        self.assertEqual(quality['Damage reduction 15/cold iron and good']['typedFields'],
+                         ['damageReduction'])
+        self.assertEqual(quality['spell resistance 28']['typedFields'], ['spellResistance'])
+        self.assertEqual(quality['flaming body']['status'], 'source-prose-only')
+        sheet = monster_sheet(CORE, 'troll')
+        self.assertEqual(sheet['specialAttackMechanics'], troll['specialAttackMechanics'])
+        self.assertEqual(sheet['specialAttackCoverage'], troll['specialAttackCoverage'])
+
+    def test_source_prose_remains_explicit_for_untyped_ability_mechanics(self):
+        enslave = next(ability for ability in self.monsters['aboleth']['specialAbilities']
+                       if ability['name'] == 'Enslave')
+        self.assertEqual(enslave['mechanicsCoverage'], dict(
+            status='source-prose-only', typedFields=[], sourceTextField='text',
+            completeMechanicsClaim=False))
+        self.assertIn('Enslave (Su):', enslave['text'])
+
     def test_the_fiend_powers_type_out(self):
         balor = self.monsters['balor']
         self.assertEqual((balor['challengeRating'], balor['hitPoints']), (20, 290))
@@ -404,8 +452,12 @@ class MonsterManualCDTest(unittest.TestCase):
         self.assertTrue(balor['fullAttackMultiweapon'])
         self.assertEqual(balor['damageReduction'],
                          dict(amount=15, damageType='cold iron and good'))
-        sla = next(ability for ability in balor['specialAbilities']
-                   if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
+        sla_ability = next(ability for ability in balor['specialAbilities']
+                           if ability['name'] == 'Spell-Like Abilities')
+        self.assertEqual(sla_ability['mechanicsCoverage'], dict(
+            status='typed-with-source-prose', typedFields=['spellLikeAbilities'],
+            sourceTextField='text', completeMechanicsClaim=False))
+        sla = sla_ability['spellLikeAbilities']
         self.assertEqual(sla['casterLevel'], 20)
         self.assertEqual([(entry['name'], entry['dc']) for entry in sla['atWill']][:3],
                          [('blasphemy', 25), ('dominate monster', 27),
@@ -2028,6 +2080,124 @@ class BestiaryAuditTest(unittest.TestCase):
     def setUpClass(cls):
         cls.companions = CORE['companions']
         cls.monsters = cls.companions['monstersById']
+
+    def test_every_non_dragon_attack_line_has_complete_typed_profiles(self):
+        import re
+
+        for monster_id, record in self.monsters.items():
+            source_attack = (record.get('attackText') or '').strip()
+            if not source_attack or source_attack in ('—', '–', '-'):
+                continue
+            if re.fullmatch(r'[+\-–−]?\d+', source_attack):
+                # True-dragon age rows print a BAB value in Attack; their
+                # complete attack routines are the separately typed
+                # dragonAttacks table. No other record may use this fallback.
+                self.assertIsNotNone(record.get('ageCategory'), monster_id)
+                continue
+            with self.subTest(monster=monster_id):
+                profiles = record.get('attackProfiles')
+                self.assertIsNotNone(profiles)
+                for field in ('attack', 'fullAttack'):
+                    raw = (record.get('attackText' if field == 'attack'
+                                      else 'fullAttackText') or '').strip()
+                    if not raw or raw in ('—', '–', '-'):
+                        self.assertEqual(profiles[field], [])
+                        continue
+                    self.assertTrue(profiles[field], raw)
+                    for profile in profiles[field]:
+                        self.assertIn(profile['text'], raw)
+                        self.assertTrue(profile['complete'], profile['unparsedText'])
+                        self.assertTrue(profile['attacks'], profile['text'])
+
+    def test_template_examples_link_to_their_printed_template_rules(self):
+        expected_samples = {
+            'creating-a-ghost': ('sample-ghost',),
+            'creating-a-half-celestial': ('sample-half-celestial',),
+            'creating-a-half-dragon': ('sample-half-dragon',),
+            'creating-a-half-fiend': ('sample-half-fiend',),
+            'creating-a-lich': ('sample-lich',),
+            'creating-a-skeleton': (
+                'human-warrior-skeleton', 'wolf-skeleton', 'owlbear-skeleton', 'troll-skeleton',
+                'chimera-skeleton', 'ettin-skeleton', 'advanced-megaraptor-skeleton',
+                'cloud-giant-skeleton', 'young-adult-red-dragon-skeleton'),
+            'creating-a-vampire': (
+                'vampire-human-5th-level-fighter',
+                'elite-vampire-half-elf-9th-level-monk-4th-level-shadowdancer'),
+            'creating-a-zombie': (
+                'kobold-zombie', 'human-commoner-zombie', 'troglodyte-zombie',
+                'bugbear-zombie', 'ogre-zombie', 'minotaur-zombie', 'wyvern-zombie',
+                'gray-render-zombie'),
+        }
+        from tools.monster_manual import _TEMPLATE_SAMPLES
+        self.assertEqual(_TEMPLATE_SAMPLES, expected_samples)
+        expected = {sample_id: template_id for template_id, sample_ids in expected_samples.items()
+                    for sample_id in sample_ids}
+        actual = {monster_id: record['templateFamilyId']
+                  for monster_id, record in self.monsters.items()
+                  if record.get('templateFamilyId')}
+        self.assertEqual(actual, expected)
+        self.assertTrue(all(self.monsters[sample_id]['templateFamilyReferenceOnly']
+                            for sample_id in expected))
+        for template_id in expected.values():
+            self.assertIn(template_id, self.companions['monsterFamiliesById'])
+        ghost_sheet = monster_sheet(CORE, 'sample-ghost')
+        self.assertEqual(ghost_sheet['templateFamilyId'], 'creating-a-ghost')
+        self.assertTrue(ghost_sheet['templateFamilyReferenceOnly'])
+        self.assertEqual(monster_sheet(CORE, 'vampire-human-5th-level-fighter')['templateFamilyId'],
+                         'creating-a-vampire')
+
+    def test_bestiary_spell_references_resolve_except_documented_unresolved_powers(self):
+        spell_ids = {spell['id'] for spell in CORE['magic']['spells']}
+        unresolved = []
+
+        def walk(creature_id, value):
+            if isinstance(value, dict):
+                if 'spellId' in value:
+                    spell_id = value['spellId']
+                    if spell_id is None:
+                        unresolved.append((creature_id, value.get('name')))
+                    else:
+                        self.assertIn(spell_id, spell_ids, creature_id)
+                for child in value.values():
+                    walk(creature_id, child)
+            elif isinstance(value, list):
+                for child in value:
+                    walk(creature_id, child)
+
+        for creature_id, record in self.monsters.items():
+            for field in ('specialAbilities', 'sectionSpecialAbilities',
+                          'familySpecialAbilities'):
+                walk(creature_id, record.get(field) or [])
+        self.assertEqual(set(unresolved), {
+            ('angel-planetar', 'circle of doom'),
+            ('djinni', 'create wine (as create water, but wine instead)'),
+            ('efreeti', 'grant up to three wishes (to nongenies only)'),
+        })
+
+    def test_attack_profiles_type_alternatives_ranged_touch_and_routines(self):
+        from tools.statblock_fields import attack_profiles
+
+        ranged_touch = attack_profiles('Light ray +2 ranged touch (1d6)')[0]['attacks'][0]
+        self.assertEqual((ranged_touch['name'], ranged_touch['attackBonuses'],
+                          ranged_touch['mode'], ranged_touch['touch']),
+                         ('Light ray', [2], 'ranged', True))
+        self.assertEqual(monster_sheet(CORE, 'lantern-archon')['attackProfiles']['fullAttack'][0]
+                         ['attacks'][0]['count'], 2)
+        options = attack_profiles('Bite +8 melee (1d8+3) or web +5 ranged')
+        self.assertEqual([profile['attacks'][0]['name'] for profile in options],
+                         ['Bite', 'web'])
+        routine = attack_profiles(
+            '2 claws +9 melee (1d6+4) and bite +4 melee (1d8+2)')
+        self.assertEqual([(attack['count'], attack['name'], attack['attackBonuses'])
+                          for attack in routine[0]['attacks']],
+                         [(2, 'claws', [9]), (1, 'bite', [4])])
+        ghost = attack_profiles(
+            'Incorporeal touch +6 melee or +8 against ethereal foes '
+            '(1d6 or 1d6+3 against ethereal foes)')
+        self.assertTrue(ghost[0]['complete'])
+        self.assertEqual(ghost[0]['attacks'][0]['conditionalAttack'],
+                         dict(attackBonus=8, conditionText='ethereal foes',
+                              damageText='1d6 or 1d6+3 against ethereal foes'))
 
     def test_a_table_column_keeps_only_its_own_stat_block(self):
         elder = self.monsters['elder-arrowhawk']['statBlockText']

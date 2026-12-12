@@ -19,8 +19,9 @@ See [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the format.
 ## Project boundaries and verification
 
 - Treat the TXT sources and explicit campaign rulings as canon. Reuse stable IDs for shared spell
-  timing, effects, prices, equipment and creature facts. Keep `dnd35_templates.json` standalone; an
-  explicit reference to a template rule is not automatic template application.
+  timing, effects, prices, equipment and creature facts. Keep creature templates in `dnd-core.json`
+  under `companions.templateCatalogue`; an explicit reference to a template rule is not automatic
+  template application.
 - Distinguish a source reference, a typed rule, an executable helper, and a confirmed campaign
   outcome. Keep preview read-only. Store timers, charges, usage, ownership and item identity in the
   owning campaign ledger.
@@ -35,7 +36,7 @@ See [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the format.
   canon documents themselves rather than generating canon TXT files for them. Assist with
   verification, deduplication checks against existing files, and adjudication logging on request.
 - Verify locally only: do not add GitHub Actions. Also run
-  `python tools/normalize_templates.py --check` for the standalone catalogue. Share parsed test
+  `python tools/normalize_templates.py --check` for embedded template records. Share parsed test
   fixtures only when tests treat them as read-only; keep regressions that assert distinct behaviors
   even if they share setup.
 

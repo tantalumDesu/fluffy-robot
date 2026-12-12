@@ -96,9 +96,10 @@ player and DM adjudication. Explicit helpers can calculate outcomes from facts t
 typed data alone doesn't authorize an effect. Record one-off rulings in character or encounter
 state, not in shared canon.
 
-`dnd35_templates.json` stays a standalone catalogue for case-by-case review. The core does not apply
-the catalogue to characters. Lycanthropy and undead are priorities for later integration once their
-persistent changes and toggleable forms are understood.
+Creature template records are embedded in `dnd-core.json` under
+`companions.templateCatalogue.templatesById`. Source-linked examples and template listings remain
+references unless an application path explicitly says otherwise; keeping records in the core does
+not mean every template is automatically applied to a character.
 
 ## Refresh and verify
 
@@ -110,7 +111,7 @@ python tools/organize_core.py --check            # Check that it is up to date
 python tools/audit_core.py                       # Check structure and references
 python tools/source_audit.py                     # Compare retained text against TXT sources
 python tools/audit_docs.py                       # Check the docs name only what exists
-python tools/normalize_templates.py --check     # Verify standalone template data
+python tools/normalize_templates.py --check     # Verify embedded template records in dnd-core.json
 python -m unittest discover -s tools             # Run the tests
 ```
 
@@ -169,7 +170,7 @@ distinction between reference, display, and resolution.
   spellcasting, and encounter state.
 - [Rule dialogues and dynamic tooltips](rule-dialogues.md) — tooltip catalogue format, context-aware
   bindings, and display versus resolution boundaries.
-- [Creature template design](template-design.md) — standalone catalogue, form and persistence model,
+- [Creature template design](template-design.md) — embedded catalogue, form and persistence model,
   and open template rulings.
 - [Canon audit](CANON-AUDIT.md) — source coverage, extraction notes, magic-item fidelity audit, and
   the registry of deliberately unimplemented rules.

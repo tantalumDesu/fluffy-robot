@@ -38,6 +38,7 @@ if __package__:
     from . import vermin
     from . import undead
     from . import monster_manual
+    from . import normalize_templates
     from .injury import catalog as injury_catalog
     from .condition_rules import catalog as condition_catalog
     from .alignment import alignment_catalog
@@ -96,6 +97,7 @@ else:
     import vermin
     import undead
     import monster_manual
+    import normalize_templates
     from injury import catalog as injury_catalog
     from condition_rules import catalog as condition_catalog
     from alignment import alignment_catalog
@@ -2263,6 +2265,10 @@ def apply_derived_carrying_capacity(all_definitions, capacity_table, size_catego
 
 
 def build(old):
+    template_catalogue = ((old.get('companions') or {}).get('templateCatalogue')
+                          or json.loads(PATH.read_text(encoding='utf-8'))
+                          ['companions']['templateCatalogue'])
+    template_catalogue = normalize_templates.normalize(template_catalogue)
     meta = old['meta'].copy()
     if old.get('schemaVersion') == 2:
         # A group the engine grows (characterOptions) may be absent from an
@@ -2546,7 +2552,9 @@ def build(old):
             rule('encounter-ended', ['spent'], 'inactive'),
         ]),
         'vampire-sunlight': dict(initial='clear', referenceOnly=True,
-            source=dict(file='dnd35_templates.json', templateId='vampire', effectIndex=21),
+            source=dict(file='dnd-core.json', templateId='vampire',
+                        corePath='/companions/templateCatalogue/templatesById/vampire/other_effects',
+                        effectIndex=21),
             transitions=[rule('sunlight-entered', ['clear'], 'exposed'),
                          rule('sunlight-left', ['exposed'], 'clear'),
                          rule('next-round-still-exposed', ['exposed'], 'destroyed')],
@@ -2954,6 +2962,8 @@ def build(old):
                 raise ValueError(f'Duplicate bestiary family: {record_id}')
             monster_families[record_id] = record
         monster_race_options.extend(volume_race_options)
+    dm_templates = monster_manual.dm_template_catalog(
+        monster_families, list(template_catalogue['templatesById'].values()))
     # The spell-like abilities and known-spells lists cross-reference the
     # baked spell catalog: each entry gains the spell's id where the name
     # resolves, and keeps its name verbatim where it does not (a creature's
@@ -3039,6 +3049,8 @@ def build(old):
                 inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'intelligentItemRules': intelligent_rules, 'artifactsById': artifact_records, 'magicItemCreation': {**magic_item_creation_catalog(lines, source, slug, items), **creation_rules}, 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'summonTemplatesById': summon_templates.catalog(),
+                            'dmTemplatesById': dm_templates,
+                            'templateCatalogue': template_catalogue,
                             'summonSharedTraits': summon_shared, 'summonElementSectionsById': summon_sections,
                             'summonCreaturesById': summon_creatures,
                             'undeadCreaturesById': undead_creatures,

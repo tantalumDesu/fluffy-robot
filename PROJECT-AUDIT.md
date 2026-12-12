@@ -10,17 +10,17 @@ it cross-references stay authoritative.
 
 Run against `main` at the audit tip (PR 40 merged):
 
-| Gate                                         | Result                                   |
-| -------------------------------------------- | ---------------------------------------- |
-| Test battery (`python -m unittest discover`) | **2,390 tests, OK**                      |
-| `organize_core --check`                      | 0 (the bake reproduces byte-identically) |
-| `source_audit --checks '{}'`                 | findings empty                           |
-| `audit_core`                                 | zeros (feats/selection metadata counts)  |
-| `audit_docs`                                 | zero findings (see finding 1 below)      |
-| `normalize_templates --check`                | pass (standalone catalogue intact)       |
-| `untyped_entries --check`                    | current (regenerated — finding 2)        |
-| `format_canon --check`                       | pass (all 107 canon files)               |
-| `check:docs` (prettier)                      | pass                                     |
+| Gate                                         | Result                                     |
+| -------------------------------------------- | ------------------------------------------ |
+| Test battery (`python -m unittest discover`) | **2,390 tests, OK**                        |
+| `organize_core --check`                      | 0 (the bake reproduces byte-identically)   |
+| `source_audit --checks '{}'`                 | findings empty                             |
+| `audit_core`                                 | zeros (feats/selection metadata counts)    |
+| `audit_docs`                                 | zero findings (see finding 1 below)        |
+| `normalize_templates --check`                | pass (embedded template catalogue current) |
+| `untyped_entries --check`                    | current (regenerated — finding 2)          |
+| `format_canon --check`                       | pass (all 107 canon files)                 |
+| `check:docs` (prettier)                      | pass                                       |
 
 The corpus audit (`srd_audit.py`) covers the monster stat-block corpus; the combat and statistics
 sources are prose files verified by the canon formatter and the bake instead. All verification is
