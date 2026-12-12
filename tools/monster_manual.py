@@ -91,6 +91,8 @@ _OPTIONAL_LABELS = ('Skills', 'Feats')
 # A Level Adjustment of no value prints as an em dash, an en dash, or a plain
 # hyphen depending on the entry (the gauth's 'Level Adjustment: -').
 _DASH_NONE = ('—', '–', '-')
+# Families whose COMBAT prose every named variety shares (see build).
+_SHARED_FAMILY_COMBAT = frozenset({'mephit'})
 _AC = re.compile(r'^([-–]?\d+) \((.+?)\),? ?touch ?([-–]?\d+), flat-footed ?([-–]?\d+)$')
 _AC_NO_FLAT = re.compile(r'^(-?\d+) \((.+?)\), touch (-?\d+), flat-footed (— \(see text\))$')
 _AC_SHIELD_PAIR = re.compile(r'^(-?\d+) \(([^()]+)\) or (-?\d+) \(([^()]+)\), touch (-?\d+), '
@@ -826,6 +828,61 @@ def _known_spells(text):
     return dict(slotsText=slots.strip(), saveDcText=dc.strip(), levels=levels)
 
 
+_BREATH_HEAD = re.compile(r'^Breath Weapon \(Su\): (\d+)-foot (cone|line|cube)(?: of ([^,]+?))?, ')
+_BREATH_FREQUENCY = re.compile(r'\b(once every \d*d?\d+(?:\+\d+)? rounds|once per (?:hour|day)|\d+/day)')
+_BREATH_SAVE = re.compile(r'\b(Reflex|Fortitude|Will) (half )?DC (\d+)(?: (half|negates))?')
+_BREATH_RIDER = re.compile(r'imposes an? \u2013(\d+) penalty to AC and an? \u2013(\d+) penalty on '
+                           r'attack rolls for (\d+) rounds')
+
+
+def _breath_weapon(text):
+    """A 'Breath Weapon (Su): 10-foot cone of magma, damage 1d4 fire, Reflex
+    DC 12 half. Living creatures that fail ...' paragraph typed: the shape,
+    size and substance, the damage dice and energy, the save, any printed
+    frequency, and a failed-save rider (the mephits' AC and attack penalty).
+    `damageText` and `dc` keep the true dragons' field names. A paragraph in
+    another form (the chimera's table, the iron golem's gas) types None."""
+    head = _BREATH_HEAD.match(text)
+    if head is None:
+        return None
+    first = text.split('\n\n')[0]
+    damage = re.search(r'(?<!initial )\bdamage (\d+d\d+(?:\+\d+)?)(?! (?:Str|Dex|Con|Int|Wis|Cha)\b)'
+                       r'(?: (acid|cold|electricity|fire|sonic))?', first)
+    save = _BREATH_SAVE.search(first)
+    frequency = _BREATH_FREQUENCY.search(first)
+    rider = _BREATH_RIDER.search(first)
+    basis = re.search(r'The save DC is [^.]+\.', first)
+    sentences = first[save.end():].strip() if save else ''
+    rider_text = sentences[:basis.start() - save.end()].strip() if basis and save else sentences
+    rider_text = rider_text.lstrip('. ').strip()
+    return dict(shape=head.group(2), sizeFt=int(head.group(1)), substanceText=head.group(3),
+                damageText=damage.group(1) if damage else None,
+                energyType=damage.group(2) if damage else None,
+                saveType=save.group(1).lower() if save else None,
+                dc=int(save.group(3)) if save else None,
+                saveEffect=((save.group(2) or '').strip() or save.group(4)) if save else None,
+                frequencyText=frequency.group(1) if frequency else None,
+                failedSaveRider=dict(acPenalty=-int(rider.group(1)),
+                                     attackPenalty=-int(rider.group(2)),
+                                     durationRounds=int(rider.group(3)),
+                                     text=rider_text) if rider else None,
+                saveDcBasisText=basis.group(0) if basis else None)
+
+
+def _fast_healing(text, quality_names):
+    """A 'Fast Healing (Ex)' paragraph typed: the amount from the Special
+    Qualities entry ('fast healing 2') and the condition the creature's own
+    prose sets ('heals only if in a wet or muddy environment')."""
+    amount = next((int(found.group(1)) for name in quality_names
+                   if (found := re.fullmatch(r'fast healing (\d+)', name.strip().lower()))),
+                  None)
+    # Only the one-sentence 'An X mephit heals only if ...' form types; a
+    # longer paragraph (the hydra's, the vampire spawn's) keeps its text.
+    condition = re.fullmatch(r'Fast Healing \(Ex\): An? [\w -]+? heals (?:\d+ points of damage each '
+                             r'round )?only if (.+?)\.', text.strip(), re.DOTALL)
+    return dict(amount=amount, conditionText=condition.group(1).strip() if condition else None)
+
+
 def _special_abilities(combat_text, named=()):
     """The combat prose's ability paragraphs typed out: 'Name (Ex): text' —
     a paragraph without the header folds into the previous ability (the
@@ -888,6 +945,8 @@ def _special_abilities(combat_text, named=()):
     for ability in abilities:
         if ability['name'] in ('Spell-Like Abilities', 'Other Spell-Like Abilities',
                                'Psionics'):
+            if ability['text'].endswith('See the individual descriptions for details.'):
+                continue  # a family's pointer (the mephits'): the varieties type their own
             ability['spellLikeAbilities'] = _sla_body(ability['text'])
         elif ability['name'] == 'Spells' and _SPELLS_KNOWN.search(ability['text']):
             # The vol A Spells sections are prose-only; the couatl's carries
@@ -1940,6 +1999,21 @@ def catalog(lines, file_name):
                     and not record.get('sectionCombatText'):
                 record['sectionHeading'] = family['name']
                 record['sectionCombatText'] = family['combatText']
+    # The MEPHIT family's COMBAT prose (the breath weapon's once-every-1d4-
+    # rounds cadence, Summon Mephit, fast healing 2, the spell-like DC
+    # formula) is shared by its ten varieties: each 'X Mephit' carries it as
+    # its section, the family kept.
+    for family_id, family in families.items():
+        if family_id not in _SHARED_FAMILY_COMBAT or not family.get('combatText'):
+            continue
+        suffix = ' ' + family['name'].casefold()
+        for record in creatures.values():
+            if record['source']['file'] == family['source']['file'] \
+                    and record['source']['line'] > family['source']['line'] \
+                    and record['name'].casefold().endswith(suffix) \
+                    and not record.get('sectionCombatText'):
+                record['sectionHeading'] = family['name']
+                record['sectionCombatText'] = family['combatText']
     # The combat prose's ability paragraphs type out on every record.
     for record_id, record in creatures.items():
         named = {name.lower() for name in [*(record.get('specialAttackNames') or ()),
@@ -1952,6 +2026,26 @@ def catalog(lines, file_name):
         elif record_id in described_sections:
             record['sectionSpecialAbilities'] = _special_abilities(
                 record['sectionDescriptionText'])
+        # Breath weapons and fast healing type out of their paragraphs; a
+        # variety's breath weapon that prints no cadence takes its section's
+        # (the mephits' 'once every 1d4 rounds'), flagged.
+        qualities = record.get('specialQualityNames') or ()
+        for key in ('specialAbilities', 'sectionSpecialAbilities'):
+            for ability in record.get(key) or ():
+                if ability['name'] == 'Breath Weapon' and _breath_weapon(ability['text']):
+                    ability['breathWeapon'] = _breath_weapon(ability['text'])
+                elif ability['name'] == 'Fast Healing':
+                    ability['fastHealing'] = _fast_healing(ability['text'], qualities)
+        section_breath = next((ability for ability in record.get('sectionSpecialAbilities') or ()
+                               if ability['name'] == 'Breath Weapon'), None)
+        if section_breath is not None:
+            cadence = _BREATH_FREQUENCY.search(section_breath['text'])
+            for ability in record.get('specialAbilities') or ():
+                typed = ability.get('breathWeapon')
+                if typed and typed['frequencyText'] is None and cadence:
+                    typed['frequencyText'] = cadence.group(1)
+                    typed['frequencyFromSection'] = True
+            section_breath.pop('breathWeapon', None)  # the section's names no figures
         # The jarl's line sits in its section's description; the harpy
         # archer's after its section's Combat header, and the half-X samples'
         # at the foot of their own combat prose.

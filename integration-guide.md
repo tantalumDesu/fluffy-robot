@@ -1949,7 +1949,15 @@ total or future import is correct.
     monster lists them on `crossReferences` (`{registry, recordId}`), and each copy names its
     `monsterId`.
   - The fiends' stat blocks use the mechanical wording (Demon/Devil subtypes, "summon demon/devil",
-    the aligned-plane environments); flavour prose keeps tanar'ri, baatezu and the plane names.
+    the aligned-plane environments); flavour prose keeps tanar'ri, baatezu and the plane names. The
+    demon and devil subtypes sit on exactly the owner's lists; the retriever is a Demon construct.
+  - A `Breath Weapon` ability in the standard form also carries `breathWeapon`: `shape`, `sizeFt`,
+    `substanceText`, `damageText`, `energyType`, `saveType`, `dc`, `saveEffect`, `frequencyText` and
+    `failedSaveRider` (`{acPenalty, attackPenalty, durationRounds, text}` or `None`). A cadence
+    taken from the family section is flagged `frequencyFromSection`. A `Fast Healing` ability
+    carries `fastHealing` (`{amount, conditionText}`).
+  - The ten mephits carry the MEPHIT family's shared combat prose as `sectionCombatText` /
+    `sectionSpecialAbilities` (Summon Mephit, the breath cadence, fast healing 2).
   - Text follows the canon house style: straight quotes, the letter x, and the en dash as the minus
     sign. A caller parsing a signed figure out of any text field must accept "–" (U+2013) as well as
     "-"; the typed numeric fields are plain integers.

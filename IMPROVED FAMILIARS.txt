@@ -1220,7 +1220,7 @@ All mephits fight by biting and clawing or by using a breath weapon, the nature 
 
 A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Breath Weapon (Su): 10-foot cone of magma, damage 1d4 fire, Reflex DC 12 half. Living creatures that fail their saves are tormented by burned skin and seared eyes unless they have immunity to fire or are otherwise protected. This effect imposes a –4 penalty to AC and a –2 penalty on attack rolls for 3 rounds. The save DC is onstitution-based and includes a +1 racial bonus.
+Breath Weapon (Su): 10-foot cone of magma, damage 1d4 fire, Reflex DC 12 half. Living creatures that fail their saves are tormented by burned skin and seared eyes unless they have immunity to fire or are otherwise protected. This effect imposes a –4 penalty to AC and a –2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
 
 Spell-Like Abilities: Once per day a magma mephit can use pyrotechnics (DC 14). It can use itself as the fire source without harm. Caster level 6th. The save DC is Charisma-based.
 
@@ -1894,7 +1894,7 @@ Skills: Pseudodragons have a chameleonlike ability that grants them a +4 racial 
 
 Demon, Quasit
 
-Tiny Outsider (Chaotic, Extraplanar, Evil) — CR 2
+Tiny Outsider (Chaotic, Demon, Extraplanar, Evil) — CR 2
 
 Hit Dice
     3d8 (13 hp)

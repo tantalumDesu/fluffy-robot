@@ -2635,6 +2635,23 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
+## Fiend subtypes per the MM, and the mephits typed apart (2026-12-13)
+
+The owner's follow-up rulings on PR 78:
+
+- **Fiend subtypes.** "The MM is correct": the quasit and bebilith regain Demon, and the chain
+  devil, hellcat, imp and lemure regain Devil, in MM CD, OUTSIDERS and the IMPROVED FAMILIARS
+  quasit. The owner's Demon list adds the retriever ("Huge Construct (Demon, Extraplanar)"). Both
+  lists are pinned by test as exact.
+- **Plane names kept**, and the mindless-bonus-feat reading confirmed.
+- **Mephits.** Each variety types its own breath weapon (`breathWeapon`: shape, size, substance,
+  damage, energy, save, cadence, and the failed-save AC/attack rider). It also types its spell-like
+  abilities and its fast-healing condition (`fastHealing`). The MEPHIT family's shared COMBAT prose
+  rides every variety as its section, which carries Summon Mephit and the once-every-1d4-rounds
+  cadence. The breath-weapon typer also covers the behir, frost worm, golden protector, gorgon, hell
+  hound, Nessian warhound, iron golem, sample half-dragon and winter wolf. The identical stat lines
+  that some pairs print in both corpus copies await the owner's source text.
+
 ## The owner's audit rulings: fiend wording, older catalogs, one house style (2026-12-12)
 
 Commits: `db2b6f0` (rulings 1–2) and the ruling-3 commit on top of it. These apply the owner's three

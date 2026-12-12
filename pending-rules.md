@@ -300,15 +300,37 @@ so they stay separate.
      each change is a character swap. Computed signed numbers (an effect's `display` "-2") stay as
      Python formats them. The Markdown docs took the ASCII map and U+2212 → – only.
 
+**Resolved (2026-12-13): the owner's follow-up rulings.**
+
+- _Fiend subtypes — "the MM is correct"._ The quasit and bebilith carry Demon, and the chain devil,
+  hellcat, imp and lemure carry Devil, in every copy (MM CD, OUTSIDERS, and the IMPROVED FAMILIARS
+  quasit). The owner's lists are exact:
+  - Demon: babau, balor, bebilith, dretch, glabrezu, hezrou, marilith, nalfeshnee, quasit,
+    retriever, succubus, vrock. The retriever's type line reads "Huge Construct (Demon,
+    Extraplanar)".
+  - Devil: barbed, bearded, bone and chain devils, erinyes, hellcat, horned and ice devils, imp,
+    lemure, pit fiend.
+  - The achaierai is on neither list and keeps its printed (Evil, Extraplanar, Lawful).
+- _Plane names:_ Gehenna, Carceri, Pandemonium, Mechanus, the Astral and the Positive Energy Plane
+  keep their printed names.
+- _Mindless bonus feats:_ confirmed (Int — creatures' feats are bonus feats).
+- _Mephits — "should have different breath weapons, spell-like abilities and more":_
+  - Each variety's own breath weapon, spell-like abilities and fast-healing condition now type on
+    its record (`breathWeapon`, `spellLikeAbilities`, `fastHealing`).
+  - The MEPHIT family's shared COMBAT prose rides every variety as its section: the once-every-1d4-
+    rounds cadence, Summon Mephit, fast healing 2, and the spell-like DC formula.
+  - All ten typed signatures are distinct, pinned by test.
+  - The IMPROVED FAMILIARS magma mephit's "onstitution-based" typo is fixed.
+
 **Awaiting owner rulings:**
 
-- Fiend subtypes, where the two printings disagree. The MM printed tanar'ri on the quasit and
-  bebilith, and baatezu on the chain devil, hellcat, imp and lemure; OUTSIDERS prints neither. The
-  OUTSIDERS hezrou and nalfeshnee carry Demon, which the MM never printed. Under ruling 1 both
-  copies now follow OUTSIDERS. MM CD's prose says only "a number of demons belong to a race (and
-  subtype) known as the tanar'ri".
-- Gehenna, Carceri, Pandemonium and Mechanus (and the Astral and Positive Energy Planes) keep their
-  printed names, because OUTSIDERS gives no aligned-plane wording for them.
+- Mephit pairs that print identical stat lines in both corpus copies (MM MN and IMPROVED FAMILIARS):
+  - ooze/water and magma/steam (every field the same);
+  - air/dust (only the fly speed differs, 60 against 50).
+- The ooze and water mephits also print the same spell-like abilities in both copies: acid arrow
+  1/hour and stinking cloud 1/day (DC 15). Their breath weapons and fast-healing conditions differ.
+- If the owner's printing differs on any of these, a paste of the source text is needed; values are
+  not reconstructed.
 
 **Gaps the source cannot fill (left as printed):**
 

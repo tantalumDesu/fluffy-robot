@@ -2191,23 +2191,25 @@ class OwnerRulingsTest(unittest.TestCase):
         self.assertIn('demon', self.monsters['hezrou']['subtypes'])
         self.assertIn('devil', self.outsiders['barbed-devil']['subtypes'])
 
-    def test_the_bestiary_fiends_take_their_outsiders_type_lines(self):
-        # Ruling 1: the stat block uses the mechanical (OUTSIDERS) text. The
-        # two printings disagree on six subtypes (the MM quasit, bebilith,
-        # chain devil, hellcat, imp and lemure print tanar'ri/baatezu; the
-        # OUTSIDERS hezrou and nalfeshnee print Demon) — awaiting a ruling, so
-        # both copies follow OUTSIDERS and must agree.
-        checked = 0
-        for key, record in self.outsiders.items():
-            monster = self.monsters.get(record.get('monsterId') or '')
-            if monster and set(record['subtypes']) & {'chaotic', 'lawful'} \
-                    and 'evil' in record['subtypes']:
-                with self.subTest(creature=key):
-                    self.assertEqual(sorted(monster['subtypes']), sorted(record['subtypes']))
-                checked += 1
-        self.assertGreaterEqual(checked, 20)
-        self.assertNotIn('demon', self.outsiders['quasit']['subtypes'])
-        self.assertIn('demon', self.monsters['nalfeshnee']['subtypes'])
+    def test_the_owner_lists_the_demon_and_devil_subtypes(self):
+        # Owner ruling 2026-12-13: the MM's tanar'ri/baatezu printings are
+        # correct (quasit, bebilith; chain devil, hellcat, imp, lemure), and
+        # these are exactly the creatures with each subtype. Every copy agrees.
+        demons = {'babau', 'balor', 'bebilith', 'dretch', 'glabrezu', 'hezrou', 'marilith',
+                  'nalfeshnee', 'quasit', 'retriever', 'succubus', 'vrock'}
+        devils = {'barbed-devil', 'bearded-devil', 'bone-devil', 'chain-devil', 'erinyes',
+                  'hellcat', 'horned-devil', 'ice-devil', 'imp', 'lemure', 'pit-fiend'}
+        for subtype, owners in (('demon', demons), ('devil', devils)):
+            with self.subTest(subtype=subtype):
+                self.assertEqual({key for key, record in self.outsiders.items()
+                                  if subtype in record['subtypes']}, owners)
+                bestiary = {self.outsiders[key]['monsterId'] for key in owners}
+                self.assertEqual({key for key, record in self.monsters.items()
+                                  if subtype in (record.get('subtypes') or [])}, bestiary)
+        quasit = self.companions['improvedFamiliarOptionsById']['quasit']['statBlockText']
+        self.assertIn('Tiny Outsider (Chaotic, Demon, Extraplanar, Evil)', quasit)
+        self.assertIn('Huge Construct (Demon, Extraplanar)',
+                      self.monsters['retriever']['statBlockText'])
 
     def test_the_older_catalog_devils_link_to_their_bestiary_copies(self):
         for key, monster in (('barbed-devil', 'barbed-devil-hamatula'),
@@ -2244,3 +2246,52 @@ class OwnerRulingsTest(unittest.TestCase):
         # The minus sign is the en dash, also in parsed-and-rebuilt fields.
         self.assertEqual(self.monsters['chimera-skeleton']['armorClass']['components'],
                          '+2 Dex, \u20131 size, +2 natural')
+
+    def test_each_mephit_types_its_own_breath_weapon_abilities_and_healing(self):
+        # Owner, 2026-12-13: the mephits differ in breath weapon, spell-like
+        # abilities and more, though some pairs print identical stat lines.
+        mephits = {key: record for key, record in self.monsters.items()
+                   if key.endswith('-mephit')}
+        self.assertEqual(len(mephits), 10)
+        signatures = {}
+        for key, record in mephits.items():
+            with self.subTest(mephit=key):
+                own = {ability['name']: ability for ability in record['specialAbilities']}
+                breath = own['Breath Weapon']['breathWeapon']
+                self.assertEqual(breath['frequencyText'], 'once every 1d4 rounds')
+                self.assertTrue(breath['frequencyFromSection'])
+                self.assertEqual(own['Fast Healing']['fastHealing']['amount'], 2)
+                self.assertIsNotNone(own['Fast Healing']['fastHealing']['conditionText'])
+                self.assertIn('Summon Mephit',
+                              [ability['name'] for ability in record['sectionSpecialAbilities']])
+                slas = own['Spell-Like Abilities']['spellLikeAbilities']
+                spells = tuple(sorted(entry['spellId'] for cadence in ('perHour', 'perDay')
+                                      for entry in slas.get(cadence) or ()))
+                untyped = tuple(use['text'] for use in slas.get('untypedUses') or ())
+                signatures[key] = (breath['sizeFt'], breath['substanceText'],
+                                   breath['damageText'], breath['energyType'], breath['dc'],
+                                   breath['failedSaveRider'] is not None, spells, untyped,
+                                   own['Fast Healing']['fastHealing']['conditionText'],
+                                   'Change Size' in own, 'Change Shape' in own)
+        self.assertEqual(len(set(signatures.values())), 10)
+        ooze, water = (mephits[key]['specialAbilities'][0]['breathWeapon']
+                       for key in ('ooze-mephit', 'water-mephit'))
+        self.assertEqual((ooze['sizeFt'], ooze['damageText'], ooze['failedSaveRider']['acPenalty']),
+                         (10, '1d4', -4))
+        self.assertEqual((water['sizeFt'], water['damageText'], water['failedSaveRider']),
+                         (15, '1d8', None))
+
+    def test_breath_weapons_type_across_the_bestiary(self):
+        def breath(key):
+            return next((ability.get('breathWeapon') for ability in self.monsters[key]['specialAbilities']
+                         if ability['name'] == 'Breath Weapon'), None)
+        self.assertEqual({k: v for k, v in breath('behir').items() if k != 'saveDcBasisText'},
+                         dict(shape='line', sizeFt=20, substanceText=None, damageText='7d6',
+                              energyType='electricity', saveType='reflex', dc=19, saveEffect='half',
+                              frequencyText='once every 10 rounds', failedSaveRider=None))
+        self.assertIsNone(breath('iron-golem')['damageText'])  # poison: '1d4 Con', not damage
+        self.assertEqual(breath('gorgon')['saveEffect'], 'negates')
+        self.assertIsNone(breath('chimera'))  # by head colour: the table stays prose
+        hydra = next(ability['fastHealing'] for ability in self.monsters['five-headed-hydra']
+                     ['specialAbilities'] if ability['name'] == 'Fast Healing')
+        self.assertEqual(hydra, dict(amount=15, conditionText=None))
