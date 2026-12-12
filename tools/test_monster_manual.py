@@ -2194,7 +2194,7 @@ class OwnerRulingsTest(unittest.TestCase):
         self.assertIn('devil', self.outsiders['barbed-devil']['subtypes'])
 
     def test_the_owner_lists_the_demon_and_devil_subtypes(self):
-        # Owner ruling 2026-12-13: the MM's tanar'ri/baatezu printings are
+        # Owner ruling 2026-12-12: the MM's tanar'ri/baatezu printings are
         # correct (quasit, bebilith; chain devil, hellcat, imp, lemure), and
         # these are exactly the creatures with each subtype. Every copy agrees.
         demons = {'babau', 'balor', 'bebilith', 'dretch', 'glabrezu', 'hezrou', 'marilith',
@@ -2250,7 +2250,7 @@ class OwnerRulingsTest(unittest.TestCase):
                          '+2 Dex, \u20131 size, +2 natural')
 
     def test_each_mephit_types_its_own_breath_weapon_abilities_and_healing(self):
-        # Owner, 2026-12-13: the mephits differ in breath weapon, spell-like
+        # Owner, 2026-12-12: the mephits differ in breath weapon, spell-like
         # abilities and more, though some pairs print identical stat lines.
         mephits = {key: record for key, record in self.monsters.items()
                    if key.endswith('-mephit')}
@@ -2299,7 +2299,7 @@ class OwnerRulingsTest(unittest.TestCase):
         self.assertEqual(hydra, dict(amount=15, conditionText=None))
 
     def test_family_rules_ride_every_named_variety(self):
-        # Owner, 2026-12-13: copy the families' shared rules onto their members.
+        # Owner, 2026-12-12: copy the families' shared rules onto their members.
         families = {}
         for key, record in self.monsters.items():
             if record.get('familyId'):

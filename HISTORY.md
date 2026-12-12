@@ -2635,7 +2635,7 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
-## Family rules on their varieties, and dragon breath typed in full (2026-12-13)
+## Family rules on their varieties, and dragon breath typed in full (2026-12-12)
 
 At the owner's direction ("copy them over, and make sure Dragon breath weapons are typed fully"):
 
@@ -2653,7 +2653,7 @@ At the owner's direction ("copy them over, and make sure Dragon breath weapons a
   underwater steam. `breathWeapon` is now the full damaging entry (its `damageText`/`dc` unchanged).
   The dragon turtle's steam cloud and the chimera's five head colours type as well.
 
-## Fiend subtypes per the MM, and the mephits typed apart (2026-12-13)
+## Fiend subtypes per the MM, and the mephits typed apart (2026-12-12)
 
 The owner's follow-up rulings on PR 78:
 

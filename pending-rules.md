@@ -300,7 +300,7 @@ so they stay separate.
      each change is a character swap. Computed signed numbers (an effect's `display` "-2") stay as
      Python formats them. The Markdown docs took the ASCII map and U+2212 → – only.
 
-**Resolved (2026-12-13): the owner's follow-up rulings.**
+**Resolved (2026-12-12): the owner's follow-up rulings.**
 
 - _Fiend subtypes — "the MM is correct"._ The quasit and bebilith carry Demon, and the chain devil,
   hellcat, imp and lemure carry Devil, in every copy (MM CD, OUTSIDERS, and the IMPROVED FAMILIARS
