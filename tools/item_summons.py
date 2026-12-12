@@ -104,7 +104,7 @@ def animate_summon_item(core, inventory, encounter, actor_id, instance_id, *, at
     functions = profile.get('functionsById')
     if functions:
         if function_id not in functions:
-            raise ValueError('Name one of the trio’s functions: '
+            raise ValueError('Name one of the trio\'s functions: '
                              f'{sorted(functions)}')
         spec = functions[function_id]
     else:
@@ -113,7 +113,7 @@ def animate_summon_item(core, inventory, encounter, actor_id, instance_id, *, at
     if root.get('kind') != 'carrier' or root.get('actorId') != actor_id:
         if not any(e['instanceId'] == instance_id
                    for e in equipment_for(inventory, actor_id)):
-            raise ValueError('The statuette must be in the caller’s possession to animate')
+            raise ValueError('The statuette must be in the caller\'s possession to animate')
     if item['state'].get('nonmagical'):
         raise ValueError('The statuette has lost all its magical properties')
     now = encounter_clock(encounter)['gameSeconds']
@@ -194,7 +194,7 @@ def animate_summon_item(core, inventory, encounter, actor_id, instance_id, *, at
                    pooledSecondsRemaining=remaining,
                    worldResolution='caller-side creature from companions.creaturesById'
                                    if creature_id else 'caller-side statistics from '
-                                   'the item’s recorded stats source',
+                                   'the item\'s recorded stats source',
                    status='animated')
     updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
     return updated, spent_actions, receipt
@@ -262,7 +262,7 @@ def draw_from_bag(core, inventory, encounter, actor_id, instance_id, *, attempt_
                          'disappear')
     live = prune_window_uses(_window_uses(item['state']), now, _WEEK)
     if len(live) >= profile['window']['uses']:
-        raise ValueError('The bag’s weekly ten-animal budget is spent')
+        raise ValueError('The bag\'s weekly ten-animal budget is spent')
     updated = deepcopy(inventory)
     uses = [dict(recorded) for recorded in live]
     uses.append(dict(gameSeconds=now, durationSeconds=profile['fixedDurationSeconds']))

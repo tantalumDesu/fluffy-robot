@@ -18,9 +18,9 @@ COMBAT
 
 Although small, magmins are dangerous opponents. Their touch is effective against those who lack protection or immunity from heat and flames, but if faced with opponents who have immunity to fire, magmins rely on their slam attack. In any case, magmins are not valiant fighters. They usually flee if injured, although often only far enough to set up a fiery ambush for their enemies.
 
-A magmin’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A magmin's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Combustion (Ex): Anyone a magmin touches must succeed on a DC 12 Reflex save or take an extra 1d8 points of fire damage as clothes ignite or armor becomes searing hot. The damage continues for another 1d4+2 rounds after the magmin’s last successful attack. Magmins can also ignite flammable materials with a touch. The save DC is Constitution-based.
+Combustion (Ex): Anyone a magmin touches must succeed on a DC 12 Reflex save or take an extra 1d8 points of fire damage as clothes ignite or armor becomes searing hot. The damage continues for another 1d4+2 rounds after the magmin's last successful attack. Magmins can also ignite flammable materials with a touch. The save DC is Constitution-based.
 
 Fiery Aura (Ex): Anyone within 20 feet of a magmin must succeed on a DC 12 Fortitude save or take 1d6 points of heat damage per round from the intense heat. The save DC is Constitution-based.
 
@@ -28,7 +28,7 @@ Melt Weapons (Ex): Any metal weapon that strikes a magmin must succeed on a DC 1
 MANTICORE
 Large Magical Beast Hit Dice: 6d10+24 (57 hp) Initiative: +2 Speed: 30 ft. (6 squares), fly 50 ft. (clumsy) Armor Class: 17 (–1 size, +2 Dex, +6 natural), touch 11, flat-footed 15 Base Attack/Grapple: +6/+15 Attack: Claw +10 melee (2d4+5) or 6 spikes +8 ranged (1d8+2/19–20) Full Attack: 2 claws +10 melee (2d4+5) and bite +8 melee (1d8+2); or 6 spikes +8 ranged (1d8+2/19–20) Space/Reach: 10 ft./5 ft. Special Attacks: Spikes Special Qualities: Darkvision 60 ft., low-light vision, scent Saves: Fort +9, Ref +7, Will +3 Abilities: Str 20, Dex 15, Con 19, Int 7, Wis 12, Cha 9 Skills: Listen +5, Spot +9, Survival +1 Feats: Flyby Attack, Multiattack, Track B, Weapon Focus (spikes) Environment: Warm marshes Organization: Solitary, pair, or pride (3–6) Challenge Rating: 5 Treasure: Standard Alignment: Usually lawful evil Advancement: 7–16 HD (Large); 17–18 HD (Huge) Level Adjustment: +3 (cohort)
 
-    This creature is a monster in every sense of the word. It has the head of a vaguely humanoid beast, the body of a lion, and the wings of a dragon. The creature’s back is set with curved barbs, and its long tail ends in a cluster of deadly spikes.
+    This creature is a monster in every sense of the word. It has the head of a vaguely humanoid beast, the body of a lion, and the wings of a dragon. The creature's back is set with curved barbs, and its long tail ends in a cluster of deadly spikes.
 
 Manticores are fierce creatures that hunt widely for living flesh. They are cunning and evil. A manticore can be a deadly enemy or a powerful ally.
 
@@ -65,14 +65,14 @@ Petrifying Gaze (Su): Turn to stone permanently, 30 feet, Fortitude DC 15 negate
 Poison (Ex): Injury, Fortitude DC 14, initial damage 1d6 Str, secondary damage 2d6 Str. The save DC is Constitution-based.
 MEPHIT
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 COMBAT
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
 Breath Weapon (Su): A mephit can use its breath weapon once every 1d4 rounds as a standard action. See the individual descriptions for details.
 
@@ -192,7 +192,7 @@ Combat
 
 Breath Weapon (Su): 10-foot cone of magma, damage 1d4 fire, Reflex DC 12 half. Living creatures that fail their saves are tormented by burned skin and seared eyes unless they have immunity to fire or are otherwise protected. This effect imposes a –4 penalty to AC and a –2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
 
-Change Shape (Su): Once per hour, a magma mephit can assume the form of a pool of lava 3 feet in diameter and 6 inches deep. The mephit’s damage reduction improves to 20/magic when in this form. The mephit can’t attack while in lava form but can use other spell-like abilities. It can move at a speed of 10 feet, but it can’t run. In this form the mephit can pass through small holes or narrow openings, even mere cracks. The pool’s touch ignites flammable materials such as paper, straw, or dry wood.
+Change Shape (Su): Once per hour, a magma mephit can assume the form of a pool of lava 3 feet in diameter and 6 inches deep. The mephit's damage reduction improves to 20/magic when in this form. The mephit can't attack while in lava form but can use other spell-like abilities. It can move at a speed of 10 feet, but it can't run. In this form the mephit can pass through small holes or narrow openings, even mere cracks. The pool's touch ignites flammable materials such as paper, straw, or dry wood.
 
 Spell-Like Abilities: Once per day a magma mephit can use pyrotechnics (DC 14). It can use itself as the fire source without harm. Caster level 6th. The save DC is Charisma-based.
 
@@ -294,7 +294,7 @@ COMBAT
 
 Merfolk favor heavy crossbows of shell and coral that fire bolts fashioned from blowfish spines, with an underwater range increment of 30 feet. Merfolk often barrage their enemies before closing, when they resort to tridents.
 
-Amphibious (Ex): Merfolk can breathe both air and water, although they rarely travel more than a few feet from the water’s edge.
+Amphibious (Ex): Merfolk can breathe both air and water, although they rarely travel more than a few feet from the water's edge.
 
 Skills: A merfolk has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
@@ -306,7 +306,7 @@ Merfolk live in semipermanent communities located near choice fishing and huntin
 The merfolk revere the deity Eadro, who created both them and the locathahs.
 MERFOLK CHARACTERS
 
-A merfolk’s favored class is bard; most merfolk leaders are bards. Merfolk spellcasters who are not bards are generally adepts. Merfolk clerics worship Eadro. A merfolk cleric has access to two of the following domains: Animal, Protection, or Water.
+A merfolk's favored class is bard; most merfolk leaders are bards. Merfolk spellcasters who are not bards are generally adepts. Merfolk clerics worship Eadro. A merfolk cleric has access to two of the following domains: Animal, Protection, or Water.
 MIMIC
 Large Aberration (Shapechanger) Hit Dice: 7d8+21 (52 hp) Initiative: +1 Speed: 10 ft. (2 squares) Armor Class: 15 (–1 size, +1 Dex, +5 natural), touch 10, flat-footed 15 Base Attack/Grapple: +5/+13 Attack: Slam +9 melee (1d8+4) Full Attack: 2 slams +9 melee (1d8+4) Space/Reach: 10 ft./10 ft. Special Attacks: Adhesive, crush Special Qualities: Darkvision 60 ft., immunity to acid, mimic shape Saves: Fort +5, Ref +5, Will +6 Abilities: Str 19, Dex 12, Con 17, Int 10, Wis 13, Cha 10 Skills: Climb +9, Disguise +13, Listen +8, Spot +8 Feats: Alertness, Lightning Reflexes, Weapon Focus (slam) Environment: Underground Organization: Solitary Challenge Rating: 4 Treasure: 1/10th coins; 50% goods; 50% items Alignment: Usually neutral Advancement: 8–10 HD (Large); 11–21 HD (Huge) Level Adjustment: —
 
@@ -331,17 +331,17 @@ Strong alcohol dissolves the adhesive, but the mimic still can grapple normally.
 
 Crush (Ex): A mimic deals 1d8+4 points of damage with a successful grapple check.
 
-Mimic Shape (Ex): A mimic can assume the general shape of any object that fills roughly 150 cubic feet (5 feet by 5 feet by 6 feet), such as a massive chest, a stout bed, or a wide door frame. The creature cannot substantially alter its size, though. A mimic’s body is hard and has a rough texture, no matter what appearance it might present. Anyone who examines the mimic can detect the ruse with a successful Spot check opposed by the mimic’s Disguise check. Of course, by this time it is generally far too late.
+Mimic Shape (Ex): A mimic can assume the general shape of any object that fills roughly 150 cubic feet (5 feet by 5 feet by 6 feet), such as a massive chest, a stout bed, or a wide door frame. The creature cannot substantially alter its size, though. A mimic's body is hard and has a rough texture, no matter what appearance it might present. Anyone who examines the mimic can detect the ruse with a successful Spot check opposed by the mimic's Disguise check. Of course, by this time it is generally far too late.
 
 Skills: A mimic has a +8 racial bonus on Disguise checks.
 MIND FLAYER
 Medium Aberration Hit Dice: 8d8+8 (44 hp) Initiative: +6 Speed: 30 ft. (6 squares) Armor Class: 15 (+2 Dex, +3 natural), touch 12, flat-footed 13 Base Attack/Grapple: +6/+7 Attack: Tentacle +8 melee (1d4+1) Full Attack: 4 tentacles +8 melee (1d4+1) Space/Reach: 5 ft./5 ft. Special Attacks: Mind blast, psionics, improved grab, extract Special Qualities: Spell resistance 25, telepathy 100 ft. Saves: Fort +3, Ref +4, Will +9 Abilities: Str 12, Dex 14, Con 12, Int 19, Wis 17, Cha 17 Skills: Bluff +11, Concentration +11, Diplomacy +7, Disguise +3 (+5 acting), Hide +10, Intimidate +9, Knowledge (any) +12, Listen +11, Move Silently +10, Sense Motive +7, Spot +11 Feats: Combat Casting, Improved Initiative, Weapon Finesse Environment: Underground Organization: Solitary, pair, inquisition (3–5), or cult (3–5 plus 6–10 grimlocks) Challenge Rating: 8 Treasure: Double standard Alignment: Usually lawful evil Advancement: By character class Level Adjustment: +7
 
-    This strange humanoid-shaped being stands about as tall as a human. Its flesh is rubbery and greenish-mauve, glistening with slime. The creature’s head looks rather like a four-tentacled octopus, made all the more horrible by a pair of bloated white eyes.
+    This strange humanoid-shaped being stands about as tall as a human. Its flesh is rubbery and greenish-mauve, glistening with slime. The creature's head looks rather like a four-tentacled octopus, made all the more horrible by a pair of bloated white eyes.
 
-Mind flayers, also called illithids, are so insidious, diabolical, and powerful that all denizens of the dark fear them. They bend others to their will and shatter enemies’ minds.
+Mind flayers, also called illithids, are so insidious, diabolical, and powerful that all denizens of the dark fear them. They bend others to their will and shatter enemies' minds.
 
-A mind flayer’s mouth, a revolting thing shaped like a lamprey’s maw, constantly drips an oily slime when it is not siphoning out the brains of living prey.
+A mind flayer's mouth, a revolting thing shaped like a lamprey's maw, constantly drips an oily slime when it is not siphoning out the brains of living prey.
 
 In addition to being highly intelligent, wholly evil, and terribly sadistic, mind flayers are utterly self-serving. If an encounter turns against the creature, it flees at once, caring nothing for the fate of its companions or servitors.
 
@@ -356,9 +356,9 @@ Mind Blast (Sp): This psionic attack is a cone 60 feet long. Anyone caught in th
 
 Psionics (Sp): At will—charm monster (DC 17), detect thoughts (DC 15), levitate, plane shift, suggestion (DC 16). Effective caster level 8th. The save DCs are Charisma-based.
 
-Improved Grab (Ex): To use this ability, a mind flayer must hit a Small, Medium, or Large creature with its tentacle attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and attaches the tentacle to the opponent’s head. A mind flayer can grab a Huge or larger creature, but only if it can somehow reach the foe’s head. If a mind flayer begins its turn with at least one tentacle attached, it can try to attach its remaining tentacles with a single grapple check. The opponent can escape with a single successful grapple check or an Escape Artist check, but the mind flayer gets a +2 circumstance bonus for every tentacle that was attached at the beginning of the opponent’s turn.
+Improved Grab (Ex): To use this ability, a mind flayer must hit a Small, Medium, or Large creature with its tentacle attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and attaches the tentacle to the opponent's head. A mind flayer can grab a Huge or larger creature, but only if it can somehow reach the foe's head. If a mind flayer begins its turn with at least one tentacle attached, it can try to attach its remaining tentacles with a single grapple check. The opponent can escape with a single successful grapple check or an Escape Artist check, but the mind flayer gets a +2 circumstance bonus for every tentacle that was attached at the beginning of the opponent's turn.
 
-Extract (Ex): A mind flayer that begins its turn with all four tentacles attached and that makes a successful grapple check automatically extracts the opponent’s brain, instantly killing that creature. This power is useless against constructs, elementals, oozes, plants, and undead. It is not instantly fatal to foes with multiple heads, such as ettins and hydras.
+Extract (Ex): A mind flayer that begins its turn with all four tentacles attached and that makes a successful grapple check automatically extracts the opponent's brain, instantly killing that creature. This power is useless against constructs, elementals, oozes, plants, and undead. It is not instantly fatal to foes with multiple heads, such as ettins and hydras.
 TACTICS ROUND-BY-ROUND
 
 A mind flayer is most effective as a ranged combatant, using its spell-like abilities to attack from a distance.
@@ -373,11 +373,11 @@ Round 3: If fewer than two foes remain unstunned, order any charmed foes to prot
 
 Round 4: If still in a position of strength, start eating brains. Use charmed foes to guard you. If in a position of weakness, use plane shift, perhaps with grappled foe.
 
-A mind flayer works well as a “boss monster.” If it has minions, it varies its tactics to suit the situation, as follows.
+A mind flayer works well as a "boss monster." If it has minions, it varies its tactics to suit the situation, as follows.
 
 Prior to combat: Dispatch minions with orders to assault foes from one side of the battlefield. Use levitate and cover to take a safe command position, preferably out of obvious sight.
 
-Round 1: Order minions into optimal positions using telepathy. If the opportunity presents itself, use mind blast on foes (without hitting minions if possible—but they’re all expendable). If the battlefield is too congested, use charm monster or suggestion to sow confusion in foes.
+Round 1: Order minions into optimal positions using telepathy. If the opportunity presents itself, use mind blast on foes (without hitting minions if possible—but they're all expendable). If the battlefield is too congested, use charm monster or suggestion to sow confusion in foes.
 
 Round 2: Identify enemy spellcasters and order minions telepathically to assault them at all costs. Focus spell-like abilities on lesser foes.
 
@@ -391,7 +391,7 @@ Medium Aberration Hit Dice: 8d8+24 plus 9d4+27 (109 hp) Initiative: +8 Speed: 30
 While many mind flayers train as wizards and grow mighty in the arcane arts along that disciplined path, some of the most fearsome of the illithids are sorcerers, whose mastery of magic seems almost instinctual.
 Combat
 
-The save DCs for this mind flayer sorcerer’s mind blast (DC 21) and its psionics (charm monster DC 21, detect thoughts DC 19, suggestion DC 20) are adjusted for its higher Charisma score. The mind flayer sorcerer uses its spells to protect itself from attack (greater invisibility, stoneskin, resist energy, mage armor) and improve its own effectiveness in combat (haste, see invisibility), and only secondarily to supplement its own innate attacks with magical ones (ray of exhaustion, suggestion, touch of idiocy).
+The save DCs for this mind flayer sorcerer's mind blast (DC 21) and its psionics (charm monster DC 21, detect thoughts DC 19, suggestion DC 20) are adjusted for its higher Charisma score. The mind flayer sorcerer uses its spells to protect itself from attack (greater invisibility, stoneskin, resist energy, mage armor) and improve its own effectiveness in combat (haste, see invisibility), and only secondarily to supplement its own innate attacks with magical ones (ray of exhaustion, suggestion, touch of idiocy).
 
 Typical Sorcerer Spells Known (6/8/8/8/5; save DC 17 + spell level, 10% arcane spell failure chance):
 
@@ -406,7 +406,7 @@ Typical Sorcerer Spells Known (6/8/8/8/5; save DC 17 + spell level, 10% arcane s
 4th—greater invisibility, stoneskin.
 MIND FLAYER SOCIETY
 
-Mind flayers congregate in underground cities of 200 to 2,000 inhabitants, plus at least two slaves for each resident. Slaves obey their masters without question. The center of a community is its elder brain, a pool of briny fluid that contains the brains of the city’s deceased mind flayers.
+Mind flayers congregate in underground cities of 200 to 2,000 inhabitants, plus at least two slaves for each resident. Slaves obey their masters without question. The center of a community is its elder brain, a pool of briny fluid that contains the brains of the city's deceased mind flayers.
 
 Although they constantly vie for power, mind flayers are quite willing to work together. A small group of these creatures, known as an inquisition, often forms to root out some dark and terrible secret. In many ways, a mind flayer inquisition is not unlike a party of adventurers, with each member contributing its own skills and knowledge to the group.
 
@@ -417,15 +417,15 @@ Most mind flayers with class levels are sorcerers or wizards. Mind flayer charac
 
     +2 Strength, +4 Dexterity, +2 Constitution, +8 Intelligence, +6 Wisdom, +6 Charisma.
 
-    A mind flayer’s base land speed is 30 feet.
+    A mind flayer's base land speed is 30 feet.
 
     Darkvision out to 60 feet.
 
     Racial Hit Dice: A mind flayer begins with eight levels of aberration, which provide 8d8 Hit Dice, a base attack bonus of +6, and base saving throw bonuses of Fort +2, Ref +2, and Will +6.
 
-    Racial Skills: A mind flayer’s aberration levels give it skill points equal to 11 x (2 + Int modifier). Its class skills are Bluff, Concentration, Hide, Intimidate, Knowledge (any), Listen, Move Silently, and Spot.
+    Racial Skills: A mind flayer's aberration levels give it skill points equal to 11 x (2 + Int modifier). Its class skills are Bluff, Concentration, Hide, Intimidate, Knowledge (any), Listen, Move Silently, and Spot.
 
-    Racial Feats: A mind flayer’s aberration levels give it three feats.
+    Racial Feats: A mind flayer's aberration levels give it three feats.
 
     +3 natural armor bonus.
 
@@ -447,7 +447,7 @@ Large Monstrous Humanoid Hit Dice: 6d8+12 (39 hp) Initiative: +0 Speed: 30 ft. (
 
 Minotaurs are strong, fiercely territorial creatures often found in vast underground labyrinths.
 
-A minotaur’s natural cunning and feral instincts enable it to find its way easily through even the most confusing tunnel complexes—an ability it puts to great use in hunting, tormenting, and ultimately destroying intruders.
+A minotaur's natural cunning and feral instincts enable it to find its way easily through even the most confusing tunnel complexes—an ability it puts to great use in hunting, tormenting, and ultimately destroying intruders.
 
 A minotaur stands more than 7 feet tall and weighs about 700 pounds.
 
@@ -471,15 +471,15 @@ Minotaur characters possess the following racial traits.
 
     Space/Reach: 10 feet/10 feet.
 
-    A minotaur’s base land speed is 30 feet.
+    A minotaur's base land speed is 30 feet.
 
     Darkvision out to 60 feet.
 
     Racial Hit Dice: A minotaur begins with six levels of monstrous humanoid, which provide 6d8 Hit Dice, a base attack bonus of +6, and base saving throw bonuses of Fort +2, Ref +5, and Will +5.
 
-    Racial Skills: A minotaur’s monstrous humanoid levels give it skill points equal to 9 x (2 + Int modifier, minimum 1). Its class skills are Intimidate, Jump, Listen, Search, and Spot. Minotaurs have a +4 racial bonus on Search, Spot, and Listen checks.
+    Racial Skills: A minotaur's monstrous humanoid levels give it skill points equal to 9 x (2 + Int modifier, minimum 1). Its class skills are Intimidate, Jump, Listen, Search, and Spot. Minotaurs have a +4 racial bonus on Search, Spot, and Listen checks.
 
-    Racial Feats: A minotaur’s monstrous humanoid levels give it three feats.
+    Racial Feats: A minotaur's monstrous humanoid levels give it three feats.
 
     Weapon Proficiency: A minotaur is proficient with the greataxe and all simple weapons.
 
@@ -499,7 +499,7 @@ Minotaur characters possess the following racial traits.
 MOHRG
 Medium Undead Hit Dice: 14d12 (91 hp) Initiative: +9 Speed: 30 ft. (6 squares) Armor Class: 23 (+4 Dex, +9 natural), touch 14, flat-footed 14 Base Attack/Grapple: +7/+12 Attack: Slam +12 melee (1d6+7) or tongue +12 melee touch (paralysis) Full Attack: Slam +12 melee (1d6+7) and tongue +12 melee touch (paralysis) Space/Reach: 5 ft./5 ft. Special Attacks: Improved grab, paralyzing touch, create spawn Special Qualities: Darkvision 60 ft., undead traits Saves: Fort +4, Ref +10, Will +9 Abilities: Str 21, Dex 19, Con —, Int 11, Wis 10, Cha 10 Skills: Climb +13, Hide +21, Listen +11, Move Silently +21, Spot +15, Swim +9 Feats: Alertness, Dodge, Improved Initiative, Lightning Reflexes, Mobility Environment: Any Organization: Solitary, gang (2–4), or mob (2–4 plus 5–10 zombies) Challenge Rating: 8 Treasure: None Alignment: Always chaotic evil Advancement: 15–21 HD (Medium); 22–28 HD (Large) Level Adjustment: —
 
-    This creature looks like a gaunt, nearly skeletal corpse, its rib cage filled with horrid, writhing viscera. The creature’s tongue is its most noteworthy feature—long, cartilaginous, and clawed.
+    This creature looks like a gaunt, nearly skeletal corpse, its rib cage filled with horrid, writhing viscera. The creature's tongue is its most noteworthy feature—long, cartilaginous, and clawed.
 
 Mohrgs are the animated corpses of mass murderers or similar villains who died without atoning for their crimes. Tortured by an all-consuming hatred of living things, they long to live again.
 
@@ -512,7 +512,7 @@ Improved Grab (Ex): To use this ability, a mohrg must hit a creature of its size
 
 Paralyzing Touch (Su): A mohrg lashes out with its tongue in combat. An opponent the tongue touches must succeed on a DC 17 Fortitude save or become paralyzed for 1d4 minutes. The save DC is Charisma-based.
 
-Create Spawn (Su): Creatures killed by a mohrg rise after 1d4 days as zombies under the mohrg’s control. They do not possess any of the abilities they had in life.
+Create Spawn (Su): Creatures killed by a mohrg rise after 1d4 days as zombies under the mohrg's control. They do not possess any of the abilities they had in life.
 MUMMY
 Medium Undead Hit Dice: 8d12+3 (55 hp) Initiative: +0 Speed: 20 ft. (4 squares) Armor Class: 20 (+10 natural), touch 10, flat-footed 20 Base Attack/Grapple: +4/+11 Attack: Slam +11 melee (1d6+10 plus mummy rot) Full Attack: Slam +11 melee (1d6+10 plus mummy rot) Space/Reach: 5 ft./5 ft. Special Attacks: Despair, mummy rot Special Qualities: Damage reduction 5/–, darkvision 60 ft., undead traits, vulnerability to fire Saves: Fort +4, Ref +2, Will +8 Abilities: Str 24, Dex 10, Con —, Int 6, Wis 14, Cha 15 Skills: Hide +7, Listen +8, Move Silently +7, Spot +8 Feats: Alertness, Great Fortitude, Toughness Environment: Any Organization: Solitary, warden squad (2–4), or guardian detail (6–10) Challenge Rating: 5 Treasure: Standard Alignment: Usually lawful evil Advancement: 9–16 HD (Medium); 17–24 HD (Large) Level Adjustment: —
 
@@ -522,7 +522,7 @@ Mummies are preserved corpses animated through the auspices of dark desert gods 
 
 These horrid creatures are often marked with symbols of the dire gods they serve. While other undead often stink of carrion, the herbs and powders used to create a mummy give off a sharp, pungent odor like that of a spice cabinet.
 
-Mummies attack intruders without pause or mercy. They never attempt to communicate with their enemies and never retreat. An encounter with a mummy can end only with the destruction of one combatant or the other (unless the mummy’s foe elects to retreat).
+Mummies attack intruders without pause or mercy. They never attempt to communicate with their enemies and never retreat. An encounter with a mummy can end only with the destruction of one combatant or the other (unless the mummy's foe elects to retreat).
 
 Most mummies are 5 to 6 feet tall and weigh about 120 pounds.
 
@@ -531,7 +531,7 @@ COMBAT
 
 In melee combat, a mummy delivers a powerful blow. Even if it had no other abilities, its great strength and grim determination would make it a formidable opponent.
 
-Despair (Su): At the mere sight of a mummy, the viewer must succeed on a DC 16 Will save or be paralyzed with fear for 1d4 rounds. Whether or not the save is successful, that creature cannot be affected again by the same mummy’s despair ability for 24 hours. The save DC is Charisma-based.
+Despair (Su): At the mere sight of a mummy, the viewer must succeed on a DC 16 Will save or be paralyzed with fear for 1d4 rounds. Whether or not the save is successful, that creature cannot be affected again by the same mummy's despair ability for 24 hours. The save DC is Charisma-based.
 
 Mummy Rot (Su): Supernatural disease—slam, Fortitude DC 16, incubation period 1 minute; damage 1d6 Con and 1d6 Cha. The save DC is Charisma-based.
 
@@ -548,12 +548,12 @@ Medium Undead Hit Dice: 8d12 plus 10d8 (97 hp) Initiative: +5 Speed: 15 ft. in h
 
 Unusually powerful or evil individuals preserved as mummies sometimes rise as greater mummies after death. A mummy lord resembles its lesser fellows, but often wears or carries equipment it used in life—ancient bronze armor, a runemarked sword, or a magic staff.
 
-Mummy lords are often potent spellcasters. They are found as guardians of the tombs of high lords, priests, and mages. Most are sworn to defend for eternity the resting place of those whom they served in life, but in some cases a mummy lord’s unliving state is the result of a terrible curse or rite designed to punish treason, infidelity, or crimes of an even more abhorrent nature. A mummy lord of this sort is usually imprisoned in a tomb that is never meant to be opened again.
+Mummy lords are often potent spellcasters. They are found as guardians of the tombs of high lords, priests, and mages. Most are sworn to defend for eternity the resting place of those whom they served in life, but in some cases a mummy lord's unliving state is the result of a terrible curse or rite designed to punish treason, infidelity, or crimes of an even more abhorrent nature. A mummy lord of this sort is usually imprisoned in a tomb that is never meant to be opened again.
 Combat
 
-Despair (Su): The save DC against this mummy lord’s despair is 17.
+Despair (Su): The save DC against this mummy lord's despair is 17.
 
-Mummy Rot (Su): The save DC against this mummy lord’s mummy rot is 17.
+Mummy Rot (Su): The save DC against this mummy lord's mummy rot is 17.
 
 Spells: A mummy lord casts spells as a 10th-level cleric.
 
@@ -563,7 +563,7 @@ Typical Cleric Spells Prepared (6/7/6/5/5/4; save DC 15 + spell level):
 
 1st—bane, command, deathwatch, divine favor, doom, sanctuary*, shield of faith;
 
-2nd—bull’s strength, death knell*, hold person, resist energy, silence, spiritual weapon;
+2nd—bull's strength, death knell*, hold person, resist energy, silence, spiritual weapon;
 
 3rd—animate dead*, deeper darkness, dispel magic, invisibility purge, searing light;
 
@@ -585,7 +585,7 @@ Nagas favor spells over other forms of combat. Because they are almost always fo
 DARK NAGA
 Large Aberration Hit Dice: 9d8+18 (58 hp) Initiative: +2 Speed: 40 ft. (8 squares) Armor Class: 14 (–1 size, +2 Dex, +3 natural), touch 11, flat-footed 12 Base Attack/Grapple: +6/+12 Attack: Sting +7 melee (2d4+2 plus poison) Full Attack: Sting +7 melee (2d4+2 plus poison) and bite +2 melee (1d4+1) Space/Reach: 10 ft./5 ft. Special Attacks: Poison, spells Special Qualities: Darkvision 60 ft., detect thoughts, guarded thoughts, immunity to poison, resistance to charm Saves: Fort +5, Ref +7, Will +8 Abilities: Str 14, Dex 15, Con 14, Int 16, Wis 15, Cha 17 Skills: Bluff +9, Concentration +13, Diplomacy +7, Disguise +5 (+7 acting), Intimidate +5, Listen +11, Sense Motive +8, Spellcraft +12, Spot +11 Feats: Alertness, Combat Casting, Dodge, Eschew Materials B, Lightning Reflexes Environment: Temperate hills Organization: Solitary or nest (2–4) Challenge Rating: 8 Treasure: Standard Alignment: Usually lawful evil Advancement: 10–13 HD (Large); 14–27 HD (Huge) Level Adjustment: —
 
-    This snakelike creature has a deep purple body covered in fine scales, making it look rather like a great eel. Its tail ends in a barbed stinger. Its head resembles an eel’s but has a humanlike visage.
+    This snakelike creature has a deep purple body covered in fine scales, making it look rather like a great eel. Its tail ends in a barbed stinger. Its head resembles an eel's but has a humanlike visage.
 
 Dark nagas are infamous plotters and schemers. They often form alliances with other evil creatures so as to more efficiently gather prey and wealth.
 
@@ -604,7 +604,7 @@ Typical Sorcerer Spells Known (6/7/7/5; save DC 13 + spell level):
 
 1st—expeditious retreat, magic missile, ray of enfeeblement, shield, silent image;
 
-2nd—cat’s grace, invisibility, scorching ray;
+2nd—cat's grace, invisibility, scorching ray;
 
 3rd—displacement, lightning bolt.
 
@@ -668,7 +668,7 @@ Typical Spells Known (6/7/7/5; save DC 13 + spell level):
 
 1st—charm person, cure light wounds, divine favor, magic missile, shield of faith;
 
-2nd—cat’s grace, invisibility, summon swarm;
+2nd—cat's grace, invisibility, summon swarm;
 
 3rd—displacement, fireball.
 WATER NAGA
@@ -678,7 +678,7 @@ Large Aberration (Aquatic) Hit Dice: 7d8+28 (59 hp) Initiative: +1 Speed: 30 ft.
 
 Water nagas often prove bad-tempered or mischievous, though they usually do not attack to kill unless they feel threatened.
 
-A water naga’s spines rise like hackles when the naga becomes angry.
+A water naga's spines rise like hackles when the naga becomes angry.
 
 Water nagas speak Aquan and Common.
 Combat
@@ -716,7 +716,7 @@ Night hags attack good creatures on sight if the odds of success seem favorable.
 
 These creatures rip through armor and flesh with their deadly teeth. They love to use sleep and then strangle those who are overcome by it.
 
-A night hag’s natural weapons, as well as any weapons it wields, are treated as evil-aligned for the purpose of overcoming damage reduction. Its natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A night hag's natural weapons, as well as any weapons it wields, are treated as evil-aligned for the purpose of overcoming damage reduction. Its natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
 Change Shape (Su): A night hag can assume the form of any Small or Medium humanoid.
 
@@ -728,10 +728,10 @@ At will—detect chaos, detect evil, detect good, detect law, detect magic, magi
 
 A night hag can use etherealness at will (caster level 16th) so long as it possesses its heartstone (see below).
 
-Dream Haunting (Su): Night hags can visit the dreams of chaotic or evil individuals by using a special periapt known as a heartstone to become ethereal, then hovering over the creature. Once a hag invades someone’s dreams, it rides on the victim’s back until dawn. The sleeper suffers from tormenting dreams and takes 1 point of Constitution drain upon awakening. Only another ethereal being can stop these nocturnal intrusions, by confronting and defeating the night hag.
+Dream Haunting (Su): Night hags can visit the dreams of chaotic or evil individuals by using a special periapt known as a heartstone to become ethereal, then hovering over the creature. Once a hag invades someone's dreams, it rides on the victim's back until dawn. The sleeper suffers from tormenting dreams and takes 1 point of Constitution drain upon awakening. Only another ethereal being can stop these nocturnal intrusions, by confronting and defeating the night hag.
 HEARTSTONE
 
-All night hags carry a periapt known as a heartstone, which instantly cures any disease contracted by the holder. In addition, a heartstone provides a +2 resistance bonus on all saving throws (this bonus is included in the statistics block). A night hag that loses this charm can no longer use etherealness until it can manufacture another (which takes one month). Creatures other than the hag can benefit from the heartstone’s powers, but the periapt shatters after ten uses (any disease cured or saving throw affected counts as a use) and it does not bestow etherealness to a bearer that is not a night hag. If sold, an intact heartstone brings 1,800 gp.
+All night hags carry a periapt known as a heartstone, which instantly cures any disease contracted by the holder. In addition, a heartstone provides a +2 resistance bonus on all saving throws (this bonus is included in the statistics block). A night hag that loses this charm can no longer use etherealness until it can manufacture another (which takes one month). Creatures other than the hag can benefit from the heartstone's powers, but the periapt shatters after ten uses (any disease cured or saving throw affected counts as a use) and it does not bestow etherealness to a bearer that is not a night hag. If sold, an intact heartstone brings 1,800 gp.
 NIGHTMARE
 	Nightmare	Nightmare, Cauchemar
 	Large Outsider (Evil, Extraplanar)	Huge Outsider (Evil, Extraplanar)
@@ -768,13 +768,13 @@ COMBAT
 
 A nightmare does battle by biting with its viperish fangs and kicking with its powerful legs. A nightmare can fight while carrying a rider, but the rider cannot also fight unless he or she succeeds on a Ride check.
 
-A nightmare’s natural weapons, as well as any weapons it wields, are treated as evil-aligned for the purpose of overcoming damage reduction.
+A nightmare's natural weapons, as well as any weapons it wields, are treated as evil-aligned for the purpose of overcoming damage reduction.
 
-Flaming Hooves (Su): A blow from a nightmare’s hooves sets combustible materials alight.
+Flaming Hooves (Su): A blow from a nightmare's hooves sets combustible materials alight.
 
 Smoke (Su): During the excitement of battle, a nightmare snorts and neighs with rage. This snorting fills a 15-foot cone with a hot, sulfurous smoke that chokes and blinds opponents. Anyone in the cone must succeed on a DC 16 Fortitude save or take a –2 penalty on all attack and damage rolls until 1d6 minutes after leaving the cone. The cone lasts 1 round, and the nightmare uses it once as a free action during its turn each round. The save DC is Constitution-based.
 
-Because of the smoke it gives off, a nightmare has concealment against creatures 5 feet away and total concealment against creatures 10 feet or farther away. The smoke does not obscure the nightmare’s vision at all.
+Because of the smoke it gives off, a nightmare has concealment against creatures 5 feet away and total concealment against creatures 10 feet or farther away. The smoke does not obscure the nightmare's vision at all.
 
 Astral Projection and Etherealness (Su): These abilities function just like the spells of the same names (caster level 20th); a nightmare can use either at will.
 
@@ -784,12 +784,12 @@ CAUCHEMAR
 The cauchemar is a horrible, especially malevolent version of a nightmare. The sight of one of these great horrors bearing down is enough to shake the heart of the boldest champion.
 Combat
 
-The save DC for the cauchemar’s smoke attack (DC 24) is adjusted for its greater number of Hit Dice and higher Constitution score.
+The save DC for the cauchemar's smoke attack (DC 24) is adjusted for its greater number of Hit Dice and higher Constitution score.
 
 Carrying Capacity: A light load for a cauchemar is up to 612 pounds; a medium load, 613–1,224 pounds; and a heavy load, 1,225–1,840 pounds.
 NIGHTSHADE
 
-Nightshades are powerful undead composed of equal parts darkness and absolute evil. Their chilling malevolence hangs heavily about them, along with the smell of an open grave on a winter’s morning.
+Nightshades are powerful undead composed of equal parts darkness and absolute evil. Their chilling malevolence hangs heavily about them, along with the smell of an open grave on a winter's morning.
 
 Nightshades can read and understand all forms of communication; however, they communicate with others by telepathy.
 COMBAT
@@ -801,9 +801,9 @@ All nightshades have the following special abilities.
 
 Aversion to Daylight (Ex): If exposed to natural daylight (not merely a daylight spell), nightshades take a –4 penalty on all attack rolls, saving throws, and skill checks.
 
-Desecrating Aura (Su): All nightshades give off a 20-foot-radius emanation of utter desecration, imbuing their surroundings with negative energy. This ability works much like a desecrate spell, except that the nightshade’s evil is so great that it is treated as the shrine of an evil power. All undead within 20 feet of the nightshade (including the creature itself) gain a +2 profane bonus on attack rolls, damage rolls, and saving throws, and +2 hit points per HD. (The nightshade Hit Dice, attack, and save entries given here include these profane bonuses.) Charisma checks made to turn undead within this area take a –6 penalty.
+Desecrating Aura (Su): All nightshades give off a 20-foot-radius emanation of utter desecration, imbuing their surroundings with negative energy. This ability works much like a desecrate spell, except that the nightshade's evil is so great that it is treated as the shrine of an evil power. All undead within 20 feet of the nightshade (including the creature itself) gain a +2 profane bonus on attack rolls, damage rolls, and saving throws, and +2 hit points per HD. (The nightshade Hit Dice, attack, and save entries given here include these profane bonuses.) Charisma checks made to turn undead within this area take a –6 penalty.
 
-A nightshade’s desecrating aura cannot be dispelled except by a dispel evil spell or similar effect. If the effect is dispelled, the nightshade can resume it as a free action on its next turn. Its desecrating aura is suppressed if a nightshade enters a consecrated or hallowed area, but the nightshade’s presence also suppresses the consecrated or hallowed effect for as long as it remains in the area.
+A nightshade's desecrating aura cannot be dispelled except by a dispel evil spell or similar effect. If the effect is dispelled, the nightshade can resume it as a free action on its next turn. Its desecrating aura is suppressed if a nightshade enters a consecrated or hallowed area, but the nightshade's presence also suppresses the consecrated or hallowed effect for as long as it remains in the area.
 NIGHTCRAWLER
 Gargantuan Undead (Extraplanar) Hit Dice: 25d12+50 (212 hp) Initiative: +4 Speed: 30 ft. (6 squares), burrow 60 ft. Armor Class: 35 (–4 size, +29 natural), touch 6, flat-footed 35 Base Attack/Grapple: +12/+45 Attack: Bite +29 melee (4d6+21) Full Attack: Bite +29 melee (4d6+21/19–20) and sting +24 melee (2d8+11/19–20 plus poison) Space/Reach: 20 ft./15 ft. Special Attacks: Desecrating aura, energy drain, spell-like abilities, poison, summon undead, swallow whole Special Qualities: Aversion to daylight, damage reduction 15/silver and magic, darkvision 60 ft., immunity to cold, spell resistance 31, telepathy 100 ft., tremorsense 60 ft., undead traits Saves: Fort +12, Ref +10, Will +23 Abilities: Str 48, Dex 10, Con —, Int 20, Wis 20, Cha 18 Skills: Concentration +32, Diplomacy +6, Hide +16, Knowledge (arcana) +33, Listen +33, Move Silently +28, Search +33, Sense Motive +23, Spellcraft +35, Spot +33, Survival +5 (+7 following tracks) Feats: Blind-Fight, Combat Casting, Great Fortitude, Improved Critical (bite), Improved Critical (sting), Improved Initiative, Iron Will, Power Attack, Quicken Spell-Like Ability (cone of cold) Environment: Plane of Shadow Organization: Solitary or pair Challenge Rating: 18 Treasure: Standard Alignment: Always chaotic evil Advancement: 26–50 HD (Colossal) Level Adjustment: —
 
@@ -816,9 +816,9 @@ Combat
 
 A nightcrawler attacks by burrowing through the ground and emerging to strike.
 
-A nightcrawler’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A nightcrawler's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Energy Drain (Su): Living creatures inside a nightcrawler’s gizzard gain one negative level each round. The DC is 26 for the Fortitude save to remove a negative level. The save DC is Charisma-based. For each such negative level bestowed, the nightcrawler gains 5 temporary hit points.
+Energy Drain (Su): Living creatures inside a nightcrawler's gizzard gain one negative level each round. The DC is 26 for the Fortitude save to remove a negative level. The save DC is Charisma-based. For each such negative level bestowed, the nightcrawler gains 5 temporary hit points.
 
 Improved Grab (Ex): To use this ability, a nightcrawler must hit with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can try to swallow the opponent in the following round.
 
@@ -834,9 +834,9 @@ At will—contagion (DC 18), deeper darkness, detect magic, greater dispel magic
 
 Summon Undead (Su): A nightcrawler can summon undead creatures once per night: 9–16 shadows, 3–6 greater shadows, or 2–4 dread wraiths. The undead arrive in 1d10 rounds and serve for 1 hour or until released.
 
-Swallow Whole (Ex): A nightcrawler can try to swallow a grabbed opponent of Huge or smaller size by making a successful grapple check. Once inside, the opponent takes 2d8+12 points of bludgeoning damage plus 12 points of acid damage per round from the nightcrawler’s gizzard and is subject to the creature’s energy drain. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 35 points of damage to the gizzard (AC 21). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out.
+Swallow Whole (Ex): A nightcrawler can try to swallow a grabbed opponent of Huge or smaller size by making a successful grapple check. Once inside, the opponent takes 2d8+12 points of bludgeoning damage plus 12 points of acid damage per round from the nightcrawler's gizzard and is subject to the creature's energy drain. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 35 points of damage to the gizzard (AC 21). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out.
 
-A nightcrawler’s interior can hold 2 Huge, 8 Large, 32 Medium, 128 Small, 512 Tiny or smaller opponents.
+A nightcrawler's interior can hold 2 Huge, 8 Large, 32 Medium, 128 Small, 512 Tiny or smaller opponents.
 NIGHTWALKER
 Huge Undead (Extraplanar) Hit Dice: 21d12+42 (178 hp) Initiative: +6 Speed: 40 ft. (8 squares), fly 20 ft. (poor) Armor Class: 32 (–2 size, +2 Dex, +22 natural), touch 10, flat-footed 30 Base Attack/Grapple: +10/+34 Attack: Slam +24 melee (2d6+16) Full Attack: 2 slams +24 melee (2d6+16) Space/Reach: 15 ft./15 ft. Special Attacks: Crush item, desecrating aura, evil gaze, spell-like abilities, summon undead Special Qualities: Aversion to daylight, damage reduction 15/silver and magic, darkvision 60 ft., immunity to cold, spell resistance 29, telepathy 100 ft., undead traits Saves: Fort +11, Ref +11, Will +19 Abilities: Str 38, Dex 14, Con —, Int 20, Wis 20, Cha 18 Skills: Concentration +28, Diplomacy +6, Hide +18*, Knowledge (arcana) +29, Listen +29, Move Silently +26, Search +29, Sense Motive +29, Spellcraft +31, Spot +29, Survival +5 (+7 following tracks) Feats: Cleave, Combat Expertise, Combat Reflexes, Great Fortitude, Improved Disarm, Improved Initiative, Power Attack, Quicken Spell-Like Ability (unholy blight) Environment: Plane of Shadow Organization: Solitary, pair, or gang (3–4) Challenge Rating: 16 Treasure: Standard Alignment: Always chaotic evil Advancement: 22–31 HD (Huge); 32–42 HD (Gargantuan) Level Adjustment: —
 
@@ -849,11 +849,11 @@ Combat
 
 Nightwalkers lurk in dark areas where they can almost always surprise the unwary.
 
-A nightwalker’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A nightwalker's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
 Crush Item (Su): A nightwalker can destroy any weapon or item of Large size or smaller (even magic ones, but not artifacts) by picking it up and crushing it between its hands. The nightwalker must make a successful disarm attempt to grab an item held by an opponent. The item is entitled to a DC 34 Fortitude save to resist destruction. The save DC is Strength-based.
 
-Evil Gaze (Su): Fear, 30 feet. A creature that meets the nightwalker’s gaze must succeed on a DC 24 Will save or be paralyzed with fear for 1d8 rounds. Whether or not the save is successful, that creature cannot be affected again by the same nightshade’s gaze for 24 hours. This is a mind-affecting fear effect. The save DC is Charisma-based.
+Evil Gaze (Su): Fear, 30 feet. A creature that meets the nightwalker's gaze must succeed on a DC 24 Will save or be paralyzed with fear for 1d8 rounds. Whether or not the save is successful, that creature cannot be affected again by the same nightshade's gaze for 24 hours. This is a mind-affecting fear effect. The save DC is Charisma-based.
 
 Spell-Like Abilities: Caster level 21st. The save DCs are Charisma-based.
 
@@ -893,9 +893,9 @@ Combat
 
 Nightwings prowl the night sky and dive onto their victims. They are all but invisible, detectable only because of the stars they obscure in their passing.
 
-A nightwing’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A nightwing's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Magic Drain (Su): A nightwing can weaken magic armor, weapons, and shields by making a successful touch attack. The targeted item must succeed on a DC 22 Fortitude save or lose 1 point of its enhancement bonus. The save DC is Charisma-based. An item that loses its entire enhancement bonus becomes merely a masterwork item and loses any special abilities (such as flaming) as well. Casting dispel evil upon the item reverses the effect of the magic drain, provided this occurs within a number of days after the attack equal to the caster’s level and the caster succeeds on a DC 29 caster level check.
+Magic Drain (Su): A nightwing can weaken magic armor, weapons, and shields by making a successful touch attack. The targeted item must succeed on a DC 22 Fortitude save or lose 1 point of its enhancement bonus. The save DC is Charisma-based. An item that loses its entire enhancement bonus becomes merely a masterwork item and loses any special abilities (such as flaming) as well. Casting dispel evil upon the item reverses the effect of the magic drain, provided this occurs within a number of days after the attack equal to the caster's level and the caster succeeds on a DC 29 caster level check.
 
 Spell-Like Abilities: Caster level 17th. The save DCs are Charisma-based.
 
@@ -911,11 +911,11 @@ Skills: *When hiding in a dark area or flying in a dark sky, a nightwing gains a
 NYMPH
 Medium Fey Hit Dice: 6d6+6 (27 hp) Initiative: +3 Speed: 30 ft. (6 squares), swim 20 ft. Armor Class: 17 (+3 Dex, +4 deflection), touch 17, flat-footed 14 Base Attack/Grapple: +3/+3 Attack: Dagger +6 melee (1d4/19–20) Full Attack: Dagger +6 melee (1d4/19–20) Space/Reach: 5 ft./5 ft. Special Attacks: Blinding beauty, spells, spell-like abilities, stunning glance Special Qualities: Damage reduction 10/cold iron, low-light vision, unearthly grace, wild empathy Saves: Fort +7, Ref +12, Will +12 Abilities: Str 10, Dex 17, Con 12, Int 16, Wis 17, Cha 19 Skills: Concentration +10, Diplomacy +6, Escape Artist +12, Handle Animal +13, Heal +12, Hide +12, Listen +12, Move Silently +12, Ride +5, Sense Motive +12, Spot +12, Swim +8, Use Rope +3 (+5 with bindings) Feats: Combat Casting, Dodge, Weapon Finesse Environment: Temperate forests Organization: Solitary Challenge Rating: 7 Treasure: Standard Alignment: Usually chaotic good Advancement: 7–12 HD (Medium) Level Adjustment: +7
 
-    This being’s beauty exceeds mere words; she is captivating and dangerous because of the emotions she inspires. She has long, copper hair, perfect skin, large eyes, and long, swept-back ears.
+    This being's beauty exceeds mere words; she is captivating and dangerous because of the emotions she inspires. She has long, copper hair, perfect skin, large eyes, and long, swept-back ears.
 
-Nymphs are nature’s embodiment of physical beauty, and the guardians of the sacred places of the wild. They are so unbearably lovely that even a glimpse of one can blind an onlooker. Nymphs hate evil and any who would despoil the wilds for any reason.
+Nymphs are nature's embodiment of physical beauty, and the guardians of the sacred places of the wild. They are so unbearably lovely that even a glimpse of one can blind an onlooker. Nymphs hate evil and any who would despoil the wilds for any reason.
 
-A nymph’s demeanor is wild and mercurial. Like nature itself, she embodies both great beauty and fearsome danger. She can be kind and graceful to mortals who revere the wild places of the world, but is also quick to strike against mortals who take more than they need or who treat nature thoughtlessly. Animals of all types flock to a nymph, ignoring the presence of natural enemies; injured beasts know that the nymph will tend their wounds.
+A nymph's demeanor is wild and mercurial. Like nature itself, she embodies both great beauty and fearsome danger. She can be kind and graceful to mortals who revere the wild places of the world, but is also quick to strike against mortals who take more than they need or who treat nature thoughtlessly. Animals of all types flock to a nymph, ignoring the presence of natural enemies; injured beasts know that the nymph will tend their wounds.
 
 A nymph is about the height and weight of a female elf.
 
@@ -950,6 +950,6 @@ Stunning Glance (Su): As a standard action, a wrathful nymph can stun a creature
 
 Unearthly Grace (Su): A nymph adds her Charisma modifier as a bonus on all her saving throws, and as a deflection bonus to her Armor Class. (The statistics block already reflects these bonuses.)
 
-Wild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that a nymph has a +6 racial bonus on the check.
+Wild Empathy (Ex): This power works like the druid's wild empathy class feature, except that a nymph has a +6 racial bonus on the check.
 
 Skills: A nymph has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. She can always choose to take 10 on a Swim check, even if distracted or endangered. She can use the run action while swimming, provided she swims in a straight line.

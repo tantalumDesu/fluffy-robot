@@ -31,7 +31,7 @@ Level Adjustment:	+2	+2
 
 Ogres are big, ugly, greedy creatures that live by raiding and scavenging. They join other monsters to prey on the weak and associate freely with ogre mages, giants, and trolls.
 
-Lazy and bad-tempered, ogres solve problems by smashing them; what they can’t smash, they either ignore or flee. Dwelling in small tribal groups, ogres occupy any convenient location and eat nearly anything they can catch, steal, or slay. Ogres sometimes accept mercenary service with other evil humanoids (including humans).
+Lazy and bad-tempered, ogres solve problems by smashing them; what they can't smash, they either ignore or flee. Dwelling in small tribal groups, ogres occupy any convenient location and eat nearly anything they can catch, steal, or slay. Ogres sometimes accept mercenary service with other evil humanoids (including humans).
 
 Adult ogres stand 9 to 10 feet tall and weigh 600 to 650 pounds. Their skin color ranges from dull yellow to dull brown. Their clothing consists of poorly cured furs and hides, which add to their naturally repellent odor.
 
@@ -51,12 +51,12 @@ Rage (Ex): Twice per day, an ogre barbarian can enter a state of fierce rage tha
 
 Trap Sense (Ex): An ogre barbarian has a +1 bonus on Reflex saves made to avoid traps. He also has a +1 bonus to his AC against attacks by traps.
 
-Uncanny Dodge (Ex): An ogre barbarian retains his Dex bonus to AC regardless of being caught flat-footed or attacked by an invisible opponent. His Dex bonus to AC is +0, but this means that he is not subject to a rogue’s sneak attack in these circumstances.
+Uncanny Dodge (Ex): An ogre barbarian retains his Dex bonus to AC regardless of being caught flat-footed or attacked by an invisible opponent. His Dex bonus to AC is +0, but this means that he is not subject to a rogue's sneak attack in these circumstances.
 
 
 MERROW
 
-These cousins of the ogre have the aquatic subtype. They dwell in freshwater lakes and rivers. They have a base land speed of 30 feet and a swim speed of 40 feet and are found only in aquatic environments. Instead of the typical ogre’s greatclub, they prefer to use longspears in melee (attack +8 melee, damage 1d8+7).
+These cousins of the ogre have the aquatic subtype. They dwell in freshwater lakes and rivers. They have a base land speed of 30 feet and a swim speed of 40 feet and are found only in aquatic environments. Instead of the typical ogre's greatclub, they prefer to use longspears in melee (attack +8 melee, damage 1d8+7).
 OGRES AS CHARACTERS
 
 Most exceptional ogres are barbarians or fighters. Ogre characters possess the following racial traits.
@@ -67,15 +67,15 @@ Most exceptional ogres are barbarians or fighters. Ogre characters possess the f
 
     Space/Reach: 10 feet/10 feet.
 
-    An ogre’s base land speed is 40 feet.
+    An ogre's base land speed is 40 feet.
 
     Darkvision out to 60 feet.
 
     Racial Hit Dice: An ogre begins with four levels of giant, which provide 4d8 Hit Dice, a base attack bonus of +3, and base saving throw bonuses of Fort +4, Ref +1, and Will +1.
 
-    Racial Skills: An ogre’s giant levels give it skill points equal to 7 x (2 + Int modifier, minimum 1). Its class skills are Climb, Listen, and Spot.
+    Racial Skills: An ogre's giant levels give it skill points equal to 7 x (2 + Int modifier, minimum 1). Its class skills are Climb, Listen, and Spot.
 
-    Racial Feats: An ogre’s giant levels give it two feats.
+    Racial Feats: An ogre's giant levels give it two feats.
 
     Weapon and Armor Proficiency: An ogre is automatically proficient with simple weapons, martial weapons, light and medium armor, and shields.
 
@@ -101,7 +101,7 @@ An ogre mage stands about 10 feet tall and weighs up to 700 pounds. Its skin var
 Ogre mages speak Giant and Common.
 Combat
 
-Ogre mages rely on their spell-like abilities, resorting to physical combat only when necessary. When faced with obviously superior forces, they prefer to retreat using gaseous form rather than fight a losing battle. Ogre mages hold deep, abiding grudges, however, and the unwise person who crosses one would do well to keep looking over one’s shoulder.
+Ogre mages rely on their spell-like abilities, resorting to physical combat only when necessary. When faced with obviously superior forces, they prefer to retreat using gaseous form rather than fight a losing battle. Ogre mages hold deep, abiding grudges, however, and the unwise person who crosses one would do well to keep looking over one's shoulder.
 
 Change Shape (Su): An ogre mage can assume the form of any Small, Medium, or Large humanoid or giant.
 
@@ -126,15 +126,15 @@ Ogre mage characters possess the following racial traits.
 
     Space/Reach: 10 feet/10 feet.
 
-    An ogre mage’s base land speed is 40 feet. It also has a fly speed of 40 feet (good).
+    An ogre mage's base land speed is 40 feet. It also has a fly speed of 40 feet (good).
 
     Darkvision: Ogre mages can see in the dark up to 90 feet.
 
     Racial Hit Dice: An ogre mage begins with five levels of giant, which provide 5d8 Hit Dice, a base attack bonus of +3, and base saving throw bonuses of Fort +4, Ref +1, and Will +1.
 
-    Racial Skills: An ogre mage’s giant levels give it skill points equal to 8 x (2 + Int modifier [minimum 1]). Its class skills are Concentration, Listen, Spellcraft, and Spot.
+    Racial Skills: An ogre mage's giant levels give it skill points equal to 8 x (2 + Int modifier [minimum 1]). Its class skills are Concentration, Listen, Spellcraft, and Spot.
 
-    Racial Feats: An ogre mage’s giant levels give it two feats.
+    Racial Feats: An ogre mage's giant levels give it two feats.
 
     +5 natural armor bonus.
 
@@ -155,7 +155,7 @@ COMBAT
 
 Oozes attack any creatures they encounter. They lash out with pseudopods or simply engulf opponents with their bodies, which secrete acids that help them catch or digest their prey.
 
-Blindsight (Ex): An ooze’s entire body is a primitive sensory organ that can ascertain prey by scent and vibration within 60 feet.
+Blindsight (Ex): An ooze's entire body is a primitive sensory organ that can ascertain prey by scent and vibration within 60 feet.
 BLACK PUDDING
 	Black Pudding	Elder Black Pudding
 	Large Ooze	Gargantuan Ooze
@@ -190,15 +190,15 @@ Combat
 
 A black pudding attacks by grabbing and squeezing their prey.
 
-Acid (Ex): The creature secretes a digestive acid that dissolves organic material and metal quickly, but does not affect stone. Any melee hit or constrict attack deals acid damage, and the opponent’s armor and clothing dissolve and become useless immediately unless they succeed on DC 21 Reflex saves. A metal or wooden weapon that strikes a black pudding also dissolves immediately unless it succeeds on a DC 21 Reflex save. The save DCs are Constitution-based.
+Acid (Ex): The creature secretes a digestive acid that dissolves organic material and metal quickly, but does not affect stone. Any melee hit or constrict attack deals acid damage, and the opponent's armor and clothing dissolve and become useless immediately unless they succeed on DC 21 Reflex saves. A metal or wooden weapon that strikes a black pudding also dissolves immediately unless it succeeds on a DC 21 Reflex save. The save DCs are Constitution-based.
 
-The pudding’s acidic touch deals 21 points of damage per round to wooden or metal objects, but the ooze must remain in contact with the object for 1 full round to deal this damage.
+The pudding's acidic touch deals 21 points of damage per round to wooden or metal objects, but the ooze must remain in contact with the object for 1 full round to deal this damage.
 
-Constrict (Ex): A black pudding deals automatic slam and acid damage with a successful grapple check. The opponent’s clothing and armor take a –4 penalty on Reflex saves against the acid.
+Constrict (Ex): A black pudding deals automatic slam and acid damage with a successful grapple check. The opponent's clothing and armor take a –4 penalty on Reflex saves against the acid.
 
 Improved Grab (Ex): To use this ability, a black pudding must hit with its slam attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can constrict.
 
-Split (Ex): Slashing and piercing weapons deal no damage to a black pudding. Instead the creature splits into two identical puddings, each with half of the original’s current hit points (round down). A pudding with 10 hit points or less cannot be further split and dies if reduced to 0 hit points.
+Split (Ex): Slashing and piercing weapons deal no damage to a black pudding. Instead the creature splits into two identical puddings, each with half of the original's current hit points (round down). A pudding with 10 hit points or less cannot be further split and dies if reduced to 0 hit points.
 
 Skills: A black pudding has a +8 racial bonus on Climb checks and can always choose to take 10 on a Climb check, even if rushed or threatened.
 ELDER BLACK PUDDING
@@ -206,24 +206,24 @@ ELDER BLACK PUDDING
 The most ancient black puddings are vast pools of inky death.
 Combat
 
-The save DC for the elder black pudding’s acid attack (DC 29) is adjusted for its additional Hit Dice and higher Constitution score.
+The save DC for the elder black pudding's acid attack (DC 29) is adjusted for its additional Hit Dice and higher Constitution score.
 GELATINOUS CUBE
 Large Ooze Hit Dice: 4d10+32 (54 hp) Initiative: –5 Speed: 15 ft. (3 squares) Armor Class: 4 (–1 size, –5 Dex), touch 4, flat-footed 4 Base Attack/Grapple: +3/+7 Attack: Slam +2 melee (1d6 plus 1d6 acid) Full Attack: Slam +2 melee (1d6 plus 1d6 acid) Space/Reach: 10 ft./5 ft. Special Attacks: Acid, engulf, paralysis Special Qualities: Blindsight 60 ft., immunity to electricity, ooze traits, transparent Saves: Fort +9, Ref –4, Will –4 Abilities: Str 10, Dex 1, Con 26, Int —, Wis 1, Cha 1 Skills: — Feats: — Environment: Underground Organization: Solitary Challenge Rating: 3 Treasure: 1/10th coins, 50% goods (no nonmetal or nonstone), 50% items (no nonmetal or nonstone) Alignment: Always neutral Advancement: 5–12 HD (Large); 13–24 HD (Huge) Level Adjustment: —
 
     This creature looks like a thick wall of quivering, transparent protoplasm.
 
-The nearly transparent gelatinous cube travels slowly along dungeon corridors and cave floors, absorbing carrion, creatures, and trash. Inorganic material remains trapped and visible inside the cube’s body.
+The nearly transparent gelatinous cube travels slowly along dungeon corridors and cave floors, absorbing carrion, creatures, and trash. Inorganic material remains trapped and visible inside the cube's body.
 
 A typical gelatinous cube is 15 feet on a side and weighs about 50,000 pounds, though much larger specimens are not unknown.
 Combat
 
 A gelatinous cube attacks by slamming its body into its prey. It is capable of lashing out with a pseudopod, but usually engulfs foes.
 
-Acid (Ex): A gelatinous cube’s acid does not harm metal or stone.
+Acid (Ex): A gelatinous cube's acid does not harm metal or stone.
 
-Engulf (Ex): Although it moves slowly, a gelatinous cube can simply mow down Large or smaller creatures as a standard action. It cannot make a slam attack during a round in which it engulfs. The gelatinous cube merely has to move over the opponents, affecting as many as it can cover. Opponents can make opportunity attacks against the cube, but if they do so they are not entitled to a saving throw. Those who do not attempt attacks of opportunity must succeed on a DC 13 Reflex save or be engulfed; on a success, they are pushed back or aside (opponent’s choice) as the cube moves forward. Engulfed creatures are subject to the cube’s paralysis and acid, and are considered to be grappled and trapped within its body. The save DC is Strength-based and includes a +1 racial bonus.
+Engulf (Ex): Although it moves slowly, a gelatinous cube can simply mow down Large or smaller creatures as a standard action. It cannot make a slam attack during a round in which it engulfs. The gelatinous cube merely has to move over the opponents, affecting as many as it can cover. Opponents can make opportunity attacks against the cube, but if they do so they are not entitled to a saving throw. Those who do not attempt attacks of opportunity must succeed on a DC 13 Reflex save or be engulfed; on a success, they are pushed back or aside (opponent's choice) as the cube moves forward. Engulfed creatures are subject to the cube's paralysis and acid, and are considered to be grappled and trapped within its body. The save DC is Strength-based and includes a +1 racial bonus.
 
-Paralysis (Ex): A gelatinous cube secretes an anesthetizing slime. A target hit by a cube’s melee or engulf attack must succeed on a DC 20 Fortitude save or be paralyzed for 3d6 rounds. The cube can automatically engulf a paralyzed opponent. The save DC is Constitution-based.
+Paralysis (Ex): A gelatinous cube secretes an anesthetizing slime. A target hit by a cube's melee or engulf attack must succeed on a DC 20 Fortitude save or be paralyzed for 3d6 rounds. The cube can automatically engulf a paralyzed opponent. The save DC is Constitution-based.
 
 Transparent (Ex): Gelatinous cubes are hard to see, even under ideal conditions, and it takes a DC 15 Spot check to notice one. Creatures who fail to notice a cube and walk into it are automatically engulfed.
 GRAY OOZE
@@ -240,9 +240,9 @@ A gray ooze strikes like a snake, slamming opponents with its body.
 
 Acid (Ex): A gray ooze secretes a digestive acid that quickly dissolves organic material and metal, but not stone. Any melee hit or constrict attack deals acid damage. Armor or clothing dissolves and becomes useless immediately unless it succeeds on a DC 16 Reflex save. A metal or wooden weapon that strikes a gray ooze also dissolves immediately unless it succeeds on a DC 16 Reflex save. The save DCs are Constitution-based.
 
-The ooze’s acidic touch deals 16 points of damage per round to wooden or metal objects, but the ooze must remain in contact with the object for 1 full round to deal this damage.
+The ooze's acidic touch deals 16 points of damage per round to wooden or metal objects, but the ooze must remain in contact with the object for 1 full round to deal this damage.
 
-Constrict (Ex): A gray ooze deals automatic slam and acid damage with a successful grapple check. The opponent’s clothing and armor take a –4 penalty on Reflex saves against the acid.
+Constrict (Ex): A gray ooze deals automatic slam and acid damage with a successful grapple check. The opponent's clothing and armor take a –4 penalty on Reflex saves against the acid.
 
 Improved Grab (Ex): To use this ability, a gray ooze must hit with its slam attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can constrict.
 
@@ -265,18 +265,18 @@ Constrict (Ex): An ochre jelly deals automatic slam and acid damage with a succe
 
 Improved Grab (Ex): To use this ability, an ochre jelly must hit with its slam attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can constrict.
 
-Split (Ex): Slashing and piercing weapons and electricity attacks deal no damage to an ochre jelly. Instead the creature splits into two identical jellies, each with half of the original’s current hit points (round down). A jelly with 10 hit points or less cannot be further split and dies if reduced to 0 hit points.
+Split (Ex): Slashing and piercing weapons and electricity attacks deal no damage to an ochre jelly. Instead the creature splits into two identical jellies, each with half of the original's current hit points (round down). A jelly with 10 hit points or less cannot be further split and dies if reduced to 0 hit points.
 
 Skills: An ochre jelly has a +8 racial bonus on Climb checks and can always choose to take 10 on a Climb check, even if rushed or threatened.
 ORC
 Orc, 1st-Level Warrior
 Medium Humanoid (Orc) Hit Dice: 1d8+1 (5 hp) Initiative: +0 Speed: 30 ft. (6 squares) Armor Class: 13 (+3 studded leather armor), touch 10, flat-footed 13 Base Attack/Grapple: +1/+4 Attack: Falchion +4 melee (2d4+4/18–20) or javelin +1 ranged (1d6+3) Full Attack: Falchion +4 melee (2d4+4/18–20) or javelin +1 ranged (1d6+3) Space/Reach: 5 ft./5 ft. Special Attacks: — Special Qualities: Darkvision 60 ft., light sensitivity Saves: Fort +3, Ref +0, Will –2 Abilities: Str 17, Dex 11, Con 12, Int 8, Wis 7, Cha 6 Skills: Listen +1, Spot +1 Feats: Alertness Environment: Temperate hills Organization: Gang (2–4), squad (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or band (30–100 plus 150% noncombatants plus 1 3rd-level sergeant per 10 adults, 5 5th-level lieutenants, and 3 7th-level captains) Challenge Rating: 1/2 Treasure: Standard Alignment: Often chaotic evil Advancement: By character class Level Adjustment: +0
 
-    This creature looks like a primitive human with gray skin and coarse hair. It has a stooped posture, low forehead, and a piglike face with prominent lower canines that resemble a boar’s tusks.
+    This creature looks like a primitive human with gray skin and coarse hair. It has a stooped posture, low forehead, and a piglike face with prominent lower canines that resemble a boar's tusks.
 
 Orcs are aggressive humanoids that raid, pillage, and battle other creatures. They have a hatred of elves and dwarves that began generations ago, and often kill such creatures on sight.
 
-An orc’s hair usually is black. It has lupine ears and reddish eyes. Orcs prefer wearing vivid colors that many humans would consider unpleasant, such as blood red, mustard yellow, yellow-green, and deep purple. Their equipment is dirty and unkempt. An adult male orc is a little over 6 feet tall and weighs about 210 pounds. Females are slightly smaller.
+An orc's hair usually is black. It has lupine ears and reddish eyes. Orcs prefer wearing vivid colors that many humans would consider unpleasant, such as blood red, mustard yellow, yellow-green, and deep purple. Their equipment is dirty and unkempt. An adult male orc is a little over 6 feet tall and weighs about 210 pounds. Females are slightly smaller.
 
 When not actually fighting other creatures, orcs are usually planning raids or practicing their fighting skills.
 
@@ -303,7 +303,7 @@ Orc Traits (Ex): Orcs possess the following racial traits.
 
     +4 Strength, –2 Intelligence, –2 Wisdom, –2 Charisma.
 
-    An orc’s base land speed is 30 feet.
+    An orc's base land speed is 30 feet.
 
     Darkvision out to 60 feet.
 
@@ -325,7 +325,7 @@ Half-Orc Traits (Ex): Half-orcs possess the following racial traits.
 
     Medium size.
 
-    A half-orc’s base land speed is 30 feet.
+    A half-orc's base land speed is 30 feet.
 
     Darkvision: Half-orcs can see in the dark up to 60 feet.
 
@@ -342,7 +342,7 @@ Large Aberration Hit Dice: 6d8+9 (36 hp) Initiative: +0 Speed: 20 ft. (4 squares
 
 Otyughs are grotesque subterranean monsters that lurk within heaps of refuse. Although primarily scavengers that can eat almost any kind of refuse, they never object to a meal of fresh meat when the opportunity presents itself.
 
-An otyugh spends most of its time within its lair, which it keeps filled with carrion, offal, and all manner of similar trash. An otyugh usually covers itself with this vile stuff, leaving only its sensory stalk exposed (the stalk also carries the otyugh’s olfactory organ) and lies there for hours, shoveling food into its mouth. Intelligent subterranean beings sometimes coexist with otyughs, which they regard as convenient garbage disposals: They dump their refuse in the lair of the otyugh, which generally refrains from attacking them.
+An otyugh spends most of its time within its lair, which it keeps filled with carrion, offal, and all manner of similar trash. An otyugh usually covers itself with this vile stuff, leaving only its sensory stalk exposed (the stalk also carries the otyugh's olfactory organ) and lies there for hours, shoveling food into its mouth. Intelligent subterranean beings sometimes coexist with otyughs, which they regard as convenient garbage disposals: They dump their refuse in the lair of the otyugh, which generally refrains from attacking them.
 
 A typical otyugh has a body 8 feet in diameter and weighs about 500 pounds.
 
@@ -363,7 +363,7 @@ Large Magical Beast Hit Dice: 4d10+4 (26 hp) Initiative: +3 Speed: 10 ft. (2 squ
 
 Giant owls are nocturnal birds of prey, feared for their ability to hunt and attack in near silence. They are intelligent, and though naturally suspicious, sometimes associate with good creatures.
 
-They attack creatures that appear threatening, especially those intent on raiding the owls’ nest for eggs or fledglings, which fetch a handsome price in many civilized areas. Young owls can be trained and are prized as aerial mounts.
+They attack creatures that appear threatening, especially those intent on raiding the owls' nest for eggs or fledglings, which fetch a handsome price in many civilized areas. Young owls can be trained and are prized as aerial mounts.
 
 A typical giant owl stands about 9 feet tall, has a wingspan of up to 20 feet, and resembles its smaller cousins in nearly every way except size.
 
@@ -389,11 +389,11 @@ Carrying Capacity: A light load for a giant owl is up to 300 pounds; a medium lo
 OWLBEAR
 Large Magical Beast Hit Dice: 5d10+25 (52 hp) Initiative: +1 Speed: 30 ft. (6 squares) Armor Class: 15 (–1 size, +1 Dex, +5 natural), touch 10, flat-footed 14 Base Attack/Grapple: +5/+14 Attack: Claw +9 melee (1d6+5) Full Attack: 2 claws +9 melee (1d6+5) and bite +4 melee (1d8+2) Space/Reach: 10 ft./5 ft. Special Attacks: Improved grab Special Qualities: Scent Saves: Fort +9, Ref +5, Will +2 Abilities: Str 21, Dex 12, Con 21, Int 2, Wis 12, Cha 10 Skills: Listen +8, Spot +8 Feats: Alertness, Track Environment: Temperate forests Organization: Solitary, pair, or pack (3–8) Challenge Rating: 4 Treasure: None Alignment: Always neutral Advancement: 6–8 HD (Large); 9–15 HD (Huge) Level Adjustment: —
 
-    This creature has a thick, shaggy coat of feathers and fur. Its body is like a bear’s, but it has an avian head with big, round eyes and a hooked beak.
+    This creature has a thick, shaggy coat of feathers and fur. Its body is like a bear's, but it has an avian head with big, round eyes and a hooked beak.
 
 Owlbears are extraordinarily vicious predators with a reputation for ferocity, aggression, and sheer ill temper. They tend to attack nearly anything that moves without provocation.
 
-Scholars have long debated the origins of the owlbear. The most common theory is that a demented wizard created the first specimen by crossing a giant owl with a bear. An owlbear’s coat ranges in color from brown-black to yellowish brown; its beak is a dull ivory color. A full-grown male can stand as tall as 8 feet and weigh up to 1,500 pounds. Adventurers who have survived encounters with the creature often speak of the bestial madness they glimpsed in its red-rimmed eyes.
+Scholars have long debated the origins of the owlbear. The most common theory is that a demented wizard created the first specimen by crossing a giant owl with a bear. An owlbear's coat ranges in color from brown-black to yellowish brown; its beak is a dull ivory color. A full-grown male can stand as tall as 8 feet and weigh up to 1,500 pounds. Adventurers who have survived encounters with the creature often speak of the bestial madness they glimpsed in its red-rimmed eyes.
 
 Owlbears inhabit wilderness areas, making their lairs within tangled forests or in shallow underground caverns. They can be active during the day or night, depending on the habits of the available prey. Adults live in mated pairs and hunt in packs, leaving their young in the lair. A lair usually has 1d6 young, fetching a price of 3,000 gp each in many civilized areas. While owlbears cannot be domesticated, they can still be placed in strategically important areas as free-roaming guardians. Professional trainers charge 2,000 gp to rear or train an owlbear (DC 23 for a young creature, DC 30 for an adult).
 COMBAT
@@ -451,7 +451,7 @@ Large Magical Beast Hit Dice: 5d10+15 (42 hp) Initiative: +7 Speed: 40 ft. (8 sq
 
 Phase spiders are aggressive predators that can move quickly from the Ethereal Plane to attack opponents on the Material Plane.
 
-A typical phase spider’s body is 8 feet long. It weighs about 700 pounds.
+A typical phase spider's body is 8 feet long. It weighs about 700 pounds.
 
 Phase spiders cannot speak.
 COMBAT
@@ -470,7 +470,7 @@ Medium Aberration (Shapechanger) Hit Dice: 15d8+30 (97 hp) Initiative: +6 Speed:
 
 A phasm is an amorphous creature that can assume the guise of almost any other creature or object.
 
-Its shapeshifting ability frees a phasm from most material needs, which usually leads it to a life of exploration, hedonism, or philosophical contemplation. There’s no telling where a phasm will turn up, nor what it will do if discovered. They are natural spies but notoriously unreliable, since they feel no particular need to report what they learn. They have an affinity for doppelgangers and sometimes ally themselves with groups of them for security—or just for the fun of it.
+Its shapeshifting ability frees a phasm from most material needs, which usually leads it to a life of exploration, hedonism, or philosophical contemplation. There's no telling where a phasm will turn up, nor what it will do if discovered. They are natural spies but notoriously unreliable, since they feel no particular need to report what they learn. They have an affinity for doppelgangers and sometimes ally themselves with groups of them for security—or just for the fun of it.
 
 A phasm in its natural form is about 5 feet in diameter and 2 feet high at the center. Swirls of color indicate sensory organs. In this form, a phasm slithers about like an ooze and can attack with a pseudopod. It weighs about 400 pounds.
 
@@ -494,7 +494,7 @@ PLANETOUCHED
 
 Planetouched is a general word to describe someone who can trace his or her bloodline back to an outsider, usually a fiend or celestial.
 
-The effects of having a supernatural being in one’s heritage last for many generations. Although not as dramatically altered as a half-celestial or a half-fiend, planetouched still retain some special qualities.
+The effects of having a supernatural being in one's heritage last for many generations. Although not as dramatically altered as a half-celestial or a half-fiend, planetouched still retain some special qualities.
 
 The two planetouched varieties described here are the most common. Aasimars are humans with some trace of celestial blood in their veins, and tieflings have some fiendishness in their family tree.
 
@@ -525,7 +525,7 @@ Aasimar characters possess the following racial traits.
 
     Medium size.
 
-    An aasimar’s base land speed is 30 feet.
+    An aasimar's base land speed is 30 feet.
 
     Darkvision: Aasimars can see in the dark up to 60 feet.
 
@@ -569,7 +569,7 @@ Tiefling characters possess the following racial traits.
 
     Medium size.
 
-    A tiefling’s base land speed is 30 feet.
+    A tiefling's base land speed is 30 feet.
 
     Darkvision out to 60 feet.
 
@@ -603,16 +603,16 @@ A pseudodragon can deliver a vicious bite, but its principal weapon is its sting
 
 Poison (Ex): Injury, Fortitude DC 14, initial damage sleep for 1 minute, secondary damage sleep for 1d3 hours. The save DC is Constitution-based and includes a +2 racial bonus.
 
-Blindsense (Ex): A pseudodragon can locate creatures within 60 feet by nonvisual means (mostly hearing and scent, but also by noticing vibration and other environmental clues). Opponents the pseudodragon can’t actually see still have total concealment against the pseudodragon.
+Blindsense (Ex): A pseudodragon can locate creatures within 60 feet by nonvisual means (mostly hearing and scent, but also by noticing vibration and other environmental clues). Opponents the pseudodragon can't actually see still have total concealment against the pseudodragon.
 
 Telepathy (Su): Pseudodragons can communicate telepathically with creatures that speak Common or Sylvan, provided they are within 60 feet.
 
 Skills: Pseudodragons have a chameleonlike ability that grants them a +4 racial bonus on Hide checks. *In forests or overgrown areas, this bonus improves to +8.
 PSEUDODRAGON COMPANIONS
 
-A pseudodragon may very rarely seek humanoid companionship. It stalks a candidate silently for days, reading his or her thoughts and judging his or her deeds. If it finds the candidate promising, the pseudodragon presents itself as a potential companion and observes the other’s reaction. If the candidate seems delighted and promises to take very good care of it, the pseudodragon accepts. Otherwise, it flies away.
+A pseudodragon may very rarely seek humanoid companionship. It stalks a candidate silently for days, reading his or her thoughts and judging his or her deeds. If it finds the candidate promising, the pseudodragon presents itself as a potential companion and observes the other's reaction. If the candidate seems delighted and promises to take very good care of it, the pseudodragon accepts. Otherwise, it flies away.
 
-A pseudodragon’s personality has been described as catlike. At times the creature seems arrogant, demanding, and less than helpful. It is willing to serve—provided that it is well fed and groomed, and receives lots of attention. The companion must pamper it and make it feel like the most important thing in his or her life. If the pseudodragon is mistreated or insulted, it will leave—or worse, play pranks when least expected. Pseudodragons particularly dislike cruelty and will not serve cruel masters.
+A pseudodragon's personality has been described as catlike. At times the creature seems arrogant, demanding, and less than helpful. It is willing to serve—provided that it is well fed and groomed, and receives lots of attention. The companion must pamper it and make it feel like the most important thing in his or her life. If the pseudodragon is mistreated or insulted, it will leave—or worse, play pranks when least expected. Pseudodragons particularly dislike cruelty and will not serve cruel masters.
 
 A pseudodragon egg can fetch a price of up to 10,000 gp, and a hatchling as much as 20,000 gp. Pseudodragons have a life span of 10 to 15 years. Like dragons, they are attracted to bright, shiny objects.
 PURPLE WORM
@@ -633,17 +633,17 @@ Improved Grab (Ex): To use this ability, a purple worm must hit with its bite at
 
 Poison (Ex): Injury, Fortitude DC 25, initial damage 1d6 Str, secondary damage 2d6 Str. The save DC is Constitution-based.
 
-Swallow Whole (Ex): A purple worm can try to swallow a grabbed opponent of a smaller size than itself by making a successful grapple check. Once inside, the opponent takes 2d8+12 points of crushing damage plus 8 points of acid damage per round from the worm’s gizzard. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 25 points of damage to the gizzard (AC 17). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out. A Gargantuan worm’s interior can hold 2 Large, 8 Medium, 32 Small, 128 Tiny, or 512 Diminutive or smaller opponents.
+Swallow Whole (Ex): A purple worm can try to swallow a grabbed opponent of a smaller size than itself by making a successful grapple check. Once inside, the opponent takes 2d8+12 points of crushing damage plus 8 points of acid damage per round from the worm's gizzard. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 25 points of damage to the gizzard (AC 17). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out. A Gargantuan worm's interior can hold 2 Large, 8 Medium, 32 Small, 128 Tiny, or 512 Diminutive or smaller opponents.
 
 Skills: A purple worm has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 RAKSHASA
 Medium Outsider (Native) Hit Dice: 7d8+21 (52 hp) Initiative: +2 Speed: 40 ft. (8 squares) Armor Class: 21 (+2 Dex, +9 natural), touch 12, flat-footed 19 Base Attack/Grapple: +7/+8 Attack: Claw +8 melee (1d4+1) Full Attack: 2 claws +8 melee (1d4+1) and bite +3 melee (1d6) Space/Reach: 5 ft./5 ft. Special Attacks: Detect thoughts, spells Special Qualities: Change shape, damage reduction 15/good and piercing, darkvision 60 ft., spell resistance 27 Saves: Fort +8, Ref +7, Will +6 Abilities: Str 12, Dex 14, Con 16, Int 13, Wis 13, Cha 17 Skills: Bluff +17*, Concentration +13, Diplomacy +7, Disguise +17 (+19 acting)*, Intimidate +5, Listen +13, Move Silently +13, Perform (oratory) +13, Sense Motive +11, Spellcraft +11, Spot +11 Feats: Alertness, Combat Casting, Dodge Environment: Warm marshes Organization: Solitary Challenge Rating: 10 Treasure: Standard coins; double goods; standard items Alignment: Always lawful evil Advancement: By character class Level Adjustment: +7
 
-    This being looks like a humanoid tiger garbed in expensive clothes. The body seems mostly human except for a luxurious coat of tiger’s fur and its tiger head.
+    This being looks like a humanoid tiger garbed in expensive clothes. The body seems mostly human except for a luxurious coat of tiger's fur and its tiger head.
 
 Some say rakshasas are the very embodiment of evil. Few beings are more malevolent.
 
-A closer look at a rakshasa reveals that the palms of its hands are where the backs of the hands would be on a human. While this doesn’t detract from the creature’s manual dexterity, it makes a rakshasa look very disturbing to those unfamiliar with the creature.
+A closer look at a rakshasa reveals that the palms of its hands are where the backs of the hands would be on a human. While this doesn't detract from the creature's manual dexterity, it makes a rakshasa look very disturbing to those unfamiliar with the creature.
 
 A rakshasa is about the same height and weight as a human.
 
@@ -662,13 +662,13 @@ Typical Sorcerer Spells Known (6/7/7/5; save DC 13 + spell level):
 
 1st—charm person, mage armor, magic missile, shield, silent image;
 
-2nd—bear’s endurance, invisibility, acid arrow;
+2nd—bear's endurance, invisibility, acid arrow;
 
 3rd—haste, suggestion.
 
 Change Shape (Su): A rakshasa can assume any humanoid form, or revert to its own form, as a standard action. In humanoid form, a rakshasa loses its claw and bite attacks (although it often equips itself with weapons and armor instead). A rakshasa remains in one form until it chooses to assume a new one. A change in form cannot be dispelled, but the rakshasa reverts to its natural form when killed. A true seeing spell reveals its natural form.
 
-Skills: A rakshasa has a +4 racial bonus on Bluff and Disguise checks. *When using change shape, a rakshasa gains an additional +10 circumstance bonus on Disguise checks. If reading an opponent’s mind, its circumstance bonus on Bluff and Disguise checks increases by a further +4.
+Skills: A rakshasa has a +4 racial bonus on Bluff and Disguise checks. *When using change shape, a rakshasa gains an additional +10 circumstance bonus on Disguise checks. If reading an opponent's mind, its circumstance bonus on Bluff and Disguise checks increases by a further +4.
 RAKSHASAS AS CHARACTERS
 
 Rakshasa characters possess the following racial traits.
@@ -677,23 +677,23 @@ Rakshasa characters possess the following racial traits.
 
     Medium size.
 
-    A rakshasa’s base land speed is 40 feet.
+    A rakshasa's base land speed is 40 feet.
 
     Darkvision out to 60 feet.
 
     Racial Hit Dice: A rakshasa begins with seven levels of outsider, which provide 7d8 Hit Dice, a base attack bonus of +7, and base saving throw bonuses of Fort +5, Ref +5, and Will +5.
 
-    Racial Skills: A rakshasa’s outsider levels give it skill points equal to 10 x (8 + Int modifier). Its class skills are Bluff, Disguise, Listen, Move Silently, Perform, Sense Motive, and Spot. A rakshasa has a +4 racial bonus on Bluff and Disguise checks, and it can gain further bonuses by using change shape (+10 on Disguise checks) and detect thoughts (+4 on Bluff and Disguise checks).
+    Racial Skills: A rakshasa's outsider levels give it skill points equal to 10 x (8 + Int modifier). Its class skills are Bluff, Disguise, Listen, Move Silently, Perform, Sense Motive, and Spot. A rakshasa has a +4 racial bonus on Bluff and Disguise checks, and it can gain further bonuses by using change shape (+10 on Disguise checks) and detect thoughts (+4 on Bluff and Disguise checks).
 
-    Racial Feats: A rakshasa’s outsider levels give it three feats.
+    Racial Feats: A rakshasa's outsider levels give it three feats.
 
     +9 natural armor bonus.
 
     Natural Weapons: Bite (1d6) and 2 claws (1d4).
 
-    Detect Thoughts (Su): The save DC is 13 + the character’s Cha modifier.
+    Detect Thoughts (Su): The save DC is 13 + the character's Cha modifier.
 
-    Spells: A rakshasa character casts spells as a 7th-level sorcerer. If the character takes additional levels of sorcerer, these levels stack with the rakshasa’s base spellcasting ability for spells known, spells per day, and other effects dependent on caster level. A rakshasa character likewise uses the sum of its racial spellcasting levels and class levels to determine the abilities of its familiar.
+    Spells: A rakshasa character casts spells as a 7th-level sorcerer. If the character takes additional levels of sorcerer, these levels stack with the rakshasa's base spellcasting ability for spells known, spells per day, and other effects dependent on caster level. A rakshasa character likewise uses the sum of its racial spellcasting levels and class levels to determine the abilities of its familiar.
 
     Special Qualities (see above): Change shape, damage reduction 15/good and piercing, spell resistance equal to 27 + class levels.
 
@@ -712,7 +712,7 @@ Rasts swarm in isolated pockets on distant planes, particularly the Elemental Pl
 
 At its heart, a rast is a creature of ash and cinder, but it feasts on blood with a lust that would shame most normal beasts. A rast has anywhere from ten to fifteen claws, though it can only use four at once.
 
-A rast has a body about the size of a large dog’s, with a head almost as large as the body. It weighs about 200 pounds.
+A rast has a body about the size of a large dog's, with a head almost as large as the body. It weighs about 200 pounds.
 COMBAT
 
 Rasts attack with a frightening, brutal cunning. The creatures paralyze as many of their foes as possible, then attack any that are still moving. A rast can claw or bite, but cannot do both during the same round.
@@ -740,7 +740,7 @@ Ravids fight only in self-defense. A ravid itself is not very powerful but is al
 
 Positive Energy Lash (Su): A ravid can make a touch attack or hit with a claw or tail slap attack to infuse a target with positive energy. The energy produces an unpleasant tingle in living creatures, and against undead foes (even incorporeal ones) it deals 2d10 points of damage.
 
-Animate Objects (Su): Once per round, a random object within 20 feet of a ravid animates as though by the spell animate objects (caster level 20th). These objects defend the ravid to the best of their ability, but the ravid isn’t intelligent enough to employ elaborate tactics with them.
+Animate Objects (Su): Once per round, a random object within 20 feet of a ravid animates as though by the spell animate objects (caster level 20th). These objects defend the ravid to the best of their ability, but the ravid isn't intelligent enough to employ elaborate tactics with them.
 
 Flight (Su): A ravid can cease or resume flight as a free action. A ravid that loses this ability falls and can perform only a single action (either a move action or an attack action) each round.
 
@@ -763,9 +763,9 @@ Remorhazes hide under the snow and ice until they hear movement above them, then
 
 Improved Grab (Ex): To use this ability, a remorhaz must hit an opponent at least one size category smaller than itself with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can attempt to swallow the opponent the following round.
 
-Swallow Whole (Ex): When a remorhaz begins its turn with a grappled opponent in its mouth, it can swallow that opponent with a successful grapple check. Once inside, the opponent takes 2d8+12 points of bludgeoning damage plus 8d6 points of fire damage per round from the remorhaz’s gizzard. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 25 points of damage to the gizzard (AC 15). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out. A Huge remorhaz’s interior can hold 2 Large, 4 Medium, 8 Small, 32 Tiny, 128 Diminutive, or 512 Fine or smaller opponents.
+Swallow Whole (Ex): When a remorhaz begins its turn with a grappled opponent in its mouth, it can swallow that opponent with a successful grapple check. Once inside, the opponent takes 2d8+12 points of bludgeoning damage plus 8d6 points of fire damage per round from the remorhaz's gizzard. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 25 points of damage to the gizzard (AC 15). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out. A Huge remorhaz's interior can hold 2 Large, 4 Medium, 8 Small, 32 Tiny, 128 Diminutive, or 512 Fine or smaller opponents.
 
-Heat (Ex): An enraged remorhaz generates heat so intense that anything touching its body takes 8d6 points of fire damage. Creatures striking a remorhaz with natural attacks or unarmed attacks are subject to this damage, but creatures striking with melee weapons do not take damage from the remorhaz’s heat. This heat can melt or char weapons; any weapon that strikes a remorhaz is allowed a DC 18 Fortitude save to avoid destruction. The save DC is Constitution-based.
+Heat (Ex): An enraged remorhaz generates heat so intense that anything touching its body takes 8d6 points of fire damage. Creatures striking a remorhaz with natural attacks or unarmed attacks are subject to this damage, but creatures striking with melee weapons do not take damage from the remorhaz's heat. This heat can melt or char weapons; any weapon that strikes a remorhaz is allowed a DC 18 Fortitude save to avoid destruction. The save DC is Constitution-based.
 
 Skills: Remorhazes have a +4 racial bonus on Listen checks.
 ROC
@@ -775,7 +775,7 @@ Gargantuan Animal Hit Dice: 18d8+126 (207 hp) Initiative: +2 Speed: 20 ft. (4 sq
 
 Almost too big to be believed, rocs are huge birds of prey that dwell in warm mountainous regions and are known for carrying off large animals (cattle, horses, even elephants).
 
-A roc’s plumage is either dark brown or golden from head to tail. In a few rare instances, red, black, or white rocs are sighted, but they are often considered bad omens. These enormous creatures are 30 feet long from the beak to the base of the tail, with wingspans as wide as 80 feet. A roc weighs about 8,000 pounds.
+A roc's plumage is either dark brown or golden from head to tail. In a few rare instances, red, black, or white rocs are sighted, but they are often considered bad omens. These enormous creatures are 30 feet long from the beak to the base of the tail, with wingspans as wide as 80 feet. A roc weighs about 8,000 pounds.
 
 Rocs lair in vast nests made from trees, branches, lumber, and the like. They prefer to dwell high in the mountains, far from other rocs, to avoid straining their food supply; they hunt within a radius of about 10 miles around their nests.
 COMBAT
@@ -790,20 +790,20 @@ Large Magical Beast Hit Dice: 10d10+30 (85 hp) Initiative: +5 Speed: 10 ft. (2 s
 
 Ropers are hideous creatures that lurk in the deep caverns of the world. They are altogether evil and far more intelligent than most people would judge by their appearance.
 
-A roper stands some 9 feet tall and tapers from 3 or 4 feet in diameter at the base to 1 foot across at the top. It weighs 2,200 pounds. A roper’s coloration and temperature change to match the features of the surrounding cave.
+A roper stands some 9 feet tall and tapers from 3 or 4 feet in diameter at the base to 1 foot across at the top. It weighs 2,200 pounds. A roper's coloration and temperature change to match the features of the surrounding cave.
 
 Ropers speak Terran and Undercommon.
 COMBAT
 
 A roper hunts by standing very still and imitating a bit of rock. This tactic often allows it to attack with surprise. When prey comes within reach, it lashes out with its strands. In melee, it bites adjacent opponents with its powerful maw.
 
-Drag (Ex): If a roper hits with a strand attack, the strand latches onto the opponent’s body. This deals no damage but drags the stuck opponent 10 feet closer each subsequent round (provoking no attack of opportunity) unless that creature breaks free, which requires a DC 23 Escape Artist check or a DC 19 Strength check. The check DCs are Strength-based, and the Escape Artist DC includes a +4 racial bonus. A roper can draw in a creature within 10 feet of itself and bite with a +4 attack bonus in the same round.
+Drag (Ex): If a roper hits with a strand attack, the strand latches onto the opponent's body. This deals no damage but drags the stuck opponent 10 feet closer each subsequent round (provoking no attack of opportunity) unless that creature breaks free, which requires a DC 23 Escape Artist check or a DC 19 Strength check. The check DCs are Strength-based, and the Escape Artist DC includes a +4 racial bonus. A roper can draw in a creature within 10 feet of itself and bite with a +4 attack bonus in the same round.
 
-A strand has 10 hit points and can be attacked by making a successful sunder attempt. However, attacking a roper’s strand does not provoke an attack of opportunity. If the strand is currently attached to a target, the roper takes a –4 penalty on its opposed attack roll to resist the sunder attempt. Severing a strand deals no damage to a roper.
+A strand has 10 hit points and can be attacked by making a successful sunder attempt. However, attacking a roper's strand does not provoke an attack of opportunity. If the strand is currently attached to a target, the roper takes a –4 penalty on its opposed attack roll to resist the sunder attempt. Severing a strand deals no damage to a roper.
 
 Strands (Ex): Most encounters with a roper begin when it fires strong, sticky strands. The creature can have up to six strands at once, and they can strike up to 50 feet away (no range increment). If a strand is severed, the roper can extrude a new one on its next turn as a free action.
 
-Weakness (Ex): A roper’s strands can sap an opponent’s strength. Anyone grabbed by a strand must succeed on a DC 18 Fortitude save or take 2d8 points of Strength damage. The save DC is Constitution-based.
+Weakness (Ex): A roper's strands can sap an opponent's strength. Anyone grabbed by a strand must succeed on a DC 18 Fortitude save or take 2d8 points of Strength damage. The save DC is Constitution-based.
 
 Skills: *Ropers have a +8 racial bonus on Hide checks in stony or icy areas.
 RUST MONSTER
@@ -813,7 +813,7 @@ Medium Aberration Hit Dice: 5d8+5 (27 hp) Initiative: +3 Speed: 40 ft. (8 square
 
 Most fighters would rather face an army of orcs than confront a rust monster. These creatures corrode and eat metal objects and have ruined the armor, shields, and weapons of countless adventurers.
 
-The hide of these creatures varies in color from a yellowish tan underside to a rust-red upper back. A rust monster’s prehensile antennae can rust metals on contact.
+The hide of these creatures varies in color from a yellowish tan underside to a rust-red upper back. A rust monster's prehensile antennae can rust metals on contact.
 
 The typical rust monster measures 5 feet long and 3 feet high, weighing 200 pounds.
 COMBAT

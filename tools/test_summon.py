@@ -73,7 +73,7 @@ class SummonListTest(unittest.TestCase):
                          ('Celestial porpoise1', True))
         self.assertFalse(self.rows('summon-monster-i')['levels']['1'][0]['aquaticOnly'])
         self.assertEqual(self.rows('summon-natures-ally-ix')['footnotes'],
-                         ['* Can cast Otto\u2019s Irresistible Dance'])
+                         ['* Can cast Otto\'s Irresistible Dance'])
         self.assertEqual(len(self.rows('summon-natures-ally-vi')['footnotes']), 1)
         self.assertEqual(self.rows('summon-natures-ally-viii')['footnotes'], [])
         pixie = self.rows('summon-natures-ally-ix')['levels']['9'][2]

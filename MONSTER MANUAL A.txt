@@ -9,7 +9,7 @@ The aboleth is a revolting fishlike amphibian found primarily in subterranean la
 
 An aboleth has a pink belly. Four pulsating blueblack orifices line the bottom of its body and secrete gray slime that smells like rancid grease. It uses its tail for propulsion in the water and drags itself along with its tentacles on land. An aboleth weighs about 6,500 pounds.
 
-Aboleths are cruel and highly intelligent, making them dangerous predators. They know many ancient and terrible secrets, for they inherit their parents’ knowledge at birth and assimilate the memories of all they consume.
+Aboleths are cruel and highly intelligent, making them dangerous predators. They know many ancient and terrible secrets, for they inherit their parents' knowledge at birth and assimilate the memories of all they consume.
 
 Aboleths are smart enough to refrain from immediately attacking land dwellers who draw near. Instead they hang back, hoping their prey will enter the water, which they often make appear cool, clear, and refreshing with their powers of illusion. Aboleths also use their psionic abilities to enslave individuals for use against their own companions.
 
@@ -21,13 +21,13 @@ COMBAT
 
 An aboleth attacks by flailing with its long, slimy tentacles, though it prefers to fight from a distance using its illusion powers.
 
-Enslave (Su): Three times per day, an aboleth can attempt to enslave any one living creature within 30 feet. The target must succeed on a DC 17 Will save or be affected as though by a dominate person spell (caster level 16th). An enslaved creature obeys the aboleth’s telepathic commands until freed by remove curse, and can attempt a new Will save every 24 hours to break free. The control is also broken if the aboleth dies or travels more than 1 mile from its slave. The save DC is Charisma-based.
+Enslave (Su): Three times per day, an aboleth can attempt to enslave any one living creature within 30 feet. The target must succeed on a DC 17 Will save or be affected as though by a dominate person spell (caster level 16th). An enslaved creature obeys the aboleth's telepathic commands until freed by remove curse, and can attempt a new Will save every 24 hours to break free. The control is also broken if the aboleth dies or travels more than 1 mile from its slave. The save DC is Charisma-based.
 
 Psionics (Sp): Effective caster level 16th. The save DCs are Charisma-based.
 
 At will—hypnotic pattern (DC 15), illusory wall (DC 17), mirage arcana (DC 18), persistent image (DC 18), programmed image (DC 19), project image (DC 19), veil (DC 20).
 
-Slime (Ex): A blow from an aboleth’s tentacle can cause a terrible affliction. A creature hit by a tentacle must succeed on a DC 19 Fortitude save or begin to transform over the next 1d4+1 minutes, the skin gradually becoming a clear, slimy membrane. An afflicted creature must remain moistened with cool, fresh water or take 1d12 points of damage every 10 minutes. The slime reduces the creature’s natural armor bonus by 1 (but never to less than 0). The save DC is Constitution-based.
+Slime (Ex): A blow from an aboleth's tentacle can cause a terrible affliction. A creature hit by a tentacle must succeed on a DC 19 Fortitude save or begin to transform over the next 1d4+1 minutes, the skin gradually becoming a clear, slimy membrane. An afflicted creature must remain moistened with cool, fresh water or take 1d12 points of damage every 10 minutes. The slime reduces the creature's natural armor bonus by 1 (but never to less than 0). The save DC is Constitution-based.
 
 A remove disease spell cast before the transformation is complete will restore an afflicted creature to normal. Afterward, however, only a heal or mass heal spell can reverse the affliction.
 
@@ -47,23 +47,23 @@ COMBAT
 
 In close combat, an achaierai lashes out with two of its four legs and snaps with its powerful beak. It makes frequent use of its Spring Attack feat to strike quickly and then retreat out of range before an enemy can counterattack.
 
-An achaierai’s natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction.
+An achaierai's natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction.
 
 Black Cloud (Ex): Up to three times per day an achaierai can release a choking, toxic black cloud. Those other than achaierai within 10 feet instantly take 2d6 points of damage. They must also succeed on a DC 15 Fortitude save or be affected for 3 hours as though by an insanity spell (caster level 16th). The save DC is Constitution-based.
 
 ALLIP
 Medium Undead (Incorporeal) Hit Dice: 4d12 (26 hp) Initiative: +5 Speed: Fly 30 ft. (perfect) (6 squares) Armor Class: 15 (+1 Dex, +4 deflection), touch 15, flat-footed 14 Base Attack/Grapple: +2/— Attack: Incorporeal touch +3 melee (1d4 Wisdom drain) Full Attack: Incorporeal touch +3 melee (1d4 Wisdom drain) Space/Reach: 5 ft./5 ft. Special Attacks: Babble, madness, Wisdom drain Special Qualities: Darkvision 60 ft., incorporeal traits, +2 turn resistance, undead traits Saves: Fort +1, Ref +4, Will +4 Abilities: Str —, Dex 12, Con —, Int 11, Wis 11, Cha 18 Skills: Hide +8, Intimidate +7, Listen +7, Search +4, Spot +7, Survival +0 (+2 following tracks) Feats: Improved Initiative, Lightning Reflexes Environment: Any Organization: Solitary Challenge Rating: 3 Treasure: None Alignment: Always neutral evil Advancement: 5–12 HD (Medium) Level Adjustment: —
 
-    The creature that floats before you is like a thing out of nightmare. It has a vaguely humanoid shape, but it’s a shape without features that has been distorted and bristles with madness. From the waist down, it trails away into vaporous nothingness, leaving a faint trace of fog behind it as it moves.
+    The creature that floats before you is like a thing out of nightmare. It has a vaguely humanoid shape, but it's a shape without features that has been distorted and bristles with madness. From the waist down, it trails away into vaporous nothingness, leaving a faint trace of fog behind it as it moves.
 
 An allip is the spectral remains of someone driven to suicide by a madness that afflicted it in life. It craves only revenge and unrelentingly pursues those who tormented it in life and pushed it over the brink.
 
 An allip cannot speak intelligibly
 COMBAT
 
-An allip is unable to cause physical harm, although it doesn’t appear to know that. It keeps flailing away at enemies, yet it inflicts no wounds.
+An allip is unable to cause physical harm, although it doesn't appear to know that. It keeps flailing away at enemies, yet it inflicts no wounds.
 
-Babble (Su): An allip constantly mutters and whines to itself, creating a hypnotic effect. All sane creatures within 60 feet of the allip must succeed on a DC 16 Will save or be affected as though by a hypnotism spell for 2d4 rounds. This is a sonic mind-affecting compulsion effect. Creatures that successfully save cannot be affected by the same allip’s babble for 24 hours. The save DC is Charisma-based.
+Babble (Su): An allip constantly mutters and whines to itself, creating a hypnotic effect. All sane creatures within 60 feet of the allip must succeed on a DC 16 Will save or be affected as though by a hypnotism spell for 2d4 rounds. This is a sonic mind-affecting compulsion effect. Creatures that successfully save cannot be affected by the same allip's babble for 24 hours. The save DC is Charisma-based.
 
 Madness (Su): Anyone targeting an allip with a thought detection, mind control, or telepathic ability makes direct contact with its tortured mind and takes 1d4 points of Wisdom damage.
 
@@ -80,9 +80,9 @@ All angels are blessed with comely looks, though their actual appearances vary w
 Angels speak Celestial, Infernal, and Draconic, though they can speak with almost any creature because of their tongues ability.
 COMBAT
 
-Though they are honorable and good, angels don’t hesitate to back up their arguments with their weapons and other powers when necessary. Though they do not relish combat, they do not hesitate to take the battle to the enemy. In combat, most angels make full use of their mobility and their ability to attack at a distance.
+Though they are honorable and good, angels don't hesitate to back up their arguments with their weapons and other powers when necessary. Though they do not relish combat, they do not hesitate to take the battle to the enemy. In combat, most angels make full use of their mobility and their ability to attack at a distance.
 
-Angel Traits: An angel possesses the following traits (unless otherwise noted in a creature’s entry).
+Angel Traits: An angel possesses the following traits (unless otherwise noted in a creature's entry).
 
     Darkvision out to 60 feet and low-light vision.
 
@@ -92,9 +92,9 @@ Angel Traits: An angel possesses the following traits (unless otherwise noted in
 
     +4 racial bonus on saves against poison.
 
-    Protective Aura (Su): Against attacks made or effects created by evil creatures, this ability provides a +4 deflection bonus to AC and a +4 resistance bonus on saving throws to anyone within 20 feet of the angel. Otherwise, it functions as a magic circle against evil effect and a lesser globe of invulnerability, both with a radius of 20 feet (caster level equals angel’s HD). This aura can be dispelled, but the angel can create it again as a free action on its next turn. (The defensive benefits from the circle are not included in an angel’s statistics block.)
+    Protective Aura (Su): Against attacks made or effects created by evil creatures, this ability provides a +4 deflection bonus to AC and a +4 resistance bonus on saving throws to anyone within 20 feet of the angel. Otherwise, it functions as a magic circle against evil effect and a lesser globe of invulnerability, both with a radius of 20 feet (caster level equals angel's HD). This aura can be dispelled, but the angel can create it again as a free action on its next turn. (The defensive benefits from the circle are not included in an angel's statistics block.)
 
-    Tongues (Su): All angels can speak with any creature that has a language, as though using a tongues spell (caster level equal to angel’s Hit Dice). This ability is always active.
+    Tongues (Su): All angels can speak with any creature that has a language, as though using a tongues spell (caster level equal to angel's Hit Dice). This ability is always active.
 
 ANGEL, ASTRAL DEVA
 Medium Outsider (Angel, Extraplanar, Good) Hit Dice: 12d8+48 (102 hp) Initiative: +8 Speed: 50 ft. (10 squares), fly 100 ft. (good) Armor Class: 29 (+4 Dex, +15 natural), touch 14, flat-footed 25 Base Attack/Grapple: +12/+18 Attack: +3 heavy mace of disruption +21 melee (1d8+12 plus stun) or slam +18 melee (1d8+9) Full Attack: +3 heavy mace of disruption +21/+16/+11 melee (1d8+12 plus stun) or slam +18 melee (1d8+9) Space/Reach: 5 ft./5 ft. Special Attacks: Spell-like abilities, stun Special Qualities: Damage reduction 10/evil, darkvision 60 ft., low-light vision, immunity to acid, cold, and petrification, protective aura, resistance to electricity 10 and fire 10, spell resistance 30, tongues, uncanny dodge Saves: Fort +14 (+18 against poison), Ref +12, Will +12 Abilities: Str 22, Dex 18, Con 18, Int 18, Wis 18, Cha 20 Skills: Concentration +19, Craft or Knowledge (any three) +19, Diplomacy +22, Escape Artist +19, Hide +19, Intimidate +20, Listen +23, Move Silently +19, Sense Motive +19, Spot +23, Use Rope +4 (+6 with bindings) Feats: Alertness, Cleave, Great Fortitude, Improved Initiative, Power Attack Environment: Any good-aligned plane Organization: Solitary, pair, or squad (3–5) Challenge Rating: 14 Treasure: No coins; double goods; standard items Alignment: Always good (any) Advancement: 13–18 HD (Medium); 19–36 HD (Large) Level Adjustment: +8
@@ -108,7 +108,7 @@ Combat
 
 An astral deva is not afraid to enter melee combat. It takes a fierce joy in bashing evil foes with its powerful +3 heavy mace of disruption.
 
-An astral deva’s natural weapons, as well as any weapons it wields, are treated as good-aligned for the purpose of overcoming damage reduction.
+An astral deva's natural weapons, as well as any weapons it wields, are treated as good-aligned for the purpose of overcoming damage reduction.
 
 Change Shape (Su): An astral deva can assume the form of any Small or Medium humanoid.
 
@@ -134,7 +134,7 @@ Combat
 
 Despite their vast array of magical powers, planetars are likely to wade into melee with their +3 greatswords. They particularly enjoy fighting fiends.
 
-A planetar’s natural weapons, as well as any weapons it wields, are treated as good-aligned for the purpose of overcoming damage reduction.
+A planetar's natural weapons, as well as any weapons it wields, are treated as good-aligned for the purpose of overcoming damage reduction.
 
 Regeneration: A planetar takes damage from evil-aligned weapons and from spells and effects with the evil descriptor.
 
@@ -144,7 +144,7 @@ At will—continual flame, dispel magic, holy smite (DC 20), invisibility (self 
 
 1/day—earthquake (DC 24), greater restoration (DC 23), mass charm monster (DC 24), waves of exhaustion.
 
-The following abilities are always active on the planetar’s person, as the spells (caster level 17th): detect evil, detect snares and pits, discern lies (DC 20), see invisibility, and true seeing. They can be dispelled, but the planetar can reactivate them as a free action.
+The following abilities are always active on the planetar's person, as the spells (caster level 17th): detect evil, detect snares and pits, discern lies (DC 20), see invisibility, and true seeing. They can be dispelled, but the planetar can reactivate them as a free action.
 
 Spells: Planetars can cast divine spells as 17th-level clerics. A planetar has access to two of the following domains: Air, Destruction, Good, Law, or War (plus any others from its deity). The save DCs are Wisdom-based.
 Typical Cleric Spells Prepared (6/8/8/7/7/6/6/4/3/2; save DC 16 + spell level):
@@ -152,7 +152,7 @@ Typical Cleric Spells Prepared (6/8/8/7/7/6/6/4/3/2; save DC 16 + spell level):
 
 1st—bless (2), cause fear, divine favor (2), entropic shield, inflict light wounds*, shield of faith;
 
-2nd—aid*, align weapon, bear ’s endurance, bull’s strength (2), consecrate, eagle’s splendor, hold person;
+2nd—aid*, align weapon, bear 's endurance, bull's strength (2), consecrate, eagle's splendor, hold person;
 
 3rd—contagion*, daylight, invisibility purge, prayer (2), summon monster III, wind wall;
 
@@ -160,7 +160,7 @@ Typical Cleric Spells Prepared (6/8/8/7/7/6/6/4/3/2; save DC 16 + spell level):
 
 5th— break enchantment, circle of doom*, dispel evil, mark of justice, plane shift, righteous might;
 
-6th—banishment, greater dispel magic, harm*, heal, heroes’ feast, mass cure moderate wounds;
+6th—banishment, greater dispel magic, harm*, heal, heroes' feast, mass cure moderate wounds;
 
 7th— dictum, disintegrate*, holy word, regenerate;
 
@@ -182,7 +182,7 @@ Combat
 
 Solars are puissant champions of good. Only the most powerful fiends approach their power. Even more fearsome than their +5 dancing greatswords are their +2 composite longbows that create any sort of slaying arrow when drawn.
 
-A solar’s natural weapons, as well as any weapons it wields, are treated as good-aligned and epic for the purpose of overcoming damage reduction.
+A solar's natural weapons, as well as any weapons it wields, are treated as good-aligned and epic for the purpose of overcoming damage reduction.
 
 Change Shape (Su): A solar can assume the form of any Small or Medium humanoid.
 
@@ -196,7 +196,7 @@ At will—aid, animate objects, commune, continual flame, dimensional anchor, gr
 
 1/day—greater restoration (DC 24), power word blind, power word kill, power word stun, prismatic spray (DC 24), wish.
 
-The following abilities are always active on a solar’s person, as the spells (caster level 20th): detect evil, detect snares and pits, discern lies (DC 21), see invisibility, true seeing. They can be dispelled, but the solar can reactivate them as a free action.
+The following abilities are always active on a solar's person, as the spells (caster level 20th): detect evil, detect snares and pits, discern lies (DC 21), see invisibility, true seeing. They can be dispelled, but the solar can reactivate them as a free action.
 
 Spells: Solars can cast divine spells as 20th-level clerics. A solar has access to two of the following domains: Air, Destruction, Good, Law, or War (plus any others from its deity). The save DCs are Wisdom-based.
 
@@ -206,7 +206,7 @@ Typical Cleric Spells Prepared (6/8/8/8/7/7/6/6/5/5; save DC 17 + spell level):
 
 1st—bless (2), cause fear, divine favor (2), entropic shield, obscuring mist*, shield of faith;
 
-2nd—align weapon, bear’s endurance (2), bull’s strength (2), consecrate, eagle’s splendor, spiritual weapon*;
+2nd—align weapon, bear's endurance (2), bull's strength (2), consecrate, eagle's splendor, spiritual weapon*;
 
 3rd—daylight, invisibility purge, magic circle against evil, magic vestment*, prayer (2), protection from energy, wind wall;
 
@@ -214,7 +214,7 @@ Typical Cleric Spells Prepared (6/8/8/8/7/7/6/6/5/5; save DC 17 + spell level):
 
 5th—break enchantment, control winds*, dispel evil, plane shift, righteous might (2), symbol of pain;
 
-6th—banishment, chain lightning*, heroes’ feast, mass cure moderate wounds, undeath to death, word of recall;
+6th—banishment, chain lightning*, heroes' feast, mass cure moderate wounds, undeath to death, word of recall;
 
 7th—control weather*, destruction, dictum, ethereal jaunt, holy word, regenerate;
 
@@ -307,7 +307,7 @@ Animated objects fight only as directed by the animator. They follow orders with
 
 An animated object can have one or more of the following special abilities, depending on its form.
 
-Blind (Ex): A sheetlike animated object such as a carpet or tapestry can grapple an opponent up to three sizes larger than itself. The object makes a normal grapple check. If it wins, it wraps itself around the opponent’s head, causing that creature to be blinded until removed.
+Blind (Ex): A sheetlike animated object such as a carpet or tapestry can grapple an opponent up to three sizes larger than itself. The object makes a normal grapple check. If it wins, it wraps itself around the opponent's head, causing that creature to be blinded until removed.
 
 Constrict (Ex): A flexible animated object such as a rope, vine, or rug deals damage equal to its slam damage value plus 1- 1/2 times its Strength bonus with a successful grapple check against a creature up to one size larger than itself.
 
@@ -321,7 +321,7 @@ Objects with two legs (statues, ladders) or a similar shape that allows faster m
 
 Objects might have additional modes of movement. A wooden object can float and has a swim speed equal to half its land speed. A rope or similar sinuous object has a climb speed equal to half its land speed. A sheetlike object can fly (clumsy maneuverability) at half its normal speed.
 
-Trample (Ex): An animated object of at least Large size and with a hardness of at least 10 can trample creatures two or more sizes smaller than itself, dealing damage equal to the object’s slam damage + 1-1/2 times its Strength bonus. Opponents who do not make attacks of opportunity against the object can attempt Reflex saves (DC 10 + 1/2 object’s HD + object’s Str modifier) to halve the damage.
+Trample (Ex): An animated object of at least Large size and with a hardness of at least 10 can trample creatures two or more sizes smaller than itself, dealing damage equal to the object's slam damage + 1-1/2 times its Strength bonus. Opponents who do not make attacks of opportunity against the object can attempt Reflex saves (DC 10 + 1/2 object's HD + object's Str modifier) to halve the damage.
 
 ANKHEG
 Large Magical Beast Hit Dice: 3d10+12 (28 hp) Initiative: +0 Speed: 30 ft. (6 squares), burrow 20 ft. Armor Class: 18 (–1 size, +9 natural), touch 9, flat-footed 18 Base Attack/Grapple: +3/+12 Attack: Bite +7 melee (2d6+7 plus 1d4 acid) Full Attack: Bite +7 melee (2d6+7 plus 1d4 acid) Space/Reach: 10 ft./5 ft. Special Attacks: Improved grab, spit acid Special Qualities: Darkvision 60 ft., low-light vision, tremorsense 60 ft. Saves: Fort +6, Ref +3, Will +2 Abilities: Str 21, Dex 10, Con 17, Int 1, Wis 13, Cha 6 Skills: Climb +8, Listen +6, Spot +3 Feats: Alertness, Toughness Environment: Warm plains Organization: Solitary or cluster (2–4) Challenge Rating: 3 Treasure: None Alignment: Always neutral Advancement: 4 HD (Large); 5–9 HD (Huge) Level Adjustment: —
@@ -330,18 +330,18 @@ Large Magical Beast Hit Dice: 3d10+12 (28 hp) Initiative: +0 Speed: 30 ft. (6 sq
 
 The ankheg is a burrowing monster with a taste for fresh meat. An ankheg has six legs, and some specimens are yellow rather than brown. It is about 10 feet long and weighs about 800 pounds.
 
-An ankheg burrows with legs and mandibles. A burrowing ankheg usually does not make a usable tunnel, but can construct a tunnel; it burrows at half speed when it does so. It often digs a winding tunnel up to 40 feet below the surface in the rich soil of forests or farmlands. The tunnel is 5 feet tall and wide, and from 60 to 150 feet long ([1d10 + 5] × 10). The hollowed ends of the tunnel serve as temporary lairs for sleeping, eating, or hibernating.
+An ankheg burrows with legs and mandibles. A burrowing ankheg usually does not make a usable tunnel, but can construct a tunnel; it burrows at half speed when it does so. It often digs a winding tunnel up to 40 feet below the surface in the rich soil of forests or farmlands. The tunnel is 5 feet tall and wide, and from 60 to 150 feet long ([1d10 + 5] x 10). The hollowed ends of the tunnel serve as temporary lairs for sleeping, eating, or hibernating.
 
 An ankheg can eat decayed organic matter but prefers fresh meat. Though a hungry ankheg might kill a farmer, the creature is quite beneficial to farmland. Its tunnel system laces the soil with passages for air and water, while its wastes add rich nutrients.
 COMBAT
 
 An ankheg usually lies 5 to 10 feet below the surface until its antennae detect the approach of prey. It then burrows up to attack. (Treat this as a charge, even though the ankheg does not need to move 10 feet before attacking.)
 
-Clusters of ankhegs share the same territory but do not cooperate. If several attack, each tries to grab a different foe. If there aren’t enough targets, two might grab the same creature in a tug-of-war.
+Clusters of ankhegs share the same territory but do not cooperate. If several attack, each tries to grab a different foe. If there aren't enough targets, two might grab the same creature in a tug-of-war.
 
 Improved Grab (Ex): To use this ability, an ankheg must hit with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If the ankheg is damaged after grabbing its prey, it retreats backward down its tunnel at its land speed (not its burrow speed), dragging the victim with it.
 
-Spit Acid (Ex): 30-ft. line, once every 6 hours; damage 4d4 acid, Reflex DC 14 half. One such attack depletes the ankheg’s acid supply for 6 hours. It cannot spit acid or deal acid damage during this time. The save DC is Constitution-based.
+Spit Acid (Ex): 30-ft. line, once every 6 hours; damage 4d4 acid, Reflex DC 14 half. One such attack depletes the ankheg's acid supply for 6 hours. It cannot spit acid or deal acid damage during this time. The save DC is Constitution-based.
 
 An ankheg does not use this ability unless it is desperate or frustrated. It most often spits acid when reduced to fewer than half its full normal hit points or when it has not successfully grabbed an opponent.
 
@@ -370,9 +370,9 @@ Web (Ex): In spider or hybrid form (see below), an aranea can throw a web up to 
 
 An entangled creature can escape with a DC 13 Escape Artist check or burst the web with a DC 17 Strength check. The check DCs are Constitution-based, and the Strength check DC includes a +4 racial bonus. The web has 6 hit points, hardness 0, and takes double damage from fire.
 
-Change Shape (Su): An aranea’s natural form is that of a Medium monstrous spider. It can assume two other forms. The first is a unique Small or Medium humanoid; an aranea in its humanoid form always assumes the same appearance and traits, much as a lycanthrope would. In humanoid form, an aranea cannot use its bite attack, webs, or poison.
+Change Shape (Su): An aranea's natural form is that of a Medium monstrous spider. It can assume two other forms. The first is a unique Small or Medium humanoid; an aranea in its humanoid form always assumes the same appearance and traits, much as a lycanthrope would. In humanoid form, an aranea cannot use its bite attack, webs, or poison.
 
-The second form is a Medium spider–humanoid hybrid. In hybrid form, an aranea looks like a Medium humanoid at first glance, but a DC 18 Spot check reveals the creature’s fangs and spinnerets. The aranea retains its bite attack, webs, and poison in this form, and can also wield weapons or wear armor. When in hybrid form, an aranea’s speed is 30 feet (6 squares).
+The second form is a Medium spider–humanoid hybrid. In hybrid form, an aranea looks like a Medium humanoid at first glance, but a DC 18 Spot check reveals the creature's fangs and spinnerets. The aranea retains its bite attack, webs, and poison in this form, and can also wield weapons or wear armor. When in hybrid form, an aranea's speed is 30 feet (6 squares).
 
 An aranea remains in one form until it chooses to assume a new one. A change in form cannot be dispelled, nor does an aranea revert to its natural form when killed. A true seeing spell, however, reveals its natural form if it is in humanoid or hybrid form.
 
@@ -386,21 +386,21 @@ Archons speak Celestial, Infernal, and Draconic, but can speak with almost any c
 
 COMBAT
 
-Archons never attack without provocation (though their overwhelming lawful goodness often makes them easily provoked). They avoid harming other good creatures if they can, using nondamaging spells or weapon attacks that deal nonlethal damage if possible. An angry archon can be vengeance itself, however, no matter what the foe’s alignment is.
+Archons never attack without provocation (though their overwhelming lawful goodness often makes them easily provoked). They avoid harming other good creatures if they can, using nondamaging spells or weapon attacks that deal nonlethal damage if possible. An angry archon can be vengeance itself, however, no matter what the foe's alignment is.
 
 Archons generally prefer to meet a foe head-on if it is prudent to do so, but if outmatched, they do what they can to even the odds (usually by employing hit-and run tactics or standing off and engaging a foe with magic before moving into melee).
 
-Archon Traits: An archon possesses the following traits (unless otherwise noted in a creature’s entry).
+Archon Traits: An archon possesses the following traits (unless otherwise noted in a creature's entry).
 
     Darkvision out to 60 feet and low-light vision.
 
-    Aura of Menace (Su): A righteous aura surrounds archons that fight or get angry. Any hostile creature within a 20-foot radius of an archon must succeed on a Will save to resist its effects. The save DC varies with the type of archon, is Charisma-based, and includes a +2 racial bonus. Those who fail take a –2 penalty on attacks, AC, and saves for 24 hours or until they successfully hit the archon that generated the aura. A creature that has resisted or broken the effect cannot be affected again by the same archon’s aura for 24 hours.
+    Aura of Menace (Su): A righteous aura surrounds archons that fight or get angry. Any hostile creature within a 20-foot radius of an archon must succeed on a Will save to resist its effects. The save DC varies with the type of archon, is Charisma-based, and includes a +2 racial bonus. Those who fail take a –2 penalty on attacks, AC, and saves for 24 hours or until they successfully hit the archon that generated the aura. A creature that has resisted or broken the effect cannot be affected again by the same archon's aura for 24 hours.
 
     Immunity to electricity and petrification.
 
     +4 racial bonus on saves against poison.
 
-    Magic Circle against Evil (Su): A magic circle against evil effect always surrounds an archon (caster level equals the archon’s Hit Dice). (The defensive benefits from the circle are not included in an archon’s statistics block.)
+    Magic Circle against Evil (Su): A magic circle against evil effect always surrounds an archon (caster level equals the archon's Hit Dice). (The defensive benefits from the circle are not included in an archon's statistics block.)
 
     Teleport (Su): Archons can use greater teleport at will, as the spell (caster level 14th), except that the creature can transport only itself and up to 50 pounds of objects.
 
@@ -420,7 +420,7 @@ A lantern archon has little reason to get within melee range. It usually hovers 
 
 Aura of Menace (Su): Will DC 12 negates.
 
-Light Ray (Ex): A lantern archon’s light rays have a range of 30 feet. This attack overcomes damage reduction of any type.
+Light Ray (Ex): A lantern archon's light rays have a range of 30 feet. This attack overcomes damage reduction of any type.
 
 Spell-Like Abilities: At will—aid, detect evil, continual flame. Caster level 3rd.
 
@@ -431,12 +431,12 @@ Medium Outsider (Archon, Extraplanar, Good, Lawful) Hit Dice: 6d8+6 (33 hp) Init
 
 Hound archons look like well-muscled humans with canine heads. They seek to defend the innocent and the helpless against evil.
 
-Their broad shoulders and meaty fists mark hound archons as able combatants. Likewise, their strong legs indicate that fleeing enemies won’t get very far.
+Their broad shoulders and meaty fists mark hound archons as able combatants. Likewise, their strong legs indicate that fleeing enemies won't get very far.
 Combat
 
 Hound archons always fight with a will. They prefer to attack with their natural weapons but occasionally use greatswords.
 
-A hound archon’s natural weapons, as well as any weapons it wields, are treated as good-aligned and lawful-aligned for the purpose of overcoming damage reduction.
+A hound archon's natural weapons, as well as any weapons it wields, are treated as good-aligned and lawful-aligned for the purpose of overcoming damage reduction.
 
 Spell-Like Abilities: Caster level 6th.
 
@@ -457,13 +457,13 @@ Hound archon characters possess the following racial traits.
 
     +4 Strength, +2 Constitution, +2 Wisdom, +2 Charisma.
     Medium size.
-    A hound archon’s base land speed is 40 feet.
+    A hound archon's base land speed is 40 feet.
     Racial Hit Dice: A hound archon begins with six levels of outsider, which provide 6d8 Hit Dice, a base attack bonus of +6, and base saving throw bonuses of Fort +5, Ref +5, and Will +5.
-    Racial Skills: A hound archon’s outsider levels give it skill points equal to 9 × (8 + Int modifier). Its class skills are Concentration, Hide, Jump, Listen, Move Silently, Sense Motive, Spot, and Survival.
-    Racial Feats: A hound archon’s outsider levels give it three feats.
+    Racial Skills: A hound archon's outsider levels give it skill points equal to 9 x (8 + Int modifier). Its class skills are Concentration, Hide, Jump, Listen, Move Silently, Sense Motive, Spot, and Survival.
+    Racial Feats: A hound archon's outsider levels give it three feats.
     +9 natural armor bonus.
     Natural Weapons: Bite (1d8) and slam (1d4).
-    Archon Traits (see page 16): Darkvision 60 ft., low-light vision, aura of menace (Will DC 15 + character’s Cha modifier), immunity to electricity and petrification, +4 racial bonus on saves against poison, magic circle against evil, teleport, tongues.
+    Archon Traits (see page 16): Darkvision 60 ft., low-light vision, aura of menace (Will DC 15 + character's Cha modifier), immunity to electricity and petrification, +4 racial bonus on saves against poison, magic circle against evil, teleport, tongues.
     Special Attacks: Spell-like abilities.
     Special Qualities: Change shape, damage reduction 10/evil, scent, spell resistance equal to 16 + class levels.
     Automatic Languages: Celestial. Bonus Languages: Common, Draconic, Infernal.
@@ -480,7 +480,7 @@ Combat
 
 A trumpet archon usually disdains physical combat, preferring to obliterate foes with spells quickly and return to its duties. If forced into an extended battle, it sounds its trumpet and attacks with a vengeance.
 
-A trumpet archon’s natural weapons, as well as any weapons it wields, are treated as good-aligned and lawful-aligned for the purpose of overcoming damage reduction.
+A trumpet archon's natural weapons, as well as any weapons it wields, are treated as good-aligned and lawful-aligned for the purpose of overcoming damage reduction.
 
 Spell-Like Abilities: Caster level 12th.
 
@@ -495,7 +495,7 @@ Typical Cleric Spells Prepared (6/7/7/6/5/4/4/3; DC 13 + spell level):
 
 1st—bless (2), divine favor (2), protection from chaos*, sanctuary, shield of faith;
 
-2nd—aid*, bull’s strength (2), consecrate, lesser restoration, owl’s wisdom (2);
+2nd—aid*, bull's strength (2), consecrate, lesser restoration, owl's wisdom (2);
 
 3rd—daylight, invisibility purge, magic circle against chaos*, magic vestment, protection from energy (2);
 
@@ -509,7 +509,7 @@ Typical Cleric Spells Prepared (6/7/7/6/5/4/4/3; DC 13 + spell level):
 
 *Domain spell. Domains: Good and Law.
 
-Trumpet (Su): An archon’s trumpet produces music of utter clarity, piercing beauty, and, if the trumpet archon wills it, paralyzing awe. All creatures except archons within 100 feet of the blast must succeed on a DC 19 Fortitude save or be paralyzed for 1d4 rounds. The save DC is Charisma-based. The archon can also command its trumpet to become a +4 greatsword as a free action.
+Trumpet (Su): An archon's trumpet produces music of utter clarity, piercing beauty, and, if the trumpet archon wills it, paralyzing awe. All creatures except archons within 100 feet of the blast must succeed on a DC 19 Fortitude save or be paralyzed for 1d4 rounds. The save DC is Charisma-based. The archon can also command its trumpet to become a +4 greatsword as a free action.
 
 If a trumpet is ever stolen, it becomes a chunk of useless metal until the owner can recover it. Woe betide any thief caught with one.
 
@@ -566,7 +566,7 @@ Electricity Ray (Su): An arrowhawk can fire this ray once per round, with a rang
 ASSASSIN VINE
 Large Plant Hit Dice: 4d8+12 (30 hp) Initiative: +0 Speed: 5 ft. (1 square) Armor Class: 15 (–1 size, +6 natural), touch 9, flat-footed 15 Base Attack/Grapple: +3/+12 Attack: Slam +7 melee (1d6+7) Full Attack: Slam +7 melee (1d6+7) Space/Reach: 10 ft./10 ft. (20 ft. with vine) Special Attacks: Constrict 1d6+7, entangle, improved grab Special Qualities: Blindsight 30 ft., camouflage, immunity to electricity, low-light vision, plant traits, resistance to cold 10 and fire 10 Saves: Fort +7, Ref +1, Will +2 Abilities: Str 20, Dex 10, Con 16, Int —, Wis 13, Cha 9 Environment: Temperate forests Organization: Solitary or patch (2–4) Challenge Rating: 3 Treasure: 1/10th coins; 50% goods; 50% items Alignment: Always neutral Advancement: 5–16 HD (Huge); 17–32 HD (Gargantuan); 33+ HD (Colossal) Level Adjustment: —
 
-    This vine has a fibrous stem covered with brown, stringy bark and as thick as a human’s forearm. Its leaves are shaped like human hands.
+    This vine has a fibrous stem covered with brown, stringy bark and as thick as a human's forearm. Its leaves are shaped like human hands.
 
 The assassin vine is a semimobile plant that collects its own grisly fertilizer by grabbing and crushing animals and depositing the carcasses near its roots.
 
@@ -620,7 +620,7 @@ Azers use broad-headed spears or well-crafted hammers in combat. When unarmed, t
 
 Although unfriendly and taciturn, azers rarely provoke a fight except to relieve a foe of gems, which they love. If threatened, they fight to the death, but they see the value of taking prisoners themselves.
 
-Heat (Ex): An azer’s body is intensely hot, so its unarmed attacks deal extra fire damage. Its metallic weapons also conduct this heat.
+Heat (Ex): An azer's body is intensely hot, so its unarmed attacks deal extra fire damage. Its metallic weapons also conduct this heat.
 AZERS AS CHARACTERS
 
 Azer characters possess the following racial traits.
@@ -629,15 +629,15 @@ Azer characters possess the following racial traits.
 
     Medium size.
 
-    An azer’s base land speed is 30 feet.
+    An azer's base land speed is 30 feet.
 
     Darkvision: Azers can see in the dark up to 60 feet.
 
     Racial Hit Dice: An azer begins with two levels of outsider, which provide 2d8 Hit Dice, a base attack bonus of +2, and base saving throw bonuses of Fort +3, Ref +3, and Will +3.
 
-    Racial Skills: An azer’s outsider levels give it skill points equal to 5 x (8 + Int modifier). Its class skills are Appraise, Climb, Craft, Hide, Jump, Listen, Search, and Spot.
+    Racial Skills: An azer's outsider levels give it skill points equal to 5 x (8 + Int modifier). Its class skills are Appraise, Climb, Craft, Hide, Jump, Listen, Search, and Spot.
 
-    Racial Feats: An azer’s outsider levels give it one feat.
+    Racial Feats: An azer's outsider levels give it one feat.
 
     +6 natural armor bonus.
 

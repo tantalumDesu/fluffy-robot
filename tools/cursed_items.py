@@ -193,7 +193,7 @@ def link_cursed_items(items, lines, source):
                        activation='donned',
                        donTrigger=dict(save=dict(kind='Fortitude', dc=28,
                                                  failure='killed instantly')),
-                       removal=dict(sequence=['remove curse (destroys the cloak’s '
+                       removal=dict(sequence=['remove curse (destroys the cloak\'s '
                                                'magic)', 'neutralize poison',
                                                'raise dead or resurrection'],
                                     note='revival is possible only in that order'))
@@ -342,12 +342,12 @@ def link_cursed_items(items, lines, source):
     item, line = curse('magic:cursed:necklace-of-strangulation',
                        'Necklace of Strangulation',
                        'can only be identified as a cursed item when placed around a '
-                       'character’s neck',
+                       'character\'s neck',
                        'The necklace immediately constricts, dealing 6 points of '
                        'damage per round',
                        'It cannot be removed by any means short of a limited wish, '
                        'wish, or miracle',
-                       'remains clasped around the victim’s throat even after his death',
+                       'remains clasped around the victim\'s throat even after his death',
                        'Only when he has decayed to a dry skeleton (after approximately '
                        'one month) does the necklace loosen, ready for another victim',
                        span=6, activation='donned')
@@ -483,7 +483,7 @@ def link_cursed_items(items, lines, source):
           'brooches, or scarabs',
           'if it is held for more than 1 round or carried by a living creature for 1 '
           'minute, it changes into a horrible burrowing beetlelike creature',
-          'reaches the victim’s heart in 1 round, causing death',
+          'reaches the victim\'s heart in 1 round, causing death',
           'A DC 25 Reflex save allows the wearer to tear the scarab away before it '
           'burrows out of sight, but he still takes 3d6 points of damage',
           'Placing the scarab in a container of wood, ceramic, bone, ivory, or metal '
@@ -526,8 +526,8 @@ def link_cursed_items(items, lines, source):
           'each round',
           'he can control the sphere from a distance of 40 feet + 10 feet per '
           'character level',
-          'The sphere’s speed in a round is 10 feet +5 feet for every 5 points by '
-          'which the character’s control check result in that round exceeded 30',
+          'The sphere\'s speed in a round is 10 feet +5 feet for every 5 points by '
+          'which the character\'s control check result in that round exceeded 30',
           'If a control check fails, the sphere slides 10 feet in the direction of '
           'the character attempting to move it',
           'the rolls are opposed',
@@ -538,7 +538,7 @@ def link_cursed_items(items, lines, source):
           'If a rod of cancellation touches a sphere of annihilation, they negate '
           'each other in a tremendous explosion. Everything within a 60-foot radius '
           'takes 2d6x10 points of damage',
-          'Dispel magic and mage’s disjunction have no effect on a sphere',
+          'Dispel magic and mage\'s disjunction have no effect on a sphere',
           span=20, activation='control-check', machine='tools/sphere_annihilation.py',
           contact=dict(outcome='instantly sucked into the void, gone, utterly destroyed',
                        restoration='only the direct intervention of a deity'),
@@ -546,7 +546,7 @@ def link_cursed_items(items, lines, source):
 
     # --- stone of weight: the loadstone ---
     curse('magic:cursed:stone-of-weight-loadstone', 'Stone of Weight (Loadstone)',
-          'It reduces the possessor’s base land speed to one-half of normal',
+          'It reduces the possessor\'s base land speed to one-half of normal',
           'Once picked up, the stone cannot be disposed of by any nonmagical means—if '
           'it is thrown away or smashed, it reappears somewhere on his person',
           'If a remove curse spell is cast upon a loadstone, the item may be '
@@ -554,25 +554,25 @@ def link_cursed_items(items, lines, source):
           span=6, activation='picked-up',
           effect=dict(baseLandSpeedMultiplier='one-half'),
           disposal=dict(nonmagical='impossible — it reappears somewhere on the '
-                                   'possessor’s person',
+                                   'possessor\'s person',
                         after='remove curse: discard normally'))
 
     # --- sword, berserking: the battle rage ---
     curse('magic:cursed:sword-berserking', 'Sword, Berserking',
           'This item appears to have the characteristics of a +2 greatsword',
           'whenever the sword is used in battle, its wielder goes berserk (gaining '
-          'all the benefits and drawbacks of the barbarian’s rage ability)',
+          'all the benefits and drawbacks of the barbarian\'s rage ability)',
           'He attacks the nearest creature and continues to fight until unconscious '
           'or dead or until no living thing remains within 30 feet',
           span=6, masquerade='+2 greatsword',
           activation='used-in-battle',
-          effect=dict(rage='the barbarian’s rage ability, benefits and drawbacks '
+          effect=dict(rage='the barbarian\'s rage ability, benefits and drawbacks '
                            'alike',
                       targeting='attacks the nearest creature, fighting until '
                                 'unconscious or dead or until no living thing remains '
                                 'within 30 feet',
                       resolution='caller-adjudicated; the rage machinery supplies '
-                                 'the barbarian’s numbers'))
+                                 'the barbarian\'s numbers'))
 
     # --- the -2 sword: the faithful weapon ---
     curse('magic:cursed:2-sword-cursed', '–2 Sword, Cursed',
@@ -581,16 +581,16 @@ def link_cursed_items(items, lines, source):
           'on attack rolls',
           'All damage dealt is also reduced by 2 points, but never below a minimum of '
           '1 point of damage on any successful hit',
-          'After one week in a character’s possession, the sword always forces that '
+          'After one week in a character\'s possession, the sword always forces that '
           'character to employ it rather than another weapon',
-          'The sword’s owner automatically draws it and fights with it even when she '
+          'The sword\'s owner automatically draws it and fights with it even when she '
           'meant to draw or ready some other weapon',
           'The sword can be gotten rid of only by means of limited wish, wish, or '
           'miracle',
           span=10, activation='used-against-an-opponent-in-combat',
           effect=dict(attackPenalty=-2, damagePenalty=-2, damageMinimum=1),
           compulsion=dict(after=dict(unit='week', amount=1, unitNote='in the '
-                                     'character’s possession'),
+                                     'character\'s possession'),
                           effect='the character always employs the sword; it is '
                                  'drawn automatically even when another weapon was '
                                  'meant'),

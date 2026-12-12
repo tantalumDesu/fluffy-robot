@@ -35,7 +35,7 @@ def _diamond(core, inventory, instance_id):
 
 def _on_turn(encounter, actor_id):
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the wielder’s turn')
+        raise ValueError('Not the wielder\'s turn')
 
 
 def _new_attempt(inventory, attempt_id):

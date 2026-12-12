@@ -107,7 +107,7 @@ def draw_blade(core, inventory, scabbard_instance_id, *, attempt_id):
                                                                     None)
     receipt = dict(attemptId=attempt_id, scabbardInstanceId=scabbard_instance_id,
                    bladeInstanceId=blade_instance_id, cleared=True,
-                   liveEffectPersists='the typed keen-edge spell’s own duration governs '
+                   liveEffectPersists='the typed keen-edge spell\'s own duration governs '
                                       '— no after-draw clause in the corpus entry')
     updated.setdefault('resolvedItemUses', {})[attempt_id] = receipt
     return updated, receipt
@@ -131,7 +131,7 @@ def command_keen_edge(core, inventory, encounter, actor_id, scabbard_instance_id
             or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     scabbard = inventory['itemsByInstanceId'].get(scabbard_instance_id)
     if scabbard is None:
         raise ValueError('No such scabbard instance')
@@ -144,13 +144,13 @@ def command_keen_edge(core, inventory, encounter, actor_id, scabbard_instance_id
         raise ValueError('Confirm the activation action (the corpus states none for the '
                          'on-command cast)')
     if not isinstance(caller_provokes, bool):
-        raise ValueError('Confirm whether the cast provokes (the corpus’s AoO table is '
+        raise ValueError('Confirm whether the cast provokes (the corpus\'s AoO table is '
                          'untranscribed)')
     spell_id = profile['spellId']
     row_id = profile['rowId']
     catalog = core['effects']['spellEffectsBySpellId']
     if spell_id not in catalog:
-        raise ValueError(f'The scabbard’s spell has no typed effects: {spell_id}')
+        raise ValueError(f'The scabbard\'s spell has no typed effects: {spell_id}')
     usage = (scabbard['state'].get('commandWordPowersById', {}).get(row_id, {})
              .get('usage') or {})
     if usage.get('dayId') == day_id and usage.get('uses', 0) >= profile['usesPerDay']:
@@ -178,7 +178,7 @@ def command_keen_edge(core, inventory, encounter, actor_id, scabbard_instance_id
                    usesPerDay=profile['usesPerDay'], usesUsed=usage['uses'],
                    expiry=expiry,
                    effectRides=f'the blade item instance — the sheet doubles that '
-                               f'weapon’s threat range while the effect is live')
+                               f'weapon\'s threat range while the effect is live')
     spent = spend_action(encounter, confirmed_action)
     updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
     return updated, spent, effects, receipt

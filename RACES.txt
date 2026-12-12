@@ -4,7 +4,7 @@ BUGBEAR
 
 The biggest and strongest of the goblinoids, bugbears are more aggressive than their smaller relatives. They live by hunting any creature weaker than themselves.
 
-The bugbear’s nose is the cause of its name, though the creature is not related to bears. Its hide and sharp claws also resemble those of bears. A bugbear’s hands are far more dexterous than a bear’s paws, however, and its claws are too small to make effective weapons.
+The bugbear's nose is the cause of its name, though the creature is not related to bears. Its hide and sharp claws also resemble those of bears. A bugbear's hands are far more dexterous than a bear's paws, however, and its claws are too small to make effective weapons.
 
 Bugbears prefer to ambush opponents whenever possible. When hunting, they normally send scouts ahead of the main group that, if they spy prey, return to report and bring up reinforcements. Bugbear attacks are coordinated, and their tactics are sound if not brilliant.
 
@@ -18,7 +18,7 @@ Bugbear clerics can choose any two of the following domains: Chaos, Evil, Tricke
 
 BUGBEAR RACIAL TRAITS
 
-    +4 Strength, +2 Dexterity, +2 Constitution, -2 Charisma.
+    +4 Strength, +2 Dexterity, +2 Constitution, –2 Charisma.
     Medium size.
     Base land speed is 30 feet.
     Darkvision out to 60 feet.
@@ -58,11 +58,11 @@ DROW RACIAL TRAITS
 
 DWARF
 
-Dwarves stand only 4 to 4-1/2 feet tall, but they are so broad and compact that they are, on average, almost as heavy as humans. Dwarf men are slightly taller and noticeably heavier than dwarf women. Dwarves’ skin is typically deep tan or light brown, and their eyes are dark. Their hair is usually black, gray, or brown, and worn long. Dwarf men value their beards highly and groom them very carefully. Dwarves favor simple styles for their hair, beards, and clothes. Dwarves are considered adults at about age 40, and they can live to be more than 400 years old.
+Dwarves stand only 4 to 4-1/2 feet tall, but they are so broad and compact that they are, on average, almost as heavy as humans. Dwarf men are slightly taller and noticeably heavier than dwarf women. Dwarves' skin is typically deep tan or light brown, and their eyes are dark. Their hair is usually black, gray, or brown, and worn long. Dwarf men value their beards highly and groom them very carefully. Dwarves favor simple styles for their hair, beards, and clothes. Dwarves are considered adults at about age 40, and they can live to be more than 400 years old.
 
 DWARF RACIAL TRAITS
 
-    +2 Constitution, -2 Charisma: Dwarves are stout and tough but tend to be gruff and reserved.
+    +2 Constitution, –2 Charisma: Dwarves are stout and tough but tend to be gruff and reserved.
     Medium size: As Medium creatures, dwarves have no special bonuses or penalties due to their size.
     Base land speed is 20 feet. However, dwarves can move at this speed even when wearing medium or heavy armor or when carrying a medium or heavy load (unlike other creatures, whose speed is reduced in such situations).
     Darkvision: Dwarves can see in the dark up to 60 feet. Darkvision is black and white only, but it is otherwise like normal sight, and dwarves can function just fine with no light at all.
@@ -82,11 +82,11 @@ ELF
 
 Elves are short and slim, standing about 4- 1/2 to 5-1/2 feet tall and typically weighing 95 to 135 pounds, with elf men the same height as and only marginally heavier than elf women. They are graceful but frail. They tend to be pale-skinned and dark-haired, with deep green eyes. Elves have no facial or body hair. They prefer simple, comfortable clothes, especially in pastel blues and greens, and they enjoy simple yet elegant jewelry. Elves possess unearthly grace and fine features. Many humans and members of other races find them hauntingly beautiful. An elf reaches adulthood at about 110 years of age and can live to be more than 700 years old.
 
-Elves do not sleep, as members of the other common races do. Instead, an elf meditates in a deep trance for 4 hours a day. An elf resting in this fashion gains the same benefit that a human does from 8 hours of sleep. While meditating, an elf dreams, though these dreams are actually mental exercises that have become reflexive through years of practice. The Common word for an elf’s meditation is “trance,” as in “four hours of trance.”
+Elves do not sleep, as members of the other common races do. Instead, an elf meditates in a deep trance for 4 hours a day. An elf resting in this fashion gains the same benefit that a human does from 8 hours of sleep. While meditating, an elf dreams, though these dreams are actually mental exercises that have become reflexive through years of practice. The Common word for an elf's meditation is "trance," as in "four hours of trance."
 
 ELF RACIAL TRAITS
 
-    +2 Dexterity, -2 Constitution: Elves are graceful but frail. An elf's grace makes her naturally better at stealth and archery.
+    +2 Dexterity, –2 Constitution: Elves are graceful but frail. An elf's grace makes her naturally better at stealth and archery.
     Medium size: As Medium creatures, elves have no special bonuses or penalties due to their size.
     Base land speed is 30 feet.
     Immunity to magic sleep effects, and a +2 racial saving throw bonus against enchantment spells or effects.
@@ -100,7 +100,7 @@ GNOME
 
 Gnomes are welcome everywhere as technicians, alchemists, and inventors. Despite the demand for their skills, most gnomes prefer to remain among their own kind, living in comfortable burrows beneath rolling, wooded hills where animals abound.
 
-Personality: Gnomes adore animals, beautiful gems, and jokes of all kinds. Members of this race have a great sense of humor, and while they love puns, jokes, and games, they relish tricks—the more intricate the better. They apply the same dedication to more practical arts, such as engineering, as they do to their pranks. Gnomes are inquisitive. They love to find things out by personal experience. At times they’re even reckless. Their curiosity makes them skilled engineers, since they are always trying new ways to build things. Sometimes agnome pulls a prank just to see how the people involved will react.
+Personality: Gnomes adore animals, beautiful gems, and jokes of all kinds. Members of this race have a great sense of humor, and while they love puns, jokes, and games, they relish tricks—the more intricate the better. They apply the same dedication to more practical arts, such as engineering, as they do to their pranks. Gnomes are inquisitive. They love to find things out by personal experience. At times they're even reckless. Their curiosity makes them skilled engineers, since they are always trying new ways to build things. Sometimes agnome pulls a prank just to see how the people involved will react.
 
 Physical Description: Gnomes stand about 3 to 3-1/2 feet tall and weigh 40 to 45 pounds. Their skin ranges from dark tan to woody brown, their hair is fair, and their eyes can be any shade of blue. Gnome males prefer short, carefully trimmed beards. Gnomes generally wear leather or earth tones, and they decorate their clothes with intricate stitching or fine jewelry. Gnomes reach adulthood at about age 40, and they live about 350 years, though some can live almost 500 years.
 
@@ -116,7 +116,7 @@ Religion: The chief gnome god is Garl Glittergold, the Watchful Protector. His c
 
 Language: The Gnome language, which uses the Dwarven script, is renowned for its technical treatises and its catalogs of knowledge about the natural world. Human herbalists, naturalists, and engineers commonly learn Gnome in order to read the best books on their topics of study.
 
-Names: Gnomes love names, and most have half a dozen or so. As a gnome grows up, his mother gives him a name, his father gives him a name, his clan elder gives him a name, his aunts and uncles give him names, and he gains nicknames from just about anyone. Gnome names are typically variants on the names of ancestors or distant relatives, though some are purely new inventions. When dealing with humans and others who are rather “stuffy” about names, a gnome learns to act as if he has no more than three names: a personal name, a clan name, and a nickname. When deciding which of his several names to use among humans, a gnome generally chooses the one that’s the most fun to say. Gnome clan names are combinations of common Gnome words, and gnomes almost always translate them into Common when in human lands (or into Elven when in elven lands, and so on).
+Names: Gnomes love names, and most have half a dozen or so. As a gnome grows up, his mother gives him a name, his father gives him a name, his clan elder gives him a name, his aunts and uncles give him names, and he gains nicknames from just about anyone. Gnome names are typically variants on the names of ancestors or distant relatives, though some are purely new inventions. When dealing with humans and others who are rather "stuffy" about names, a gnome learns to act as if he has no more than three names: a personal name, a clan name, and a nickname. When deciding which of his several names to use among humans, a gnome generally chooses the one that's the most fun to say. Gnome clan names are combinations of common Gnome words, and gnomes almost always translate them into Common when in human lands (or into Elven when in elven lands, and so on).
 
 Male Names: Boddynock, Dimble, Fonkin, Gimble, Glim, Gerbo, Jebeddo, Namfoodle, Roondar, Seebo, Zook.
 
@@ -130,7 +130,7 @@ Adventurers: Gnomes are curious and impulsive. Lawful gnomes may adventure to se
 
 GNOME RACIAL TRAITS
 
-    +2 Constitution, -2 Strength: Like dwarves, gnomes are tough, but they are small and therefore not as strong as larger humanoids.
+    +2 Constitution, –2 Strength: Like dwarves, gnomes are tough, but they are small and therefore not as strong as larger humanoids.
     Small size: As a Small creature, a gnome gains a +1 size bonus to Armor Class, a +1 size bonus on attack rolls, and a +4 size bonus on Hide checks, but he uses smaller weapons than humans use, and his lifting and carrying limits are three-quarters of those of a Medium character.
     Base land speed is 20 feet.
     Low-Light Vision: A gnome can see twice as far as a human in starlight, moonlight, torchlight, and similar conditions of poor illumination. He retains the ability to distinguish color and detail under these conditions.
@@ -151,7 +151,7 @@ In the wild frontiers, tribes of human and orc barbarians live in uneasy balance
 
 HALF-ORC RACIAL TRAITS
 
-    +2 Strength, -2 Intelligence, -2 Charisma: Half-orcs are strong, but their orc lineage makes them dull and crude. A half-orc's starting Intelligence score is always at least 3. If this adjustment would lower the character's score to 1 or 2, his score is nevertheless 3.
+    +2 Strength, –2 Intelligence, –2 Charisma: Half-orcs are strong, but their orc lineage makes them dull and crude. A half-orc's starting Intelligence score is always at least 3. If this adjustment would lower the character's score to 1 or 2, his score is nevertheless 3.
     Medium size: As Medium creatures, half-orcs have no special bonuses or penalties due to their size.
     Base land speed is 30 feet.
     Darkvision: Half-orcs (and orcs) can see in the dark up to 60 feet. Darkvision is black and white only, but it is otherwise like normal sight, and half-orcs can function just fine with no light at all.
@@ -169,7 +169,7 @@ Halflings stand about 3 feet tall and usually weight between 30 and 35 pounds. T
 
 HALFLING RACIAL TRAITS
 
-    +2 Dexterity, -2 Strength: Halflings are quick, agile, and good with ranged weapons, but they are small and therefore not as strong as other humanoids.
+    +2 Dexterity, –2 Strength: Halflings are quick, agile, and good with ranged weapons, but they are small and therefore not as strong as other humanoids.
     Small size: As a Small creature, a halfling gains a +1 size bonus to Armor Class, a +1 size bonus on attack rolls, and a +4 size bonus on Hide checks, but she uses smaller weapons than humans use, and her lifting and carrying limits are three-quarters of those of a Medium character.
     Base land speed is 20 feet.
     +2 racial bonus on Climb, Jump, and Move Silently checks: Halflings are agile, surefooted, and athletic.
@@ -184,7 +184,7 @@ HOBGOBLIN
 
 Hobgoblins are larger cousins of goblins. They are far more aggressive and organized than their smaller relatives and wage a perpetual war with other humanoids, particularly elves.
 
-Hobgoblins’ hair color ranges from dark reddish-brown to dark gray. They have dark orange or red-orange skin. Large males have blue or red noses. Hobgoblins’ eyes are yellowish or dark brown, while their teeth are yellow. Their garments tend to be brightly colored, often blood red with black-tinted leather. Their weaponry is kept polished and in good repair These creatures have a strong grasp of strategy and tactics and are capable of carrying out sophisticated battle plans. Under the leadership of a skilled strategist or tactician, their discipline can prove a deciding factor. Hobgoblins hate elves and attack them first, in preference to other opponents.
+Hobgoblins' hair color ranges from dark reddish-brown to dark gray. They have dark orange or red-orange skin. Large males have blue or red noses. Hobgoblins' eyes are yellowish or dark brown, while their teeth are yellow. Their garments tend to be brightly colored, often blood red with black-tinted leather. Their weaponry is kept polished and in good repair These creatures have a strong grasp of strategy and tactics and are capable of carrying out sophisticated battle plans. Under the leadership of a skilled strategist or tactician, their discipline can prove a deciding factor. Hobgoblins hate elves and attack them first, in preference to other opponents.
 
 Hobgoblins are a military breed: They live for war and believe strongly in strength and martial prowess as the most desirable qualities for individuals and leaders alike. A hobgoblin leader is likely to be the biggest and strongest in the group, maintaining authority by enforcing strict discipline. Hobgoblins are often leaders among tribes of goblins and orcs, whom they bully and treat as inferiors. Hobgoblin mercenaries sometimes enter the service of wealthy evil humanoids.
 
@@ -222,16 +222,16 @@ HUMAN RACIAL TRAITS
 
 MINOTAUR
 
-Minotaurs were large, muscular humanoids. They had the head of a bull, upper torso, hands, and the body of a human, and hooved feet. Their fur and wild hair typically ranged from brown to black. The fur often covered forearms, chest, abdomen, and legs. Males were referred to as bulls and reached up to 9 feet (2.7 meters) in height, while females – cows, were similar in appearance, with broader hips, humanoid breasts, and reached only 7 feet (2.1 meters).
+Minotaurs were large, muscular humanoids. They had the head of a bull, upper torso, hands, and the body of a human, and hooved feet. Their fur and wild hair typically ranged from brown to black. The fur often covered forearms, chest, abdomen, and legs. Males were referred to as bulls and reached up to 9 feet (2.7 meters) in height, while females – cows, were similar in appearance, with broader hips, humanoid breasts, and reached only 7 feet (2.1 meters).
 
-Minotaur bodies were of similar shape and build to that of an ogre. Their hands were huge and strong, ending in thick sharp yellow nails. Minotaurs were known to use claws in battle, but they were brittle and did not survive heavy use. Despite their heads being that of a bull, there were subtle differences in features between mundane beasts and minotaurs. Some were known to have cow-like tails; however, that trait was not common. Their snouts were thicker and longer than that of an animal, and bull-men had sharp carnivore teeth. Their canines were especially noticeable, and minotaurs never hesitated to bite their victims, prey, and opponents. Lastly, unlike bovines, minotaurs’ eyes were positioned closer to the center of their faces, granting them good depth perception and another telltale evidence of their predatory nature.
+Minotaur bodies were of similar shape and build to that of an ogre. Their hands were huge and strong, ending in thick sharp yellow nails. Minotaurs were known to use claws in battle, but they were brittle and did not survive heavy use. Despite their heads being that of a bull, there were subtle differences in features between mundane beasts and minotaurs. Some were known to have cow-like tails; however, that trait was not common. Their snouts were thicker and longer than that of an animal, and bull-men had sharp carnivore teeth. Their canines were especially noticeable, and minotaurs never hesitated to bite their victims, prey, and opponents. Lastly, unlike bovines, minotaurs' eyes were positioned closer to the center of their faces, granting them good depth perception and another telltale evidence of their predatory nature.
 
-The creatures’ iconic feature – their horns – were very similar to normal bulls’, slightly curving forward. Both males and females had similarly shaped huge horns. However, males’ were longer and thicker on average. There were several horn coloring variations, and sometimes as many as three colors could be present. Minotaurs with dark fur often had dark yellow or brown horns. The shortest horns were around 1 foot (0.3 meters) and could reach up to three times that length.
+The creatures' iconic feature – their horns – were very similar to normal bulls', slightly curving forward. Both males and females had similarly shaped huge horns. However, males' were longer and thicker on average. There were several horn coloring variations, and sometimes as many as three colors could be present. Minotaurs with dark fur often had dark yellow or brown horns. The shortest horns were around 1 foot (0.3 meters) and could reach up to three times that length.
 
 MINOTAUR RACIAL TRAITS
 
-    +8 Strength, +4 Constitution, -4 Intelligence (minimum 3), -2 Charisma.
-    Large size. -1 penalty to Armor Class, -1 penalty on attack rolls, -4 penalty on Hide checks, +4 bonus on grapple checks, lifting and carrying limits double those of Medium characters.
+    +8 Strength, +4 Constitution, –4 Intelligence (minimum 3), –2 Charisma.
+    Large size. –1 penalty to Armor Class, –1 penalty on attack rolls, –4 penalty on Hide checks, +4 bonus on grapple checks, lifting and carrying limits double those of Medium characters.
     Space/Reach: 10 feet/10 feet.
     Base land speed is 30 feet.
     Darkvision out to 60 feet.
@@ -250,11 +250,11 @@ MINOTAUR RACIAL TRAITS
 
 ORC
 
-Orcs are aggressive humanoids that raid, pillage, and battle other creatures. They have a hatred of elves and dwarves that began generations ago, and often kill such creatures on sight. An orc’s hair usually is black. It has lupine ears and reddish eyes. Orcs prefer wearing vivid colors that many humans would consider unpleasant, such as blood red, mustard yellow, yellow-green, and deep purple. Their equipment is dirty and unkempt. An adult male orc is a little over 6 feet tall and weighs about 210 pounds. Females are slightly smaller. When not actually fighting other creatures, orcs are usually planning raids or practicing their fighting skills. The language an orc speaks varies slightly from tribe to tribe, but any orc is understandable by someone else who speaks Orc. Some orcs know Goblin or Giant as well. Most orcs encountered away from their homes are warriors; the information in the statistics block is for one of 1st level.
+Orcs are aggressive humanoids that raid, pillage, and battle other creatures. They have a hatred of elves and dwarves that began generations ago, and often kill such creatures on sight. An orc's hair usually is black. It has lupine ears and reddish eyes. Orcs prefer wearing vivid colors that many humans would consider unpleasant, such as blood red, mustard yellow, yellow-green, and deep purple. Their equipment is dirty and unkempt. An adult male orc is a little over 6 feet tall and weighs about 210 pounds. Females are slightly smaller. When not actually fighting other creatures, orcs are usually planning raids or practicing their fighting skills. The language an orc speaks varies slightly from tribe to tribe, but any orc is understandable by someone else who speaks Orc. Some orcs know Goblin or Giant as well. Most orcs encountered away from their homes are warriors; the information in the statistics block is for one of 1st level.
 
 ORC RACIAL TRAITS
 
-    +4 Strength, -2 Intelligence, -2 Wisdom, -2 Charisma.
+    +4 Strength, –2 Intelligence, –2 Wisdom, –2 Charisma.
     Medium size.
     Base land speed is 30 feet.
     Darkvision out to 60 feet.
@@ -264,7 +264,7 @@ ORC RACIAL TRAITS
 
 TIEFLING
 
-Because they are descended from evil outsiders, those who know of their ancestry immediately consider most tieflings evil and untrustworthy. Not all tieflings are evil or untrustworthy, but enough are that the prejudice tends to cling. Some tieflings have a minor physical trait suggesting their heritage, such as pointed teeth, red eyes, small horns, the odor of brimstone, cloven feet, or just an unnatural aura of wrongness. Those descended from an infernal minion of a Ferûnian deity often carry a birthmark of the deity’s holy symbol or another trait related to that evil faith.
+Because they are descended from evil outsiders, those who know of their ancestry immediately consider most tieflings evil and untrustworthy. Not all tieflings are evil or untrustworthy, but enough are that the prejudice tends to cling. Some tieflings have a minor physical trait suggesting their heritage, such as pointed teeth, red eyes, small horns, the odor of brimstone, cloven feet, or just an unnatural aura of wrongness. Those descended from an infernal minion of a Ferûnian deity often carry a birthmark of the deity's holy symbol or another trait related to that evil faith.
 
 Tieflings and aasimars are outsiders native to the Material Plane rather than humanoids, because their ancestry is infernal or celestial. This has three principal effects.
 
@@ -272,7 +272,7 @@ First, spells or effects that affect only humanoids, such as charm person or dom
 
 TIEFLING RACIAL TRAITS
 
-    +2 Dexterity, +2 Intelligence, -2 Charisma.
+    +2 Dexterity, +2 Intelligence, –2 Charisma.
     Outsider (Native): Tieflings are outsiders native to the Material Plane, and thus have the outsider (native) type. They gain the extraplanar subtype when not on the Material Plane. They are not subject to spells or effects that affect only humanoids, such as charm person and dominate person.
     Medium size: As Medium creatures, tieflings have no special bonuses or penalties due to their size.
     Base land speed is 30 feet.
@@ -314,18 +314,18 @@ Being bullied by bigger, stronger creatures has taught goblins to exploit what f
 
 Goblins have a poor grasp of strategy and are cowardly by nature, tending to flee the field if a battle turns against them. With proper supervision, though, they can implement reasonably complex plans, and in such circumstances their numbers can be a deadly advantage.
 
-Goblins are tribal. Their leaders are generally the biggest, strongest, or sometimes the smartest of the group. They have almost no concept of privacy, living and sleeping in large common areas; only the leaders live separately. Goblins survive by raiding and stealing (preferably from those who cannot defend themselves easily), sneaking into lairs, villages, and even towns by night to take what they can. They are not above waylaying travelers on the road or in forests and stripping them of all possessions, up to and including the clothes on their backs. Goblins sometimes capture slaves to perform hard labor in the tribe’s lair or camp.
+Goblins are tribal. Their leaders are generally the biggest, strongest, or sometimes the smartest of the group. They have almost no concept of privacy, living and sleeping in large common areas; only the leaders live separately. Goblins survive by raiding and stealing (preferably from those who cannot defend themselves easily), sneaking into lairs, villages, and even towns by night to take what they can. They are not above waylaying travelers on the road or in forests and stripping them of all possessions, up to and including the clothes on their backs. Goblins sometimes capture slaves to perform hard labor in the tribe's lair or camp.
 
 These creatures live wherever they can, from dank caves to dismal ruins, and their lairs are always smelly and filthy due to an utter lack of sanitation. Goblins often settle near civilized areas to raid for food, livestock, tools, weapons, and supplies. Once a tribe has despoiled a locale, it simply packs up and moves on to the next convenient area. Hobgoblins and bugbears are sometimes found in the company of goblin tribes, usually as bullying leaders. Some goblin tribes form alliances with worgs, which carry them into combat. Goblin bands and tribes have noncombatant young equal in number to the adults.
 
 A goblin cleric has access to two of the following domains: Chaos, Evil, or Trickery.
 
-A goblin stands 3 to 3-1/2 feet tall and weigh 40 to 45 pounds. Its eyes are usually dull and glazed, varying in color from red to yellow. A goblin’s skin color ranges from yellow through any shade of orange to a deep red; usually all members of a single tribe are about the same color. Goblins wear clothing of dark leather, tending toward drab, soiled-looking colors.
+A goblin stands 3 to 3-1/2 feet tall and weigh 40 to 45 pounds. Its eyes are usually dull and glazed, varying in color from red to yellow. A goblin's skin color ranges from yellow through any shade of orange to a deep red; usually all members of a single tribe are about the same color. Goblins wear clothing of dark leather, tending toward drab, soiled-looking colors.
 
 GOBLIN RACIAL TRAITS
 
-    -2 Strength, +2 Dexterity, -2 Charisma.
-    Small size: +1 bonus to Armor Class, +1 bonus on attack rolls, +4 bonus on Hide checks, -4 penalty on grapple checks, lifting and carrying limits 3/4 those of Medium characters.
+    –2 Strength, +2 Dexterity, –2 Charisma.
+    Small size: +1 bonus to Armor Class, +1 bonus on attack rolls, +4 bonus on Hide checks, –4 penalty on grapple checks, lifting and carrying limits 3/4 those of Medium characters.
     Base land speed is 30 feet.
     Darkvision out to 60 feet.
     +4 racial bonus on Move Silently and Ride checks.
@@ -334,7 +334,7 @@ GOBLIN RACIAL TRAITS
 
 HALF-ELF
 
-To humans, half-elves look like elves. To elves, they look like humans – indeed, elves call them half-humans. Half-elf height ranges from under 5 feet to about 6 feet tall, and weight usually ranges from 100 to 180 pounds. Half-elf men are taller and heavier than half-elf women, but the difference is less pronounced than that found among humans. Half-elves are paler, fairer, and smoother-skinned than their human parents, but their actual skin tone, hair color, and other details vary just as human features do. Half-elves’ eyes are green, just as are those of their elf parents. A half-elf reaches adulthood at age 20 and can live to be over 180 years old.
+To humans, half-elves look like elves. To elves, they look like humans – indeed, elves call them half-humans. Half-elf height ranges from under 5 feet to about 6 feet tall, and weight usually ranges from 100 to 180 pounds. Half-elf men are taller and heavier than half-elf women, but the difference is less pronounced than that found among humans. Half-elves are paler, fairer, and smoother-skinned than their human parents, but their actual skin tone, hair color, and other details vary just as human features do. Half-elves' eyes are green, just as are those of their elf parents. A half-elf reaches adulthood at age 20 and can live to be over 180 years old.
 
 HALF-ELF RACIAL TRAITS
 

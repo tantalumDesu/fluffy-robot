@@ -93,15 +93,15 @@ Blackguards who have levels in the paladin class (that is to say, are now ex-pal
 
 A fallen paladin who becomes a blackguard gains all of the following abilities that apply, according to the number of paladin levels the character has.
 
-1-2: Smite good 1/day. (This is in addition to the ability granted to all blackguards at 2nd level.
+1–2: Smite good 1/day. (This is in addition to the ability granted to all blackguards at 2nd level.
 
-3-4: Lay on hands. Once per day, the blackguard can use this supernatural ability to cure himself or his fiendish servant of damage equal to his Charisma bonus x his level.
+3–4: Lay on hands. Once per day, the blackguard can use this supernatural ability to cure himself or his fiendish servant of damage equal to his Charisma bonus x his level.
 
-5-6: Sneak attack damage increased by +1d6. Smite good 2/day.
+5–6: Sneak attack damage increased by +1d6. Smite good 2/day.
 
-7-8: Fiendish summoning. Once per day, the blackguard can use a summon monster I spell to call forth an evil creature. For this spell, the caster level is double the blackguard's class level.
+7–8: Fiendish summoning. Once per day, the blackguard can use a summon monster I spell to call forth an evil creature. For this spell, the caster level is double the blackguard's class level.
 
-9-10: Undead companion. In addition to the fiendish servant, the blackguard gains (at 5th level) a Medium-size skeleton or zombie as a companion. This companion cannot be turned or rebuked and gains all special bonuses as a fiendish servant when the blackguard gains levels. Smite good 3/day.
+9–10: Undead companion. In addition to the fiendish servant, the blackguard gains (at 5th level) a Medium-size skeleton or zombie as a companion. This companion cannot be turned or rebuked and gains all special bonuses as a fiendish servant when the blackguard gains levels. Smite good 3/day.
 
 11 or more: A fallen paladin of this stature immediately gains a blackguard level for each level of paladin he trades in.
 

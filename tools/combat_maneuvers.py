@@ -45,7 +45,7 @@ def size_check_modifier(core, size_id):
 
 
 def grapple_size_modifier(core, size_id):
-    """The size table's special grapple column (Fine −16 … Colossal +16)."""
+    """The size table's special grapple column (Fine −16 ... Colossal +16)."""
     return _size_categories(core)[size_id]['grapple']
 
 

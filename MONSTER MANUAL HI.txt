@@ -30,7 +30,7 @@ Improved Grab (Ex): To use this ability, an annis must hit a Large or smaller op
 
 Rake (Ex): Attack bonus +13 melee, damage 1d6+7. An annis can attack a grappled foe with both claws at no penalty.
 
-Rend (Ex): An annis that hits with both claw attacks latches onto the opponent’s body and tears the flesh. This attack automatically deals an extra 2d6+10 points of damage.
+Rend (Ex): An annis that hits with both claw attacks latches onto the opponent's body and tears the flesh. This attack automatically deals an extra 2d6+10 points of damage.
 
 Spell-Like Abilities: Caster level 8th.
 
@@ -69,9 +69,9 @@ Combat
 
 Sea hags are not subtle and prefer a direct approach to combat. They usually remain in hiding until they can affect as many foes as possible with their horrific appearance.
 
-Horrific Appearance (Su): The sight of a sea hag is so revolting that anyone (other than another hag) who sets eyes upon one must succeed on a DC 13 Fortitude save or instantly be weakened, taking 2d6 points of Strength damage. This damage cannot reduce a victim’s Strength score below 0, but anyone reduced to Strength 0 is helpless. Creatures that are affected by this power or that successfully save against it cannot be affected again by the same hag’s horrific appearance for 24 hours. The save DC is Charisma-based.
+Horrific Appearance (Su): The sight of a sea hag is so revolting that anyone (other than another hag) who sets eyes upon one must succeed on a DC 13 Fortitude save or instantly be weakened, taking 2d6 points of Strength damage. This damage cannot reduce a victim's Strength score below 0, but anyone reduced to Strength 0 is helpless. Creatures that are affected by this power or that successfully save against it cannot be affected again by the same hag's horrific appearance for 24 hours. The save DC is Charisma-based.
 
-Evil Eye (Su): Three times per day, a sea hag can cast its dire gaze upon any single creature within 30 feet. The target must succeed on a DC 13 Will save or be dazed for three days, although remove curse or dispel evil can restore sanity sooner. In addition, an affected creature must succeed on a DC 13 Fortitude save or die from fright. Creatures with immunity to fear effects are not affected by the sea hag’s evil eye. The save DCs are Charisma-based.
+Evil Eye (Su): Three times per day, a sea hag can cast its dire gaze upon any single creature within 30 feet. The target must succeed on a DC 13 Will save or be dazed for three days, although remove curse or dispel evil can restore sanity sooner. In addition, an affected creature must succeed on a DC 13 Fortitude save or die from fright. Creatures with immunity to fear effects are not affected by the sea hag's evil eye. The save DCs are Charisma-based.
 
 Amphibious (Ex): Although sea hags are aquatic, they can survive indefinitely on land.
 
@@ -95,7 +95,7 @@ Hag Eye
 A hag eye is a magic gem created by a covey. It appears to be nothing more than a semiprecious stone, but a gem of seeing or other such effect reveals it as a disembodied eye. Often, a hag eye is worn as a ring, brooch, or other adornment. Any of the three hags who created the hag eye can see through it whenever they wish, so long as it is on the same plane of existence as the hag. A hag eye has hardness 5 and 10 hit points. Destroying a hag eye deals 1d10 points of damage to each member of the covey and causes the one who sustained the greatest damage to be blinded for 24 hours.
 HALF-CELESTIAL
 
-A celestial’s magical nature allows it to breed with virtually any creature. The offspring of the resulting unions, half-celestials, are glorious and wonderful beings.
+A celestial's magical nature allows it to breed with virtually any creature. The offspring of the resulting unions, half-celestials, are glorious and wonderful beings.
 
 To carry out their responsibilities, celestials sometimes spend great amounts of time in mortal realms. Being devoted and kind, they occasionally fall in love with mortals: humans, elves, unicorns, and similar creatures. The objects of celestial affection are never evil and are always intelligent. They always return the love of their immortal paramour and willingly conceive the child, usually caring for it since the celestial has other duties.
 
@@ -104,7 +104,7 @@ No matter the form, half-celestials are always comely and delightful to the sens
 Though noble and compassionate, half-celestials are often dismayed at the evil among their kin and take a stern, sometimes harsh, view of base instincts or malevolent actions. Never truly fitting into any mortal society, half-celestials are usually loners and wanderers attempting to right wrongs wherever they can.
 SAMPLE HALF-CELESTIAL
 Half-Celestial, Human 9th-Level Paladin
-Medium Outsider (Native) Hit Dice: 9d10+36 (90 hp) Initiative: +1 Speed: 30 ft. (6 squares), fly 60 ft. (good) Armor Class: 24 (+1 Dex, +2 natural, +11 +2 mithral breastplate and +2 heavy steel shield), touch 11, flat-footed 23 Base Attack/Grapple: +9/+14 Attack: +2 bastard sword +17 melee (1d10+7/19–20) or masterwork composite longbow (+4 Str bonus) +11 ranged (1d8+4/×3) Full Attack: +2 bastard sword +17/+12 melee (1d10+7/19–20) or masterwork composite longbow (+4 Str bonus) +11/+6 ranged (1d8+4/×3) Space/Reach: 5 ft./5 ft. Special Attacks: Daylight, smite evil, spells, spell-like abilities, turn undead 7/day Special Qualities: Aura of courage, aura of good, damage reduction 5/magic, darkvision 60 ft., detect evil, divine grace, divine health, immunity to disease, lay on hands, resistance to acid 10, cold 10, and electricity 10, remove disease 2/week, spell resistance 19 Saves: Fort +14 (+18 against poison), Ref +8, Will +10 Abilities: Str 20, Dex 12, Con 18, Int 10, Wis 16, Cha 18 Skills: Concentration +13, Diplomacy +13, Ride +11, Spot +7 Feats: Exotic Weapon Proficiency (bastard sword), Flyby Attack, Improved Natural Armor, Power Attack, Weapon Focus (bastard sword) Environment: Temperate plains Organization: Solitary Challenge Rating: 11 Treasure: Standard Alignment: Lawful good Advancement: By character class Level Adjustment: +4
+Medium Outsider (Native) Hit Dice: 9d10+36 (90 hp) Initiative: +1 Speed: 30 ft. (6 squares), fly 60 ft. (good) Armor Class: 24 (+1 Dex, +2 natural, +11 +2 mithral breastplate and +2 heavy steel shield), touch 11, flat-footed 23 Base Attack/Grapple: +9/+14 Attack: +2 bastard sword +17 melee (1d10+7/19–20) or masterwork composite longbow (+4 Str bonus) +11 ranged (1d8+4/x3) Full Attack: +2 bastard sword +17/+12 melee (1d10+7/19–20) or masterwork composite longbow (+4 Str bonus) +11/+6 ranged (1d8+4/x3) Space/Reach: 5 ft./5 ft. Special Attacks: Daylight, smite evil, spells, spell-like abilities, turn undead 7/day Special Qualities: Aura of courage, aura of good, damage reduction 5/magic, darkvision 60 ft., detect evil, divine grace, divine health, immunity to disease, lay on hands, resistance to acid 10, cold 10, and electricity 10, remove disease 2/week, spell resistance 19 Saves: Fort +14 (+18 against poison), Ref +8, Will +10 Abilities: Str 20, Dex 12, Con 18, Int 10, Wis 16, Cha 18 Skills: Concentration +13, Diplomacy +13, Ride +11, Spot +7 Feats: Exotic Weapon Proficiency (bastard sword), Flyby Attack, Improved Natural Armor, Power Attack, Weapon Focus (bastard sword) Environment: Temperate plains Organization: Solitary Challenge Rating: 11 Treasure: Standard Alignment: Lawful good Advancement: By character class Level Adjustment: +4
 
     This noble knight seems human, but he has golden eyes, and a large pair of white-feathered wings spreads from his shoulders.
 
@@ -141,24 +141,24 @@ Divine Health (Ex): This paladin has immunity to all diseases, including superna
 
 Lay on Hands (Su): This paladin can cure up to 36 points of damage per day.
 
-Remove Disease (Sp): Half-celestial paladins can use remove disease twice per week as a spell-like ability (this is the paladin’s class feature). A half-celestial also has the ability to use remove disease as a half-celestial spell-like ability (see above).
+Remove Disease (Sp): Half-celestial paladins can use remove disease twice per week as a spell-like ability (this is the paladin's class feature). A half-celestial also has the ability to use remove disease as a half-celestial spell-like ability (see above).
 
 Typical Paladin Spells Prepared (2/1; save DC 13 + spell level):
 
 1st—bless weapon, divine favor;
 
-2nd—bull’s strength.
+2nd—bull's strength.
 
 Possessions: +2 mithral breastplate, +2 large steel shield, +2 bastard sword, masterwork composite longbow (+4 Str bonus), 10 silvered arrows, 10 cold iron arrows. (Different half-celestials may have different possessions.)
 CREATING A HALF-CELESTIAL
 
-“Half-celestial” is an inherited template that can be added to any living, corporeal creature with an Intelligence score of 4 or higher and nonevil alignment (referred to hereafter as the base creature).
+"Half-celestial" is an inherited template that can be added to any living, corporeal creature with an Intelligence score of 4 or higher and nonevil alignment (referred to hereafter as the base creature).
 
-A half-celestial uses all the base creature’s statistics and special abilities except as noted here.
+A half-celestial uses all the base creature's statistics and special abilities except as noted here.
 
-Size and Type: The creature’s type changes to outsider. Do not recalculate the creature’s Hit Dice, base attack bonus, or saves. Size is unchanged. Half-celestials are normally native outsiders.
+Size and Type: The creature's type changes to outsider. Do not recalculate the creature's Hit Dice, base attack bonus, or saves. Size is unchanged. Half-celestials are normally native outsiders.
 
-Speed: A half-celestial has feathered wings and can fly at twice the base creature’s base land speed (good maneuverability). If the base creature has a fly speed, use that instead.
+Speed: A half-celestial has feathered wings and can fly at twice the base creature's base land speed (good maneuverability). If the base creature has a fly speed, use that instead.
 
 Armor Class: Natural armor improves by +1 (this stacks with any natural armor bonus the base creature has).
 
@@ -168,7 +168,7 @@ Daylight (Su): Half-celestials can use a daylight effect (as the spell) at will.
 
 Smite Evil (Su): Once per day a half-celestial can make a normal melee attack to deal extra damage equal to its HD (maximum of +20) against an evil foe.
 
-Spell-Like Abilities: A half-celestial with an Intelligence or Wisdom score of 8 or higher has two or more spell-like abilities, depending on its Hit Dice, as indicated on the table below. The abilities are cumulative. Unless otherwise noted, an ability is usable once per day. Caster level equals the creature’s HD, and the save DC is Charisma-based.
+Spell-Like Abilities: A half-celestial with an Intelligence or Wisdom score of 8 or higher has two or more spell-like abilities, depending on its Hit Dice, as indicated on the table below. The abilities are cumulative. Unless otherwise noted, an ability is usable once per day. Caster level equals the creature's HD, and the save DC is Charisma-based.
 HD	Abilities
 1–2	Protection from evil 3/day, bless
 3–4	Aid, detect evil
@@ -191,15 +191,15 @@ Special Qualities: A half-celestial has all the special qualities of the base cr
 
     Damage reduction: 5/magic (if HD 11 or less) or 10/magic (if HD 12 or more).
 
-    A half-celestial’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+    A half-celestial's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-    Spell resistance equal to creature’s HD + 10 (maximum 35).
+    Spell resistance equal to creature's HD + 10 (maximum 35).
 
     +4 racial bonus on Fortitude saves against poison.
 
 Abilities: Increase from the base creature as follows: Str +4, Dex +2, Con +4, Int +2, Wis +4, Cha +4.
 
-Skills: A half-celestial gains skill points as an outsider and has skill points equal to (8 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation—the half-celestial gains outsider skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature’s list as class skills, and other skills as cross-class.
+Skills: A half-celestial gains skill points as an outsider and has skill points equal to (8 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation—the half-celestial gains outsider skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature's list as class skills, and other skills as cross-class.
 
 Challenge Rating: HD 5 or less, as base creature +1; HD 6 to 10, as base creature +2; HD 11 or more, as base creature +3.
 
@@ -211,7 +211,7 @@ HALF-CELESTIAL CHARACTERS
 Half-celestial humanoids often have a character class, preferring bard, cleric, fighter, and paladin. Nonhumanoids are also sometimes clerics or paladins. Half-celestial clerics serve good deities such as Ehlonna, Heironeous, Kord, or Pelor.
 HALF-DRAGON
 
-A dragon’s magical nature allows it to breed with virtually any creature. Conception usually occurs while the dragon has changed its shape; it then abandons the crossbreed offspring.
+A dragon's magical nature allows it to breed with virtually any creature. Conception usually occurs while the dragon has changed its shape; it then abandons the crossbreed offspring.
 
 Half-dragon creatures are always more formidable than others of their kind that do not have dragon blood, and their appearance betrays their nature—scales, elongated features, reptilian eyes, and exaggerated teeth and claws. Sometimes they have wings.
 SAMPLE HALF-DRAGON
@@ -223,20 +223,20 @@ Medium Dragon Hit Dice: 4d10+16 (43 hp) Initiative: +1 Speed: 20 ft. in full pla
 This example uses a 4th-level human fighter as the base creature and a black dragon as the nonhuman parent.
 Combat
 
-Half-black dragon fighters use two-handed (often exotic) weapons. Aggressive and temperamental, they’re usually itching for a battle. They often lead other evil warriors, but fight as individuals.
+Half-black dragon fighters use two-handed (often exotic) weapons. Aggressive and temperamental, they're usually itching for a battle. They often lead other evil warriors, but fight as individuals.
 
 Breath Weapon (Su): 30-foot line, once per day, damage 6d8 acid, Reflex DC 14 half. The save DC is Constitution-based.
 
 Possessions: +1 full plate armor, masterwork two-bladed sword, 2 javelins.
 CREATING A HALF-DRAGON
 
-“Half-dragon” is an inherited template that can be added to any living, corporeal creature (referred to hereafter as the base creature).
+"Half-dragon" is an inherited template that can be added to any living, corporeal creature (referred to hereafter as the base creature).
 
-A half-dragon uses all the base creature’s statistics and special abilities except as noted here.
+A half-dragon uses all the base creature's statistics and special abilities except as noted here.
 
-Size and Type: The creature’s type changes to dragon. Size is unchanged. Do not recalculate base attack bonus or saves.
+Size and Type: The creature's type changes to dragon. Size is unchanged. Do not recalculate base attack bonus or saves.
 
-Hit Dice: Increase base creature’s racial HD by one die size, to a maximum of d12. Do not increase class HD.
+Hit Dice: Increase base creature's racial HD by one die size, to a maximum of d12. Do not increase class HD.
 
 Speed: A half-dragon that is Large or larger has wings and can fly at twice its base land speed (maximum 120 ft.) with average maneuverability. A half-dragon that is Medium or smaller does not have wings.
 
@@ -246,7 +246,7 @@ Attack: A half-dragon has two claw attacks and a bite attack, and the claws are 
 
 Full Attack: A half-dragon fighting without weapons uses both claws and its bite when making a full attack. If armed with a weapon, it usually uses the weapon as its primary attack and its bite as a natural secondary attack. If it has a hand free, it uses a claw as an additional natural secondary attack.
 
-Damage: Half-dragons have bite and claw attacks. If the base creature does not have these attack forms, use the damage values in the table below. Otherwise, use the values below or the base creature’s damage values, whichever are greater.
+Damage: Half-dragons have bite and claw attacks. If the base creature does not have these attack forms, use the damage values in the table below. Otherwise, use the values below or the base creature's damage values, whichever are greater.
 Size	Bite Damage	Claw Damage
 Fine	1	—
 Diminutive	1d2	1
@@ -258,7 +258,7 @@ Huge	2d6	1d8
 Gargantuan	3d6	2d6
 Colossal	4d6	3d6
 
-Special Attacks: A half-dragon retains all the special attacks of the base creature and gains a breath weapon based on the dragon variety (see the table below), usable once per day. A half-dragon’s breath weapon deals 6d8 points of damage. A successful Reflex save (DC 10 + 1/2 half-dragon’s racial HD + half-dragon’s Con modifier) reduces damage by half.
+Special Attacks: A half-dragon retains all the special attacks of the base creature and gains a breath weapon based on the dragon variety (see the table below), usable once per day. A half-dragon's breath weapon deals 6d8 points of damage. A successful Reflex save (DC 10 + 1/2 half-dragon's racial HD + half-dragon's Con modifier) reduces damage by half.
 Dragon Variety	Breath Weapon
 Black	60-foot line of acid
 Blue	60-foot line of lightning
@@ -281,7 +281,7 @@ White	Cold	Silver	Cold
 
 Abilities: Increase from the base creature as follows: Str +8, Con +2, Int +2, Cha +2.
 
-Skills: A half-dragon gains skill points as a dragon and has skill points equal to (6 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation—the half-dragon gains dragon skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature’s list as class skills, and other skills as cross-class.
+Skills: A half-dragon gains skill points as a dragon and has skill points equal to (6 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation—the half-dragon gains dragon skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature's list as class skills, and other skills as cross-class.
 
 Environment: Same as either the base creature or the dragon variety.
 
@@ -292,7 +292,7 @@ Alignment: Same as the dragon variety.
 Level Adjustment: Same as base creature +3.
 HALF-FIEND
 
-A fiend’s magical nature allows it to breed with virtually any creature. Spawned deep in the dark, nether planes, these fiendish offspring are abominations that plague mortal creatures.
+A fiend's magical nature allows it to breed with virtually any creature. Spawned deep in the dark, nether planes, these fiendish offspring are abominations that plague mortal creatures.
 
 Demons and devils bring their progeny along to the Material Plane and loose them upon the world. Sometimes, however, fiends force themselves on mortal creatures to create evil half-breeds. The more depraved creatures are sometimes even willing to participate. Although half-fiend offspring are usually destroyed at birth, some survive to become grotesque mockeries of their mortal parents. All too rarely, though, one learns from and takes on the characteristics of its nonfiendish parent, turning from its evil heritage.
 
@@ -326,7 +326,7 @@ Typical Cleric Spells Prepared (6/6/5/4/3; save DC 14 + spell level):
 
 1st—command, cure light wounds, divine favor, doom, protection from good*, shield of faith;
 
-2nd—bear’s endurance, bull’s strength, hold person, sound burst, spiritual weapon*;
+2nd—bear's endurance, bull's strength, hold person, sound burst, spiritual weapon*;
 
 3rd—bestow curse, cure serious wounds, dispel magic, magic vestment*;
 
@@ -337,13 +337,13 @@ Typical Cleric Spells Prepared (6/6/5/4/3; save DC 14 + spell level):
 Possessions: +2 breastplate, +1 large steel shield, +1 morningstar, periapt of wisdom +2, potion of haste. (Different half-fiends may have different possessions.)
 CREATING A HALF-FIEND
 
-“Half-fiend” is an inherited template that can be added to any living, corporeal creature with an Intelligence score of 4 or more and nongood alignment (referred to hereafter as the base creature).
+"Half-fiend" is an inherited template that can be added to any living, corporeal creature with an Intelligence score of 4 or more and nongood alignment (referred to hereafter as the base creature).
 
-A half-fiend uses all the base creature’s statistics and special abilities except as noted here.
+A half-fiend uses all the base creature's statistics and special abilities except as noted here.
 
-Size and Type: The creature’s type changes to outsider. Do not recalculate Hit Dice, base attack bonus, or saves. Size is unchanged. Half-fiends are normally native outsiders.
+Size and Type: The creature's type changes to outsider. Do not recalculate Hit Dice, base attack bonus, or saves. Size is unchanged. Half-fiends are normally native outsiders.
 
-Speed: A half-fiend has bat wings. Unless the base creature has a better fly speed, the creature can fly at the base creature’s base land speed (average maneuverability).
+Speed: A half-fiend has bat wings. Unless the base creature has a better fly speed, the creature can fly at the base creature's base land speed (average maneuverability).
 
 Armor Class: Natural armor improves by +1 (this stacks with any natural armor bonus the base creature has).
 
@@ -351,7 +351,7 @@ Attack: A half-fiend has two claw attacks and a bite attack, and the claws are t
 
 Full Attack: A half-fiend fighting without weapons uses both claws and its bite when making a full attack. If armed with a weapon, it usually uses the weapon as its primary attack and its bite as a natural secondary attack. If it has a hand free, it uses a claw as an additional natural secondary attack.
 
-Damage: Half-fiends have bite and claw attacks. If the base creature does not have these attack forms, use the damage values in the table below. Otherwise, use the values below or the base creature’s damage values, whichever are greater.
+Damage: Half-fiends have bite and claw attacks. If the base creature does not have these attack forms, use the damage values in the table below. Otherwise, use the values below or the base creature's damage values, whichever are greater.
 Size	Bite Damage	Claw Damage
 Fine	1	—
 Diminutive	1d2	1
@@ -367,7 +367,7 @@ Special Attacks: A half-fiend retains all the special attacks of the base creatu
 
 Smite Good (Su): Once per day the creature can make a normal melee attack to deal extra damage equal to its HD (maximum of +20) against a good foe.
 
-Spell-Like Abilities: A half-fiend with an Intelligence or Wisdom score of 8 or higher has spell-like abilities depending on its Hit Dice, as indicated on the table below. The abilities are cumulative. Unless otherwise noted, an ability is usable once per day. Caster level equals the creature’s HD, and the save DC is Charisma-based.
+Spell-Like Abilities: A half-fiend with an Intelligence or Wisdom score of 8 or higher has spell-like abilities depending on its Hit Dice, as indicated on the table below. The abilities are cumulative. Unless otherwise noted, an ability is usable once per day. Caster level equals the creature's HD, and the save DC is Charisma-based.
 HD	Abilities
 1–2	Darkness 3/day
 3–4	Desecrate
@@ -390,13 +390,13 @@ Special Qualities: A half-fiend has all the special qualities of the base creatu
 
     Damage reduction: 5/magic (if HD 11 or less) or 10/magic (if HD 12 or more).
 
-    A half-fiend’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+    A half-fiend's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-    Spell resistance equal to creature’s HD + 10 (maximum 35).
+    Spell resistance equal to creature's HD + 10 (maximum 35).
 
 Abilities: Increase from the base creature as follows: Str +4, Dex +4, Con +2, Int +4, Cha +2.
 
-Skills: A half-fiend gains skill points as an outsider and has skill points equal to (8 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation—the half-fiend gains outsider skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature’s list as class skills, and other skills as cross-class.
+Skills: A half-fiend gains skill points as an outsider and has skill points equal to (8 + Int modifier) x (HD + 3). Do not include Hit Dice from class levels in this calculation—the half-fiend gains outsider skill points only for its racial Hit Dice, and gains the normal amount of skill points for its class levels. Treat skills from the base creature's list as class skills, and other skills as cross-class.
 
 Challenge Rating: HD 4 or less, as base creature +1; HD 5 to 10, as base creature +2; HD 11 or more, as base creature +3.
 
@@ -429,13 +429,13 @@ Halfling Traits (Ex): Halflings possess the following racial traits.
 
     Small size. +1 bonus to Armor Class, +1 bonus on attack rolls, +4 bonus on Hide checks, –4 penalty on grapple checks, lifting and carrying limits 3/4 those of Medium characters.
 
-    A halfling’s base land speed is 20 feet.
+    A halfling's base land speed is 20 feet.
 
     +2 racial bonus on Climb, Jump, and Move Silently checks.
 
     +1 racial bonus on all saving throws.
 
-    +2 morale bonus on saving throws against fear. This bonus stacks with the halfling’s +1 bonus on saving throws in general.
+    +2 morale bonus on saving throws against fear. This bonus stacks with the halfling's +1 bonus on saving throws in general.
 
     +1 racial bonus on attack rolls with thrown weapons and slings.
 
@@ -466,7 +466,7 @@ Tallfellows are somewhat rare among halfling folk. Tallfellows are 4 feet tall o
 
 Tallfellow Traits (Ex): These traits are in addition to the lightfoot halfling traits, except where noted.
 
-    +2 racial bonus on Search, Spot, and Listen checks. Like an elf, a tallfellow who merely passes within 5 feet of a secret or concealed door is entitled to a Search check as though actively looking for it. This trait replaces the lightfoot’s +2 bonus on Listen checks.
+    +2 racial bonus on Search, Spot, and Listen checks. Like an elf, a tallfellow who merely passes within 5 feet of a secret or concealed door is entitled to a Search check as though actively looking for it. This trait replaces the lightfoot's +2 bonus on Listen checks.
 
     Tallfellows are less athletic than lightfoot halflings and do not have a racial bonus on Climb, Jump, and Move Silently checks.
 
@@ -482,7 +482,7 @@ Deep Halfling Traits (Ex): These traits are in addition to the lightfoot halflin
 
     Darkvision out to 60 feet.
 
-    Stonecunning: Like dwarves, deep halflings have a +2 racial bonus on checks to notice unusual stonework. Something that isn’t stone but that is disguised as stone also counts as unusual stonework. A deep halfling who merely comes within 10 feet of unusual stonework can make a check as though actively searching and can use the Search skill to find stonework traps as a rogue can. A deep halfling can also intuit depth, sensing the approximate distance underground as naturally as a human can sense which way is up.
+    Stonecunning: Like dwarves, deep halflings have a +2 racial bonus on checks to notice unusual stonework. Something that isn't stone but that is disguised as stone also counts as unusual stonework. A deep halfling who merely comes within 10 feet of unusual stonework can make a check as though actively searching and can use the Search skill to find stonework traps as a rogue can. A deep halfling can also intuit depth, sensing the approximate distance underground as naturally as a human can sense which way is up.
 
     +2 racial bonus on Appraise checks and Craft checks that are related to stone or metal.
 
@@ -496,8 +496,8 @@ Initiative:	+2	+9
 Speed:	20 ft. (4 squares), fly 80 ft. (average)	20 ft. (4 squares), fly 80 ft. (average)
 Armor Class:	13 (+2 Dex, +1 natural), touch 12, flat-footed 11	23 (+5 Dex, +1 natural, +6 +3 studded leather, +1 ring of protection +1), touch 16, flat-footed 18
 Base Attack/Grapple:	+7/+7	+14/+15
-Attack:	Club +7 melee (1d6)	+1 frost composite longbow (+1 Str bonus) +22 ranged (1d8+4/19–20/×3 plus 1d6 cold) or claw +15 melee (1d3+1)
-Full Attack:	Club +7/+2 melee (1d6) and 2 claws +2 melee (1d3)	+1 frost composite longbow (+1 Str bonus) +22/+17/+12 ranged (1d8+4/19–20/×3 plus 1d6 cold) or 2 claws +15 melee (1d3+1)
+Attack:	Club +7 melee (1d6)	+1 frost composite longbow (+1 Str bonus) +22 ranged (1d8+4/19–20/x3 plus 1d6 cold) or claw +15 melee (1d3+1)
+Full Attack:	Club +7/+2 melee (1d6) and 2 claws +2 melee (1d3)	+1 frost composite longbow (+1 Str bonus) +22/+17/+12 ranged (1d8+4/19–20/x3 plus 1d6 cold) or 2 claws +15 melee (1d3+1)
 Space/Reach:	5 ft./5 ft.	5 ft./5 ft.
 Special Attacks:	Captivating song	Captivating song
 Special Qualities:	Darkvision 60 ft.	Darkvision 60 ft.
@@ -517,16 +517,16 @@ Level Adjustment:	+3	+3
 
 A more malignant and wretched creature than the harpy is difficult to imagine. Taking great glee in causing suffering and death, the sadistic harpy is always watching for new victims.
 
-A harpy’s coal-black eyes clearly reflect its evil soul, as do the wicked talons on its knotty fingers. These vile creatures wear no clothing and often wield large, heavy bones as though they were clubs.
+A harpy's coal-black eyes clearly reflect its evil soul, as do the wicked talons on its knotty fingers. These vile creatures wear no clothing and often wield large, heavy bones as though they were clubs.
 
-Harpies like to entrance hapless travelers with their magical songs and lead them to unspeakable torments. Only when a harpy has finished playing with its new “toys” will it release them from suffering by killing and consuming them.
+Harpies like to entrance hapless travelers with their magical songs and lead them to unspeakable torments. Only when a harpy has finished playing with its new "toys" will it release them from suffering by killing and consuming them.
 COMBAT
 
 When a harpy engages in battle, it prefers to use Flyby Attack and strike with a melee weapon.
 
-Captivating Song (Su): The most insidious ability of the harpy is its song. When a harpy sings, all creatures (other than harpies) within a 300-foot spread must succeed on a DC 16 Will save or become captivated. This is a sonic mind-affecting charm effect. A creature that successfully saves cannot be affected again by the same harpy’s song for 24 hours. The save DC is Charisma-based.
+Captivating Song (Su): The most insidious ability of the harpy is its song. When a harpy sings, all creatures (other than harpies) within a 300-foot spread must succeed on a DC 16 Will save or become captivated. This is a sonic mind-affecting charm effect. A creature that successfully saves cannot be affected again by the same harpy's song for 24 hours. The save DC is Charisma-based.
 
-A captivated victim walks toward the harpy, taking the most direct route available. If the path leads into a dangerous area (through flame, off a cliff, or the like), that creature gets a second saving throw. Captivated creatures can take no actions other than to defend themselves. (Thus, a fighter cannot run away or attack but takes no defensive penalties.) A victim within 5 feet of the harpy stands there and offers no resistance to the monster’s attacks. The effect continues for as long as the harpy sings and for 1 round thereafter. A bard’s countersong ability allows the captivated creature to attempt a new Will save.
+A captivated victim walks toward the harpy, taking the most direct route available. If the path leads into a dangerous area (through flame, off a cliff, or the like), that creature gets a second saving throw. Captivated creatures can take no actions other than to defend themselves. (Thus, a fighter cannot run away or attack but takes no defensive penalties.) A victim within 5 feet of the harpy stands there and offers no resistance to the monster's attacks. The effect continues for as long as the harpy sings and for 1 round thereafter. A bard's countersong ability allows the captivated creature to attempt a new Will save.
 
 Skills: Harpies have a +4 racial bonus on Bluff and Listen checks.
 
@@ -537,7 +537,7 @@ COMBAT
 
 Captivating Song (Su): Will DC 17 negates.
 
-Possessions: +3 studded leather, +1 frost composite longbow (+1 Str bonus), 10 cold iron arrows, 10 silvered arrows, 5 +2 arrows, lesser bracers of archery, potion of cure moderate wounds, potion of cat’s grace, cloak of resistance +2, ring of protection +1. (Different harpy archers may have different possessions.)
+Possessions: +3 studded leather, +1 frost composite longbow (+1 Str bonus), 10 cold iron arrows, 10 silvered arrows, 5 +2 arrows, lesser bracers of archery, potion of cure moderate wounds, potion of cat's grace, cloak of resistance +2, ring of protection +1. (Different harpy archers may have different possessions.)
 
 HELL HOUND
 	Hell Hound	Nessian Warhound
@@ -573,9 +573,9 @@ A typical hell hound stands 4-1/2 feet high at the shoulder and weighs 120 pound
 Hell hounds do not speak but understand Infernal.
 COMBAT
 
-Hell hounds are efficient hunters. A favorite pack tactic is to surround prey quietly, then attack with one or two hounds, driving it toward the rest with their fiery breath. If the prey doesn’t run, the pack closes in. Hell hounds track fleeing prey relentlessly.
+Hell hounds are efficient hunters. A favorite pack tactic is to surround prey quietly, then attack with one or two hounds, driving it toward the rest with their fiery breath. If the prey doesn't run, the pack closes in. Hell hounds track fleeing prey relentlessly.
 
-A hell hound’s natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction.
+A hell hound's natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction.
 
 Breath Weapon (Su): 10-foot cone, once every 2d4 rounds, damage 2d6 fire, Reflex DC 13 half. The save DC is Constitution-based.
 
@@ -624,7 +624,7 @@ Medium Humanoid (Goblinoid) Hit Dice: 1d8+2 (6 hp) Initiative: +1 Speed: 30 ft. 
 
 Hobgoblins are larger cousins of goblins. They are far more aggressive and organized than their smaller relatives and wage a perpetual war with other humanoids, particularly elves.
 
-Hobgoblins’ hair color ranges from dark reddish-brown to dark gray. They have dark orange or red-orange skin. Large males have blue or red noses. Hobgoblins’ eyes are yellowish or dark brown, while their teeth are yellow. Their garments tend to be brightly colored, often blood red with black-tinted leather. Their weaponry is kept polished and in good repair.
+Hobgoblins' hair color ranges from dark reddish-brown to dark gray. They have dark orange or red-orange skin. Large males have blue or red noses. Hobgoblins' eyes are yellowish or dark brown, while their teeth are yellow. Their garments tend to be brightly colored, often blood red with black-tinted leather. Their weaponry is kept polished and in good repair.
 
 Hobgoblins speak Goblin and Common.
 
@@ -653,7 +653,7 @@ Hobgoblin characters possess the following racial traits.
 
     +2 Dexterity, +2 Constitution.
 
-    A hobgoblin’s base land speed is 30 feet.
+    A hobgoblin's base land speed is 30 feet.
 
     Darkvision out to 60 feet.
 
@@ -672,9 +672,9 @@ Tiny Construct Hit Dice: 2d10 (11 hp) Initiative: +2 Speed: 20 ft. (4 squares), 
 
 A homunculus is a miniature servant created by a wizard. These creatures are weak combatants but make effective spies, messengers, and scouts.
 
-A homunculus’s creator determines its precise features.
+A homunculus's creator determines its precise features.
 
-Homunculi are little more than tools designed to carry out assigned tasks. They are extensions of their creators, sharing the same alignment and basic nature. A homunculus cannot speak, but the process of creating one links it telepathically with its creator. It knows what its master knows and can convey to him or her everything it sees and hears, out to a distance of 1,500 feet. A homunculus never travels beyond this range willingly, though it can be removed forcibly. If this occurs, the creature does everything in its power to regain contact with its master. An attack that destroys a homunculus deals 2d10 points of damage to its master. If the creature’s master is slain, the homunculus also dies, and its body swiftly melts away into a pool of ichor.
+Homunculi are little more than tools designed to carry out assigned tasks. They are extensions of their creators, sharing the same alignment and basic nature. A homunculus cannot speak, but the process of creating one links it telepathically with its creator. It knows what its master knows and can convey to him or her everything it sees and hears, out to a distance of 1,500 feet. A homunculus never travels beyond this range willingly, though it can be removed forcibly. If this occurs, the creature does everything in its power to regain contact with its master. An attack that destroys a homunculus deals 2d10 points of damage to its master. If the creature's master is slain, the homunculus also dies, and its body swiftly melts away into a pool of ichor.
 COMBAT
 
 Homunculi land on their victims and bite with their venomous fangs.
@@ -682,7 +682,7 @@ Homunculi land on their victims and bite with their venomous fangs.
 Poison (Ex): Injury, Fortitude DC 13, initial damage sleep for 1 minute, secondary damage sleep for another 5d6 minutes. The save DC is Constitution-based and includes a +2 racial bonus.
 CONSTRUCTION
 
-A homunculus is shaped from a mixture of clay, ashes, mandrake root, spring water, and one pint of the creator’s own blood. The materials cost 50 gp. The creature’s master may assemble the body or hire someone else to do the job. Creating the body requires a DC 12 Craft (sculpting) check or a DC 12 Craft (pottery) check. After the body is sculpted, it is animated through an extended magical ritual that requires a specially prepared laboratory or workroom, similar to an alchemist’s laboratory and costing 500 gp to establish. If the creator is personally constructing the creature’s body, the building and ritual can be performed together.
+A homunculus is shaped from a mixture of clay, ashes, mandrake root, spring water, and one pint of the creator's own blood. The materials cost 50 gp. The creature's master may assemble the body or hire someone else to do the job. Creating the body requires a DC 12 Craft (sculpting) check or a DC 12 Craft (pottery) check. After the body is sculpted, it is animated through an extended magical ritual that requires a specially prepared laboratory or workroom, similar to an alchemist's laboratory and costing 500 gp to establish. If the creator is personally constructing the creature's body, the building and ritual can be performed together.
 
 A homunculus with more than 2 Hit Dice can be created, but each additional Hit Die adds +2,000 gp to the cost to create.
 
@@ -701,13 +701,13 @@ COMBAT
 
 Howlers attack in groups, for they are cowardly and cruel. They prefer to charge into combat, race out, and then charge in again.
 
-A howler’s natural weapons, as well as any weapons it wields, are treated as chaotic-aligned and evil-aligned for the purpose of overcoming damage reduction.
+A howler's natural weapons, as well as any weapons it wields, are treated as chaotic-aligned and evil-aligned for the purpose of overcoming damage reduction.
 
-Quills (Ex): A howler’s neck bristles with long quills. While biting, the creature thrashes about, striking with 1d4 of them. An opponent hit by a howler’s quill attack must succeed on a DC 16 Reflex save or have the quill break off in his or her flesh. Lodged quills impose a –1 penalty on attacks, saves, and checks per quill. The save DC is Dexterity-based.
+Quills (Ex): A howler's neck bristles with long quills. While biting, the creature thrashes about, striking with 1d4 of them. An opponent hit by a howler's quill attack must succeed on a DC 16 Reflex save or have the quill break off in his or her flesh. Lodged quills impose a –1 penalty on attacks, saves, and checks per quill. The save DC is Dexterity-based.
 
 A quill can be removed safely with a DC 20 Heal check; otherwise, removing a quill deals an extra 1d6 points of damage.
 
-Howl (Ex): All beings other than outsiders that hear the creature’s howling for an hour or longer are subject to its effect, though it does not help the howler in combat. Anyone within hearing range of a howler for a full hour must succeed on a DC 12 Will save or take 1 point of Wisdom damage. The save DC is Charisma-based. The save must be repeated for each hour of exposure. This is a sonic mind-affecting effect.
+Howl (Ex): All beings other than outsiders that hear the creature's howling for an hour or longer are subject to its effect, though it does not help the howler in combat. Anyone within hearing range of a howler for a full hour must succeed on a DC 12 Will save or take 1 point of Wisdom damage. The save DC is Charisma-based. The save must be repeated for each hour of exposure. This is a sonic mind-affecting effect.
 TRAINING A HOWLER
 
 Small and Medium infernal creatures such as quasits, abyssal orcs, and even succubi sometimes use howlers as mounts or pack animals. Larger and more powerful demons use them like hunting dogs.
@@ -799,13 +799,13 @@ COMBAT
 
 Hydras can attack with all their heads at no penalty, even if they move or charge during the round.
 
-A hydra can be killed either by severing all its heads or by slaying its body. To sever a head, an opponent must make a successful sunder attempt with a slashing weapon. (The player should declare where the attack is aimed before making the attack roll.) Making a sunder attempt provokes an attack of opportunity unless the foe has the Improved Sunder feat. An opponent can strike at a hydra’s heads from any position in which he could strike at the hydra itself, because the hydra’s heads writhe and whip about in combat. An opponent can ready an action to attempt to sunder a hydra’s head when the creature bites at him.
+A hydra can be killed either by severing all its heads or by slaying its body. To sever a head, an opponent must make a successful sunder attempt with a slashing weapon. (The player should declare where the attack is aimed before making the attack roll.) Making a sunder attempt provokes an attack of opportunity unless the foe has the Improved Sunder feat. An opponent can strike at a hydra's heads from any position in which he could strike at the hydra itself, because the hydra's heads writhe and whip about in combat. An opponent can ready an action to attempt to sunder a hydra's head when the creature bites at him.
 
-Each of a hydra’s heads has hit points equal to the creature’s full normal hit point total, divided by its original number of heads. For example, if a five-headed hydra has 55 hit points, 11 or more points of damage severs a head (55 ÷ 5 = 11). Losing a head deals damage to the body equal to half the head’s full normal hit points. A natural reflex seals the neck shut to prevent further blood loss. A hydra can no longer attack with a severed head but takes no other penalties.
+Each of a hydra's heads has hit points equal to the creature's full normal hit point total, divided by its original number of heads. For example, if a five-headed hydra has 55 hit points, 11 or more points of damage severs a head (55 / 5 = 11). Losing a head deals damage to the body equal to half the head's full normal hit points. A natural reflex seals the neck shut to prevent further blood loss. A hydra can no longer attack with a severed head but takes no other penalties.
 
-Each time a head is severed, two new heads spring from the stump in 1d4 rounds. A hydra can never have more than twice its original number of heads at any one time, and any extra heads it gains beyond its original number wither and die within a day. To prevent a severed head from growing back into two heads, at least 5 points of fire or acid damage must be dealt to the stump (a touch attack to hit) before the new heads appear. A flaming weapon (or similar effect) deals its energy damage to the stump in the same blow in which a head is severed. Fire or acid damage from an area effect may burn multiple stumps in addition to dealing damage to the hydra’s body. A hydra does not die from losing its heads until all its heads have been cut off and the stumps seared by fire or acid.
+Each time a head is severed, two new heads spring from the stump in 1d4 rounds. A hydra can never have more than twice its original number of heads at any one time, and any extra heads it gains beyond its original number wither and die within a day. To prevent a severed head from growing back into two heads, at least 5 points of fire or acid damage must be dealt to the stump (a touch attack to hit) before the new heads appear. A flaming weapon (or similar effect) deals its energy damage to the stump in the same blow in which a head is severed. Fire or acid damage from an area effect may burn multiple stumps in addition to dealing damage to the hydra's body. A hydra does not die from losing its heads until all its heads have been cut off and the stumps seared by fire or acid.
 
-A hydra’s body can be slain just like any other creature’s, but hydras possess fast healing (see below) and are difficult to defeat in this fashion. Any attack that is not (or cannot be) an attempt to sunder a head affects the body. Targeted magical effects cannot sever a hydra’s heads (and thus must be directed at the body) unless they deal slashing damage and could be used to make sunder attempts.
+A hydra's body can be slain just like any other creature's, but hydras possess fast healing (see below) and are difficult to defeat in this fashion. Any attack that is not (or cannot be) an attempt to sunder a head affects the body. Targeted magical effects cannot sever a hydra's heads (and thus must be directed at the body) unless they deal slashing damage and could be used to make sunder attempts.
 
 Fast Healing (Ex): Each round, a hydra heals damage equal to 10 + the number of its original heads.
 
@@ -813,17 +813,17 @@ Skills: Hydras have a +2 racial bonus on Listen and Spot checks, thanks to their
 
 A hydra has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
-Feats: A hydra’s Combat Reflexes feat allows it to use all its heads for attacks of opportunity.
+Feats: A hydra's Combat Reflexes feat allows it to use all its heads for attacks of opportunity.
 PYROHYDRA
 Huge Magical Beast (Fire)
 
-These reddish hydras can breathe jets of fire 10 feet high, 10 feet wide, and 20 feet long. All heads breathe once every 1d4 rounds. Each jet deals 3d6 points of fire damage per head. A successful Reflex save halves the damage. The save DC is 10 + 1/2 hydra’s original number of heads + hydra’s Con modifier.
+These reddish hydras can breathe jets of fire 10 feet high, 10 feet wide, and 20 feet long. All heads breathe once every 1d4 rounds. Each jet deals 3d6 points of fire damage per head. A successful Reflex save halves the damage. The save DC is 10 + 1/2 hydra's original number of heads + hydra's Con modifier.
 
-Fire attacks cannot prevent a pyrohydra’s stump from growing new heads (since a pyrohydra has immunity to fire), but 5 points of cold damage does.
+Fire attacks cannot prevent a pyrohydra's stump from growing new heads (since a pyrohydra has immunity to fire), but 5 points of cold damage does.
 CRYOHYDRA
 Huge Magical Beast (Cold)
 
-These purplish hydras can breathe jets of frost 10 feet high, 10 feet wide, and 20 feet long. All heads breathe once every 1d4 rounds. Each jet deals 3d6 points of cold damage per head. A successful Reflex save halves the damage. The save DC is 10 + 1/2 hydra’s original number of heads + hydra’s Con modifier.
+These purplish hydras can breathe jets of frost 10 feet high, 10 feet wide, and 20 feet long. All heads breathe once every 1d4 rounds. Each jet deals 3d6 points of cold damage per head. A successful Reflex save halves the damage. The save DC is 10 + 1/2 hydra's original number of heads + hydra's Con modifier.
 INEVITABLE
 
 Hailing from the lawful neutral plane of Mechanus, inevitables are constructs whose sole aim is to enforce the natural laws of the universe.
@@ -832,9 +832,9 @@ Each type of inevitable is designed to find and punish a particular kind of tran
 
 Inevitables are single-minded in pursuit of their quarry, but they are under orders to leave innocents alone. Accomplices to their prey are fair game, however, which sometimes creates conflicts within their programming. Even the most effective inevitables are periodically recalled to Mechanus for reprogramming.
 
-Inevitables gladly sacrifice themselves to complete a mission, but they aren’t suicidal. Faced with impending defeat, they are likely to withdraw and seek a way to even the odds. They are determined but patient foes. They ally with others if that helps accomplish their mission, but they have a hard time keeping allies for long. It’s apparent to anyone who spends much time with one that an inevitable would sacrifice an ally to fulfill its purpose without a second thought.
+Inevitables gladly sacrifice themselves to complete a mission, but they aren't suicidal. Faced with impending defeat, they are likely to withdraw and seek a way to even the odds. They are determined but patient foes. They ally with others if that helps accomplish their mission, but they have a hard time keeping allies for long. It's apparent to anyone who spends much time with one that an inevitable would sacrifice an ally to fulfill its purpose without a second thought.
 
-When an inevitable completes its task, it wanders the landscape and passively observes life around it. When it discerns another transgression of the principle it is dedicated to, it has a new mission. Inevitables tend to stick out in a crowd while they’re in observation mode, but they seem oblivious to the attention. Those in the know who hear about a 12-foot-tall, golden-armored statue roaming the countryside might seek out the inevitable and present a case, hoping it will take on the alleged transgressor. The decision is based on the idiosyncrasies of the inevitable’s programming, so there’s no guarantee.
+When an inevitable completes its task, it wanders the landscape and passively observes life around it. When it discerns another transgression of the principle it is dedicated to, it has a new mission. Inevitables tend to stick out in a crowd while they're in observation mode, but they seem oblivious to the attention. Those in the know who hear about a 12-foot-tall, golden-armored statue roaming the countryside might seek out the inevitable and present a case, hoping it will take on the alleged transgressor. The decision is based on the idiosyncrasies of the inevitable's programming, so there's no guarantee.
 
 Their forms vary, but all inevitables are gold-and-silver clockwork creatures, with gears and pistons where muscles would be on flesh-and-blood creatures. Their eyes glow with a golden radiance.
 
@@ -843,11 +843,11 @@ Note that unlike most constructs, inevitables have an Intelligence score and can
 Inevitables speak Abyssal, Celestial, Infernal, and the native language of their first target.
 COMBAT
 
-Unless their very existence is threatened, inevitables focus completely on the transgressor they’ve been assigned to, ignoring other combatants completely. An inevitable might attack anyone who hinders its progress, but it won’t tarry beyond the point where it can reengage its quarry. Inevitables take self-defense very seriously; anyone who attacks an inevitable with what the creature perceives as deadly force is met with deadly force in return.
+Unless their very existence is threatened, inevitables focus completely on the transgressor they've been assigned to, ignoring other combatants completely. An inevitable might attack anyone who hinders its progress, but it won't tarry beyond the point where it can reengage its quarry. Inevitables take self-defense very seriously; anyone who attacks an inevitable with what the creature perceives as deadly force is met with deadly force in return.
 
-An inevitable’s natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
+An inevitable's natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
 
-Fast Healing (Ex): An inevitable heals a certain amount of damage each round (specified in each variety’s description) as long as it has at least 1 hit point. However, damage dealt by chaotic weapons heals at the normal rate.
+Fast Healing (Ex): An inevitable heals a certain amount of damage each round (specified in each variety's description) as long as it has at least 1 hit point. However, damage dealt by chaotic weapons heals at the normal rate.
 KOLYARUT
 Medium Construct (Extraplanar, Lawful) Hit Dice: 13d10+20 (91 hp) Initiative: +1 Speed: 20 ft. in banded mail (4 squares); base speed 30 ft. Armor Class: 27 (+1 Dex, +10 natural, +6 banded mail), touch 11, flat-footed 26 Base Attack/Grapple: +9/+11 Attack: Vampiric touch +11 melee touch (5d6) or enervation ray +10 ranged touch (as spell) or +2 longsword +13 melee (1d8+5/19–20) or slam +11 melee (1d6+3) Full Attack: Vampiric touch +11/+6 melee touch (5d6) or enervation ray +10 ranged touch (as spell) or +2 longsword +13/+8 melee (1d8+5/19–20) or slam +11/+6 melee (1d6+3) Space/Reach: 5 ft./5 ft. Special Attacks: Enervation ray, spell-like abilities, vampiric touch Special Qualities: Construct traits, damage reduction 10/chaotic, darkvision 60 ft., fast healing 5, low-light vision, spell resistance 22 Saves: Fort +6, Ref +7, Will +7 Abilities: Str 14, Dex 13, Con —, Int 10, Wis 17, Cha 16 Skills: Diplomacy +5, Disguise +12, Gather Information +12, Listen +11, Search +5, Sense Motive +12, Spot +11, Survival +3 (+5 following tracks) Feats: Alertness, Combat Casting, Great Fortitude, Lightning Reflexes, Quicken Spell-Like Ability (suggestion) Environment: Clockwork Nirvana of Mechanus Organization: Solitary Challenge Rating: 12 Treasure: None Alignment: Always lawful neutral Advancement: 14–22 HD (Medium); 23–39 HD (Large) Level Adjustment: —
 
@@ -855,16 +855,16 @@ Medium Construct (Extraplanar, Lawful) Hit Dice: 13d10+20 (91 hp) Initiative: +1
 
 Kolyaruts represent the ultimate enforcement clause in a contract—they mete out punishment to those who break bargains and oaths. Originally sent from Mechanus to avenge major betrayals, once on the Material Plane they hunt down everyone from unscrupulous merchants to army deserters. Anyone who reneges on a deal could draw the ire of a kolyarut, although the creature usually ignores inconsequential deals and rashly sworn oaths.
 
-Before beginning a mission against a deal-breaker, a kolyarut learns as much about the contract or oath as possible. It’s not interested in those who break deals accidentally or against their will—only those who willingly break contracts violate the principle that kolyaruts are created to uphold. If a written contract was broken, the kolyarut typically carries a copy of the contract with it.
+Before beginning a mission against a deal-breaker, a kolyarut learns as much about the contract or oath as possible. It's not interested in those who break deals accidentally or against their will—only those who willingly break contracts violate the principle that kolyaruts are created to uphold. If a written contract was broken, the kolyarut typically carries a copy of the contract with it.
 
 Kolyaruts are the most talkative of the inevitables, making credible attempts at social niceties such as proper greetings before getting down to the matter at hand. They can use disguise self to appear as almost any kind of humanoid—useful if they need to go undercover to catch their quarry.
 Combat
 
-Like all inevitables, a kolyarut is patient enough to study a target before striking. It has a good idea of the deal-breaker’s abilities and defenses before it enters battle. When it fights, it tries to get the conflict over as soon as possible, minimizing excess bloodshed and mayhem. It doesn’t let concern for innocents delay or endanger its mission, however.
+Like all inevitables, a kolyarut is patient enough to study a target before striking. It has a good idea of the deal-breaker's abilities and defenses before it enters battle. When it fights, it tries to get the conflict over as soon as possible, minimizing excess bloodshed and mayhem. It doesn't let concern for innocents delay or endanger its mission, however.
 
-A kolyarut’s favorite tactic is to use invisibility or disguise self to sneak close, then eliminate the quarry with its vampiric touch ability before it can react. A kolyarut has no compunctions about using its vampiric touch ability on allies to increase its own power, if doing so helps it complete its mission.
+A kolyarut's favorite tactic is to use invisibility or disguise self to sneak close, then eliminate the quarry with its vampiric touch ability before it can react. A kolyarut has no compunctions about using its vampiric touch ability on allies to increase its own power, if doing so helps it complete its mission.
 
-A kolyarut’s natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
+A kolyarut's natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
 
 Enervation Ray (Su): A kolyarut can fire a black enervation ray at targets within 200 feet. The effect is identical with the enervation spell (caster level 13th).
 
@@ -886,16 +886,16 @@ Large Construct (Extraplanar, Lawful) Hit Dice: 15d10+30 (112 hp) Initiative: +1
 
 Maruts confront those who would try to deny the grave itself.
 
-Any who use unnatural means to extend their life span (such as a lich) could be targeted by a marut. Those who take extraordinary measures to cheat death in some other way (such as sacrificing hundreds of others to keep oneself safe from a plague) might be labeled transgressors as well. Those who use magic to reverse death (raise dead spells, for example) aren’t worthy of a marut’s attention unless they do so repeatedly or on a massive scale.
+Any who use unnatural means to extend their life span (such as a lich) could be targeted by a marut. Those who take extraordinary measures to cheat death in some other way (such as sacrificing hundreds of others to keep oneself safe from a plague) might be labeled transgressors as well. Those who use magic to reverse death (raise dead spells, for example) aren't worthy of a marut's attention unless they do so repeatedly or on a massive scale.
 
 When a marut has identified its target, it walks surely and implacably toward the foe, never resting.
 Combat
 
 Once it has found its target, a marut brings it the death it has been trying to avoid. Those who defile death through necromancy may instead receive a geas and/or mark of justice to enforce proper respect. It typically uses wall of force to shut off any escape routes, then opens up with chain lightning while it closes to melee range. Once there, it strikes with its massive fists, using circle of death if beset by numbers of defenders. It hits spellcasting opponents with repeated uses of greater dispel magic, and it uses dimension door and locate creature to track down foes who flee.
 
-A marut’s natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
+A marut's natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
 
-Fists of Thunder and Lightning (Su): A marut’s left fist delivers a loud thunderclap whenever it hits something, dealing an extra 3d6 points of sonic damage and causing the target to be deafened for 2d6 rounds (Fortitude DC 31 negates the deafness). Its right fist delivers a shock for an extra 3d6 points of electricity damage, and the flash of lightning causes the target to be blinded for 2d6 rounds (Fortitude DC 31 negates the blindness). The save DCs are Strength-based and include the marut’s Ability Focus feat.
+Fists of Thunder and Lightning (Su): A marut's left fist delivers a loud thunderclap whenever it hits something, dealing an extra 3d6 points of sonic damage and causing the target to be deafened for 2d6 rounds (Fortitude DC 31 negates the deafness). Its right fist delivers a shock for an extra 3d6 points of electricity damage, and the flash of lightning causes the target to be blinded for 2d6 rounds (Fortitude DC 31 negates the blindness). The save DCs are Strength-based and include the marut's Ability Focus feat.
 
 Spell-Like Abilities: Caster level 14th. The save DCs are Charisma-based.
 
@@ -918,7 +918,7 @@ Combat
 
 Once it has found its fugitive, a zelekhut uses its speed and its spell-like abilities to cover the most likely escape routes. Then it immobilizes any defenders while attempting to protect any innocent bystanders. Finally, it apprehends the fugitive with its spiked chains, tripping or disarming the foe as needed.
 
-A zelekhut’s natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
+A zelekhut's natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
 
 Spell-Like Abilities: Caster level 8th. The save DCs are Charisma-based.
 
@@ -949,4 +949,4 @@ An invisible stalker can be killed only when it is on the Elemental Plane of Air
 
 Natural Invisibility (Su): This ability is constant, allowing a stalker to remain invisible even when attacking. This ability is inherent and not subject to the invisibility purge spell.
 
-Improved Tracking (Ex): An invisible stalker is a consummate tracker and makes Spot checks instead of the usual Survival checks to trace a creature’s passage.
+Improved Tracking (Ex): An invisible stalker is a consummate tracker and makes Spot checks instead of the usual Survival checks to trace a creature's passage.

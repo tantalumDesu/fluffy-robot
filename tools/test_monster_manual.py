@@ -600,7 +600,7 @@ class MonsterManualDragonsTest(unittest.TestCase):
         self.assertEqual([entry['name'] for entry in brass['atWill']],
                          ['speak with animals'])
         self.assertEqual(brass['perDay'][0]['ageGate'],
-                         'juvenile or older; radius 10 ft. x dragon’s age category')
+                         'juvenile or older; radius 10 ft. x dragon\'s age category')
         copper = next(ability for ability in
                       self.monsters['copper-dragon-old']['specialAbilities']
                       if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
@@ -751,7 +751,7 @@ class MonsterManualDEFTest(unittest.TestCase):
         self.assertEqual([(entry['name'], bool(entry['domainSpell']))
                           for entry in known['levels']['2']],
                          [('aid', False), ('align weapon', False),
-                          ('bear’s endurance', False), ('hold animal', True),
+                          ('bear\'s endurance', False), ('hold animal', True),
                           ('lesser restoration', False), ('remove paralysis', False),
                           ('zone of truth', False)])
         self.assertEqual([ability['name'] for ability in ghaele['specialAbilities']],
@@ -784,7 +784,7 @@ class MonsterManualDEFTest(unittest.TestCase):
                           'greater teleport'])
         self.assertEqual([entry['name']
                           for entry in myrmarch_sla['spellLikeAbilities']['perDay']],
-                         ['dictum', 'order’s wrath'])
+                         ['dictum', 'order\'s wrath'])
         worker = self.monsters['formian-worker']
         self.assertEqual((worker['immunities'], worker['energyResistance']),
                          (['poison', 'petrification', 'cold'],
@@ -1341,7 +1341,7 @@ class MonsterManualMNTest(unittest.TestCase):
 
     def test_the_minotaur_is_never_flat_footed(self):
         self.assertEqual(self.monsters['minotaur']['armorClass'],
-                         dict(total=14, components='-1 size, +5 natural', touchAc=9,
+                         dict(total=14, components='–1 size, +5 natural', touchAc=9,
                               flatFootedAc=None, flatFootedText='— (see text)'))
 
     def test_the_nightmare_columns_and_samples_type(self):
@@ -1428,7 +1428,7 @@ class MonsterManualOPQRTest(unittest.TestCase):
                           for weapon in rakshasa['own']['naturalWeapons']],
                          [('bite', 1, '1d6'), ('claw', 2, '1d4')])
         self.assertEqual(ogre['own']['weaponProficiency'], ['simple weapons', 'martial weapons'])
-        # The mind flayer's capitalized 'Spell resistance equal to …' types too.
+        # The mind flayer's capitalized 'Spell resistance equal to ...' types too.
         self.assertEqual(self.races['mind-flayer']['own']['spellResistance'],
                          '25 + class levels')
         # ORCS AS CHARACTERS parses, but RACES.txt's orc stays.
@@ -1453,7 +1453,7 @@ class MonsterManualOPQRTest(unittest.TestCase):
         self.assertEqual(self.monsters['rust-monster']['specialQualityNames'],
                          ['Darkvision 60 ft.', 'scent'])
         self.assertTrue(elder['sectionCombatText'].startswith(
-            'The save DC for the elder black pudding’s acid attack (DC 29)'))
+            'The save DC for the elder black pudding\'s acid attack (DC 29)'))
 
     def test_the_samples_and_corrections_type(self):
         self.assertEqual([self.monsters[monster_id]['statBlockTitle']
@@ -1527,7 +1527,7 @@ class MonsterManualSTest(unittest.TestCase):
         self.assertTrue(self.monsters['greater-shadow']['sectionCombatText'].startswith(
             'Strength Damage (Su): The touch of a greater shadow deals 1d8'))
         guardian = self.monsters['shield-guardian']
-        self.assertTrue(guardian['amuletText'].startswith('If a shield guardian’s amulet'))
+        self.assertTrue(guardian['amuletText'].startswith('If a shield guardian\'s amulet'))
         self.assertEqual((guardian['construction']['priceGp'], guardian['construction']['costXp'],
                           guardian['skills'], guardian['feats']), (120000, 4600, [], []))
 
@@ -1546,7 +1546,7 @@ class MonsterManualSTest(unittest.TestCase):
                               dict(amount=5, damageType='bludgeoning')))
             self.assertEqual(record['hitDice']['sides'], 12)
         template = self.families['creating-a-skeleton']['descriptionText']
-        self.assertTrue(template.startswith('“Skeleton” is an acquired template'))
+        self.assertTrue(template.startswith('"Skeleton" is an acquired template'))
         self.assertIn('Size\tBonus', template)
         self.assertIn('Hit Dice\tChallenge Rating', template)
         ettin = self.monsters['ettin-skeleton']
@@ -1554,7 +1554,7 @@ class MonsterManualSTest(unittest.TestCase):
                          ['Damage reduction 5/bludgeoning', 'darkvision 60 ft.',
                           'immunity to cold', 'superior two-weapon fighting', 'undead traits'])
         chimera = self.monsters['chimera-skeleton']
-        self.assertEqual(chimera['armorClass']['components'], '+2 Dex, -1 size, +2 natural')
+        self.assertEqual(chimera['armorClass']['components'], '+2 Dex, –1 size, +2 natural')
         self.assertTrue(chimera['fullAttackText'].startswith(
             'Bite +7 melee (2d6+4) and bite +7 melee (1d8+4)'))
         self.assertEqual(self.monsters['troll-skeleton']['spaceReach'],
@@ -1690,7 +1690,7 @@ class MonsterManualTUVWXYZTest(unittest.TestCase):
             self.assertNotIn(section, self.families)
         self.assertEqual(self.monsters['titan']['tacticsText'][:48],
                          'Titans enjoy combat and usually close with their')
-        self.assertEqual(self.monsters['will-o-wisp']['name'], 'Will-o’-wisp')
+        self.assertEqual(self.monsters['will-o-wisp']['name'], 'Will-o\'-wisp')
 
     def test_the_zombie_template_and_samples_type(self):
         samples = ('kobold-zombie', 'human-commoner-zombie', 'troglodyte-zombie',
@@ -1706,7 +1706,7 @@ class MonsterManualTUVWXYZTest(unittest.TestCase):
                               [dict(name='Toughness', bonusFeat=True)],
                               dict(amount=5, damageType='slashing')))
         template = self.families['creating-a-zombie']['descriptionText']
-        self.assertTrue(template.startswith('“Zombie” is an acquired template'))
+        self.assertTrue(template.startswith('"Zombie" is an acquired template'))
         self.assertIn('Size\tAC Bonus', template)
         self.assertIn('Hit Dice\tChallenge Rating', template)
         # The bugbear table's broken Saves row rejoins its three columns.
@@ -1717,7 +1717,7 @@ class MonsterManualTUVWXYZTest(unittest.TestCase):
         self.assertEqual(self.monsters['human-commoner-zombie']['fullAttackText'],
                          'Slam +2 melee (1d6+1) or club +2 melee (1d6+1)')
         self.assertEqual(self.monsters['ogre-zombie']['armorClass'],
-                         dict(total=15, components='-1 size, -2 Dex, +8 natural', touchAc=7,
+                         dict(total=15, components='–1 size, –2 Dex, +8 natural', touchAc=7,
                               flatFootedAc=15))
 
     def test_the_troglodyte_troll_and_pureblood_join_the_races(self):
@@ -1758,7 +1758,7 @@ class MonsterManualTUVWXYZTest(unittest.TestCase):
                          ['Flurry of Blows', 'Ki Strike', 'Shadow Illusion', 'Summon Shadow'])
         self.assertIsNone(fighter['abilityScores']['con'])
         self.assertTrue(self.families['creating-a-vampire']['descriptionText'].startswith(
-            '“Vampire” is an acquired template'))
+            '"Vampire" is an acquired template'))
         self.assertIn('looking into his or her eyes',
                       self.families['creating-a-vampire']['descriptionText'])
 
@@ -1824,7 +1824,7 @@ class MonsterManualTUVWXYZTest(unittest.TestCase):
                           hunter['hitPoints'], hunter['sectionHeading']),
                          (12, 8, 130, 'Troll Hunter'))
         self.assertEqual(self.monsters['troll']['armorClass']['components'],
-                         '-1 size, +2 Dex, +5 natural')
+                         '–1 size, +2 Dex, +5 natural')
         self.assertEqual(self.monsters['troll']['environmentText'],
                          'Cold mountains (Scrag: Cold aquatic)')
         horrid = self.monsters['truly-horrid-umber-hulk']
@@ -1872,7 +1872,7 @@ class MonsterSheetWiringTest(unittest.TestCase):
         self.assertFalse(aboleth['attackAlternatives'])
         self.assertFalse(aboleth['fullAttackMultiweapon'])
         # A single-weapon full attack types its row; the bugbear's
-        # 'Morningstar … or javelin' flags the alternatives.
+        # 'Morningstar ... or javelin' flags the alternatives.
         barghest = self.monsters['barghest']
         self.assertEqual(barghest['meleeAttack'],
                          dict(count=1, name='bite', attackBonus=9, damageText='1d6+3'))
@@ -1932,7 +1932,7 @@ class MonsterSheetWiringTest(unittest.TestCase):
                           for entry in parsed['perDay']],
                          [('charm monster', 16, 1), ('crushing despair', 16, 1),
                           ('dimension door', None, 1)])
-        self.assertEqual(parsed['casterLevelText'], 'the barghest’s HD')
+        self.assertEqual(parsed['casterLevelText'], 'the barghest\'s HD')
         solar = self.monsters['angel-solar']
         solar_sla = next(ability for ability in solar['specialAbilities']
                          if ability['name'] == 'Spell-Like Abilities')['spellLikeAbilities']
@@ -2170,3 +2170,77 @@ class BestiaryAuditTest(unittest.TestCase):
                     if text not in blob:
                         missing.append((path, number))
         self.assertEqual(missing, [])
+
+
+class OwnerRulingsTest(unittest.TestCase):
+    """Owner rulings of 2026-12-12: canon flavour keeps its own words but the
+    stat block (and so spells) uses the mechanical text; the older catalogs
+    are normalised to the bestiary; one character style throughout."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.companions = CORE['companions']
+        cls.monsters = cls.companions['monstersById']
+        cls.outsiders = cls.companions['outsidersById']
+
+    def test_fiend_subtypes_are_the_mechanical_demon_and_devil(self):
+        for registry in (self.monsters, self.outsiders):
+            for record in registry.values():
+                with self.subTest(creature=record['id']):
+                    self.assertFalse({'tanar\'ri', 'baatezu'} & set(record.get('subtypes') or []))
+        self.assertIn('demon', self.monsters['hezrou']['subtypes'])
+        self.assertIn('devil', self.outsiders['barbed-devil']['subtypes'])
+
+    def test_the_bestiary_fiends_take_their_outsiders_type_lines(self):
+        # Ruling 1: the stat block uses the mechanical (OUTSIDERS) text. The
+        # two printings disagree on six subtypes (the MM quasit, bebilith,
+        # chain devil, hellcat, imp and lemure print tanar'ri/baatezu; the
+        # OUTSIDERS hezrou and nalfeshnee print Demon) — awaiting a ruling, so
+        # both copies follow OUTSIDERS and must agree.
+        checked = 0
+        for key, record in self.outsiders.items():
+            monster = self.monsters.get(record.get('monsterId') or '')
+            if monster and set(record['subtypes']) & {'chaotic', 'lawful'} \
+                    and 'evil' in record['subtypes']:
+                with self.subTest(creature=key):
+                    self.assertEqual(sorted(monster['subtypes']), sorted(record['subtypes']))
+                checked += 1
+        self.assertGreaterEqual(checked, 20)
+        self.assertNotIn('demon', self.outsiders['quasit']['subtypes'])
+        self.assertIn('demon', self.monsters['nalfeshnee']['subtypes'])
+
+    def test_the_older_catalog_devils_link_to_their_bestiary_copies(self):
+        for key, monster in (('barbed-devil', 'barbed-devil-hamatula'),
+                             ('bearded-devil', 'bearded-devil-barbazu'),
+                             ('bone-devil', 'bone-devil-osyluth'),
+                             ('chain-devil', 'chain-devil-kyton'),
+                             ('horned-devil', 'horned-devil-cornugon'),
+                             ('ice-devil', 'ice-devil-gelugon')):
+            with self.subTest(devil=key):
+                self.assertEqual(self.outsiders[key]['monsterId'], monster)
+                self.assertIn(dict(registry='outsidersById', recordId=key),
+                              self.monsters[monster]['crossReferences'])
+
+    def test_flavour_keeps_its_names_while_the_block_uses_the_mechanics(self):
+        demons = self.monsters['babau']
+        self.assertEqual(demons['environmentText'], 'A chaotic evil-aligned plane')
+        self.assertIn('summon demon', demons['specialAttackNames'])
+
+    def test_baked_text_follows_the_house_style(self):
+        banned = set('\u2019\u2018\u201c\u201d\u00d7\u00f7\u2026\u2212\u202f')
+        found = set()
+
+        def walk(node):
+            if isinstance(node, dict):
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+            elif isinstance(node, str):
+                found.update(banned.intersection(node))
+        walk(CORE)
+        self.assertEqual(found, set())
+        # The minus sign is the en dash, also in parsed-and-rebuilt fields.
+        self.assertEqual(self.monsters['chimera-skeleton']['armorClass']['components'],
+                         '+2 Dex, \u20131 size, +2 natural')

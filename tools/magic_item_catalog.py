@@ -30,8 +30,8 @@ def catalog(lines, source, slug, items):
     armor_policy_source, _ = find(creation, r'^If spells are involved in the prerequisites for making the armor')
     weapon_policy_source, _ = find(creation, r'^If spells are involved in the prerequisites for making the weapon')
     glow_source, _ = find(creation, r'^At the time of creation, the creator must decide if the weapon glows')
-    weapon_actual_source, weapon_actual = find('MAGICAL WEAPON TABLES.txt', r'can’t actually have a bonus higher than \+(\d+)')
-    armor_actual_source, armor_actual = find('MAGICAL ARMOR TABLES.txt', r'can’t actually have bonuses higher than \+(\d+)')
+    weapon_actual_source, weapon_actual = find('MAGICAL WEAPON TABLES.txt', r"can't actually have a bonus higher than \+(\d+)")
+    armor_actual_source, armor_actual = find('MAGICAL ARMOR TABLES.txt', r"can't actually have bonuses higher than \+(\d+)")
     weapon_source, bounds = find(weapon, r'^Magic weapons have enhancement bonuses ranging from \+(\d+) to \+(\d+)')
     armor_source, armor_max = find(armor, r'enhancement bonuses, never rise above \+(\d+)')
     weapon_cap_source, weapon_cap = find(weapon, r'modified bonus .*higher than \+(\d+)')
@@ -72,7 +72,7 @@ def catalog(lines, source, slug, items):
         text = lines(file)
         start, end = text.index(first), text.index(stop)
         starts = [(i, match) for i in range(start + 1, end) if
-                  (match := re.match(r'^([A-Z][\w ,’\'-]+): ', text[i])) and match[1] != 'Designated Foes']
+                  (match := re.match(r"^([A-Z][\w ,'\'-]+): ", text[i])) and match[1] != 'Designated Foes']
         for index, (i, match) in enumerate(starts):
             limit = starts[index + 1][0] if index + 1 < len(starts) else end
             description = '\n'.join(text[i:limit]).strip()
@@ -131,7 +131,7 @@ def catalog(lines, source, slug, items):
                    maxDexIncrease=int(m[2]), armorCheckImprovement=int(m[3]),
                    movementArmorBands={'heavy':'medium', 'medium':'light', 'light':'light'})
     adam = materials['adamantine']
-    dr = re.search(r'damage reduction of (\d+)/[–-] if it’s light armor, (\d+)/[–-] if it’s medium armor, and (\d+)/[–-] if it’s heavy armor',
+    dr = re.search(r"damage reduction of (\d+)/[–-] if it's light armor, (\d+)/[–-] if it's medium armor, and (\d+)/[–-] if it's heavy armor",
                    adam['description'])
     adam.update(status='typed', baseKinds=['weapon', 'armor', 'shield'], requiredBaseFacts=['primarilyMetal'],
                 masterwork=True, damageBypassTags=['adamantine'],

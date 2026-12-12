@@ -62,7 +62,7 @@ Sneak Attack: If a rogue can catch an opponent when he is unable to defend himse
 
 Ranged attacks can count as sneak attacks only if the target is within 30 feet.
 
-With a sap (blackjack) or an unarmed strike, a rogue can make a sneak attack that deals nonlethal damage instead of lethal damage. She cannot use a weapon that deals lethal damage to deal nonlethal damage in a sneak attack, not even with the usual -4 penalty.
+With a sap (blackjack) or an unarmed strike, a rogue can make a sneak attack that deals nonlethal damage instead of lethal damage. She cannot use a weapon that deals lethal damage to deal nonlethal damage in a sneak attack, not even with the usual –4 penalty.
 
 A rogue can sneak attack only living creatures with discernible anatomies - undead, constructs, oozes, plants, and incorporeal creatures lack vital areas to attack. Any creature that is immune to critical hits is not vulnerable to sneak attacks. The rogue must be able to see the target well enough to pick out a vital spot and must be able to reach such a spot. A rogue cannot sneak attack while striking a creature with concealment or striking the limbs of a creature whose vitals are beyond reach.
 
@@ -102,4 +102,4 @@ Slippery Mind (Ex): This ability represents the rogue's ability to wriggle free 
 
 Feat: A rogue may gain a bonus feat in place of a special ability.
 
-Starting Wealth: 5d4×10 gp (average 125 gp). First character level only.
+Starting Wealth: 5d4x10 gp (average 125 gp). First character level only.

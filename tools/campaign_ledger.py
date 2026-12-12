@@ -191,14 +191,14 @@ def identify_item(core, ledger, instance_id, *, spell_id, caster_level=None,
     cursed = item['itemId'] in _cursed_item_ids(core)
     already_concealed = bool(presentation and not presentation['revealed'])
     if not cursed and not already_concealed:
-        raise ValueError('The item’s identity is not concealed')
+        raise ValueError('The item\'s identity is not concealed')
     revealed = False
     if spell_id == 'identify':
         if cursed:
             if type(caster_level) is not int or caster_level < 1:
                 raise ValueError('Identify needs the caster level for the 1%-per-level chance')
             if type(roll_percent) is not int or not 1 <= roll_percent <= 100:
-                raise ValueError('Roll the d% for the cursed item’s 1%-per-caster-level chance')
+                raise ValueError('Roll the d% for the cursed item\'s 1%-per-caster-level chance')
             revealed = roll_percent <= caster_level
         else:
             revealed = True

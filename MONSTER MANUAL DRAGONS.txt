@@ -10,9 +10,9 @@ The known varieties of true dragons (as opposed to other creatures that have the
 
 All true dragons gain more abilities and greater power as they age. (Other creatures that have the dragon type do not.) They range in length from several feet upon hatching to more than 100 feet after attaining the status of great wyrm. The size of a particular dragon varies according to age and variety.
 
-Though they are fearsome predators, dragons scavenge when necessary and can eat almost anything if they are hungry enough. A dragon’s metabolism operates like a highly efficient furnace and can metabolize even inorganic material. Some dragons have developed a taste for such fare.
+Though they are fearsome predators, dragons scavenge when necessary and can eat almost anything if they are hungry enough. A dragon's metabolism operates like a highly efficient furnace and can metabolize even inorganic material. Some dragons have developed a taste for such fare.
 
-Although goals and ideals vary among varieties, all dragons are covetous. They like to hoard wealth, collecting mounds of coins and gathering as many gems, jewels, and magic items as possible. Those with large hoards are loath to leave them for long, venturing out of their lairs only to patrol the immediate area or to get food. For dragons, there is no such thing as enough treasure. It’s pleasing to look at, and they bask in its radiance. Dragons like to make beds of their hoards, shaping nooks and mounds to fit their bodies. By the time a dragon matures to the age of great wyrm, hundreds of gems and coins may be imbedded in its hide.
+Although goals and ideals vary among varieties, all dragons are covetous. They like to hoard wealth, collecting mounds of coins and gathering as many gems, jewels, and magic items as possible. Those with large hoards are loath to leave them for long, venturing out of their lairs only to patrol the immediate area or to get food. For dragons, there is no such thing as enough treasure. It's pleasing to look at, and they bask in its radiance. Dragons like to make beds of their hoards, shaping nooks and mounds to fit their bodies. By the time a dragon matures to the age of great wyrm, hundreds of gems and coins may be imbedded in its hide.
 
 All dragons speak Draconic.
 COMBAT
@@ -21,29 +21,29 @@ A dragon attacks with its powerful claws and bite, and can also use a breath wea
 
 The table below provides space and reach statistics for dragons of various sizes, plus the natural weapons a dragon of a certain size can employ and the damage those attacks deal.
 
-Bite: Bite attacks deal the indicated damage plus the dragon’s Strength bonus. A dragon also can use its bite to snatch opponents if it has the Snatch feat.
+Bite: Bite attacks deal the indicated damage plus the dragon's Strength bonus. A dragon also can use its bite to snatch opponents if it has the Snatch feat.
 
-Claw: Claw attacks deal the indicated damage plus 1/2 the dragon’s Strength bonus (round down). The dragon also can use its claws to snatch opponents if it has the Snatch feat. Claw attacks are secondary attacks, requiring a –5 penalty on the attack roll. (Many dragons choose the Multiattack feat to lessen this penalty to –2).
+Claw: Claw attacks deal the indicated damage plus 1/2 the dragon's Strength bonus (round down). The dragon also can use its claws to snatch opponents if it has the Snatch feat. Claw attacks are secondary attacks, requiring a –5 penalty on the attack roll. (Many dragons choose the Multiattack feat to lessen this penalty to –2).
 
-Wing: The dragon can slam opponents with its wings, even when flying. Wing attacks deal the indicated damage plus 1/2 the dragon’s Strength bonus (round down) and are treated as secondary attacks.
+Wing: The dragon can slam opponents with its wings, even when flying. Wing attacks deal the indicated damage plus 1/2 the dragon's Strength bonus (round down) and are treated as secondary attacks.
 
-Tail Slap: The dragon can slap one opponent each round with its tail. A tail slap deals the indicated damage plus 1-1/2 times the dragon’s Strength bonus (round down) and is treated as a secondary attack.
+Tail Slap: The dragon can slap one opponent each round with its tail. A tail slap deals the indicated damage plus 1-1/2 times the dragon's Strength bonus (round down) and is treated as a secondary attack.
 
 Crush (Ex): This special attack allows a flying or jumping dragon of at least Huge size to land on opponents as a standard action, using its whole body to crush them. Crush attacks are effective only against opponents three or more size categories smaller than the dragon (though it can attempt normal overrun or grapple attacks against larger opponents).
 
-A crush attack affects as many creatures as can fit under the dragon’s body. Creatures in the affected area must succeed on a Reflex save (DC equal to that of the dragon’s breath weapon) or be pinned, automatically taking bludgeoning damage during the next round unless the dragon moves off them. If the dragon chooses to maintain the pin, treat it as a normal grapple attack. Pinned opponents take damage from the crush each round if they don’t escape.
+A crush attack affects as many creatures as can fit under the dragon's body. Creatures in the affected area must succeed on a Reflex save (DC equal to that of the dragon's breath weapon) or be pinned, automatically taking bludgeoning damage during the next round unless the dragon moves off them. If the dragon chooses to maintain the pin, treat it as a normal grapple attack. Pinned opponents take damage from the crush each round if they don't escape.
 
-A crush attack deals the indicated damage plus 1-1/2 times the dragon’s Strength bonus (round down).
+A crush attack deals the indicated damage plus 1-1/2 times the dragon's Strength bonus (round down).
 
-Tail Sweep (Ex): This special attack allows a dragon of at least Gargantuan size to sweep with its tail as a standard action. The sweep affects a half-circle with a radius of 30 feet (or 40 feet for a Colossal dragon), extending from an intersection on the edge of the dragon’s space in any direction. Creatures within the swept area are affected if they are four or more size categories smaller than the dragon. A tail sweep automatically deals the indicated damage plus 1-1/2 times the dragon’s Strength bonus (round down). Affected creatures can attempt Reflex saves to take half damage (DC equal to that of the dragon’s breath weapon).
+Tail Sweep (Ex): This special attack allows a dragon of at least Gargantuan size to sweep with its tail as a standard action. The sweep affects a half-circle with a radius of 30 feet (or 40 feet for a Colossal dragon), extending from an intersection on the edge of the dragon's space in any direction. Creatures within the swept area are affected if they are four or more size categories smaller than the dragon. A tail sweep automatically deals the indicated damage plus 1-1/2 times the dragon's Strength bonus (round down). Affected creatures can attempt Reflex saves to take half damage (DC equal to that of the dragon's breath weapon).
 
 Grappling: Dragons do not favor grapple attacks, though their crush attack (and Snatch feat, if they know it) use normal grapple rules.
 
 A dragon can always use its breath weapon while grappling, as well as its spells and spell-like or supernatural abilities, provided it succeeds on Concentration checks.
 
-Breath Weapon (Su): Using a breath weapon is a standard action. Once a dragon breathes, it can’t breathe again until 1d4 rounds later. If a dragon has more than one type of breath weapon, it still can breathe only once every 1d4 rounds. A blast from a breath weapon always starts at any intersection adjacent to the dragon and extends in a direction of the dragon’s choice, with an area as noted on the table below. If the breath weapon deals damage, creatures caught in the area can attempt Reflex saves to take half damage; the DC depends on the dragon’s age and variety, and is given in each individual entry. Saves against nondamaging breath weapons use the same DC; the kind of saving throw is noted in the variety descriptions. The save DC against a breath weapon is 10 + 1/2 dragon’s HD + dragon’s Con modifier.
+Breath Weapon (Su): Using a breath weapon is a standard action. Once a dragon breathes, it can't breathe again until 1d4 rounds later. If a dragon has more than one type of breath weapon, it still can breathe only once every 1d4 rounds. A blast from a breath weapon always starts at any intersection adjacent to the dragon and extends in a direction of the dragon's choice, with an area as noted on the table below. If the breath weapon deals damage, creatures caught in the area can attempt Reflex saves to take half damage; the DC depends on the dragon's age and variety, and is given in each individual entry. Saves against nondamaging breath weapons use the same DC; the kind of saving throw is noted in the variety descriptions. The save DC against a breath weapon is 10 + 1/2 dragon's HD + dragon's Con modifier.
 
-Breath weapons come in two basic shapes, line and cone, whose areas vary with the dragon’s size.
+Breath weapons come in two basic shapes, line and cone, whose areas vary with the dragon's size.
 
 Dragon Breath Weapons
 Dragon Size	Line* (Length)	Cone** (Length)
@@ -57,11 +57,11 @@ Colossal	140 ft.	70 ft.
 * A line is always 5 feet high and 5 feet wide.
 ** A cone is as high and wide as its length.
 
-Frightful Presence (Ex): A young adult or older dragon can unsettle foes with its mere presence. The ability takes effect automatically whenever the dragon attacks, charges, or flies overhead. Creatures within a radius of 30 feet x the dragon’s age category are subject to the effect if they have fewer HD than the dragon. A potentially affected creature that succeeds on a Will save (DC 10 + 1/2 dragon’s HD + dragon’s Cha modifier) remains immune to that dragon’s frightful presence for 24 hours. On a failure, creatures with 4 or less HD become panicked for 4d6 rounds and those with 5 or more HD become shaken for 4d6 rounds. Dragons ignore the frightful presence of other dragons.
+Frightful Presence (Ex): A young adult or older dragon can unsettle foes with its mere presence. The ability takes effect automatically whenever the dragon attacks, charges, or flies overhead. Creatures within a radius of 30 feet x the dragon's age category are subject to the effect if they have fewer HD than the dragon. A potentially affected creature that succeeds on a Will save (DC 10 + 1/2 dragon's HD + dragon's Cha modifier) remains immune to that dragon's frightful presence for 24 hours. On a failure, creatures with 4 or less HD become panicked for 4d6 rounds and those with 5 or more HD become shaken for 4d6 rounds. Dragons ignore the frightful presence of other dragons.
 
 Spells: A dragon knows and casts arcane spells as a sorcerer of the level indicated in its variety description, gaining bonus spells for a high Charisma score. Some dragons can also cast spells from the cleric list or cleric domain lists as arcane spells.
 
-Spell-Like Abilities: A dragon’s spell-like abilities depend on its age and variety. It gains the abilities indicated for its age plus all previous ones. Its age category or its sorcerer caster level, whichever is higher, is the caster level for these abilities. The save DC is 10 + dragon’s Cha modifier + spell level. All spell-like abilities are usable once per day unless otherwise noted.
+Spell-Like Abilities: A dragon's spell-like abilities depend on its age and variety. It gains the abilities indicated for its age plus all previous ones. Its age category or its sorcerer caster level, whichever is higher, is the caster level for these abilities. The save DC is 10 + dragon's Cha modifier + spell level. All spell-like abilities are usable once per day unless otherwise noted.
 
 Damage Reduction: Young adult and older dragons have damage reduction. Their natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
@@ -69,7 +69,7 @@ Immunities (Ex): All dragons have immunity to sleep and paralysis effects. Each 
 
 Spell Resistance (Ex): As dragons age, they become more resistant to spells and spell-like abilities, as indicated in the variety descriptions.
 
-Blindsense (Ex): Dragons can pinpoint creatures within a distance of 60 feet. Opponents the dragon can’t actually see still have total concealment against the dragon.
+Blindsense (Ex): Dragons can pinpoint creatures within a distance of 60 feet. Opponents the dragon can't actually see still have total concealment against the dragon.
 
 Keen Senses (Ex): A dragon sees four times as well a human in shadowy illumination and twice as well in normal light. It also has darkvision out to 120 feet.
 
@@ -101,14 +101,14 @@ Large	10 ft./5 ft. (10 ft. with bite)	2d6	1d8	1d6	1d8	—	—
 Huge	15 ft./10 ft. (15 ft. with bite)	2d8	2d6	1d8	2d6	2d8	—
 Gargantuan	20 ft./15 ft. (20 ft. with bite)	4d6	2d8	2d6	2d8	4d6	2d6
 Colossal	30 ft./20 ft. (30 ft. with bite)	4d8	4d6	2d8	4d6	4d8	2d8
-* A dragon’s bite attack has reach as if the creature were one size category larger. All other attacks are made with the standard reach for the dragon’s size.
+* A dragon's bite attack has reach as if the creature were one size category larger. All other attacks are made with the standard reach for the dragon's size.
 
 Dragon Overland Movement
 
-Chromatic and metallic dragons are exceedingly strong flyers and can cover vast distances quickly. A dragon’s overland flying speed is a function of its tactical fly speed, as shown on the table below.
+Chromatic and metallic dragons are exceedingly strong flyers and can cover vast distances quickly. A dragon's overland flying speed is a function of its tactical fly speed, as shown on the table below.
 
 Dragon Overland Flying Speeds
-Dragon’s Fly Speed
+Dragon's Fly Speed
 	100 feet	150 feet	200 feet	250 feet
 One Hour
 Normal	15 miles	20 miles	30 miles	40 miles
@@ -159,13 +159,13 @@ Ancient	60 ft., fly 150 ft. (poor), swim 60 ft.	+0	38 (–2 size,+30 natural), t
 Wyrm	60 ft., fly 200 ft. (clumsy), swim 60 ft.	+0	39 (–4 size,+33 natural), touch 6, flat-footed 39	DR 20/magic	13th	26
 Great wyrm	60 ft., fly 200 ft. (clumsy), swim 60 ft.	+0	42 (–4 size,+36 natural), touch 6, flat-footed 42	Charm reptiles	15th	28
 
-    The dragon’s head looks decidedly like a skull thanks to its deep-socketed eyes and wide, flat nasal opening. It has forward-curving horns and a spinal crest that peaks just behind the head and tapers off about three quarters of the way down the neck. An acidic smell surrounds the dragon, whose scales are mostly dull ebony and dark gray.
+    The dragon's head looks decidedly like a skull thanks to its deep-socketed eyes and wide, flat nasal opening. It has forward-curving horns and a spinal crest that peaks just behind the head and tapers off about three quarters of the way down the neck. An acidic smell surrounds the dragon, whose scales are mostly dull ebony and dark gray.
 
 Black dragons are evil-tempered, cunning, and malevolent, characteristics that are reflected in their crafty, sinister faces.
 
-Black dragons are sometimes known as skull dragons because of their skeletal faces. Adding to the skeletal impression is the gradual deterioration of the hide around the base of the horn and the cheekbones. This deterioration increases with age and does not harm the dragon. On hatching, a black dragon’s scales are thin, small, and glossy. As the dragon ages, they become larger, thicker, and duller, helping it camouflage itself in swamps and marshes.
+Black dragons are sometimes known as skull dragons because of their skeletal faces. Adding to the skeletal impression is the gradual deterioration of the hide around the base of the horn and the cheekbones. This deterioration increases with age and does not harm the dragon. On hatching, a black dragon's scales are thin, small, and glossy. As the dragon ages, they become larger, thicker, and duller, helping it camouflage itself in swamps and marshes.
 
-Black dragons lair in large, damp caves and multichambered underground caverns. They smell of rotting vegetation and foul water, with an acidic undertone. Older dragons hide the entrance to their lairs using plant growth. Black dragons dine primarily on fish, mollusks, and other aquatic creatures. They also hunt for red meat but like to “pickle” it by letting it lie in ponds within the lair for days before eating it.
+Black dragons lair in large, damp caves and multichambered underground caverns. They smell of rotting vegetation and foul water, with an acidic undertone. Older dragons hide the entrance to their lairs using plant growth. Black dragons dine primarily on fish, mollusks, and other aquatic creatures. They also hunt for red meat but like to "pickle" it by letting it lie in ponds within the lair for days before eating it.
 
 Black dragons are especially fond of coins. Older dragons sometimes capture and question humanoids about stockpiles of gold, silver, and platinum coins before killing them.
 Combat
@@ -176,7 +176,7 @@ Breath Weapon (Su): A black dragon has one type of breath weapon, a line of acid
 
 Water Breathing (Ex): A black dragon can breathe underwater indefinitely and can freely use its breath weapon, spells, and other abilities while submerged.
 
-Corrupt Water (Sp): Once per day an adult or older black dragon can stagnate 10 cubic feet of water, making it become still, foul, and unable to support animal life. The ability spoils liquids containing water. Magic items (such as potions) and items in a creature’s possession must succeed on a Will save (DC equal to that of the dragon’s frightful presence) or become fouled. This ability is the equivalent of a 1st-level spell. Its range is equal to that of the dragon’s frightful presence.
+Corrupt Water (Sp): Once per day an adult or older black dragon can stagnate 10 cubic feet of water, making it become still, foul, and unable to support animal life. The ability spoils liquids containing water. Magic items (such as potions) and items in a creature's possession must succeed on a Will save (DC equal to that of the dragon's frightful presence) or become fouled. This ability is the equivalent of a 1st-level spell. Its range is equal to that of the dragon's frightful presence.
 
 Charm Reptiles (Sp): A great wyrm black dragon can use this ability three times per day. It works as a mass charm spell that affects only reptilian animals. The dragon can communicate with any charmed reptiles as though casting a speak with animals spell. This ability is the equivalent of a 1st-level spell.
 
@@ -222,7 +222,7 @@ Great wyrm	40 ft., burrow 20 ft., fly 200 ft. (clumsy)	+0	44 (–4 size, +38 nat
 
 Blue dragons are vain and territorial. They are one of the dragon varieties best adapted to digging into sand.
 
-A blue dragon’s scales vary in color from an iridescent azure to a deep indigo, polished to a glossy finish by blowing desert sands. The size of its scales increases little as the dragon ages, although they do become thicker and harder. Its hide tends to hum and crackle faintly with built-up static electricity. These effects intensify when the dragon is angry or about to attack, giving off an odor of ozone and sand.
+A blue dragon's scales vary in color from an iridescent azure to a deep indigo, polished to a glossy finish by blowing desert sands. The size of its scales increases little as the dragon ages, although they do become thicker and harder. Its hide tends to hum and crackle faintly with built-up static electricity. These effects intensify when the dragon is angry or about to attack, giving off an odor of ozone and sand.
 
 Their vibrant color makes blue dragons easy to spot in barren desert surroundings. However, they often burrow into the sand so only part of their heads are exposed. Blue dragons love to soar in the hot desert air, usually flying in the daytime when temperatures are highest. Some nearly match the color of the desert sky and use this coloration to their advantage.
 
@@ -233,9 +233,9 @@ Typically, blue dragons attack from above or burrow beneath the sands until oppo
 
 Breath Weapon (Su): A blue dragon has one type of breath weapon, a line of lightning.
 
-Create/Destroy Water (Sp): A blue dragon of any age can use this ability three times per day. It works like the create water spell, except that the dragon can decide to destroy water instead of creating it, which automatically spoils unattended liquids containing water. Magic items (such as potions) and items in a creature’s possession must succeed on a Will save (DC equal to that of the dragon’s frightful presence) or be ruined. This ability is the equivalent of a 1st-level spell.
+Create/Destroy Water (Sp): A blue dragon of any age can use this ability three times per day. It works like the create water spell, except that the dragon can decide to destroy water instead of creating it, which automatically spoils unattended liquids containing water. Magic items (such as potions) and items in a creature's possession must succeed on a Will save (DC equal to that of the dragon's frightful presence) or be ruined. This ability is the equivalent of a 1st-level spell.
 
-Sound Imitation (Ex): A juvenile or older blue dragon can mimic any voice or sound it has heard, anytime it likes. Listeners must succeed on a Will save (DC equal to that of the dragon’s frightful presence) to detect the ruse.
+Sound Imitation (Ex): A juvenile or older blue dragon can mimic any voice or sound it has heard, anytime it likes. Listeners must succeed on a Will save (DC equal to that of the dragon's frightful presence) to detect the ruse.
 
 Other Spell-Like Abilities: 3/day—ventriloquism (adult or older); 1/day—hallucinatory terrain (old or older), veil (ancient or older), mirage arcana (great wyrm).
 
@@ -278,7 +278,7 @@ Great wyrm	40 ft., fly 200 ft. (clumsy), swim 40 ft.	+0	43 (–4 size, +37 natur
 
 Green dragons are belligerent and tend to attack without provocation.
 
-A wyrmling green dragon’s scales are thin, very small, and a deep shade of green that appears nearly black. As the dragon ages, the scales grow larger and lighter, turning shades of forest, emerald, and olive green, which helps it blend in with its wooded surroundings.
+A wyrmling green dragon's scales are thin, very small, and a deep shade of green that appears nearly black. As the dragon ages, the scales grow larger and lighter, turning shades of forest, emerald, and olive green, which helps it blend in with its wooded surroundings.
 
 Green dragons make their lairs in forests; the older the forest and bigger the trees, the better. They prefer caves in cliffs or hillsides and can be detected by the stinging odor of chlorine. Although they have been known to eat practically anything, including shrubs and small trees when they are hungry enough, green dragons especially prize elves and sprites.
 Combat
@@ -385,11 +385,11 @@ Great wyrm	60 ft., burrow 30 ft., fly 250 ft. (clumsy), swim 60 ft.	+0	41 (–4 
 
 Among the smallest and least intelligent of dragonkind, most white dragons are simply animalistic predators. Their faces express single-minded ferocity rather than the shrewdness of their more powerful kin.
 
-The scales of a wyrmling white dragon glisten like mirrors. As the dragon ages, the sheen disappears, and by very old age, scales of pale blue and light gray are mixed in with the white. White dragons’ lairs are usually icy caves and deep underground chambers that open away from the warming rays of the sun. They store all of their treasure within the lair, preferably in caverns coated in ice, which reflect the gems. White dragons are especially fond of diamonds.
+The scales of a wyrmling white dragon glisten like mirrors. As the dragon ages, the sheen disappears, and by very old age, scales of pale blue and light gray are mixed in with the white. White dragons' lairs are usually icy caves and deep underground chambers that open away from the warming rays of the sun. They store all of their treasure within the lair, preferably in caverns coated in ice, which reflect the gems. White dragons are especially fond of diamonds.
 
 Although white dragons are able to eat nearly anything, they are very particular and will consume only food that has been frozen. Usually a dragon devours a creature killed by its breath weapon while the carcass is still stiff and frigid. It buries other kills in snowbanks until they are suitably frozen.
 
-White dragons’ natural enemies are frost giants, who kill the dragons for food and armor and capture them to use as guards.
+White dragons' natural enemies are frost giants, who kill the dragons for food and armor and capture them to use as guards.
 Combat
 
 White dragons prefer sudden assaults, swooping down from aloft or bursting from beneath water, snow, or ice. They loose their breath weapon, then try to knock out a single opponent with a follow-up attack.
@@ -442,24 +442,24 @@ Wyrm	60 ft., burrow 30 ft., fly 250 ft. (clumsy)	+0	39 (–4 size, +33 natural),
 Great wyrm	60 ft., burrow 30 ft., fly 250 ft. (clumsy)	+0	42 (–4 size, +36 natural), touch 6, flat-footed 42	Summon djinni	19th	30
 * Can also cast cleric spells and those from the Chaos and Knowledge domains as arcane spells.
 
-    The dragon’s head has a massive plate at the forehead and bladelike horns at the chin. A frill runs the length of the neck, and the dragon has mantalike wings. The dragon smells like sunbaked sand, and its scales glisten like polished brass.
+    The dragon's head has a massive plate at the forehead and bladelike horns at the chin. A frill runs the length of the neck, and the dragon has mantalike wings. The dragon smells like sunbaked sand, and its scales glisten like polished brass.
 
 Brass dragons are notoriously talkative. They may have useful information, but usually share it only after long rambling and hinting for a gift.
 
-At birth, a brass dragon’s scales are a dull, mottled brown. As the dragon gets older, the scales become more brassy until they reach a warm, burnished appearance. The grand head-plates of a brass dragon are smooth and metallic, and it sports bladed chin horns that grow sharper with age. Wings and frills are mottled green toward the edges, darkening with age. As the dragon grows older, its pupils fade until the eyes resemble molten metal orbs.
+At birth, a brass dragon's scales are a dull, mottled brown. As the dragon gets older, the scales become more brassy until they reach a warm, burnished appearance. The grand head-plates of a brass dragon are smooth and metallic, and it sports bladed chin horns that grow sharper with age. Wings and frills are mottled green toward the edges, darkening with age. As the dragon grows older, its pupils fade until the eyes resemble molten metal orbs.
 
 Brass dragons love intense, dry heat and spend most of their time basking in the desert sun. They are accompanied by a tangy metallic or sandy odor. They lair in high caves, preferably facing east to enjoy the morning warmth, and their territories always contain several spots where they can sunbathe and trap unwary travelers in conversation.
 
 Brass dragons can and will eat almost anything if the need arises, but they normally consume very little. They are able to get nourishment from the morning dew, a rare commodity in their habitat, and have been seen carefully lifting it off plants with their long tongues.
 
-Because they share similar habitats, blue dragons are brass dragons’ worst enemies. The larger blues have the advantage in one-on-one confrontations, so brass dragons usually try to evade them until they can rally their neighbors for a mass attack.
+Because they share similar habitats, blue dragons are brass dragons' worst enemies. The larger blues have the advantage in one-on-one confrontations, so brass dragons usually try to evade them until they can rally their neighbors for a mass attack.
 Combat
 
-Brass dragons would rather talk than fight. If an intelligent creature tries to leave without engaging in conversation, the dragon might force compliance in a fit of pique, using suggestion or a dose of sleep gas. A creature put to sleep may wake to find itself pinned or buried to the neck in the sand until the dragon’s thirst for small talk is slaked. When faced with real danger, younger brass dragons fly out of sight, then hide by burrowing into the sand. Older dragons spurn this ploy but still prefer to have the advantage in combat.
+Brass dragons would rather talk than fight. If an intelligent creature tries to leave without engaging in conversation, the dragon might force compliance in a fit of pique, using suggestion or a dose of sleep gas. A creature put to sleep may wake to find itself pinned or buried to the neck in the sand until the dragon's thirst for small talk is slaked. When faced with real danger, younger brass dragons fly out of sight, then hide by burrowing into the sand. Older dragons spurn this ploy but still prefer to have the advantage in combat.
 
 Breath Weapon (Su): A brass dragon has two types of breath weapon, a line of fire and a cone of sleep. Creatures within the cone must succeed on a Will save or fall asleep, regardless of HD, for 1d6 rounds plus 1 round per age category of the dragon.
 
-Spell-Like Abilities: At will—speak with animals; 3/day—endure elements (juvenile or older; radius 10 ft. x dragon’s age category); 1/day—suggestion (adult or older), control winds (old or older), control weather (ancient or older).
+Spell-Like Abilities: At will—speak with animals; 3/day—endure elements (juvenile or older; radius 10 ft. x dragon's age category); 1/day—suggestion (adult or older), control winds (old or older), control weather (ancient or older).
 
 Summon Djinni (Sp): This ability, usable by a great wyrm brass dragon, works like a summon monster spell, except that it summons one djinni. This ability is the equivalent of a 7th-level spell.
 
@@ -503,14 +503,14 @@ Great wyrm	40 ft., fly 200 ft. (clumsy), swim 60 ft.	+0	44 (–4 size, +38 natur
 
 Bronze dragons are inquisitive and enjoy polymorphing into small, friendly animals to observe adventurers. They are fascinated by warfare, eagerly joining an army for a just cause—and good pay.
 
-A bronze wyrmling’s scales are yellow tinged with green, showing only a hint of bronze. As the dragon approaches adulthood, its color deepens slowly to a darker, rich bronze tone. Very old dragons develop a blue-black tint to the edges of their scales. Powerful swimmers, they have webbed feet and smooth, flat scales. The pupils of its eyes fade as a dragon ages, until in the oldest the eyes resemble glowing green orbs.
+A bronze wyrmling's scales are yellow tinged with green, showing only a hint of bronze. As the dragon approaches adulthood, its color deepens slowly to a darker, rich bronze tone. Very old dragons develop a blue-black tint to the edges of their scales. Powerful swimmers, they have webbed feet and smooth, flat scales. The pupils of its eyes fade as a dragon ages, until in the oldest the eyes resemble glowing green orbs.
 
 Bronze dragons like coastal hills near deep fresh water or salt water. They often visit the depths to cool off or hunt for pearls and sunken treasure. They prefer caves that are accessible only from the water, but their lairs are always dry—they do not lay eggs, sleep, or store treasure underwater. A smell of sea spray lingers about them. Bronze dragons eat aquatic plants and some varieties of seafood. They especially prize shark meat. They also dine on the occasional pearl.
 Combat
 
-Bronze dragons dislike killing animals and would rather bribe them (perhaps with food) or force them away magically. They use detect thoughts to learn intelligent creatures’ intentions.
+Bronze dragons dislike killing animals and would rather bribe them (perhaps with food) or force them away magically. They use detect thoughts to learn intelligent creatures' intentions.
 
-When attacking they blind their opponents with fog cloud and then charge or, if flying, snatch them up. Against seafaring opponents they conjure up a storm or use their tails to smash the vessels’ hulls. If a dragon is inclined to be lenient, ships might be merely becalmed, fogbound, or broken-masted.
+When attacking they blind their opponents with fog cloud and then charge or, if flying, snatch them up. Against seafaring opponents they conjure up a storm or use their tails to smash the vessels' hulls. If a dragon is inclined to be lenient, ships might be merely becalmed, fogbound, or broken-masted.
 
 Breath Weapon (Su): Bronze dragons have two types of breath weapon, a line of lightning and a cone of repulsion gas. Creatures within the cone must succeed on a Will save or be compelled to do nothing but move away from the dragon for 1d6 rounds plus 1 round per age category of the dragon. This is a mind-affecting compulsion enchantment effect.
 
@@ -560,16 +560,16 @@ Great wyrm	40 ft., fly 200 ft. (clumsy)	+0	43 (–4 size, +37 natural), touch 6,
 
 Copper dragons are incorrigible pranksters, joke tellers, and riddlers. Most are good-natured but also have a covetous, miserly streak. They are powerful jumpers and climbers.
 
-At birth, a copper dragon’s scales have a ruddy brown color with a metallic tint. As the dragon gets older, the scales become finer and more coppery, assuming a soft, warm gloss by young adult age. Very old dragons’ scales pick up a green tint. A copper dragon’s pupils fade with age, and the eyes of great wyrms resemble glowing turquoise orbs.
+At birth, a copper dragon's scales have a ruddy brown color with a metallic tint. As the dragon gets older, the scales become finer and more coppery, assuming a soft, warm gloss by young adult age. Very old dragons' scales pick up a green tint. A copper dragon's pupils fade with age, and the eyes of great wyrms resemble glowing turquoise orbs.
 
 Copper dragons like dry, rocky uplands and hilltops. They lair in narrow caves and often conceal the entrances using move earth and stone shape. Within the lair, they construct twisting mazes with open tops that allow the dragon to fly or jump over intruders.
 
 Copper dragons are determined hunters, considering good sport at least as important as the food. They are known to eat almost anything, including metal ore. However, they prize monstrous scorpions and other large poisonous creatures (they say the venom sharpens their wit).
 
-Because copper dragons often inhabit hills in sight of red dragons’ lairs, conflicts between the two varieties are inevitable. The smaller coppers usually run for cover until they can even the odds.
+Because copper dragons often inhabit hills in sight of red dragons' lairs, conflicts between the two varieties are inevitable. The smaller coppers usually run for cover until they can even the odds.
 Combat
 
-A copper dragon appreciates wit and usually doesn’t harm creatures that can relate a joke, humorous story, or riddle the dragon has not heard before. It quickly gets annoyed with anyone who doesn’t laugh at its jokes or accept its tricks with good humor. It likes to taunt and annoy opponents into giving up or acting foolishly.
+A copper dragon appreciates wit and usually doesn't harm creatures that can relate a joke, humorous story, or riddle the dragon has not heard before. It quickly gets annoyed with anyone who doesn't laugh at its jokes or accept its tricks with good humor. It likes to taunt and annoy opponents into giving up or acting foolishly.
 
 An angry copper dragon prefers to mire foes using transmute rock to mud. The dragon pushes trapped opponents into the mud or snatches and carries them aloft. A copper dragon tries to draw airborne enemies into narrow, stony gorges where it can use its spider climb ability and maneuver them into colliding with the walls.
 
@@ -619,7 +619,7 @@ Great wyrm	60 ft., fly 250 ft. (clumsy), swim 60 ft.	+0	42 (–8 size, +40 natur
 
 Gold dragons are graceful, sinuous, and wise. They hate injustice and foul play, often embarking on self-appointed quests to promote good. A gold dragon often assumes human or animal guise.
 
-On hatching, a gold dragon’s scales are dark yellow with golden metallic flecks. The flecks get larger as the dragon matures until, at the adult stage, the scales are completely golden. Gold dragons’ faces are bewhiskered and sagacious; as they age, their pupils fade until the eyes resemble pools of molten gold.
+On hatching, a gold dragon's scales are dark yellow with golden metallic flecks. The flecks get larger as the dragon matures until, at the adult stage, the scales are completely golden. Gold dragons' faces are bewhiskered and sagacious; as they age, their pupils fade until the eyes resemble pools of molten gold.
 
 Gold dragons can live anywhere. Their lairs are secluded and always made of stone, whether caves or castles. These usually have loyal guards: animals appropriate to the terrain, storm giants, or good cloud giants. Giants usually form a mutual defensive agreement with a dragon.
 
@@ -634,7 +634,7 @@ Alternate Form (Su): A gold dragon can assume any animal or humanoid form of Med
 
 Water Breathing (Ex): A gold dragon can breathe underwater indefinitely and can freely use its breath weapon, spells, and other abilities while submerged (the cone of fire becomes a cone of superheated steam underwater).
 
-Luck Bonus (Sp): Once per day an adult or older gold dragon can touch a gem, usually one embedded in the dragon’s hide, and enspell it to bring good luck. As long as the dragon carries the gem, it and every good creature in a 10-foot radius per age category of the dragon receives a +1 luck bonus on all saving throws and similar rolls, as for a stone of good luck. If the dragon gives an enspelled gem to another creature, only that bearer gets the bonus. The effect lasts 1d3 hours plus 3 hours per age category of the dragon but ends if the gem is destroyed. This ability is the equivalent of a 2nd-level spell.
+Luck Bonus (Sp): Once per day an adult or older gold dragon can touch a gem, usually one embedded in the dragon's hide, and enspell it to bring good luck. As long as the dragon carries the gem, it and every good creature in a 10-foot radius per age category of the dragon receives a +1 luck bonus on all saving throws and similar rolls, as for a stone of good luck. If the dragon gives an enspelled gem to another creature, only that bearer gets the bonus. The effect lasts 1d3 hours plus 3 hours per age category of the dragon but ends if the gem is destroyed. This ability is the equivalent of a 2nd-level spell.
 
 Detect Gems (Sp): An old or older gold dragon can use this ability three times per day. This is a divination effect similar to a detect magic spell, except that it finds only gems. The dragon can scan a 60-degree arc each round: By concentrating for 1 round it knows if there are any gems within the arc; 2 rounds of concentration reveal the exact number of gems; and 3 rounds reveal their exact location, type, and value. This ability is the equivalent of a 2nd-level spell.
 
@@ -676,11 +676,11 @@ Wyrm	40 ft., fly 200 ft. (clumsy)	+0	42 (–4 size, +36 natural), touch 6, flat-
 Great wyrm	40 ft., fly 200 ft. (clumsy)	+0	41 (–8 size, +39 natural), touch 2, flat-footed 41	Reverse gravity	19th	32
 * Can also cast cleric spells and those from the Air, Good, Law, and Sun domains as arcane spells.
 
-    A smooth, shiny plate forms the dragon’s face. It has a frill that rises high over its head and continues down the neck and back to the tip of the tail. Long spines with dark tips support the frill. It has two smooth, shiny horns, and wings that are wide and sleek. The dragon has the scent of rain, and its scales gleam like liquid metal.
+    A smooth, shiny plate forms the dragon's face. It has a frill that rises high over its head and continues down the neck and back to the tip of the tail. Long spines with dark tips support the frill. It has two smooth, shiny horns, and wings that are wide and sleek. The dragon has the scent of rain, and its scales gleam like liquid metal.
 
 Silver dragons are regal and statuesque. They cheerfully assist good creatures that are in genuine need and often take the forms of kindly old men or fair damsels when associating with humans.
 
-A silver wyrmling’s scales are blue-gray with silver highlights. As the dragon approaches adulthood, its color gradually brightens until the individual scales are scarcely visible. From a distance, these dragons look as if they have been sculpted from pure metal. Silver dragons are sometimes known as shield dragons because of the silvery plates on their heads. As a silver dragon grows older, its pupils fade until in the oldest the eyes resemble orbs of mercury.
+A silver wyrmling's scales are blue-gray with silver highlights. As the dragon approaches adulthood, its color gradually brightens until the individual scales are scarcely visible. From a distance, these dragons look as if they have been sculpted from pure metal. Silver dragons are sometimes known as shield dragons because of the silvery plates on their heads. As a silver dragon grows older, its pupils fade until in the oldest the eyes resemble orbs of mercury.
 
 Silver dragons prefer aerial lairs on secluded mountain peaks or amid the clouds themselves. A faint smell of rain always accompanies them. Even in clouds, though, the lair always has a magical area with a solid floor for laying eggs and storing treasure.
 
@@ -708,7 +708,7 @@ Huge Dragon (Aquatic) Hit Dice: 12d12+60 (138 hp) Initiative: +0 Speed: 20 ft. (
 
 Dragon turtles are among the most beautiful, awesome, and feared creatures of the water. Deadly jaws, steaming breath, and a penchant for capsizing ships make them dreaded by mariners. A surfacing dragon turtle is sometimes mistaken for the reflection of the sun or moon on the water.
 
-Its rough, deep green shell is much the same color as the deep water the monster favors, and the silver highlights that line the shell resemble light dancing on open water. The turtle’s legs, tail, and head are a lighter green, flecked with golden highlights. An adult dragon turtle can measure from 20 to 30 feet from snout to tail, with a shell from 15 to 25 feet in diameter, and can weigh 8,000 to 32,000 pounds.
+Its rough, deep green shell is much the same color as the deep water the monster favors, and the silver highlights that line the shell resemble light dancing on open water. The turtle's legs, tail, and head are a lighter green, flecked with golden highlights. An adult dragon turtle can measure from 20 to 30 feet from snout to tail, with a shell from 15 to 25 feet in diameter, and can weigh 8,000 to 32,000 pounds.
 
 Dragon turtles speak Aquan, Draconic, and Common.
 COMBAT
@@ -730,16 +730,16 @@ Large Magical Beast Hit Dice: 9d10+27 (76 hp) Initiative: +6 Speed: 40 ft. (8 sq
 
 Possessing some of the most dangerous qualities of a lion and a brass dragon, the dragonne is a vicious and deadly hunter.
 
-Dragonnes are not necessarily aggressive toward strangers. Their reputation as remorseless devourers of helpless travelers is more the product of ignorance than well-researched fact. A dragonne almost always attacks a creature that invades its lair or threatens its territory, so adventurers who stumble across its cave or settlers who attempt to set up camp in the area are often subject to fierce and immediate retaliation. Those not threatening the dragonne’s lair or simply passing through its territory are usually left alone.
+Dragonnes are not necessarily aggressive toward strangers. Their reputation as remorseless devourers of helpless travelers is more the product of ignorance than well-researched fact. A dragonne almost always attacks a creature that invades its lair or threatens its territory, so adventurers who stumble across its cave or settlers who attempt to set up camp in the area are often subject to fierce and immediate retaliation. Those not threatening the dragonne's lair or simply passing through its territory are usually left alone.
 
-Dragonnes prefer herd animals such as goats for food, especially since they don’t fight back as fiercely as humanoids. They attack humanoids only if no other game is available.
+Dragonnes prefer herd animals such as goats for food, especially since they don't fight back as fiercely as humanoids. They attack humanoids only if no other game is available.
 
 A dragonne possesses huge claws and fangs, and large eyes, usually the color of its scales. A dragonne is about 12 feet long and weighs about 700 pounds.
 
 Dragonnes speak Draconic.
 COMBAT
 
-A dragonne’s wings are useful only for short flights, carrying the creature for 10 to 30 minutes at a time. Nevertheless, it uses its wings effectively in battle. If opponents attempt to charge or encircle it, the dragonne simply takes to the air and finds a more defensible position.
+A dragonne's wings are useful only for short flights, carrying the creature for 10 to 30 minutes at a time. Nevertheless, it uses its wings effectively in battle. If opponents attempt to charge or encircle it, the dragonne simply takes to the air and finds a more defensible position.
 
 Pounce (Ex): If a dragonne charges, it can make a full attack in the same round.
 

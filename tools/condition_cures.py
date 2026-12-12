@@ -37,7 +37,7 @@ def catalog():
             dispelsMagicalAbilityPenalties=True)),
         'remove-disease': ('Remove Disease', dict(operation='remove-disease', conditionIds=[],
             clearsDiseases=True, doesNotPreventReinfection=True)),
-        'heroes-feast': ('Heroes\u2019 Feast', dict(operation='remove', conditionIds=['nauseated'],
+        'heroes-feast': ('Heroes\' Feast', dict(operation='remove', conditionIds=['nauseated'],
             clearsDiseases=True,
             sicknessNote='The prose cures "all diseases, sickness, and nausea"; the typed '
                          'conditions are the nauseated state and the disease ledger.')),

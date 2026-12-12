@@ -36,7 +36,7 @@ def catalog(lines, source, slug, coins, *, files=FILES, table_ids=TABLES, option
                 table.setdefault('notes', []).append(dict(text=name, source=anchor))
                 continue
             value, *notes = columns
-            if value in ('Market Price', 'Number of Spells', 'Spell’s Caster Level1'):
+            if value in ('Market Price', 'Number of Spells', 'Spell\'s Caster Level1'):
                 continue
             row = dict(name=name, source=anchor)
             row_id = slug(name)
@@ -345,10 +345,10 @@ def activation_timing_catalog(lines, source):
     # (ACTIONS IN COMBAT.txt), so provocation is no longer caller-confirmed
     # where the table speaks. Reading a scroll provokes (the table's "Read a
     # scroll" row; the Spell Completion Items prose: the activation "is the
-    # equivalent of casting a spell… provokes attacks of opportunity", with
+    # equivalent of casting a spell... provokes attacks of opportunity", with
     # the on-the-defensive option at Concentration DC 15 + spell level).
     # Command-word, spell-trigger, and use-activated activation never
-    # provokes: "Spell Trigger, Command Word, or Use-Activated Items: … does
+    # provokes: "Spell Trigger, Command Word, or Use-Activated Items: ... does
     # not provoke attacks of opportunity", backed by the table row
     # "Activate a magic item other than a potion or oil — No". Potions keep
     # their own prose anchor ("provokes"); the armor, shield, and weapon
@@ -520,7 +520,7 @@ def link_ring_powers(items, lines, source, ring_slots, effects=None):
     if item.get('resolution') != 'reference-only':
         raise ValueError('Ring already typed: energy resistance')
     line, window = entry('Energy Resistance')
-    for phrase in ('subtract the ring’s resistance value from the damage dealt',
+    for phrase in ('subtract the ring\'s resistance value from the damage dealt',
                    'A minor ring of energy resistance grants 10 points of resistance',
                    'A major ring of energy resistance grants 20 points of resistance',
                    'A greater ring of energy resistance grants 30 points of resistance'):
@@ -619,7 +619,7 @@ def link_ring_powers(items, lines, source, ring_slots, effects=None):
                        'a single spell of 1st through 6th level to be cast into it',
                        'that spell cannot be cast out of the ring again',
                        'the spell is immediately countered',
-                       'requiring no action (or even knowledge) on the wearer\u2019s part')
+                       'requiring no action (or even knowledge) on the wearer\'s part')
     item.setdefault('itemGrants', []).append(dict(
         scope='worn', modifier=dict(operation='counterspell-store',
                                     storedSpellLevelMin=1, storedSpellLevelMax=6,
@@ -760,7 +760,7 @@ def link_ring_powers(items, lines, source, ring_slots, effects=None):
         ring_power('light', 'standard', daily=2, spellEffect=dict(spellId='light')),
         ring_power('ball-lightning', 'standard', cadence=dict(amount=1, per='night'),
                    rangedAttack=dict(maxRangeFt=120,
-                                     ballsChoice='1 to 4, wearer’s choice',
+                                     ballsChoice='1 to 4, wearer\'s choice',
                                      damagePerBall={'4': '1d6', '3': '2d6', '2': '3d6',
                                                     '1': '4d6'})),
         ring_power('shooting-stars', 'standard', cadence=dict(amount=3, per='week'),
@@ -868,7 +868,7 @@ def link_ring_powers(items, lines, source, ring_slots, effects=None):
     item['spellStoringProfile'] = dict(
         capacityLevels=3,
         casterLevel='the minimum level needed to cast that spell',
-        activation='the stored spell’s casting time, with a minimum of 1 standard action',
+        activation='the stored spell\'s casting time, with a minimum of 1 standard action',
         componentless=True, noXpCost=True, noArcaneSpellFailure=True,
         storingRule='a spellcaster casts the spell into the ring — total stored levels '
                     '<= capacity; a scroll works too',
@@ -887,7 +887,7 @@ def link_ring_powers(items, lines, source, ring_slots, effects=None):
         item['spellStoringProfile'] = dict(
             capacityLevels=capacity,
             casterLevel='the minimum level needed to cast that spell',
-            activation='the stored spell’s casting time, with a minimum of 1 standard '
+            activation='the stored spell\'s casting time, with a minimum of 1 standard '
                        'action',
             componentless=True, noXpCost=True, noArcaneSpellFailure=True,
             storingRule='a spellcaster casts the spell into the ring — total stored '
@@ -910,7 +910,7 @@ def link_ring_powers(items, lines, source, ring_slots, effects=None):
     # activation-gated payload grant.
     line, prose = entry('Elemental Command', span=60)
     for phrase in ('until fully activated (by meeting a special condition',
-                   'can’t attack the wearer, or even approach within 5 feet of him',
+                   'can\'t attack the wearer, or even approach within 5 feet of him',
                    'attempt to charm the elemental (as charm monster, Will DC 17 negates)',
                    'absolute protection is lost and no further attempt at charming can '
                    'be made',
@@ -931,7 +931,7 @@ def link_ring_powers(items, lines, source, ring_slots, effects=None):
         planarAttackers=dict(attackRollPenalty=-1,
                              wearerSaveBonus=dict(amount=2, bonusType='resistance',
                                                   applies='saving throws from the '
-                                                          'extraplanar creature’s attacks'),
+                                                          'extraplanar creature\'s attacks'),
                              wearerAttackBonus=dict(amount=4, bonusType='morale',
                                                     applies='attack rolls against such '
                                                             'creatures'),
@@ -1420,7 +1420,7 @@ def link_rod_powers(items, lines, source):
                               'functions as a greater dispel magic spell, except it only '
                               'affects magic items',
                               'the rod wielder needs to have used a ready action',
-                              'the rod can’t negate artifacts',
+                              'the rod can\'t negate artifacts',
                               'can function three times per day')
     item['commandWordPowers'] = [power(
         'negate-item', 'move', daily=3,

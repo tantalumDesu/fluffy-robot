@@ -61,11 +61,11 @@ numbers, or effects are executable.
 
 ## Implemented: cleric deity prompt
 
-Recording a cleric’s alignment and two domains derives the constraints the deity must satisfy.
+Recording a cleric's alignment and two domains derives the constraints the deity must satisfy.
 `tools.domain_selection.cleric_deity_prompt` returns the structured record
 (`ruleId: 'cleric-deity'`, cleric alignment, recorded domains, candidate deity alignments under the
-CLERIC.txt one-step deity rule, required domains) plus a display prompt. The deity’s name and full
-domain list are DM fiat and stay outside the engine; the dialogue never mutates state, and the DM’s
+CLERIC.txt one-step deity rule, required domains) plus a display prompt. The deity's name and full
+domain list are DM fiat and stay outside the engine; the dialogue never mutates state, and the DM's
 decision is confirmed through the existing deity-known fact or an explicit deity alignment.
 Candidate enumeration reuses `class_alignment_status`, so the prompt and level-up validation cannot
 disagree. A future application can aggregate these prompts across clerics to draft a pantheon; the

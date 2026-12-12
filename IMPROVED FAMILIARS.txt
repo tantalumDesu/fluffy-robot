@@ -47,7 +47,7 @@ Speed
 Armor Class
     17, touch 14, flat-footed 14
 Base Attack / Grapple
-    +1/-3
+    +1/–3
 Attack
     Slam +5 melee (1d4)
 Full Attack
@@ -107,23 +107,23 @@ Elementals have varied combat abilities and tactics, but all have the same eleme
 
 Their rapid speed makes air elementals useful on vast battlefields or in extended aerial combat.
 
-Air Mastery (Ex): Airborne creatures take a -1 penalty on attack and damage rolls against an air elemental.
+Air Mastery (Ex): Airborne creatures take a –1 penalty on attack and damage rolls against an air elemental.
 
 Whirlwind (Su): The elemental can transform itself into a whirlwind once every 10 minutes and remain in that form for up to 1 round for every 2 HD it has. In this form, the elemental can move through the air or along a surface at its fly speed.
 
-The whirlwind is 5 feet wide at the base, up to 30 feet wide at the top, and up to 50 feet tall, depending on the elemental’s size. The elemental controls the exact height, but it must be at least 10 feet.
+The whirlwind is 5 feet wide at the base, up to 30 feet wide at the top, and up to 50 feet tall, depending on the elemental's size. The elemental controls the exact height, but it must be at least 10 feet.
 
-The elemental’s movement while in whirlwind form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the whirlwind if it touches or enters the whirlwind, or if the elemental moves into or through the creature’s space.
+The elemental's movement while in whirlwind form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the whirlwind if it touches or enters the whirlwind, or if the elemental moves into or through the creature's space.
 
-Creatures one or more size categories smaller than the elemental might take damage when caught in the whirlwind (see table for details) and may be lifted into the air. An affected creature must succeed on a Reflex save when it comes into contact with the whirlwind or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful winds, automatically taking the indicated damage each round. A creature that can fly is allowed a Reflex save each round to escape the whirlwind. The creature still takes damage but can leave if the save is successful. The DC for saves against the whirlwind’s effects varies with the elemental’s size (see the table). The save DC is Strength based.
+Creatures one or more size categories smaller than the elemental might take damage when caught in the whirlwind (see table for details) and may be lifted into the air. An affected creature must succeed on a Reflex save when it comes into contact with the whirlwind or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful winds, automatically taking the indicated damage each round. A creature that can fly is allowed a Reflex save each round to escape the whirlwind. The creature still takes damage but can leave if the save is successful. The DC for saves against the whirlwind's effects varies with the elemental's size (see the table). The save DC is Strength based.
 
 Creatures trapped in the whirlwind cannot move except to go where the elemental carries them or to escape the whirlwind.
 
-Creatures caught in the whirlwind can otherwise act normally, but must succeed on a Concentration check (DC 15 + spell level) to cast a spell. Creatures caught in the whirlwind take a -4 penalty to Dexterity and a -2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the whirlwind at one time as will fit inside the whirlwind’s volume.
+Creatures caught in the whirlwind can otherwise act normally, but must succeed on a Concentration check (DC 15 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the whirlwind at one time as will fit inside the whirlwind's volume.
 
 The elemental can eject any carried creatures whenever it wishes, depositing them wherever the whirlwind happens to be. A summoned elemental always ejects trapped creatures before returning to its home plane.
 
-If the whirlwind’s base touches the ground, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the whirlwind’s height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.
+If the whirlwind's base touches the ground, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the whirlwind's height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.
 
 Those caught in the cloud must succeed on a Concentration check (DC 15 + spell level) to cast a spell.
 
@@ -224,7 +224,7 @@ Speed
 Armor Class
     15, touch 12, flat-footed 14
 Base Attack / Grapple
-    +1/-3
+    +1/–3
 Attack
     Slam +3 melee (1d4 plus 1d4 fire)
 Full Attack
@@ -270,7 +270,7 @@ Dodge
 Improved Initiative
 Weapon Finesse
 
-A mass of ambulatory flame races across the ground, seeming to flicker and spark from a central, humanoid-shaped conflagration. Like a living inferno, the fire-creature’s burning dance of heat and flame brings it ever closer.
+A mass of ambulatory flame races across the ground, seeming to flicker and spark from a central, humanoid-shaped conflagration. Like a living inferno, the fire-creature's burning dance of heat and flame brings it ever closer.
 Description
 
 Elementals are incarnations of the elements that compose existence. They are as wild and dangerous as the forces that birthed them.
@@ -287,9 +287,9 @@ Elementals have varied combat abilities and tactics, but all have the same eleme
 
 A fire elemental is a fierce opponent that attacks its enemies directly and savagely. It takes joy in burning the creatures and objects of the Material Plane to ashes.
 
-Burn (Ex): A fire elemental’s slam attack deals bludgeoning damage plus fire damage from the elemental’s flaming body. Those hit by a fire elemental’s slam attack also must succeed on a Reflex save or catch on fire. The flame burns for 1d4 rounds. The save DC varies with the elemental’s size (see table). A burning creature can take a move action to put out the flame. The save DC is Constitution-based.
+Burn (Ex): A fire elemental's slam attack deals bludgeoning damage plus fire damage from the elemental's flaming body. Those hit by a fire elemental's slam attack also must succeed on a Reflex save or catch on fire. The flame burns for 1d4 rounds. The save DC varies with the elemental's size (see table). A burning creature can take a move action to put out the flame. The save DC is Constitution-based.
 
-Creatures hitting a fire elemental with natural weapons or unarmed attacks take fire damage as though hit by the elemental’s attack, and also catch on fire unless they succeed on a Reflex save.
+Creatures hitting a fire elemental with natural weapons or unarmed attacks take fire damage as though hit by the elemental's attack, and also catch on fire unless they succeed on a Reflex save.
 
 Formian, Worker
 
@@ -304,7 +304,7 @@ Speed
 Armor Class
     17, touch 13, flat-footed 15
 Base Attack / Grapple
-    +1/-2
+    +1/–2
 Attack
     Bite +3 melee (1d4+1)
 Full Attack
@@ -357,7 +357,7 @@ Description
 
 Formians hail from the plane of Mechanus. They seek to colonize all that they see and incorporate all living things into their hive as workers.
 
-Expansionist in the extreme, formians are dedicated to spreading their colonies until they have taken over everything and their order is unquestioned. To further this end, they attack all other creatures, usually to put them to work building and expanding cities. Formians maintain these “conscripted” workers as well as those mentally dominated by the power of their taskmasters.
+Expansionist in the extreme, formians are dedicated to spreading their colonies until they have taken over everything and their order is unquestioned. To further this end, they attack all other creatures, usually to put them to work building and expanding cities. Formians maintain these "conscripted" workers as well as those mentally dominated by the power of their taskmasters.
 
 A formian resembles a cross between an ant and a centaur. All formians are covered in a brownish-red carapace; size and appearance differs for each variety.
 
@@ -373,7 +373,7 @@ Formians are generally aggressive, seeking to subdue all they encounter. If they
 
 Formian workers fight only to defend their hive-cities, using their mandibled bite.
 
-A formian worker’s natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
+A formian worker's natural weapons, as well as any weapons it wields, are treated as lawful-aligned for the purpose of overcoming damage reduction.
 
 Hell Hound
 
@@ -446,9 +446,9 @@ Hell hounds do not speak but understand Infernal.
 
 Combat
 
-Hell hounds are efficient hunters. A favorite pack tactic is to surround prey quietly, then attack with one or two hounds, driving it toward the rest with their fiery breath. If the prey doesn’t run, the pack closes in. Hell hounds track fleeing prey relentlessly.
+Hell hounds are efficient hunters. A favorite pack tactic is to surround prey quietly, then attack with one or two hounds, driving it toward the rest with their fiery breath. If the prey doesn't run, the pack closes in. Hell hounds track fleeing prey relentlessly.
 
-A hell hound’s natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction.
+A hell hound's natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction.
 
 Breath Weapon (Su): 10-foot cone, once every 2d4 rounds, damage 2d6 fire, Reflex DC 13 half. The save DC is Constitution-based.
 
@@ -615,13 +615,13 @@ Combat
 
 Howlers attack in groups, for they are cowardly and cruel. They prefer to charge into combat, race out, and then charge in again.
 
-A howler’s natural weapons, as well as any weapons it wields, are treated as chaotic-aligned and evil-aligned for the purpose of overcoming damage reduction.
+A howler's natural weapons, as well as any weapons it wields, are treated as chaotic-aligned and evil-aligned for the purpose of overcoming damage reduction.
 
-Quills (Ex): A howler’s neck bristles with long quills. While biting, the creature thrashes about, striking with 1d4 of them. An opponent hit by a howler’s quill attack must succeed on a DC 16 Reflex save or have the quill break off in his or her flesh. Lodged quills impose a -1 penalty on attacks, saves, and checks per quill. The save DC is Dexterity-based.
+Quills (Ex): A howler's neck bristles with long quills. While biting, the creature thrashes about, striking with 1d4 of them. An opponent hit by a howler's quill attack must succeed on a DC 16 Reflex save or have the quill break off in his or her flesh. Lodged quills impose a –1 penalty on attacks, saves, and checks per quill. The save DC is Dexterity-based.
 
 A quill can be removed safely with a DC 20 Heal check; otherwise, removing a quill deals an extra 1d6 points of damage.
 
-Howl (Ex): All beings other than outsiders that hear the creature’s howling for an hour or longer are subject to its effect, though it does not help the howler in combat. Anyone within hearing range of a howler for a full hour must succeed on a DC 12 Will save or take 1 point of Wisdom damage. The save DC is Charisma-based. The save must be repeated for each hour of exposure. This is a sonic mind-affecting effect.
+Howl (Ex): All beings other than outsiders that hear the creature's howling for an hour or longer are subject to its effect, though it does not help the howler in combat. Anyone within hearing range of a howler for a full hour must succeed on a DC 12 Will save or take 1 point of Wisdom damage. The save DC is Charisma-based. The save must be repeated for each hour of exposure. This is a sonic mind-affecting effect.
 
 Krenshar
 
@@ -694,7 +694,7 @@ Krenshars use solitary scouts to drive prey into the waiting clutches of the pri
 
 Scare (Ex or Su): As a standard action, a krenshar can pull the skin back from its head, revealing the musculature and bony structures of its skull. This alone is usually sufficient to scare away foes (treat as a Bluff check with a +3 bonus).
 
-Combining this scare ability with a loud screech produces an unsettling effect that works like a scare spell from a 3rd-level caster (Will DC 13 partial). A creature that successfully saves cannot be affected again by the same krenshar’s scare ability for 24 hours. The shriek does not affect other krenshars. This is a supernatural, sonic mind-affecting fear effect. The save DC is Charisma-based.
+Combining this scare ability with a loud screech produces an unsettling effect that works like a scare spell from a 3rd-level caster (Will DC 13 partial). A creature that successfully saves cannot be affected again by the same krenshar's scare ability for 24 hours. The shriek does not affect other krenshars. This is a supernatural, sonic mind-affecting fear effect. The save DC is Charisma-based.
 
 Skills: Krenshars have a +4 racial bonus on Jump and Move Silently checks.
 
@@ -711,7 +711,7 @@ Speed
 Armor Class
     17, touch 14, flat-footed 14
 Base Attack / Grapple
-    +3/-1
+    +3/–1
 Attack
     Claw +4 melee (1d3)
 Full Attack
@@ -762,7 +762,7 @@ Improved Initiative
 This winged creature looks like a short, cloud-white human with a whirlwind where its legs should be.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -776,7 +776,7 @@ Combat
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
 Breath Weapon (Su): 15-foot cone of dust and grit, damage 1d8, Reflex DC 12 half. The save DC is Constitution-based and includes a +1 racial bonus.
 
@@ -799,7 +799,7 @@ Speed
 Armor Class
     17, touch 14, flat-footed 14
 Base Attack / Grapple
-    +3/-1
+    +3/–1
 Attack
     Claw +4 melee (1d3)
 Full Attack
@@ -850,7 +850,7 @@ Improved Initiative
 This winged creature looks like a short, gaunt human with gray, flaky skin and a sorrowful expression.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -864,9 +864,9 @@ Combat
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Breath Weapon (Su): 10-foot cone of irritating particles, damage 1d4, Reflex DC 12 half. Living creatures that fail their saves are tormented by itching skin and burning eyes. This effect imposes a -4 penalty to AC and a -2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
+Breath Weapon (Su): 10-foot cone of irritating particles, damage 1d4, Reflex DC 12 half. Living creatures that fail their saves are tormented by itching skin and burning eyes. This effect imposes a –4 penalty to AC and a –2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
 
 Spell-Like Abilities: Once per hour, a dust mephit can surround itself with a plume of dust, duplicating the effect of a blur spell (caster level 3rd). Once per day it can create a mass of roiling dust that duplicates the effect of wind wall (DC 15, caster level 6th). The save DC is Charisma-based.
 
@@ -881,7 +881,7 @@ Small Outsider (Earth, Extraplanar) — CR 3
 Hit Dice
     3d8+6 (19 hp)
 Initiative
-    -1
+    –1
 Speed
     Land 30 ft, 30 ft., fly 40 ft. (average)
 Armor Class
@@ -938,7 +938,7 @@ Toughness
 This winged creature looks like a stony, rugged, mostly hairless dwarf.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -952,7 +952,7 @@ Combat
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
 Breath Weapon (Su): 15-foot cone of rock shards and pebbles, damage 1d8, Reflex DC 13 half. The save DC is Constitution-based and includes a +1 racial bonus.
 
@@ -977,7 +977,7 @@ Speed
 Armor Class
     16, touch 12, flat-footed 15
 Base Attack / Grapple
-    +3/-1
+    +3/–1
 Attack
     Claw +4 melee (1d3 plus 1d4 fire)
 Full Attack
@@ -1028,7 +1028,7 @@ Improved Initiative
 This winged creature looks like a miniature devil, wreathed in flame and cackling with mischief.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -1042,7 +1042,7 @@ Combat
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
 Breath Weapon (Su): 15-foot cone, damage 1d8 fire, Reflex half DC 12. The save DC is Constitution-based and includes a +1 racial adjustment.
 
@@ -1065,7 +1065,7 @@ Speed
 Armor Class
     18, touch 14, flat-footed 15
 Base Attack / Grapple
-    +3/-1
+    +3/–1
 Attack
     Claw +4 melee (1d3 plus 1d4 cold)
 Full Attack
@@ -1116,7 +1116,7 @@ Improved Initiative
 This winged creature looks like a miniature human made of snow and ice. It has translucent skin.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -1130,9 +1130,9 @@ Combat
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Breath Weapon (Su): 10-foot cone of ice shards, damage 1d4 cold, Reflex DC 12 half. Living creatures that fail their saves are tormented by frostbitten skin and frozen eyes unless they have immunity to cold or are otherwise protected. This effect imposes a -4 penalty to AC and a -2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
+Breath Weapon (Su): 10-foot cone of ice shards, damage 1d4 cold, Reflex DC 12 half. Living creatures that fail their saves are tormented by frostbitten skin and frozen eyes unless they have immunity to cold or are otherwise protected. This effect imposes a –4 penalty to AC and a –2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
 
 Spell-Like Abilities: 1/hour—magic missile (caster level 3rd); 1/day—chill metal (DC 14, caster level 6th). The save DC is Charisma-based.
 
@@ -1153,7 +1153,7 @@ Speed
 Armor Class
     16, touch 12, flat-footed 15
 Base Attack / Grapple
-    +3/-1
+    +3/–1
 Attack
     Claw +4 melee (1d3 plus 1d4 fire)
 Full Attack
@@ -1204,7 +1204,7 @@ Improved Initiative
 This winged creature looks like a brutish, miniature human made of molten stone and glowing lava.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -1218,13 +1218,13 @@ Combat
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Breath Weapon (Su): 10-foot cone of magma, damage 1d4 fire, Reflex DC 12 half. Living creatures that fail their saves are tormented by burned skin and seared eyes unless they have immunity to fire or are otherwise protected. This effect imposes a -4 penalty to AC and a -2 penalty on attack rolls for 3 rounds. The save DC is onstitution-based and includes a +1 racial bonus.
+Breath Weapon (Su): 10-foot cone of magma, damage 1d4 fire, Reflex DC 12 half. Living creatures that fail their saves are tormented by burned skin and seared eyes unless they have immunity to fire or are otherwise protected. This effect imposes a –4 penalty to AC and a –2 penalty on attack rolls for 3 rounds. The save DC is onstitution-based and includes a +1 racial bonus.
 
 Spell-Like Abilities: Once per day a magma mephit can use pyrotechnics (DC 14). It can use itself as the fire source without harm. Caster level 6th. The save DC is Charisma-based.
 
-Change Shape (Su): Once per hour, a magma mephit can assume the form of a pool of lava 3 feet in diameter and 6 inches deep. The mephit’s damage reduction improves to 20/magic when in this form. The mephit can’t attack while in lava form but can use other spell-like abilities. It can move at a speed of 10 feet, but it can’t run. In this form the mephit can pass through small holes or narrow openings, even mere cracks. The pool’s touch ignites flammable materials such as paper, straw, or dry wood.
+Change Shape (Su): Once per hour, a magma mephit can assume the form of a pool of lava 3 feet in diameter and 6 inches deep. The mephit's damage reduction improves to 20/magic when in this form. The mephit can't attack while in lava form but can use other spell-like abilities. It can move at a speed of 10 feet, but it can't run. In this form the mephit can pass through small holes or narrow openings, even mere cracks. The pool's touch ignites flammable materials such as paper, straw, or dry wood.
 
 Summon Mephit (Sp): Once per day, a mephit can attempt to summon another mephit of the same variety, much as though casting a summon monster spell, but with only a 25% chance of success. Roll d%: On a failure, no creature answers the summons that day. A mephit that has just been summoned cannot use its own summon ability for 1 hour. This ability is the equivalent of a 2nd-level spell.
 
@@ -1294,7 +1294,7 @@ Toughness
 This loathsome, winged creature looks like a miniature human composed of muck and filth. The creature has a terribly offensive odor, and slime dribbles from its body.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -1308,9 +1308,9 @@ Combat
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Breath Weapon (Su): 10-foot cone of caustic liquid, damage 1d4 acid, Reflex DC 13 half. Living creatures that fail their saves are tormented by itching skin and burning eyes unless they have immunity to acid or are otherwise protected. This effect imposes a -4 penalty to AC and a -2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
+Breath Weapon (Su): 10-foot cone of caustic liquid, damage 1d4 acid, Reflex DC 13 half. Living creatures that fail their saves are tormented by itching skin and burning eyes unless they have immunity to acid or are otherwise protected. This effect imposes a –4 penalty to AC and a –2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
 
 Spell-Like Abilities: Once per hour an ooze mephit can hurl an acidic blob that functions like acid arrow (caster level 3rd). Once per day it can create a mass of smelly fog that duplicates the effect of stinking cloud (DC 15, caster level 6th). The save DC is Charisma-based.
 
@@ -1327,7 +1327,7 @@ Small Outsider (Earth, Extraplanar) — CR 3
 Hit Dice
     3d8+6 (19 hp)
 Initiative
-    -1
+    –1
 Speed
     Land 30 ft, 30 ft., fly 40 ft. (average)
 Armor Class
@@ -1361,7 +1361,7 @@ Challenge Rating
 Alignment
     Usually Neutral
 Organization
-    Solitary (1), gang (2−4 mephits of mixed types), or mob (5−12 mephits of mixed types)
+    Solitary (1), gang (2–4 mephits of mixed types), or mob (5–12 mephits of mixed types)
 Treasure
     Standard
 Environment
@@ -1384,7 +1384,7 @@ Toughness
 This winged creature looks like a miniature human with bleary red eyes and crystalline flesh.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -1398,13 +1398,13 @@ Combat
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Breath Weapon (Su): 10-foot cone of salt crystals, damage 1d4, Reflex DC 13 half. Living creatures that fail their saves are tormented by itching skin and burning eyes. This effect imposes a -4 penalty to AC and a -2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
+Breath Weapon (Su): 10-foot cone of salt crystals, damage 1d4, Reflex DC 13 half. Living creatures that fail their saves are tormented by itching skin and burning eyes. This effect imposes a –4 penalty to AC and a –2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
 
 Spell-Like Abilities: Once per hour a salt mephit can use glitterdust (DC 14, caster level 3rd).
 
-Once per day it can draw the moisture from an area in a 20-foot radius centered on itself. Living creatures within range take 2d8 points of damage (Fortitude DC 14 half; caster level 6th). This effect is especially devastating to plant creatures and aquatic creatures, which take a -2 penalty on their saving throws. This ability is the equivalent of a 2nd-level spell. The save DCs are Charisma-based.
+Once per day it can draw the moisture from an area in a 20-foot radius centered on itself. Living creatures within range take 2d8 points of damage (Fortitude DC 14 half; caster level 6th). This effect is especially devastating to plant creatures and aquatic creatures, which take a –2 penalty on their saving throws. This ability is the equivalent of a 2nd-level spell. The save DCs are Charisma-based.
 
 Summon Mephit (Sp): Once per day, a mephit can attempt to summon another mephit of the same variety, much as though casting a summon monster spell, but with only a 25% chance of success. Roll d%: On a failure, no creature answers the summons that day. A mephit that has just been summoned cannot use its own summon ability for 1 hour. This ability is the equivalent of a 2nd-level spell.
 
@@ -1423,7 +1423,7 @@ Speed
 Armor Class
     16, touch 12, flat-footed 15
 Base Attack / Grapple
-    +3/-1
+    +3/–1
 Attack
     Claw +4 melee (1d3 plus 1d4 fire)
 Full Attack
@@ -1451,7 +1451,7 @@ Challenge Rating
 Alignment
     Usually Neutral
 Organization
-    Solitary (1), gang (2−4 mephits of mixed types), or mob (5−12 mephits of mixed types)
+    Solitary (1), gang (2–4 mephits of mixed types), or mob (5–12 mephits of mixed types)
 Treasure
     Standard
 Environment
@@ -1474,7 +1474,7 @@ Improved Initiative
 This winged creature looks like a miniature human with pale skin and wisps of vapor rising from its nose, mouth, and ears. It sheds drops of steaming water when it moves.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -1490,9 +1490,9 @@ All mephits fight by biting and clawing or by using a breath weapon, the nature 
 
 Unlike other mephits, steam mephits rush into combat eagerly, driven by an oversized ego.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Breath Weapon (Su): 10-foot cone of steam, damage 1d4 fire, Reflex DC 12 half. Living creatures that fail their saves are tormented by burned skin and seared eyes unless they have immunity to fire or are otherwise protected. This effect imposes a -4 penalty to AC and a -2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
+Breath Weapon (Su): 10-foot cone of steam, damage 1d4 fire, Reflex DC 12 half. Living creatures that fail their saves are tormented by burned skin and seared eyes unless they have immunity to fire or are otherwise protected. This effect imposes a –4 penalty to AC and a –2 penalty on attack rolls for 3 rounds. The save DC is Constitution-based and includes a +1 racial bonus.
 
 Spell-Like Abilities: Once per hour a steam mephit can surround itself with a plume of vapor, duplicating the effect of a blur spell (caster level 3rd). Once per day it can create a rainstorm of boiling water that affects a 20-foot-square area. Living creatures caught in the storm take 2d6 points of fire damage (Reflex DC 14 half; caster level 6th). This ability is the equivalent of a 2nd-level spell. The save DCs are Charisma-based.
 
@@ -1564,7 +1564,7 @@ Toughness
 This winged creature looks like a miniature fish-person. It is covered with scales and views the world through black, bulbous eyes.
 Description
 
-Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual’s nature varies depending on the essence of the element that birthed it.
+Mephits are minor creatures from the elemental planes. They are more curious than evil, though each individual's nature varies depending on the essence of the element that birthed it.
 
 All mephits appear as small, winged creatures with more or less humanoid features. While they are often described as impish, their elemental origins are apparent at first glance.
 
@@ -1578,7 +1578,7 @@ Combat
 
 All mephits fight by biting and clawing or by using a breath weapon, the nature and effects of which vary from creature to creature.
 
-A mephit’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A mephit's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
 Breath Weapon (Su): 15-foot cone of caustic liquid, damage 1d8 acid, Reflex DC 13 half. The save DC is Constitution-based and includes a +1 racial bonus.
 
@@ -1605,11 +1605,11 @@ Speed
 Armor Class
     14, touch 13, flat-footed 12
 Base Attack / Grapple
-    +0/-7
+    +0/–7
 Attack
-    Bite +3 melee (1d4-3 plus poison)
+    Bite +3 melee (1d4–3 plus poison)
 Full Attack
-    Bite +3 melee (1d4-3 plus poison)
+    Bite +3 melee (1d4–3 plus poison)
 STR
     5
 DEX
@@ -1666,11 +1666,11 @@ Speed
 Armor Class
     14, touch 11, flat-footed 14
 Base Attack / Grapple
-    +0/-4
+    +0/–4
 Attack
-    Claw +1 melee (1d3-1)
+    Claw +1 melee (1d3–1)
 Full Attack
-    2 claws +1 melee (1d3-1) and sting -4 melee (1d3-1 plus poison)
+    2 claws +1 melee (1d3–1) and sting –4 melee (1d3–1 plus poison)
 STR
     9
 DEX
@@ -1734,11 +1734,11 @@ Speed
 Armor Class
     14, touch 14, flat-footed 11
 Base Attack / Grapple
-    +0/-6
+    +0/–6
 Attack
-    Bite +4 melee (1d4-2 plus poison)
+    Bite +4 melee (1d4–2 plus poison)
 Full Attack
-    Bite +4 melee (1d4-2 plus poison)
+    Bite +4 melee (1d4–2 plus poison)
 STR
     7
 DEX
@@ -1795,7 +1795,7 @@ Web-spinners often create sheets of sticky webbing from 5 to 60 feet square, dep
 
 A monstrous spider can move across its own web at its climb speed and can pinpoint the location of any creature touching its web.
 
-Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
+Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider's webs.
 
 Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher.
 
@@ -1814,11 +1814,11 @@ Speed
 Armor Class
     18, touch 14, flat-footed 16
 Base Attack / Grapple
-    +2/-8
+    +2/–8
 Attack
-    Sting +4 melee (1d3-2 plus poison)
+    Sting +4 melee (1d3–2 plus poison)
 Full Attack
-    Sting +4 melee (1d3-2 plus poison) and bite -1 melee (1)
+    Sting +4 melee (1d3–2 plus poison) and bite –1 melee (1)
 STR
     6
 DEX
@@ -1874,9 +1874,9 @@ A pseudodragon has a body about 1 foot long, with a 2-foot tail. It weighs about
 A pseudodragon can communicate telepathically and can also vocalize animal noises, such as a rasping purr (pleasure), a hiss (unpleasant surprise), a chirp (desire), or a growl (anger).
 Pseudodragon Companions
 
-A pseudodragon may very rarely seek humanoid companionship. It stalks a candidate silently for days, reading his or her thoughts and judging his or her deeds. If it finds the candidate promising, the pseudodragon presents itself as a potential companion and observes the other’s reaction. If the candidate seems delighted and promises to take very good care of it, the pseudodragon accepts. Otherwise, it flies away.
+A pseudodragon may very rarely seek humanoid companionship. It stalks a candidate silently for days, reading his or her thoughts and judging his or her deeds. If it finds the candidate promising, the pseudodragon presents itself as a potential companion and observes the other's reaction. If the candidate seems delighted and promises to take very good care of it, the pseudodragon accepts. Otherwise, it flies away.
 
-A pseudodragon’s personality has been described as catlike. At times the creature seems arrogant, demanding, and less than helpful. It is willing to serve—provided that it is well fed and groomed, and receives lots of attention. The companion must pamper it and make it feel like the most important thing in his or her life. If the pseudodragon is mistreated or insulted, it will leave—or worse, play pranks when least expected. Pseudodragons particularly dislike cruelty and will not serve cruel masters.
+A pseudodragon's personality has been described as catlike. At times the creature seems arrogant, demanding, and less than helpful. It is willing to serve—provided that it is well fed and groomed, and receives lots of attention. The companion must pamper it and make it feel like the most important thing in his or her life. If the pseudodragon is mistreated or insulted, it will leave—or worse, play pranks when least expected. Pseudodragons particularly dislike cruelty and will not serve cruel masters.
 
 A pseudodragon egg can fetch a price of up to 10,000 gp, and a hatchling as much as 20,000 gp. Pseudodragons have a life span of 10 to 15 years. Like dragons, they are attracted to bright, shiny objects.
 
@@ -1886,7 +1886,7 @@ A pseudodragon can deliver a vicious bite, but its principal weapon is its sting
 
 Poison (Ex): Injury, Fortitude DC 14, initial damage sleep for 1 minute, secondary damage sleep for 1d3 hours. The save DC is Constitution-based and includes a +2 racial bonus.
 
-Blindsense (Ex): A pseudodragon can locate creatures within 60 feet by nonvisual means (mostly hearing and scent, but also by noticing vibration and other environmental clues). Opponents the pseudodragon can’t actually see still have total concealment against the pseudodragon.
+Blindsense (Ex): A pseudodragon can locate creatures within 60 feet by nonvisual means (mostly hearing and scent, but also by noticing vibration and other environmental clues). Opponents the pseudodragon can't actually see still have total concealment against the pseudodragon.
 
 Telepathy (Su): Pseudodragons can communicate telepathically with creatures that speak Common or Sylvan, provided they are within 60 feet.
 
@@ -1905,11 +1905,11 @@ Speed
 Armor Class
     18, touch 15, flat-footed 15
 Base Attack / Grapple
-    +3/-6
+    +3/–6
 Attack
-    Claw +8 melee (1d3-1 plus poison)
+    Claw +8 melee (1d3–1 plus poison)
 Full Attack
-    2 claws +8 melee (1d3-1 plus poison) and bite +3 melee (1d4-1)
+    2 claws +8 melee (1d3–1 plus poison) and bite +3 melee (1d4–1)
 STR
     8
 DEX
@@ -1960,7 +1960,7 @@ Description
 
 Demons are a race of creatures native to the Abyss, a plane of endless evil. They are ferocity personified and will attack any creature just for the sheer fun of it—even other demons. They enjoy terrifying their victims before slaying them and often devour the slain. Many demons, not satisfied with their own iniquity, take pleasure in tempting mortals to become as depraved as they are.
 
-A number of demons belong to a race (and subtype) known as the tanar’ri. The tanar’ri form the largest and most diverse group of demons, and they are the unchallenged masters of the Abyss.
+A number of demons belong to a race (and subtype) known as the tanar'ri. The tanar'ri form the largest and most diverse group of demons, and they are the unchallenged masters of the Abyss.
 
 Quasits are insidious demons from the Abyss. They are often found serving chaotic evil spellcasters as counselors and spies.
 
@@ -1972,7 +1972,7 @@ Combat
 
 Although quasits thirst for victory and power as other demons do, they are cowards at heart. They typically attack from ambush, using their alternate form ability and invisibility to get within reach, then try to scuttle away. When retreating, they use their cause fear ability to deter pursuit.
 
-A quasit’s natural weapons, as well as any weapons it wields, are treated as chaotic-aligned and evil-aligned for the purpose of overcoming damage reduction.
+A quasit's natural weapons, as well as any weapons it wields, are treated as chaotic-aligned and evil-aligned for the purpose of overcoming damage reduction.
 
 Poison (Ex): Injury, Fortitude DC 13, initial damage 1d4 Dex, secondary damage 2d4 Dex. The save DC is Constitution-based and includes a +2 racial bonus.
 
@@ -1997,7 +1997,7 @@ Speed
 Armor Class
     16, touch 13, flat-footed 14
 Base Attack / Grapple
-    +2/-2
+    +2/–2
 Attack
     Bite +3 melee (1d4)
 Full Attack
@@ -2086,7 +2086,7 @@ Speed
 Armor Class
     16, touch 16, flat-footed 12
 Base Attack / Grapple
-    +1/-11
+    +1/–11
 Attack
     Touch +7 melee (attach)
 Full Attack
@@ -2133,16 +2133,16 @@ Weapon Finesse
 This nasty-looking creature seems to be a cross between a bat and a giant mosquito. It has membranous bat wings, a short furry body, eight jointed legs that end in sharp pincers, and a needlelike proboscis.
 Description
 
-Stirges are batlike creatures that feed on the blood of living beings. While just one poses little danger to most adventurers, multiple stirges can be a formidable threat. A sting’s coloration ranges from rust-red to reddish-brown, with a dirty yellow underside. The proboscis is pink at the tip, fading to gray at its base. A sting’s body is about 1 foot long, with a wingspan of about 2 feet. It weighs about 1 pound.
+Stirges are batlike creatures that feed on the blood of living beings. While just one poses little danger to most adventurers, multiple stirges can be a formidable threat. A sting's coloration ranges from rust-red to reddish-brown, with a dirty yellow underside. The proboscis is pink at the tip, fading to gray at its base. A sting's body is about 1 foot long, with a wingspan of about 2 feet. It weighs about 1 pound.
 Combat
 
 A stinge attacks by landing on a victim, finding a vulnerable spot, and plunging its proboscis into the flesh. This is a touch attack and can target only Small or larger creatures.
 
-Attach (Ex): If a stirge hits with a touch attack, it uses its eight pincers to latch onto the opponent’s body. An attached stirge is effectively grappling its prey. The stirge loses its Dexterity bonus to AC and has an AC of 12, but holds on with great tenacity. Stirges have a +12 racial bonus on grapple checks (already figured into the Base Attack/Grapple entry above).
+Attach (Ex): If a stirge hits with a touch attack, it uses its eight pincers to latch onto the opponent's body. An attached stirge is effectively grappling its prey. The stirge loses its Dexterity bonus to AC and has an AC of 12, but holds on with great tenacity. Stirges have a +12 racial bonus on grapple checks (already figured into the Base Attack/Grapple entry above).
 
 An attached stirge can be struck with a weapon or grappled itself. To remove an attached stirge through grappling, the opponent must achieve a pin against the stirge.
 
-Blood Drain (Ex): A stirge drains blood, dealing 1d4 points of Constitution damage in any round when it begins its turn attached to a victim. Once it has dealt 4 points of Constitution damage, it detaches and flies off to digest the meal. If its victim dies before the stirge’s appetite has been sated, the stirge detaches and seeks a new target.
+Blood Drain (Ex): A stirge drains blood, dealing 1d4 points of Constitution damage in any round when it begins its turn attached to a victim. Once it has dealt 4 points of Constitution damage, it detaches and flies off to digest the meal. If its victim dies before the stirge's appetite has been sated, the stirge detaches and seeks a new target.
 
 Vargouille
 
@@ -2157,7 +2157,7 @@ Speed
 Armor Class
     12, touch 11, flat-footed 11
 Base Attack / Grapple
-    +1/-3
+    +1/–3
 Attack
     Bite +3 melee (1d4 plus poison)
 Full Attack
@@ -2214,7 +2214,7 @@ Combat
 
 Vargouilles attack by biting with their jagged teeth. Their special attacks make them even more dangerous.
 
-A vargouille’s natural weapons, as well as any weapons it wields, are treated as evil-aligned for the purpose of overcoming damage reduction.
+A vargouille's natural weapons, as well as any weapons it wields, are treated as evil-aligned for the purpose of overcoming damage reduction.
 
 Shriek (Su): Fort DC 12 or paralyzed 2d4 rounds (60 ft., fear/mind-affecting).
 
@@ -2222,9 +2222,9 @@ Kiss (Su): Touch attack vs paralyzed target; Fort DC 15 or transform into vargou
 
 Poison (Ex): Injury, Fort DC 12; prevents natural/magical healing of bite damage.
 
-Shriek (Su): Instead of biting, a vargouille can open its distended mouth and let out a terrible shriek. Those within 60 feet (except other vargouilles) who hear the shriek and can clearly see the creature must succeed on a DC 12 Fortitude save or be paralyzed with fear for 2d4 rounds or until the monster attacks them, goes out of range, or leaves their sight. A creature that successfully saves cannot be affected again by the same vargouille’s shriek for 24 hours. The shriek is a mind-affecting fear effect. The save DC is Constitution-based and includes a +1 racial bonus.
+Shriek (Su): Instead of biting, a vargouille can open its distended mouth and let out a terrible shriek. Those within 60 feet (except other vargouilles) who hear the shriek and can clearly see the creature must succeed on a DC 12 Fortitude save or be paralyzed with fear for 2d4 rounds or until the monster attacks them, goes out of range, or leaves their sight. A creature that successfully saves cannot be affected again by the same vargouille's shriek for 24 hours. The shriek is a mind-affecting fear effect. The save DC is Constitution-based and includes a +1 racial bonus.
 
-Poison (Ex): Injury, Fortitude DC 12 or be unable to heal the vargouille’s bite damage naturally or magically. A neutralize poison or heal spell removes the effect, while delay poison allows magical healing. The save DC is Constitution-based and includes a +1 racial bonus.
+Poison (Ex): Injury, Fortitude DC 12 or be unable to heal the vargouille's bite damage naturally or magically. A neutralize poison or heal spell removes the effect, while delay poison allows magical healing. The save DC is Constitution-based and includes a +1 racial bonus.
 
 Snake, Viper Medium
 
@@ -2245,7 +2245,7 @@ Speed
 Armor Class
     17, touch 11, flat-footed 17
 Base Attack / Grapple
-    +1/-1
+    +1/–1
 Attack
     Slam +4 melee (1d6+3)
 Full Attack
@@ -2296,7 +2296,7 @@ Elementals are incarnations of the elements that compose existence. They are as 
 
 A water elemental can be as ferocious and powerful as a stormy sea.
 
-A water elemental can’t venture more than 180 feet from the body of water from which it was conjured.
+A water elemental can't venture more than 180 feet from the body of water from which it was conjured.
 
 Water elementals speak Aquan but rarely choose to do so. When one speaks, its voice sounds like the crashing of waves on a rocky shore or the howls of an ocean gale.
 
@@ -2306,23 +2306,23 @@ Elementals have varied combat abilities and tactics, but all have the same eleme
 
 A water elemental prefers to fight in a large body of water where it can disappear beneath the waves and suddenly swell up behind its opponents.
 
-Water Mastery (Ex): A water elemental gains a +1 bonus on attack and damage rolls if both it and its opponent are touching water. If the opponent or the elemental is touching the ground, the elemental takes a -4 penalty on attack and damage rolls. (These modifiers are not included in the statistics block.)
+Water Mastery (Ex): A water elemental gains a +1 bonus on attack and damage rolls if both it and its opponent are touching water. If the opponent or the elemental is touching the ground, the elemental takes a –4 penalty on attack and damage rolls. (These modifiers are not included in the statistics block.)
 
 A water elemental can be a serious threat to a ship that crosses its path. An elemental can easily overturn small craft (5 feet of length per Hit Die of the elemental) and stop larger vessels (10 feet long per HD). Even large ships (20 feet long per HD) can be slowed to half speed.
 
-Drench (Ex): The elemental’s touch puts out torches, campfires, exposed lanterns, and other open flames of nonmagical origin if these are of Large size or smaller. The creature can dispel magical fire it touches as dispel magic (caster level equals elemental’s HD).
+Drench (Ex): The elemental's touch puts out torches, campfires, exposed lanterns, and other open flames of nonmagical origin if these are of Large size or smaller. The creature can dispel magical fire it touches as dispel magic (caster level equals elemental's HD).
 
-Vortex (Su): The elemental can transform itself into a whirlpool once every 10 minutes, provided it is underwater, and remain in that form for up to 1 round for every 2 HD it has. In vortex form, the elemental can move through the water or along the bottom at its swim speed. The vortex is 5 feet wide at the base, up to 30 feet wide at the top, and 10 feet or more tall, depending on the elemental’s size. The elemental controls the exact height, but it must be at least 10 feet.
+Vortex (Su): The elemental can transform itself into a whirlpool once every 10 minutes, provided it is underwater, and remain in that form for up to 1 round for every 2 HD it has. In vortex form, the elemental can move through the water or along the bottom at its swim speed. The vortex is 5 feet wide at the base, up to 30 feet wide at the top, and 10 feet or more tall, depending on the elemental's size. The elemental controls the exact height, but it must be at least 10 feet.
 
-The elemental’s movement while in vortex form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the vortex if it touches or enters the vortex, or if the elemental moves into or through the creature’s space.
+The elemental's movement while in vortex form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the vortex if it touches or enters the vortex, or if the elemental moves into or through the creature's space.
 
-Creatures one or more size categories smaller than the elemental might take damage when caught in the vortex (see table for details) and may be swept up by it. An affected creature must succeed on a Reflex save when it comes into contact with the vortex or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful currents, automatically taking damage each round. An affected creature is allowed a Reflex save each round to escape the vortex. The creature still takes damage, but can leave if the save is successful. The DC for saves against the vortex’s effects varies with the elemental’s size. The save DC is Strength-based.
+Creatures one or more size categories smaller than the elemental might take damage when caught in the vortex (see table for details) and may be swept up by it. An affected creature must succeed on a Reflex save when it comes into contact with the vortex or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful currents, automatically taking damage each round. An affected creature is allowed a Reflex save each round to escape the vortex. The creature still takes damage, but can leave if the save is successful. The DC for saves against the vortex's effects varies with the elemental's size. The save DC is Strength-based.
 
-Creatures trapped in the vortex cannot move except to go where the elemental carries them or to escape the whirlwind. Creatures caught in the whirlwind can otherwise act normally, but must make a Concentration check (DC 10 + spell level) to cast a spell. Creatures caught in the whirlwind take a -4 penalty to Dexterity and a -2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the vortex at one time as will fit inside the vortex’s volume.
+Creatures trapped in the vortex cannot move except to go where the elemental carries them or to escape the whirlwind. Creatures caught in the whirlwind can otherwise act normally, but must make a Concentration check (DC 10 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the vortex at one time as will fit inside the vortex's volume.
 
 The elemental can eject any carried creatures whenever it wishes, depositing them wherever the vortex happens to be. A summoned elemental always ejects trapped creatures before returning to its home plane.
 
-If the vortex’s base touches the bottom, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the vortex’s height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.
+If the vortex's base touches the bottom, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the vortex's height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.
 
 Those caught in the cloud must make a Concentration check (DC 15 + spell level) to cast a spell.
 
@@ -2405,7 +2405,7 @@ Winter wolves can speak Giant and Common.
 
 Combat
 
-Winter wolves typically hunt in packs. Their size, cunning, and formidable breath weapon allow them to hunt and kill creatures much larger than themselves. A pack usually circles an opponent, each wolf attacking in turn to exhaust it. If they’re in a hurry, white wolves try to pin their foes.
+Winter wolves typically hunt in packs. Their size, cunning, and formidable breath weapon allow them to hunt and kill creatures much larger than themselves. A pack usually circles an opponent, each wolf attacking in turn to exhaust it. If they're in a hurry, white wolves try to pin their foes.
 
 Breath Weapon (Su): 15-foot cone of cold (4d6 damage, Reflex DC 16 half, 1d4 rounds recharge).
 
@@ -2483,7 +2483,7 @@ Description
 
 Worgs are sinister wolves that have attained some intelligence and an evil disposition. They sometimes associate with other evil beings, particularly goblins, whom they serve as mounts and guardians.
 
-Worgs usually live and hunt in packs. Their favored prey is large herbivores. Although they typically stalk and kill young, sick, or weak animals, they don’t hesitate to hunt humanoids, particularly when game is scarce. Worgs may stalk humanoid prey for hours or even days before attacking, and choose the most advantageous terrain and time of day to do so (during the predawn hours, for example).
+Worgs usually live and hunt in packs. Their favored prey is large herbivores. Although they typically stalk and kill young, sick, or weak animals, they don't hesitate to hunt humanoids, particularly when game is scarce. Worgs may stalk humanoid prey for hours or even days before attacking, and choose the most advantageous terrain and time of day to do so (during the predawn hours, for example).
 
 A typical worg has gray or black fur, grows to 5 feet long and stands 3 feet tall at the shoulder. It weighs 300 pounds.
 

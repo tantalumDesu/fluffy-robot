@@ -47,14 +47,14 @@ def press_face(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
             attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the possessor’s turn')
+        raise ValueError('Not the possessor\'s turn')
     item, definition, profile = _cube(core, inventory, instance_id)
     if item['location'] != dict(kind='carrier', actorId=actor_id):
         raise ValueError('The cube must be carried by the possessor')
     if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
         raise ValueError('Confirm the action spent pressing the face')
     if face_id not in _FACE_COSTS:
-        raise ValueError('Choose a face 1–6 from the cube’s table')
+        raise ValueError('Choose a face 1–6 from the cube\'s table')
     faces = {f['face']: f for f in profile['facesById']}
     charges = _charges(item, day_id)
     if charges is None:
@@ -83,7 +83,7 @@ def press_face(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
                    maxSpeed=face['maxSpeed'] if not deactivating else None,
                    minutesBilled=1,
                    maintenanceNote='each further minute (or portion) of operation '
-                                   'drains the face’s cost again — the caller '
+                                   'drains the face\'s cost again — the caller '
                                    'drains it',
                    status='deactivated' if deactivating else 'screen-up')
     updated.setdefault('resolvedItemUses', {})[attempt_id] = receipt
@@ -106,7 +106,7 @@ def drain_charges(core, inventory, instance_id, *, charges, reason, day_id):
     if charges_now is None:
         charges_now = profile['chargesPerDay']
     if charges > charges_now:
-        raise ValueError(f'The drain exceeds today’s pool ({charges_now} charges '
+        raise ValueError(f'The drain exceeds today\'s pool ({charges_now} charges '
                          f'remain)')
     updated = deepcopy(inventory)
     updated['itemsByInstanceId'][instance_id].setdefault('state', {})[

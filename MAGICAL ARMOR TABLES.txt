@@ -12,7 +12,7 @@ Item	Base Price
 +8 armor/shield	64,000 gp
 +9 armor/shield	81,000 gp
 +10 armor/shield	100,000 gp
-Armor and shields can’t actually have bonuses higher than +5. Use the equivalent bonus to determine price when special abilities are added in.
+Armor and shields can't actually have bonuses higher than +5. Use the equivalent bonus to determine price when special abilities are added in.
 
 
 Table: ARMOR/SHIELD TYPE
@@ -88,8 +88,8 @@ Demon armor	52,260 gp
 Darkwood buckler	205 gp
 Darkwood shield	257 gp
 Mithral heavy shield	1,020 gp
-Caster’s shield	3,153 gp
+Caster's shield	3,153 gp
 Spined shield	5,580 gp
-Lion’s shield	9,170 gp
+Lion's shield	9,170 gp
 Winged shield	17,257 gp
 Absorbing shield	50,170 gp

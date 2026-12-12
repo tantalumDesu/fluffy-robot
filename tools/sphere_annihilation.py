@@ -10,7 +10,7 @@ character move the sphere as a free action — 40 + 10 feet per character
 level away, at a speed of 10 feet + 5 per 5 points the check exceeded 30.
 A failed check slides the sphere 10 feet toward the character attempting to
 move it. Contested control is opposed; a gate spell gambles 50/35/15; a rod
-of cancellation negates both in a 2d6×10, 60-foot explosion; dispel magic
+of cancellation negates both in a 2d6x10, 60-foot explosion; dispel magic
 and mage's disjunction have no effect. The talisman of the sphere (its
 sphereControlProfile is already typed) doubles the check's modifiers and
 relaxes maintenance to every other round — the caller supplies the doubled
@@ -196,7 +196,7 @@ def touch_with_rod_of_cancellation(core, state, encounter, actor_id, sphere_id, 
     """A rod of cancellation and the sphere negate each other.
 
     A tremendous explosion: everything within a 60-foot radius takes
-    2d6×10 points of damage; both the rod and the sphere are gone. The
+    2d6x10 points of damage; both the rod and the sphere are gone. The
     caller rolls the damage and adjudicates the area.
     """
     _new_attempt(state, attempt_id)

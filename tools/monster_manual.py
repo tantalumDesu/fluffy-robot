@@ -44,7 +44,7 @@ FIELD_LABELS = tuple(label for label in statblock_fields.REQUIRED_LABELS
                      if label != 'Size/Type')
 _LABEL_LINE = re.compile(r'^(%s):\s*\t' % '|'.join(FIELD_LABELS))
 _LABEL_SCAN = re.compile(r'(?<![A-Za-z])(%s):' % '|'.join(FIELD_LABELS))
-_CAPS_TITLE = re.compile(r"^[A-Z][A-Z '’()0-9,-]*$")
+_CAPS_TITLE = re.compile(r"^[A-Z][A-Z ''()0-9,-]*$")
 _HEADER_EXCLUDED = re.compile(r'^(COMBAT|FEATURES|TRAITS|TACTICS ROUND-BY-ROUND|CONSTRUCTION|AMULET)$')
 # A section header maps to its text field on the record; the volume CD
 # entries add the round-by-round tactics sections.
@@ -104,10 +104,10 @@ _WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
           'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15,
           'sixteen': 16}
 # The golems' magic-item summary: 'CL 11th; Craft Construct, animate objects,
-# …, caster must be at least 11th level; Price 40,000 gp; Cost 21,500 gp +
+# ..., caster must be at least 11th level; Price 40,000 gp; Cost 21,500 gp +
 # 1,540 XP.'
 # The homunculus prints no caster level and is never sold: 'Craft Construct,
-# arcane eye, …, caster must be at least 4th level; Price — (never sold);
+# arcane eye, ..., caster must be at least 4th level; Price — (never sold);
 # Cost 1,050 gp + 78 XP.'
 _CONSTRUCTION = re.compile(r'(?:CL (\d+)(?:st|nd|rd|th); )?((?:Craft Construct|[^.;\n]*?Craft)[^;\n]*?); '
                            r'Price (?:([\d,]+) gp|— \(never sold\)); '
@@ -125,8 +125,8 @@ _HD_SUMMED = re.compile(r'^(\d+d\d+(?: \+ \d+d\d+)+)(?: ([+–-]) (\d+))? \(([\d
 
 
 def _slug(text):
-    # An apostrophe drops out ('THE LICH’S PHYLACTERY' → the-lichs-phylactery).
-    text = re.sub(r'(?<=\w)[’\'](?=\w)', '', text)
+    # An apostrophe drops out ('THE LICH'S PHYLACTERY' → the-lichs-phylactery).
+    text = re.sub(r"(?<=\w)['\'](?=\w)", '', text)
     return re.sub(r'[^a-z0-9]+', '-', re.sub(r'\s+', ' ', text).strip().lower()).strip('-')
 
 
@@ -227,7 +227,7 @@ def _field_rows(body):
 
 def _is_prose_block_start(line):
     """A real stat block's Hit Dice value opens with a dice count — a folded
-    racial-trait sidebar's 'Racial Hit Dice: A bugbear begins…' does not."""
+    racial-trait sidebar's 'Racial Hit Dice: A bugbear begins...' does not."""
     return (re.search(r' Hit Dice: ?\d', line) is not None
             and not line.startswith('\t'))
 
@@ -314,6 +314,12 @@ def _skills(skills_text):
     return rows
 
 
+def _canon_minus(text):
+    """The AC parse reads a hyphen-minus; the record keeps the canon's en dash
+    minus sign ('\u20131 size, +2 Dex')."""
+    return re.sub(r'(?<![\w\-\u2013\u2014.])-(?=\d)', '\u2013', text)
+
+
 def _feats(feats_text):
     """The Feats line typed into rows; the superscript-B bonus-feat marker
     (corrected to a spaced ' B' at intake) flags bonusFeat."""
@@ -356,7 +362,7 @@ def _split_dragon_header(line, owner):
 
 
 def _per_age_values(text, owner):
-    """'Wyrmling 3; very young 4; …' (and the Level Adjustment form with an
+    """'Wyrmling 3; very young 4; ...' (and the Level Adjustment form with an
     'others —' fallback) → {age-key: value}, fallback."""
     values, fallback = {}, None
     for segment in text.split(';'):
@@ -550,7 +556,7 @@ def _dragon_records(heading, entry_line, body, file_name):
             speedText=speed, speeds=statblock_fields.speeds(speed),
             armorClassText=ac_text,
             armorClass=dict(total=int(ac_match.group(1)),
-                            components=ac_match.group(2).strip(),
+                            components=_canon_minus(ac_match.group(2).strip()),
                             touchAc=int(ac_match.group(3)),
                             flatFootedAc=int(ac_match.group(4))),
             baseAttackGrappleText=bab_text,
@@ -602,7 +608,7 @@ def _dragon_records(heading, entry_line, body, file_name):
 _SLA_ENTRY = re.compile(r'^(?:and )?(.+?)(?: \((?:DC (\d+))?(?:, )?(?:caster level (\d+)(?:st|nd|rd|th))?\))?'
                         r'(?: (as the spell cast by .+))?$')
 _SLA_PROSE_SPELL = re.compile(r'(?:can use|effect of|functions like)\s+(?:an?\s+)?'
-                              r'([a-z][a-z ’/]+?)(?: spell)?\s*\(([^)]*)\)')
+                              r"([a-z][a-z '/]+?)(?: spell)?\s*\(([^)]*)\)")
 
 
 def _sla_entry(entry):
@@ -621,7 +627,7 @@ def _sla_entry(entry):
 
 
 def _sla_prose(text):
-    """The mephits' prose cadences: 'Once per hour an air mephit can …
+    """The mephits' prose cadences: 'Once per hour an air mephit can ...
     duplicating the effect of a blur spell (caster level 3rd). Once per day
     it can use gust of wind (DC 14, caster level 6th).' Each sentence run
     types its spell with the DC and caster level from its parenthetical; a
@@ -649,10 +655,10 @@ def _sla_prose(text):
 
 
 def _sla_counted_prose(text):
-    """The unicorn's prose list: 'Unicorns can use detect evil at will …
-    Once per day a unicorn can use greater teleport to move … A unicorn can
+    """The unicorn's prose list: 'Unicorns can use detect evil at will ...
+    Once per day a unicorn can use greater teleport to move ... A unicorn can
     use cure light wounds three times per day and cure moderate wounds once
-    per day (caster level 5th) … Once per day it can use neutralize poison
+    per day (caster level 5th) ... Once per day it can use neutralize poison
     (DC 21, caster level 8th)'. None when the body has no counted run."""
     counted = re.search(r'can use ([a-z ]+?) (\w+) times per day and ([a-z ]+?) once per day'
                         r' \(caster level (\d+)(?:st|nd|rd|th)\)', text)
@@ -675,7 +681,7 @@ def _sla_counted_prose(text):
 
 def _sla_body(text):
     """A spell-like-ability body typed out: 'At will—blink, levitate
-    (DC 14); 1/day—charm monster (DC 16). Caster level …'. The cadence
+    (DC 14); 1/day—charm monster (DC 16). Caster level ...'. The cadence
     segments and the caster-level clause may come in either order (the
     aboleth states the caster level first, the barghest last)."""
     at_will, per_day, per_week, per_hour = [], [], [], []
@@ -688,8 +694,8 @@ def _sla_body(text):
             caster_level = int(caster_match.group(2))
     cadence_text = None
     # A body may restate the caster level partway (the storm giant's '2/day
-    # - control weather, levitate. Caster level 15th. … 1/day - call
-    # lightning …'); the entries after a restated clause carry it.
+    # - control weather, levitate. Caster level 15th. ... 1/day - call
+    # lightning ...'); the entries after a restated clause carry it.
     clause_positions = [(match.start(), int(match.group(1)))
                         for match in re.finditer(r'Caster level (\d+)(?:st|nd|rd|th)', text)]
     restated = [(position, level) for position, level in clause_positions[1:]
@@ -736,7 +742,7 @@ def _sla_body(text):
                 if gate is not None and ('older' in gate.group(1)
                                          or gate.group(1).strip() == 'great wyrm'):
                     # The dragons' age-gated lists print the gate after the
-                    # name ('darkness (juvenile or older; radius …)').
+                    # name ('darkness (juvenile or older; radius ...)').
                     row['ageGate'] = gate.group(1)
                     row['name'] = row['name'][:gate.start()].strip()
                 if entry_level is not None:
@@ -749,7 +755,7 @@ def _sla_body(text):
                     # The inevitables' '1/week - geas/quest' list.
                     per_week.append(dict(row, count=int(cadence.split('/', 1)[0])))
                 elif cadence.endswith('/hour'):
-                    # The fire and ice mephits' '1/hour - …' lists.
+                    # The fire and ice mephits' '1/hour - ...' lists.
                     per_hour.append(dict(row, count=int(cadence.split('/', 1)[0])))
                 else:
                     per_day.append(dict(row, count=int(cadence.split('/', 1)[0])))
@@ -766,7 +772,7 @@ def _sla_body(text):
     if not at_will and not per_day and not per_week and not per_hour and not untyped:
         # The devourer's trapped-essence list prints as a once-per-round
         # pool: 'Once per round, a devourer can use one of the following
-        # abilities: confusion (DC 17), …'. The entries are usable each
+        # abilities: confusion (DC 17), ...'. The entries are usable each
         # round while the essence fuels them.
         match = re.search(r'Once per (round|day|week),? [^.]*?following abilities?: ([^;.]+)', text)
         if match is None:
@@ -797,7 +803,7 @@ def _known_spells(text):
     """The Spells block: slots and save DC, one list per spell level —
     the couatl's inline list, the drider's sorcerer list on the colon's own
     line, and the ghaele's/queen's per-level paragraphs ('0 - cure minor
-    wounds, …'). A trailing star marks a domain spell."""
+    wounds, ...'). A trailing star marks a domain spell."""
     match = _SPELLS_KNOWN.search(text)
     slots, dc = match.groups()
     levels = {}
@@ -833,7 +839,7 @@ def _special_abilities(combat_text, named=()):
                           re.DOTALL)
         bare_header = re.match(r'^(Other Spell-Like Abilities|Spell-Like Abilities|Spells): (.*)$',
                                paragraph, re.DOTALL)
-        named_header = re.match(r'^([A-Z][\w’ -]+?): ', paragraph)
+        named_header = re.match(r"^([A-Z][\w' -]+?): ", paragraph)
         if header is not None:
             current = dict(name=header.group(1).strip(), kind=header.group(2),
                            text=paragraph.strip())
@@ -849,7 +855,7 @@ def _special_abilities(combat_text, named=()):
             abilities.append(current)
             continue
         if _SPELLS_KNOWN.match(paragraph) and (current is None or current['name'] != 'Spells'):
-            # The jarl's 'Typical Blackguard Spells Prepared (3/1; …):' list
+            # The jarl's 'Typical Blackguard Spells Prepared (3/1; ...):' list
             # prints with no 'Spells:' header of its own (elsewhere the list
             # folds into the open Spells ability).
             current = dict(name='Spells', kind=None, text=paragraph.strip())
@@ -955,7 +961,7 @@ def _derived_armor_class(text):
                     or 'shield' in kind or kind in ('buckler',))
     not_flat = sum(amount for amount, kind in components if kind in ('Dex', 'dodge')
                    and amount > 0)
-    return dict(total=total, components=match.group(2).strip(),
+    return dict(total=total, components=_canon_minus(match.group(2).strip()),
                 touchAc=total - not_touch, flatFootedAc=total - not_flat,
                 touchFlatFootedDerived=True)
 
@@ -1020,7 +1026,7 @@ def _typed(record, values, anomalies, classification=None):
         # The minotaur is never caught flat-footed: 'flat-footed — (see
         # text)'. The figure types None with the printed cell kept.
         total, components, touch, flat_text = no_flat.groups()
-        record['armorClass'] = dict(total=int(total), components=components.strip(),
+        record['armorClass'] = dict(total=int(total), components=_canon_minus(components.strip()),
                                     touchAc=int(touch), flatFootedAc=None,
                                     flatFootedText=flat_text)
     elif derived_ac is not None:
@@ -1031,16 +1037,16 @@ def _typed(record, values, anomalies, classification=None):
         record['armorClass'] = derived_ac
     elif ac_match is not None and alternate_match is not None:
         total, components, touch, flat = ac_match.groups()
-        record['armorClass'] = dict(total=int(total), components=components.strip(),
+        record['armorClass'] = dict(total=int(total), components=_canon_minus(components.strip()),
                                     touchAc=int(touch), flatFootedAc=int(flat))
         total, components, touch, flat = alternate_match.groups()
         record['armorClassAlternate'] = dict(total=int(total),
-                                            components=components.strip(),
+                                            components=_canon_minus(components.strip()),
                                             touchAc=int(touch),
                                             flatFootedAc=int(flat))
     elif ac_match is not None:
         total, components, touch, flat = ac_match.groups()
-        record['armorClass'] = dict(total=int(total), components=components.strip(),
+        record['armorClass'] = dict(total=int(total), components=_canon_minus(components.strip()),
                                     touchAc=int(touch), flatFootedAc=int(flat))
     else:
         anomalies.append('armorClass')
@@ -1240,7 +1246,7 @@ def _one_table(heading, source_line, pending_title, header_rows, rows, file_name
         records.append(record)
     values_by_column = {record['id']: {} for record in records}
     # Each column's own stat block: its header cells and its value on every
-    # field row, as printed (before the '(same as …)' substitution).
+    # field row, as printed (before the '(same as ...)' substitution).
     own_lines = [[names_row[column]] + ([types_row[column]] if types_row is not None else [])
                  for column in range(column_count)]
     for label, values in rows:
@@ -1322,7 +1328,7 @@ def _bullet_ability_adjustments(text):
                                 abbr=_ABILITY_ABBRS[ability], amount=_signed(amount)))
     if not adjustments and re.match(
             r'^(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) [+–-]\d+', text):
-        # The gnoll prints the name-first form: 'Strength +4, Constitution +2, …'.
+        # The gnoll prints the name-first form: 'Strength +4, Constitution +2, ...'.
         for ability, amount in re.findall(
                 r'(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) ([+–-]\d+)', text):
             adjustments.append(dict(type='abilityAdjustment', ability=ability,
@@ -1488,7 +1494,7 @@ def _parse_race_bullet(text, state):
         # minimum the others set off with a comma.
         # 'has a +8 racial bonus on Hide checks in rocky terrain' keeps its
         # condition as the qualifier (the dwarf's RACES.txt shape); the
-        # gargoyle's ', and an additional +8 bonus on Hide checks when …'
+        # gargoyle's ', and an additional +8 bonus on Hide checks when ...'
         # is a second, conditional racial bonus.
         bonuses = re.findall(r'(?:(?:has|have) an?|and an additional) ([+–-]\d+) (?:racial )?bonus '
                              r'on ([^.]+?) checks(?: ((?:in|when|that|to|against|while) [^.,]+))?',
@@ -1556,7 +1562,7 @@ def _parse_race_bullet(text, state):
         # The gith psionics: the cadence list types like a spell-like body;
         # the level-gated additions stay in the trait text.
         body = _sla_body(text)
-        caster = re.search(r'Effective caster level equals the \w+’s ([^.]+)\.', text)
+        caster = re.search(r"Effective caster level equals the \w+'s ([^.]+)\.", text)
         for row in body['atWill'] + body['perDay']:
             state.spell_like_abilities.append(dict(
                 name=row['name'], frequency=f"{row['count']}/day" if 'count' in row else 'at will',

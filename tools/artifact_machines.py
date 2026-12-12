@@ -93,7 +93,7 @@ def _new_attempt(inventory, attempt_id):
 def _on_turn(encounter, actor_id, inventory=None, instance_id=None, *,
              remote_custody_confirmed=False):
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the actor’s turn')
+        raise ValueError('Not the actor\'s turn')
     if inventory is not None:
         # Encounter membership (2026-12-07 ruling): the initiative roster is
         # the membership; an item whose carrier sits outside it fails closed,
@@ -131,7 +131,7 @@ def announce_deck_draws(core, inventory, instance_id, *, count):
         raise ValueError('Announce at least one draw')
     state = inventory['itemsByInstanceId'][instance_id].setdefault('state', {})
     if state.get('deck'):
-        raise ValueError('This deck’s draws are already announced')
+        raise ValueError('This deck\'s draws are already announced')
     state['deck'] = dict(announced=count, drawn=0, lastDrawSeconds=None,
                          discardedCardIds=[], mandatoryRedraw=False)
     return deepcopy(state['deck'])
@@ -239,7 +239,7 @@ def activate_staff_power(core, inventory, encounter, actor_id, instance_id, *, r
 def retributive_explosion(profile, charges, roll_percent):
     """The strike's damage bands and the breaker's d% outcome (shared shape)."""
     if type(roll_percent) is not int or not 1 <= roll_percent <= 100:
-        raise ValueError('Roll d% (1-100) for the breaker’s fate')
+        raise ValueError('Roll d% (1-100) for the breaker\'s fate')
     strike = profile['retributiveStrike']
     return dict(spreadFt=strike['spreadFt'],
                 damageByDistance=[dict(band=band,
@@ -264,7 +264,7 @@ def absorb_spell_levels(core, inventory, instance_id, *, attempt_id, spell_level
     if type(spell_levels) is not int or spell_levels < 1:
         raise ValueError('Provide the spell levels absorbed (a positive integer)')
     if type(breaker_roll_percent) is not int or not 1 <= breaker_roll_percent <= 100:
-        raise ValueError('Roll d% for the exploding staff’s plane-travel chance')
+        raise ValueError('Roll d% for the exploding staff\'s plane-travel chance')
     state, charges = _charges(inventory, instance_id)
     absorbed = charges + spell_levels
     if absorbed > profile['absorption']['chargeLimit']:
@@ -345,7 +345,7 @@ def strike_giant_with_hammer(core, inventory, encounter, actor_id, instance_id, 
     if not full_effect_active:
         raise ValueError('The death effect needs the hammer used to full effect')
     if type(fortitude_save_succeeded) is not bool:
-        raise ValueError('Roll the giant’s Fortitude save (DC 20) and confirm the outcome')
+        raise ValueError('Roll the giant\'s Fortitude save (DC 20) and confirm the outcome')
     spend_action(encounter, 'standard')
     giant_hit = profile['fullEffect']['giantHit']
     receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
@@ -387,10 +387,10 @@ def prepare_book_of_infinite_spells(core, inventory, instance_id, *, page_nature
     """The caller rolls 1d8+22 pages and each page's arcane/divine nature."""
     _artifact(core, inventory, instance_id, 'book-of-infinite-spells')
     if not page_natures or any(nature not in ('arcane', 'divine') for nature in page_natures):
-        raise ValueError('Provide each page’s nature: arcane or divine')
+        raise ValueError('Provide each page\'s nature: arcane or divine')
     state = inventory['itemsByInstanceId'][instance_id].setdefault('state', {})
     if state.get('pages'):
-        raise ValueError('This book’s pages are already inscribed')
+        raise ValueError('This book\'s pages are already inscribed')
     state['pages'] = list(page_natures)
     state['pageIndex'] = 1
     state['castsByDayId'] = {}
@@ -422,7 +422,7 @@ def cast_from_book_of_infinite_spells(core, inventory, encounter, actor_id, inst
     if caster_condition not in TURN_CONDITION_PREFIX:
         raise ValueError('Name the caster condition from the page-turn table')
     if (caster_condition == 'own-class') != bool(spell_on_class_list):
-        raise ValueError('own-class must match whether the spell is on the character’s class '
+        raise ValueError('own-class must match whether the spell is on the character\'s class '
                          'spell list')
     if type(page_turn_roll_percent) is not int or not 1 <= page_turn_roll_percent <= 100:
         raise ValueError('Roll d% for the page turn')
@@ -431,7 +431,7 @@ def cast_from_book_of_infinite_spells(core, inventory, encounter, actor_id, inst
     state = updated['itemsByInstanceId'][instance_id]['state']
     pages = state.get('pages')
     if not pages:
-        raise ValueError('Inscribe the book’s pages first')
+        raise ValueError('Inscribe the book\'s pages first')
     if state['pageIndex'] > len(pages):
         raise ValueError('The book has already vanished')
     cap = profile['use']['castsPerDayIfOnClassSpellList'] if spell_on_class_list \
@@ -519,7 +519,7 @@ def touch_talisman(core, inventory, actor_id, instance_id, *, attempt_id, touche
     _, record = _crack_talisman(core, inventory, instance_id)
     touch = record['profile']['touchByOtherDivineSpellcasters']
     if toucher_kind not in ('neutral', 'evil', 'good'):
-        raise ValueError('Name the touching divine spellcaster’s alignment kind')
+        raise ValueError('Name the touching divine spellcaster\'s alignment kind')
     damage = touch.get(toucher_kind)
     receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
                    toucherKind=toucher_kind, damage=damage, affected=damage is not None,
@@ -539,9 +539,9 @@ def touch_talisman_of_reluctant_wishes(core, inventory, actor_id, instance_id, *
     _, record = _artifact(core, inventory, instance_id, 'talisman-of-reluctant-wishes')
     profile = record['profile']
     if type(check_die) is not int or not 1 <= check_die <= 20:
-        raise ValueError('Roll the Charisma check’s d20')
+        raise ValueError('Roll the Charisma check\'s d20')
     if type(charisma_score) is not int or charisma_score < 1:
-        raise ValueError('Provide the character’s Charisma score')
+        raise ValueError('Provide the character\'s Charisma score')
     total = check_die + charisma_modifier
     state = inventory['itemsByInstanceId'][instance_id].setdefault('state', {})
     if state.get('touch'):
@@ -656,7 +656,7 @@ def dominate_dragon_with_orb(core, inventory, encounter, actor_id, instance_id, 
     if dragon_variety != state['variety']:
         raise ValueError(f'This Orb dominates {state["variety"]} dragons only')
     if type(dragon_save_succeeded) is not bool:
-        raise ValueError('Roll the dragon’s Will save (DC 25) and confirm the outcome')
+        raise ValueError('Roll the dragon\'s Will save (DC 25) and confirm the outcome')
     spend_action(encounter, confirmed_action)
     dominate = profile['dominate']
     receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
@@ -684,7 +684,7 @@ def use_orb_breath_weapon(core, inventory, encounter, actor_id, instance_id, *, 
     updated['itemsByInstanceId'][instance_id]['state']['breathUsesByDayId'][day_id] = used + 1
     receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
                    variety=state['variety'], usesUsedToday=used + 1,
-                   immunityNote='the wielder is immune to the keyed dragon’s breath weapon — '
+                   immunityNote='the wielder is immune to the keyed dragon\'s breath weapon — '
                                 'but only the breath weapon', status='breath-used')
     _record(updated, attempt_id, receipt)
     return updated, receipt
@@ -717,7 +717,7 @@ def borrow_orb_power(core, inventory, encounter, actor_id, instance_id, *, remot
     profile = record['profile']
     state = _orb_state(inventory, instance_id)
     if state['variety'] != 'gold':
-        raise ValueError('Only the gold Orb can call upon another Orb’s power')
+        raise ValueError('Only the gold Orb can call upon another Orb\'s power')
     if borrowed_variety not in ORB_VARIETIES or borrowed_variety == 'gold':
         raise ValueError('Name the keyed variety whose power is borrowed')
     if state['borrowedPowerByDayId'].get(day_id):
@@ -747,7 +747,7 @@ def dominate_orb_possessor(core, inventory, encounter, actor_id, instance_id, *,
     if state['variety'] != 'gold':
         raise ValueError('Only the gold Orb dominates other Orb possessors')
     if type(possessor_save_succeeded) is not bool:
-        raise ValueError('Roll the possessor’s Will save (DC 23) and confirm the outcome')
+        raise ValueError('Roll the possessor\'s Will save (DC 23) and confirm the outcome')
     spend_action(encounter, confirmed_action)
     gold = profile['individualPowers']['goldOrb']['dominateOtherPossessors']
     receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
@@ -803,7 +803,7 @@ def use_shadowstaff_power(core, inventory, encounter, actor_id, instance_id, *, 
     profile = record['profile']
     if power_id not in ('Summon Shadows', 'Summon Nightshade', 'Shadow Form',
                         'Shadow Bolt'):
-        raise ValueError('Choose one of the Shadowstaff’s four powers')
+        raise ValueError('Choose one of the Shadowstaff\'s four powers')
     if power_id in _SHADOW_DAILY_LIMITS:
         used = _shadow_power_state(inventory, instance_id, power_id).get(day_id, 0)
         limit = _SHADOW_DAILY_LIMITS[power_id]

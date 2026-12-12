@@ -60,23 +60,23 @@ def summon_elemental(core, inventory, encounter, actor_id, instance_id, *, attem
     profile = _profile(definition)
     root = _possession_root(inventory, instance_id)
     if root.get('kind') != 'carrier' or root.get('actorId') != actor_id:
-        raise ValueError('The vessel must be in the caller’s possession to summon from it')
+        raise ValueError('The vessel must be in the caller\'s possession to summon from it')
     if item['state'].get('nonmagical'):
         raise ValueError('The vessel has lost all its magical properties')
     mediums = profile['mediumsById']
     if medium_id not in mediums:
-        raise ValueError(f'The vessel’s mediums are: {sorted(mediums)}')
+        raise ValueError(f'The vessel\'s mediums are: {sorted(mediums)}')
     if medium_confirmed is not True:
         raise ValueError('Confirm the consumed medium (the fill, fire, incense, or earth '
                          'is spent caller-side)')
     state = item['state'].get('vesselState') or {}
     if state.get('active'):
-        raise ValueError('Only one elemental at a time — record the first elemental’s '
+        raise ValueError('Only one elemental at a time — record the first elemental\'s '
                          'disappearance before preparing a new medium')
     if confirmed_action != 'full-round':
         raise ValueError('The summoning words require 1 full round to speak')
     if not isinstance(caller_provokes, bool):
-        raise ValueError('Confirm whether the summoning provokes (the corpus’s AoO table '
+        raise ValueError('Confirm whether the summoning provokes (the corpus\'s AoO table '
                          'is untranscribed)')
     delay_spec = profile.get('appearDelayDice')
     if delay_spec:
@@ -85,7 +85,7 @@ def summon_elemental(core, inventory, encounter, actor_id, instance_id, *, attem
             raise ValueError(f'Roll {delay_spec["dice"]} and confirm the rounds until '
                              'the elemental appears')
     elif appear_delay_rounds is not None:
-        raise ValueError('This vessel’s elemental appears with the words — no '
+        raise ValueError('This vessel\'s elemental appears with the words — no '
                          'appearance delay applies')
     medium = mediums[medium_id]
     creature_id = medium['creatureId']
@@ -94,7 +94,7 @@ def summon_elemental(core, inventory, encounter, actor_id, instance_id, *, attem
     catalog = core['effects']['spellEffectsBySpellId']
     spell_id = medium['summonSpellId']
     if spell_id not in catalog:
-        raise ValueError(f'The vessel’s summon equivalence has no typed effects: {spell_id}')
+        raise ValueError(f'The vessel\'s summon equivalence has no typed effects: {spell_id}')
     clock = encounter_clock(encounter)
     updated = deepcopy(inventory)
     effects = apply_spell(list(active_effects), catalog, spell_id, profile['casterLevel'],

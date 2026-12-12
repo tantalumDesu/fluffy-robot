@@ -141,6 +141,11 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', text).lower()).strip('-')
 
 
+def signed_int(text):
+    """An integer printed with the canon's minus sign (the en dash) or a hyphen."""
+    return int(text.strip().replace('\u2013', '-').replace('\u2212', '-'))
+
+
 def lines(file):
     return (ROOT / file).read_text(encoding='utf-8').splitlines()
 
@@ -164,7 +169,7 @@ def stamp_skill_flags(groups, source):
     """
     rows = lines('SKILLS.txt')
     for skill in groups['skills']['skills']:
-        text = _skill_body_text(skill).replace('’', "'")
+        text = _skill_body_text(skill).replace('\'', "'")
         if ('actually a number of separate skills' in text
                 or 'actually encompasses a number of unrelated skills' in text
                 or "doesn't work like other skills" in text):
@@ -174,7 +179,7 @@ def stamp_skill_flags(groups, source):
         restriction = next((part for part in skill['parts'] if part['label'] == 'Restriction'), None)
         if not restriction:
             continue
-        text = ' '.join(block.get('text', '') for block in restriction['blocks']).replace('’', "'")
+        text = ' '.join(block.get('text', '') for block in restriction['blocks']).replace('\'', "'")
         match = re.search(r"can't learn the ([A-Za-z ]+?) skill unless he has learned to read and write", text)
         if not match:
             continue
@@ -201,7 +206,7 @@ def stamp_prestige_admission(record, source, lines):
     for req in record.get('requirements', ()):
         parsed = req.get('parsed')
         if parsed is None:
-            text = req.get('text', '').replace('’', "'")
+            text = req.get('text', '').replace('\'', "'")
             dice = re.fullmatch(r'Sneak attack \+(\d+)d6\.', text.strip())
             if dice:
                 line = next(i for i, row in enumerate(rows, 1) if row.startswith('Special: Sneak attack'))
@@ -302,7 +307,7 @@ def creature_improvement():
     bab_by_class = {}
     for line, (name, die, bab, saves, skills) in table(file, heading):
         class_id = re.search(r'\(as (\w+)\)', bab)[1]
-        ratio = re.search(r'×(\d+)/(\d+)', bab)
+        ratio = re.search(r'x(\d+)/(\d+)', bab)
         bab_by_class[class_id] = list(map(int, ratio.groups())) if ratio else [1, 1]
         record = dict(hitDieSides=int(die[1:]), babAsClassId=class_id, baseSkillPointsPerHd=int(skills.split()[0]),
                       goodSaveIds=[] if saves == '—' or '(' in saves else saves.lower().split(', '),
@@ -396,7 +401,7 @@ def aerial_movement():
 def feats():
     for file in ('FEATS.txt', 'EPIC FEATS.txt'):
         text = lines(file)
-        headers = [(i, m) for i, line in enumerate(text) if (m := re.fullmatch(r'([A-Z][A-Z0-9 (),’\'/-]+)\s+\[([^\]]+)\]', line.strip()))]
+        headers = [(i, m) for i, line in enumerate(text) if (m := re.fullmatch(r"([A-Z][A-Z0-9 (),'\'/-]+)\s+\[([^\]]+)\]", line.strip()))]
         for j, (i, match) in enumerate(headers):
             name, category = match.groups()
             end = headers[j + 1][0] if j + 1 < len(headers) else len(text)
@@ -479,7 +484,7 @@ def influencing_attitudes_catalog():
     if set(behaviors) != {name.casefold() for name in order}:
         raise ValueError(f'The attitude behavior rows are incomplete: {sorted(behaviors)}')
     action_line = next(i for i, row in enumerate(text, 1)
-                       if row.startswith('Action: Changing others\u2019 attitudes with Diplomacy'))
+                       if row.startswith('Action: Changing others\' attitudes with Diplomacy'))
     rushed_line = next(i for i, row in enumerate(text, 1)
                        if 'A rushed Diplomacy check can be made as a full-round action' in row)
     return dict(orderedAttitudes=order, matrix=matrix, behaviorsById=behaviors,
@@ -684,7 +689,7 @@ def vital_statistics_catalog(race_names, class_ids):
             continue
         race, _, gender = cells[0].partition(', ')
         key = race.casefold() + ':' + gender.casefold()
-        base_match = re.match(r"^(\d+)\u00b4\s*(\d+)", cells[1])
+        base_match = re.match(r"^(\d+)'\s*(\d+)", cells[1])
         if base_match is None:
             raise ValueError(f'Unrecognised base height: {cells[1]!r}')
         heights[key] = dict(baseHeightInches=int(base_match.group(1)) * 12 + int(base_match.group(2)),
@@ -699,7 +704,7 @@ def vital_statistics_catalog(race_names, class_ids):
 
 
 def _weight_multiplier(cell):
-    match = re.match(r'^\u00d7\s*(?:\(([1-3]d\d)\)\s*lb\.|1 lb\.)$', cell)
+    match = re.match(r'^x\s*(?:\(([1-3]d\d)\)\s*lb\.|1 lb\.)$', cell)
     if match is None:
         raise ValueError(f'Unrecognised weight multiplier: {cell!r}')
     return match.group(1) or '0'
@@ -961,8 +966,8 @@ def creatures():
         minimum, adjustment = 1, 0
         blocks = []
         for i, line in enumerate(text):
-            if tier := re.fullmatch(r'(\d+)th Level or Higher \(Level (-\d+)\)', line):
-                minimum, adjustment = map(int, tier.groups())
+            if tier := re.fullmatch(r'(\d+)th Level or Higher \(Level ([\u2013-]\d+)\)', line):
+                minimum, adjustment = (signed_int(group) for group in tier.groups())
             if line != 'Hit Dice' or i < 4:
                 continue
             name_index = i - 2
@@ -992,11 +997,11 @@ def creatures():
         for i, (start, record) in enumerate(blocks):
             end = blocks[i + 1][0] if i + 1 < len(blocks) else len(text)
             record['statBlockText'] = '\n'.join(
-                line for line in text[start:end] if not re.fullmatch(r'\d+th Level or Higher \(Level -\d+\)', line)).strip()
+                line for line in text[start:end] if not re.fullmatch(r'\d+th Level or Higher \(Level [\u2013-]\d+\)', line)).strip()
             if file == 'ALTERNATIVE ANIMAL COMPANIONS.txt':
-                requirements = re.search(r'^Minimum Effective Druid Level\n\s+(\d+)\nCompanion Level Adjustment\n\s+(-\d+)',
+                requirements = re.search(r'^Minimum Effective Druid Level\n\s+(\d+)\nCompanion Level Adjustment\n\s+([\u2013-]\d+)',
                                          record['statBlockText'], re.M)
-                if not requirements or tuple(map(int, requirements.groups())) != (
+                if not requirements or tuple(map(signed_int, requirements.groups())) != (
                         record['minimumMasterLevel'], record['effectiveLevelAdjustment']):
                     raise ValueError(f"Alternative companion requirement conflicts with tier: {record['id']}")
                 record['minimumEffectiveDruidLevel'] = record.pop('minimumMasterLevel')
@@ -1229,11 +1234,11 @@ EFFECT_ROW_REPLACEMENTS = {
     ('druid', 'wild-empathy'): {
         # The -4 penalty applies only against magical beasts of animal-like Int.
         ('Wild Empathy', '-4', 'penalty'): (dict(condition='magical beast with an Intelligence score of 1 or 2'),
-            ('DRUID.txt', 'but she takes a -4 penalty on the check')),
+            ('DRUID.txt', 'but she takes a –4 penalty on the check')),
     },
     ('ranger', 'wild-empathy'): {
         ('Wild Empathy', '-4', 'penalty'): (dict(condition='magical beast with an Intelligence score of 1 or 2'),
-            ('RANGER.txt', 'but he takes a -4 penalty on the check')),
+            ('RANGER.txt', 'but he takes a –4 penalty on the check')),
     },
     ('paladin', 'smite-evil'): {
         # The prose grants a Charisma bonus to the attack roll; the
@@ -1244,9 +1249,9 @@ EFFECT_ROW_REPLACEMENTS = {
     ('paladin', 'special-mount'): {
         # Both penalty rows carry the thirty-day mourning condition.
         ('Attack Rolls', '-1', 'penalty'): (dict(
-                condition='During this thirty-day period, the paladin takes a -1 penalty '
+                condition='During this thirty-day period, the paladin takes a –1 penalty '
                           'on attack and weapon damage rolls'),
-            ('PALADIN.txt', 'During this thirty-day period, the paladin takes a -1 penalty')),
+            ('PALADIN.txt', 'During this thirty-day period, the paladin takes a –1 penalty')),
     },
     ('paladin', 'spells'): {
         # Paladins cannot spontaneously cast; the prose states it outright.
@@ -1504,7 +1509,7 @@ def bardic_music_additions():
                              target={'type': 'save-substitution', 'check': 'perform'}),
                 _song_effect('Saving Throws', display='new save each round', direction='grant',
                              excerpt='it gains another saving throw against the effect each round it hears the '
-                                     'countersong, but it must use the bard\u2019s Perform check result for the save',
+                                     'countersong, but it must use the bard\'s Perform check result for the save',
                              level=1, condition='already under a noninstantaneous sonic or language-dependent '
                                                 'magical attack',
                              target={'type': 'save', 'save': 'all'}),
@@ -1551,7 +1556,7 @@ def bardic_music_additions():
                             'For every three bard levels the character attains beyond 15th, he can inspire heroics '
                             'in one additional creature.')),
         ('bard', 'mass-suggestion'): dict(effects=[
-            _song_effect('Save DC', display='DC 10 +1/2 bard\u2019s level + bard\u2019s Cha modifier',
+            _song_effect('Save DC', display='DC 10 +1/2 bard\'s level + bard\'s Cha modifier',
                          direction='formula',
                          excerpt='This ability functions like suggestion, above, except that a bard of 18th level '
                                  'or higher with 21 or more ranks in a Perform skill can make the suggestion '
@@ -1770,7 +1775,7 @@ def class_ability_additions():
         condition='defensive stance',
         durationRounds='3 + the newly improved Constitution modifier',
         perDayByClassLevel={'1': 1, '3': 2, '5': 3, '7': 4, '9': 5},
-        after="winded: -2 Strength for the remainder of the encounter",
+        after="winded: –2 Strength for the remainder of the encounter",
         voluntaryEnd=True, noMovement=True, noPositionShiftingSkills=True,
         source=source(defender_file, line=next(
             i for i, r in enumerate(lines(defender_file), 1)
@@ -1831,15 +1836,15 @@ def type_stat_block_numbers(entry, source):
     if any(score is not None for score in scores.values()):
         entry['abilityScores'] = scores
     if (saves := value('Fort / Ref / Will')):
-        parts = [int(part) for part in saves.split('/')]
+        parts = [signed_int(part) for part in saves.split('/')]
         if len(parts) == 3:
             entry['saves'] = dict(zip(('fort', 'ref', 'will'), parts))
     if (bab := value('Base Attack / Grapple')):
-        attack, grapple = (int(part) for part in bab.split('/'))
+        attack, grapple = (signed_int(part) for part in bab.split('/'))
         entry['baseAttackBonus'], entry['grappleBonus'] = attack, grapple
     if (initiative := value('Initiative')):
         try:
-            entry['initiative'] = int(initiative)
+            entry['initiative'] = signed_int(initiative)
         except ValueError:
             pass
     if (speed := value('Speed')):
@@ -1924,7 +1929,7 @@ def paladin_mount_service():
         return line, match
     feature_line, gate = extract(r'^Special Mount \(Sp\): Upon reaching (\d+)th level')
     call_line, call = extract(r'^Once per day, as a (full-round) action,.*? (\d+) hours per paladin level;.*?as a (free) action')
-    death_line, death = extract(r'^Should the paladin.s mount die.*?for (thirty) days.*?takes a (-\d+) penalty')
+    death_line, death = extract(r'^Should the paladin.s mount die.*?for (thirty) days.*?takes a ([\u2013-]\d+) penalty')
     recovery_line, _ = extract(r'^Special Mount Recovery \(Campaign Rule\): Dismissal or expiry clears')
     roles = lines('CREATURE ROLES.txt')
     ruling_line, = (i for i, row in enumerate(roles, 1) if row.startswith('Campaign ruling: Any creature flagged as a mount'))
@@ -1933,7 +1938,7 @@ def paladin_mount_service():
                     source=source('CREATURE ROLES.txt', line=ruling_line)),
                 minimumPaladinLevel=int(gate[1]), callsPerDay=1, callAction=call[1],
                 hoursPerPaladinLevel=int(call[2]), dismissAction=call[3],
-                deathLockoutDays={'thirty': 30}[death[1]], deathAttackDamagePenalty=int(death[2]),
+                deathLockoutDays={'thirty': 30}[death[1]], deathAttackDamagePenalty=signed_int(death[2]),
                 source=source(file, line=call_line), featureSource=source(file, line=feature_line),
                 deathSource=source(file, line=death_line), recoverySource=source(file, line=recovery_line))
 
@@ -2022,7 +2027,7 @@ ROMAN_LEVELS = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, '
 
 def summon_row_monster_ids(name, monster_ids):
     """The bestiary ids one summon-list row names: the template prefix,
-    footnote digits, asterisks, '(animal)'-style qualifiers and '[NG; …]'
+    footnote digits, asterisks, '(animal)'-style qualifiers and '[NG; ...]'
     tags dropped; 'Archon, hound' read as 'hound archon'; '(any)' and the
     bare elder-elemental row expanded to every element (or every mephit)."""
     base = re.sub(r'^(Celestial|Fiendish) ', '', name)
@@ -2159,7 +2164,7 @@ CROSS_CATALOG_REGISTRIES = ('creaturesById', 'improvedFamiliarOptionsById', 'sum
 
 def link_monster_copies(monsters, registries):
     """The older companion catalogs carry their own copies of 131 bestiary
-    creatures (OUTSIDERS.txt, ELEMENTALS.txt, IMPROVED FAMILIARS.txt, …).
+    creatures (OUTSIDERS.txt, ELEMENTALS.txt, IMPROVED FAMILIARS.txt, ...).
     Both copies stay; each pair is cross-linked — the monster record lists
     its copies under crossReferences, each copy names its monsterId. A pair
     matches by id, by the name's slug, by the improved-familiar creatureId,
@@ -2338,9 +2343,9 @@ def build(old):
                 part['blocks'] = [block for block in part['blocks']
                                   if block.get('text') not in UNVERIFIED_SYNERGY_TEXTS]
         skill['parts'] = [part for part in skill['parts'] if part['blocks']]
-    canon_skills = '\n'.join(lines('SKILLS.txt')).replace('’', "'").replace('–', '-')
+    canon_skills = '\n'.join(lines('SKILLS.txt')).replace('\'', "'").replace('–', '-')
     for row in groups['skills']['synergies']:
-        if row['text'].replace('’', "'").replace('–', '-') not in canon_skills:
+        if row['text'].replace('\'', "'").replace('–', '-') not in canon_skills:
             raise ValueError(f"Synergy source drift: {row['id']}")
     stamp_skill_flags(groups, source)
     swaps = list(spell_swap_rules(lines, groups['progression']['classes']))
@@ -2827,7 +2832,7 @@ def build(old):
                          terrainReduction='dm-adjudication', source=source(vehicle_file, heading='PULLED VEHICLES'))
     encumbrance = {}
     for line, text in enumerate(lines('RULES.txt'), 1):
-        if match := re.fullmatch(r'- (Medium|Heavy) load: Max Dex \+(\d+), Check Penalty [–-](\d+), Speed (\d+) ft\. \(from 30\) / (\d+) ft\. \(from 20\), Run ×(\d+)\.', text):
+        if match := re.fullmatch(r'- (Medium|Heavy) load: Max Dex \+(\d+), Check Penalty [–-](\d+), Speed (\d+) ft\. \(from 30\) / (\d+) ft\. \(from 20\), Run x(\d+)\.', text):
             band, dex, penalty, speed30, speed20, run = match.groups()
             encumbrance[band.lower()] = dict(maxDexBonus=int(dex), checkPenalty=-int(penalty),
                 speedByBaseFt={'30': int(speed30), '20': int(speed20)}, runMultiplier=int(run),
@@ -2852,7 +2857,7 @@ def build(old):
                 raise ValueError(f'Invalid shared creature option: {key}')
             shared_options[key] = dict(id=key, creatureId=creature, role=role,
                 minimumEffectiveDruidLevel=int(minimum) if role == 'animal-companion' else None,
-                effectiveLevelAdjustment=int(adjustment), source=source(file, line=line))
+                effectiveLevelAdjustment=signed_int(adjustment), source=source(file, line=line))
     for entry in improved_familiars.values():
         if 'creatureId' in entry:
             if entry['creatureId'] not in companions:
@@ -2959,7 +2964,7 @@ def build(old):
     # Tentacles"). A secondary key drops a leading possessive.
     plain_ids = {}
     for spell in groups['magic']['spells']:
-        possessive = re.match(r"^\S+[’']s (.+)$", spell['name'])
+        possessive = re.match(r"^\S+['']s (.+)$", spell['name'])
         if possessive:
             plain_ids.setdefault(slug(possessive.group(1)), spell['id'])
 

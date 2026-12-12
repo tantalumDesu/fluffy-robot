@@ -14,7 +14,7 @@ creature stats, not a class advancement package.
 A creature explicitly eligible as a beast of burden starts with the Handle
 Animal Work trick. This does not grant the Heavy Labor training purpose or
 assign it to a vehicle. A driven animal is one assigned to pull a vehicle
-under a driver’s direction.
+under a driver's direction.
 
 Table: Creature Role Flags
 Creature	Definition ID	Mount	Beast of burden	Familiar	Animal companion	Paladin mount

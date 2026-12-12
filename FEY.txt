@@ -12,7 +12,7 @@ A fey has the following features.
 
 Traits
 
-A fey possesses the following traits (unless otherwise noted in a creature’s entry).
+A fey possesses the following traits (unless otherwise noted in a creature's entry).
 
     Low-light vision.
     Proficient with all simple weapons and any weapons mentioned in its entry.
@@ -43,7 +43,7 @@ Alignment:	Usually chaotic good
 Advancement:	By character class
 Level Adjustment:	—
 
-A dryad’s delicate features are much like a female elf ’s, though her flesh is like bark or fine wood, and her hair is like a canopy of leaves that changes color with the seasons.
+A dryad's delicate features are much like a female elf 's, though her flesh is like bark or fine wood, and her hair is like a canopy of leaves that changes color with the seasons.
 
 Although they are generally solitary, up to seven dryads have been encountered in one place on rare occasions.
 
@@ -54,9 +54,9 @@ Shy, intelligent, and resolute, dryads are as elusive as they are alluring—the
 
 Spell-Like Abilities: At will—entangle (DC 13), speak with plants, tree shape; 3/day— charm person (DC 13), deep slumber (DC 15), tree stride; 1/day—suggestion (DC 15). Caster level 6th. The save DCs are Wisdom-based.
 
-Tree Dependent (Su): Each dryad is mystically bound to a single, enormous oak tree and must never stray more than 300 yards from it. Any who do become ill and die within 4d6 hours. A dryad’s oak does not radiate magic.
+Tree Dependent (Su): Each dryad is mystically bound to a single, enormous oak tree and must never stray more than 300 yards from it. Any who do become ill and die within 4d6 hours. A dryad's oak does not radiate magic.
 
-Wild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that the dryad has a +6 racial bonus on the check.
+Wild Empathy (Ex): This power works like the druid's wild empathy class feature, except that the dryad has a +6 racial bonus on the check.
 
 
 GRIG
@@ -104,7 +104,7 @@ Initiative:	+19 (+11 Dex, +8 Superior Initiative)
 Speed:	30 ft.
 Armor Class:	46 (+11 Dex, +15 insight, +10 natural), touch 36, flat-footed 20
 Base Attack/Grapple:	+23/+37
-Attack:	+6 keen longsword of binding +46 (1d8+27/17-20 plus 1d6 plus binding) melee
+Attack:	+6 keen longsword of binding +46 (1d8+27/17–20 plus 1d6 plus binding) melee
 Full Attack:	+6 keen longsword of binding +46/+41/+36/+31 (1d8+27/17–20 plus 1d6 plus binding) melee
 Space/Reach:	5 ft./5 ft.
 Special Attacks:	Spell-like abilities
@@ -121,10 +121,10 @@ Alignment:	Always neutral evil
 Advancement:	47+ HD (Medium)
 Level Adjustment:	—
 
-A hoary hunter’s natural weapons are treated as epic for the purpose of overcoming damage reduction.
+A hoary hunter's natural weapons are treated as epic for the purpose of overcoming damage reduction.
 COMBAT
 
-A critical hit (or the blow that would kill or render a foe unconscious) from the hoary hunter’s blade does not wound the hunter’s prey. Instead, the victim is bodily transported as per a soul bind spell heightened to 16th level (DC 30) into a diamond at the end of the sword’s hilt.
+A critical hit (or the blow that would kill or render a foe unconscious) from the hoary hunter's blade does not wound the hunter's prey. Instead, the victim is bodily transported as per a soul bind spell heightened to 16th level (DC 30) into a diamond at the end of the sword's hilt.
 
 Spell-Like At will—discern location, true strike, fog cloud, hold monster, plane shift; 3/day—dimensional anchor, dominate monster, greater dispel magic; 1/day—mage's disjunction, contingent recall and resurrection*. Caster level 23rd; save DC 18 + spell level. *Contingent recall and resurrection is a variation on an epic spell. When slain, the hoary hunter is actually transported, with its mount, back to the fey realm, where it is resurrected. The only way to truly slay the hoary hunter is to defeat it in its home realm after this epic spell has been exhausted for the day.
 Hoary Steed
@@ -152,7 +152,7 @@ Alignment:	Always neutral evil
 Advancement:	13–24 HD (Large); 25–36 HD (Huge)
 Level Adjustment:	—
 
-A hoary steed’s natural weapons are treated as magic for the purpose of overcoming damage reduction.
+A hoary steed's natural weapons are treated as magic for the purpose of overcoming damage reduction.
 Combat
 
 Air Walk (Su): A hoary steed can ride through the air as well as on the ground, as though affected by a permanent air walk spell.
@@ -173,8 +173,8 @@ Initiative:	+21 (+17 Dex, +4 Improved Initiative)
 Speed:	40 ft.
 Armor Class:	52 (+17 Dex, +20 insight, +5 natural armor), touch 47, flat-footed 15
 Base Attack/Grapple:	+25/+30
-Attack:	+10 keen brilliant energy bastard sword +53 (1d10+15/17-20) melee
-Full Attack:	2 +10 keen brilliant energy bastard swords +53/+48/+43/+38 (1d10+15/17-20) melee
+Attack:	+10 keen brilliant energy bastard sword +53 (1d10+15/17–20) melee
+Full Attack:	2 +10 keen brilliant energy bastard swords +53/+48/+43/+38 (1d10+15/17–20) melee
 Space/Reach:	5 ft./5 ft.
 Special Attacks:	Gaze, spell-like abilities, leShay weapons
 Special Qualities:	Superior two-weapon fighting, DR 15/epic and cold iron, elf traits, immune to poison and disease, low-light vision, SR 42, fast healing 10
@@ -190,12 +190,12 @@ Alignment:	Any
 Advancement:	None
 Level Adjustment:	—
 
-A leshay’s natural weapons are treated as epic for the purpose of overcoming damage reduction.
+A leshay's natural weapons are treated as epic for the purpose of overcoming damage reduction.
 COMBAT
 
 Spell-Like At will—disguise self, detect thoughts, displacement, freedom, greater dispel magic, heal, greater invisibility, knock, speak with plants, spell turning, greater teleport], water breathing. Caster level 28th; save DC 28 + spell level. The DCs are Charisma-based.
 
-LeShay Weapons (Su): Each leShay carries two personal melee weapons that he or she manifests from his or her own life essence. The weapon can change form as he or she shifts from class to class, typically appearing as a bastard sword (one in each hand). When not in combat, the weapons simply do not exist, but leShay can “draw” their weapons from nowhere as a free action. LeShay weapons are considered light weapons for a leShay, regardless of their size.
+LeShay Weapons (Su): Each leShay carries two personal melee weapons that he or she manifests from his or her own life essence. The weapon can change form as he or she shifts from class to class, typically appearing as a bastard sword (one in each hand). When not in combat, the weapons simply do not exist, but leShay can "draw" their weapons from nowhere as a free action. LeShay weapons are considered light weapons for a leShay, regardless of their size.
 
 Superior Two-Weapon Fighting (Ex): A leShay fights with a leShay weapon in each hand. Because these weapons are extensions of its own body, the leShay does not take an attack or Damage penalty for attacking with two weapons.
 
@@ -243,7 +243,7 @@ Amphibious (Ex): Although nixies are aquatic, they can survive indefinitely on l
 
 Water Breathing (Sp): Once per day a nixie can use water breathing as the spell (caster level 12th). Nixies usually bestow this effect on those they have charmed.
 
-Wild Empathy (Ex): This ability works like the druid’s wild empathy class feature, except that a nixie has a +6 racial bonus on the check.
+Wild Empathy (Ex): This ability works like the druid's wild empathy class feature, except that a nixie has a +6 racial bonus on the check.
 
 Skills: A nixie has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. *Nixies have a +5 racial bonus on Hide checks when in the water.
 
@@ -291,7 +291,7 @@ Stunning Glance (Su): As a standard action, a wrathful nymph can stun a creature
 
 Unearthly Grace (Su): A nymph adds her Charisma modifier as a bonus on all her saving throws, and as a deflection bonus to her Armor Class. (The statistics block already reflects these bonuses).
 
-Wild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that a nymph has a +6 racial bonus on the check.
+Wild Empathy (Ex): This power works like the druid's wild empathy class feature, except that a nymph has a +6 racial bonus on the check.
 
 Skills: A nymph has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. She can always choose to take 10 on a Swim check, even if distracted or endangered. She can use the run action while swimming, provided she swims in a straight line.
 
@@ -348,7 +348,7 @@ Pixie characters possess the following racial traits.
 
     –4 Strength, +8 Dexterity, +6 Intelligence, +4 Wisdom, +6 Charisma.
     Small size. +1 bonus to Armor Class, +1 bonus on attack rolls, +4 bonus on Hide checks, –4 penalty on grapple checks, lifting and carrying limits 3/4 those of Medium characters.
-    A pixie’s base land speed is 20 feet. It also has a fly speed of 60 feet (good).
+    A pixie's base land speed is 20 feet. It also has a fly speed of 60 feet (good).
     Low-light vision.
     Skills: Pixies have a +2 racial bonus on Listen, Search, and Spot checks.
     Racial Feats: A pixie receives Dodge as a bonus feat.
@@ -384,7 +384,7 @@ Alignment:	Usually chaotic neutral
 Advancement:	6–10 HD (Medium)
 Level Adjustment:	+2
 
-A satyr’s hair is red or chestnut brown, while its hooves and horns are jet black. A satyr is about as tall and heavy as a half-elf.
+A satyr's hair is red or chestnut brown, while its hooves and horns are jet black. A satyr is about as tall and heavy as a half-elf.
 
 Satyrs speak Sylvan, and most also speak Common.
 COMBAT
@@ -393,7 +393,7 @@ The keen senses of a satyr make it almost impossible to surprise one in the wild
 
 Pipes (Su): Satyrs can play a variety of magical tunes on their pan pipes. Usually, only one satyr in a group carries pipes. When it plays, all creatures within a 60-foot spread (except satyrs) must succeed on a DC 13 Will save or be affected by charm person, sleep, or fear (caster level 10th; the satyr chooses the tune and its effect).
 
-In the hands of other beings, these pipes have no special powers. A creature that successfully saves against any of the pipe’s effects cannot be affected by the same set of pipes for 24 hours. The save DC is Charisma-based.
+In the hands of other beings, these pipes have no special powers. A creature that successfully saves against any of the pipe's effects cannot be affected by the same set of pipes for 24 hours. The save DC is Charisma-based.
 
 Skills: Satyrs have a +4 racial bonus on Hide, Listen, Move Silently, Perform, and Spot checks.
 SATYRS AS CHARACTERS
@@ -403,11 +403,11 @@ Satyr characters possess the following racial traits.
     +2 Dexterity, +2 Constitution, +2 Intelligence, +2 Wisdom, +2 Charisma.
     Medium size.
     Type: Fey.
-    A satyr’s base land speed is 40 feet.
+    A satyr's base land speed is 40 feet.
     Low-light vision.
     Racial Hit Dice: A satyr begins with five levels of fey, which provide 5d8 Hit Dice, a base attack bonus of +2, and base saving throw bonuses of Fort +1, Ref +4, and Will +4.
-    Racial Skills: A satyr’s fey levels give it skill points equal to 8 x (6 + Int modifier). Its class skills are Bluff, Hide, Knowledge (nature), Listen, Move Silently, Perform, and Spot. Satyrs have a +4 racial bonus on Hide, Listen, Move Silently, Perform, and Spot checks.
-    Racial Feats: A satyr’s fey levels give it two feats. A satyr receives Alertness as a bonus feat.
+    Racial Skills: A satyr's fey levels give it skill points equal to 8 x (6 + Int modifier). Its class skills are Bluff, Hide, Knowledge (nature), Listen, Move Silently, Perform, and Spot. Satyrs have a +4 racial bonus on Hide, Listen, Move Silently, Perform, and Spot checks.
+    Racial Feats: A satyr's fey levels give it two feats. A satyr receives Alertness as a bonus feat.
     +4 natural armor bonus.
     Natural Weapons: Head butt (1d6).
     Special Attacks (see above): Pipes.
@@ -503,7 +503,7 @@ Amphibious (Ex): Although nixies are aquatic, they can survive indefinitely on l
 
 Water Breathing (Sp): Once per day a nixie can use water breathing as the spell (caster level 12th). Nixies usually bestow this effect on those they have charmed.
 
-Wild Empathy (Ex): This ability works like the druid’s wild empathy class feature, except that a nixie has a +6 racial bonus on the check.
+Wild Empathy (Ex): This ability works like the druid's wild empathy class feature, except that a nixie has a +6 racial bonus on the check.
 
 Skills: A nixie has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. *Nixies have a +5 racial bonus on Hide checks when in the water.
 
@@ -560,7 +560,7 @@ Pixie characters possess the following racial traits.
 
     –4 Strength, +8 Dexterity, +6 Intelligence, +4 Wisdom, +6 Charisma.
     Small size. +1 bonus to Armor Class, +1 bonus on attack rolls, +4 bonus on Hide checks, –4 penalty on grapple checks, lifting and carrying limits 3/4 those of Medium characters.
-    A pixie’s base land speed is 20 feet. It also has a fly speed of 60 feet (good).
+    A pixie's base land speed is 20 feet. It also has a fly speed of 60 feet (good).
     Low-light vision.
     Skills: Pixies have a +2 racial bonus on Listen, Search, and Spot checks.
     Racial Feats: A pixie receives Dodge as a bonus feat.

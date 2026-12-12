@@ -93,7 +93,7 @@ def scry(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
         raise ValueError('No such crystal ball instance')
     profile = _profile(core['inventory']['itemsById'][item['itemId']])
     if not ritual_completed:
-        raise ValueError('The scrying cast is the spell’s 1-hour ritual — confirm it '
+        raise ValueError('The scrying cast is the spell\'s 1-hour ritual — confirm it '
                          'when completed')
     modifier = save_modifier(knowledge_level, connection, other_plane)
     clock = encounter_clock(encounter)
@@ -161,7 +161,7 @@ def use_ball_power(core, inventory, encounter, actor_id, instance_id, *, attempt
     profile = _profile(core['inventory']['itemsById'][item['itemId']])
     power = profile['variantPowersById'].get(power_id)
     if not power:
-        raise ValueError(f'This ball’s powers are: {sorted(profile["variantPowersById"])}')
+        raise ValueError(f'This ball\'s powers are: {sorted(profile["variantPowersById"])}')
     clock = encounter_clock(encounter)
     now = clock['gameSeconds']
     state = deepcopy(inventory)['itemsByInstanceId'][instance_id].setdefault('state', {})

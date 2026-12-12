@@ -43,7 +43,7 @@ Verified live, stage by stage, for a composed loot longsword (alchemical silver,
 4. **Project** — the ledger-backed `derive_sheet` applied the enhancement: attack +1 (BAB 6 + Str
    3 + enhancement 1 = 10), keen moved the threat minimum 19→17, the attack line carried
    `damageBypassTags: ['magic', 'silver']`, and — a subtle correctness check —
-   `weaponDamageModifier` came out 0, not 1, because alchemical silver's typed −1 damage modifier
+   `weaponDamageModifier` came out 0, not 1, because alchemical silver's typed –1 damage modifier
    (stacking `sum`) cancels the +1 enhancement damage exactly as the material rules require.
 5. **Move it around** — `transfer_item` changed the owner without touching identity or composition;
    `drop_item` put it at a tracked world location; re-transfer returned it to a carrier. Equipment
@@ -83,7 +83,7 @@ Verdict per leg:
 - Where behavior is not automated, the boundary is declared in data (`status: 'reference'`,
   `resolution: 'reference-only'`, `manualPropertyIds`) rather than silently dropped — 18 arms/armor
   effects and 219 wondrous items are explicitly reference-only.
-- Subtle rules verified live: silver damage −1, keen threat-range doubling, magic+silver bypass
+- Subtle rules verified live: silver damage –1, keen threat-range doubling, magic+silver bypass
   tags, masterwork instanced (not catalogue-wide), armor/shield dedicated slots, weight and purse
   denominations threaded through the ledger path.
 - The previously documented "deliberately not implemented" list (CANON-AUDIT, crafting jobs through

@@ -30,18 +30,18 @@ Level Adjustment:	—	—
 
 A barghest is a lupine fiend that can take the shape of a wolf or a goblin. In its natural form, it resembles a goblin–wolf hybrid with terrible jaws and sharp claws. Barghests come into the world to feed on blood and souls and thus grow stronger.
 
-As whelps, barghests are nearly indistinguishable from wolves, except for their size and claws. As they grow larger and stronger, their skin darkens to bluish-red and eventually becomes blue altogether. A fullgrown barghest, such as the one described here, is about 6 feet long and weighs 180 pounds. A barghest’s eyes glow orange when the creature becomes excited.
+As whelps, barghests are nearly indistinguishable from wolves, except for their size and claws. As they grow larger and stronger, their skin darkens to bluish-red and eventually becomes blue altogether. A fullgrown barghest, such as the one described here, is about 6 feet long and weighs 180 pounds. A barghest's eyes glow orange when the creature becomes excited.
 
 Barghests speak Goblin, Worg, and Infernal.
 COMBAT
 
-Barghests can claw and bite, no matter what their form, and usually disdain weapons. Though they love killing, they have little stomach for direct combat and attack from ambush whenever possible. Barghests start a combat by using crushing despair and charm monster to keep opponents off balance. They try to stay away from the enemy’s main strength.
+Barghests can claw and bite, no matter what their form, and usually disdain weapons. Though they love killing, they have little stomach for direct combat and attack from ambush whenever possible. Barghests start a combat by using crushing despair and charm monster to keep opponents off balance. They try to stay away from the enemy's main strength.
 
-A barghest’s natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction. Its natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A barghest's natural weapons, as well as any weapons it wields, are treated as evil-aligned and lawful-aligned for the purpose of overcoming damage reduction. Its natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Spell-Like Abilities: At will—blink, levitate, misdirection (DC 14), rage (DC 15); 1/day—charm monster (DC 16), crushing despair (DC 16), dimension door. Caster level equals the barghest’s HD. The save DCs are Charisma-based.
+Spell-Like Abilities: At will—blink, levitate, misdirection (DC 14), rage (DC 15); 1/day—charm monster (DC 16), crushing despair (DC 16), dimension door. Caster level equals the barghest's HD. The save DCs are Charisma-based.
 
-Feed (Su): When a barghest slays a humanoid opponent, it can feed on the corpse, devouring both flesh and life force, as a full-round action. Feeding destroys the victim’s body and prevents any form of raising or resurrection that requires part of the corpse. There is a 50% chance that a wish, miracle, or true resurrection spell can restore a devoured victim to life. Check once for each destroyed creature. If the check fails, the creature cannot be brought back to life by mortal magic.
+Feed (Su): When a barghest slays a humanoid opponent, it can feed on the corpse, devouring both flesh and life force, as a full-round action. Feeding destroys the victim's body and prevents any form of raising or resurrection that requires part of the corpse. There is a 50% chance that a wish, miracle, or true resurrection spell can restore a devoured victim to life. Check once for each destroyed creature. If the check fails, the creature cannot be brought back to life by mortal magic.
 
 A barghest advances in Hit Dice by consuming corpses in this fashion. For every three suitable corpses a barghest devours, it gains 1 Hit Die, and its Strength, Constitution, and natural armor increase by +1. Its attack bonus and saves improve as normal for an outsider of its Hit Dice, and it gains skill points, feats, and ability score improvements normally.
 
@@ -58,10 +58,10 @@ A barghest that reaches 9 Hit Dice through feeding becomes a greater barghest. T
 
 A greater barghest can reach a maximum of 18 Hit Dice through feeding.
 
-Spell-Like Abilities: In addition to the spelllike abilities all barghests possess, a greater barghest gains the following abilities. At will—invisibility sphere; 1/day—mass bull’s strength, mass enlarge. Caster level equals the greater barghest’s HD.
+Spell-Like Abilities: In addition to the spelllike abilities all barghests possess, a greater barghest gains the following abilities. At will—invisibility sphere; 1/day—mass bull's strength, mass enlarge. Caster level equals the greater barghest's HD.
 Combat
 
-Occasionally, a greater barghest uses a magic two-handed weapon in combat instead of its claws, giving it multiple attacks (attack bonus +13/+8). It can also make one bite attack (attack bonus +8) each round. The save DC against a greater barghest’s spell-like abilities is 14 + spell level.
+Occasionally, a greater barghest uses a magic two-handed weapon in combat instead of its claws, giving it multiple attacks (attack bonus +13/+8). It can also make one bite attack (attack bonus +8) each round. The save DC against a greater barghest's spell-like abilities is 14 + spell level.
 
 BASILISK
 
@@ -93,36 +93,36 @@ Level Adjustment:	—	—
 
 A basilisk is a reptilian monster that petrifies living creatures with a mere gaze. Surviving a fight with a basilisk requires either careful preparation or considerable good fortune.
 
-Basilisks are found in nearly every climate, and often in underground areas as well. They tend to lair in shallow burrows, caves, or other sheltered areas. The entrance to a basilisk lair is sometimes distinguished by lifelike stone statues or carvings, which are actually creatures that ran afoul of the creature’s gaze. Basilisks are omnivorous and able to consume their petrified victims. They make effective guardians, if one has the magical or monetary resources to capture and contain them.
+Basilisks are found in nearly every climate, and often in underground areas as well. They tend to lair in shallow burrows, caves, or other sheltered areas. The entrance to a basilisk lair is sometimes distinguished by lifelike stone statues or carvings, which are actually creatures that ran afoul of the creature's gaze. Basilisks are omnivorous and able to consume their petrified victims. They make effective guardians, if one has the magical or monetary resources to capture and contain them.
 
-A basilisk usually has a dull brown body with a yellowish underbelly. Some specimens sport a short, curved horn atop the nose. An adult basilisk’s body grows to about 6 feet long, not including its tail, which can reach an additional length of 5 to 7 feet. The creature weighs about 300 pounds.
+A basilisk usually has a dull brown body with a yellowish underbelly. Some specimens sport a short, curved horn atop the nose. An adult basilisk's body grows to about 6 feet long, not including its tail, which can reach an additional length of 5 to 7 feet. The creature weighs about 300 pounds.
 COMBAT
 
 A basilisk relies on its gaze attack, biting only when opponents come within reach. Though it has eight legs, its slow metabolism renders it relatively sluggish, so it does not expend energy unnecessarily. Intruders who flee a basilisk rather than fight can expect, at best, a halfhearted pursuit. These creatures tend to spend most of their time lying in wait for prey, which includes small mammals, birds, reptiles, and similar creatures.
 
 Petrifying Gaze (Su): Turn to stone permanently, range 30 feet; Fortitude DC 13 negates. The save DC is Charisma-based.
 
-Skills: *The basilisk’s dull coloration and its ability to remain motionless for long periods of time grant it a +4 racial bonus on Hide checks in natural settings.
+Skills: *The basilisk's dull coloration and its ability to remain motionless for long periods of time grant it a +4 racial bonus on Hide checks in natural settings.
 ABYSSAL GREATER BASILISK
 
 Adventurers are likely to encounter these fiends of the underworld either in their native environment, barren wastelands of the Abyss, or summoned to the employ of some dark sorcerer. Servants of the demon lords make good use of the greater basilisk as guards and escorts.
 
-The save DC for the abyssal greater basilisk’s petrifying gaze (DC 21) is adjusted for its greater Hit Dice and higher Charisma score.
+The save DC for the abyssal greater basilisk's petrifying gaze (DC 21) is adjusted for its greater Hit Dice and higher Charisma score.
 
-An abyssal greater basilisk’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+An abyssal greater basilisk's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
 Smite Good (Su): Once per day an abyssal greater basilisk can make a normal melee attack to deal an extra 18 points of damage against a good foe.
 
 BEHIR
-Huge Magical Beast Hit Dice: 9d10+45 (94 hp) Initiative: +1 Speed: 40 ft. (8 squares), climb 15 ft. Armor Class: 20 (–2 size, +1 Dex, +11 natural), touch 9, flat-footed 19 Base Attack/Grapple: +9/+25 Attack: Bite +15 melee (2d4+12) Full Attack: Bite +15 melee (2d4+12) Space/Reach: 15 ft./10 ft. Special Attacks: Breath weapon, constrict 2d8+8, improved grab, rake 1d4+4, swallow whole Special Qualities: Can’t be tripped, darkvision 60 ft., immunity to electricity, low-light vision, scent Saves: Fort +11, Ref +7, Will +5 Abilities: Str 26, Dex 13, Con 21, Int 7, Wis 14, Cha 12 Skills: Climb +16, Hide +5, Listen +4, Spot +4, Survival +2 Feats: Alertness, Cleave, Power Attack, Track Environment: Warm hills Organization: Solitary or pair Challenge Rating: 8 Treasure: Standard Alignment: Often neutral Advancement: 10–13 HD (Huge); 14–27 HD (Gargantuan) Level Adjustment: —
+Huge Magical Beast Hit Dice: 9d10+45 (94 hp) Initiative: +1 Speed: 40 ft. (8 squares), climb 15 ft. Armor Class: 20 (–2 size, +1 Dex, +11 natural), touch 9, flat-footed 19 Base Attack/Grapple: +9/+25 Attack: Bite +15 melee (2d4+12) Full Attack: Bite +15 melee (2d4+12) Space/Reach: 15 ft./10 ft. Special Attacks: Breath weapon, constrict 2d8+8, improved grab, rake 1d4+4, swallow whole Special Qualities: Can't be tripped, darkvision 60 ft., immunity to electricity, low-light vision, scent Saves: Fort +11, Ref +7, Will +5 Abilities: Str 26, Dex 13, Con 21, Int 7, Wis 14, Cha 12 Skills: Climb +16, Hide +5, Listen +4, Spot +4, Survival +2 Feats: Alertness, Cleave, Power Attack, Track Environment: Warm hills Organization: Solitary or pair Challenge Rating: 8 Treasure: Standard Alignment: Often neutral Advancement: 10–13 HD (Huge); 14–27 HD (Gargantuan) Level Adjustment: —
 
     At first the creature appears as a huge armored snake, slithering across the ground at great speed. Then, without slowing, it unfolds a dozen legs from its serpentine body and runs forward to strike.
 
 The behir is a serpentine monster that can slither like a snake or use its dozen legs to move with considerable speed.
 
-A behir is about 40 feet long and weighs about 4,000 pounds. It can fold its limbs close to its long, narrow body and slither in snake fashion if it desires. The coloration of behirs ranges from ultramarine to deep blue with bands of gray-brown. The belly is pale blue. The two large horns curving back over the head look dangerous but are actually used for preening the creature’s scales, not for fighting.
+A behir is about 40 feet long and weighs about 4,000 pounds. It can fold its limbs close to its long, narrow body and slither in snake fashion if it desires. The coloration of behirs ranges from ultramarine to deep blue with bands of gray-brown. The belly is pale blue. The two large horns curving back over the head look dangerous but are actually used for preening the creature's scales, not for fighting.
 
-Behirs are never friendly with dragonkind and won’t coexist with any type of dragon. If a dragon enters a behir’s territory, the behir does everything it can to drive the dragon out. If the behir fails, it moves off to find a new home. A behir never knowingly enters the territory of a dragon.
+Behirs are never friendly with dragonkind and won't coexist with any type of dragon. If a dragon enters a behir's territory, the behir does everything it can to drive the dragon out. If the behir fails, it moves off to find a new home. A behir never knowingly enters the territory of a dragon.
 
 Behirs speak Common.
 COMBAT
@@ -141,28 +141,28 @@ Rake (Ex): Six claws, attack bonus +15 melee, damage 1d4+4.
 
 Swallow Whole (Ex): A behir can try to swallow a grabbed Medium or smaller opponent by making a successful grapple check. A behir that swallows an opponent can use its Cleave feat to bite and grab another opponent.
 
-A swallowed creature takes 2d8+8 points of bludgeoning damage and 8 points of acid damage per round from the behir’s gizzard. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 25 points of damage to the gizzard (AC 15). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out.
+A swallowed creature takes 2d8+8 points of bludgeoning damage and 8 points of acid damage per round from the behir's gizzard. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 25 points of damage to the gizzard (AC 15). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out.
 
-A behir’s gizzard can hold 2 Medium, 8 Small, 32 Tiny, or 128 Diminutive or smaller opponents.
+A behir's gizzard can hold 2 Medium, 8 Small, 32 Tiny, or 128 Diminutive or smaller opponents.
 
 Skills: Behirs have a +8 racial bonus on Climb checks and can always choose to take 10 on Climb checks, even if rushed or threatened.
 
 BEHOLDER
 
-Beholders are the stuff of nightmares. These creatures, also called the “spheres of many eyes” or “eye tyrants,” are deadly adversaries.
+Beholders are the stuff of nightmares. These creatures, also called the "spheres of many eyes" or "eye tyrants," are deadly adversaries.
 
 Beholders speak their own language and Common.
 COMBAT
 
 The primary weapon of both the gauth and the beholder is a series of deadly eye rays.
 
-Eye Rays (Su): Each of a beholder’s small eyes can produce a magical ray once per round as a free action. During a single round, a creature can aim only two eye rays (gauth) or three eye rays (beholder) at targets in any one 90-degree arc (up, forward, backward, left, right, or down). The remaining eyes must aim at targets in other arcs, or not at all. A beholder can tilt and pan its body each round to change which rays it can bring to bear in any given arc.
+Eye Rays (Su): Each of a beholder's small eyes can produce a magical ray once per round as a free action. During a single round, a creature can aim only two eye rays (gauth) or three eye rays (beholder) at targets in any one 90-degree arc (up, forward, backward, left, right, or down). The remaining eyes must aim at targets in other arcs, or not at all. A beholder can tilt and pan its body each round to change which rays it can bring to bear in any given arc.
 
 Each eye's effect resembles a spell (caster level 8th level for a gauth, or 14th for a beholder), but follows the rules for a ray (see Aiming a Spell, page 175 of the Player's Handbook).
 
-All-Around Vision (Ex): Beholders are exceptionally alert and circumspect. Their many eyes give them a +4 racial bonus on Spot and Search checks, and they can’t be flanked.
+All-Around Vision (Ex): Beholders are exceptionally alert and circumspect. Their many eyes give them a +4 racial bonus on Spot and Search checks, and they can't be flanked.
 
-Flight (Ex): A beholder’s body is naturally buoyant. This buoyancy allows it to fly at a speed of 20 feet. This buoyancy also grants it a permanent feather fall effect (as the spell) with personal range.
+Flight (Ex): A beholder's body is naturally buoyant. This buoyancy allows it to fly at a speed of 20 feet. This buoyancy also grants it a permanent feather fall effect (as the spell) with personal range.
 
 GAUTH
 Medium Aberration Hit Dice: 6d8+18 (45 hp) Initiative: +6 Speed: 5 ft. (1 square), fly 20 ft. (good) Armor Class: 19 (+2 Dex, +7 natural), touch 12, flat-footed 17 Base Attack/Grapple: +4/+3 Attack: Eye rays +6 ranged touch and bite –2 melee (1d6–1) Full Attack: Eye rays +6 ranged touch and bite –2 melee (1d6–1) Space/Reach: 5 ft./5 ft. Special Attacks: Eye rays, stunning gaze Special Qualities: All-around vision, darkvision 60 ft., flight Saves: Fort +5, Ref +4, Will +9 Abilities: Str 8, Dex 14, Con 16, Int 15, Wis 15, Cha 13 Skills: Hide +11, Knowledge (arcana) +11, Listen +4, Search +15, Spot +17, Survival +2 (+4 following tracks) Feats: Alertness B, Flyby Attack, Improved Initiative, Iron Will Environment: Cold hills Organization: Solitary, pair, or cluster (3–6) Challenge Rating: 6 Treasure: Standard Alignment: Usually lawful evil Advancement: 7–12 HD (Medium); 13–18 HD (Large) Level Adjustment: —
@@ -170,13 +170,13 @@ Medium Aberration Hit Dice: 6d8+18 (45 hp) Initiative: +6 Speed: 5 ft. (1 square
 The gauth, sometimes known as the lesser beholder, is a 4-foot wide orb dominated by a central eye. Six smaller eyes on stalks sprout from the top of its body. It is a rapacious and tyrannical creature that seeks to exact tribute from anything weaker than itself, and often attacks adventurers simply to acquire their wealth.
 COMBAT
 
-Eye Rays (Su): Each of a gauth’s six eye rays resembles a spell cast by an 8th-level caster. Each eye ray has a range of 100 feet and a save DC of 14. The save DCs are Charisma-based. The six eye rays include:
+Eye Rays (Su): Each of a gauth's six eye rays resembles a spell cast by an 8th-level caster. Each eye ray has a range of 100 feet and a save DC of 14. The save DCs are Charisma-based. The six eye rays include:
 
 Sleep: This works like the spell, except that it affects one creature with any number of Hit Dice (Will negates). Gauths like to use this ray against warriors and other physically powerful creatures.
 
 Inflict Moderate Wounds: This works like the spell, causing 2d8+8 points of damage (Will half).
 
-Dispel Magic: This works like the targeted dispel function of the spell. The gauth’s dispel check is 1d20+8.
+Dispel Magic: This works like the targeted dispel function of the spell. The gauth's dispel check is 1d20+8.
 
 Scorching Ray: This works like the spell, dealing 4d6 points of fire damage (no save). A gauth creates only one fiery ray per use of this ability.
 
@@ -184,7 +184,7 @@ Paralysis: The target must succeed on a Fortitude save or be paralyzed for 2d10 
 
 Exhaustion: This works like the spell ray of exhaustion (no save).
 
-Stunning Gaze (Su): Stun for 1 round, 30 feet, Will DC 14 negates. The save DC is Charisma-based. Any creature meeting the gaze of the gauth’s central eye is subject to its stunning gaze attack. Since the gauth can use its eye-rays as a free action, the creature can use a standard action to focus its stunning gaze on an opponent and attack with all eye rays that bear on its foes at the same time.
+Stunning Gaze (Su): Stun for 1 round, 30 feet, Will DC 14 negates. The save DC is Charisma-based. Any creature meeting the gaze of the gauth's central eye is subject to its stunning gaze attack. Since the gauth can use its eye-rays as a free action, the creature can use a standard action to focus its stunning gaze on an opponent and attack with all eye rays that bear on its foes at the same time.
 
 BEHOLDER
 Large Aberration Hit Dice: 11d8+44 (93 hp) Initiative: +6 Speed: 5 ft. (1 square), fly 20 ft. (good). Armor Class: 26 (–1 size, +2 Dex, +15 natural), touch 11, flat-footed 24 Base Attack/Grapple: +8/+12 Attack: Eye rays +9 ranged touch and bite +2 melee (2d4) Full Attack: Eye rays +9 ranged touch and bite +2 melee (2d4) Space/Reach: 10 ft./5 ft. Special Attacks: Eye Rays Special Qualities: All-around vision, antimagic cone, darkvision 60 ft., flight Saves: Fort +9, Ref +5, Will +11 Abilities: Str 10, Dex 14, Con 18, Int 17, Wis 15, Cha 15 Skills: Hide +12, Knowledge (arcana) +17, Listen +18, Search +21, Spot +22, Survival +2 (+4 following tracks) Feats: Alertness B, Flyby Attack, Great Fortitude, Improved Initiative, Iron Will Environment: Cold hills Organization: Solitary, pair, or cluster (3–6) Challenge Rating: 13 Treasure: Double standard Alignment: Usually lawful evil Advancement: 12–16 HD (Large); 17–33 HD (Huge) Level Adjustment: —
@@ -194,7 +194,7 @@ COMBAT
 
 Beholders often attack without provocation. Though not powerful physically, they often plow right into groups of opponents to use as many of their eyes as they can. When closing with an enemy, a beholder tries to cause as much disruption and confusion as possible.
 
-Eye Rays (Su): Each of a beholder’s ten eye rays resembles a spell cast by a 13th-level caster. Each eye ray has a range of 150 feet and a save DC of 17. The save DCs are Charisma-based. The ten eye rays include:
+Eye Rays (Su): Each of a beholder's ten eye rays resembles a spell cast by a 13th-level caster. Each eye ray has a range of 150 feet and a save DC of 17. The save DCs are Charisma-based. The ten eye rays include:
 
 Charm Monster: The target must succeed on a Will save or be affected as though by the spell. Beholders use this ray to confuse the opposition, usually employing it early in a fight. The beholder generally instructs a charmed target to either restrain a comrade or stand aside.
 
@@ -216,10 +216,10 @@ Slow: This works like the spell, except that it affects one creature. The target
 
 Telekinesis: A beholder can move objects or creatures that weigh up to 325 pounds, as though with a telekinesis spell. Creatures can resist the effect with a successful Will save.
 
-Antimagic Cone (Su): A beholder’s central eye continually produces a 150-foot cone of antimagic. This functions just like antimagic field (caster level 13th). All magical and supernatural powers and effects within the cone are suppressed—even the beholder’s own eye rays. Once each round, during its turn, the beholder decides whether the antimagic cone is active or not (the beholder deactivates the cone by shutting its central eye).
+Antimagic Cone (Su): A beholder's central eye continually produces a 150-foot cone of antimagic. This functions just like antimagic field (caster level 13th). All magical and supernatural powers and effects within the cone are suppressed—even the beholder's own eye rays. Once each round, during its turn, the beholder decides whether the antimagic cone is active or not (the beholder deactivates the cone by shutting its central eye).
 BEHOLDER SOCIETY
 
-Beholders are hateful, aggressive, and avaricious, attacking or dominating others whenever they can get away with it. They exhibit a xenophobic intolerance, hating all creatures not like themselves. The basic body type comprises a great variety of beholder subspecies. Some are covered with overlapping chitinous plates; some have smooth hides or snakelike eye tentacles; some have crustacean joints. But even a difference as small as hide color or size of the central eye can make two groups of beholders sworn enemies. Every beholder declares its own unique form to be the “true ideal of beholderhood,” the others being nothing but ugly replicas fit only to be eliminated.
+Beholders are hateful, aggressive, and avaricious, attacking or dominating others whenever they can get away with it. They exhibit a xenophobic intolerance, hating all creatures not like themselves. The basic body type comprises a great variety of beholder subspecies. Some are covered with overlapping chitinous plates; some have smooth hides or snakelike eye tentacles; some have crustacean joints. But even a difference as small as hide color or size of the central eye can make two groups of beholders sworn enemies. Every beholder declares its own unique form to be the "true ideal of beholderhood," the others being nothing but ugly replicas fit only to be eliminated.
 
 Beholders usually carve out underground lairs for themselves using their disintegrate rays. Beholder architecture emphasizes the vertical, and a lair usually has a number of parallel tubes, with chambers stacked on top of each other. Beholders prefer inaccessible locations that earthbound foes can reach only with difficulty.
 
@@ -230,7 +230,7 @@ Large Elemental (Air, Extraplanar) Hit Dice: 7d8+7 (38 hp) Initiative: +5 Speed:
 
 Belkers are creatures from the Plane of Air. They are composed primarily of smoke. Although undeniably evil, they are very reclusive and usually have no interest in the affairs of others.
 
-A belker’s winged shape makes it look distinctly demonic. Because of its semigaseous nature, however, it shifts and changes shape with every puff of wind. It is about 7 feet long and weighs about 8 pounds.
+A belker's winged shape makes it look distinctly demonic. Because of its semigaseous nature, however, it shifts and changes shape with every puff of wind. It is about 7 feet long and weighs about 8 pounds.
 
 Belkers speak Auran.
 COMBAT
@@ -282,7 +282,7 @@ Medium Humanoid (Goblinoid) Hit Dice: 3d8+3 (16 hp) Initiative: +1 Speed: 30 ft.
 
 The biggest and strongest of the goblinoids, bugbears are more aggressive than their smaller relatives. They live by hunting any creature weaker than themselves.
 
-The bugbear’s nose is the cause of its name, though the creature is not related to bears. Its hide and sharp claws also resemble those of bears. A bugbear’s hands are far more dexterous than a bear’s paws, however, and its claws are too small to make effective weapons.
+The bugbear's nose is the cause of its name, though the creature is not related to bears. Its hide and sharp claws also resemble those of bears. A bugbear's hands are far more dexterous than a bear's paws, however, and its claws are too small to make effective weapons.
 
 Bugbears speak Goblin and Common.
 COMBAT
@@ -307,15 +307,15 @@ Bugbear characters possess the following racial traits.
 
     Medium size.
 
-    A bugbear’s base land speed is 30 feet.
+    A bugbear's base land speed is 30 feet.
 
     Darkvision out to 60 feet.
 
     Racial Hit Dice: A bugbear begins with three levels of humanoid, which provide 3d8 Hit Dice, a base attack bonus of +2, and base saving throw bonuses of Fort +1, Ref +3, and Will +1.
 
-    Racial Skills: A bugbear’s humanoid levels give it skill points equal to 6 x (2 + Int modifier). Its class skills are Climb, Hide, Listen, Move Silently, Search, and Spot.
+    Racial Skills: A bugbear's humanoid levels give it skill points equal to 6 x (2 + Int modifier). Its class skills are Climb, Hide, Listen, Move Silently, Search, and Spot.
 
-    Racial Feats: A bugbear’s humanoid levels give it two feats.
+    Racial Feats: A bugbear's humanoid levels give it two feats.
 
     +3 natural armor bonus.
 
@@ -348,14 +348,14 @@ Large Aberration Hit Dice: 3d8+6 (19 hp) Initiative: +2 Speed: 30 ft. (6 squares
 
     The stink of rotten meat surrounds this multilegged creature with a segmented, 10-foot-long body. Eight writhing tentacles protrude from its head, growing directly from below its clacking mandibles and toothfilled maw.
 
-Carrion crawlers are aggressive subterranean scavengers, greatly feared for their paralyzing attacks. They scour their underground territory for dead and decaying flesh but won’t hesitate to attack and kill living creatures.
+Carrion crawlers are aggressive subterranean scavengers, greatly feared for their paralyzing attacks. They scour their underground territory for dead and decaying flesh but won't hesitate to attack and kill living creatures.
 
-Each of a carrion crawler’s tentacles is about 2 feet long and secretes a sticky, paralyzing substance. Like so many hybrid monsters, the carrion crawler may well be the result of arcane experimentation. A carrion crawler weighs about 500 pounds.
+Each of a carrion crawler's tentacles is about 2 feet long and secretes a sticky, paralyzing substance. Like so many hybrid monsters, the carrion crawler may well be the result of arcane experimentation. A carrion crawler weighs about 500 pounds.
 COMBAT
 
 Carrion crawlers use their senses of sight and smell to detect carcasses and potential prey. When attacking, a crawler lashes out with its tentacles and tries to paralyze its victim. The tentacles deal no other damage. The creature then kills the paralyzed victim with its bite and devours the flesh. Multiple crawlers do not fight in concert, but each paralyzes as many opponents as possible. The unintelligent creature continues to attack as long as it faces any moving opponents.
 
-Paralysis (Ex): Those hit by a carrion crawler’s tentacle attack must succeed on a DC 13 Fortitude save or be paralyzed for 2d4 rounds. The save DC is Constitution-based.
+Paralysis (Ex): Those hit by a carrion crawler's tentacle attack must succeed on a DC 13 Fortitude save or be paralyzed for 2d4 rounds. The save DC is Constitution-based.
 
 Skills: Carrion crawlers have a +8 racial bonus on Climb checks and can always choose to take 10 on Climb checks, even if rushed or threatened.
 
@@ -366,9 +366,9 @@ Celestial creatures dwell on the upper planes, the realms of good, although they
 Celestial creatures often come in metallic colors (usually silver, gold, or platinum). They can be mistaken for half-celestials, more powerful creatures that are created when a celestial mates with a noncelestial creature.
 CREATING A CELESTIAL CREATURE
 
-“Celestial” is an inherited template that can be added to any corporeal animal, aberration, animal, dragon, fey, giant, humanoid, magical beast, monstrous humanoid, plant, or vermin of good or neutral alignment (referred to hereafter as the base creature).
+"Celestial" is an inherited template that can be added to any corporeal animal, aberration, animal, dragon, fey, giant, humanoid, magical beast, monstrous humanoid, plant, or vermin of good or neutral alignment (referred to hereafter as the base creature).
 
-A celestial creature uses all the base creature’s statistics and abilities except as noted here. Do not recalculate the creature’s Hit Dice, base attack bonus, saves, or skill points if its type changes.
+A celestial creature uses all the base creature's statistics and abilities except as noted here. Do not recalculate the creature's Hit Dice, base attack bonus, saves, or skill points if its type changes.
 
 Size and Type: Animals or vermin with this template become magical beasts, but otherwise the creature type is unchanged. Size is unchanged. Celestial creatures encountered on the Material Plane have the extraplanar subtype.
 
@@ -421,28 +421,28 @@ COMBAT
 
 Although generally mild-tempered, centaurs are always armed. Their favorite melee weapon is the longsword. When scouting or hunting, they carry composite longbows. A centaur employing a lance deals double damage when it charges, just as a rider on a mount does.
 
-Centaurs usually don’t provoke a fight. Their normal response to aggression is swift retreat, perhaps after launching a few arrows to discourage pursuit. Against creatures powerful enough to pose danger to the tribe, they appear to use this same tactic, except that about half of the “retreating” centaurs will circle around to lie in ambush or attack the foe from the rear.
+Centaurs usually don't provoke a fight. Their normal response to aggression is swift retreat, perhaps after launching a few arrows to discourage pursuit. Against creatures powerful enough to pose danger to the tribe, they appear to use this same tactic, except that about half of the "retreating" centaurs will circle around to lie in ambush or attack the foe from the rear.
 
 CENTAUR SOCIETY
 
 Among their own kind, centaurs are sociable creatures, but they have been known to become rowdy, boorish, and aggressive when under the influence of alcohol.
 
-Solitary centaurs are usually out hunting or scouting. Companies and troops are usually hunting or scouting in force. Most of the members of a centaur tribe remain near their lair. Most of the centaurs in the tribal lair are female; while the males are out hunting and scouting, the females lead and administer the tribe. A third of a tribe’s population is young.
+Solitary centaurs are usually out hunting or scouting. Companies and troops are usually hunting or scouting in force. Most of the members of a centaur tribe remain near their lair. Most of the centaurs in the tribal lair are female; while the males are out hunting and scouting, the females lead and administer the tribe. A third of a tribe's population is young.
 
 The typical centaur lair is located deep within a forest. It consists of a large hidden glade and pastures, with a good supply of running water. Depending on the climate, the lair may contain huts or lean-tos to shelter individual families. Hearths for cooking and warmth are in an open area, away from the trees.
 
 Centaurs are skilled in horticulture and may cultivate useful plants near their lair. In dangerous, monster-infested areas they plant thick barriers of thorn bushes around their lair, dig pits, and set snares.
 
-Centaurs survive through a mixture of hunting, foraging, fishing, agriculture, and trade. Though they shun dealings with humans, centaurs do trade with elves, especially for food and wine. The elves are paid from the tribe’s treasury, which consists of the booty of slain monsters.
+Centaurs survive through a mixture of hunting, foraging, fishing, agriculture, and trade. Though they shun dealings with humans, centaurs do trade with elves, especially for food and wine. The elves are paid from the tribe's treasury, which consists of the booty of slain monsters.
 
-The size of a centaur tribe’s territory varies with its population and the nature of the area it inhabits. Centaurs do not object to sharing territory with elves. The attitude of a centaur toward a stranger in its territory depends on the visitor. Humans and dwarves are politely asked to leave, halflings or gnomes are tolerated, and elves are welcomed.
+The size of a centaur tribe's territory varies with its population and the nature of the area it inhabits. Centaurs do not object to sharing territory with elves. The attitude of a centaur toward a stranger in its territory depends on the visitor. Humans and dwarves are politely asked to leave, halflings or gnomes are tolerated, and elves are welcomed.
 
-Centaurs deal with monsters according to how much of a threat they are to the welfare and survival of the tribe: If a giant or dragon were to enter a tribe’s territory, the centaurs would relocate, but they would attempt to kill trolls, orcs, and the like.
+Centaurs deal with monsters according to how much of a threat they are to the welfare and survival of the tribe: If a giant or dragon were to enter a tribe's territory, the centaurs would relocate, but they would attempt to kill trolls, orcs, and the like.
 
 Most centaurs revere a deity named Skerrit, who is a god of nature and community.
 CENTAURS AS CHARACTERS
 
-A centaur druid is usually a tribe’s designated leader and speaker. Centaur characters possess the following racial traits.
+A centaur druid is usually a tribe's designated leader and speaker. Centaur characters possess the following racial traits.
 
     +8 Strength, +4 Dexterity, +4 Constitution, –2 Intelligence, +2 Wisdom.
 
@@ -450,15 +450,15 @@ A centaur druid is usually a tribe’s designated leader and speaker. Centaur ch
 
     Space/Reach: 10 feet/5 feet.
 
-    A centaur’s base land speed is 50 feet.
+    A centaur's base land speed is 50 feet.
 
     Darkvision out to 60 feet.
 
     Racial Hit Dice: A centaur begins with four levels of monstrous humanoid, which provide 4d8 Hit Dice, a base attack bonus of +4, and base saving throw bonuses of Fort +1, Ref +4, and Will +4.
 
-    Racial Skills: A centaur’s monstrous humanoid levels give it skill points equal to 7 x (2 + Int modifier). Its class skills are Listen, Move Silently, Spot, and Survival.
+    Racial Skills: A centaur's monstrous humanoid levels give it skill points equal to 7 x (2 + Int modifier). Its class skills are Listen, Move Silently, Spot, and Survival.
 
-    Racial Feats: A centaur’s monstrous humanoid levels give it two feats.
+    Racial Feats: A centaur's monstrous humanoid levels give it two feats.
 
     +3 natural armor bonus.
 
@@ -471,30 +471,30 @@ A centaur druid is usually a tribe’s designated leader and speaker. Centaur ch
 CHAOS BEAST
 Medium Outsider (Chaotic, Extraplanar) Hit Dice: 8d8+8 (44 hp) Initiative: +5 Speed: 20 ft. (4 squares) Armor Class: 16 (+1 Dex, +5 natural), touch 11, flat-footed 15 Base Attack/Grapple: +8/+10 Attack: Claw +10 melee (1d3+2 plus corporeal instability) Full Attack: 2 claws +10 melee (1d3+2 plus corporeal instability) Space/Reach: 5 ft./5 ft. Special Attacks: Corporeal instability Special Qualities: Darkvision 60 ft., immunity to critical hits and transformation, spell resistance 15 Saves: Fort +7, Ref +7, Will +6 Abilities: Str 14, Dex 13, Con 13, Int 10, Wis 10, Cha 10 Skills: Climb +13, Escape Artist +12, Hide +12, Jump +9, Listen +11, Search +11, Spot +11, Survival +0 (+2 following tracks), Tumble +14, Use Rope +1 (+3 with bindings) Feats: Dodge, Improved Initiative, Mobility Environment: Ever-Changing Chaos of Limbo Organization: Solitary Challenge Rating: 7 Treasure: None Alignment: Always chaotic neutral Advancement: 9–12 HD (Medium); 13–24 HD (Large) Level Adjustment: —
 
-    Foul and terrible, the creature before you has no set form. It constantly melts and reforms, apparently drawing each shape from every nightmare that has ever plagued humankind. It chaotically shifts through a dozen monstrous forms before shaping itself into a bulbous thing with ten eyes swimming in a viscous sac at the top of a body that’s surrounded by a ring of smacking mouths.
+    Foul and terrible, the creature before you has no set form. It constantly melts and reforms, apparently drawing each shape from every nightmare that has ever plagued humankind. It chaotically shifts through a dozen monstrous forms before shaping itself into a bulbous thing with ten eyes swimming in a viscous sac at the top of a body that's surrounded by a ring of smacking mouths.
 
 The horrific creatures known as chaos beasts have mutable, ever-changing forms. Their deadly touch can make opponents melt into formless goo.
 
-There’s no telling what a chaos beast will look like. One moment it might be a towering horror of hooks and fangs, all pulpy flesh and exposed veins, and the next a slithering mass of ropy, vermilion-tipped tentacles. Then it becomes a mighty creature, all muscle and fury. A chaos beast’s dimensions vary, but it always weighs about 200 pounds.
+There's no telling what a chaos beast will look like. One moment it might be a towering horror of hooks and fangs, all pulpy flesh and exposed veins, and the next a slithering mass of ropy, vermilion-tipped tentacles. Then it becomes a mighty creature, all muscle and fury. A chaos beast's dimensions vary, but it always weighs about 200 pounds.
 
 Chaos beasts do not speak.
 COMBAT
 
 For all its fearsome appearances, whether it has claws, fangs, pincers, tentacles, or spines, a chaos beast does little physical harm. Regardless of form, the creature seems unable to manage more than two attacks per round. Its continual transmutations prevent the coordination needed to do more.
 
-A chaos beast’s claw attacks, as well as any weapons it wields, are treated as chaotic-aligned for the purpose of overcoming damage reduction.
+A chaos beast's claw attacks, as well as any weapons it wields, are treated as chaotic-aligned for the purpose of overcoming damage reduction.
 
 Corporeal Instability (Su): A blow from a chaos beast against a living creature can cause a terrible transformation. The creature must succeed on a DC 15 Fortitude save or become a spongy, amorphous mass. Unless the victim manages to control the effect (see below), its shape melts, flows, writhes, and boils. The save DC is Constitution-based.
 
-An affected creature is unable to hold or use any item. Clothing, armor, rings, and helmets become useless. Large items worn or carried—armor, backpacks, even shirts—hamper more than help, reducing the victim’s Dexterity score by 4. Soft or misshapen feet and legs reduce speed to 10 feet or one-quarter normal, whichever is less. Searing pain courses along the nerves, so strong that the victim cannot act coherently. The victim cannot cast spells or use magic items, and it attacks blindly, unable to distinguish friend from foe (–4 penalty on attack rolls and a 50% miss chance, regardless of the attack roll).
+An affected creature is unable to hold or use any item. Clothing, armor, rings, and helmets become useless. Large items worn or carried—armor, backpacks, even shirts—hamper more than help, reducing the victim's Dexterity score by 4. Soft or misshapen feet and legs reduce speed to 10 feet or one-quarter normal, whichever is less. Searing pain courses along the nerves, so strong that the victim cannot act coherently. The victim cannot cast spells or use magic items, and it attacks blindly, unable to distinguish friend from foe (–4 penalty on attack rolls and a 50% miss chance, regardless of the attack roll).
 
-Each round the victim spends in an amorphous state causes 1 point of Wisdom drain from mental shock. If the victim’s Wisdom score falls to 0, it becomes a chaos beast.
+Each round the victim spends in an amorphous state causes 1 point of Wisdom drain from mental shock. If the victim's Wisdom score falls to 0, it becomes a chaos beast.
 
-A victim can regain its own shape by taking a standard action to attempt a DC 15 Charisma check (this check DC does not vary for a chaos beast with different Hit Dice or ability scores). A success reestablishes the creature’s normal form for 1 minute. On a failure, the victim can still repeat this check each round until successful.
+A victim can regain its own shape by taking a standard action to attempt a DC 15 Charisma check (this check DC does not vary for a chaos beast with different Hit Dice or ability scores). A success reestablishes the creature's normal form for 1 minute. On a failure, the victim can still repeat this check each round until successful.
 
 Corporeal instability is not a disease or a curse and so is hard to remove. A shapechange or stoneskin spell does not cure an afflicted creature but fixes its form for the duration of the spell. A restoration, heal, or greater restoration spell removes the affliction (a separate restoration is necessary to restore any drained points of Wisdom).
 
-Immunity to Transformation (Ex): No mortal magic can permanently affect or fix a chaos beast’s form. Effects such as polymorphing or petrification force the creature into a new shape, but at the start of its next turn it immediately returns to its mutable form as a free action.
+Immunity to Transformation (Ex): No mortal magic can permanently affect or fix a chaos beast's form. Effects such as polymorphing or petrification force the creature into a new shape, but at the start of its next turn it immediately returns to its mutable form as a free action.
 
 CHIMERA
 Large Magical Beast Hit Dice: 9d10+27 (76 hp) Initiative: +1 Speed: 30 ft. (6 squares), fly 50 ft. (poor) Armor Class: 19 (–1 size, +1 Dex, +9 natural), touch 10, flat-footed 18 Base Attack/Grapple: +9/+17 Attack: Bite +12 melee (2d6+4) Full Attack: Bite +12 melee (2d6+4) and bite +12 melee (1d8+4) and gore +12 melee (1d8+4) and 2 claws +10 melee (1d6+2) Space/Reach: 10 ft./5 ft. Special Attacks: Breath weapon Special Qualities: Darkvision 60 ft., low-light vision, scent Saves: Fort +9, Ref +7, Will +6 Abilities: Str 19, Dex 13, Con 17, Int 4, Wis 13, Cha 10 Skills: Hide +1*, Listen +9, Spot +9 Feats: Alertness, Hover, Iron Will, Multiattack Environment: Temperate hills Organization: Solitary, pride (3–5), or flight (6–13) Challenge Rating: 7 Treasure: Standard Alignment: Usually chaotic evil Advancement: 10–13 HD (Large); 14–27 HD (Huge) Level Adjustment: +2 (cohort)
@@ -503,16 +503,16 @@ Large Magical Beast Hit Dice: 9d10+27 (76 hp) Initiative: +1 Speed: 30 ft. (6 sq
 
 The chimera is a bizarre predator that hunts on the ground and on the wing. It can defeat even the hardiest opponent with a flurry of claws and fangs.
 
-A chimera is about 5 feet tall at the shoulder, nearly 10 feet long, and weighs about 4,000 pounds. A chimera’s dragon head might be black, blue, green, red, or white.
+A chimera is about 5 feet tall at the shoulder, nearly 10 feet long, and weighs about 4,000 pounds. A chimera's dragon head might be black, blue, green, red, or white.
 
 Chimeras can speak Draconic but seldom bother to do so, except when toadying to more powerful creatures.
 COMBAT
 
 The chimera prefers to surprise prey. It often swoops down from the sky or lies concealed until it charges. The dragon head can loose a breath weapon instead of biting. Several chimeras attack in concert.
 
-Breath Weapon (Su): A chimera’s breath weapon depends on the color of its dragon head, as summarized on the table below. Regardless of its type, a chimera’s breath weapon is usable once every 1d4 rounds, deals 3d8 points of damage, and allows a DC 17 Reflex save for half damage. The save DC is Constitution-based.
+Breath Weapon (Su): A chimera's breath weapon depends on the color of its dragon head, as summarized on the table below. Regardless of its type, a chimera's breath weapon is usable once every 1d4 rounds, deals 3d8 points of damage, and allows a DC 17 Reflex save for half damage. The save DC is Constitution-based.
 
-To determine a chimera’s head color and breath weapon randomly, roll 1d10 and consult the table below.
+To determine a chimera's head color and breath weapon randomly, roll 1d10 and consult the table below.
 1d10	Head Color	Breath Weapon
 1–2	Black	40-foot line of acid
 3–4	Blue	40-foot line of lightning
@@ -520,7 +520,7 @@ To determine a chimera’s head color and breath weapon randomly, roll 1d10 and 
 7–8	Red	20-foot cone of fire
 9–10	White	20-foot cone of cold
 
-Skills: A chimera’s three heads give it a +2 racial bonus on Spot and Listen checks.
+Skills: A chimera's three heads give it a +2 racial bonus on Spot and Listen checks.
 
 *In areas of scrubland or brush, a chimera gains a +4 racial bonus on Hide checks.
 
@@ -533,14 +533,14 @@ Small Aberration Hit Dice: 3d8+3 (16 hp) Initiative: +6 Speed: 20 ft. (4 squares
 
 These vicious little predators lurk underground, grabbing whatever prey happens by.
 
-A choker’s skull, spine, and rib cage are bony, but its limbs are really tentacles with multiple knobby joints of cartilage. Thus, it appears bowlegged, and its movements seem peculiar and fluid. Its hands and feet have spiny pads that help the choker grip almost any surface. The creature weighs about 35 pounds.
+A choker's skull, spine, and rib cage are bony, but its limbs are really tentacles with multiple knobby joints of cartilage. Thus, it appears bowlegged, and its movements seem peculiar and fluid. Its hands and feet have spiny pads that help the choker grip almost any surface. The creature weighs about 35 pounds.
 
 Chokers speak Undercommon.
 COMBAT
 
 A choker likes to perch near the ceiling, often at intersections, archways, wells, or staircases, and reach down to attack its prey. A choker attacks creatures of almost any size, but prefers lone prey of its size or larger. If one is very hungry, it may attack a group, but it waits to grab the last creature in line.
 
-Constrict (Ex): A choker deals 1d3+3 points of damage with a successful grapple check against a Large or smaller creature. Because it seizes its victim by the neck, a creature in the choker’s grasp cannot speak or cast spells with verbal components.
+Constrict (Ex): A choker deals 1d3+3 points of damage with a successful grapple check against a Large or smaller creature. Because it seizes its victim by the neck, a creature in the choker's grasp cannot speak or cast spells with verbal components.
 
 Improved Grab (Ex): To use this ability, a choker must hit a Large or smaller opponent with a tentacle attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can constrict. Chokers receive a +4 racial bonus on grapple checks, which is already included in the statistics block.
 
@@ -570,7 +570,7 @@ Constrict (Ex): On a successful grapple check, a chuul deals 3d6+5 points of dam
 
 Improved Grab (Ex): To use this ability, a chuul must hit with a claw attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can constrict or on its next turn transfer a grabbed opponent to its tentacles.
 
-Paralytic Tentacles (Ex): A chuul can transfer grabbed victims from a claw to its tentacles as a move action. The tentacles grapple with the same strength as the claw but deal no damage. However, they exude a paralytic secretion. Anyone held in the tentacles must succeed on a DC 19 Fortitude save each round on the chuul’s turn or be paralyzed for 6 rounds. The save DC is Constitution-based. While held in the tentacles, paralyzed or not, a victim automatically takes 1d8+2 points of damage each round from the creature’s mandibles.
+Paralytic Tentacles (Ex): A chuul can transfer grabbed victims from a claw to its tentacles as a move action. The tentacles grapple with the same strength as the claw but deal no damage. However, they exude a paralytic secretion. Anyone held in the tentacles must succeed on a DC 19 Fortitude save each round on the chuul's turn or be paralyzed for 6 rounds. The save DC is Constitution-based. While held in the tentacles, paralyzed or not, a victim automatically takes 1d8+2 points of damage each round from the creature's mandibles.
 
 Amphibious (Ex): Although chuuls are aquatic, they can survive indefinitely on land.
 
@@ -583,7 +583,7 @@ Large Aberration Hit Dice: 6d8+18 (45 hp) Initiative: +7 Speed: 10 ft. (2 square
 
 Cloakers are bizarre creatures that lurk in dark places far beneath the surface. They kill intruders without remorse or pause, except to plan cruel amusement.
 
-When resting or lying in wait, these creatures are almost impossible to distinguish from common black cloaks (the cloaker’s ivory claws look very much like bone clasps). Only when it unfurls does the horrific nature of the creature become apparent.
+When resting or lying in wait, these creatures are almost impossible to distinguish from common black cloaks (the cloaker's ivory claws look very much like bone clasps). Only when it unfurls does the horrific nature of the creature become apparent.
 
 Cloakers pursue their own mysterious goals. While they are certainly intelligent, their minds work in a way so alien that few humans have ever been able to make meaningful contact with one.
 
@@ -592,7 +592,7 @@ A cloaker has a wingspan of about 8 feet. It weighs about 100 pounds.
 Cloakers speak Undercommon.
 COMBAT
 
-Cloakers usually lie still, watching and listening for prey. If facing a single opponent, a cloaker uses its engulf attack. Against multiple foes, it lashes with its tail in concert with its moan and shadow shift abilities to reduce the opposition’s numbers, then engulfs a survivor. Multiple cloakers usually split up, leaving one or two behind to use special abilities while the rest make melee attacks.
+Cloakers usually lie still, watching and listening for prey. If facing a single opponent, a cloaker uses its engulf attack. Against multiple foes, it lashes with its tail in concert with its moan and shadow shift abilities to reduce the opposition's numbers, then engulfs a survivor. Multiple cloakers usually split up, leaving one or two behind to use special abilities while the rest make melee attacks.
 
 Moan (Ex): A cloaker can emit a dangerous subsonic moan as a standard action. By changing the frequency, the cloaker can cause one of four effects. Cloakers are immune to these sonic, mind-affecting attacks. Unless otherwise specified, a creature that successfully saves against one of these effects cannot be affected by the same moan effect from the same cloaker for 24 hours. All save DCs for moan effects are Charisma-based.
 
@@ -626,9 +626,9 @@ The cockatrice is an eerie, repulsive hybrid. It is infamous for its ability to 
 A male cockatrice has wattles and a comb, just like a rooster. Females, much rarer than males, differ only in that they have no wattles or comb. A cockatrice weighs about 25 pounds.
 COMBAT
 
-A cockatrice fiercely attacks anything that it deems a threat to itself or its lair. Flocks of cockatrices do their utmost to overwhelm and confuse their foes, and sometimes fly directly into their opponents’ faces.
+A cockatrice fiercely attacks anything that it deems a threat to itself or its lair. Flocks of cockatrices do their utmost to overwhelm and confuse their foes, and sometimes fly directly into their opponents' faces.
 
-Petrification (Su): Creatures hit by a cockatrice’s bite attack must succeed on a DC 12 Fortitude save or instantly turn to stone. The save DC is Constitution-based. Cockatrices have immunity to the petrification ability of other cockatrices, but other petrification attacks affect them normally.
+Petrification (Su): Creatures hit by a cockatrice's bite attack must succeed on a DC 12 Fortitude save or instantly turn to stone. The save DC is Constitution-based. Cockatrices have immunity to the petrification ability of other cockatrices, but other petrification attacks affect them normally.
 
 COUATL
 Large Outsider (Native) Hit Dice: 9d8+18 (58 hp) Initiative: +7 Speed: 20 ft. (4 squares), fly 60 ft. (good) Armor Class: 21 (–1 size, +3 Dex, +9 natural), touch 12, flat-footed 18 Base Attack/Grapple: +9/+17 Attack: Bite +12 melee (1d3+6 plus poison) Full Attack: Bite +12 melee (1d3+6 plus poison) Space/Reach: 10 ft./5 ft. Special Attacks: Constrict 2d8+6, improved grab, poison, psionics, spells Special Qualities: Darkvision 60 ft., ethereal jaunt, telepathy 90 ft. Saves: Fort +8, Ref +9, Will +10 Abilities: Str 18, Dex 16, Con 14, Int 17, Wis 19, Cha 17 Skills: Concentration +14, Diplomacy +17, Jump +0, Knowledge (any two) +15, Listen +16, Search +15, Sense Motive +16, Spellcraft +15 (+17 scrolls), Spot +16, Survival +4 (+6 following tracks), Tumble +15, Use Magic Device +15 (+17 scrolls) Feats: Dodge, Empower Spell, Eschew Materials B, Hover, Improved Initiative Environment: Warm forests Organization: Solitary, pair, or flight (3–6) Challenge Rating: 10 Treasure: Standard Alignment: Always lawful good Advancement: 10–13 HD (Large); 14–27 HD (Huge) Level Adjustment: +7
@@ -662,7 +662,7 @@ Typical Spells Known (6/7/7/7/4; save DC 13 + spell level):
 
 1st—endure elements, mage armor, protection from chaos, true strike, wind wall;
 
-2nd—cure moderate wounds, eagle’s splendor, scorching ray, silence;
+2nd—cure moderate wounds, eagle's splendor, scorching ray, silence;
 
 3rd—gaseous form, magic circle against evil, summon monster III;
 

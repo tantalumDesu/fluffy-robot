@@ -46,7 +46,7 @@ class ChimeTypingTest(unittest.TestCase):
         self.assertEqual(profile['concentrationDCBase'], 15)
         self.assertTrue(profile['concentrationDCPlusSpellLevel'])
         self.assertIn('no spell requiring a verbal component', profile['gateText'])
-        self.assertIn('DC 15 + the spell’s level', profile['gateText'])
+        self.assertIn('DC 15 + the spell\'s level', profile['gateText'])
 
     def test_the_chime_of_opening_has_no_strike_machine(self):
         self.assertEqual(ITEMS['magic:wondrous:chime-of-opening']['resolution'],

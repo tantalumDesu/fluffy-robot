@@ -82,7 +82,7 @@ def store_spell(core, inventory, actor_id, instance_id, *, attempt_id, spell_id,
     base = _base_spell_level(row)
     if metamagic_levels:
         if type(metamagic_levels) is not int or metamagic_levels <= base:
-            raise ValueError('A metamagic storage level must exceed the spell’s base '
+            raise ValueError('A metamagic storage level must exceed the spell\'s base '
                              'level (the modified level is the storage space)')
     levels = metamagic_levels or base
     stored = _stored(item)
@@ -107,7 +107,7 @@ def store_spell(core, inventory, actor_id, instance_id, *, attempt_id, spell_id,
                    storedLevels=sum(e['spellLevels'] for e in stored),
                    capacityLevels=capacity,
                    storingExpenditure='caller-side — the storing cast consumes the '
-                                      'caster’s slot or preparation (or the storing '
+                                      'caster\'s slot or preparation (or the storing '
                                       'scroll)')
     updated.setdefault('resolvedItemUses', {})[attempt_id] = receipt
     return updated, receipt
@@ -134,7 +134,7 @@ def cast_stored_spell(core, inventory, encounter, actor_id, instance_id, *, atte
             or attempt_id in inventory.get('resolvedItemUses', {})):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = _profile(definition)
@@ -163,18 +163,18 @@ def cast_stored_spell(core, inventory, encounter, actor_id, instance_id, *, atte
     category = casting.get('category')
     if category in _STANDARD_OR_SHORTER:
         if confirmed_action not in ('standard', 'full-round'):
-            raise ValueError('The activation is the stored spell’s casting time with a '
+            raise ValueError('The activation is the stored spell\'s casting time with a '
                              'minimum of 1 standard action')
         action = confirmed_action
     elif category in _LONGER:
         if not longer_cast_confirmed:
-            raise ValueError(f'The stored spell’s casting time ({casting.get("raw")}) is '
+            raise ValueError(f'The stored spell\'s casting time ({casting.get("raw")}) is '
                              'longer than the standard minimum — confirm the longer cast')
         action = None
     else:
         raise ValueError(f'The spell row carries no usable casting time: {row["id"]}')
     if not isinstance(caller_provokes, bool):
-        raise ValueError('Confirm whether the cast provokes (the corpus’s AoO table is '
+        raise ValueError('Confirm whether the cast provokes (the corpus\'s AoO table is '
                          'untranscribed)')
     needs_die = any(isinstance(e.get('amount'), dict) and e['amount'].get('dice')
                     or e.get('dice') for e in catalog[spell_id])

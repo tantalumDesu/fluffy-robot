@@ -448,7 +448,7 @@ def _bigby_hand(**tier):
         operation='bigby-hand', applicationMode='adjudicate',
         hand='a Large magic hand, 10 feet long and about that wide',
         hitPointsEqual='your undamaged hit points',
-        armorClass=20, armorClassComponents='-1 size, +11 natural',
+        armorClass=20, armorClassComponents='–1 size, +11 natural',
         nothingFoolsIt='sticks with the selected opponent in spite of darkness, '
                        'invisibility, polymorphing, or any other attempt at hiding '
                        'or disguise',
@@ -469,7 +469,7 @@ def _alignment_detect(alignment, vulnerable_alignment, extra=None):
     """The shared machinery of the detect-alignment quartet: the three-round
     study ladder, the overwhelming-aura stun, the five-row aura-power table,
     the lingering-aura table, and the barrier list. The TXT prints detect
-    good and detect law with detect evil\u2019s body verbatim plus an override
+    good and detect law with detect evil's body verbatim plus an override
     paragraph, and detect chaos likewise; the override text rides each row
     with the borrowed body noted. Canon: SPELLBOOK.txt."""
     row = dict(
@@ -825,7 +825,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                     'red-ache', 'the-shakes', 'slimy-doom'],
         diseaseNotes={'blinding-sickness': 'Each time a victim takes 2 or more points '
                       'of Strength damage from blinding sickness, he or she must make '
-                      'another Fortitude save (using the disease\u2019s save DC) or be '
+                      'another Fortitude save (using the disease\'s save DC) or be '
                       'permanently blinded.'})])
     spell('remove-curse', [dict(
         operation='remove-curse', applicationMode='adjudicate',
@@ -972,7 +972,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         outcomes=dict(failed=dict(conditionId='fatigued', durationRoundsPerCasterLevel=1)),
         refusesWhenActive=['fatigued'],
         targetNote='This spell has no effect on a creature that is already fatigued; unlike with '
-                   'normal fatigue, the effect ends as soon as the spell\u2019s duration expires.')],
+                   'normal fatigue, the effect ends as soon as the spell\'s duration expires.')],
         duration=False)
     spell('waves-of-fatigue', [dict(
         operation='condition-delivery', applicationMode='adjudicate',
@@ -1090,7 +1090,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
             escapeSave=dict(onOwnTurn='each-round', actionCost='full-round', doesNotProvoke=True),
             targetRange=hold_targets[key],
             targetNote='A winged creature who is paralyzed cannot flap its wings and falls; '
-                       'a swimmer can\u2019t swim and may drown.',
+                       'a swimmer can\'t swim and may drown.',
             outcomes=dict(failed=dict(conditionId='paralyzed', durationRoundsPerCasterLevel=1)))],
             duration=False)
     # Color spray's Hit-Dice bands carry ordered condition stages over cumulative
@@ -1144,11 +1144,11 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
     # an attacker of that alignment. Canon: SPELLBOOK.txt.
     retaliation = {
         'holy-aura': ('evil', 'fortitude', dict(conditionId='blinded', permanent=True),
-                      'as blindness/deafness, but against holy aura\u2019s save DC'),
+                      'as blindness/deafness, but against holy aura\'s save DC'),
         'unholy-aura': ('good', 'fortitude', dict(abilityDamage='str', dice='1d6'),
                         '1d6 temporary Strength damage (Fortitude negates)'),
         'shield-of-law': ('chaos', 'will', dict(appliesSpellId='slow'),
-                          'as the slow spell, but against shield of law\u2019s save DC'),
+                          'as the slow spell, but against shield of law\'s save DC'),
         'cloak-of-chaos': ('law', 'will', dict(conditionId='confused', durationRounds=1),
                            'as with the confusion spell, but against the save DC of cloak of chaos'),
     }
@@ -1198,7 +1198,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                               cutsOffDeityConnection=True, grantsNoUndeadModifiers=True,
                               requiresFixtureOfAnotherDeity=True)],
           countersAndDispels=['desecrate'],
-          targetNote='If the area holds a fixture of a deity other than the caster\u2019s patron, '
+          targetNote='If the area holds a fixture of a deity other than the caster\'s patron, '
                      'the spell instead curses the area (the secondary function grants none of the '
                      'undead modifiers).')
     spell('desecrate', [modifier('turning-check', -3, 'profane', doublesWithAlignedFixture=True),
@@ -1218,7 +1218,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                              cutsOffDeityConnection=True, grantsNoUndeadModifiers=True,
                              requiresFixtureOfAnotherDeity=True)],
           countersAndDispels=['consecrate'],
-          targetNote='If the area holds a fixture of a deity other than the caster\u2019s patron, '
+          targetNote='If the area holds a fixture of a deity other than the caster\'s patron, '
                      'the spell instead curses the area (the secondary function grants none of the '
                      'undead modifiers).')
     # Site hallowing: a magic-circle ward, turning modifiers that spell
@@ -1320,7 +1320,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
              rodOfCancellationOrMagesDisjunctionDestroys=True, antimagicFieldFailsToPenetrate=True,
              dispelMagicCannotDispelWallOrBeyond=True, srCasterLevelCheckPerColorPresent=True,
              canBeMadePermanent=True)],
-        targetNote='A wall cast to materialize in a creature\u2019s space is disrupted and the '
+        targetNote='A wall cast to materialize in a creature\'s space is disrupted and the '
                    'spell is wasted.')
     spell('prismatic-sphere', [dict(
         operation='condition-delivery', applicationMode='adjudicate', saveType=None,
@@ -1472,7 +1472,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         operation='condition-delivery', applicationMode='adjudicate',
         saveType='fortitude', saveMode='partial', requiresRangedTouchAttack=True,
         refusesWhenActive=['exhausted'], ifAlreadyConditionId={'fatigued': 'exhausted'},
-        targetNote='Unlike normal exhaustion or fatigue, the effect ends as soon as the spell\u2019s '
+        targetNote='Unlike normal exhaustion or fatigue, the effect ends as soon as the spell\'s '
                    'duration expires.',
         outcomes=dict(saved=dict(conditionId='fatigued', durationRoundsPerCasterLevel=10),
                       failed=dict(conditionId='exhausted', durationRoundsPerCasterLevel=10)))],
@@ -1549,7 +1549,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         saveType=None, saveMode=None, durationRoundsDice='1d4', durationRoundsFlatAdd=1,
         acPenalty=-4, reflexSavePenalty=-10, negatesHeldShieldAcBonus=True,
         provokesAttacksOfOpportunityEachRound=True,
-        targetNote='The subject can do nothing but caper and prance in place for the spell\u2019s '
+        targetNote='The subject can do nothing but caper and prance in place for the spell\'s '
                    'duration.')], duration=False)
     spell('status', [dict(
         operation='status-monitor', applicationMode='adjudicate',
@@ -1907,7 +1907,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                dict(countDice='1d4', size='huge', minutesAfterPreviousWave=10),
                dict(count=1, size='greater', minutesAfterPreviousWave=10)],
         planeChoice=dict(druid=['air', 'earth', 'fire', 'water'],
-                         cleric='the plane matching the cleric\u2019s domain'),
+                         cleric='the plane matching the cleric\'s domain'),
         maximumHitPointsPerHitDice=True,
         elementalsObeyExplicitly=True,
         neverAttackTheSummonerEvenIfSomeoneElseGainsControl=True,
@@ -1920,7 +1920,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
     # Canon: SPELLBOOK.txt.
     spell('summon-instrument', [dict(
         operation='summon-object', applicationMode='adjudicate',
-        object='one handheld musical instrument of the caster\u2019s choice',
+        object='one handheld musical instrument of the caster\'s choice',
         appearsInHandsOrAtFeet=True,
         typicalForItsType=True,
         onlyTheSummonerCanPlayIt=True,
@@ -1950,7 +1950,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                 concealmentBeyond5Ft='total concealment (50% miss chance)',
                 speedReducedBy='three-quarters',
                 rangedAttacksImpossible=True,
-                spellDisruptionDc='the storm\u2019s save DC + the level of the spell '
+                spellDisruptionDc='the storm\'s save DC + the level of the spell '
                                   'the caster is trying to cast'))])],
         duration=False)
     # The Conjuration (Calling) family: extraplanar beings arrive for real
@@ -2021,7 +2021,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         rideableOnlyByCreatorOrTheNamedRider=True,
         doesNotFight=True,
         animalsShunItAndRefuseToAttackIt=True,
-        armorClass=18, armorClassComponents='-1 size, +4 natural armor, +5 Dex',
+        armorClass=18, armorClassComponents='–1 size, +4 natural armor, +5 Dex',
         hitPoints=dict(base=7, perCasterLevel=1, disappearsAtZero=True),
         speedFtPerCasterLevel=20, maximumSpeedFt=240,
         carriesRidersWeightPlus=dict(perCasterLevelPounds=10),
@@ -2049,7 +2049,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         durations=dict(combatMissionOrBodyguardDays=7,
                        guardDutyOnlyMonths=7,
                        guardDutyRestriction='can only be ordered to guard a specific site or '
-                                            'location, and cannot move outside the spell\u2019s '
+                                            'location, and cannot move outside the spell\'s '
                                             'range measured from the point where each first appeared'),
         fireResistanceOnlyIfTerrainIsRainyMarshyOrDamp=True)], duration=False)
     spell('unseen-servant', [dict(
@@ -2082,7 +2082,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         obscuresAllSightIncludingDarkvisionBeyondFt=5,
         concealmentAt5Ft='20% miss chance',
         concealmentBeyond5Ft='total concealment (50% miss chance, and the attacker '
-                             'can\u2019t use sight to locate the target)',
+                             'can\'t use sight to locate the target)',
         windDispersal=dict(moderateWind='11+ mph', moderateDispersesInRounds=4,
                            strongWind='21+ mph', strongDispersesInRounds=1),
         doesNotFunctionUnderwater=True)])
@@ -2092,7 +2092,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         obscuresAllSightIncludingDarkvisionBeyondFt=5,
         concealmentAt5Ft='20% miss chance',
         concealmentBeyond5Ft='total concealment (50% miss chance, and the attacker '
-                             'can\u2019t use sight to locate the target)',
+                             'can\'t use sight to locate the target)',
         movement=dict(speedFt=5, regardlessOfNormalSpeed=True,
                       noFiveFootStep=True),
         meleeAttackAndDamagePenalty=-2,
@@ -2107,7 +2107,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         obscuresAllSightIncludingDarkvisionBeyondFt=5,
         concealmentAt5Ft='20% miss chance',
         concealmentBeyond5Ft='total concealment (50% miss chance, and the attacker '
-                             'can\u2019t use sight to locate the target)',
+                             'can\'t use sight to locate the target)',
         movement=dict(speedFt=5, regardlessOfNormalSpeed=True,
                       noFiveFootStep=True),
         meleeAttackAndDamagePenalty=-2,
@@ -2155,7 +2155,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         cylinderRadiusFt=40, cylinderHeightFt=20,
         blocksAllSightEvenDarkvision=True,
         icyGround=dict(walkAtHalfSpeedWithBalanceDc=10,
-                       failure='can\u2019t move that round',
+                       failure='can\'t move that round',
                        failureBy5OrMore='falls'),
         extinguishesTorchesAndSmallFires=True)])
     spell('web', [dict(
@@ -2210,13 +2210,13 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         placement=dict(asSmallAsWillContainTheLiquid=True,
                        orAnAreaThreeTimesAsLarge='possibly a downpour or filling '
                                                  'many small receptacles'),
-        conjurationNote='conjuration spells can\u2019t create substances or objects '
+        conjurationNote='conjuration spells can\'t create substances or objects '
                         'within a creature',
         waterWeights=dict(poundsPerGallon=8, gallonsPerCubicFoot=8,
                           poundsPerCubicFoot=60))])
     spell('create-food-and-water', [dict(
         operation='create-object', applicationMode='adjudicate',
-        object='simple, nourishing, rather bland food of the caster\u2019s choice; '
+        object='simple, nourishing, rather bland food of the caster\'s choice; '
                'water just like clean rain water',
         sustainsPerCasterLevel=dict(humans=3, orOneHorse=True, forHours=24),
         foodDecaysInedibleWithinHours=24,
@@ -2281,7 +2281,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
     spell('wall-of-thorns', [dict(
         operation='wall', applicationMode='adjudicate',
         material='tangled brush bearing needle-sharp thorns',
-        damagePerRoundOfMovement='25 minus the creature\u2019s AC (Dexterity and '
+        damagePerRoundOfMovement='25 minus the creature\'s AC (Dexterity and '
                                  'dodge bonuses do not count)',
         noDamageAtAc25OrHigherWithoutDexOrDodge=True,
         thinAs5Ft=dict(blocks10By10By5FtPerCasterLevel=2,
@@ -2289,7 +2289,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                        breakingThroughTakesThatMuchLessTime=True),
         forcingThrough=dict(action='full-round Strength check',
                             moves5FtPer5PointsByWhichTheCheckExceeds=20,
-                            maximumDistance='the creature\u2019s normal land speed'),
+                            maximumDistance='the creature\'s normal land speed'),
         creaturesWithinWhenCast=dict(damageAsIfTheyHadMovedIn=True,
                                      caughtInside=True,
                                      escape='push their way free or wait until '
@@ -2416,7 +2416,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         operation='delay-poison', applicationMode='adjudicate',
         temporarilyImmuneToPoison=True,
         poisonsInSystemOrExposedDuringTheDuration='do not affect the subject until '
-                                                  'the spell\u2019s duration has expired',
+                                                  'the spell\'s duration has expired',
         doesNotCureDamagePoisonHasAlreadyDone=True)])
     spell('neutralize-poison', [dict(
         operation='neutralize-poison', applicationMode='adjudicate',
@@ -2424,12 +2424,12 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         noAdditionalEffectsFromThePoison=True,
         temporaryEffectsEnded=True,
         doesNotReverseInstantaneousEffects='hit point damage, temporary ability damage, '
-                                           'or effects that don\u2019t go away on their own',
+                                           'or effects that don\'t go away on their own',
         immunityDuringTheDuration=dict(
             noSavesNeededAgainstPoisonAppliedDuringTheSpell=True,
-            unlikeDelayPoison='effects aren\u2019t postponed until after the duration'),
+            unlikeDelayPoison='effects aren\'t postponed until after the duration'),
         alternativeUse='neutralize the poison in a poisonous creature or object for '
-                       'the duration of the spell, at the caster\u2019s option')])
+                       'the duration of the spell, at the caster\'s option')])
     spell('remove-blindness-deafness', [dict(
         operation='healing', applicationMode='adjudicate',
         curesOneOf=['blinded', 'deafened'],
@@ -2446,7 +2446,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         instantaneousDurationDoesNotPreventReinfection=True)])
     spell('remove-paralysis', [dict(
         operation='healing', applicationMode='adjudicate',
-        freesFromTemporaryParalysisOrRelatedMagic=['a ghoul\u2019s touch', 'a slow spell'],
+        freesFromTemporaryParalysisOrRelatedMagic=['a ghoul\'s touch', 'a slow spell'],
         targetCountBands=[
             dict(creatures=1, outcome='the paralysis is negated'),
             dict(creatures=2, outcome='each receives another save with a +4 resistance '
@@ -2537,7 +2537,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         deadNoLongerThan='10 years per caster level',
         remains=dict(notNeeded=True,
                      bodiesDestroyedCanBeBroughtBack='provided that you unambiguously '
-                     'identify the deceased in some fashion (reciting the deceased\u2019s '
+                     'identify the deceased in some fashion (reciting the deceased\'s '
                      'time and place of birth or death is the most common method)'),
         restores=dict(fullHitPointsVigorAndHealth=True,
                       noLossOfLevelOrConstitutionPointsOrPreparedSpells=True),
@@ -2715,7 +2715,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         area='120-ft. line',
         setsFireToCombustibles=True,
         meltsLowMeltingPointMetals=True,
-        mayContinueBeyondABreakthroughBarrier='if the spell\u2019s range permits')])
+        mayContinueBeyondABreakthroughBarrier='if the spell\'s range permits')])
     spell('chain-lightning', [_energy_blast('electricity',
         dicePerCasterLevel='1d6', maximumDice='20d6',
         save=dict(type='reflex', mode='half'),
@@ -2756,7 +2756,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                                              fire='no saving throw'),
                             missesExplodeAtNearestCornerOfTheTargetSpace=True),
         inMultipleAreas='save separately against each sphere; fire resistance '
-                        'applies to each sphere\u2019s damage individually')])
+                        'applies to each sphere\'s damage individually')])
     spell('scorching-ray', [_energy_blast('fire',
         dice='4d6', attack='ranged touch',
         rays=dict(onePlusOnePerFourLevelsBeyond3rd=True, maximum=3,
@@ -2907,7 +2907,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                              lawfulOutsiders=dict(dicePerCasterLevel='1d6',
                                                   maximumDice='10d6'),
                              slowedFor='1d6 rounds',
-                             slowedPenalties='see the slow spell: -2 AC, attack '
+                             slowedPenalties='see the slow spell: –2 AC, attack '
                                              'rolls, damage rolls, and Reflex '
                                              'saves'),
         neutralCreatures=dict(halfDamage=True, notSlowed=True,
@@ -3066,9 +3066,9 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         grapplesOneOpponent=dict(oneGrappleAttackPerRound=True,
                                  attackBonusToMakeContact='caster level + Int, '
                                  'Wis, or Cha modifier (wizard, cleric, or '
-                                 'sorcerer) +10 (Strength 31) -1 for Large',
+                                 'sorcerer) +10 (Strength 31) –1 for Large',
                                  grappleBonus='the same figure with +4 for Large '
-                                              'instead of -1',
+                                              'instead of –1',
                                  holdsButDoesNotHarm=True),
         canAlsoBullRush=dict(asBigbysForcefulHand=True, strengthCheckBonus=16,
                              breakdown='+10 for Strength 35, +4 for being Large, '
@@ -3082,9 +3082,9 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         attack=dict(oncePerRound=True,
                     attackBonus='caster level + Int, Wis, or Cha modifier '
                                 '(wizard, cleric, or sorcerer) +11 (Strength 33) '
-                                '-1 for Large',
+                                '–1 for Large',
                     damage='1d8+11',
-                    onHit='Fortitude save against this spell\u2019s save DC or '
+                    onHit='Fortitude save against this spell\'s save DC or '
                           'be stunned for 1 round'),
         canAlsoBullRush=dict(asBigbysForcefulHand=True, strengthCheckBonus=15),
         canAlsoInterpose=True)])
@@ -3099,7 +3099,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         canAlsoBullRush=dict(asBigbysForcefulHand=True, strengthCheckBonus=18))])
     spell('spiritual-weapon', [dict(
         operation='spiritual-weapon', applicationMode='adjudicate',
-        weapon='a weapon of pure force shaped like your deity\u2019s favored '
+        weapon='a weapon of pure force shaped like your deity\'s favored '
                'weapon or something spiritually significant to you',
         damage=dict(dice='1d8', energy='force',
                     pointsPerThreeCasterLevels=1, maximumPoints=5,
@@ -3117,8 +3117,8 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                     yourFeatsOrCombatActionsDoNotAffectIt=True),
         redirection=dict(eachRoundAfterTheFirst='a move action',
                          switchingTargetsRound='one attack that round',
-                         rangedWeapons='use the spell\u2019s range, not the '
-                                       'weapon\u2019s range increment'),
+                         rangedWeapons='use the spell\'s range, not the '
+                                       'weapon\'s range increment'),
         returnsAndHovers=dict(ifBeyondRange=True, ifOutOfYourSight=True,
                               ifYouAreNotDirectingIt=True),
         cannotBeAttackedOrHarmedByPhysicalAttacks=True,
@@ -3137,7 +3137,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         damage=dict(dice='4d6', fixedBonus=3, energy='force',
                     threatRange='19-20', criticalMultiplier='x2'),
         redirection=dict(eachRoundAfterTheFirst='a standard action',
-                         otherwise='continues on the previous round\u2019s '
+                         otherwise='continues on the previous round\'s '
                                    'target'),
         returnsAndHovers=dict(ifBeyondRange=True, ifOutOfYourSight=True,
                               ifYouAreNotDirectingIt=True),
@@ -3241,7 +3241,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                             bars='bands of force half an inch wide with half-inch '
                                  'gaps',
                             creaturesCapableOfPassingSuchASmallSpaceCanEscape=True,
-                            weapons='you can\u2019t attack a creature inside with a '
+                            weapons='you can\'t attack a creature inside with a '
                                     'weapon unless it fits between the gaps',
                             cover='a creature in the barred cage has cover even '
                                   'against weapons that fit',
@@ -3262,7 +3262,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         unaffectedByMostSpellsIncludingDispelMagic=True,
         destroyedImmediatelyBy=['disintegrate', 'a rod of cancellation',
                                 'a sphere of annihilation',
-                                'a mage\u2019s disjunction spell'],
+                                'a mage\'s disjunction spell'],
         breathWeaponsAndSpellsCannotPassInEitherDirection=True,
         bypassedBy=['dimension door', 'teleport', 'and similar effects'],
         blocksEtherealCreaturesAsWellAsMaterialOnes=True,
@@ -3304,7 +3304,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
     spell('dancing-lights', [dict(
         operation='dancing-lights', applicationMode='adjudicate',
         versions=['up to four lantern- or torch-like lights',
-                  'up to four glowing spheres (like will-o\u2019-wisps)',
+                  'up to four glowing spheres (like will-o\'-wisps)',
                   'one faintly glowing, vaguely humanoid shape'],
         mustStayWithinFtRadiusAreaOfEachOther=10,
         moveAsYouDesireNoConcentrationRequired=True,
@@ -3351,7 +3351,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         brightLightRadiusFt=60, dimLightBeyondFt=60,
         brightLightPenaltiesApply=True,
         notTrueDaylight='creatures damaged or destroyed by bright light are not '
-                        'affected by this spell\u2019s light',
+                        'affected by this spell\'s light',
         lightproofCoveringBlocksTheEffect=True,
         magicalDarknessBroughtIn='temporarily negated (either direction), so the '
                                  'otherwise prevailing light conditions exist in '
@@ -3383,7 +3383,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                             maximumLevel='one-third your caster level (rounded '
                                          'down, maximum 6th)'),
         castingTime='the minimum total for both castings is 10 minutes; use the '
-                    'companion spell\u2019s casting time if longer',
+                    'companion spell\'s casting time if longer',
         trigger=dict(conditionsMustBeClearThoughTheyCanBeGeneral=True,
                      bringsTheCompanionIntoEffectInstantaneously=True,
                      complicatedOrConvolutedConditions='the whole combination '
@@ -3392,7 +3392,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         oneAtATime='casting a second dispels the first if still active',
         focus='a statuette of you carved from elephant ivory and decorated with '
               'gems (at least 1,500 gp); you must carry it',
-        material='the companion spell\u2019s, plus quicksilver and an eyelash of an '
+        material='the companion spell\'s, plus quicksilver and an eyelash of an '
                  'ogre mage, rakshasa, or similar spell-using creature')])
     spell('earthquake', [dict(
         operation='earthquake', applicationMode='adjudicate',
@@ -3469,7 +3469,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
             dict(hitDice='3-4', spells='one or two 1st-level spells'),
             dict(hitDice='5 or higher', spells='one or two 1st-level spells and '
                                               'one 2nd-level spell')],
-        variableCharacteristicsUse='your level, not the recipient\u2019s',
+        variableCharacteristicsUse='your level, not the recipient\'s',
         slotLock='you cannot prepare a new 4th-level spell to replace it until '
                  'the recipient uses the imbued spells, is slain, or you dismiss '
                  'the imbue',
@@ -4276,7 +4276,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                                '(small breaks, one-break welds, rejoined '
                                'ceramic/wood/leather) before the override '
                                'paragraph \u2014 the override is make '
-                               'whole\u2019s operative text',
+                               'whole\'s operative text',
         doesNotRestoreTheMagicalAbilitiesOfABrokenMagicItem=True,
         cannotMendBrokenMagicRodsStaffsOrWands=True,
         doesNotRepairItems=dict(warped=True, burned=True, disintegrated=True,
@@ -4387,7 +4387,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                         notTheContentsUnlessCombinedWithComprehendLanguages=True),
         canBeDispelled=True,
         hiddenWritingsDestroyedByAnEraseSpell=True,
-        material='powdered herring scales and will-o\u2019-wisp essence')])
+        material='powdered herring scales and will-o\'-wisp essence')])
     spell('shrink-item', [dict(
         operation='shrink-item', applicationMode='adjudicate',
         shrinks=dict(oneNonmagicalItemWithinTheSizeLimit=True,
@@ -4610,7 +4610,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         duration=False)
     spell('soften-earth-and-stone', [dict(
         operation='soften-earth-and-stone', applicationMode='adjudicate',
-        softens='all natural, undressed earth or stone in the spell\u2019s area',
+        softens='all natural, undressed earth or stone in the spell\'s area',
         wetEarthBecomesThickMud=True, dryEarthBecomesLooseSandOrDirt=True,
         stoneBecomesSoftClay=dict(easilyMoldedOrChopped=True),
         depthFt='1 to 4, depending on the toughness or resilience of the '
@@ -4716,8 +4716,8 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
     # water, purify food and drink), the elemental-control quartet (water,
     # weather, winds), the weapon rites (corrupt, disrupting, flame arrow,
     # magic stone), the death-and-undeath pair (disintegrate, temporal
-    # stasis, reincarnate), the wizard\u2019s spell-slot utilities (mordenkainen\u2019s
-    # lucubration, rary\u2019s mnemonic enhancer), the trap (snare), and the
+    # stasis, reincarnate), the wizard's spell-slot utilities (mordenkainen's
+    # lucubration, rary's mnemonic enhancer), the trap (snare), and the
     # force-trio workhorse (telekinesis). Canon: SPELLBOOK.txt.
     spell('bless-water', [dict(
         operation='bless-water', applicationMode='adjudicate',
@@ -4830,7 +4830,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         area='40 ft./level radius cylinder 40 ft. high')])
     spell('corrupt-weapon', [dict(
         operation='corrupt-weapon', applicationMode='adjudicate',
-        counterpartOf='bless weapon (the paladin\u2019s spell)',
+        counterpartOf='bless weapon (the paladin\'s spell)',
         makesAWeaponStrikeTrueAgainstGoodFoes=True,
         treatedAs=dict(aPlus1EnhancementBonus=dict(
             forThePurposeOf=dict(bypassingGoodCreaturesDamageReduction=True,
@@ -4862,7 +4862,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                                            'nonliving matter',
                              onlyPartOfAnyVeryLargeObjectOrStructure=True,
                              affectsEvenObjectsConstructedEntirelyOfForce=dict(
-                                 suchAs=['Bigby\u2019s forceful hand',
+                                 suchAs=['Bigby\'s forceful hand',
                                          'a wall of force']),
                              doesNotAffectMagicalEffects=dict(
                                  suchAs=['a globe of invulnerability',
@@ -4969,7 +4969,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                         restoresThePreviouslyCastSpellToYourMind=True)),
         inEitherEvent=dict(spellsFadeAfterHours=24, ifNotCast=True),
         material='a piece of string, and ink consisting of squid secretion '
-                 'with black dragon\u2019s blood',
+                 'with black dragon\'s blood',
         focus='an ivory plaque of at least 50 gp value',
         sourceNote='saving throw and spell resistance are unstated in the '
                    'source (review)')])
@@ -5189,7 +5189,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         extra=dict(overrideNote='the override paragraph replaces the '
                                 'evil-specific detects and vulnerability '
                                 'with the chaotic ones; the body text is '
-                                'otherwise detect evil\u2019s verbatim'))],
+                                'otherwise detect evil\'s verbatim'))],
         duration=None)
     spell('detect-evil', [_alignment_detect(
         'evil creatures, clerics of evil deities, evil spells, and evil '
@@ -5386,7 +5386,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         material='a bit of earth from a grave')])
     spell('locate-creature', [dict(
         operation='direction-sensing', applicationMode='adjudicate',
-        overrideNote='the printed block carries locate object\u2019s body '
+        overrideNote='the printed block carries locate object\'s body '
                      'verbatim; the override paragraph is the operative '
                      'text',
         locates='a known or familiar creature',
@@ -5457,7 +5457,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                     toWorkThroughIt=True)))),
         lighting=dict(magicallyDark=dict(youSeeNothing=True),
                       naturallyPitchBlack=dict(youCanSee=dict(
-                          radiusFt=10, around='the center of the spell\u2019s '
+                          radiusFt=10, around='the center of the spell\'s '
                                               'effect'))),
         planeLimit=dict(onlyOnThePlane=dict(youAreCurrentlyOccupying=True)),
         arcaneFocus='a small horn (for hearing) or a glass eye (for seeing)')])
@@ -5600,7 +5600,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                   druid='a natural pool of water'))])
     # The Divination divination-chain family: the yes/no pair, the deity
     # contact, the terrain commune, and the legend pair (vision printed
-    # with legend lore\u2019s body verbatim plus an override, like the
+    # with legend lore's body verbatim plus an override, like the
     # alignment quartet). Canon: SPELLBOOK.txt.
     spell('analyze-dweomer', [dict(
         operation='analyze-dweomer', applicationMode='adjudicate',
@@ -5661,7 +5661,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         permanency=True)])
     spell('arcane-sight-greater', [dict(
         operation='arcane-sight', applicationMode='adjudicate',
-        overrideNote='the printed block carries arcane sight\u2019s body '
+        overrideNote='the printed block carries arcane sight\'s body '
                      'verbatim; the override paragraph is the operative '
                      'text',
         automaticallyKnow=dict(whichSpellsOrMagicalEffects=dict(
@@ -5682,9 +5682,9 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         results=['Weal (if the action will probably bring good results)',
                  'Woe (for bad results)',
                  'Weal and woe (for both)',
-                 'Nothing (for actions that don\u2019t have especially good '
+                 'Nothing (for actions that don\'t have especially good '
                  'or bad results)'],
-        ifTheSpellFails=dict(youGet='the \u201cnothing\u201d result',
+        ifTheSpellFails=dict(youGet='the "nothing" result',
                              clericNote=dict(aCleric=dict(
                  whoGetsTheNothingResult=dict(
                      hasNoWayToTell=dict(whetherItWas=dict(
@@ -5904,7 +5904,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
     spell('prying-eyes', [dict(
         operation='prying-eyes', applicationMode='adjudicate',
         eyes=dict(count='1d4 + your caster level',
-                  form='semitangible, visible magical orbs called \u201ceyes\u201d',
+                  form='semitangible, visible magical orbs called "eyes"',
                   moveOutScoutAroundAndReturn=dict(asYouDirect=dict(
                       whenCastingTheSpell=True)),
                   each=dict(see=dict(ft=120, normalVisionOnly=True,
@@ -5945,7 +5945,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                   'orUntil': 'they return to you'})
     spell('prying-eyes-greater', [dict(
         operation='prying-eyes', applicationMode='adjudicate',
-        overrideNote='the printed block carries prying eyes\u2019s body '
+        overrideNote='the printed block carries prying eyes\'s body '
                      'verbatim; the override paragraph is the operative '
                      'text',
         eyes=dict(canSee=dict(allThings=dict(asTheyActuallyAre=True),
@@ -6510,7 +6510,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
             someFactsAbout=dict(itsLife=True)),
         then=dict(theTarget=dict(takes=dict(savePenalty=-4))),
         saveType='will', saveMode='negates',
-        savingThrowSeeTextNote='see text: a -4 penalty if you know the '
+        savingThrowSeeTextNote='see text: a –4 penalty if you know the '
                                "target's name and some facts about its life",
         spellResistance=True)], duration=False)
     spell('spell-turning', [dict(
@@ -7998,7 +7998,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
       'arcaneMaterial': 'a small, straight piece of iron',
       'targetRange': 'One animal',
       'targetNote': 'A winged creature who is paralyzed cannot flap its wings and '
-                    'falls; a swimmer can’t swim and may drown.',
+                    'falls; a swimmer can\'t swim and may drown.',
       'outcomes': {'failed': {'conditionId': 'paralyzed',
                               'durationRoundsPerCasterLevel': 1}},
       'savingThrowSeeTextNote': 'see text: each round on its turn the subject may '
@@ -9442,7 +9442,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
       'produceAnyOtherEffect': {'powerLevelInLineWithTheAbove': True,
                                 'suchAs': ['a single creature automatically hitting on '
                                            'its next attack',
-                                           'taking a -7 penalty on its next saving '
+                                           'taking a –7 penalty on its next saving '
                                            'throw']},
       'duplicatedSpell': {'savesAndSpellResistance': {'asNormal': True},
                           'butTheSaveDcIsFor': {'spellLevel': 7}},
@@ -10234,7 +10234,7 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
 
     spell('vision', [dict(
         operation='legend-lore', applicationMode='adjudicate',
-        overrideNote='the printed block carries legend lore\u2019s body '
+        overrideNote='the printed block carries legend lore\'s body '
                      'verbatim (plus the lesser-spells preamble); the '
                      'override paragraph is the operative text',
         works=dict(moreQuickly=dict(but=dict(produces=dict(

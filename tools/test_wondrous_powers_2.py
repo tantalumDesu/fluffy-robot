@@ -268,7 +268,7 @@ class MountFootwearTest(unittest.TestCase):
             self.assertEqual(item['allowedSlotIds'], ['hooves'], slug)
             profile = item['mountWearerProfile']
             self.assertEqual((profile['slot'], profile['shoeCount']), ('hooves', 4), slug)
-            self.assertIn('mount’s world statistics', profile['resolution'], slug)
+            self.assertIn('mount\'s world statistics', profile['resolution'], slug)
         self.assertEqual(ITEMS['magic:wondrous:horseshoes-of-speed']['mountWearerProfile']
                          ['speedEnhancementBonus'], 30)
         self.assertEqual(ITEMS['magic:wondrous:horseshoes-of-speed']['mountWearerProfile']

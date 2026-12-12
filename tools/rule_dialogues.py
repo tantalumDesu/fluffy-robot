@@ -25,7 +25,7 @@ def resolve_driven_work(encounter, vehicle, puller_id, *, check_total):
         raise ValueError(', '.join(dialogue['blockerIds']))
     if (encounter['phase'] not in ('start', 'acting') or
             encounter['order'][encounter['index']] != dialogue['actorId']):
-        raise ValueError('It is not the driver’s action phase')
+        raise ValueError('It is not the driver\'s action phase')
     if type(check_total) is not int:
         raise ValueError('Supply an integer Handle Animal check total')
     state = spend_action(encounter, dialogue['action'])

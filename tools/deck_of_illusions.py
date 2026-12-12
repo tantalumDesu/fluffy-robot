@@ -29,7 +29,7 @@ def draw_card(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
             attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the drawing actor’s turn')
+        raise ValueError('Not the drawing actor\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = definition.get('deckProfile')
@@ -49,7 +49,7 @@ def draw_card(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
     if cards.get(card_id) == 'blank':
         raise ValueError('The card is blank and cannot be used again')
     if cards.get(card_id) == 'in-play':
-        raise ValueError('That card’s illusion is already in play')
+        raise ValueError('That card\'s illusion is already in play')
     spent = spend_action(encounter, confirmed_action)
     updated = deepcopy(inventory)
     cards[card_id] = 'in-play'

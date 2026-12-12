@@ -31,9 +31,9 @@ Sack (empty)	Adventuring Gear	0.1	0.5
 Skillet	Adventuring Gear	2	4
 Sledge	Adventuring Gear	1	10
 Smelling Salts (flask)	Adventuring Gear	2	0.25
-Sponge, natural (3”)	Adventuring Gear	0.02	0.05
-Sponge, natural (5”)	Adventuring Gear	0.04	0.1
-Sponge, natural (8”)	Adventuring Gear	0.1	0.25
+Sponge, natural (3")	Adventuring Gear	0.02	0.05
+Sponge, natural (5")	Adventuring Gear	0.04	0.1
+Sponge, natural (8")	Adventuring Gear	0.1	0.25
 Tent	Adventuring Gear	10	20
 Torch	Adventuring Gear	0.01	1
 Waterskin	Adventuring Gear	1	4
@@ -85,17 +85,17 @@ Snake, non-poisonous (tiny)	Animals & Related Gear	0.03	0.5
 Warhorse, heavy	Animals & Related Gear	400	1700
 Warhorse, light	Animals & Related Gear	150	1000
 Warpony	Animals & Related Gear	100	600
-Artisan’s outfit	Clothing	1	4
-Cleric’s vestments	Clothing	5	6
+Artisan's outfit	Clothing	1	4
+Cleric's vestments	Clothing	5	6
 Cold weather outfit	Clothing	8	7
-Courtier’s outfit	Clothing	30	6
-Entertainer’s outfit	Clothing	3	4
-Explorer’s outfit	Clothing	10	8
-Monk’s outfit	Clothing	5	2
-Noble’s outfit	Clothing	75	10
-Peasant’s outfit	Clothing	1	2
+Courtier's outfit	Clothing	30	6
+Entertainer's outfit	Clothing	3	4
+Explorer's outfit	Clothing	10	8
+Monk's outfit	Clothing	5	2
+Noble's outfit	Clothing	75	10
+Peasant's outfit	Clothing	1	2
 Royal outfit	Clothing	200	15
-Scholar’s outfit	Clothing	5	6
+Scholar's outfit	Clothing	5	6
 Traveller's outfit	Clothing	1	5
 Buttons, common (12)	Clothing	0.05	0.05
 Buttons, fancy (12)	Clothing	0.3	0.1

@@ -8,7 +8,7 @@ from .game_time import spend_action
 def _turn(encounter, rider):
     if (encounter['phase'] not in ('start', 'acting') or
             encounter['order'][encounter['index']] != rider):
-        raise ValueError('It is not the rider’s action phase')
+        raise ValueError('It is not the rider\'s action phase')
 
 
 def _check(total):
@@ -20,7 +20,7 @@ def _check(total):
 def _pair(encounter, rider, projection):
     mount = encounter.get('mountedByRiderId', {}).get(rider)
     if mount is None or projection.get('instanceId') != mount:
-        raise ValueError('Projection must match the rider’s active mount')
+        raise ValueError('Projection must match the rider\'s active mount')
     return mount
 
 
@@ -88,7 +88,7 @@ def _controlled(encounter, rider, projection, in_combat):
         check = encounter.get('mountControlByRiderId', {}).get(rider, {})
         if (check.get('round') != encounter['round'] or check.get('mountId') != projection['instanceId']
                 or not check.get('passed')):
-            raise ValueError('Resolve the mount’s combat control check first')
+            raise ValueError('Resolve the mount\'s combat control check first')
 
 
 def move_mounted(encounter, rider, projection, *, distance_ft, mode='land', pace='move',
@@ -105,7 +105,7 @@ def move_mounted(encounter, rider, projection, *, distance_ft, mode='land', pace
     if projection.get('draftCanPull') is False:
         raise ValueError('The attached draft load exceeds pulling capacity')
     if not path_confirmed:
-        raise ValueError('Confirm the path and mount’s ability to take this action')
+        raise ValueError('Confirm the path and mount\'s ability to take this action')
     if encounter['actions'].get('blocked') or rider in encounter['pending']:
         raise ValueError('The rider cannot direct the mount')
     if type(distance_ft) not in (int, float) or not isfinite(distance_ft) or distance_ft <= 0:
