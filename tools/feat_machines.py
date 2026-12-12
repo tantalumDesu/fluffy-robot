@@ -166,7 +166,7 @@ FEAT_MACHINES.update({
         'except unarmed strikes and natural weapons)',
     'combat-expertise':
         'tools/attack_trades.py combat_expertise_trade (record combatExpertiseGrant: up to '
-        '-5, never beyond BAB, on melee attacks for the same dodge bonus to AC)',
+        '–5, never beyond BAB, on melee attacks for the same dodge bonus to AC)',
     'cleave':
         'tools/attack_trades.py cleave_plan (record cleaveGrant: one extra same-weapon, '
         'same-bonus melee attack per round after dropping a creature; the mighty-cleaving '

@@ -135,7 +135,7 @@ def link_artifacts(items, artifact_records, source):
             dict(shield=dict(base=profile['shield']['base'],
                              emblazonedWith=profile['shield']['emblazonedWith'],
                              shieldSheet='the caller applies the +5 large shield '
-                                         'to the wielder’s shield slot')),
+                                         'to the wielder\'s shield slot')),
             dict(spellcasting=dict(asIf=profile['spellcasting']['asIf'],
                               cumulative=profile['spellcasting']['cumulative'],
                               spellsPerDay='the caller grants the 20th-level '

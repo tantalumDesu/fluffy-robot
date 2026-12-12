@@ -241,7 +241,7 @@ def restoration_requirements(core, loss, now):
 
 
 def apply_drain_restoration(core, spell_id, levels, drained_levels, now, caster_level):
-    """Restore only eligible losses, using the restoring spell’s caster level."""
+    """Restore only eligible losses, using the restoring spell's caster level."""
     rule = core['effects']['negativeLevelOperationsBySpellId'][spell_id]
     if rule['operation'] != 'restore-negative-levels' or type(caster_level) is not int or caster_level < 1:
         raise ValueError('Invalid restoration spell or caster level')

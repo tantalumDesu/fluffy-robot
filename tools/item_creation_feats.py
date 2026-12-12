@@ -59,7 +59,7 @@ _PINNED = {
     'craft-wondrous-item': (
         'You can create any wondrous item whose prerequisites you meet.',
         'Enchanting a wondrous item takes one day for each 1,000 gp in its price.',
-        'you must spend 1/25 of the item’s price in XP and use up raw materials costing half of this '
+        'you must spend 1/25 of the item\'s price in XP and use up raw materials costing half of this '
         'price.',
         'You can also mend a broken wondrous item if it is one that you could make. Doing so costs '
         'half the XP, half the raw materials, and half the time it would take to craft that item in '
@@ -81,9 +81,9 @@ def link_item_creation_feats(feat_records, lines, source, accessory_tables, wond
     rules = {}
     for key in CREATION_FEATS:
         record = feat_records[key]
-        text = record['text'].replace('’', "'") if key == 'craft-wondrous-item' else record['text']
+        text = record['text'].replace('\'', "'") if key == 'craft-wondrous-item' else record['text']
         for phrase in _PINNED[key]:
-            probe = phrase.replace('’', "'")
+            probe = phrase.replace('\'', "'")
             if probe not in text and phrase not in record['text']:
                 raise ValueError(f'{key} source changed: missing {phrase!r}')
         machine = ('tools/crafting_jobs.py start_crafting_job / work_on_job / '
@@ -113,6 +113,6 @@ def link_item_creation_feats(feat_records, lines, source, accessory_tables, wond
         mendNote='The mend path (half XP, half raw materials, half time; ring, '
                  'wondrous, arms and armor) is quote-only: the engine carries no '
                  'broken-item state, so the mend adjudicates caller-side.',
-        extraCostNote='Costly material components or XP costs noted in an item’s '
+        extraCostNote='Costly material components or XP costs noted in an item\'s '
                       'own description ride that description and stay caller-side '
                       '(MAGIC ITEM CREATION.txt).')

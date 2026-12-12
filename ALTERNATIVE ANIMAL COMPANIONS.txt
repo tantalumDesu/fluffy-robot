@@ -2,11 +2,11 @@ ALTERNATIVE ANIMAL COMPANIONS
 
 A druid of sufficiently high level can select her animal companion from one of the following lists, applying the indicated adjustment to the druid's level (in parentheses) for purposes of determining the companion's characteristics and special abilities.
 
-4th Level or Higher (Level -3)
+4th Level or Higher (Level –3)
 
 Table: Shared Creature Options
 Option ID	Creature ID	Role	Minimum Effective Level	Level Adjustment
-crocodile-alternative	crocodile	animal-companion	4	-3
+crocodile-alternative	crocodile	animal-companion	4	–3
 
 Ape
 
@@ -43,7 +43,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -111,7 +111,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -151,7 +151,7 @@ Combat
 
 Dire weasels stalk their prey in the dark and then leap on it, biting and clawing.
 
-Attach (Ex): A dire weasel that hits with its bite attack latches onto the opponent’s body with its powerful jaws. An attached dire weasel loses its Dexterity bonus to AC and thus has an AC of 12. An attached dire weasel can be struck with a weapon or grappled itself. To remove an attached dire weasel through grappling, the opponent must achieve a pin against the creature.
+Attach (Ex): A dire weasel that hits with its bite attack latches onto the opponent's body with its powerful jaws. An attached dire weasel loses its Dexterity bonus to AC and thus has an AC of 12. An attached dire weasel can be struck with a weapon or grappled itself. To remove an attached dire weasel through grappling, the opponent must achieve a pin against the creature.
 
 Blood Drain (Ex): A dire weasel drains blood for 1d4 points of Constitution damage each round it remains attached.
 
@@ -192,7 +192,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -258,7 +258,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -334,7 +334,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -359,7 +359,7 @@ Endurance
 
 Description
 
-These herd animals can be aggressive when protecting young and during the mating season, but they generally prefer flight to fighting. A bison stands more than 6 feet tall at the shoulder and is 9 to 12 feet long. It weigh 1,800 to 2,400 pounds. The bison’s statistics can be used for almost any large herd animal.
+These herd animals can be aggressive when protecting young and during the mating season, but they generally prefer flight to fighting. A bison stands more than 6 feet tall at the shoulder and is 9 to 12 feet long. It weigh 1,800 to 2,400 pounds. The bison's statistics can be used for almost any large herd animal.
 Combat
 
 Stampede (Ex): A frightened herd of bison flees as a group in a random direction (but always away from the perceived source of danger). They literally run over anything of Large size or smaller that gets in their way, dealing 1d12 points of damage for each five bison in the herd (Reflex DC 18 half). The save DC is Strength-based.
@@ -399,7 +399,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -466,7 +466,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -531,13 +531,13 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
     Always Neutral
 Organization
-    Solitary, school (2−5), or pack (6−11)
+    Solitary, school (2–5), or pack (6–11)
 Treasure
     None
 Environment
@@ -602,7 +602,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -672,7 +672,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -741,7 +741,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -789,7 +789,7 @@ Base Attack / Grapple
 Attack
     Claw +4 melee (1d4+2)
 Full Attack
-    2 claws +4 melee (1d4+2) and bite -1 melee (1d6+1)
+    2 claws +4 melee (1d4+2) and bite –1 melee (1d6+1)
 STR
     14
 DEX
@@ -807,7 +807,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -838,7 +838,7 @@ Description
 
 Dire animals are larger, tougher, meaner versions of ordinary animals. Each kind tends to have a feral, prehistoric, or even demonic appearance.
 
-These vicious creatures tolerate no intrusions. They cannot burrow into solid rock, but can move through just about any material softer than that. A dire badger usually leaves behind a usable tunnel 5 feet in diameter when burrowing unless the material it’s moving through is very loose.
+These vicious creatures tolerate no intrusions. They cannot burrow into solid rock, but can move through just about any material softer than that. A dire badger usually leaves behind a usable tunnel 5 feet in diameter when burrowing unless the material it's moving through is very loose.
 
 A dire badger is from 5 to 7 feet in length and can weigh up to 500 pounds.
 
@@ -846,7 +846,7 @@ Combat
 
 Dire badgers attack with their sharp claws and teeth.
 
-Rage (Ex): A dire badger that takes damage in combat flies into a berserk rage on its next turn, clawing and biting madly until either it or its opponent is dead. It gains +4 Strength, +4 Constitution, and -2 AC. The creature cannot end its rage voluntarily.
+Rage (Ex): A dire badger that takes damage in combat flies into a berserk rage on its next turn, clawing and biting madly until either it or its opponent is dead. It gains +4 Strength, +4 Constitution, and –2 AC. The creature cannot end its rage voluntarily.
 
 Wolverine
 
@@ -865,7 +865,7 @@ Base Attack / Grapple
 Attack
     Claw +4 melee (1d4+2)
 Full Attack
-    2 claws +4 melee (1d4+2) and bite -1 melee (1d6+1)
+    2 claws +4 melee (1d4+2) and bite –1 melee (1d6+1)
 STR
     14
 DEX
@@ -883,7 +883,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -912,7 +912,7 @@ Description
 These creatures are similar to badgers but are bigger, stronger, and even more ferocious.
 Combat
 
-Rage (Ex): A wolverine that takes damage in combat flies into a berserk rage on its next turn, clawing and biting madly until either it or its opponent is dead. It gains +4 to Strength, +4 to Constitution, and -2 to Armor Class. The creature cannot end its rage voluntarily.
+Rage (Ex): A wolverine that takes damage in combat flies into a berserk rage on its next turn, clawing and biting madly until either it or its opponent is dead. It gains +4 to Strength, +4 to Constitution, and –2 to Armor Class. The creature cannot end its rage voluntarily.
 
 Skills: Wolverines have a +8 racial bonus on Climb checks and can always choose to take 10 on Climb checks, even if rushed or threatened.
 
@@ -951,7 +951,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     4
 Companion Level Adjustment
-    -3
+    –3
 Challenge Rating
     2
 Alignment
@@ -974,7 +974,7 @@ Stealthy
 
 Description
 
-This terrifying bat has a body as big as a horse’s and leathery wings that spread farther than a dragon’s. Shaggy fur covers most of the body, with patches of bony armor showing through here and there.
+This terrifying bat has a body as big as a horse's and leathery wings that spread farther than a dragon's. Shaggy fur covers most of the body, with patches of bony armor showing through here and there.
 Description
 
 Dire animals are larger, tougher, meaner versions of ordinary animals. Each kind tends to have a feral, prehistoric, or even demonic appearance.
@@ -992,7 +992,7 @@ Blindsense (Ex): A dire bat uses echolocation to pinpoint creatures within 40 fe
 Skills: Dire bats have a +4 racial bonus on Spot and Listen checks. These bonuses are lost if its blindsense is negated.
 
 
-7th Level or Higher (Level -6)
+7th Level or Higher (Level –6)
 
 Bear, Brown
 
@@ -1029,7 +1029,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     4
 Alignment
@@ -1055,7 +1055,7 @@ Track
 
 Description
 
-These massive carnivores weigh more than 1,800 pounds and stand nearly 9 feet tall when they rear up on their hind legs. They are bad-tempered and territorial. The brown bear’s statistics can be used for almost any big bear, including the grizzly.
+These massive carnivores weigh more than 1,800 pounds and stand nearly 9 feet tall when they rear up on their hind legs. They are bad-tempered and territorial. The brown bear's statistics can be used for almost any big bear, including the grizzly.
 Combat
 
 A brown bear attacks mainly by tearing at opponents with its claws.
@@ -1099,7 +1099,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     3
 Alignment
@@ -1177,7 +1177,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     4
 Alignment
@@ -1213,7 +1213,7 @@ Combat
 
 Dire wolverines attack opponents wantonly, fearing no other creatures.
 
-Rage (Ex): A dire wolverine that takes damage in combat flies into a berserk rage on its next turn, clawing and biting madly until either it or its opponent is dead. An enraged dire wolverine gains +4 Strength, +4 Constitution, and -2 AC. The creature cannot end its rage voluntarily.
+Rage (Ex): A dire wolverine that takes damage in combat flies into a berserk rage on its next turn, clawing and biting madly until either it or its opponent is dead. An enraged dire wolverine gains +4 Strength, +4 Constitution, and –2 AC. The creature cannot end its rage voluntarily.
 
 Skills: A dire wolverine has a +8 racial bonus on Climb checks and can always choose to take 10 on Climb checks, even if rushed or threatened.
 
@@ -1252,7 +1252,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     7
 Alignment
@@ -1334,7 +1334,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     4
 Alignment
@@ -1406,7 +1406,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     3
 Alignment
@@ -1481,7 +1481,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     3
 Alignment
@@ -1568,13 +1568,13 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     4
 Alignment
     Always Neutral
 Organization
-    Solitary or herd (2−12)
+    Solitary or herd (2–12)
 Treasure
     None
 Environment
@@ -1638,7 +1638,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     3
 Alignment
@@ -1674,9 +1674,9 @@ A dire ape stands about 9 feet tall and weighs from 800 to 1,200 pounds.
 
 Combat
 
-Dire apes attack anything that enters their territory, even other dire apes. If an opponent’s armor foils a dire ape’s attacks, the creature will attempt to grapple and pin, then rend the prone opponent.
+Dire apes attack anything that enters their territory, even other dire apes. If an opponent's armor foils a dire ape's attacks, the creature will attempt to grapple and pin, then rend the prone opponent.
 
-Rend (Ex): A dire ape that hits with both claw attacks latches onto the opponent’s body and tears the flesh. This attack automatically deals an extra 2d6+9 points of damage.
+Rend (Ex): A dire ape that hits with both claw attacks latches onto the opponent's body and tears the flesh. This attack automatically deals an extra 2d6+9 points of damage.
 
 Skills: Dire apes have a +8 racial bonus on Climb checks and can always choose to take 10 on Climb checks, even if rushed or threatened.
 
@@ -1715,7 +1715,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     3
 Alignment
@@ -1782,7 +1782,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     4
 Alignment
@@ -1858,7 +1858,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     7
 Companion Level Adjustment
-    -6
+    –6
 Challenge Rating
     4
 Alignment
@@ -1897,7 +1897,7 @@ Rake (Ex): Attack bonus +9 melee, damage 1d8+3.
 
 Skills: Tigers have a +4 racial bonus on Balance, Hide, and Move Silently checks. *In areas of tall grass or heavy undergrowth, the Hide bonus improves to +8.
 
-10th Level or Higher (Level -9)
+10th Level or Higher (Level –9)
 
 Bear, Polar
 
@@ -1934,7 +1934,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     10
 Companion Level Adjustment
-    -9
+    –9
 Challenge Rating
     4
 Alignment
@@ -1972,7 +1972,7 @@ Improved Grab (Ex): To use this ability, a polar bear must hit with a claw attac
 
 Skills: A polar bear has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
-A polar bear’s white coat bestows a +12 racial bonus on Hide checks in snowy areas.
+A polar bear's white coat bestows a +12 racial bonus on Hide checks in snowy areas.
 
 Shark, Huge
 
@@ -2009,13 +2009,13 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     10
 Companion Level Adjustment
-    -9
+    –9
 Challenge Rating
     4
 Alignment
     Always Neutral
 Organization
-    Solitary, school (2−5), or pack (6−11)
+    Solitary, school (2–5), or pack (6–11)
 Treasure
     None
 Environment
@@ -2081,7 +2081,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     10
 Companion Level Adjustment
-    -9
+    –9
 Challenge Rating
     5
 Alignment
@@ -2167,7 +2167,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     10
 Companion Level Adjustment
-    -9
+    –9
 Challenge Rating
     5
 Alignment
@@ -2238,7 +2238,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     10
 Companion Level Adjustment
-    -9
+    –9
 Challenge Rating
     6
 Alignment
@@ -2326,13 +2326,13 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     10
 Companion Level Adjustment
-    -9
+    –9
 Challenge Rating
     5
 Alignment
     Always Neutral
 Organization
-    Solitary or pod (6−11)
+    Solitary or pod (6–11)
 Treasure
     None
 Environment
@@ -2361,15 +2361,15 @@ Combat
 
 Some varieties of these seagoing mammals are among the largest animals known. Relatively small whales (such as the orca presented here) can be vicious predators, attacking virtually anything they detect.
 
-Blindsight (Ex): Whales can “see” by emitting high-frequency sounds, inaudible to most other creatures, that allow them to locate objects and creatures within 120 feet. A silence spell negates this and forces the whale to rely on its vision, which is approximately as good as a human’s.
+Blindsight (Ex): Whales can "see" by emitting high-frequency sounds, inaudible to most other creatures, that allow them to locate objects and creatures within 120 feet. A silence spell negates this and forces the whale to rely on its vision, which is approximately as good as a human's.
 
-Hold Breath (Ex): A whale can hold its breath for a number of rounds equal to 8 × its Constitution score before it risks drowning.
+Hold Breath (Ex): A whale can hold its breath for a number of rounds equal to 8 x its Constitution score before it risks drowning.
 
 Skills: A whale has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.
 
 A whale has a +4 racial bonus on Spot and Listen checks. These bonuses are lost if its blindsight is negated.
 
-13th Level or Higher (Level -12)
+13th Level or Higher (Level –12)
 
 Bear, Dire
 
@@ -2406,7 +2406,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     13
 Companion Level Adjustment
-    -12
+    –12
 Challenge Rating
     7
 Alignment
@@ -2484,7 +2484,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     13
 Companion Level Adjustment
-    -12
+    –12
 Challenge Rating
     8
 Alignment
@@ -2515,7 +2515,7 @@ Description
 These creatures are aggressive and territorial hunters, with arms reaching 10 feet or more in length. Their tentacles are studded with barbs and sharp-edged suckers.
 Combat
 
-An opponent can attack a giant octopus’s tentacles with a sunder attempt as if they were weapons. A giant octopus’s tentacles have 10 hit points each. If a giant octopus is currently grappling a target with the tentacle that is being attacked, it usually uses another limb to make its attack of opportunity against the opponent making the sunder attempt. Severing one of a giant octopus’s tentacles deals 5 points of damage to the creature. A giant octopus usually withdraws from combat if it loses four tentacles. The creature regrows severed limbs in 1d10+10 days.
+An opponent can attack a giant octopus's tentacles with a sunder attempt as if they were weapons. A giant octopus's tentacles have 10 hit points each. If a giant octopus is currently grappling a target with the tentacle that is being attacked, it usually uses another limb to make its attack of opportunity against the opponent making the sunder attempt. Severing one of a giant octopus's tentacles deals 5 points of damage to the creature. A giant octopus usually withdraws from combat if it loses four tentacles. The creature regrows severed limbs in 1d10+10 days.
 
 Constrict (Ex): A giant octopus deals 2d8+6 points of damage with a successful grapple check.
 
@@ -2566,7 +2566,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     13
 Companion Level Adjustment
-    -12
+    –12
 Challenge Rating
     7
 Alignment
@@ -2603,7 +2603,7 @@ Elephants tend to charge at threatening creatures.
 
 Trample (Ex): Reflex half DC 25. The save DC is Strength-based.
 
-16th Level or Higher (Level -15)
+16th Level or Higher (Level –15)
 
 Shark, Dire
 
@@ -2640,7 +2640,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     16
 Companion Level Adjustment
-    -15
+    –15
 Challenge Rating
     9
 Alignment
@@ -2680,9 +2680,9 @@ Dire sharks bite with their powerful jaws, swallowing smaller creatures in one g
 
 Improved Grab (Ex): To use this ability, a dire shark must hit with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can try to swallow the foe in the following round.
 
-Swallow Whole (Ex): A dire shark can try to swallow a grabbed opponent of up to one size smaller by making a successful grapple check. Once inside, the opponent takes 2d6+6 points of bludgeoning damage plus 1d8+4 points of acid damage per round from the shark’s digestive juices. A swallowed creature can cut its way out using a light slashing or piercing weapon by dealing 25 points of damage to the shark’s digestive tract (AC 13). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out.
+Swallow Whole (Ex): A dire shark can try to swallow a grabbed opponent of up to one size smaller by making a successful grapple check. Once inside, the opponent takes 2d6+6 points of bludgeoning damage plus 1d8+4 points of acid damage per round from the shark's digestive juices. A swallowed creature can cut its way out using a light slashing or piercing weapon by dealing 25 points of damage to the shark's digestive tract (AC 13). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out.
 
-A Huge dire shark’s gullet can hold 2 Large, 8 Medium or Small, 32 Tiny, 128 Diminutive, or 512 Fine or smaller opponents.
+A Huge dire shark's gullet can hold 2 Large, 8 Medium or Small, 32 Tiny, 128 Diminutive, or 512 Fine or smaller opponents.
 
 Keen Scent (Ex): A dire shark can notice creatures by scent in a 180-foot radius and can detect blood in the water at a range of up to 1 mile.
 
@@ -2697,7 +2697,7 @@ Huge Animal — CR 9
 Hit Dice
     16d8+124 (196 hp)
 Initiative
-    -1
+    –1
 Speed
     Land 30 ft
 Armor Class
@@ -2725,7 +2725,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     16
 Companion Level Adjustment
-    -15
+    –15
 Challenge Rating
     9
 Alignment
@@ -2811,7 +2811,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     16
 Companion Level Adjustment
-    -15
+    –15
 Challenge Rating
     8
 Alignment
@@ -2897,7 +2897,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     16
 Companion Level Adjustment
-    -15
+    –15
 Challenge Rating
     8
 Alignment
@@ -2950,9 +2950,9 @@ A tyrannosaurus pursues and eats just about anything it sees. Its tactics are si
 
 Improved Grab (Ex): To use this ability, a tyrannosaurus must hit an opponent of up to one size smaller with its bite attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If it wins the grapple check, it establishes a hold and can try to swallow the foe the following round.
 
-Swallow Whole (Ex): A tyrannosaurus can try to swallow a grabbed opponent of up to two sizes smaller by making a successful grapple check. The swallowed creature takes 2d8+8 points of bludgeoning damage and 8 points of acid damage per round from the tyrannosaurus’s gizzard. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 25 points of damage to the gizzard (AC 12). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out.
+Swallow Whole (Ex): A tyrannosaurus can try to swallow a grabbed opponent of up to two sizes smaller by making a successful grapple check. The swallowed creature takes 2d8+8 points of bludgeoning damage and 8 points of acid damage per round from the tyrannosaurus's gizzard. A swallowed creature can cut its way out by using a light slashing or piercing weapon to deal 25 points of damage to the gizzard (AC 12). Once the creature exits, muscular action closes the hole; another swallowed opponent must cut its own way out.
 
-A Huge tyrannosaurus’s gizzard can hold 2 Medium, 8 Small, 32 Tiny, or 128 Diminutive or smaller opponents.
+A Huge tyrannosaurus's gizzard can hold 2 Medium, 8 Small, 32 Tiny, or 128 Diminutive or smaller opponents.
 
 Skills: A tyrannosaurus has a +2 racial bonus on Listen and Spot checks.
 
@@ -2991,7 +2991,7 @@ Fort / Ref / Will
 Minimum Effective Druid Level
     16
 Companion Level Adjustment
-    -15
+    –15
 Challenge Rating
     9
 Alignment
@@ -3023,7 +3023,7 @@ Description
 These voracious creatures can have bodies more than 20 feet long and attack almost anything they meet.
 Combat
 
-An opponent can attack a giant squid’s tentacles with a sunder attempt as if they were weapons. A giant squid’s tentacles have 10 hit points each. If a giant squid is currently grappling a target with the tentacle that is being attacked, it usually uses another limb to make its attack of opportunity against the opponent making the sunder attempt. Severing one of a giant squid’s tentacles deals 5 points of damage to the creature. A giant squid usually withdraws from combat if it loses five tentacles. The creature regrows severed limbs in 1d10+10 days.
+An opponent can attack a giant squid's tentacles with a sunder attempt as if they were weapons. A giant squid's tentacles have 10 hit points each. If a giant squid is currently grappling a target with the tentacle that is being attacked, it usually uses another limb to make its attack of opportunity against the opponent making the sunder attempt. Severing one of a giant squid's tentacles deals 5 points of damage to the creature. A giant squid usually withdraws from combat if it loses five tentacles. The creature regrows severed limbs in 1d10+10 days.
 
 Constrict (Ex): A giant squid deals 1d6+8 points of damage with a successful grapple check.
 

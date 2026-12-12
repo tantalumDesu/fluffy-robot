@@ -2,7 +2,7 @@
 
 The theater-of-the-mind scene is composed, not adjudicated: the receipt
 names what the canon's own tables say about the scene the caller describes —
-illumination × darkvision per viewer, the Listen DC to hear each sound,
+illumination x darkvision per viewer, the Listen DC to hear each sound,
 shared languages per pair, and the attitude matrix plus reputation
 modifiers per pair. Every section reads the baked canon records (their
 `source` fields ride along); nothing rolls dice, nothing decides — the DM

@@ -22,21 +22,21 @@ Enlarge person (potion)	250 gp
 Reduce person (potion)	250 gp
 Aid (potion)	300 gp
 Barkskin +2 (potion)	300 gp
-Bear’s endurance (potion)	300 gp
+Bear's endurance (potion)	300 gp
 Blur (potion)	300 gp
-Bull’s strength (potion)	300 gp
-Cat’s grace (potion)	300 gp
+Bull's strength (potion)	300 gp
+Cat's grace (potion)	300 gp
 Cure moderate wounds (potion)	300 gp
 Darkness (oil)	300 gp
 Darkvision (potion)	300 gp
 Delay poison (potion)	300 gp
-Eagle’s splendor (potion)	300 gp
-Fox’s cunning (potion)	300 gp
+Eagle's splendor (potion)	300 gp
+Fox's cunning (potion)	300 gp
 Invisibility (potion or oil)	300 gp
 Lesser restoration (potion)	300 gp
 Levitate (potion or oil)	300 gp
 Misdirection (potion)	300 gp
-Owl’s wisdom (potion)	300 gp
+Owl's wisdom (potion)	300 gp
 Protection from arrows 10/magic (potion)	300 gp
 Remove paralysis (potion)	300 gp
 Resist energy (type) 10 (potion)	300 gp

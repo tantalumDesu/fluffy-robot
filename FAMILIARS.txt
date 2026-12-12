@@ -79,7 +79,7 @@ Speed
 Armor Class
     16, touch 16, flat-footed 14
 Base Attack / Grapple
-    +0/-17
+    +0/–17
 Attack
     —
 Full Attack
@@ -103,7 +103,7 @@ Challenge Rating
 Alignment
     Always Neutral
 Organization
-    Colony (10−40) or crowd (10−50)
+    Colony (10–40) or crowd (10–50)
 Treasure
     None
 Environment
@@ -139,11 +139,11 @@ Speed
 Armor Class
     14, touch 14, flat-footed 12
 Base Attack / Grapple
-    +0/-12
+    +0/–12
 Attack
-    Claw +4 melee (1d2-4)
+    Claw +4 melee (1d2–4)
 Full Attack
-    2 claws +4 melee (1d2-4) and bite -1 melee (1d3-4)
+    2 claws +4 melee (1d2–4) and bite –1 melee (1d3–4)
 STR
     3
 DEX
@@ -202,11 +202,11 @@ Speed
 Armor Class
     14, touch 14, flat-footed 12
 Base Attack / Grapple
-    +0/-12
+    +0/–12
 Attack
-    Bite +4 melee (1d4-4)
+    Bite +4 melee (1d4–4)
 Full Attack
-    Bite +4 melee (1d4-4)
+    Bite +4 melee (1d4–4)
 STR
     3
 DEX
@@ -263,11 +263,11 @@ Speed
 Armor Class
     14, touch 14, flat-footed 12
 Base Attack / Grapple
-    +0/-12
+    +0/–12
 Attack
-    Bite +4 melee (1d3-4)
+    Bite +4 melee (1d3–4)
 Full Attack
-    Bite +4 melee (1d3-4)
+    Bite +4 melee (1d3–4)
 STR
     2
 DEX
@@ -287,7 +287,7 @@ Challenge Rating
 Alignment
     Always Neutral
 Organization
-    Plague (10−100)
+    Plague (10–100)
 Treasure
     None
 Environment
@@ -331,11 +331,11 @@ Speed
 Armor Class
     14, touch 14, flat-footed 12
 Base Attack / Grapple
-    +0/-13
+    +0/–13
 Attack
-    Claws +4 melee (1d2-5)
+    Claws +4 melee (1d2–5)
 Full Attack
-    Claws +4 melee (1d2-5)
+    Claws +4 melee (1d2–5)
 STR
     1
 DEX
@@ -389,7 +389,7 @@ Speed
 Armor Class
     17, touch 15, flat-footed 14
 Base Attack / Grapple
-    +0/-11
+    +0/–11
 Attack
     Bite +5 melee (1 plus poison)
 Full Attack
@@ -451,7 +451,7 @@ Speed
 Armor Class
     15, touch 15, flat-footed 14
 Base Attack / Grapple
-    +0/-17
+    +0/–17
 Attack
     —
 Full Attack
@@ -475,7 +475,7 @@ Challenge Rating
 Alignment
     Always Neutral
 Organization
-    Swarm (10−100)
+    Swarm (10–100)
 Treasure
     None
 Environment
@@ -495,7 +495,7 @@ Description
 These diminutive amphibians are innocuous and beneficial, since they eat insects.
 Combat
 
-Skills: A toad’s coloration gives it a +4 racial bonus on Hide checks.
+Skills: A toad's coloration gives it a +4 racial bonus on Hide checks.
 
 Weasel
 
@@ -510,11 +510,11 @@ Speed
 Armor Class
     14, touch 14, flat-footed 12
 Base Attack / Grapple
-    +0/-12
+    +0/–12
 Attack
-    Bite +4 melee (1d3-4)
+    Bite +4 melee (1d3–4)
 Full Attack
-    Bite +4 melee (1d3-4)
+    Bite +4 melee (1d3–4)
 STR
     3
 DEX
@@ -556,6 +556,6 @@ Description
 These little mammals are aggressive predators but usually confine themselves to smaller prey. The statistics presented here can also apply to ferrets.
 Combat
 
-Attach (Ex): If a weasel hits with a bite attack, it uses its powerful jaws to latch onto the opponent’s body and automatically deals bite damage each round it remains attached. An attached weasel loses its Dexterity bonus to Armor Class and has an AC of 12. An attached weasel can be struck with a weapon or grappled itself. To remove an attached weasel through grappling, the opponent must achieve a pin against the creature.
+Attach (Ex): If a weasel hits with a bite attack, it uses its powerful jaws to latch onto the opponent's body and automatically deals bite damage each round it remains attached. An attached weasel loses its Dexterity bonus to Armor Class and has an AC of 12. An attached weasel can be struck with a weapon or grappled itself. To remove an attached weasel through grappling, the opponent must achieve a pin against the creature.
 
 Skills: Weasels have a +4 racial bonus on Move Silently checks and a +8 racial bonus on Balance and Climb checks. They use their Dexterity modifier for Climb checks. A weasel can always choose to take 10 on a Climb check, even if rushed or threatened.

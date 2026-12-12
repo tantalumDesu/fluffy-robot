@@ -13,7 +13,7 @@ Weapon Bonus	Base Price
 9	162,000 gp
 10	200,000 gp
 This price is also for 50 arrows, crossbow bolts, or sling bullets.
-A weapon can’t actually have a bonus higher than +5. Use the equivalent bonus to determine price when special abilities are added in.
+A weapon can't actually have a bonus higher than +5. Use the equivalent bonus to determine price when special abilities are added in.
 
 Table: COMMON MELEE WEAPONS
 Weapon	Weapon Cost
@@ -163,8 +163,8 @@ Slaying arrow (greater)	4,057 gp
 Shatterspike	4,315 gp
 Dagger of venom	8,302 gp
 Trident of warning	10,115 gp
-Assassin’s dagger	10,302 gp
-Shifter’s sorrow	12,780 gp
+Assassin's dagger	10,302 gp
+Shifter's sorrow	12,780 gp
 Trident of fish command	18,650 gp
 Flame tongue	20,715 gp
 Luck blade (0 wishes)	22,060 gp

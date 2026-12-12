@@ -2,7 +2,7 @@ SPECIFIC CURSED ITEMS
 
 Specific Cursed Items are provided as examples of cursed items. They are given creation prerequisites, should someone want to intentionally create them (although that does not need to be the origin of the item). Note, however, two exceptions: The crystal hypnosis ball and the bag of devouring cannot be created by any known means.
 
-A simple detect magic spell yields a misleading aura and strength, often indicating that the item is a noncursed item of similar sort. An identify spell only has a 1% chance per caster level to reveal a cursed item’s true properties, including the cursed aspect. Analyze dweomer reveals the true nature of a cursed item.
+A simple detect magic spell yields a misleading aura and strength, often indicating that the item is a noncursed item of similar sort. An identify spell only has a 1% chance per caster level to reveal a cursed item's true properties, including the cursed aspect. Analyze dweomer reveals the true nature of a cursed item.
 
 Amulet of Inescapable Location: This device is typically worn on a chain or as a brooch. It appears, to magical analysis, to prevent location, scrying or detection or influence by detect thoughts or telepathy. It seems to be an amulet of proof against detection and location. Actually, the amulet gives the wearer a –10 penalty on all saves against divination spells.
 
@@ -18,9 +18,9 @@ Strong necromancy; CL 16th; Craft Magic Arms and Armor, bestow curse; Price 1,60
 
 Bag of Devouring: This bag appears to be an ordinary sack. Detection for magical properties makes it seem as if it were a bag of holding. The sack is, however, a lure used by an extradimensional creature—in fact, one of its feeding orifices.
 
-Any substance of animal or vegetable nature is subject to “swallowing’’ if thrust within the bag. The bag of devouring is 90% likely to ignore any initial intrusion, but any time thereafter that it senses living flesh within (such as if someone reaches into the bag to pull something out), it is 60% likely to close around the offending member and attempt to draw the whole victim in. The bag has a +8 bonus on grapple checks made to pull someone in.
+Any substance of animal or vegetable nature is subject to "swallowing'' if thrust within the bag. The bag of devouring is 90% likely to ignore any initial intrusion, but any time thereafter that it senses living flesh within (such as if someone reaches into the bag to pull something out), it is 60% likely to close around the offending member and attempt to draw the whole victim in. The bag has a +8 bonus on grapple checks made to pull someone in.
 
-The bag can hold up to 30 cubic feet of matter. It acts as a bag of holding type I, but each hour it has a 5% cumulative chance of swallowing the contents and then spitting the stuff out in some nonspace or on some other plane. Creatures drawn within are consumed in 1 round. The bag destroys the victim’s body and prevents any form of raising or resurrection that requires part of the corpse. There is a 50% chance that a wish, miracle, or true resurrection spell can restore a devoured victim to life. Check once for each destroyed creature. If the check fails, the creature cannot be brought back to life by mortal magic.
+The bag can hold up to 30 cubic feet of matter. It acts as a bag of holding type I, but each hour it has a 5% cumulative chance of swallowing the contents and then spitting the stuff out in some nonspace or on some other plane. Creatures drawn within are consumed in 1 round. The bag destroys the victim's body and prevents any form of raising or resurrection that requires part of the corpse. There is a 50% chance that a wish, miracle, or true resurrection spell can restore a devoured victim to life. Check once for each destroyed creature. If the check fails, the creature cannot be brought back to life by mortal magic.
 
 Moderate conjuration; CL 17th; In effect, this is a creature and cannot be created; Price n/a.
 
@@ -40,7 +40,7 @@ The broom gets two attacks per round with each end (two swats with the straw and
 
 Moderate transmutation; CL 10th; Create Wondrous Item, fly, animate objects; Price 5,200 gp.
 
-Cloak of Poisonousness: This cloak is usually made of a woolen material, although it can be made of leather. A detect poison spell can reveal the presence of poison impregnated in the cloak’s fabric. The garment can be handled without harm, but as soon as it is actually donned the wearer is killed instantly unless she succeeds on a DC 28 Fortitude save.
+Cloak of Poisonousness: This cloak is usually made of a woolen material, although it can be made of leather. A detect poison spell can reveal the presence of poison impregnated in the cloak's fabric. The garment can be handled without harm, but as soon as it is actually donned the wearer is killed instantly unless she succeeds on a DC 28 Fortitude save.
 
 Once donned, a cloak of poisonousness can be removed only with a remove curse spell; doing this destroys the magical property of the cloak. If a neutralize poison spell is then used, it is possible to revive the victim with a raise dead or resurrection spell, but not before.
 
@@ -78,11 +78,11 @@ Mace of Blood: This +3 heavy mace must be coated in blood every day, or its bonu
 
 Moderate abjuration; CL 8th; Craft Magic Arms and Armor, creator must be at least 9th level and chaotic evil; Price 16,000 gp.
 
-Medallion of Thought Projection: This device seems like a medallion of thoughts, even down to the range at which it functions, except that the thoughts overheard are muffled and distorted, requiring a DC 15 Will save to sort out. However, while the user thinks she is picking up the thoughts of others, all she is really hearing are figments created by the medallion itself. These illusory thoughts always seem plausible and thus can seriously mislead any who rely upon them. What’s worse, unknown to her, the cursed medallion actually broadcasts her thoughts to creatures in the path of the beam, thus alerting them to her presence.
+Medallion of Thought Projection: This device seems like a medallion of thoughts, even down to the range at which it functions, except that the thoughts overheard are muffled and distorted, requiring a DC 15 Will save to sort out. However, while the user thinks she is picking up the thoughts of others, all she is really hearing are figments created by the medallion itself. These illusory thoughts always seem plausible and thus can seriously mislead any who rely upon them. What's worse, unknown to her, the cursed medallion actually broadcasts her thoughts to creatures in the path of the beam, thus alerting them to her presence.
 
 Faint divination; CL 7th; Create Wondrous Item, detect thoughts, ghost sound; Price 1,800 gp.
 
-Necklace of Strangulation: A necklace of strangulation appears to be a rare and wondrous piece of valuable jewelry and, short of the use of something as powerful as a miracle or a wish, can only be identified as a cursed item when placed around a character’s neck. The necklace immediately constricts, dealing 6 points of damage per round. It cannot be removed by any means short of a limited wish, wish, or miracle and remains clasped around the victim’s throat even after his death. Only when he has decayed to a dry skeleton (after approximately one month) does the necklace loosen, ready for another victim.
+Necklace of Strangulation: A necklace of strangulation appears to be a rare and wondrous piece of valuable jewelry and, short of the use of something as powerful as a miracle or a wish, can only be identified as a cursed item when placed around a character's neck. The necklace immediately constricts, dealing 6 points of damage per round. It cannot be removed by any means short of a limited wish, wish, or miracle and remains clasped around the victim's throat even after his death. Only when he has decayed to a dry skeleton (after approximately one month) does the necklace loosen, ready for another victim.
 
 Strong conjuration; CL 18th; Create Wondrous Item, slay living; Price 60,000 gp.
 
@@ -112,7 +112,7 @@ Ring of Clumsiness: This ring operates exactly like a ring of feather falling. H
 
 Strong transmutation; CL 15th; Forge Ring, feather fall, bestow curse; Price 500 gp.
 
-Scarab of Death: This small pin appears to be any one of the various beneficial amulets, brooches, or scarabs. However, if it is held for more than 1 round or carried by a living creature for 1 minute, it changes into a horrible burrowing beetlelike creature. The thing tears through any leather or cloth, burrows into flesh, and reaches the victim’s heart in 1 round, causing death. A DC 25 Reflex save allows the wearer to tear the scarab away before it burrows out of sight, but he still takes 3d6 points of damage. The beetle then returns to its scarab form. Placing the scarab in a container of wood, ceramic, bone, ivory, or metal prevents the monster from coming to life and allows for long-term storage of the item.
+Scarab of Death: This small pin appears to be any one of the various beneficial amulets, brooches, or scarabs. However, if it is held for more than 1 round or carried by a living creature for 1 minute, it changes into a horrible burrowing beetlelike creature. The thing tears through any leather or cloth, burrows into flesh, and reaches the victim's heart in 1 round, causing death. A DC 25 Reflex save allows the wearer to tear the scarab away before it burrows out of sight, but he still takes 3d6 points of damage. The beetle then returns to its scarab form. Placing the scarab in a container of wood, ceramic, bone, ivory, or metal prevents the monster from coming to life and allows for long-term storage of the item.
 
 Strong abjuration; CL 19th; Create Wondrous Item, slay living; Price 80,000 gp.
 
@@ -120,17 +120,17 @@ Spear, Cursed Backbiter: This is a +2 shortspear, but each time it is used in me
 
 Moderate evocation; CL 10th; Craft Magic Arms and Armor, bestow curse; Price 7,500 gp.
 
-Stone of Weight (Loadstone): This stone appears to be a dark, smoothly polished stone. It reduces the possessor’s base land speed to one-half of normal. Once picked up, the stone cannot be disposed of by any nonmagical means—if it is thrown away or smashed, it reappears somewhere on his person. If a remove curse spell is cast upon a loadstone, the item may be discarded normally and no longer haunts the individual.
+Stone of Weight (Loadstone): This stone appears to be a dark, smoothly polished stone. It reduces the possessor's base land speed to one-half of normal. Once picked up, the stone cannot be disposed of by any nonmagical means—if it is thrown away or smashed, it reappears somewhere on his person. If a remove curse spell is cast upon a loadstone, the item may be discarded normally and no longer haunts the individual.
 
 Faint transmutation; CL 5th; Create Wondrous Item, slow; Price 1,000 gp.
 
 –2 Sword, Cursed: This longsword performs well against targets in practice, but when used against an opponent in combat, it causes its wielder to take a –2 penalty on attack rolls.
 
-All damage dealt is also reduced by 2 points, but never below a minimum of 1 point of damage on any successful hit. After one week in a character’s possession, the sword always forces that character to employ it rather than another weapon. The sword’s owner automatically draws it and fights with it even when she meant to draw or ready some other weapon. The sword can be gotten rid of only by means of limited wish, wish, or miracle.
+All damage dealt is also reduced by 2 points, but never below a minimum of 1 point of damage on any successful hit. After one week in a character's possession, the sword always forces that character to employ it rather than another weapon. The sword's owner automatically draws it and fights with it even when she meant to draw or ready some other weapon. The sword can be gotten rid of only by means of limited wish, wish, or miracle.
 
 Strong evocation; CL 15th; Craft Magic Arms and Armor, bestow curse, and limited wish or miracle; Price 1,500 gp.
 
-Sword, Berserking: This item appears to have the characteristics of a +2 greatsword. However, whenever the sword is used in battle, its wielder goes berserk (gaining all the benefits and drawbacks of the barbarian’s rage ability). He attacks the nearest creature and continues to fight until unconscious or dead or until no living thing remains within 30 feet. Although many see this sword as a cursed object, others see it as a boon.
+Sword, Berserking: This item appears to have the characteristics of a +2 greatsword. However, whenever the sword is used in battle, its wielder goes berserk (gaining all the benefits and drawbacks of the barbarian's rage ability). He attacks the nearest creature and continues to fight until unconscious or dead or until no living thing remains within 30 feet. Although many see this sword as a cursed object, others see it as a boon.
 
 Moderate evocation; CL 8th; Craft Magic Arms and Armor, rage, bestow curse; Price 17,500 gp.
 
@@ -140,15 +140,15 @@ Strong enchantment; CL 20th; Create Wondrous Item, feeblemind; Price 6,000 gp.
 
 Sphere of Annihilation: A sphere of annihilation is a globe of absolute blackness, a ball of nothingness 2 feet in diameter. The object is actually a hole in the continuity of the multiverse. Any matter that comes in contact with a sphere is instantly sucked into the void, gone, and utterly destroyed. Only the direct intervention of a deity can restore an annihilated character.
 
-A sphere of annihilation is static, resting in some spot as if it were a normal hole. It can be caused to move, however, by mental effort (think of this as a mundane form of telekinesis, too weak to move actual objects but a force to which the sphere, being weightless, is sensitive). A character’s ability to gain control of a sphere of annihilation (or to keep controlling one) is based on the result of a control check against DC 30 (a move action). A control check is 1d20 + character level + character Int modifier. If the check succeeds, the character can move the sphere (perhaps to bring it into contact with an enemy) as a free action.
+A sphere of annihilation is static, resting in some spot as if it were a normal hole. It can be caused to move, however, by mental effort (think of this as a mundane form of telekinesis, too weak to move actual objects but a force to which the sphere, being weightless, is sensitive). A character's ability to gain control of a sphere of annihilation (or to keep controlling one) is based on the result of a control check against DC 30 (a move action). A control check is 1d20 + character level + character Int modifier. If the check succeeds, the character can move the sphere (perhaps to bring it into contact with an enemy) as a free action.
 
-Control of a sphere can be established from as far away as 40 feet (the character need not approach too closely). Once control is established, it must be maintained by continuing to make control checks (all DC 30) each round. For as long as a character maintains control (does not fail a check) in subsequent rounds, he can control the sphere from a distance of 40 feet + 10 feet per character level. The sphere’s speed in a round is 10 feet +5 feet for every 5 points by which the character’s control check result in that round exceeded 30.
+Control of a sphere can be established from as far away as 40 feet (the character need not approach too closely). Once control is established, it must be maintained by continuing to make control checks (all DC 30) each round. For as long as a character maintains control (does not fail a check) in subsequent rounds, he can control the sphere from a distance of 40 feet + 10 feet per character level. The sphere's speed in a round is 10 feet +5 feet for every 5 points by which the character's control check result in that round exceeded 30.
 
 If a control check fails, the sphere slides 10 feet in the direction of the character attempting to move it.
 
 If two or more creatures vie for control of a sphere of annihilation, the rolls are opposed. If none are successful, the sphere slips toward the one who rolled lowest.
 
-Should a gate spell be cast upon a sphere of annihilation, there is a 50% chance (01–50 on d%) that the spell destroys it, a 35% chance (51–85) that the spell does nothing, and a 15% chance (86–100) that a gap is torn in the spatial fabric, catapulting everything within a 180-foot radius into another plane. If a rod of cancellation touches a sphere of annihilation, they negate each other in a tremendous explosion. Everything within a 60-foot radius takes 2d6x10 points of damage. Dispel magic and mage’s disjunction have no effect on a sphere.
+Should a gate spell be cast upon a sphere of annihilation, there is a 50% chance (01–50 on d%) that the spell destroys it, a 35% chance (51–85) that the spell does nothing, and a 15% chance (86–100) that a gap is torn in the spatial fabric, catapulting everything within a 180-foot radius into another plane. If a rod of cancellation touches a sphere of annihilation, they negate each other in a tremendous explosion. Everything within a 60-foot radius takes 2d6x10 points of damage. Dispel magic and mage's disjunction have no effect on a sphere.
 
 See also talisman of the sphere.
 

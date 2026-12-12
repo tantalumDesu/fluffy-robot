@@ -49,7 +49,7 @@ def trap_creature(core, inventory, instance_id, *, target_id, target_kind_id,
     cells = _cells(item)
     occupied = [c for c in cells.values()]
     if len(occupied) >= profile['cellsCount']:
-        raise ValueError('The mirror’s compartments are all filled')
+        raise ValueError('The mirror\'s compartments are all filled')
     if confirmed_cell_index is None:
         cell_index = next(i for i in range(profile['cellsCount'])
                           if i not in cells)
@@ -77,7 +77,7 @@ def call_prisoner(core, inventory, encounter, actor_id, instance_id, *, attempt_
             attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the owner’s turn')
+        raise ValueError('Not the owner\'s turn')
     item, definition, profile = _mirror(core, inventory, instance_id)
     if item['location'] != dict(kind='carrier', actorId=actor_id):
         raise ValueError('The mirror must be carried by the owner')
@@ -102,7 +102,7 @@ def free_prisoner(core, inventory, encounter, actor_id, instance_id, *, attempt_
             attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the owner’s turn')
+        raise ValueError('Not the owner\'s turn')
     item, definition, profile = _mirror(core, inventory, instance_id)
     if item['location'] != dict(kind='carrier', actorId=actor_id):
         raise ValueError('The mirror must be carried by the owner')

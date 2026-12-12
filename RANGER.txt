@@ -82,7 +82,7 @@ Wild Empathy (Ex): A ranger can improve the attitude of an animal. This ability 
 
 To use wild empathy, the ranger and the animal must be able to study each other, which means that they must be within 30 feet of one another under normal visibility conditions. Generally, influencing an animal in this way takes 1 minute, but, as with influencing people, it might take more or less time.
 
-The ranger can also use this ability to influence a magical beast with an Intelligence score of 1 or 2, but he takes a -4 penalty on the check.
+The ranger can also use this ability to influence a magical beast with an Intelligence score of 1 or 2, but he takes a –4 penalty on the check.
 
 Combat Style (Ex): At 2nd level, a ranger must select one of two combat styles to pursue: archery or two-weapon combat. This choice affects the character's class features but does not restrict his selection of feats or special abilities in any way.
 
@@ -116,7 +116,7 @@ As before, the benefits of the ranger's chosen style apply only when he wears li
 
 Woodland Stride (Ex): Starting at 7th level, a ranger may move through any sort of undergrowth (such as natural thorns, briars, overgrown areas, and similar terrain) at his normal speed and without taking damage or suffering any other impairment. However, thorns, briars, and overgrown areas that are enchanted or magically manipulated to impede motion still affect him.
 
-Swift Tracker (Ex): Beginning at 8th level, a ranger can move at his normal speed while following tracks without taking the normal -5 penalty. He takes only a -10 penalty (instead of the normal -20) when moving at up to twice normal speed while tracking.
+Swift Tracker (Ex): Beginning at 8th level, a ranger can move at his normal speed while following tracks without taking the normal –5 penalty. He takes only a –10 penalty (instead of the normal –20) when moving at up to twice normal speed while tracking.
 
 Evasion (Ex): At 9th level, a ranger can avoid even magical and unusual attacks with great agility. If he makes a successful Reflex saving throw against an attack that normally deals half damage on a successful save, he instead takes no damage. Evasion can be used only if the ranger is wearing light armor or no armor. A helpless ranger does not gain the benefit of evasion.
 
@@ -130,4 +130,4 @@ Camouflage (Ex): A ranger of 13th level or higher can use the Hide skill in any 
 
 Hide in Plain Sight (Ex): While in any sort of natural terrain, a ranger of 17th level or higher can use the Hide skill even while being observed.
 
-Starting Wealth: 6d4×10 gp (average 150 gp). First character level only.
+Starting Wealth: 6d4x10 gp (average 150 gp). First character level only.

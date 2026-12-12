@@ -117,9 +117,9 @@ def bind_specific_compositions(creation, items, lines, source):
          'weapon:dagger', effect_ids=['weapon-enhancement-1'],
          unwired=('Once per day, as a free action in the same round it strikes, the wielder can use '
                   'a poison effect (as the spell, save DC 14) on the creature struck;'))
-    bind('assassin-s-dagger', weapon_file, 'Assassin’s Dagger: This wicked-looking',
+    bind('assassin-s-dagger', weapon_file, 'Assassin\'s Dagger: This wicked-looking',
          'weapon:dagger', effect_ids=['weapon-enhancement-2'],
-         unwired=('Provides a +1 bonus to the DC of the Fortitude save forced by an assassin’s '
+         unwired=('Provides a +1 bonus to the DC of the Fortitude save forced by an assassin\'s '
                   'death attack;'))
     bind('dwarven-thrower', weapon_file, 'Dwarven Thrower: This weapon commonly functions',
          'weapon:warhammer', effect_ids=['weapon-enhancement-2'],
@@ -141,7 +141,7 @@ def bind_specific_compositions(creation, items, lines, source):
          effect_ids=['weapon-enhancement-2', 'weapon-holy'],
          unwired=('In the hands of a paladin it becomes a +5 holy cold iron longsword; grants spell '
                   'resistance 5 + paladin level to the wielder and anyone adjacent; enables greater '
-                  'dispel magic (area dispel only) once per round at the paladin’s class level;'))
+                  'dispel magic (area dispel only) once per round at the paladin\'s class level;'))
     bind('life-drinker', weapon_file, 'Life-Drinker: This +1 greataxe',
          'weapon:greataxe', effect_ids=['weapon-enhancement-1'],
          unwired=('Bestows two negative levels on its target whenever it deals damage (one day later '
@@ -162,7 +162,7 @@ def bind_specific_compositions(creation, items, lines, source):
                   'completely destroys it (no save); a critical hit to an outsider deals x4 damage;'))
     bind('mace-of-terror', weapon_file, 'Mace of Terror: On command, this +2 heavy mace',
          'weapon:mace-heavy', effect_ids=['weapon-enhancement-2'],
-         unwired=('On command up to three times per day, transforms the wielder’s appearance into '
+         unwired=('On command up to three times per day, transforms the wielder\'s appearance into '
                   'darkest horror: living creatures in a 30-foot cone become panicked as fear (Will '
                   'DC 16 partial), take a –2 morale penalty on saves, and flee;'))
     bind('nine-lives-stealer', weapon_file, 'Nine Lives Stealer: This longsword always performs',
@@ -186,11 +186,11 @@ def bind_specific_compositions(creation, items, lines, source):
                   'immune to this drain;'))
     bind('shatterspike', weapon_file, 'Shatterspike: Wielders without the Improved Sunder',
          'weapon:longsword', effect_ids=['weapon-enhancement-1'],
-         unwired=('Wielders with Improved Sunder add a +4 bonus (including the sword’s +1 '
-                  'enhancement) to the opposed roll to strike a foe’s weapon; on success deals '
+         unwired=('Wielders with Improved Sunder add a +4 bonus (including the sword\'s +1 '
+                  'enhancement) to the opposed roll to strike a foe\'s weapon; on success deals '
                   '1d8+4 plus Strength to the target weapon (hardness still applies); can damage '
                   'weapons of up to +4;'))
-    bind('shifter-s-sorrow', weapon_file, 'Shifter’s Sorrow: This +1/+1 two-bladed sword',
+    bind('shifter-s-sorrow', weapon_file, 'Shifter\'s Sorrow: This +1/+1 two-bladed sword',
          'weapon:sword-two-bladed', material_id='alchemical-silver', base_facts={'steelWeapon': True},
          unwired=('A +1/+1 two-bladed sword (per-head enhancement not wired); deals +2d6 damage '
                   'against shapechanger-subtype creatures; a shapechanger or creature in an '
@@ -233,7 +233,7 @@ def bind_specific_compositions(creation, items, lines, source):
                   'per negative level or loses a character level;'))
     bind('sword-of-subtlety', weapon_file, 'Sword of Subtlety: A +1 short sword',
          'weapon:sword-short', effect_ids=['weapon-enhancement-1'],
-         unwired=('Grants a +4 bonus on the wielder’s attack and damage rolls when making a sneak '
+         unwired=('Grants a +4 bonus on the wielder\'s attack and damage rolls when making a sneak '
                   'attack with it;'))
     bind('sword-of-the-planes', weapon_file, 'Sword of the Planes: This longsword has an enhancement bonus of +1',
          'weapon:longsword', effect_ids=['weapon-enhancement-1'],
@@ -289,15 +289,15 @@ def bind_specific_compositions(creation, items, lines, source):
          'armor:shield-heavy-steel', effect_ids=['armor-enhancement-1'],
          unwired=('Once every two days, on command, it can disintegrate an object it touches, as the '
                   'spell but requiring a melee touch attack;'))
-    bind('caster-s-shield', armor_file, 'Caster’s Shield: This +1 light wooden shield',
+    bind('caster-s-shield', armor_file, 'Caster\'s Shield: This +1 light wooden shield',
          'armor:shield-light-wooden', effect_ids=['armor-enhancement-1'],
          unwired=('A leather strip on the back holds one scribed spell as a scroll (medium or lower, '
                   'half the base raw material cost, XP and components unchanged, reusable); a random '
                   'one has a 50% chance of a scribed divine (01–80) or arcane (81–100) spell;'))
-    bind('lion-s-shield', armor_file, 'Lion’s Shield: This +2 heavy steel shield',
+    bind('lion-s-shield', armor_file, 'Lion\'s Shield: This +2 heavy steel shield',
          'armor:shield-heavy-steel', effect_ids=['armor-enhancement-2'],
-         unwired=('Fashioned as a roaring lion’s head; three times per day as a free action the head '
-                  'can attack independently of the wearer, biting with the wearer’s base attack '
+         unwired=('Fashioned as a roaring lion\'s head; three times per day as a free action the head '
+                  'can attack independently of the wearer, biting with the wearer\'s base attack '
                   'bonus (multiple attacks included) for 2d6 damage, in addition to any wearer '
                   'actions;'))
     bind('spined-shield', armor_file, 'Spined Shield: This +1 heavy steel shield is covered in spines',
@@ -447,7 +447,7 @@ def bind_traits(effects, slug):
          diversionRequiresNoTotalCover=True, diversionRequiresEnhancementAtMostBaseAcBonus=True,
          rangedAttacksIgnoreMissChancesAgainstWearer=True), spells=['entropic-shield'])
     require('armor-arrow-deflection', 'DC 20 Reflex save', 'Once per round', 'aware of the attack',
-            'not flat-footed', "doesn’t count as an action", 'can’t be deflected')
+            'not flat-footed', "doesn't count as an action", 'can\'t be deflected')
     bind('armor-arrow-deflection', dict(rangedDeflection=dict(saveId='reflex', dc=20, oncePerRound=True,
          dcAddsTargetEnhancementBonus=True, requiresAwareOfAttack=True, failsIfFlatFooted=True,
          costsNoAction=True, exceptionalWeaponsCannotBeDeflected=True)), spells=['shield'])
@@ -501,7 +501,7 @@ def bind_traits(effects, slug):
     effects['weapon-ki-focus']['requiredBaseCategories'] = ['Light Melee Weapon', 'One-Handed Melee Weapon',
                                                             'Two-Handed Melee Weapon']
     require('weapon-returning', 'can be thrown', 'back to the creature that threw it',
-            'just before the creature’s next turn')
+            'just before the creature\'s next turn')
     bind('weapon-returning', dict(returns=dict(timing='just-before-throwers-next-turn', readyToUseAgain=True,
          throwableBaseOnly=True)), spells=['telekinesis'])
     require('weapon-spell-storing', 'single targeted spell of up to 3rd level', 'casting time of 1 standard action',

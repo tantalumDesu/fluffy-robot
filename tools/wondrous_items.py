@@ -125,7 +125,7 @@ def link_wondrous(catalogue, items, lines, source, slug):
         elif section == 'circlet-of-persuasion':
             # One grant across every Charisma-based skill; the sheet resolver
             # supplies each skill's key ability to the requires matcher.
-            if '+3 competence bonus on the wearer’s Charisma-based checks' not in description:
+            if '+3 competence bonus on the wearer\'s Charisma-based checks' not in description:
                 raise ValueError('Circlet of persuasion source changed')
             item['allowedSlotIds'] = ['head']
             item.setdefault('itemGrants', []).append(dict(
@@ -179,7 +179,7 @@ def link_wondrous(catalogue, items, lines, source, slug):
                                             swimSpeedFt=60, spellLikeComparableTo='polymorph',
                                             spellLikeException='allows only manta ray form',
                                             activatesInSaltWater=True, id=f'{item_id}:water')))
-            item['unwiredAbilityText'] = ('The cloak does not enable the manta ray’s bite; its tail '
+            item['unwiredAbilityText'] = ('The cloak does not enable the manta ray\'s bite; its tail '
                                           'spine strikes at opponents behind the wearer for 1d6 '
                                           'points of damage in addition to any other attacks, using '
                                           'the highest melee attack bonus — an extra-attack rule no '
@@ -308,7 +308,7 @@ def link_wondrous(catalogue, items, lines, source, slug):
                     or 'she can cast spells and act underwater without hindrance' not in powers):
                 raise ValueError('Pearl of the sirines source changed')
             item['useCondition'] = ('The possessor must clasp the pearl firmly in hand or hold it '
-                                    'to the breast while attempting actions related to the pearl’s '
+                                    'to the breast while attempting actions related to the pearl\'s '
                                     'powers.')
             item.setdefault('itemGrants', []).append(dict(
                 scope='possessed', modifier=dict(operation='adaptation', waterBreathing=True,
@@ -526,7 +526,7 @@ def link_wondrous(catalogue, items, lines, source, slug):
                 escape = int(re.search(r'\+(\d+) competence bonus on Escape Artist checks', description)[1])
                 grant('skill:open-lock', lock, 'competence', 'body')
                 grant('skill:escape-artist', escape, 'competence', 'body')
-                item['unwiredAbilityText'] = ('The lockpicks live in the vest’s secret pockets; '
+                item['unwiredAbilityText'] = ('The lockpicks live in the vest\'s secret pockets; '
                                               'escape rules for being bound while wearing it are '
                                               'table adjudication;')
             else:
@@ -721,7 +721,7 @@ def link_wondrous_powers(items, lines, source):
     item, line = typed('magic:wondrous:slippers-of-spider-climbing',
                        'Slippers of Spider Climbing',
                        'enable movement on vertical surfaces or even upside down along '
-                       'ceilings, leaving the wearer’s hands free', 'Her speed is 20 feet',
+                       'ceilings, leaving the wearer\'s hands free', 'Her speed is 20 feet',
                        'Severely slippery surfaces', 'The slippers can be used for 10 '
                        'minutes per day, split up as the wearer chooses', 'CL 4th')
     item['allowedSlotIds'] = ['feet']
@@ -827,7 +827,7 @@ def link_wondrous_powers(items, lines, source):
     item['allowedSlotIds'] = ['throat']
     item.setdefault('itemGrants', []).append(dict(
         scope='worn', modifier=dict(operation='immunity', effectTag='poison',
-                                    note='poisons already in the wearer’s system when '
+                                    note='poisons already in the wearer\'s system when '
                                          'donned still run their course',
                                     id='magic:wondrous:periapt-of-proof-against-poison:'
                                        'immunity')))
@@ -843,7 +843,7 @@ def link_wondrous_powers(items, lines, source):
     item['allowedSlotIds'] = ['shoulders']
     item['timedPower'] = dict(spellId='fly', atWill=True, unit='minute', maxDurationPerUse=10,
                               capNote='the per-activation cap is the fly spell duration at '
-                                      'the item’s CL 10th (1 minute per level)',
+                                      'the item\'s CL 10th (1 minute per level)',
                               noConcentrationRequired=True,
                               source=source(file, line=line))
 
@@ -859,7 +859,7 @@ def link_wondrous_powers(items, lines, source):
     item['timedPower'] = dict(spellId='disguise-self', atWill=True, unit='minute',
                               maxDurationPerUse=10,
                               capNote='the per-activation cap is the disguise self spell '
-                                      'duration at the item’s CL 1st (10 minutes per level)',
+                                      'duration at the item\'s CL 1st (10 minutes per level)',
                               source=source(file, line=line))
 
     # The horseshoes type on the resolved mount-slot relation (campaign
@@ -868,7 +868,7 @@ def link_wondrous_powers(items, lines, source):
     # application facts rather than sheet numbers no mount sheet consumes.
     item, line = typed('magic:wondrous:horseshoes-of-speed', 'Horseshoes of Speed',
                        'These iron shoes come in sets of four like ordinary horseshoes',
-                       'When affixed to an animal’s hooves, they increase the animal’s base '
+                       'When affixed to an animal\'s hooves, they increase the animal\'s base '
                        'land speed by 30 feet; this counts as an enhancement bonus',
                        'As with other effects that increase speed, jumping distances increase '
                        'proportionally',
@@ -877,10 +877,10 @@ def link_wondrous_powers(items, lines, source):
     item['allowedSlotIds'] = ['hooves']
     item['mountWearerProfile'] = dict(
         slot='hooves', shoeCount=4,
-        speedEnhancementBonus=30, appliesTo='the mount’s base land speed',
+        speedEnhancementBonus=30, appliesTo='the mount\'s base land speed',
         bonusType='enhancement',
         jumpingDistancesIncreaseProportionally=True,
-        resolution='caller applies the speed to the mount’s world statistics — mounts are '
+        resolution='caller applies the speed to the mount\'s world statistics — mounts are '
                    'world state, and no mount sheet consumes numbers',
         source=source(file, line=line))
 
@@ -899,8 +899,8 @@ def link_wondrous_powers(items, lines, source):
         slot='hooves', shoeCount=4,
         noTouchFlight=dict(inchesAboveSurface=4, surface='roughly horizontal',
                            crossesNonsolidAndUnstableSurfaces=True, leavesNoTracks=True),
-        speed='the mount’s normal base land speed',
-        resolution='caller applies the no-touch travel to the mount’s world statistics — '
+        speed='the mount\'s normal base land speed',
+        resolution='caller applies the no-touch travel to the mount\'s world statistics — '
                    'mounts are world state, and no mount sheet consumes numbers',
         source=source(file, line=line))
 
@@ -1116,7 +1116,7 @@ def link_summon_items(items, lines, source):
                        'Marble Elephant', 'the statuette being about the size of a human hand',
                        'Upon utterance of the command word, a marble elephant grows to the '
                        'size and specifications of a true elephant',
-                       'fully obedient to the figurine’s owner, serving as a beast of burden, '
+                       'fully obedient to the figurine\'s owner, serving as a beast of burden, '
                        'a mount, or a combatant',
                        'used four times per month for up to 24 hours at a time', span=4)
     item['figurineProfile'] = figurine(
@@ -1473,13 +1473,13 @@ def link_wondrous_consumables(items, lines, source):
     item, line = typed('magic:wondrous:elemental-gem', 'Elemental Gem',
                        'attuned to a specific Elemental Plane (Air, Earth, Fire, or Water)',
                        'When the gem is crushed, smashed, or broken (a standard action), '
-                       'a Large elemental appears as if summoned by a summon nature’s '
+                       'a Large elemental appears as if summoned by a summon nature\'s '
                        'ally spell',
                        'The elemental is under the control of the creature that broke '
                        'the gem', span=8)
     item['consumableProfile'] = dict(
         kind='gem', payload=dict(size='Large', appearance='as if summoned by a summon '
-                                 'nature’s ally spell', comparableTo='summon-natures-ally-v',
+                                 'nature\'s ally spell', comparableTo='summon-natures-ally-v',
                                  control='under the control of the creature that broke the gem'),
         attunements=[dict(attunementId='air', coloration='transparent'),
                      dict(attunementId='earth', coloration='light brown'),
@@ -1644,7 +1644,7 @@ def link_wondrous_consumables(items, lines, source):
            'it works just like the faerie fire spell',
            'reveals figments, mirror images, and projected images for what they are',
            'takes a –30 penalty on its Hide checks',
-           'The dust’s effect lasts for 5 minutes')
+           'The dust\'s effect lasts for 5 minutes')
 
     powder('magic:wondrous:dust-of-disappearance', 'Dust of Disappearance',
            {'apply': dict(
@@ -1655,7 +1655,7 @@ def link_wondrous_consumables(items, lines, source):
                           undetectableByMagic=['see invisibility', 'invisibility purge'],
                           revealedBy='magic:wondrous:dust-of-appearance',
                           otherDetection=['sound', 'smell'],
-                          endText='The invisible creature doesn’t know when the '
+                          endText='The invisible creature doesn\'t know when the '
                                   'duration will end'))},
            'A creature or object touched by it becomes invisible (as greater '
            'invisibility)',
@@ -1665,7 +1665,7 @@ def link_wondrous_consumables(items, lines, source):
            'invisible by dust of disappearance',
            'such as sound and smell, also allow possible detection',
            'lasts for 2d6 rounds',
-           'The invisible creature doesn’t know when the duration will end')
+           'The invisible creature doesn\'t know when the duration will end')
 
     powder('magic:wondrous:dust-of-dryness', 'Dust of Dryness',
            {'dehydrate-water': dict(
@@ -1834,14 +1834,14 @@ def link_wondrous_consumables(items, lines, source):
         'its resonant tone lasts for 3 full minutes',
         'no spell requiring a verbal component can be cast within a 30-foot radius '
         'of it',
-        'unless the caster can make a Concentration check (DC 15 + the spell’s '
+        'unless the caster can make a Concentration check (DC 15 + the spell\'s '
         'level)')
     chime['chimeInterruptionProfile'] = dict(
         cooldownMinutes=10, resonanceMinutes=3, radiusFt=30, concentrationDCBase=15,
         concentrationDCPlusSpellLevel=True,
         gateText='no spell requiring a verbal component can be cast within a '
                  '30-foot radius of it unless the caster can make a Concentration '
-                 'check (DC 15 + the spell’s level)',
+                 'check (DC 15 + the spell\'s level)',
         source=source(PROSE, line=line))
     chime['resolution'] = 'supported-workflow'
 
@@ -1955,7 +1955,7 @@ def link_wondrous_instruments(items, lines, source):
 
     item, line = typed('magic:wondrous:horn-of-goodness-evil', 'Horn of Goodness/Evil',
                        'produces either a good or an evil effect depending on the '
-                       'owner’s alignment',
+                       'owner\'s alignment',
                        'the horn has no power whatsoever',
                        'blowing the horn has the effect of a magic circle against evil',
                        'blowing the horn has the effect of a magic circle against good',
@@ -1968,7 +1968,7 @@ def link_wondrous_instruments(items, lines, source):
                      evil='magic circle against good',
                      neutral='the horn has no power whatsoever',
                      duration=dict(unit='hour', amount=1),
-                     callerConfirms='the owner’s alignment, which picks the circle')))
+                     callerConfirms='the owner\'s alignment, which picks the circle')))
 
     item, line = typed('magic:wondrous:horn-of-the-tritons', 'Horn of the Tritons',
                        'can be blown once per day except by a triton which can sound '
@@ -2009,7 +2009,7 @@ def link_wondrous_instruments(items, lines, source):
                        'the horn summons a number of human barbarians to fight for '
                        'the character who summoned them',
                        'Each horn can be blown just once every seven days',
-                       'Any character who uses a horn of Valhalla but doesn’t have '
+                       'Any character who uses a horn of Valhalla but doesn\'t have '
                        'the prerequisite is attacked by the barbarians she herself '
                        'summoned',
                        '01–40\tSilver\t2d4+2, 2nd level\tNone',
@@ -2043,7 +2043,7 @@ def link_wondrous_instruments(items, lines, source):
                                   '1 hour has elapsed, whichever comes first',
                      summonResolution='caller-side — the human barbarian stat blocks '
                                       'are not registered creatures',
-                     callerConfirms='the horn’s variety and the user’s prerequisite')))
+                     callerConfirms='the horn\'s variety and the user\'s prerequisite')))
 
     item, line = typed('magic:wondrous:drums-of-panic', 'Drums of Panic',
                        'They come in pairs',
@@ -2149,7 +2149,7 @@ def link_wondrous_instruments(items, lines, source):
                        'For each 50-foot distance the rats have to travel, there is '
                        'a 1-round delay',
                        'the piper must make a DC 10 Perform (wind instruments) check',
-                       'they obey the piper’s telepathic commands so long as he '
+                       'they obey the piper\'s telepathic commands so long as he '
                        'continues to play',
                        'Failure indicates that they turn on the piper',
                        'the rats leave immediately',
@@ -2163,7 +2163,7 @@ def link_wondrous_instruments(items, lines, source):
                                'there is a 1-round delay',
                      performCheck=dict(skill='Perform (wind instruments)', dc=10,
                                        secondCallWithinADayDC=15),
-                     control='they obey the piper’s telepathic commands so long as '
+                     control='they obey the piper\'s telepathic commands so long as '
                              'he continues to play',
                      failure='they turn on the piper',
                      ceasePlaying='the rats leave immediately',
@@ -2360,7 +2360,7 @@ def link_wondrous_scrying(items, lines, source):
                              requires='the clairvoyance view first',
                              portal=dict(invisible=True, closesOnReturn=True,
                                          selfClosesAfter=dict(unit='hour', amount=24),
-                                         trappedText='trapping the user if she’s '
+                                         trappedText='trapping the user if she\'s '
                                                      'still in the other place',
                                          notice=dict(intelligenceLimit=12,
                                                      text='might notice the portal '
@@ -2501,11 +2501,11 @@ def link_wondrous_oddballs(items, lines, source):
     item, line = typed('magic:wondrous:helm-of-underwater-action',
                        'Helm of Underwater Action',
                        'Drawing the small lenses in compartments on either side into '
-                       'position before the wearer’s eyes activates the visual '
+                       'position before the wearer\'s eyes activates the visual '
                        'properties of the helm',
                        'see five times farther than water and light conditions would '
                        'allow for normal human vision',
-                       'creates a globe of air around the wearer’s head and maintains '
+                       'creates a globe of air around the wearer\'s head and maintains '
                        'it until the command word is spoken again',
                        'enabling her to breathe freely')
     powers(item, line,
@@ -2516,7 +2516,7 @@ def link_wondrous_oddballs(items, lines, source):
                              obstructions='Weeds, obstructions, and the like block '
                                           'vision in the usual manner')),
            dict(id='air-globe', action=None, activation='command word', togglePower=True,
-                payload=dict(creates='a globe of air around the wearer’s head',
+                payload=dict(creates='a globe of air around the wearer\'s head',
                              maintainsUntil='the command word is spoken again',
                              breatheFreely=True)))
 
@@ -2642,7 +2642,7 @@ def link_wondrous_oddballs(items, lines, source):
                        'Periapt of Wound Closure',
                        'automatically becomes stable if his hit points drop to '
                        'between –1 and –9 inclusive',
-                       'doubles the wearer’s normal rate of healing or allows normal '
+                       'doubles the wearer\'s normal rate of healing or allows normal '
                        'healing of wounds that would not do so normally',
                        'Hit point damage that involves bleeding is negated',
                        'still susceptible to damage from bleeding that causes '
@@ -2767,9 +2767,9 @@ def link_wondrous_oddballs(items, lines, source):
         ('clubs-nine', 'Nine of clubs', 'King of swords', 'Ogre'),
         ('clubs-eight', 'Eight of clubs', 'Ace of staves', 'Orc'),
         ('clubs-two', 'Two of clubs', 'Five of cups', 'Kobold'),
-        ('joker-owner', 'Joker', 'Two of pentacles', 'Illusion of deck’s owner'),
+        ('joker-owner', 'Joker', 'Two of pentacles', 'Illusion of deck\'s owner'),
         ('joker-owner-reversed', 'Joker', 'Two of staves',
-         'Illusion of deck’s owner (sex reversed)'),
+         'Illusion of deck\'s owner (sex reversed)'),
     ]
     for phrase in (f'{row[1]}\t{row[2]}\t{row[3]}' for row in table):
         if phrase not in open(file, encoding='utf-8').read().replace('\r\n', '\n'):
@@ -2788,19 +2788,19 @@ def link_wondrous_oddballs(items, lines, source):
 
     # --- slice 6: the wearables, lenses, and small instruments ---
 
-    item, line = typed('magic:wondrous:belt-monk-s', 'Belt, Monk’s',
-                       'The wearer’s AC and unarmed damage is treated as a monk of '
+    item, line = typed('magic:wondrous:belt-monk-s', 'Belt, Monk\'s',
+                       'The wearer\'s AC and unarmed damage is treated as a monk of '
                        'five levels higher',
                        'If donned by a character with the Stunning Fist feat, the '
                        'belt lets her make one additional stunning attack per day',
                        'If the character is not a monk, she gains the AC and unarmed '
                        'damage of a 5th-level monk',
-                       'This AC bonus functions just like the monk’s AC bonus')
+                       'This AC bonus functions just like the monk\'s AC bonus')
     passive(item, line, dict(
         monkLevelEquivalence=5,
         nonMonkText='If the character is not a monk, she gains the AC and unarmed '
                     'damage of a 5th-level monk',
-        acBonusFunctionsAs='the monk’s AC bonus',
+        acBonusFunctionsAs='the monk\'s AC bonus',
         stunningFist=dict(extraPerDay=1, requiresFeat='Stunning Fist'),
         appliedBy='caller — the sheet consumes the monk AC/unarmed-damage tables'))
 
@@ -2856,7 +2856,7 @@ def link_wondrous_oddballs(items, lines, source):
 
     item, line = typed('magic:wondrous:eyes-of-charming', 'Eyes of Charming',
                        'use charm person (one target per round) merely by meeting a '
-                       'target’s gaze',
+                       'target\'s gaze',
                        'Those failing a DC 16 Will save are charmed as per the spell',
                        'If the wearer has only one lens, the DC of the saving throw '
                        'is reduced to 10')
@@ -2919,7 +2919,7 @@ def link_wondrous_oddballs(items, lines, source):
         ringBenefits='the wearer benefits from the ring as if wearing it herself',
         ringLimitText='does not count against her two-ring limit',
         occupiedSlot='the necklace space (as a magic necklace would)',
-        projectionNote='the sheet consumes the ring’s typed effects on the wearer; '
+        projectionNote='the sheet consumes the ring\'s typed effects on the wearer; '
                        'the custodial ring-in-finger placement stays caller-side',
         source=source(PROSE, line=line))
     item['resolution'] = 'supported-workflow'
@@ -2966,10 +2966,10 @@ def link_wondrous_oddballs(items, lines, source):
 
     item, line = typed('magic:wondrous:mask-of-the-skull', 'Mask of the Skull',
                        'Once per day, after it has been worn for at least 1 hour, the '
-                       'mask can be loosed to fly from the wearer’s face',
+                       'mask can be loosed to fly from the wearer\'s face',
                        'It travels up to 50 feet away from the wearer and attacks a '
                        'target assigned to it',
-                       'makes a touch attack against the target based on the wearer’s '
+                       'makes a touch attack against the target based on the wearer\'s '
                        'base attack bonus',
                        'the target must make a DC 20 Fortitude save or be struck '
                        'dead, as if affected by a finger of death spell',
@@ -2983,7 +2983,7 @@ def link_wondrous_oddballs(items, lines, source):
         id='fly-out-attack', action=None, activation='command word', dailyLimit=1,
         payload=dict(requires='worn for at least 1 hour first',
                      travelFt=50, target='assigned to it by the wearer',
-                     attack=dict(kind='touch', bonus='the wearer’s base attack bonus'),
+                     attack=dict(kind='touch', bonus='the wearer\'s base attack bonus'),
                      save=dict(kind='Fortitude', dc=20,
                                mode='be struck dead, as if affected by a finger of '
                                     'death spell'),
@@ -3008,7 +3008,7 @@ def link_wondrous_oddballs(items, lines, source):
                        'slip through',
                        'Creatures of Tiny, Diminutive, or Fine size can pass through '
                        'easily',
-                       'Each ring has a “entry side” and an “exit side,” both marked '
+                       'Each ring has a "entry side" and an "exit side," both marked '
                        'with appropriate symbols')
     item['ringGateProfile'] = dict(
         pair=True, diameterInches=18,
@@ -3123,7 +3123,7 @@ def link_wondrous_oddballs(items, lines, source):
                        'Mirror of Opposition',
                        'activated by speaking a command word',
                        'The same command word deactivates the mirror',
-                       'If a creature sees its reflection in the mirror’s surface, '
+                       'If a creature sees its reflection in the mirror\'s surface, '
                        'an exact duplicate of that creature comes into being',
                        'This opposite immediately attacks the original',
                        'The duplicate has all the possessions and powers of its '
@@ -3287,7 +3287,7 @@ def link_wondrous_oddballs(items, lines, source):
                        'screen or to deactivate the device',
                        'Each effect costs a certain number of charges to maintain for '
                        'every minute (or portion of a minute) it is in operation',
-                       'the possessor’s speed is limited to the maximum value given '
+                       'the possessor\'s speed is limited to the maximum value given '
                        'on the table',
                        'attacks dealing more than 30 points of damage drain 1 charge '
                        'for every 10 points of damage beyond 30',
@@ -3338,7 +3338,7 @@ def link_wondrous_oddballs(items, lines, source):
                        'life',
                        'constructs and undead are not trapped',
                        'nor are inanimate objects and other nonliving matter',
-                       'A victim’s equipment (including clothing and anything being '
+                       'A victim\'s equipment (including clothing and anything being '
                        'carried) remains behind',
                        'he can call the reflection of any creature trapped within to '
                        'its surface and engage his powerless prisoner in conversation',
@@ -3376,12 +3376,12 @@ def link_wondrous_oddballs(items, lines, source):
                      landSpeedFt=20, swimSpeedFt=20,
                      armorClass=20, armorClassComponents='–1 size, +11 natural',
                      attack='Atk +12 melee (2d8, 2 pincers)'),
-        leverEffects='the ten levers’ functions resolve caller-side from the table',
+        leverEffects='the ten levers\' functions resolve caller-side from the table',
         source=source(PROSE, line=line))
     item['resolution'] = 'supported-workflow'
 
 
-    item, line = typed('magic:wondrous:vestment-druid-s', 'Vestment, Druid’s',
+    item, line = typed('magic:wondrous:vestment-druid-s', 'Vestment, Druid\'s',
                        'When this item is worn by a character with the wild shape '
                        'ability, the character can use that ability one additional '
                        'time each day')
@@ -3546,12 +3546,12 @@ def link_wondrous_uniques(items, lines, source):
                        'extend 10 feet into the ground, rooting it to the spot and '
                        'preventing it from being tipped over',
                        'a small door that opens only at the command of the owner of the '
-                       'fortress—even knock spells can’t open the door', span=6)
+                       'fortress—even knock spells can\'t open the door', span=6)
     powers(item, line, dict(
         id='deploy', action=None, activation='command-word',
         payload=dict(tower=dict(footprintFt=20, heightFt=30), wallsExtendFtIntoGround=10,
                      features='arrow slits on all sides, a crenellated battlement',
-                     door='opens only at the owner’s command; knock spells cannot open it',
+                     door='opens only at the owner\'s command; knock spells cannot open it',
                      deploymentResolution='caller-adjudicated')))
 
     item, line = typed('magic:wondrous:boat-folding', 'Boat, Folding',
@@ -3732,9 +3732,9 @@ def link_wondrous_uniques(items, lines, source):
                        'wishes',
                        'the efreeti afterward disappears forever',
                        'the inhabitant of the bottle loyally serves the character for up '
-                       'to 10 minutes per day (or until the efreeti’s death), doing as '
+                       'to 10 minutes per day (or until the efreeti\'s death), doing as '
                        'she commands',
-                       'Roll each day the bottle is opened for that day’s effect', span=8)
+                       'Roll each day the bottle is opened for that day\'s effect', span=8)
     item['weightLb'] = 1
     powers(item, line, dict(
         id='open-bottle', action=None, activation='open', dailyLimit=1,

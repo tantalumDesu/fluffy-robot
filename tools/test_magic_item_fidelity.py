@@ -120,7 +120,7 @@ class CreationPolicyFidelityTest(unittest.TestCase):
     def test_actual_bonus_cap_is_five_but_pricing_runs_to_ten(self):
         weapon_note = source_lines('MAGICAL WEAPON TABLES.txt')[15]
         armor_note = source_lines('MAGICAL ARMOR TABLES.txt')[self.limits['actualSources'][1]['line'] - 1]
-        self.assertIn('can\u2019t actually have a bonus higher than +5', weapon_note.replace('\u2019', '\u2019'))
+        self.assertIn('can\'t actually have a bonus higher than +5', weapon_note.replace('\'', '\''))
         self.assertIn('bonuses higher than +5', armor_note)
         self.assertEqual(self.limits['actualBonusCapByKind'], {'weapon': 5, 'armor': 5, 'shield': 5})
         self.assertEqual(self.limits['effectiveBonusCapByKind'], {'weapon': 10, 'armor': 10, 'shield': 10})
@@ -257,7 +257,7 @@ class AccessoryFidelityTest(unittest.TestCase):
 
     def test_activation_timing_matches_prose(self):
         timing = self.core['inventory']['magicAccessoryTables']['activationTimingByMethodId']
-        self.assertIn('standard action that doesn’t provoke', source_lines('SCROLLS STAVES AND WANDS.txt')[296])
+        self.assertIn('standard action that doesn\'t provoke', source_lines('SCROLLS STAVES AND WANDS.txt')[296])
         self.assertIn('standard action', source_lines('POTIONS RINGS AND RODS.txt')[16])
         self.assertIn('provokes attacks of opportunity', source_lines('POTIONS RINGS AND RODS.txt')[16])
         self.assertIn('full-round action', source_lines('POTIONS RINGS AND RODS.txt')[22])

@@ -971,7 +971,7 @@ def class_weapon_proficiencies(core, class_levels, race_id=None):
                    if item.get('proficiency') in (weapons.get('categories') or ())}
         listed = [str(name) for name in (weapons.get('specific') or ())]
         names.extend(listed)
-        raw = (prof.get('raw') or '').replace('\u2019', "'")
+        raw = (prof.get('raw') or '').replace('\'', "'")
         for base, qualifiers in re.findall(r'([a-z][a-z ]*?) \(([^)]+)\)', raw):
             base = base.strip().casefold()
             # The lazy capture may drag in preceding prose ('the crossbow'); the

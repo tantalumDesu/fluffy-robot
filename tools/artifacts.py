@@ -145,7 +145,7 @@ def catalog(lines, source):
     hurled = line_of('When hurled, on a successful attack the hammer emits a great noise')
     verify(hurled,
            'causing all creatures within 90 feet to be stunned for 1 round (Fortitude DC 15 negates)',
-           'The hammer’s range increment is 30 feet.')
+           'The hammer\'s range increment is 30 feet.')
     records['hammer-of-thunderbolts'] = dict(
         id='hammer-of-thunderbolts', name='Hammer of Thunderbolts', tier='minor',
         source=source(FILE, line=start), itemId='artifact:hammer-of-thunderbolts',
@@ -166,10 +166,10 @@ def catalog(lines, source):
                         source=source(FILE, line=hurled))))
     records['hammer-of-thunderbolts']['aura'] = aura_of(start)
 
-    start = line_of('Philosopher’s Stone:')
+    start = line_of('Philosopher\'s Stone:')
     verify(start,
-           'If the stone is broken open (break DC 20), a cavity is revealed at the stone’s heart.',
-           'A single philosopher’s stone can turn from up to 5,000 pounds of iron into silver, or '
+           'If the stone is broken open (break DC 20), a cavity is revealed at the stone\'s heart.',
+           'A single philosopher\'s stone can turn from up to 5,000 pounds of iron into silver, or '
            'up to 1,000 pounds of lead into gold.',
            'the quicksilver becomes unstable once the stone is opened and loses its potency within '
            '24 hours')
@@ -178,7 +178,7 @@ def catalog(lines, source):
            'it creates a special oil of life that acts as a true resurrection spell for any dead '
            'body it is sprinkled upon')
     records['philosophers-stone'] = dict(
-        id='philosophers-stone', name='Philosopher’s Stone', tier='minor',
+        id='philosophers-stone', name='Philosopher\'s Stone', tier='minor',
         source=source(FILE, line=start), itemId='artifact:philosophers-stone',
         resolution='reference-only', profile=dict(
             appearance='an ordinary, sooty piece of blackish rock',
@@ -225,7 +225,7 @@ def catalog(lines, source):
                               rodOfCancellation=dict(result='they negate each other in a '
                                                               'tremendous explosion',
                                                      radiusFt=60, damage='2d6x10'),
-                              noEffect=['dispel magic', 'mage’s disjunction'],
+                              noEffect=['dispel magic', 'mage\'s disjunction'],
                               seeAlso='talisman of the sphere',
                               source=source(FILE, line=gate_line))))
     records['sphere-of-annihilation']['aura'] = aura_of(sphere_heading)
@@ -308,7 +308,7 @@ def catalog(lines, source):
                          purity='if he is not exceptionally pure in thought and deed the victim '
                                 'gains its saving throw'),
             attack=dict(target='an evil (LE, NE, CE) divine spellcaster up to 100 feet away',
-                        effect='a flaming crack opens at the victim’s feet; she is swallowed up '
+                        effect='a flaming crack opens at the victim\'s feet; she is swallowed up '
                                'forever and sent hurtling to the center of the earth',
                         victimsSave=dict(kind='Reflex', dc=19,
                                          grantedWhen='the wielder is not exceptionally pure',
@@ -326,11 +326,11 @@ def catalog(lines, source):
            'This small adamantine loop and handle are useless to those unable to cast arcane spells.',
            'Characters who cannot cast arcane spells take 5d6 points of damage merely from picking '
            'up and holding a talisman of this sort.',
-           'a talisman of the sphere doubles the character’s modifier on his control check '
+           'a talisman of the sphere doubles the character\'s modifier on his control check '
            '(doubling both his Intelligence bonus and his character level for this purpose).',
            'If the wielder of a talisman establishes control, he need check for maintaining control '
            'only every other round thereafter.',
-           'the talisman’s power of control can be suppressed or canceled.')
+           'the talisman\'s power of control can be suppressed or canceled.')
     records['talisman-of-the-sphere'] = dict(
         id='talisman-of-the-sphere', name='Talisman of the Sphere', tier='minor',
         source=source(FILE, line=start),
@@ -341,7 +341,7 @@ def catalog(lines, source):
             material='adamantine loop and handle',
             nonArcaneWielder=dict(useless=True, pickupAndHoldingDamage='5d6',
                                   source=source(FILE, line=start)),
-            sphereControl=dict(doubles='the character’s modifier on his control check — both the '
+            sphereControl=dict(doubles='the character\'s modifier on his control check — both the '
                                        'Intelligence bonus and the character level',
                                maintenance='check only every other round after control is '
                                            'established',
@@ -377,7 +377,7 @@ def catalog(lines, source):
                                       'comes first', then='disappears',
                                 source=source(FILE, line=start + 4)),
             natural20=dict(cannotBeRidOfFor='as many months as he has points of Charisma',
-                           wishes='one wish for every 6 points of the character’s Charisma',
+                           wishes='one wish for every 6 points of the character\'s Charisma',
                            trapWarning=dict(withinFt=20, of='a mechanical or magic trap',
                                             onlyWhenHeld='if the talisman is not held, its '
                                                          'warning heat and pulses are of no avail'),
@@ -403,7 +403,7 @@ def catalog(lines, source):
                          purity='if she is not exceptionally foul and perverse in the sights of '
                                 'her evil deity the victim gains its saving throw'),
             attack=dict(target='a good (LG, NG, CG) divine spellcaster up to 100 feet away',
-                        effect='a flaming crack opens at the victim’s feet; she is swallowed up '
+                        effect='a flaming crack opens at the victim\'s feet; she is swallowed up '
                                'forever and sent hurtling to the center of the earth',
                         victimsSave=dict(kind='Reflex', dc=19,
                                          grantedWhen='the wielder is not exceptionally foul and '
@@ -454,7 +454,7 @@ def catalog(lines, source):
                            'round at 10th caster level.')
     orb_powers = {}
     for i, line in enumerate(text[powers_intro:], powers_intro + 1):
-        if line.startswith('The Saint’s Mace:'):
+        if line.startswith('The Saint\'s Mace:'):
             break
         match = re.match(r'^    (\w+) Dragon Orb: (.+)$', line)
         if match:
@@ -474,7 +474,7 @@ def catalog(lines, source):
                                     note='spell resistance is not useful against this effect'),
                           source=source(FILE, line=start)),
             bestowal=dict(acAndSaveBonuses='of the dragon within — these values REPLACE the '
-                                           'character’s own, better or worse, and cannot be '
+                                           'character\'s own, better or worse, and cannot be '
                                            'modified short of ridding the character of the Orb',
                           breathImmunity='of the keyed dragon variety — but only the breath weapon',
                           breathWeaponUse='3/day, the breath weapon of the dragon in the Orb',
@@ -498,13 +498,13 @@ def catalog(lines, source):
                                   source=source(FILE, line=powers_intro))))
     records['orbs-of-dragonkind']['aura'] = None
 
-    start = line_of('The Saint’s Mace:')
+    start = line_of('The Saint\'s Mace:')
     verify(start,
-           'The saint’s mace has a +5 enhancement bonus and functions as a heavy mace with the '
+           'The saint\'s mace has a +5 enhancement bonus and functions as a heavy mace with the '
            'holy, axiomatic, and disruption special abilities.',
            'The wielder can project searing light from the mace at will, at caster level 20th.')
     records['saints-mace'] = dict(
-        id='saints-mace', name='The Saint’s Mace', tier='major',
+        id='saints-mace', name='The Saint\'s Mace', tier='major',
         source=source(FILE, line=start), itemId='artifact:saints-mace',
         resolution='reference-only', aura=None, profile=dict(
             weapon=dict(base='heavy mace', enhancementBonus=5,
@@ -547,7 +547,7 @@ def catalog(lines, source):
            'The Shield of the Sun also grants spell resistance 15 to its wielder.',
            'It absorbs the first 10 points of damage from any energy attack (fire, cold, acid, '
            'electricity, or sonic).',
-           'once per year the shield’s owner must undertake a quest (no saving throw to avoid) at '
+           'once per year the shield\'s owner must undertake a quest (no saving throw to avoid) at '
            'the behest of a lawful good deity.',
            'A character who is evil or chaotic (LE, NE, CE, CN, CG) gains four negative levels if '
            'she attempts to use this artifact.')
@@ -571,7 +571,7 @@ def catalog(lines, source):
                                    alignments=['LE', 'NE', 'CE', 'CN', 'CG'],
                                    neverActualLevelLoss=True, remainWhileInHand=True,
                                    cannotBeOvercome='including restoration spells',
-                                   disappearWhen='the shield is stowed or leaves the wearer’s '
+                                   disappearWhen='the shield is stowed or leaves the wearer\'s '
                                                  'possession',
                                    source=source(FILE, line=start + 4))))
     records['shield-of-the-sun']['aura'] = None

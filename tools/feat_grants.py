@@ -32,7 +32,7 @@ def weapon_proficiency_grants(core, picks):
 
 
 def critical_profile(raw, *, expanded=False):
-    match = re.fullmatch(r'(?:(\d+)[–-]20/)?[x×](\d+)', raw or '')
+    match = re.fullmatch(r'(?:(\d+)[–-]20/)?[xx](\d+)', raw or '')
     if not match:
         return None
     minimum, multiplier = int(match[1] or 20), int(match[2])

@@ -27,7 +27,7 @@ def detach_figure(core, inventory, encounter, actor_id, instance_id, *, attempt_
             attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the wearer’s turn')
+        raise ValueError('Not the wearer\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = definition.get('figureProfile')
@@ -48,7 +48,7 @@ def detach_figure(core, inventory, encounter, actor_id, instance_id, *, attempt_
     registry = core['companions']['undeadCreaturesById']
     creature = registry.get(figure_id)
     if not creature:
-        raise ValueError(f'The figure’s creature is not registered: {figure_id}')
+        raise ValueError(f'The figure\'s creature is not registered: {figure_id}')
     spent = spend_action(encounter, confirmed_action)
     updated = deepcopy(inventory)
     remaining = list(figures)

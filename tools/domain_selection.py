@@ -19,7 +19,7 @@ except ImportError:  # direct (non-package) imports in sandboxed test runs
 
 HEADING = re.compile(r'^([A-Z ]+) DOMAIN\s*\r?$')
 PREREQUISITE = re.compile(
-    r'^Prerequisite: A cleric\u2019s alignment must be within one step of ([a-z ]+)\.\s*\r?$')
+    r"^Prerequisite: A cleric's alignment must be within one step of ([a-z ]+)\.\s*\r?$")
 AXES = {'lawful': ('orderAxis', 'law'), 'chaotic': ('orderAxis', 'chaos'),
         'good': ('moralAxis', 'good'), 'evil': ('moralAxis', 'evil')}
 NEUTRAL = dict(orderAxis='neutral', moralAxis='neutral')
@@ -184,9 +184,9 @@ def cleric_deity_prompt(core, character):
             requiredDomainIds=domains,
             neutralClericRequiresNeutralDeity=alignment_id == 'N',
         ),
-        prompt=('Name this cleric’s deity (DM fiat): the deity’s alignment must be within one '
+        prompt=('Name this cleric\'s deity (DM fiat): the deity\'s alignment must be within one '
                 f'step of {alignments[alignment_id]["name"]} — candidates: {candidate_names}. '
-                f'The deity’s domain list must include {domain_names}. Confirm with the '
+                f'The deity\'s domain list must include {domain_names}. Confirm with the '
                 'deity-known fact, or pass an explicit deity alignment to check a specific '
                 'named deity.'),
     )

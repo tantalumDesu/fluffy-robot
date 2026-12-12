@@ -112,7 +112,7 @@ source text for everything else.
 
 Parse `SKILLS.txt`'s Use Magic Device table and prose once. Trigger items use DC 20 for class-list
 emulation; scroll class-list emulation uses DC 20 + item caster level, and inadequate ability has a
-**separate** emulation check (result − 15). Deciphering, blind activation, race, class feature, and
+**separate** emulation check (result – 15). Deciphering, blind activation, race, class feature, and
 alignment emulation are different tasks. Keep natural 1 **plus failure** as a 24-hour lock for the
 same actor and item, not a broken item or a party-wide lock. Use a supplied natural die and total
 where the rule needs both. Do not grant class features, spell slots, actual alignment changes, or

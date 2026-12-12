@@ -146,7 +146,7 @@ def attempt_charm(core, inventory, encounter, actor_id, instance_id, *, attempt_
             or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     item = inventory['itemsByInstanceId'].get(instance_id)
     if item is None:
         raise ValueError('No such ring instance')
@@ -160,10 +160,10 @@ def attempt_charm(core, inventory, encounter, actor_id, instance_id, *, attempt_
         raise ValueError('The absolute protection is already lost — no further '
                          'attempt at charming can be made')
     if confirmed_action not in _ACTIONS:
-        raise ValueError('Confirm the charm attempt’s action (the family baseline is a '
+        raise ValueError('Confirm the charm attempt\'s action (the family baseline is a '
                          'standard action)')
     if not isinstance(caller_provokes, bool):
-        raise ValueError('Confirm whether the charm attempt provokes (the corpus’s AoO '
+        raise ValueError('Confirm whether the charm attempt provokes (the corpus\'s AoO '
                          'table is untranscribed)')
     updated = deepcopy(inventory)
     ring_state = (updated['itemsByInstanceId'][instance_id]
@@ -210,7 +210,7 @@ def cast_power(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
             or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     item = inventory['itemsByInstanceId'].get(instance_id)
     if item is None:
         raise ValueError('No such ring instance')
@@ -221,18 +221,18 @@ def cast_power(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
         raise ValueError('Wear the ring to use its powers')
     power = profile['variantPowersById'].get(power_id)
     if not power:
-        raise ValueError(f'The {profile["element"]} ring’s powers are: '
+        raise ValueError(f'The {profile["element"]} ring\'s powers are: '
                          f'{sorted(profile["variantPowersById"])}')
     if confirmed_action not in _ACTIONS:
         raise ValueError('Confirm the activation action (the ring family baseline is a '
                          'standard action that does not provoke)')
     if not isinstance(caller_provokes, bool):
-        raise ValueError('Confirm whether the cast provokes (the corpus’s AoO table is '
+        raise ValueError('Confirm whether the cast provokes (the corpus\'s AoO table is '
                          'untranscribed)')
     catalog = core['effects']['spellEffectsBySpellId']
     spell_id = power['spellId']
     if spell_id not in catalog:
-        raise ValueError(f'The power’s spell has no typed effects: {spell_id}')
+        raise ValueError(f'The power\'s spell has no typed effects: {spell_id}')
     cadence = power['cadence']
     working_state = deepcopy(state)
     if cadence['kind'] == 'per-day':
@@ -247,7 +247,7 @@ def cast_power(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
     power_choices = dict(choices or {})
     if power.get('fixedEnergyType'):
         if power_choices.get('energyType') not in (None, power['fixedEnergyType']):
-            raise ValueError(f'This ring’s resist energy is fixed to '
+            raise ValueError(f'This ring\'s resist energy is fixed to '
                              f'{power["fixedEnergyType"]}')
         power_choices['energyType'] = power['fixedEnergyType']
     clock = encounter_clock(encounter)

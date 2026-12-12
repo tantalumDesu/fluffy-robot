@@ -34,7 +34,7 @@ def _bracelet(core, inventory, instance_id):
 
 def _turn(encounter, actor_id):
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the owner’s turn')
+        raise ValueError('Not the owner\'s turn')
 
 
 def _carried(item, actor_id):
@@ -119,7 +119,7 @@ def call_charm(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
                    arrivesWithGear=True, knowsCallerText=profile['knowsCallerText'],
                    charmConsumed=True, charmsRemaining=len(remaining),
                    worldResolution='caller-side — the keyed traveler and her gear '
-                                   'are brought to the owner’s spot',
+                                   'are brought to the owner\'s spot',
                    status='called')
     updated.setdefault('resolvedItemUses', {})[attempt_id] = receipt
     return updated, spent, receipt

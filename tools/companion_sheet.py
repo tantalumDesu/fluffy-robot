@@ -3,6 +3,12 @@ import re
 
 from fractions import Fraction
 
+
+def _signed(text):
+    """A printed signed number; the canon's minus sign is the en dash."""
+    return int(text.replace('\u2013', '-').replace('\u2212', '-'))
+
+
 if __package__:
     from .condition_rules import condition_state, condition_policies, expand_conditions
     from .natural_weapons import creature_roster, project as project_natural, source_improved_natural_attacks
@@ -87,8 +93,8 @@ def project_paladin_mount(core, history, link, base, sheet, *, after_level_loss=
             delta = ability_mod(scores['str']) // 2 - ability_mod(base['abilityScores']['str']) // 2
         else:
             delta = strength_delta
-        if match := re.fullmatch(r'(\d+d\d+)([+-]\d+)?', attack['damageText']):
-            modifier = int(match[2] or 0) + delta
+        if match := re.fullmatch(r'(\d+d\d+)([+\u2013-]\d+)?', attack['damageText']):
+            modifier = _signed(match[2] or '0') + delta
             entry['damageText'] = match[1] + (f'{modifier:+d}' if modifier else '')
         natural.append(entry)
     from .creature_size import carrying_limits
@@ -112,7 +118,7 @@ def project_paladin_mount(core, history, link, base, sheet, *, after_level_loss=
                 spellResistance=level + 5 if level >= 15 else None,
                 specialAbilities=[ability for tier in rows if tier['minEffectiveLevel'] <= level
                                   for ability in tier['special'].split(', ')], advancementSource=row['source'],
-                needsReview=['Record bonus-HD skill and feat choices and adjudicate the mount’s special abilities.']
+                needsReview=['Record bonus-HD skill and feat choices and adjudicate the mount\'s special abilities.']
                 + (['Record remaining bonus d8 HP rolls.'] if len(rolls) < bonus_hd else []))
 
 
@@ -411,10 +417,10 @@ def project_creature(core, history, link, *, active_effects=(), condition_ids=()
         speed = re.match(r'(?:Land )?(\d+) ft', fields.get('Speed', ''), re.I)
         if speed:
             sheet.setdefault('landSpeedFt', int(speed[1]))
-        if 'saves' not in sheet and (saves := re.fullmatch(r'([+-]?\d+)\s*/\s*([+-]?\d+)\s*/\s*([+-]?\d+)', fields.get('Fort / Ref / Will', ''))):
-            sheet['saves'] = dict(zip(('fort', 'ref', 'will'), map(int, saves.groups())))
-        if combat := re.fullmatch(r'([+-]?\d+)\s*/\s*([+-]?\d+)', fields.get('Base Attack / Grapple', '')):
-            sheet.update(baseAttackBonus=int(combat[1]), grappleBonus=int(combat[2]))
+        if 'saves' not in sheet and (saves := re.fullmatch(r'([+\u2013-]?\d+)\s*/\s*([+\u2013-]?\d+)\s*/\s*([+\u2013-]?\d+)', fields.get('Fort / Ref / Will', ''))):
+            sheet['saves'] = dict(zip(('fort', 'ref', 'will'), map(_signed, saves.groups())))
+        if combat := re.fullmatch(r'([+\u2013-]?\d+)\s*/\s*([+\u2013-]?\d+)', fields.get('Base Attack / Grapple', '')):
+            sheet.update(baseAttackBonus=_signed(combat[1]), grappleBonus=_signed(combat[2]))
         sheet.update(hitDiceText=hd_text, featNames=base.get('featNames', []),
                      instanceId=link['instanceId'], definitionId=key, name=base['name'],
                      role='pack-animal' if role == 'pack-animal' else 'ordinary-mount',
@@ -622,9 +628,9 @@ def project_companion(core, history, link, *, master_max_hp=None, master_skill_r
                                      if value['total'] is not None}
             if any(value['total'] is None for value in projected_skills.values()):
                 review.append('Confirm familiar non-rank skill modifiers before using totals.')
-            review.append('Confirm that each skill is within the familiar’s capabilities.')
+            review.append('Confirm that each skill is within the familiar\'s capabilities.')
         if improved:
-            review.append('Confirm the improved familiar’s base save bonuses when they differ from the standard familiar defaults.')
+            review.append('Confirm the improved familiar\'s base save bonuses when they differ from the standard familiar defaults.')
         base_saves = link.get('baseSaveBonuses', dict(fort=2, ref=2, will=0))
         result['saves'] = {save: max(base_saves[save], combat[save]) + ability_mod(scores[ability])
                            for save, ability in (('fort', 'con'), ('ref', 'dex'), ('will', 'wis'))}
@@ -777,11 +783,11 @@ def project_companion(core, history, link, *, master_max_hp=None, master_skill_r
                     roster = [*roster, dict(attack, count=1, attackBonus=attack['attackBonus'] + multiattack['fallbackAttackPenalty'],
                                            attackLabel='Companion extra primary attack')]
                 else:
-                    review.append('Confirm the primary natural weapon for the companion’s extra attack.')
+                    review.append('Confirm the primary natural weapon for the companion\'s extra attack.')
             elif not source_multiattack and not selected_multiattack:
                 result['companionBonusFeatIds'] = [multiattack['featId']]
         else:
-            review.append('Confirm the routine’s primary and secondary attacks for Multiattack.')
+            review.append('Confirm the routine\'s primary and secondary attacks for Multiattack.')
 
     # Source attacks already contain source feats. Never infer which entries
     # are secondary from their numerical bonus: different attacks may have

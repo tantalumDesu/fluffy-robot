@@ -57,11 +57,11 @@ Weapon Focus
 
 Description
 
-This beast’s body resembles that of a muscular lion. Its head and front legs are those of a great eagle, and it has a pair of large, golden wings.
+This beast's body resembles that of a muscular lion. Its head and front legs are those of a great eagle, and it has a pair of large, golden wings.
 
 Griffons are powerful, majestic creatures with the characteristics of both lions and eagles. They hunt all manner of prey but favor the flesh of horses above all else.
 
-From nose to tail, an adult griffon can measure as much as 8 feet. Neither males nor females are endowed with a mane. A pair of broad, golden wings emerge from the creature’s back and span 25 feet or more. A griffon weighs about 500 pounds.
+From nose to tail, an adult griffon can measure as much as 8 feet. Neither males nor females are endowed with a mane. A pair of broad, golden wings emerge from the creature's back and span 25 feet or more. A griffon weighs about 500 pounds.
 
 Griffons make their homes in high places, swooping down with a shrill, eaglelike cry to attack their prey. Although both aggressive and territorial, they are also intelligent enough to avoid obviously powerful enemies. They almost always attack horses, however, and any who attempt to protect horses from a hungry griffon often end up on the menu themselves.
 
@@ -221,11 +221,11 @@ Flyby Attack
 
 Description
 
-Giant eagles are intelligent, keen-eyed birds of prey that sometimes associate with good creatures. Giant eagles attack creatures that appear threatening, especially those intent on raiding the eagles’ nest for eggs or fledglings, which fetch a handsome price in many civilized areas. Young eagles can be trained and are prized as aerial mounts. A typical giant eagle stands about 10 feet tall, has a wingspan of up to 20 feet, and resembles its smaller cousins in nearly every way except size. It weighs about 500 pounds.
+Giant eagles are intelligent, keen-eyed birds of prey that sometimes associate with good creatures. Giant eagles attack creatures that appear threatening, especially those intent on raiding the eagles' nest for eggs or fledglings, which fetch a handsome price in many civilized areas. Young eagles can be trained and are prized as aerial mounts. A typical giant eagle stands about 10 feet tall, has a wingspan of up to 20 feet, and resembles its smaller cousins in nearly every way except size. It weighs about 500 pounds.
 
 Combat
 
-A giant eagle typically attacks from a great height, diving earthward at tremendous speed. When it cannot dive, it uses its powerful talons and slashing beak to strike at its target’s head and eyes.
+A giant eagle typically attacks from a great height, diving earthward at tremendous speed. When it cannot dive, it uses its powerful talons and slashing beak to strike at its target's head and eyes.
 
 A solitary giant eagle is typically hunting or patrolling in the vicinity of its nest and generally ignores creatures that do not appear threatening. A mated pair attacks in concert, making repeated diving attacks to drive away intruders, and fights to the death to defend their nest or hatchlings.
 
@@ -280,7 +280,7 @@ Challenge Rating
 Alignment
     Usually Neutral-Good
 Organization
-    Solitary, pair, or company (3−5)
+    Solitary, pair, or company (3–5)
 Treasure
     None
 Environment
@@ -297,7 +297,7 @@ Description
 
 Giant owls are nocturnal birds of prey, feared for their ability to hunt and attack in near silence. They are intelligent, and though naturally suspicious, sometimes associate with good creatures.
 
-They attack creatures that appear threatening, especially those intent on raiding the owls’ nest for eggs or fledglings, which fetch a handsome price in many civilized areas. Young owls can be trained and are prized as aerial mounts.
+They attack creatures that appear threatening, especially those intent on raiding the owls' nest for eggs or fledglings, which fetch a handsome price in many civilized areas. Young owls can be trained and are prized as aerial mounts.
 
 A typical giant owl stands about 9 feet tall, has a wingspan of up to 20 feet, and resembles its smaller cousins in nearly every way except size.
 
@@ -458,7 +458,7 @@ Web-spinners often create sheets of sticky webbing from 5 to 60 feet square, dep
 
 A monstrous spider can move across its own web at its climb speed and can pinpoint the location of any creature touching its web.
 
-Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
+Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider's webs.
 
 Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher.
 
@@ -546,7 +546,7 @@ Once per day a unicorn can use greater teleport to move anywhere within its home
 
 A unicorn can use cure light wounds three times per day and cure moderate wounds once per day (caster level 5th) by touching a wounded creature with its horn. Once per day it can use neutralize poison (DC 21, caster level 8th) with a touch of its horn. The save DC is Charisma-based.
 
-Wild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that a unicorn has a +6 racial bonus on the check.
+Wild Empathy (Ex): This power works like the druid's wild empathy class feature, except that a unicorn has a +6 racial bonus on the check.
 
 Skills: Unicorns have a +4 racial bonus on Move Silently checks. *Unicorns have a +3 competence bonus on Survival checks within the boundaries of their forest.
 
@@ -637,7 +637,7 @@ Combat
 
 Celestial chargers normally attack only when defending themselves. They either charge, impaling foes with their horns like lances, or strike with their hooves. The horn is a +3 magic weapon, though its power fades if removed from the celestial charger.
 
-A celestial charger’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A celestial charger's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
 Magic Circle against Evil (Su): This ability continuously duplicates the effect of the spell. A celestial charger cannot suppress this ability.
 
@@ -649,7 +649,7 @@ Once per day a celestial charger can use greater teleport to move anywhere withi
 
 A celestial charger can use cure light wounds three times per day and cure moderate wounds once per day (caster level 5th) by touching a wounded creature with its horn. Once per day it can use neutralize poison (DC 20, caster level 8th) with a touch of its horn. The save DC is Charisma-based.
 
-Wild Empathy (Ex): This power works like the druid’s wild empathy class feature, except that a celestial charger has a +6 racial bonus on the check.
+Wild Empathy (Ex): This power works like the druid's wild empathy class feature, except that a celestial charger has a +6 racial bonus on the check.
 
 Skills: Celestial chargers have a +4 racial bonus on Move Silently checks. *Celestial chargers have a +3 competence bonus on Survival checks within the boundaries of their forest.
 

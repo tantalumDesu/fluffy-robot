@@ -261,7 +261,7 @@ def bonus_hd_advancement(core, rule, base_hd, bonus_hd, intelligence, records, *
                or pick['ranks'] not in (pick['points'], pick['points'] / 2) for pick in allocations):
             raise ValueError('Record confirmed skill points and ranks at class or cross-class cost')
         if sum(pick['points'] for pick in allocations) > budget:
-            raise ValueError('Bonus-HD skill allocation exceeds that Hit Die’s budget')
+            raise ValueError('Bonus-HD skill allocation exceeds that Hit Die\'s budget')
         if feat and (mindless or (base_hd + index) % feat_interval or feat['featId'] not in feat_catalog):
             raise ValueError('No valid feat slot at that bonus Hit Die')
         suppress_feat = False

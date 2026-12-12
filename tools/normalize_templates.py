@@ -120,7 +120,7 @@ def normalize(catalogue):
                     unsupported.append(dict(operation='remove', **fact, rawLine=i))
                 elif value.isdecimal() and stats['parsed'].get(abbr.lower()) == int(value):
                     unsupported.append(dict(operation='set', **fact, value=int(value), rawLine=i))
-            elif match := re.fullmatch(r'Darkvision (\d+)[’\']', text, re.I):
+            elif match := re.fullmatch(r"Darkvision (\d+)['\']", text, re.I):
                 record('darkvisionFeet', int(match[1]), i)
             elif match := re.fullmatch(r'(Acid|Cold|Electricity|Fire|Sonic) Resistance (\d+)', text, re.I):
                 record('energyResistance', dict(damageType=match[1].title(), value=int(match[2])), i, many=True)

@@ -148,4 +148,4 @@ Ex-Bards
 
 A bard who becomes lawful in alignment cannot progress in levels as a bard, though he retains all his bard abilities.
 
-Starting Wealth: 4d4×10 gp (average 100 gp). First character level only.
+Starting Wealth: 4d4x10 gp (average 100 gp). First character level only.

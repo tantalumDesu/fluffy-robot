@@ -175,7 +175,7 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
         if extra:
             blocked.append('Barded mounts cannot carry cargo outside normal saddlebags')
     if bags > limits[rules['saddlebagsLimitBand'] + 'Lb']:
-        blocked.append('Saddlebags exceed the mount’s light-load allowance')
+        blocked.append('Saddlebags exceed the mount\'s light-load allowance')
     if armor:
         base = items[armor['baseArmorId']]
         armor_stats = {key: base[key] for key in ('armorClassBonus', 'maxDexBonus', 'armorCheckPenalty', 'arcaneSpellFailurePercent') if key in base}

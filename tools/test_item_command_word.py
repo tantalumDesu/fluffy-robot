@@ -275,7 +275,7 @@ class ProvocationRulingTest(unittest.TestCase):
     """2026-12-07 corpus ruling: Table: Actions in Combat is transcribed.
 
     Command-word activation never provokes ("Spell Trigger, Command Word, or
-    Use-Activated Items: … does not provoke attacks of opportunity", backed by
+    Use-Activated Items: ... does not provoke attacks of opportunity", backed by
     the table row "Activate a magic item other than a potion or oil — No");
     the item prose's standard action stands and `caller_provokes` keeps
     confirming prose exceptions only.

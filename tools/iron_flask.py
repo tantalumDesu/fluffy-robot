@@ -46,7 +46,7 @@ def capture_creature(core, inventory, encounter, actor_id, instance_id, *, attem
             attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the commanding user’s turn')
+        raise ValueError('Not the commanding user\'s turn')
     item, definition, profile = _flask(core, inventory, instance_id)
     if item['location'] != dict(kind='carrier', actorId=actor_id):
         raise ValueError('The flask must be carried by the commanding user')
@@ -90,7 +90,7 @@ def free_creature(core, inventory, encounter, actor_id, instance_id, *, attempt_
             attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the freeing user’s turn')
+        raise ValueError('Not the freeing user\'s turn')
     item, definition, profile = _flask(core, inventory, instance_id)
     if item['location'] != dict(kind='carrier', actorId=actor_id):
         raise ValueError('The flask must be carried by the freeing user')

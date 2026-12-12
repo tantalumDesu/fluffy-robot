@@ -58,7 +58,7 @@ Horseshoes of speed	3,000 gp
 Rope of climbing	3,000 gp
 Dust of disappearance	3,500 gp
 Lens of detection	3,500 gp
-Vestment, druid’s	3,750 gp
+Vestment, druid's	3,750 gp
 Figurine of wondrous power, silver raven	3,800 gp
 Amulet of health +2	4,000 gp
 Bracers of armor +2	4,000 gp
@@ -143,7 +143,7 @@ Golem manual, clay	12,000 gp
 Medallion of thoughts	12,000 gp
 Pipes of pain	12,000 gp
 Blessed book	12,500 gp
-Belt, monk’s	13,000 gp
+Belt, monk's	13,000 gp
 Gem of brightness	13,000 gp
 Lyre of building	13,000 gp
 Cloak of arachnida	14,000 gp

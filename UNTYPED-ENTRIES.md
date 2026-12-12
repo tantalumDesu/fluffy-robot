@@ -85,14 +85,14 @@ generation table; the profiles carry the prose facts and machines land per item 
 > (only when using this weapon), and strikes dead any giant upon whom it scores a hit (Fortitude DC
 > 20 negates the death effect but not the damage).
 
-### Philosopher’s Stone
+### Philosopher's Stone
 
 `philosophers-stone` — INTELLIGENT & ARTIFACTS.txt line 323.
 
-> Philosopher’s Stone: This rare substance appears to be an ordinary, sooty piece of blackish rock.
-> If the stone is broken open (break DC 20), a cavity is revealed at the stone’s heart. This cavity
+> Philosopher's Stone: This rare substance appears to be an ordinary, sooty piece of blackish rock.
+> If the stone is broken open (break DC 20), a cavity is revealed at the stone's heart. This cavity
 > is lined with a magical type of quicksilver that enables any arcane spellcaster to transmute base
-> metals (iron and lead) into silver and gold. A single philosopher’s stone can turn from up to
+> metals (iron and lead) into silver and gold. A single philosopher's stone can turn from up to
 > 5,000 pounds of iron into silver, or up to 1,000 pounds of lead into gold. However, the
 > quicksilver becomes unstable once the stone is opened and loses its potency within 24 hours, so
 > all transmutations must take place within that period.
@@ -103,7 +103,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 > Staff of the Magi: A long wooden staff, shod in iron and inscribed with sigils and runes of all
 > types, this potent artifact contains many spell powers and other functions. Some of its powers use
-> charges, while others don’t. The following powers do not use charges:
+> charges, while others don't. The following powers do not use charges:
 
 ### Talisman of Pure Good
 
@@ -164,12 +164,12 @@ generation table; the profiles carry the prose facts and machines land per item 
 > to the Orb. Finally, a character possessing an Orb can herself use the breath weapon of the dragon
 > in the Orb three times per day.
 
-### The Saint’s Mace
+### The Saint's Mace
 
 `saints-mace` — INTELLIGENT & ARTIFACTS.txt line 445.
 
-> The Saint’s Mace: This relic appears to be a simple, well-used cudgel, but its simple appearance
-> hides great power. The saint’s mace has a +5 enhancement bonus and functions as a heavy mace with
+> The Saint's Mace: This relic appears to be a simple, well-used cudgel, but its simple appearance
+> hides great power. The saint's mace has a +5 enhancement bonus and functions as a heavy mace with
 > the holy, axiomatic, and disruption special abilities. The wielder can project searing light from
 > the mace at will, at caster level 20th.
 
@@ -190,9 +190,9 @@ generation table; the profiles carry the prose facts and machines land per item 
 > The Shield of the Sun: This +5 large shield, emblazoned with the symbol of the sun, allows the
 > wielder to cast spells as if she were a 20th-level paladin with a Wisdom score of 20. The spells
 > gained are cumulative with any existing spells per day that the character might have, even if
-> she’s already a paladin. The Shield of the Sun also grants spell resistance 15 to its wielder. It
+> she's already a paladin. The Shield of the Sun also grants spell resistance 15 to its wielder. It
 > absorbs the first 10 points of damage from any energy attack (fire, cold, acid, electricity, or
-> sonic). In return for all this, once per year the shield’s owner must undertake a quest (no saving
+> sonic). In return for all this, once per year the shield's owner must undertake a quest (no saving
 > throw to avoid) at the behest of a lawful good deity.
 
 ---

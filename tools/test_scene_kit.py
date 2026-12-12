@@ -116,7 +116,7 @@ class ReputationInteractionTest(unittest.TestCase):
 
 
 class ComposeSceneTest(unittest.TestCase):
-    """One receipt for the whole scene: light × darkvision, sounds, pairs."""
+    """One receipt for the whole scene: light x darkvision, sounds, pairs."""
 
     @classmethod
     def setUpClass(cls):

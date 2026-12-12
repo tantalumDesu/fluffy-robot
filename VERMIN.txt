@@ -11,7 +11,7 @@ Vermin have the following features.
     Good Fortitude saves.
     Skill points equal to (2 + Int modifier, minimum 1) per Hit Die, with quadruple skill points for the first Hit Die, if the vermin has an Intelligence score. However, most vermin are mindless and gain no skill points or feats.
 
-Vermin Traits: Vermin possess the following traits (unless otherwise noted in a creature’s entry).
+Vermin Traits: Vermin possess the following traits (unless otherwise noted in a creature's entry).
 
     Mindless: No Intelligence score, and immunity to all mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects).
     Darkvision out to 60 feet.
@@ -44,7 +44,7 @@ Special Qualities:	Scent, vermin traits
 Saves:	Fort +3, Ref +0, Will +0
 Abilities:	Str 10, Dex 10, Con 10, Int —, Wis 11, Cha 9
 Skills:	Climb +8
-Feats:	Track
+Feats:	Track B
 Environment:	Temperate plains
 Organization:	Gang (2–6) or crew (6–11 plus 1 giant ant soldier)
 Challenge Rating:	1
@@ -76,7 +76,7 @@ Special Qualities:	Scent, vermin traits
 Saves:	Fort +4, Ref +0, Will +1
 Abilities:	Str 14, Dex 10, Con 13, Int —, Wis 13, Cha 11
 Skills:	Climb +10
-Feats:	Track
+Feats:	Track B
 Environment:	Temperate plains
 Organization:	Solitary or gang (2–4)
 Challenge Rating:	2
@@ -110,7 +110,7 @@ Special Qualities:	Scent, vermin traits
 Saves:	Fort +5, Ref +0, Will +2
 Abilities:	Str 16, Dex 9, Con 13, Int —, Wis 13, Cha 11
 Skills:	—
-Feats:	Track
+Feats:	Track B
 Environment:	Temperate plains
 Organization:	Hive (1 plus 10–100 workers and 5–20 soldiers)
 Challenge Rating:	2
@@ -198,7 +198,7 @@ Space/Reach:	50 ft./40 ft.
 Special Attacks:	Trample 30d10+24, acid cloud
 Special Qualities:	Darkvision 300 ft., SR 60, DR 20/–
 Saves:	Fort +84, Ref +52, Will +42
-Abilities:	Str 42, Dex 31, Con 46, Int –, Wis 10, Cha 9
+Abilities:	Str 42, Dex 31, Con 46, Int —, Wis 10, Cha 9
 Skills:	Jump +31, Listen +0, Spot +0
 Feats:	—
 Environment:	Any land
@@ -240,7 +240,7 @@ Alignment:	Always neutral
 Advancement:	2–3 HD (Small)
 Level Adjustment:	—
 
-These luminous nocturnal insects are prized by miners and adventurers. They have two glands, one above each eye, that produce a red glow. The glands’ luminosity persists for 1d6 days after removal from the beetle, illuminating a roughly circular area with a 10-foot radius. Giant fire beetles are about 2 feet long.
+These luminous nocturnal insects are prized by miners and adventurers. They have two glands, one above each eye, that produce a red glow. The glands' luminosity persists for 1d6 days after removal from the beetle, illuminating a roughly circular area with a 10-foot radius. Giant fire beetles are about 2 feet long.
 
 GIANT STAG BEETLE
 Size/Type:	Large Vermin
@@ -285,7 +285,7 @@ Special Qualities:	Darkvision 60 ft., immune to weapon damage, swarm traits, tre
 Saves:	Fort +5, Ref +7, Will +3
 Abilities:	Str 1, Dex 19, Con 8, Int —, Wis 10, Cha 2
 Skills:	Climb +12, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Solitary, tangle (2–4 swarms), or colony (7–12 swarms)
 Challenge Rating:	4
@@ -319,7 +319,7 @@ Special Qualities:	Darkvision 60 ft., vermin traits
 Saves:	Fort +2, Ref +2, Will +0
 Abilities:	Str 1, Dex 15, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +10, Hide +18, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Colony (8–16)
 Challenge Rating:	1/8
@@ -332,7 +332,7 @@ Monstrous centipedes tend to attack anything that resembles food, biting with th
 Size	Fort DC	Damage
 Tiny	10	1 Dex
 
-Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
+Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede's size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
 Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
@@ -352,7 +352,7 @@ Special Qualities:	Darkvision 60 ft., vermin traits
 Saves:	Fort +2, Ref +2, Will +0
 Abilities:	Str 5, Dex 15, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +10, Hide +14, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Colony (2–5) or swarm (6–11)
 Challenge Rating:	1/4
@@ -365,7 +365,7 @@ Monstrous centipedes tend to attack anything that resembles food, biting with th
 Size	Fort DC	Damage
 Small	10	1d2 Dex
 
-Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
+Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede's size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
 Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
@@ -385,7 +385,7 @@ Special Qualities:	Darkvision 60 ft., vermin traits
 Saves:	Fort +2, Ref +2, Will +0
 Abilities:	Str 9, Dex 15, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +10, Hide +10, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Solitary or colony (2–5)
 Challenge Rating:	1/2
@@ -398,7 +398,7 @@ Monstrous centipedes tend to attack anything that resembles food, biting with th
 Size	Fort DC	Damage
 Medium	10	1d3 Dex
 
-Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
+Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede's size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
 Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
@@ -418,7 +418,7 @@ Special Qualities:	Darkvision 60 ft., vermin traits
 Saves:	Fort +3, Ref +3, Will +1
 Abilities:	Str 13, Dex 15, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +10, Hide +6, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Solitary or colony (2–5)
 Challenge Rating:	1
@@ -431,7 +431,7 @@ Monstrous centipedes tend to attack anything that resembles food, biting with th
 Size	Fort DC	Damage
 Large	11	1d4 Dex
 
-Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
+Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede's size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
 Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
@@ -464,7 +464,7 @@ Monstrous centipedes tend to attack anything that resembles food, biting with th
 Size	Fort DC	Damage
 Huge	14	1d6 Dex
 
-Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
+Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede's size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
 Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
@@ -497,7 +497,7 @@ Monstrous centipedes tend to attack anything that resembles food, biting with th
 Size	Fort DC	Damage
 Gargantuan	17	1d8 Dex
 
-Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
+Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede's size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
 Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
@@ -530,7 +530,7 @@ Monstrous centipedes tend to attack anything that resembles food, biting with th
 Size	Fort DC	Damage
 Colossal	23	2d6 Dex
 
-Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede’s size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
+Poison (Ex): A monstrous centipede has a poisonous bite. The details vary by the centipede's size, as shown on the table above. The save DCs are Constitution-based. The indicated damage is both initial and secondary damage.
 
 Skills: Monstrous centipedes have a +4 racial bonus on Spot checks, and a +8 racial bonus on Climb and Hide checks. They can use either their Strength or Dexterity modifier for Climb checks, whichever is higher. Monstrous centipedes can take 10 on Climb checks, even if threatened or distracted.
 
@@ -548,7 +548,7 @@ Space/Reach:	50 ft./40 ft.
 Special Attacks:	Poison
 Special Qualities:	Darkvision 300 ft., SR 50, DR 10/–
 Saves:	Fort +75, Ref +55, Will +42
-Abilities:	Str 33, Dex 37, Con 29, Int –, Wis 10, Cha 2
+Abilities:	Str 33, Dex 37, Con 29, Int —, Wis 10, Cha 2
 Skills:	Climb +19, Hide +1, Jump +31, Spot +8
 Feats:	—
 Environment:	Any land
@@ -657,7 +657,7 @@ Blinding (Ex): Any living creature that begins its turn with a ruin swarm in its
 
 Blindsense (Ex): The ruin swarm notices and locates creatures within 200 ft. Opponents still have 100% concealment against the swarm (but swarm attacks ignore concealment).
 
-Distraction (Ex): Any living creature vulnerable to the swarm’s damage that begins its turn with a swarm in its square is nauseated for 1 round; a DC 45 fortitude save negates the effect. Even with a successful save, spellcasting or concentrating on spells within the area of a swarm requires a Concentration check (DC 20 + spell level). Using skills requiring patience and concentration requires a Concentration check (DC 20). The save DC is Constitution-based.
+Distraction (Ex): Any living creature vulnerable to the swarm's damage that begins its turn with a swarm in its square is nauseated for 1 round; a DC 45 fortitude save negates the effect. Even with a successful save, spellcasting or concentrating on spells within the area of a swarm requires a Concentration check (DC 20 + spell level). Using skills requiring patience and concentration requires a Concentration check (DC 20). The save DC is Constitution-based.
 
 Swarm Traits: A swarm has no clear front or back and no discernable anatomy, so it is not subject to critical hits or flanking. A swarm made up of Tiny creatures takes half damage from slashing and piercing weapons.
 
@@ -685,7 +685,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +4, Ref +0, Will +0
 Abilities:	Str 3, Dex 10, Con 14, Int —, Wis 10, Cha 2
 Skills:	Climb +0, Hide +12, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Warm deserts
 Organization:	Colony (8–16)
 Challenge Rating:	1/4
@@ -700,7 +700,7 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
-Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion's size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Tiny	12	1 Con
 
@@ -722,7 +722,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +4, Ref +0, Will +0
 Abilities:	Str 9, Dex 10, Con 14, Int —, Wis 10, Cha 2
 Skills:	Climb +3, Hide +8, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Warm deserts
 Organization:	Colony (2–5) or swarm (6–11)
 Challenge Rating:	1/2
@@ -737,7 +737,7 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
-Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion's size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Small	12	1d2 Con
 
@@ -774,7 +774,7 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
-Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion's size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Medium	13	1d3 Con
 
@@ -811,7 +811,7 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
-Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion's size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Large	14	1d4 Con
 
@@ -848,7 +848,7 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
-Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion's size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Huge	18	1d6 Con
 
@@ -885,7 +885,7 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
-Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion's size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Gargantuan	23	1d8 Con
 
@@ -922,7 +922,7 @@ Constrict (Ex): A monstrous scorpion deals automatic claw damage on a successful
 
 Improved Grab (Ex): To use this ability, a monstrous scorpion must hit with a claw attack. A monstrous scorpion can use either its Strength modifier or Dexterity modifier for grapple checks, whichever is better.
 
-Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion’s size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous scorpion has a poisonous sting. The details vary by the scorpion's size, as follows. The save DCs are Constitution- based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Colossal	33	1d10 Con
 
@@ -942,7 +942,7 @@ Space/Reach:	50 ft./40 ft.
 Special Attacks:	Improved grab, squeeze, poison
 Special Qualities:	Darkvision 300 ft., SR 50, DR 15/–
 Saves:	Fort +77, Ref +54, Will +42
-Abilities:	Str 38, Dex 35, Con 32, Int –, Wis 10, Cha 2
+Abilities:	Str 38, Dex 35, Con 32, Int —, Wis 10, Cha 2
 Skills:	Climb +22, Hide +4, Jump +42, Spot +8
 Feats:	—
 Environment:	Any land
@@ -1012,7 +1012,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +2, Ref +3, Will +0
 Abilities:	Str 3, Dex 17, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +11, Hide +15*, Jump –4*, Spot +4*
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Temperate forests
 Organization:	Colony (8–16)
 Challenge Rating:	1/4
@@ -1025,7 +1025,7 @@ All monstrous spiders are aggressive predators that use their poisonous bites to
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
-Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider's size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Tiny	10	1d2 Str
 
@@ -1037,7 +1037,7 @@ A monstrous spider can move across its own web at its climb speed and can pinpoi
 Size	Escape Artist DC	Break DC	Hit Points
 Tiny	10	14	2
 
-Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
+Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider's webs.
 
 Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
@@ -1057,7 +1057,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +2, Ref +3, Will +0
 Abilities:	Str 7, Dex 17, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +11, Hide +11*, Jump –2*, Spot +4*
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Temperate forests
 Organization:	Colony (2–5) or swarm (6–11)
 Challenge Rating:	1/2
@@ -1070,7 +1070,7 @@ All monstrous spiders are aggressive predators that use their poisonous bites to
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
-Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider's size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Small	10	1d3 Str
 
@@ -1082,7 +1082,7 @@ A monstrous spider can move across its own web at its climb speed and can pinpoi
 Size	Escape Artist DC	Break DC	Hit Points
 Small	10	14	4
 
-Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
+Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider's webs.
 
 Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
@@ -1102,7 +1102,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +4, Ref +3, Will +0
 Abilities:	Str 11, Dex 17, Con 12, Int —, Wis 10, Cha 2
 Skills:	Climb +11, Hide +7*, Jump +0*, Spot +4*
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Temperate forests
 Organization:	Solitary or colony (2–5)
 Challenge Rating:	1
@@ -1115,7 +1115,7 @@ All monstrous spiders are aggressive predators that use their poisonous bites to
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
-Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider's size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Medium	12	1d4 Str
 
@@ -1127,7 +1127,7 @@ A monstrous spider can move across its own web at its climb speed and can pinpoi
 Size	Escape Artist DC	Break DC	Hit Points
 Medium	12	16	6
 
-Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
+Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider's webs.
 
 Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
@@ -1160,7 +1160,7 @@ All monstrous spiders are aggressive predators that use their poisonous bites to
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
-Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider's size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Large	13	1d6 Str
 
@@ -1172,7 +1172,7 @@ A monstrous spider can move across its own web at its climb speed and can pinpoi
 Size	Escape Artist DC	Break DC	Hit Points
 Large	13	17	12
 
-Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
+Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider's webs.
 
 Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
@@ -1205,7 +1205,7 @@ All monstrous spiders are aggressive predators that use their poisonous bites to
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
-Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider's size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Huge	16	1d8 Str
 
@@ -1217,7 +1217,7 @@ A monstrous spider can move across its own web at its climb speed and can pinpoi
 Size	Escape Artist DC	Break DC	Hit Points
 Huge	16	20	14
 
-Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
+Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider's webs.
 
 Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
@@ -1250,7 +1250,7 @@ All monstrous spiders are aggressive predators that use their poisonous bites to
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
-Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider's size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Gargantuan	20	2d6 Str
 
@@ -1262,7 +1262,7 @@ A monstrous spider can move across its own web at its climb speed and can pinpoi
 Size	Escape Artist DC	Break DC	Hit Points
 Gargantuan	20	24	16
 
-Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
+Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider's webs.
 
 Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
@@ -1295,7 +1295,7 @@ All monstrous spiders are aggressive predators that use their poisonous bites to
 
 Monstrous spiders come in two general types: hunters and web-spinners. Hunters rove about, while web-spinners usually attempt to trap prey. Hunting spiders can spin webs to use as lairs, but cannot use their webs as weapons the way web-spinners can. A hunting spider has a base land speed 10 feet faster than the figures given in the statistics blocks.
 
-Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider’s size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
+Poison (Ex): A monstrous spider has a poisonous bite. The details vary by the spider's size, as shown on the table below. The save DCs are Constitution-based. The indicated damage is initial and secondary damage.
 Size	Fort DC	Damage
 Colossal	28	2d8 Str
 
@@ -1307,7 +1307,7 @@ A monstrous spider can move across its own web at its climb speed and can pinpoi
 Size	Escape Artist DC	Break DC	Hit Points
 Colossal	28	32	18
 
-Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider’s webs.
+Tremorsense (Ex): A monstrous spider can detect and pinpoint any creature or object within 60 feet in contact with the ground, or within any range in contact with the spider's webs.
 
 Skills: Monstrous spiders have a +4 racial bonus on Hide and Spot checks and a +8 racial bonus on Climb checks. A monstrous spider can always choose to take 10 on Climb checks, even if rushed or threatened. Monstrous spiders use either their Strength or Dexterity modifier for Climb checks, whichever is higher. *Hunting spiders have a +10 racial bonus on Jump checks and a +8 racial bonus on Spot checks. Web-spinning spiders have a +8 racial bonus on Hide and Move Silently checks when using their webs.
 
@@ -1325,8 +1325,8 @@ Space/Reach:	50 ft./40 ft.
 Special Attacks:	Poison
 Special Qualities:	Darkvision 300 ft., SR 50, DR 10/–
 Saves:	Fort +76, Ref +56, Will +42
-Abilities:	Str 37, Dex 39, Con 30, Int –, Wis 10, Cha 2
-Skills:	Climb +21, Hide +2 (-2), Jump +25 (+39), Move Silently +14, Spot +8 (+12)
+Abilities:	Str 37, Dex 39, Con 30, Int —, Wis 10, Cha 2
+Skills:	Climb +21, Hide +2 (–2), Jump +25 (+39), Move Silently +14, Spot +8 (+12)
 Feats:	—
 Environment:	Any land
 Organization:	Solitary or cluster (2–5)

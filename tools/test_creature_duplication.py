@@ -64,9 +64,9 @@ class CreatureDuplicationTest(unittest.TestCase):
                 if match:
                     self.assertEqual(sheet['armorClass']['normal'], int(match[1]))
                     checked['ac'] += 1
-                match = re.fullmatch(r'([+-]?\d+)\s*/\s*([+-]?\d+)', fields.get('Base Attack / Grapple', ''))
+                match = re.fullmatch(r'([+\u2013-]?\d+)\s*/\s*([+\u2013-]?\d+)', fields.get('Base Attack / Grapple', ''))
                 if match:
-                    self.assertEqual(sheet['grappleBonus'], int(match[2]))
+                    self.assertEqual(sheet['grappleBonus'], int(match[2].replace('\u2013', '-')))
                     checked['grapple'] += 1
         for size, minimum in dict(large=31, medium=20, huge=11, small=5, tiny=2).items():
             self.assertGreaterEqual(counts.get(size, 0), minimum)

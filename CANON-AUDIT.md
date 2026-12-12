@@ -1,6 +1,6 @@
 # D&D 3.5 core canon audit
 
-The repository’s TXT files, including explicit table rulings, are the baseline. This audit
+The repository's TXT files, including explicit table rulings, are the baseline. This audit
 distinguishes source retention, structured data, and executable behavior. None implies the others.
 
 ## Decisions needed — prioritized
@@ -93,8 +93,8 @@ reference-only tail at exactly three wondrous recorded stays.
    (tools/item_creation_jobs.py), whose potion/scroll/wand quotes follow the feats' verbatim
    formulas and whose rod/staff/ ring/wondrous quotes join the accessory and wondrous tables' own
    rows (484 priced items); the audit's feat count now tracks automation=='reference'. The second
-   feat slice flipped the twenty-four machine-consumed feats (metamagic ×10, weapon/armor/shield
-   proficiencies ×8, improved-critical, rapid-reload, spell-mastery, familiar-spell,
+   feat slice flipped the twenty-four machine-consumed feats (metamagic x10, weapon/armor/shield
+   proficiencies x8, improved-critical, rapid-reload, spell-mastery, familiar-spell,
    improved-spell-capacity, spell-knowledge) to machine pointers via tools/feat_machines.py —
    simple-weapon-proficiency now carries the grant stamp its prose states — leaving the sheet-facing
    families for their slices. The third feat slice landed the opposed maneuver machines
@@ -180,7 +180,7 @@ still need baseline confirmation; trajectory, wind, training and damage rolls re
 
 ### Resolved rulings from the previous queue
 
-Dodge stacks; circumstance stacks by distinct source. Pinned has effective Dex 0, −4 melee AC
+Dodge stacks; circumstance stacks by distinct source. Pinned has effective Dex 0, –4 melee AC
 against non-pinners and +4 circumstance to resist the pinner's disarm, but is not helpless.
 Critical-immune creatures cannot receive a coup de grace. Speed enhancements precede reductions; for
 rates not covered by a specific source, the approved campaign table/formula uses two-thirds rounded
@@ -247,7 +247,7 @@ recent decisions.
   speed), pinned by `tools/test_prestige_epic_abilities.py`. The defensive-stance consumer now
   exists: `defensive_stance_profile`/`defensive_stance_sheet_effects` mirror the rage machinery
   (untyped Strength/Constitution while stanced, resistance saves, dodge AC, winded penalty after)
-  and thread through `class_sheet_modifiers(defensive_stance=…)` and `derive_sheet`. The
+  and thread through `class_sheet_modifiers(defensive_stance=...)` and `derive_sheet`. The
   expenditure-driven one-shot family is wired: `true strike` (+20 insight on the next attack roll,
   before the end of the next round, ignoring concealment miss chance) and `guidance` (+1 competence
   on one caller-chosen attack roll, save or skill check; "1 minute or until discharged") carry
@@ -360,7 +360,7 @@ need (the list in decision 1) rather than treating a catalogue entry as an autom
 fully~~** — done 2026-12-03, scope widened by the user to the whole item system with the
 magical-item creation→inventory flow receiving extra attention. See
 [ITEM-SYSTEM-AUDIT.md](ITEM-SYSTEM-AUDIT.md). Verdict: thorough and extensible; the
-compose→register→equip→project loop was verified live end to end (including the silver −1 damage
+compose→register→equip→project loop was verified live end to end (including the silver –1 damage
 cancelling the +1 enhancement damage, keen's threat doubling, and the magic/silver bypass tags), and
 the named follow-ups landed: the crafting-job engine honors every typed and source-anchored
 parameter, and composed-loot sale pricing rides the recorded market value
@@ -387,14 +387,14 @@ consumers share a single typed field.
 | Area                             | Canonical data and consumer lookup                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Creature and race size**       | Regular and Improved Familiar creature records use `sizeId` against `mechanics.sizeCategoriesById`. Races store explicit size once; `race_size_id` follows inheritance when absent (Drow inherits Medium from Elf). Classification and stat blocks remain source/display text.                                                                                                                                                                                                                                                                                                    |
-| **Purchase, training, capacity** | Pack links reference creature and purchase IDs. Explicit capacity lives on the creature and is shared by mounted and vehicle load helpers. A purchase or acquisition stores only `trainingPurposeId`; `acquisition_training` instantiates the purpose’s tricks for the individual. Light horse, heavy horse, and pony share their ordinary definitions across purchase, draft, and class packages. Hawk, owl, badger, Medium viper, and crocodile use shared base definitions with separate acquisition options where required. Distinct base variants keep separate definitions. |
+| **Purchase, training, capacity** | Pack links reference creature and purchase IDs. Explicit capacity lives on the creature and is shared by mounted and vehicle load helpers. A purchase or acquisition stores only `trainingPurposeId`; `acquisition_training` instantiates the purpose's tricks for the individual. Light horse, heavy horse, and pony share their ordinary definitions across purchase, draft, and class packages. Hawk, owl, badger, Medium viper, and crocodile use shared base definitions with separate acquisition options where required. Distinct base variants keep separate definitions. |
 | **Saddle fit**                   | Required saddle size defaults to the current creature size. A confirmed fitting exception can override it; actual saddle size and standard/exotic family still have to match.                                                                                                                                                                                                                                                                                                                                                                                                     |
 | **Conditions**                   | Each condition carries its mechanics once. `condition_policies` builds the ID lookup used by sheet, encounter and component consumers.                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | **Spellcasting**                 | Classes own track tradition, mode and spell list. `magic.castingPoliciesByClassId` contains additional behavior; `casting_profile` assembles it with the class track and derives domain support from progression.                                                                                                                                                                                                                                                                                                                                                                 |
 
 ## Creature links, training, and mounts
 
-These roles overlap, but they do not grant the same things. A creature’s base statistics and current
+These roles overlap, but they do not grant the same things. A creature's base statistics and current
 HP, gear, load, and conditions belong to its instance. Companion, familiar, and special-mount
 advancement depends on the qualifying class relationship. Pulling a vehicle or carrying a rider is a
 separate assignment; neither grants advancement. Do not infer training, suitability as a mount, or
@@ -428,8 +428,8 @@ claws on a confirmed pounce. The giant eagle has confirmed friendly-attitude tra
 candidate until its absent Intelligence and training are addressed.
 
 Encounter helpers now distinguish a projected pairing from an active mount. They spend
-mount/dismount actions, track the current rider and mount, apply combat control, spend the mount’s
-movement budget on the rider’s initiative, and prepare mounted attacks or fall outcomes from
+mount/dismount actions, track the current rider and mount, apply combat control, spend the mount's
+movement budget on the rider's initiative, and prepare mounted attacks or fall outcomes from
 confirmed inputs. The active mount does not also take an independent initiative turn.
 
 ### Open creature and mounted-action work
@@ -450,7 +450,7 @@ bonuses when it takes on a second job.
 | Area                   | Confirmed ruling                                                                                                                                                                                                                                                                                                                                                       |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Advancement**        | The creature uses the advancement package inherited from how it was gained. Ordinary riding and draft work do not change or add a package. Combine class levels only where the source for that package allows it.                                                                                                                                                      |
-| **Riding suitability** | A mount must be at least one size category larger than its rider and have enough carrying capacity for the rider and all worn and carried inventory. Include the mount’s tack and other carried cargo in its total load. Size and capacity are necessary, not proof of suitable anatomy. For an otherwise possible but ill-suited pairing, apply −5 on Ride checks.    |
+| **Riding suitability** | A mount must be at least one size category larger than its rider and have enough carrying capacity for the rider and all worn and carried inventory. Include the mount's tack and other carried cargo in its total load. Size and capacity are necessary, not proof of suitable anatomy. For an otherwise possible but ill-suited pairing, apply –5 on Ride checks.    |
 | **Starting training**  | Creatures generally sold as riding animals start riding-trained. War ponies and warhorses start combat-riding-trained, as do riding dogs under the existing source rule. Paladin special mounts start combat-trained under the campaign rule. Seed these from the acquisition definition; do not infer training for a wild or work-only animal from its species alone. |
 | **Mounted combat**     | The mounted lance charge multiplier applies to a charge on any mount, not only a horse. Ordinary riding training does not waive the check to control a non-combat-trained mount in battle.                                                                                                                                                                             |
 
@@ -458,7 +458,7 @@ bonuses when it takes on a second job.
 
 Each potential mount definition needs a source-backed or DM-confirmed **saddle size** and **fit
 family**: standard `Saddle` or `Saddle, Exotic` (see `MUNDANE ITEMS.txt`). Fit belongs to the
-mount’s current body, not the rider or the advancement package. Define fit separately from saddle
+mount's current body, not the rider or the advancement package. Define fit separately from saddle
 purpose, and use the same three purposes for both families. The campaign assigns exotic saddles to
 flying and non-quadrupedal mounts; ordinary ground quadrupeds use standard tack unless the creature
 entry requires exotic tack. Leave unclassified fit for confirmation. The rider sheet should only
@@ -467,10 +467,10 @@ apply saddle benefits for a fitted saddle that supports a rider.
 | Saddle purpose | Sheet and encounter effects                                                                                                                                                                                      |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Military**   | Supports a rider. Grants +2 circumstance on Ride checks to stay in the saddle, not on all Ride checks. If the rider is knocked unconscious, they have a 75% chance to stay mounted; the table supplies the roll. |
-| **Pack**       | Carries gear, not a rider. It does not increase the mount’s carrying capacity or count as a riding saddle. Include the saddle itself in carried load.                                                            |
+| **Pack**       | Carries gear, not a rider. It does not increase the mount's carrying capacity or count as a riding saddle. Include the saddle itself in carried load.                                                            |
 | **Riding**     | Supports a rider and uses the normal 50% chance to stay in the saddle when knocked unconscious. No military-saddle bonus.                                                                                        |
 
-**Bareback:** Apply −5 on Ride checks without a fitted rider-supporting saddle (`SKILLS.txt`). Keep
+**Bareback:** Apply –5 on Ride checks without a fitted rider-supporting saddle (`SKILLS.txt`). Keep
 that penalty separate from the ill-suited-mount penalty. A creature wearing a pack saddle cannot be
 ridden, including bareback. Retain the mounted fall rules in `SPECIAL ATTACKS.txt` for encounter
 adjudication.
@@ -483,8 +483,8 @@ exception or policy change requires a new decision.
 | Area                                           | Current default                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Master-side benefits and presence**          | Confirm presence, distance, contact, or availability separately as each familiar or companion rule requires; a saved link alone is not proof. For unsourced cases, leave benefits off until confirmed. Confirm only any house-rule overrides to those source requirements, not a new global proximity radius.                                                                                                                                                                                               |
-| **Missing statistics and replacement choices** | Keep unavailable base ranks, saves, HD rolls, or training facts explicitly unknown; don’t reverse-engineer ranks from a listed total or invent choices. Record companion bonus-HD choices once and suppress/reactivate them as master progression changes. If a companion, familiar, or special mount is replaced, its individual gear, training, choices, and damage do not transfer to the new creature. Only source-defined master benefits or restrictions carry over. Confirm any exceptions you want. |
-| **Load and concurrent assignments**            | Count a rider, tack, packs, and carried cargo once against the creature’s carrying limit and subtract that weight from pulling capacity. Ordinary riding may coexist with pulling; actual combat riding may not, regardless of training.                                                                                                                                                                                                                                                                    |
+| **Missing statistics and replacement choices** | Keep unavailable base ranks, saves, HD rolls, or training facts explicitly unknown; don't reverse-engineer ranks from a listed total or invent choices. Record companion bonus-HD choices once and suppress/reactivate them as master progression changes. If a companion, familiar, or special mount is replaced, its individual gear, training, choices, and damage do not transfer to the new creature. Only source-defined master benefits or restrictions carry over. Confirm any exceptions you want. |
+| **Load and concurrent assignments**            | Count a rider, tack, packs, and carried cargo once against the creature's carrying limit and subtract that weight from pulling capacity. Ordinary riding may coexist with pulling; actual combat riding may not, regardless of training.                                                                                                                                                                                                                                                                    |
 
 ## Current coverage
 
@@ -498,11 +498,11 @@ exception or policy change requires a new decision.
   611 spells without typed effects (the registry is fully covered; the shadow-family "See text" rows
   and the two wish rows stay adjudicate-only by design) and 85 of 127 feats without typed effects
   (42 feats carry typed effects). Recently wired common buffs: divine power (+6 enhancement Str and
-  uncapped 1 temp HP/CL; its "BAB equals character level" and turn-undead-as-cleric-2× remain
+  uncapped 1 temp HP/CL; its "BAB equals character level" and turn-undead-as-cleric-2x remain
   reference-only), expeditious retreat and longstrider (land-speed enhancement), jump
-  (caster-level-stepped Jump bonus), prayer (luck bonuses to allies, −1 to foes, split by a
+  (caster-level-stepped Jump bonus), prayer (luck bonuses to allies, –1 to foes, split by a
   caller-supplied `allegiance` context), and rage (a concentration-duration buff: `+2` morale
-  Str/Con, `+1` morale Will, `−2` AC). `duration_timing` now reads "Concentration + X/level" as a
+  Str/Con, `+1` morale Will, `–2` AC). `duration_timing` now reads "Concentration + X/level" as a
   real duration with a `maintenance: concentration` flag rather than a concentration-only kind,
   which unblocks rage and other concentration buffs (lullaby, wall of fire, veil, mirage arcana,
   calm emotions, the detect-X family, implosion). Equipment-targeting spells raise the targeted item
@@ -527,7 +527,7 @@ exception or policy change requires a new decision.
   existing +8 racial Climb bonus — while true seeing (`senses`, trueSeeingFt 120 with the
   through-darkness/illusions/ethereal facts) and see invisibility (seeInvisible) join the senses
   record, and water breathing and endure elements ride the `adaptation` fold the pearl of the
-  sirines established (comfort band −50 to 140 °F, equipment protected, no Fortitude saves). The
+  sirines established (comfort band –50 to 140 °F, equipment protected, no Fortitude saves). The
   caller-adjudicated spell records land beside them with `applicationMode: adjudicate` — never sheet
   numbers: nondetection (`divination-defense`, caster-level DC 11 + ward level, or 15 + own for
   self/possessed items), dimensional anchor (`blocks-extradimensional-travel`, ranged touch, no
@@ -536,7 +536,7 @@ exception or policy change requires a new decision.
   facts, the 24-hour lockout, and the learn/return/break counter-tasks), grease (`slippery-surface`,
   both surface and item modes), and teleport (`teleport-travel` carrying the transcribed d% arrival
   table with the false-destination 1d20+80 roll and mishap rules). Morale swings: good hope (+2
-  morale attack/damage/saves/checks) and crushing despair (−2) counter and dispel each other. The
+  morale attack/damage/saves/checks) and crushing despair (–2) counter and dispel each other. The
   magic circle family mirrors its protection spell's deflection/resistance numbers gated on
   `sourceAlignmentTag`; protection from spells is a +8 resistance save bonus gated on `saveAgainst`
   of spell or spell-like ability. Selections a caller must confirm (energy type, targeted item
@@ -627,8 +627,8 @@ exception or policy change requires a new decision.
   the masquerade ("appears to be a ring of feather falling / meld into stone / major ring of energy
   resistance (fire) / water walking") gates everything until the confirmed special condition, the
   air ring's per-wearer reactivation rule applies to all four, the common properties (the 5-ft
-  elemental exclusion with the charm trade-off, the planar attacker −1/+2/+4 and DR bypass, the
-  conversation attitudes, the −2 opposite-element save penalty) are profile payload, the 22
+  elemental exclusion with the charm trade-off, the planar attacker –1/+2/+4 and DR bypass, the
+  conversation attitudes, the –2 opposite-element save penalty) are profile payload, the 22
   per-element powers cast their typed spells at CL 15th on unlimited/daily/rolling-week cadences
   (wearer-targeted powers land on the sheet — stoneskin, feather fall, resist energy pinned to
   electricity, air walk, meld into stone), the fire ring's resist energy rides the item equivalence
@@ -665,7 +665,7 @@ exception or policy change requires a new decision.
   per pick, and applies ability bonus slots only once for a newly unlocked level. Spell Knowledge
   requires at least one level in the chosen arcane class and the ability to cast at least one spell
   in that class. Each chosen spell is capped at the highest level the character can currently cast
-  on that track, not the class’s normal maximum. It records two new arcane spells and grants no
+  on that track, not the class's normal maximum. It records two new arcane spells and grants no
   slots. The receiving list supplies the spell level when available; otherwise the arcane source
   list supplies it (confirm a list when levels differ). The chosen arcane casting track is
   independent of the class gained at level-up. Only a Wizard-track pick requires room in accessible
@@ -749,14 +749,14 @@ resolved, partially implemented status:
   suppression and geometry stay caller-adjudicated. Pinned by `tools/test_spell_defenses.py`.
 - **~~Righteous Might / Iron Body / Transformation / Alter Self~~** — wired 2026-12-03 as typed
   stacks with a form module, not single modifiers. Righteous might: a `size-change` row (+1 step,
-  size bonuses Str +4/Con +2, weight ×8, gear resizes) that shares the enlarge/reduce
+  size bonuses Str +4/Con +2, weight x8, gear resizes) that shares the enlarge/reduce
   `magical-size-change` exclusion group (apply_spell refuses a second magical size effect — the
   prose's "multiple magical effects that increase size do not stack", now enforced across
   enlarge/reduce/mass and righteous might), +2 enhancement natural armor, and DR 3 choice-gated on
   the persisted `channel` choice (positive → bypassed by evil, negative → by good). Iron body: +6
-  enhancement Str against a −6 Dex penalty floored at score 1, DR 15/adamantine, nine immunity tags
+  enhancement Str against a –6 Dex penalty floored at score 1, DR 15/adamantine, nine immunity tags
   (blindness, deafness, ability damage, disease, drowning, electricity, poison, stunning, critical
-  hits), half acid and fire damage, half land speed, full-plate-like armor check −8 and ASF 50%,
+  hits), half acid and fire damage, half land speed, full-plate-like armor check –8 and ASF 50%,
   club-damage unarmed attacks (1d4 Small/1d6 Medium) counting as armed, and the weight/physiology
   facts (sinks, ocean-pressure survival, metal-vulnerability, cannot drink or play wind instruments,
   no physiology or respiration) on a `form-properties` row. Tenser's transformation: Str/Dex/Con +4
@@ -824,13 +824,13 @@ python -m unittest discover -s tools
 `magic.castingPoliciesByClassId`. Domain eligibility comes from progression; policies add Wizard
 book requirements and Cleric or Druid conversion. Druid conversion no longer requires separate
 authorization for each eligible spell; Cleric cure/inflict authorization is still supplied from the
-character’s alignment, deity, and permanent choice. Prepared domain slots cannot be converted.
+character's alignment, deity, and permanent choice. Prepared domain slots cannot be converted.
 
 Caster level and effective slot progression are separate. `base_caster_level` and the optional
 cast-plan `class_level` input implement the class baseline, including half level for Paladin and
 Ranger from class level 4. Apply temporary adjustments separately. Daily recovery is available for
 Wizard, Bard, Sorcerer, Cleric, Druid, Paladin, Ranger, Adept, Magewright, Blackguard, and Assassin.
-Assassin follows Bard recovery. Adept’s daily prayer is explicit in its source; Magewright and
+Assassin follows Bard recovery. Adept's daily prayer is explicit in its source; Magewright and
 Blackguard follow their stated Wizard and Cleric procedures respectively.
 
 A cast plan can be checked against confirmed components and conditions. Blocked plans cannot be
@@ -880,7 +880,7 @@ saddle; its suitability, carrying limits, and training or control remain unconfi
 alone does not establish any of those.
 
 Training purpose suitability and attitudes without source rules still require table confirmation.
-Generic trick training outside the source’s Intelligence 1–2 capacity table is not automated;
+Generic trick training outside the source's Intelligence 1–2 capacity table is not automated;
 species-specific training follows its own rule.
 
 Share Spells checks confirmed eligibility and continued range; the caller still owns applying spell
@@ -909,7 +909,7 @@ opportunity triggers are not automated.
 | Duplicated rules            | The vehicle heavy-load multiplier is now parsed from its source rather than restated in the generator. Separate creature definitions, item variants, class exceptions, and explanatory prose are not duplicates merely because their effects overlap.                                                                                                                                                                                                                                                                                                     |
 | Ambiguity and precedence    | Mixed terrain and carried draft weight require a defined order: the helper applies the terrain multiplier before subtracting each puller's carried weight. That order is now explicit in the vehicle canon. Dropped items now have a manual Leave behind design rather than timed expiry; see [item lifecycle](item-lifecycle.md).                                                                                                                                                                                                                        |
 | Theme versus eligibility    | Paladin candidate status is not the same as actual alignment or a complete advancement profile. Unusual candidates can be flagged eligible for review even when the helper cannot project their special-mount advancement. Do not infer a Celestial template or rewrite an ordinary creature's stat block to bridge that gap.                                                                                                                                                                                                                             |
-| Missing state and mechanics | Paladin mount service now checks the caller’s fallen-class state and separates absence, death, and recovery. The caller still supplies world placement and resolves consequences of the mount disappearing mid-action. Other gaps include map/reaction resolution, complete spell targeting and effects, and magical item activation. Mundane custody is implemented; exact container capacities, access, and vehicle payload resolution remain partly caller-adjudicated. No new mechanics were inferred from missing fields or prose-only descriptions. |
+| Missing state and mechanics | Paladin mount service now checks the caller's fallen-class state and separates absence, death, and recovery. The caller still supplies world placement and resolves consequences of the mount disappearing mid-action. Other gaps include map/reaction resolution, complete spell targeting and effects, and magical item activation. Mundane custody is implemented; exact container capacities, access, and vehicle payload resolution remain partly caller-adjudicated. No new mechanics were inferred from missing fields or prose-only descriptions. |
 
 The structural and retained-text checks are regression guards. Passing them does not establish that
 all typed effects match canon or that all TXT passages are mutually consistent; those need
@@ -1170,7 +1170,7 @@ evil/good, `elemental-wild-shape` at druid 16 — sneak-attack dice summed acros
 multiclass stacking note, rage uses from the usage table, favored-enemy count, arcane casting,
 maximum normal spellcasting, metamagic count), and `derive_level_loss_sheet`'s prerequisite audit
 consumes it, so post-loss revalidation no longer depends on callers hand-assembling class features.
-The multiclass turning rule (cleric + paladin, paladin counts at level − 3, from the declared
+The multiclass turning rule (cleric + paladin, paladin counts at level – 3, from the declared
 `multiclass-feature-stacking` rule) finally has its consumer. Blackguard command-undead deliberately
 does not satisfy the turning feature keys: the transcribed stacking rule names cleric and paladin
 only.
@@ -1200,13 +1200,13 @@ activation), `featRestrictions` (Combat Expertise, item creation, metamagic), an
 cost, own action only, once per encounter), each anchored to its RAGE (Ex) prose sentence. The rage
 state machine now ends into a per-encounter `spent` state (reset by `encounter-ended`) instead of
 straight back to `inactive`, enforcing "only once per encounter" at the transition level. The two
-prose fatigue rows on the rage ability ("At the end of the rage…") were mistagged with state
+prose fatigue rows on the rage ability ("At the end of the rage...") were mistagged with state
 `Raging`; they are retagged to `Post-rage fatigue` via `EFFECT_STATE_CORRECTIONS`, and
 `audit_core.classAbilityPostRageStateDrift` flags any future regression. Consumers:
 `class_abilities.rage_profile` (tier ladder from rage/greater-rage/ mighty-rage rows, indomitable
 will at 14th, improved-Con duration 3 + improved modifier, hit points per level, uses per day
 through the lawful-alignment gate, tireless-rage fatigue boundary), `rage_sheet_effects` wired
-through `class_sheet_modifiers(raging=…)` and the `derive_sheet` `raging` input (untyped Str/Con
+through `class_sheet_modifiers(raging=...)` and the `derive_sheet` `raging` input (untyped Str/Con
 before score computation, morale Will, untyped AC penalty, enchantment save via `saveAgainst`),
 `rage_blocked_skill_ids` (the sheet omits blocked skill totals and reports them under
 `skillsBlockedWhileRaging`), and `rage_blocked_feat_ids`.
@@ -1224,14 +1224,14 @@ the bonus type their excerpt states) and `classAbilityCheckTargetedBonusDrift` (
 "this check" may not target a skill) keep all of that honest. New typed data: fascinate's
 Perform-check-result save DC and duration (up to 1 round per bard level), countersong's save
 substitution and re-save rows plus its 10-round limit, mass suggestion's save-DC formula,
-target-count ladders for fascinate/greatness/heroics ("every three levels beyond…"), duration facts
-on every song, and arcane-trickster ranged legerdemain's 1/5/9 uses ladder (the flagged static row
-was its true 9th-level onset, now also covered by the ladder display).
+target-count ladders for fascinate/greatness/heroics ("every three levels beyond..."), duration
+facts on every song, and arcane-trickster ranged legerdemain's 1/5/9 uses ladder (the flagged static
+row was its true 9th-level onset, now also covered by the ladder display).
 
 Consumers: `class_abilities.bardic_music_profile` (uses per day = bard level from the typed
 per-level usage, per-song level/Perform gates from the typed `gates`, target counts from the
 ladders, courage bonus magnitude, save-DC displays, duration facts, bardic-knowledge summary), and
-`bardic_song_effects` wired through `class_sheet_modifiers(bardic_song=…)` and the `derive_sheet`
+`bardic_song_effects` wired through `class_sheet_modifiers(bardic_song=...)` and the `derive_sheet`
 `bardic_song` input for the three songs that can include the bard himself — inspire courage applies
 the ladder-scaled morale attack/weapon-damage bonuses and morale saves against charm
 (enchantment-school tag) and fear; inspire greatness applies the competence attack/Fortitude rows;
@@ -1263,23 +1263,23 @@ class level", its smite keeps the prose's single Charisma-bonus attack row, both
 penalty rows carry the thirty-day mourning condition, and an impossible "spontaneous conversion" row
 was removed (PALADIN.txt states she cannot spontaneously cast); the monk's fast-movement pointer
 became a typed enhancement ladder (+10 ft per three monk levels, 3rd through 18th), with wholeness
-of body typed (2 × monk level per day) and still mind wired into `class_sheet_modifiers` (+2 Will
+of body typed (2 x monk level per day) and still mind wired into `class_sheet_modifiers` (+2 Will
 against enchantment-school effects); the fighter and wizard generic bonus-feat grants became real
-ladders (fighter at 1, 2, 4 … 20; wizard at 5, 10, 15 and 20 with the metamagic/item-creation/Spell
-Mastery choice); the barbarian's damage-reduction rows are a typed 1/— through 5/— ladder at
-7/10/13/16/19 replacing two stale rows; the druid and ranger wild-empathy −4 penalty rows are scoped
-to magical beasts of Intelligence 1–2; the ranger gained the favored-enemy +2-to-one-enemy
-increments at 5/10/15/20; the rogue's sneak-attack immunity row targets critical hits (its display
-was mangled prose), opportunist is typed at once per round, and improved-uncanny-dodge carries
-"cannot be flanked" plus the four-more-rogue-levels sneak-attack denial for the rogue (8th) and
-barbarian (5th); the sorcerer and wizard familiar death save kept its single conditioned row (DC 15
-Fortitude, familiar dies or is dismissed) with the unconditioned duplicate removed; monk bonus-feat
-rows carry their choice levels (Combat Reflexes and Deflect Arrows at 2nd, Improved Disarm and
-Improved Trip at 6th).
+ladders (fighter at 1, 2, 4 ... 20; wizard at 5, 10, 15 and 20 with the
+metamagic/item-creation/Spell Mastery choice); the barbarian's damage-reduction rows are a typed 1/—
+through 5/— ladder at 7/10/13/16/19 replacing two stale rows; the druid and ranger wild-empathy –4
+penalty rows are scoped to magical beasts of Intelligence 1–2; the ranger gained the favored-enemy
++2-to-one-enemy increments at 5/10/15/20; the rogue's sneak-attack immunity row targets critical
+hits (its display was mangled prose), opportunist is typed at once per round, and
+improved-uncanny-dodge carries "cannot be flanked" plus the four-more-rogue-levels sneak-attack
+denial for the rogue (8th) and barbarian (5th); the sorcerer and wizard familiar death save kept its
+single conditioned row (DC 15 Fortitude, familiar dies or is dismissed) with the unconditioned
+duplicate removed; monk bonus-feat rows carry their choice levels (Combat Reflexes and Deflect
+Arrows at 2nd, Improved Disarm and Improved Trip at 6th).
 
 `slot_budget` no longer computes bonus spells inline: `bonus_spell_ladder` reads the
 `ability-modifiers-and-bonus-spells` rule's table, `bonusSpellTableFormulaDrift` checks every row
-against 1 + (modifier − level) / 4 with level 0 excluded and score below 10 unable to cast, and the
+against 1 + (modifier – level) / 4 with level 0 excluded and score below 10 unable to cast, and the
 rule's `epicExtension` (EPIC FEATS.txt, Improved Spell Capacity prose) continues the progression for
 spell levels above 9th and modifiers above the table's +17 last row. The sweep is pinned by
 `tools/test_class_ability_corrections.py` and the slot semantics by `test_spellcasting.py` (0 casts
@@ -1303,7 +1303,7 @@ Prestige corrections, each anchored to its source sentence: the dwarven defender
 dodge-typed ladder from 1st level (its `gainedLevel` wrongly said 10; the prose starts the bonus at
 +1 and the class table's AC Bonus column agrees) and its defensive stance is fully conditioned — the
 resistance save, dodge AC, Strength, Constitution and stance HP pool rows carry condition "defensive
-stance", the −2 Strength row is retagged to "after the defensive stance ends" (the prose winded
+stance", the –2 Strength row is retagged to "after the defensive stance ends" (the prose winded
 penalty), and the ability carries a typed `entries` block (duration 3 + the newly improved
 Constitution modifier, one to five uses per day by level, no movement, no position-shifting skills,
 voluntary end) shaped like the rage entry data; the assassin's poison-save ladder targets the
@@ -1315,7 +1315,7 @@ higher), matching the base-class pattern; the blackguard's smite-good kept a sin
 attack row (an earlier duplicate with a mangled display existed), its aura of despair is scoped to
 "enemies within 10 feet of him", and aura-of-evil, command-undead ("commands undead as a cleric of
 two levels lower") and poison-use became typed rows; the duelist's canny defense is typed (Int bonus
-× duelist level, unarmored/unshielded while wielding a melee weapon) and its precise strike gained
+x duelist level, unarmored/unshielded while wielding a melee weapon) and its precise strike gained
 the +2d6 tier at 10th level with the critical-immunity display unmangled and retargeted to critical
 hits; the hierophant's mastery of energy now encodes exactly the prose's two grants — a +4 to
 turning checks (typed check row) and a +4 to turning damage rolls (the Damage Rolls row, whose
@@ -1534,7 +1534,7 @@ faithful, with zero corrections:
 - **Class progression ladders (42 classes, 575 rows).** Every stored row — BAB and iterated attacks,
   Fort/Ref/Will, the Special column, and the epic attack/save bonuses against EPIC SAVE AND ATTACK
   BONUSES.txt's shared table — matches its class TXT table, as do all hit dice and skill-point
-  bases. The ×4 first-level skill multiplier is pinned to MULTICLASS CHARACTERS.txt's "characters
+  bases. The x4 first-level skill multiplier is pinned to MULTICLASS CHARACTERS.txt's "characters
   who begin their careers in that class" wording: base classes and NPC classes qualify; prestige and
   epic classes carry no multiplier.
 - **Diseases and poisons (44 records).** Every DC, incubation, damage line, delivery vector, price,
@@ -1590,12 +1590,12 @@ row declares a restriction the caller hasn't answered.
 The feat side typed six (36 → 42), all new `conditional-bonus`-family rows that never auto-apply and
 record the exact numbers with their exact triggers: **combat-casting** (+4 Concentration on the
 defensive/grappling/pinned), **endurance** (+4 on the prose's exact check and save list, plus the
-light/medium armor-sleep flag), **run** (the ×5/×4 running multipliers by load with retained
+light/medium armor-sleep flag), **run** (the x5/x4 running multipliers by load with retained
 Dexterity to AC, and +4 Jump after a running start), **augment-summoning** (+4 enhancement Str and
 Con targeted at the summoned creature, so it can never land on the caster's sheet), **blind-fight**
 (the concealment reroll, the melee-invisible-attacker neutralization, three-quarters speed in poor
 visibility, no use against blink), and **diehard** — the one feat wired into a resolver:
-`resolve_damage(diehard=True)` automatically stabilizes between −1 and −9 hit points, refuses to
+`resolve_damage(diehard=True)` automatically stabilizes between –1 and –9 hit points, refuses to
 rescue a massive-damage death, and leaves the act-as-disabled choice as the caller's
 `consciousBelowZero` flag exactly as the prose requires (decided immediately at negative hit
 points).
@@ -1662,7 +1662,7 @@ Eight more spells joined the typed catalogue (135 → 143) — area enchantments
 time:
 
 - **consecrate and desecrate** type their full area arithmetic: the turning-check bonus/penalty (+3
-  sacred / −3 profane), the undead-in-area modifiers on attack, damage, and saves (desecrate names
+  sacred / –3 profane), the undead-in-area modifiers on attack, damage, and saves (desecrate names
   the profane type; consecrate's penalty carries none because the prose names none), the creation
   and summoning blocks (consecrate) or the +1 hit point per Hit Die for created and summoned undead
   plus the doubled animate-dead capacity (desecrate: 4 HD per caster level against the base 2).
@@ -1682,7 +1682,7 @@ time:
   green/blue/indigo/violet rider effects.
 - **prismatic wall and prismatic sphere** share the ordered seven-color table (stopping effects,
   damage and saves, negated-by spells, the violet field) and the under-8-HD sight-gated blindness —
-  2d4 rounds at the wall, 2d4×10 minutes around the sphere — plus the sphere's projection block and
+  2d4 rounds at the wall, 2d4x10 minutes around the sphere — plus the sphere's projection block and
   both spells' color-by-color destruction, per-color SR checks, and antimagic/dispel riders.
 
 Resolver extensions: skip-not-refuse Hit-Die bands (`appliesUpToHitDice` / `appliesBelowHitDice`),
@@ -1698,7 +1698,7 @@ Seven more spells joined the typed catalogue (143 → 150) — the strongest ban
 
 - **The four word spells (blasphemy, dictum, holy word, word of chaos)** type as
   caster-level-relative Hit-Dice bands: the band keys on target Hit Dice against the caster's level
-  ("equal to caster level", "up to caster level −1", "−5", "−10"), effects are cumulative and
+  ("equal to caster level", "up to caster level –1", "–5", "–10"), effects are cumulative and
   concurrent so each band lists its full effect set, and no save governs the effects. Each word
   carries its own effect vocabulary from its prose (blasphemy's daze and the 2d6-Strength decrease
   for 2d4 rounds; dictum's slow and deafened; holy word's blinded and deafened; word of chaos's
@@ -1706,7 +1706,7 @@ Seven more spells joined the typed catalogue (143 → 150) — the strongest ban
   caller-side data (living creatures die, undead are destroyed — the caller marks death through the
   injury state). Slowed stays caller-side as an applies-spell rider, exactly as in the aura
   retaliation rows. Each spell also types its home-plane banishment rider: extraplanar creatures of
-  the excluded alignment banished regardless of hearing, Will save at a −4 penalty, 24-hour no
+  the excluded alignment banished regardless of hearing, Will save at a –4 penalty, 24-hour no
   return. The alignment gate (`excludesAlignmentTags`) and holy word's and word of chaos's hearing
   requirement are fail-closed gates the caller answers; creatures above the caster's level are
   unaffected (band-skip, not refusal).
@@ -1749,8 +1749,8 @@ Seven more spells joined the typed catalogue (150 → 157) — the small conditi
   rounds through a new flat-add on the rolled duration) with the carrion stench left to the caller —
   it sickens bystanders in a 10-foot radius, not the subject — and the neutralize-poison and
   poison-immunity rules recorded on the row.
-- **otto's irresistible dance** (no save in the corpus) types the exact numeric penalties — −4 AC,
-  −10 Reflex, the held shield's AC bonus negated, provoking attacks of opportunity each round — as
+- **otto's irresistible dance** (no save in the corpus) types the exact numeric penalties — –4 AC,
+  –10 Reflex, the held shield's AC bonus negated, provoking attacks of opportunity each round — as
   an adjudicate row bounded by the rolled 1d4+1 rounds, with the caper-in-place compulsion as
   adjudication data rather than an invented condition.
 - **status** types the monitoring row: the prose's typed condition list (disabled, staggered,
@@ -1759,7 +1759,7 @@ Seven more spells joined the typed catalogue (150 → 157) — the small conditi
   level duration.
 - **lesser geas** types the command row: Will negates, the 7-Hit-Die ceiling, the must-understand
   requirement, the cannot-compel-certain-death limit, the one-day-per-level cap for open-ended
-  tasks, the −2-per-day disobedience penalty progression (−8 cap, floor 1, cleared 24 hours after
+  tasks, the –2-per-day disobedience penalty progression (–8 cap, floor 1, cleared 24 hours after
   resuming), dispel-magic's failure, and the exact ending-spell list. The instance rides the
   dismissible day-per-level duration.
 
@@ -1792,7 +1792,7 @@ list:
   opposed alignment. The banishment touch (Will negates, SR applies, discharges) and the one-touch
   auto-dispel of an evil enchantment or evil spell (no save, no SR, the dispel-magic immunity
   exception, discharges) complete the trio.
-- **animal growth** types as a one-step `size-change` row (animal targets, +8 Str / −2 Dex / +4 Con
+- **animal growth** types as a one-step `size-change` row (animal targets, +8 Str / –2 Dex / +4 Con
   with the two extra hit points per Hit Die riding the normal Constitution math, eight-times weight,
   gear resized, speed unchanged, the size-change exclusive group with no stacking) beside the
   natural-armor enhancement, DR 10/magic, and the +4 resistance bonus; the Gargantuan cap, the
@@ -2029,9 +2029,9 @@ Features/Traits headers.
   centipede/scorpion/spider entries, the girallon and sea cat pairs, and the unicorn and celestial
   charger.
 - **The census extends to all 42 new records, and they run.** Average Hit Points match the dice
-  everywhere; every animal's Base Attack Bonus is floor(3/4 × Hit Dice) — the file's own Features
+  everywhere; every animal's Base Attack Bonus is floor(3/4 x Hit Dice) — the file's own Features
   header states the rule (`Base attack bonus equal to 3/4 total Hit Dice (as cleric)`) — and every
-  fey's is floor(1/2 × Hit Dice); grapple equals BAB + Strength + the grapple size modifier, with
+  fey's is floor(1/2 x Hit Dice); grapple equals BAB + Strength + the grapple size modifier, with
   the recorded exceptions below. The templated animal entries flow through the same overlay rules
   (the celestial roc's SR 23 = 18 Hit Dice + 5, DR 10/magic above 12 Hit Dice, animal →
   magical-beast).
@@ -2067,7 +2067,7 @@ SRD pages. The verdict, in full:
   → `Hide +9` (the errata's rebuilt megaraptor carries Hide +9; the doubled `+` is a typo), and
   FEY.txt's Hoary Steed `Size/Type: Medium Fey (Cold)` → `Large Magical Beast (Cold)` — a copy-paste
   of the hunter's line; the SRD steed column reads Large Magical Beast (Cold), which explains its
-  d10 Hit Dice, its AC 23 (−1 size, +4 Dex, +10 natural), and its grapple: +12 BAB + Str 22 (+6) +
+  d10 Hit Dice, its AC 23 (–1 size, +4 Dex, +10 natural), and its grapple: +12 BAB + Str 22 (+6) +
   Large (+4) = +22, exactly the printed line. The steed therefore joins the grapple census; its Base
   Attack Bonus stays the one recorded exception (see below).
 - **The "doubled" skill values and "extra" feats in lizard, monkey, grig, nixie, and pixie are
@@ -2083,9 +2083,9 @@ SRD pages. The verdict, in full:
   MM v.3.5 errata rebuilt both dinosaurs ("four creatures underwent significant change"); the
   transcription matches the errata line for line (Deinonychus Medium animal, 4d8+16, AC 17 (+2 Dex,
   +5 natural), talons +7 (1d8+4), advancement 5–8 HD (Medium); Megaraptor Large animal, 8d8+43, AC
-  17 (−1 size, +2 Dex, +6 natural), +6/+15, talons +10 (2d6+5), Hide +9, advancement 9–16 HD
+  17 (–1 size, +2 Dex, +6 natural), +6/+15, talons +10 (2d6+5), Hide +9, advancement 9–16 HD
   (Large); 17–24 HD (Huge)), while the cloned mirror retains the superseded 3.0-era values for both
-  (AC 16, talons 2d6+4, +3/+11; AC 16 (−2 size), +6/+19, Hide +5, Huge/Gargantuan advancement). No
+  (AC 16, talons 2d6+4, +3/+11; AC 16 (–2 size), +6/+19, Hide +5, Huge/Gargantuan advancement). No
   size edits; never single-source a dinosaur fix from the mirror.
 - **Everything else the diff surfaced is faithful.** The `Treasure: None` /
   `Alignment: Always neutral` rows are the 3.5-era table layout (the mirror's Animals file omits
@@ -2121,7 +2121,7 @@ against the typed-effect registry: 39 were already typed — the summon lists th
 shared prose rules, the eight alignment wards with the summoned-contact clause, magic fang, hold
 monster, dimensional anchor, the alignment dispels, the stat buffs, animal growth. Newly typed:
 
-- **Dismissal** (`extraplanar-return`): its own save formula — DC = the spell's save DC − the
+- **Dismissal** (`extraplanar-return`): its own save formula — DC = the spell's save DC – the
   creature's Hit Dice + the caster's level — plus the 20% wrong-plane chance. Banishment budgets 2
   Hit Dice of creatures per caster level and gains +1 on the caster level check and +2 on the save
   DC per presented object the target hates, fears, or opposes, rare items doubling both.
@@ -2150,7 +2150,7 @@ creatures (the dire ape, the celestial griffon, the fiendish giant wasp, the dir
 vrock) and nothing forbids sitting on one. `mounted.summoned_mount_projection` resolves any summon
 entry, builds the mount definition, and runs the standard projection with the summoned-mount review
 notes: confirm the summoner can direct the creature while ridden (shared language or telepathy),
-carrying capacity estimated from size and Strength (no block prose), no tack guarantee (bareback −5
+carrying capacity estimated from size and Strength (no block prose), no tack guarantee (bareback –5
 applies), the mount-size gate and Ride DCs unchanged. A Small rider on a Large summon projects at
 light load; a too-small mount still blocks. **Templated summons (the celestial griffon) fail
 closed** — the celestial/fiendish overlay math on a mount projection is recorded, not implemented,
@@ -2188,9 +2188,9 @@ every summoner takes.
   25/30/35/40 mass (one creature per caster level). Heal and harm carry the 10-points-per-level /
   150-cap math and each inverts on the other creature kind; heal ends the SRD's fifteen-condition
   list verbatim while keeping negative levels and permanent drains; harm's save cannot reduce the
-  target below 1 hp. All verified against the TXT's "as cure light wounds, except…" override pattern
-  — including cure minor's 1-point override, which the base description alone would misstate. The
-  corpus was faithful; the typing made the overrides explicit.
+  target below 1 hp. All verified against the TXT's "as cure light wounds, except..." override
+  pattern — including cure minor's 1-point override, which the base description alone would
+  misstate. The corpus was faithful; the typing made the overrides explicit.
 - **The summon-control spells are typed:** charm monster (friendly, not obedient — orders need an
   opposed Charisma check, the +5 save when threatened, the break-on-threat clause), dominate monster
   (the telepathic link, full commands in a shared language, the four basic commands otherwise,
@@ -2198,11 +2198,11 @@ every summoner takes.
   alignment, normal Hit Dice for HD-based effects, language comprehension — the +4 fatal-form save
   bonus, the 24-hour Will save, incorporeal/gaseous immunity, the shapechanger revert), flesh to
   stone (the corpus's `petrified` condition, carried gear turns with the subject, damage persists
-  through restoration), and slow (the action-economy squeeze plus −1 attack/AC/Reflex as
+  through restoration), and slow (the action-economy squeeze plus –1 attack/AC/Reflex as
   once-per-effect modifiers and the haste counter).
 - **A duration-parser gap closed at the source:** 19 spells said "One day/level" and parsed as
   manual — `game_time.duration_timing` now normalizes the leading spelled-out numeral, so those 19
-  carry real `elapsed` timing (charm monster and dominate monster among them). "Once per…"
+  carry real `elapsed` timing (charm monster and dominate monster among them). "Once per..."
   untouched. One downstream accommodation: `scroll_inscriptions` no longer marks an effect instance
   that instantaneously-delivered typed spells (the wound family) correctly don't create.
 - **Augment Summoning rides the summon resolver.** `resolve_summon_entry` and `resolve_summon_list`
@@ -2423,7 +2423,7 @@ each source row must appear exactly once in the typed data with its cited anchor
   (multi-denomination rows included; the double-weapon rows price both heads per the source note),
   melee ability table 27/27, ranged 18/18, armor/shield abilities 31/31 (bonus-equivalent and
   flat-price forms), 54 specific/named items, 269 potion/ring/rod/wand/ staff rows, and 734 scroll
-  rows — every row equals its source line, and the scroll CL ladder (0→1st … 9→17th) matches.
+  rows — every row equals its source line, and the scroll CL ladder (0→1st ... 9→17th) matches.
 - Activation timing: spell-trigger (standard, no provocation, spell's casting time for longer
   spells), spell-completion (standard, provokes, arcane ASF), consumable (standard, provokes,
   full-round to an unconscious recipient) — each verified against the prose.
@@ -2522,7 +2522,7 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
    failing) and the DC 5 Wisdom mishap check from caller-supplied rolls, and transcribes the seven
    mishap outcomes as caller-confirmed ids (the delayed-effect entry takes rolled hours). UMD list
    emulation uses SKILLS.txt's "Use a scroll — 20 + caster level" with the effective ability score
-   at result − 15, and a natural 1 with failure locks the actor out of that item for 24 hours.
+   at result – 15, and a natural 1 with failure locks the actor out of that item for 24 hours.
    Failure consumption stays a confirmed ruling; deciphering itself remains a caller fact.
 7. Command-word and use-activated activation as generic methods: `use_single`/`single_use_plan`
    accept only spell-completion and consumable; `use_trigger` only spell-trigger. Ring command-word
@@ -2643,7 +2643,7 @@ applied as a metamagic transformation. A spontaneous Quicken rod cast uses incre
 provoke. The once-per-round Quicken restriction remains.
 
 New creature Multiattack selections and the companion feature require confirmed secondary attack IDs
-and their ordinary −5 source penalty before projecting the +3 change. Already printed Multiattack is
+and their ordinary –5 source penalty before projecting the +3 change. Already printed Multiattack is
 never applied again. Ordinary/special mount Multiattack, unusual penalties and other unsupported
 feat effects remain manual or flagged. Recognized pounce rake rosters (including griffon and tiger)
 are projected on confirmed pounce; executing attacks remains caller-driven. Existing printed totals
@@ -2664,7 +2664,7 @@ effects.
 Sickened's weapon-damage penalty now feeds character weapon lines; pinned characters cannot use the
 normal weapon attack line, and prone plus helpless does not double their equivalent melee AC
 penalty. Natural-weapon damage and grapple-specific choices remain manual. The resolved pinned
-defense uses Dex 0, −4 melee AC against non-pinners and +4 circumstance to resist the pinner's
+defense uses Dex 0, –4 melee AC against non-pinners and +4 circumstance to resist the pinner's
 disarm; the attacker identity and attack kind require context. Coup de grace cannot target a
 critical-immune creature; there is no automatic coup resolver.
 
@@ -2707,9 +2707,9 @@ tests in `tools/test_srd_audit.py`; full suite 1218 OK.
 What the matcher now does (each piece pinned by test):
 
 - **Compendium family tables parse per column.** The mirror's elemental/celestial tables carry one
-  creature per column — a name row (`| |Earth Elemental, Huge …| |Earth Elemental, Greater …|`) with
-  values in the same cell positions, a follow-up empty-label row carrying the per-column Size/Type,
-  and bold labels. `_pipe_fields` yields one `(name_cells, fields)` entry per creature.
+  creature per column — a name row (`| |Earth Elemental, Huge ...| |Earth Elemental, Greater ...|`)
+  with values in the same cell positions, a follow-up empty-label row carrying the per-column
+  Size/Type, and bold labels. `_pipe_fields` yields one `(name_cells, fields)` entry per creature.
 - **Wrapped values join their row.** A continuation row (its predecessor ends mid-value: dangling
   comma or unbalanced parenthesis) appends instead of opening a new table — the Ghaele Size/Type
   wrap is the working case, and a family name row after a table is never mistaken for a tail.
@@ -2721,7 +2721,7 @@ What the matcher now does (each piece pinned by test):
   time; broken label-bleed keys from the d20srd tree lose to the clean compendium columns.
 - **Cosmetic drift never flags.** Wiki links with empty display (`[[3.5 Skill List#\|]]`),
   `<sup>B</sup>` and `^B^` bonus-feat markers, emphasis asterisks (`*+1 vorpal longsword*`), the
-  `\uf0d7` ×/x glyph, `<a>` anchors, dash classes (ASCII `-`, en `–`, em `—` compared as one), the
+  `\uf0d7` x/x glyph, `<a>` anchors, dash classes (ASCII `-`, en `–`, em `—` compared as one), the
   dropped comma before `touch`, letter case, hyphenation (`lowlight`/`low-light`), stray spacing
   (`10 ft./ 10 ft.`), subtype lists as order-free subsets (the compendium drops the Tanar'ri/Baatezu
   family subtype), and reordered attack tags (`Hoof +17 melee (3d6+6)` vs `Hoof +17 (3d6+6) melee`)
@@ -2890,7 +2890,7 @@ The largest spell slice yet: all 24 untyped Creation spells typed, closing the s
 family shares the `fog-area` operation — a 20-foot-radius, 20-foot-high bank obscuring sight beyond
 5 feet (20% / total concealment), with wind dispersal per the prose (fog cloud: moderate 4 rounds /
 strong 1; solid fog and acid fog: severe only) — that solid fog thickens into a movement barrier
-(5-foot speed, −2 melee attack and damage, no ranged weapons but magic rays, no 5-foot step, falling
+(5-foot speed, –2 melee attack and damage, no ranged weapons but magic rays, no 5-foot step, falling
 damage reduced 1d6 per 10 feet) and acid fog adds 2d6 acid on the caster's turn to every creature
 and object within. Cloudkill stages its poison by Hit Dice (≤3 auto-kill no save; 4–6 slain unless
 Fortitude — success means 1d4 Con damage each round; 6+ takes 1d4 Con damage each round, Fort
@@ -2979,7 +2979,7 @@ the fixture-shaped strays. The blasts: fireball and delayed blast fireball (the 
 touch through narrow passages, the 5-round delay, the 25% handle-detonation chance), lightning bolt
 and chain lightning (the arc targeting: secondaries = caster level max 20, half damage, 30 feet of
 the primary, no repeats), burning hands, cone of cold, ice storm (the one no-save blast, 3d6
-bludgeoning + 2d6 cold, −4 Listen, half-speed ground), meteor swarm (four spheres; targeted = ranged
+bludgeoning + 2d6 cold, –4 Listen, half-speed ground), meteor swarm (four spheres; targeted = ranged
 touch with 2d6 bludgeoning no save and no save vs fire; separate saves per sphere), scorching ray
 (rays 1 + 1 per four levels beyond 3rd, max 3), searing light (the four-row per-target damage table
 with the light-vulnerable-undead tier), polar ray, ray of frost, shocking grasp (+3 vs metal), magic
@@ -3004,7 +3004,7 @@ spell ability, helping hand, earthquake).
 #### The Evocation force-object family closes (2026-12-05)
 
 Fourteen spells typed. The five Bigby's hands share `_bigby_hand` — the interposing-hand base
-machinery (a Large hand with the caster's undamaged hit points, AC 20 (−1 size, +11 natural), saves
+machinery (a Large hand with the caster's undamaged hit points, AC 20 (–1 size, +11 natural), saves
 as the caster, no attacks of opportunity, blocked by antimagic fields but not by prismatic walls,
 destroyed by disintegrate or dispel magic, the 2,000-pound push-past slowdown, move-action
 retargeting) — and differ only in offense: interposing (cover +4, never pursues), forceful (the +14
@@ -3015,7 +3015,7 @@ lethal per check, +18 bull rush). The floating weapons strike on their own: spir
 per three levels max +5, BAB + Wisdom, strikes as a spell so damage reduction doesn't help, force so
 incorporeal miss chances don't apply, the first-strike spell-resistance check that dispels on
 resistance, move-action redirection, touch AC 12) and Mordenkainen's sword (CLA +3 enhancement,
-4d6+3 force, 19–20/×2, standard-action redirection, AC 13). Tenser's floating disk carries the
+4d6+3 force, 19–20/x2, standard-action redirection, AC 13). Tenser's floating disk carries the
 100-lb-per-level load and the wink-out conditions. The Otiluke's spheres trap: resilient sphere's
 damage-immune globe with its four destroyers (rods of cancellation and negation, disintegrate,
 targeted dispel magic — all without harm to the subject), the telekinetic variant's one-sixteenth
@@ -3160,10 +3160,10 @@ no-rock-formations bar, the 10-minutes-per-150-foot-square casting scale peaking
 minutes for the 750-foot maximum, the glacierlike fluidity, the no-tunneling and no-burying bars).
 The transmute trio: transmute mud to rock (the escape-before-hardening Reflex, countering rock to
 mud) and transmute rock to mud (magical stone untouched, the 10-foot mud depth, the hip/chest-deep
-sink with 5-foot speed and the −2 attack/AC, the brush bridge, the ceiling casting's 8d6 cave-in
+sink with 5-foot speed and the –2 attack/AC, the brush bridge, the ceiling casting's 8d6 cave-in
 halved on Reflex, the worked-stone immunity gradient from castles to small buildings, the
 dispel/mud-to-rock restore and the days-long evaporation) — plus transmute metal to wood (the area
-burst, the 20+CL magic-object SR, artifact immunity, the −2 weapons and the
+burst, the 20+CL magic-object SR, artifact immunity, the –2 weapons and the
 splinter-on-natural-1-or-2 rule, the armor's strike-driven decay on natural 19–20, and wish-class
 restoration only). The metal-bane pair share a temperature-metal operation: chill metal and heat
 metal (the no-save unattended nonmagical metal vs magical saves, the one-fifth- weight full-damage
@@ -3214,7 +3214,7 @@ mnemonic enhancer (prepare three levels with cantrips as halves, or retain a jus
 fading after 24 hours uncast). The snare (Search DC 23 with trapfinding, the tree-snap 1d6 lift vs
 the entangling fallback, DC 23 Escape Artist or Strength as a full-round action, AC 7 / 5 hp,
 until-triggered-or-broken riding as adjudicate-only). Pyrotechnics (fireworks' 120-foot Will-negated
-blindness vs smoke's darkvision-defeating cloud with the −4 Str/Dex and the after-leaving
+blindness vs smoke's darkvision-defeating cloud with the –4 Str/Dex and the after-leaving
 persistence, SR split between the versions, the magical-fire source damage). Telekinesis's three
 modes: sustained force (25 lb/CL at 20 ft/round, the one-hand manipulation with Intelligence-check
 delicate work, ends on dropped concentration or range-forcing), the combat maneuver (bull
@@ -3268,7 +3268,7 @@ nine-subject list, the mile-per-level outdoor vs 100-feet-per-level underground 
 no-dungeons-or-towns bar), contact other plane (the full seven-row plane table with the
 parenthesized appropriate-Elemental column, the Int/Cha-to-8 decrease machinery, one question per
 two caster levels, the four answer results), legend lore (the three knowledge tiers
-1d4×10-minutes/1d10-days/2d6-weeks with the recursive better-next-time clauses, the 11th-level rule
+1d4x10-minutes/1d10-days/2d6-weeks with the recursive better-next-time clauses, the 11th-level rule
 of thumb), and vision — printed with legend lore's body verbatim (plus the lesser-spells preamble)
 and the override paragraph operative: the CL-check-with-maximum-+25 machinery and the 100 XP cost.
 The item-analysis pair: analyze dweomer (free-action-per-round examination, the attended object's
@@ -3440,7 +3440,7 @@ resurrection, a carefully worded wish followed by resurrection, or miracle; the 
 10d6 fallback. The negative-level ray pair on one helper: enervation's 1d4 short-lived levels (no
 save, they never last long enough to drain permanently) versus energy drain's 2d4 (they last longer
 — no save to gain, but 24 hours later a Fort save per level whose failure permanently drains a
-character level; both rays pay undead-struck temporary hit points, 1d4×5 and 2d4×5 for 1 hour).
+character level; both rays pay undead-struck temporary hit points, 1d4x5 and 2d4x5 for 1 hour).
 Finger of death and slay living: the death-touch pair whose successful saves deal 3d6 +1/level
 (finger caps the bonus at +25). Horrid wilting: 1d6/level (max 20d6), upgraded to 1d8/level (max
 20d8) against water elementals and plant creatures. Wail of the banshee: the scream that kills one
@@ -3584,7 +3584,7 @@ beyond its comprehension, exclusive concentration only for what it normally coul
 instruction changes costing a move action as spell redirection; suicidal or self-destructive orders
 (including attacking a creature two or more size categories larger) simply ignored. Hold animal on
 hold-person's shape (each-round full-round escape save, winged falls, swimmers drown, iron piece
-focus). Lullaby: −5 Listen/Spot, −2 Will vs sleep, concentration plus up to 1 round/level. Zone of
+focus). Lullaby: –5 Listen/Spot, –2 Will vs sleep, concentration plus up to 1 round/level. Zone of
 truth: no deliberate lies in the 20-foot emanation, save on cast or first entry, awareness permits
 evasion within the boundaries of the truth, leaving frees the tongue.
 
@@ -3594,7 +3594,7 @@ Eight spells. The suggestion pair on one shared shape (op suggestion-compulsion,
 duration=False): a course of activity limited to a sentence or two, worded to sound reasonable (an
 obviously harmful act auto-negates), running the whole 1 hour/level or ending early when the subject
 finishes, conditional triggers unperformed if unmet before expiry, very reasonable wording saving at
-−1 or −2, snake's tongue and honeycomb or sweet oil; mass adds one creature/ level, the same
+–1 or –2, snake's tongue and honeycomb or sweet oil; mass adds one creature/ level, the same
 suggestion to all. Dominate person (op mental-domination, the dominate-animal shape fully expanded):
 telepathic control of any humanoid, common language vs basic-commands- only, Sense Motive DC 15
 (not 25) betrays the enchantment, command changes as spell redirection (move action),
@@ -3611,10 +3611,10 @@ duration=False dismissible): any HD, no save, 3d6 damage each day the geas is no
 daily Fort or sickened (both ending 24 hours after resumption attempts), remove curse only at CL +2,
 break enchantment useless, limited wish/miracle/wind end it; bards call it geas, clerics quest.
 Feeblemind (op feeblemind): Int and Cha to 1, no Int/Cha skills or spells or language or coherent
-communication, but it knows its friends; heal/limited wish/miracle/wish cancel; −4 save for arcane
+communication, but it knows its friends; heal/limited wish/miracle/wish cancel; –4 save for arcane
 casters; instantaneous. Insanity: continuous confusion riding the typed confusion condition
 (behaviorRidesCondition), remove curse useless, greater restoration/heal/ limited wish/miracle/wish
-restore. Mind fog (op mind-fog, kind=manual → duration=False): −10 competence on Wis checks and Will
+restore. Mind fog (op mind-fog, kind=manual → duration=False): –10 competence on Wis checks and Will
 saves while in the thin stationary 30-minute fog (moderate wind disperses in 4 rounds, strong in 1),
 successful savers immune to further saves, the penalty lingering 2d6 rounds after leaving.
 
@@ -3623,13 +3623,13 @@ successful savers immune to further saves, the penalty lingering 2d6 rounds afte
 Eight spells, closing Enchantment at 31/31. Antipathy and sympathy on mirrored projection ops — the
 repel/attract pair demanding a specifically named creature kind (subtypes insufficient) or a named
 alignment; antipathy's compulsion abandons, shuns, and never willingly returns, with the successful
-save staying put at a distracting −4 Dexterity discomfort; sympathy's overpowering stay-or-touch
-urge, the successful save releasing with a re-save 1d6×10 minutes later (failure compels the
+save staying put at a distracting –4 Dexterity discomfort; sympathy's overpowering stay-or-touch
+urge, the successful save releasing with a re-save 1d6x10 minutes later (failure compels the
 return); each counters and dispels the other; alum-in-vinegar vs crushed pearls and honey. Binding:
 the six-version imprisonment array — chaining (antipathy-generating restraints, one year/CL),
-slumber (comatose, no eat/drink/age, DC −1), bound slumber (chaining+slumber, one month/CL, DC −2),
-hedged prison (unwanderable confinement, permanent, DC −3), metamorphosis (gaseous-form-in-a-jar,
-permanent, DC −4), minimus containment (1-inch gem prisoner, permanent, DC −4) — with the initial
+slumber (comatose, no eat/drink/age, DC –1), bound slumber (chaining+slumber, one month/CL, DC –2),
+hedged prison (unwanderable confinement, permanent, DC –3), metamorphosis (gaseous-form-in-a-jar,
+permanent, DC –4), minimus containment (1-inch gem prisoner, permanent, DC –4) — with the initial
 save only at HD ≥ half caster level, as many as six assistants (suggestion +1 CL each; dominate trio
 +⅓ assistant level; assistant saves/SR irrelevant), release triggers with the intangibles exclusion
 and the +2 DC cost, the prolongation re-save that breaks all bindings on success, dispel immunity
@@ -3642,7 +3642,7 @@ wine-muddied recollections; permanent. Song of discord: the 50%-per-round neares
 engine (roll at the start of each creature's turn, non-attackers act freely, forced attackers use
 everything including their deadliest spells, unconscious spared). Symbol trio on the deep-copied
 shared prose: insanity (permanently insane as the insanity spell, no HP limit, DC 33), sleep (10 HD
-or less into 3d6×10-minute catatonic slumber unawakenable by nonmagical means, no HP limit, DC 30),
+or less into 3d6x10-minute catatonic slumber unawakenable by nonmagical means, no HP limit, DC 30),
 and stunning (stunned 1d6 rounds — the one rune that keeps the 150-hit-point budget, DC 32; the TXT
 carries no no-limit sentence for it, and that absence is recorded here rather than corrected).
 
@@ -3745,20 +3745,20 @@ recognizer-limited abilities; greater (6th, 60% to nonbelievers) and shades (8th
 fraction; shadow evocation mirrors the shape for evocation ≤4th with nondamaging effects null
 against disbelievers, greater ≤7th at 60% recognized. All five carry kind=manual "See text"
 durations → duration=False adjudicate-only rows. Shadow walk (op shadow-travel): 50 mph through the
-Plane of Shadow, arrival shunted 1d10×100 ft (×10 into solid, then nearest empty space + fatigue no
+Plane of Shadow, arrival shunted 1d10x100 ft (x10 into solid, then nearest empty space + fatigue no
 save), 1d4-hour transit to other bordering planes, unwilling companions Will negates,
 scouting/spying useless. Project image (op projected-image): the intangible double you see/hear
 through (body blinded+deafened while doing so), redirects touch-or-greater spells, line-of-effect
 broken by dimension door/teleport/plane shift ends it, doll focus 5 gp. Simulacrum (op
-partial-duplicate): ice-and-snow copy at half levels/HD, capped at 2×CL, Spot-vs-Disguise or DC 20
+partial-duplicate): ice-and-snow copy at half levels/HD, capped at 2xCL, Spot-vs-Disguise or DC 20
 Sense Motive detection, absolute command, melts to nothing at 0 HP, 24h+100 gp/HP repair, 100 XP/HD
 (min 1,000). Phantasmal killer (op phantasmal-killer): Will disbelief then Fortitude partial — death
 on failure, 3d6 on success — with the helm-of-telepathy turn-upon-you clause; weird extends it to
 any number of creatures ≤30 ft apart, adding stun 1 round + 1d4 Str damage on a successful Fort
 save. Dream (op dream-message): one-way, trance-defenseless messenger, non-dreamers (elves, not
 half-elves) immune; manual duration → duration=False. Nightmare (op nightmare-vision): 1d10 damage,
-fatigue, no arcane spells 24h, the full save-modifier tables (knowledge +10/+5/0/−5, connection
-−2/−4/−10), dispel-evil backblast (stun 10 min/CL). Illusory script (op illusory-writing):
+fatigue, no arcane spells 24h, the full save-modifier tables (knowledge +10/+5/0/–5, connection
+–2/–4/–10), dispel-evil backblast (stun 10 min/CL). Illusory script (op illusory-writing):
 designated-readers-only script whose unauthorized readers save or take a 30-minute suggestion;
 dispel removes script and message; true seeing plus read magic/comprehend languages reads the hidden
 text; lead-based ink ≥50 gp. **Illusion is closed: 42/42 across Figment (11), Glamer (17), Shadow
@@ -3772,10 +3772,10 @@ understandable), see invisibility/true seeing/gem of seeing/robe of eyes reveal 
 reveals words, cannot be dispelled (caster or erase removes), fades in ~a month on living beings,
 and is the prerequisite inscribed before Drawmij's instant summons; permanent. Limited wish (op
 reality-wish): the duplication ladder (S/W ≤6th and other ≤5th non-prohibited, S/W ≤5th and other
-≤4th even prohibited), undo of geas/quest and insanity, in-line power effects (auto-hit, −7 next
+≤4th even prohibited), undo of geas/quest and insanity, in-line power effects (auto-hit, –7 next
 save), duplicated saves at 7th-level DC, XP max(300, dup cost), material components >1,000 gp must
 be provided; kind=manual → duration=False. Permanency (op permanency): the three tables transcribed
-in full — 7 personal spells (arcane sight 11th/1,500 XP … tongues 11th/1,500 XP, not castable on
+in full — 7 personal spells (arcane sight 11th/1,500 XP ... tongues 11th/1,500 XP, not castable on
 others, dispellable only by a higher-level caster), 6 creature/object spells (enlarge person through
 Rary's telepathic bond 13th/2,500 XP with the two-creatures-only footnote), and 26 object/area-only
 spells (alarm 9th/500 XP through web 10th/1,000 XP); non-personal applications dispel as normal.
@@ -3784,7 +3784,7 @@ round, chills/warms/flavors 1 lb nonliving, never damage or concentration breaks
 creations unusable as tools/weapons/components, no spell duplication, real changes persist 1 hour.
 Wish (op reality-wish): the full effect list — S/W ≤8th and other ≤6th non-prohibited, S/W ≤7th and
 other ≤5th even prohibited, undo harmful effects, 25,000 gp nonmagical item, magic item
-creation/improvement, +1 inherent ability bonus (two-to-five successive wishes for +2…+5,
+creation/improvement, +1 inherent ability bonus (two-to-five successive wishes for +2...+5,
 instantaneous/undispellable, max +5, non-stacking), affliction removal (one creature/CL, same
 affliction, never restores XP/level/Con loss), resurrection (two wishes for a destroyed body, level
 loss stands), planar transport (one creature/CL, unwilling Will negates + SR), and
@@ -3830,8 +3830,8 @@ keeps the per-activation cap) and the conditional `spellLevelOverride` passthrou
 in `tools/test_ring_powers.py` (11 tests, first run clean). The 23 remaining reference-only rings
 and their family needs (recorded in ITEM-SYSTEM-AUDIT §5): reactive triggers (feather falling),
 toggle state machines (force shield), charge-attack profiles (ram, shooting stars), stored-spell
-instances (spell storing ×3, counterspells, three wishes), summon state machines plus the pending
-week-window decision (djinni calling, elemental command ×4), spell-slot doubling (wizardry I–IV),
+instances (spell storing x3, counterspells, three wishes), summon state machines plus the pending
+week-window decision (djinni calling, elemental command x4), spell-slot doubling (wizardry I–IV),
 linked pairs (friend shield), and the missing-vocabulary stays (evasion — companion-side only,
 regeneration rate, sustenance, x-ray sense + exhaustion cost). UNTYPED-ENTRIES.md regenerated: 242
 reference-only entries, rings section 23.
@@ -4073,7 +4073,7 @@ animal-influence bonus, the standard-action change that leaves equipment alone a
 verbatim as recheck rules.
 
 **Undead** (the recorded priority): skeleton and zombie compose their
-`coreV2Reference.effectiveContributions` (skeleton Dex +2; zombie Str +2, Dex −2) with the fixed and
+`coreV2Reference.effectiveContributions` (skeleton Dex +2; zombie Str +2, Dex –2) with the fixed and
 absent ability scores kept **explicit** as remove/set operations (Con and Int removed; Wis set 10,
 Cha set 1) — never disguised as adjustments or zeros, per the recorded rule. The Undead type change
 and the always-neutral-evil alignment surface as facts; eligibility refuses an undead base, an
@@ -4138,12 +4138,12 @@ Masquerades the prose leaves ambiguous (boots of dancing, the cloak of poisonous
 curses, the helm of opposite alignment, the mace of blood, the necklace of strangulation, the net of
 snaring, the periapt of foul rotting, the potion of poison, the robe of powerlessness, the robe of
 vermin, the scarab of death, the loadstone, the vacuous grimoire, the backbiting spear, the sphere
-of annihilation, the −2 sword) present as the plain Unidentified item instead of an invented mask.
+of annihilation, the –2 sword) present as the plain Unidentified item instead of an invented mask.
 
-Sheet-consumed penalties ride `itemGrants` where the prose states a number: the amulet's −10 on
-saves against divination (`saveAgainst: school:divination`), the arrow-attraction armor's −15 AC
-against ranged attacks (`attackKind: ranged`), the rage armor's −4 Charisma, the robe of
-powerlessness's −10 Strength and Intelligence; the ring of clumsiness's stacking 20% arcane spell
+Sheet-consumed penalties ride `itemGrants` where the prose states a number: the amulet's –10 on
+saves against divination (`saveAgainst: school:divination`), the arrow-attraction armor's –15 AC
+against ranged attacks (`attackKind: ranged`), the rage armor's –4 Charisma, the robe of
+powerlessness's –10 Strength and Intelligence; the ring of clumsiness's stacking 20% arcane spell
 failure stays in its profile. The bag of devouring and the broom of animated attack resolve as
 caller-adjudicated creatures, the same shape as the transcribed summon blocks.
 
@@ -4152,7 +4152,7 @@ limited wish/wish/miracle removal list and its persistence after death, the cloa
 save, the helm's once-per-wearer Will 15 flip that kills the item, the robe of powerlessness's
 no-save bite), consumption (the potion's Fort 16 ladder of 1d10 Constitution damage, the dust's
 20-foot choke with its two failed saves and 5d4 rounds of choking even on success, the flask's Will
-17 30-foot −2 cloud), reading (the crystal ball's 1d6-minute fascination escalating per use with the
+17 30-foot –2 cloud), reading (the crystal ball's 1d6-minute fascination escalating per use with the
 DC 19 suggestion, the vacuous grimoire's two Will 15 drains of permanent Intelligence and Wisdom,
 the periapt's affliction starting after 24 hours of possession and draining Dex/Con/Cha permanently
 once a week). `tools/sphere_annihilation.py` carries the sphere's control machine: the DC 30 check
@@ -4160,7 +4160,7 @@ to establish control (40-foot free-action move, extended by caster level, speed 
 points over DC), per-round maintenance, opposed contests that slide the sphere toward the lowest
 roller when neither side succeeds, the gate gamble (1–50 destroys it, 51–85 does nothing, 86–100
 opens a 180-foot-rimmed gap that eats whatever is within 10 feet), the rod of cancellation's mutual
-negation with its 2d6×10 damage within 60 feet, and the annihilation transaction whose only
+negation with its 2d6x10 damage within 60 feet, and the annihilation transaction whose only
 restoration is divine.
 
 Loot presentation rides the masquerade: `grant_cursed_loot` presents the prose masquerade when one
@@ -4299,8 +4299,8 @@ working end to end from an activation. Summons works once ever: the bead flips n
 strand keeps working, and the receipt carries the day-long emissary window, the caller-side
 resolution, and the deity's punishment note verbatim. Per-bead once-per-day windows track the
 campaign day; the profiles carry the removed-bead-loses-power rule and the price deductions
-(blessing 600 gp … wind walking 46,800 gp). UNTYPED-ENTRIES.md regenerated: 139 → 136 (wondrous 92 →
-89). Suite 2020 OK.
+(blessing 600 gp ... wind walking 46,800 gp). UNTYPED-ENTRIES.md regenerated: 139 → 136 (wondrous 92
+→ 89). Suite 2020 OK.
 
 ## Flight/glamer items typed: wings of flying, hat of disguise (2026-12-06)
 
@@ -4423,7 +4423,7 @@ knowledge/connection/other-plane save modifiers, the 10-foot sensor surroundings
 follow speed, full visual acuity, the through-sensor spell list at 5% per caster level, the 24-hour
 successful-save lockout, and the counter tasks); the machine rides it at the ball's CL 10th and the
 prose's DC 16. `scry` requires the 1-hour ritual confirmed (caller-timed — it sits outside the round
-machinery), computes the target's typed save modifier (familiar + body part + other plane = −10;
+machinery), computes the target's typed save modifier (familiar + body part + other plane = –10;
 none requires a connection), and takes the caller-resolved outcome: a successful save locks that
 target out for 24 hours; a failed save puts a sensor on the target for 10 minutes, one per target,
 with the typed sensor facts and counter tasks on the receipt for the target's caller-side
@@ -4446,9 +4446,9 @@ prose guards: the masquerade rows (the ring "appears to be a ring of feather fal
 stone / major ring of energy resistance (fire) / water walking" until "fully activated (by meeting a
 special condition...)"), the common properties (elementals of the attuned plane "can't attack the
 wearer, or even approach within 5 feet"; the charm trade-off "as charm monster, Will DC 17 negates"
-with absolute protection lost permanently on a failed save; the planar attackers' −1 attacks, the
+with absolute protection lost permanently on a failed save; the planar attackers' –1 attacks, the
 wearer's +2 resistance saves and +4 morale attacks, weapons bypassing their damage reduction; the
-conversation attitudes; the −2 opposite-element save-penalty table), and the six-per-ring power
+conversation attitudes; the –2 opposite-element save-penalty table), and the six-per-ring power
 rows. `activate_ring` binds the activation to the confirmed condition and the wearer (the air ring's
 verbatim per-wearer reactivation rule applies to all four); `attempt_charm` foregoes the protection
 for one attempt, losing it permanently on a failure; `cast_power` casts the per-element powers as
@@ -4554,7 +4554,7 @@ Suite 2103 OK. All --checks 0.
 
 The fifth and final stage composes the newest machines on the same ledger, clock, and receipt space:
 the crystal ball's 1-hour ritual puts a sensor on the target (the typed save modifier secondhand +5
-with the possession-garment connection's −4), the telepathy channel opens, and the once-per-day
+with the possession-garment connection's –4), the telepathy channel opens, and the once-per-day
 suggestion rides the sensor at its Will DC 14 (the second attempt refused, and a power through a
 target with no live sensor refused); the scabbard places the longsword, casts keen edge on it from
 the shared 3/day row, the blade is drawn and wielded, and the derived sheet composes the threat
@@ -4598,12 +4598,12 @@ the +4 stability bonus (more than two legs); trip uses the same check against th
 of Dexterity or Strength, with the touch attack, the armed-only provocation (Improved Trip or
 Improved Unarmed Strike removes it; a weapon trip never provokes and may drop the weapon to dodge
 the counter-trip), the mounted Ride substitution, and Improved Trip's immediate follow-up attack;
-disarm and sunder are opposed attack rolls with the two-handed +4 and light −4 grip modifiers and
+disarm and sunder are opposed attack rolls with the two-handed +4 and light –4 grip modifiers and
 the +4-per-size-difference bonus (spiked gauntlets cannot be disarmed, a locked gauntlet adds +10,
 the defender's attack of opportunity interrupts a disarm that wounds, and sunder applies the
 hardness and hit-point table with per-size scaling); feint is Bluff against Sense Motive plus base
-attack with the −4 nonhumanoid and −8 animal-Intelligence penalties and Impossible against
-nonintelligent creatures; the grapple start uses the special size column (Fine −16 … Colossal +16)
+attack with the –4 nonhumanoid and –8 animal-Intelligence penalties and Impossible against
+nonintelligent creatures; the grapple start uses the special size column (Fine –16 ... Colossal +16)
 after the touch attack, auto-grabbing an already-grappling target. The eight Improved feats carry
 their verbatim benefits as maneuverGrant and unarmedStrikeGrant stamps and flip to pointers naming
 the consuming resolvers; the tail reads 45 of 127. Suite 2300 OK. All --checks 0.
@@ -4613,11 +4613,11 @@ the consuming resolvers; the tail reads 45 of 127. Suite 2300 OK. All --checks 0
 The ranged plan machines (tools/ranged_attacks.py) classify every catalogue weapon's delivery from
 WEAPONS.txt's Thrown Weapons and Projectile Weapons prose lists, then plan the ranged attack
 patterns: Far Shot multiplies a projectile's range increment by 1-1/2 and a thrown weapon's by 2 (an
-improvised throw of a weapon not designed to be thrown stays at the 10-foot increment with its −4,
-unscaled); Precise Shot removes the −4 for shooting into melee and Improved Precise Shot ignores the
+improvised throw of a weapon not designed to be thrown stays at the 10-foot increment with its –4,
+unscaled); Precise Shot removes the –4 for shooting into melee and Improved Precise Shot ignores the
 AC bonus and miss chance of anything less than total cover or concealment and strikes the chosen
-grappled opponent; Rapid Shot adds the full-attack extra roll at −2 across the round; Manyshot fires
-two to four arrows on one roll within 30 feet (−4, then −2 per arrow after the second, −6 and −8;
+grappled opponent; Rapid Shot adds the full-attack extra roll at –2 across the round; Manyshot fires
+two to four arrows on one roll within 30 feet (–4, then –2 per arrow after the second, –6 and –8;
 resistances apply per arrow, precision damage once); Shot on the Run splits the attack action's
 movement within speed; Deflect Arrows is the once-per-round no-action reaction gated on a free hand,
 awareness, and not being flat-footed, refusing unusually massive weapons and spell-generated
@@ -4637,7 +4637,7 @@ The trades slice splits twelve feats. The declared trades land as machines (tool
 Power Attack subtracts up to the base attack bonus from melee attack rolls and adds it to melee
 damage — doubled for a two-handed weapon or a one-handed weapon wielded in two hands, nothing on a
 light weapon (unarmed strikes and natural weapons excepted, the penalty applying either way),
-lasting until the attacker's next turn; Combat Expertise trades up to −5 (never beyond BAB) for the
+lasting until the attacker's next turn; Combat Expertise trades up to –5 (never beyond BAB) for the
 same dodge bonus to AC until the attacker's next action; Cleave's extra same-weapon, same-bonus
 attack after dropping a creature runs once per round with no 5-foot step before it, Great Cleave
 without limit, and the mighty-cleaving weapon trait keys on owning cleave itself; Whirlwind Attack
@@ -4649,8 +4649,8 @@ Dexterity is denied. Weapon Finesse integrates into the derived sheet: a light w
 or spiked chain made for the wielder's size uses Dexterity for its attack ability, and a carried
 shield's armor check penalty still applies to the attack roll (natural weapons are always considered
 light). The remaining four feats already ride existing machines and flip with pointers:
-two_weapon_routine's baked penalty table (−4/−4 with the feat) and its off-hand attack steps carry
-Two-Weapon Fighting, Improved (a second off-hand attack at −5), and Greater (a third at −10), and
+two_weapon_routine's baked penalty table (–4/–4 with the feat) and its off-hand attack steps carry
+Two-Weapon Fighting, Improved (a second off-hand attack at –5), and Greater (a third at –10), and
 derived_stats' shield-bash suppression is what Improved Shield Bash exists to skip. The tail reads
 19 of 127. Suite 2335 OK. All --checks 0.
 
@@ -4658,7 +4658,7 @@ derived_stats' shield-bash suppression is what Improved Shield Bash exists to sk
 
 The final transcription slice rides the feats' own prose as its tables and closes the tail. Track's
 machine parses the surface DCs (very soft 5 through hard 20), the pace modifiers (half at 0, normal
-−5, double −20), the size ladder (Fine +8 … Colossal −8, largest creature only), and the condition
+–5, double –20), the size ladder (Fine +8 ... Colossal –8, largest creature only), and the condition
 modifiers (rain and days since made, fresh snow +10, visibility, the hidden trail's +5) from the
 feat's own text, gating the above-DC-10 restriction on the feat or the ranger; Leadership parses the
 score/cohort/followers tables — the base score is level plus the Charisma modifier, the reputation
@@ -4672,8 +4672,8 @@ without the ability; Planar Turning turns or rebukes outsiders as undead with tu
 half spell resistance; the stacking feats (Improved Favored Enemy +1 per take across Bluff, Listen,
 Sense Motive, Spot, Survival, and damage; Improved Sneak Attack +1d6 per take; Improved Stunning
 Fist's +2 DC per take inside the existing profile) and the counterspell plan (same school, one or
-more levels higher), Lasting Inspiration's ×10 post-song durations, Natural Spell's wild-shape
-casting gate, Multiattack's −2 secondary penalty, and Flyby Attack and Wingover's aerial patterns
+more levels higher), Lasting Inspiration's x10 post-song durations, Natural Spell's wild-shape
+casting gate, Multiattack's –2 secondary penalty, and Flyby Attack and Wingover's aerial patterns
 complete the new machines; Improved Elemental Wild Shape expands the wild-shape plan in place, and
 Eschew Materials, Improved Familiar, and Improved Natural Attack point at the machinery that already
 consumed them. The audit's feat count reads 0: all 127 feats are typed. The feat bugcheck sweep
@@ -4685,8 +4685,8 @@ The pinned sweep re-probed every typed feat machine family end to end through th
 not the unit fixtures: creation quotes, jobs, and custody (potion 15000/7500/6 XP over one day; mend
 halving the ring's costs; scroll and wand prices), the proficiency gates and whole-category grants,
 Weapon Finesse's sheet swap with the shield penalty riding the finesse bucket, the two-weapon
-routine across the light and one-handed penalty table (−2/−2 and −4/−4 with the feat; −4/−8 and
-−6/−10 without), Greater Two-Weapon Fighting's third off-hand at BAB 11, Improved Shield Bash's
+routine across the light and one-handed penalty table (–2/–2 and –4/–4 with the feat; –4/–8 and
+–6/–10 without), Greater Two-Weapon Fighting's third off-hand at BAB 11, Improved Shield Bash's
 retained shield AC while bashing, the metamagic catalog's slot increases through plan_cast (silent
 and still +1, widen +3, empower +2, maximize +3, quicken +4 with the free action the source's own
 prose states, heighten's raised effective level, improved-metamagic's one-level shave, extend's
@@ -4704,7 +4704,7 @@ Alertness, Dodge's declared-opponent binding, Combat Reflexes' typed row, Spell 
 grants), the spell-adjacent gates (Spell Mastery's exact-Int-modifier known-wizard count, Eschew
 Materials' pouch waiver and priced-material refusal), the mounted family (Mounted Combat's Ride-19
 negation, Ride-By Attack's gated two-leg charge, Spirited Charge's lance tripling, Mounted Archery's
-halved −4, Rapid Reload's typed reload), and the registry itself: 77 machine pointers, 85 baked
+halved –4, Rapid Reload's typed reload), and the registry itself: 77 machine pointers, 85 baked
 machine stamps, and the effect-row feats together cover all 127 feats with zero reference
 automation. The sweep corrected seven of its own probe expectations against the engine (the light
 off-hand table, the fighter's native armor proficiency, the dodge opponent parameter, the heighten
@@ -4785,10 +4785,10 @@ Reflexes adding only count. Both rulings await the owner's implementation call (
 
 Table: Actions in Combat answers both rulings the item plans and the Combat Reflexes row had to
 leave fail-closed. Reading a scroll provokes ("Read a scroll — Yes"; the Spell Completion Items
-prose: the activation "is the equivalent of casting a spell… provokes attacks of opportunity"), and
-the same prose's on-the-defensive option is typed on the scroll plans as `defensiveActivationDc`
+prose: the activation "is the equivalent of casting a spell... provokes attacks of opportunity"),
+and the same prose's on-the-defensive option is typed on the scroll plans as `defensiveActivationDc`
 (Concentration DC 15 + spell level). Command-word, spell-trigger, and use-activated activation never
-provokes ("Spell Trigger, Command Word, or Use-Activated Items: … does not provoke attacks of
+provokes ("Spell Trigger, Command Word, or Use-Activated Items: ... does not provoke attacks of
 opportunity", with the table row "Activate a magic item other than a potion or oil — No"): the
 armor, shield, weapon, wondrous, and rod command-word policies type `provokes: false` with the table
 anchor, the per-item prose still confirms each action, and `caller_provokes` keeps confirming prose

@@ -203,7 +203,7 @@ class CreationNeighborsTest(unittest.TestCase):
         self.assertTrue(row['dismissible'])
         self.assertEqual(row['durations']['combatMissionOrBodyguardDays'], 7)
         self.assertEqual(row['durations']['guardDutyOnlyMonths'], 7)
-        self.assertIn('cannot move outside the spell\u2019s range',
+        self.assertIn('cannot move outside the spell\'s range',
                       row['durations']['guardDutyRestriction'])
         self.assertTrue(row['fireResistanceOnlyIfTerrainIsRainyMarshyOrDamp'])
         self.assertIsNone(row['duration'])

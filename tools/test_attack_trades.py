@@ -58,7 +58,7 @@ class TradeStampsTest(unittest.TestCase):
         self.assertIn('If you attack with a two-handed weapon, or with a one-handed '
                       'weapon wielded in two hands, instead add twice the number '
                       'subtracted', FEATS['power-attack']['text'])
-        self.assertIn('You can’t add the bonus from Power Attack to the damage dealt '
+        self.assertIn('You can\'t add the bonus from Power Attack to the damage dealt '
                       'with a light weapon', FEATS['power-attack']['text'])
         self.assertIn('you can take a penalty of as much as –5 on your attack roll',
                       FEATS['combat-expertise']['text'])
@@ -68,7 +68,7 @@ class TradeStampsTest(unittest.TestCase):
                       FEATS['great-cleave']['text'])
         self.assertIn('you also forfeit any bonus or extra attacks granted by other '
                       'feats, spells, or abilities.', FEATS['whirlwind-attack']['text'])
-        self.assertIn('You can’t use this feat if you are wearing heavy armor.',
+        self.assertIn('You can\'t use this feat if you are wearing heavy armor.',
                       FEATS['spring-attack']['text'])
         self.assertIn('You get a +4 dodge bonus to Armor Class against attacks of '
                       'opportunity caused when you move out of or within a threatened '

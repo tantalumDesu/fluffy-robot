@@ -90,10 +90,10 @@ Potential direction, roughly in impact order:
 - **Dynamic sheet explanations.** Rule tooltips exist; binding more helper outputs to context-aware
   explanations continues the pattern in [rule dialogues](rule-dialogues.md).
 
-**The DM has the final say.** Automatically apply only confirmed numeric effects on the recipient’s
+**The DM has the final say.** Automatically apply only confirmed numeric effects on the recipient's
 sheet. Effects beyond the recipient or without a sheet-number change keep their source text for
 player and DM adjudication. Explicit helpers can calculate outcomes from facts the table supplies;
-typed data alone doesn’t authorize an effect. Record one-off rulings in character or encounter
+typed data alone doesn't authorize an effect. Record one-off rulings in character or encounter
 state, not in shared canon.
 
 `dnd35_templates.json` stays a standalone catalogue for case-by-case review. The core does not apply
@@ -155,10 +155,10 @@ resemblance as duplication. Update the generator and affected consumers together
 check when consolidating a shared fact, and note other duplicates you discover in `CANON-AUDIT.md`.
 
 **Maintain rule tooltips alongside the rules.** When adding or changing a wired rule, check whether
-`dnd-core.json`’s `ruleTooltips` needs a reference or an update to its context-aware fields. If a
-helper’s output changes, update any affected bindings in
+`dnd-core.json`'s `ruleTooltips` needs a reference or an update to its context-aware fields. If a
+helper's output changes, update any affected bindings in
 [`tools/tooltip_catalog.py`](tools/tooltip_catalog.py) (evaluated via
-[`tools/rule_dialogues.py`](tools/rule_dialogues.py)) and test them against the helper’s output.
+[`tools/rule_dialogues.py`](tools/rule_dialogues.py)) and test them against the helper's output.
 Keep rule values in their owning records, regenerate the core, and run the checks above. See
 [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the catalogue format and the
 distinction between reference, display, and resolution.

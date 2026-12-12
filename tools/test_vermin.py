@@ -85,7 +85,7 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual((worker['armorClass'], worker['challengeRating']), (17, 1))
         self.assertEqual((worker['fort'], worker['ref'], worker['will']), (3, 0, 0))
         self.assertIsNone(worker['abilityScores']['int'])  # mindless
-        self.assertEqual(worker['featsText'], 'Track')
+        self.assertEqual(worker['featsText'], 'Track B')  # mindless: a bonus feat
         self.assertEqual(worker['skillsText'], 'Climb +8')
 
     def test_the_giant_ant_queen(self):

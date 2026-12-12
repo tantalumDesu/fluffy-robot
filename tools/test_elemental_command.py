@@ -232,7 +232,7 @@ class CastPowerTest(unittest.TestCase):
             self.cast('meld-into-stone', attempt_id='a2', caller_provokes=None)
 
     def test_only_this_rings_powers_are_castable(self):
-        with self.assertRaisesRegex(ValueError, 'earth ring’s powers'):
+        with self.assertRaisesRegex(ValueError, 'earth ring\'s powers'):
             self.cast('burning-hands', attempt_id='x1')
 
     def test_the_air_ring_pins_resist_energy_to_electricity(self):

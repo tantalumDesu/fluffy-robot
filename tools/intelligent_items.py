@@ -106,9 +106,9 @@ def catalog(lines, source):
            'Intelligent items often have the ability to illuminate their surroundings at will')
     activation = line_of('Unlike most magic items, intelligent items can activate their own powers')
     verify(activation, 'without waiting for a command word from their owner',
-           'Intelligent items act during their owner’s turn in the initiative order')
+           'Intelligent items act during their owner\'s turn in the initiative order')
     alignment_intro = line_of('Any item with intelligence has an alignment.')
-    verify(alignment_intro, 'that weapon’s alignment must fit with any alignment-oriented special abilities')
+    verify(alignment_intro, 'that weapon\'s alignment must fit with any alignment-oriented special abilities')
     pickup = line_of('Any character whose alignment does not correspond to that of the item')
     verify(pickup,
            'gains one negative level if he or she so much as picks up the item',
@@ -118,7 +118,7 @@ def catalog(lines, source):
            'Items with Ego scores of 30 or higher bestow three negative levels.')
     languages = line_of('Like a character, an intelligent item speaks Common plus one additional language')
     verify(languages, 'one additional language per point of Intelligence bonus',
-           'taking into account the item’s origin and purposes')
+           'taking into account the item\'s origin and purposes')
 
     # Alignment d%.
     alignment_header = line_of('d%\tAlignment of Item')
@@ -131,7 +131,7 @@ def catalog(lines, source):
                                    alignment=name, code=CELL_CODES[name], starred=starred,
                                    source=anchor(alignment_header + 1 + len(alignment_rows), None)))
     asterisk = line_of('* The item can also be used by any character whose alignment corresponds')
-    verify(asterisk, 'the nonneutral portion of the item’s alignment')
+    verify(asterisk, 'the nonneutral portion of the item\'s alignment')
 
     # Capabilities d% (mental scores, communication, powers, senses, price).
     capabilities_header = line_of('Table: ITEM INTELLIGENCE, WISDOM, CHARISMA, AND CAPABILITIES')
@@ -206,10 +206,10 @@ def catalog(lines, source):
     verify(line_of('* The purpose of the neutral (N) version of this item'),
            'The purpose of the neutral (N) version of this item is to preserve the balance by '
            'defeating/slaying powerful beings of the extreme alignments (LG, LE, CG, CE).')
-    purpose_prose = line_of('An item’s purpose must suit the type and alignment of the item')
+    purpose_prose = line_of('An item\'s purpose must suit the type and alignment of the item')
     verify(purpose_prose,
-           'A purpose of “defeat/slay all” isn’t just a matter of self-preservation.',
-           'It means that the item won’t rest (or let its wielder rest) until it places itself '
+           'A purpose of "defeat/slay all" isn\'t just a matter of self-preservation.',
+           'It means that the item won\'t rest (or let its wielder rest) until it places itself '
            'above all others.')
     dedicated_intro = line_of('A dedicated power operates only when an intelligent item is in pursuit')
     verify(dedicated_intro, 'This determination is always made by the item.',
@@ -231,7 +231,7 @@ def catalog(lines, source):
 
     dominance = line_of('When a personality conflict occurs, the possessor must make a Will saving throw')
     verify(dominance,
-           'When a personality conflict occurs, the possessor must make a Will saving throw (DC = item’s Ego).',
+           'When a personality conflict occurs, the possessor must make a Will saving throw (DC = item\'s Ego).',
            'If the possessor succeeds, she is dominant. If she fails, the item is dominant.',
            'Dominance lasts for one day or until a critical situation occurs')
     superiority = line_of('When an item has an Ego of its own, it has a will of its own.')
@@ -264,7 +264,7 @@ def catalog(lines, source):
                         source=anchor(activation, 'activation')),
         alignment=dict(rows=alignment_rows,
                        asteriskNote='The item can also be used by any character whose alignment '
-                                    'corresponds to the nonneutral portion of the item’s alignment.',
+                                    'corresponds to the nonneutral portion of the item\'s alignment.',
                        asteriskNoteSource=anchor(asterisk, 'asterisk-rule'),
                        source=anchor(alignment_intro, None)),
         misalignedWielder=dict(pickupNegativeLevels=1, neverActualLevelLoss=True,
@@ -370,7 +370,7 @@ def alignment_corresponds(core, *, item_alignment, character_alignment):
 def misaligned_wielder_levels(core, *, item_alignment, character_alignment, ego):
     """The pickup penalty for a misaligned wielder, by the item's ego band."""
     if type(ego) is not int or ego < 0:
-        raise ValueError('Provide the item’s ego score (a nonnegative integer)')
+        raise ValueError('Provide the item\'s ego score (a nonnegative integer)')
     corresponds = alignment_corresponds(core, item_alignment=item_alignment,
                                         character_alignment=character_alignment)
     levels = 0
@@ -411,7 +411,7 @@ def ego_score(core, *, enhancement_bonus=0, special_ability_bonus=0, lesser_powe
 def dominance_check(core, *, item_ego, will_save_total):
     """Will DC = ego; success leaves the possessor dominant."""
     if type(item_ego) is not int or item_ego < 0 or type(will_save_total) is not int:
-        raise ValueError('Provide the item’s ego score and the possessor’s Will save total')
+        raise ValueError('Provide the item\'s ego score and the possessor\'s Will save total')
     return dict(itemEgo=item_ego, willSaveDc=item_ego, willSaveTotal=will_save_total,
                 dominant='possessor' if will_save_total >= item_ego else 'item',
                 lasts='one day or until a critical situation',

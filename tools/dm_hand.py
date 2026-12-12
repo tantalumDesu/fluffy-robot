@@ -1,7 +1,7 @@
 """The DM's hand: character changes the DM assigns, with the canon's guards.
 
 TRAITS.txt's own sentences govern post-creation trait grants: the game master
-allows it ("after she has roleplayed the character … or after a traumatic or
+allows it ("after she has roleplayed the character ... or after a traumatic or
 life changing experience"), a new trait arrives **no more frequently than
 once every five levels**, and the Special-line gates and gates already
 enforced at creation still run — a Brawler can't gain Improved Unarmed

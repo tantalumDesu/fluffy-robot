@@ -214,7 +214,7 @@ class ArtifactMembershipTest(unittest.TestCase):
         encounter = turn('hero', 'rival')
         from tools.artifact_machines import activate_staff_power
         from tools.encounter_membership import require_encounter_custody
-        with self.assertRaisesRegex(ValueError, 'Not the actor’s turn'):
+        with self.assertRaisesRegex(ValueError, 'Not the actor\'s turn'):
             activate_staff_power(self.core, held, encounter, 'outsider', key,
                                  attempt_id='a3', power='Mage hand',
                                  remote_custody_confirmed=True)

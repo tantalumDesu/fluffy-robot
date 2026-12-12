@@ -75,7 +75,7 @@ Base Attack / Grapple
 Attack
     Hoof +4 melee (1d4+3)
 Full Attack
-    2 hooves +4 melee (1d4+3) and bite -1 melee (1d3+1)
+    2 hooves +4 melee (1d4+3) and bite –1 melee (1d3+1)
 STR
     16
 DEX

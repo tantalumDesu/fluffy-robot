@@ -27,18 +27,18 @@ Spell Name	Brief Description	Special
 1 Calm Animals	Calms (2d4 + level) HD of animals.	—
 2 Hold Animal	Paralyzes one animal for 1 round/level.	—
 3 Dominate Animal	Subject animal obeys silent mental commands.	—
-4 Summon Nature’s Ally IV	Calls creature to fight.	Can only summon animals.
+4 Summon Nature's Ally IV	Calls creature to fight.	Can only summon animals.
 5 Commune with Nature	Learn about terrain for 1 mile/level.	—
 6 Antilife Shell	10-ft. field hedges out living creatures.	—
 7 Animal Shapes	One ally/level polymorphs into chosen animal.	—
-8 Summon Nature’s Ally VIII	Calls creature to fight.	Can only summon animals.
+8 Summon Nature's Ally VIII	Calls creature to fight.	Can only summon animals.
 9 Shapechange	Transforms you into any creature, and change forms once per round.	—
 
 CHAOS DOMAIN
 
 Granted Power: You cast chaos spells at +1 caster level.
 
-Prerequisite: A cleric’s alignment must be within one step of chaotic.
+Prerequisite: A cleric's alignment must be within one step of chaotic.
 Chaos Domain Spells
 Spell Name	Brief Description	Special
 1 Protection from Law	+2 to AC and saves, counter mind control, hedge out elementals and outsiders.	—
@@ -71,24 +71,24 @@ COMMUNITY DOMAIN
 
 Granted Power: Use calm emotions as a spell-like ability once per day. Gain a +2 competence bonus on Diplomacy checks.
 
-Prerequisite: A cleric’s alignment must be within one step of good.
+Prerequisite: A cleric's alignment must be within one step of good.
 Community Domain Spells
 Spell Name	Brief Description	Special
 1 Bless	Allies gain +1 on attack rolls and saves against fear.	—
 2 Status	Monitors condition, position of allies.	—
 3 Prayer	Allies +1 bonus on most rolls, enemies –1 penalty.	—
 4 Tongues	Speak any language.	—
-5 Rary’s Telepathic Bond	Link lets allies communicate.	—
-6 Heroes’ Feast	Food for one creature/level cures and grants combat bonuses.	—
+5 Rary's Telepathic Bond	Link lets allies communicate.	—
+6 Heroes' Feast	Food for one creature/level cures and grants combat bonuses.	—
 7 Refuge	Alters item to transport its possessor to you.	—
-8 Mordenkainen’s Magnificent Mansion	Door leads to extradimensional mansion.	—
+8 Mordenkainen's Magnificent Mansion	Door leads to extradimensional mansion.	—
 9 Heal, Mass	As heal, but with several subjects.	—
 
 DEATH DOMAIN
 
 Granted Power: You may use a death touch once per day. Your death touch is a supernatural ability that produces a death effect. You must succeed on a melee touch attack against a living creature (using the rules for touch spells). When you touch, roll 1d6 per cleric level you possess. If the total at least equals the creature's current hit points, it dies (no save).
 
-Prerequisite: A cleric’s alignment must be within one step of lawful and neutral.
+Prerequisite: A cleric's alignment must be within one step of lawful and neutral.
 Death Domain Spells
 Spell Name	Brief Description	Special
 1 Cause Fear	One creature of 5 HD or less flees for 1d4 rounds.	—
@@ -105,7 +105,7 @@ DESTRUCTION DOMAIN
 
 Granted Power: You gain the smite power, the supernatural ability to make a single melee attack with a +4 bonus on attack rolls and a bonus on damage rolls equal to your cleric level (if you hit). You must declare the smite before making the attack. This ability is usable once per day.
 
-Prerequisite: A cleric’s alignment must be within one step of evil.
+Prerequisite: A cleric's alignment must be within one step of evil.
 Destruction Domain Spells
 Spell Name	Brief Description	Special
 1 Inflict Light Wounds	Touch attack, 1d8 damage +1/level (max +5).	—
@@ -138,7 +138,7 @@ EVIL DOMAIN
 
 Granted Power: You cast evil spells at +1 caster level.
 
-Prerequisite: A cleric’s alignment must be within one step of evil.
+Prerequisite: A cleric's alignment must be within one step of evil.
 Evil Domain Spells
 Spell Name	Brief Description	Special
 1 Protection from Good	+2 to AC and saves, counter mind control, hedge out elementals and outsiders.	—
@@ -187,7 +187,7 @@ GOOD DOMAIN
 
 Granted Power: You cast good spells at +1 caster level.
 
-Prerequisite: A cleric’s alignment must be within one step of good.
+Prerequisite: A cleric's alignment must be within one step of good.
 Good Domain Spells
 Spell Name	Brief Description	Special
 1 Protection from Evil	+2 to AC and saves, counter mind control, hedge out elementals and outsiders.	—
@@ -204,7 +204,7 @@ HATRED DOMAIN
 
 Granted Power: Choose one opponent. Against that opponent you gain a +2 profane bonus on attack rolls, saving throws, and Armor Class for 1 minute. This supernatural ability is usable once per day as a free action.
 
-Prerequisite: A cleric’s alignment must be within one step of chaotic and evil.
+Prerequisite: A cleric's alignment must be within one step of chaotic and evil.
 Hatred Domain Spells
 Spell Name	Brief Description	Special
 1 Doom	One subject takes –2 on attack rolls, damage rolls, saves, and checks.	—
@@ -221,7 +221,7 @@ HEALING DOMAIN
 
 Granted Power: You cast healing spells at +1 caster level.
 
-Prerequisite: A cleric’s alignment must be within one step of good.
+Prerequisite: A cleric's alignment must be within one step of good.
 Healing Domain Spells
 Spell Name	Brief Description	Special
 1 Cure Light Wounds	Cures 1d8 damage +1/level (max +5).	—
@@ -238,7 +238,7 @@ INQUISITION DOMAIN
 
 Granted Power: Gain a +4 bonus on all dispel checks.
 
-Prerequisite: A cleric’s alignment must be within one step of lawful.
+Prerequisite: A cleric's alignment must be within one step of lawful.
 Inquisition Domain Spells
 Spell Name	Brief Description	Special
 1 Detect Chaos	Reveals chaotic creatures, spells, or objects.	—
@@ -273,13 +273,13 @@ LAW DOMAIN
 
 Granted Power: You cast law spells at +1 caster level.
 
-Prerequisite: A cleric’s alignment must be within one step of lawful.
+Prerequisite: A cleric's alignment must be within one step of lawful.
 Law Domain Spells
 Spell Name	Brief Description	Special
 1 Protection from Chaos	+2 to AC and saves, counter mind control, hedge out elementals and outsiders.	—
 2 Calm Emotions	Calms creatures, negating emotion effects.	—
 3 Magic Circle against Chaos	As protection from chaos, but 10-ft. radius and 10 min./level.	—
-4 Order’s Wrath	Damages and dazes chaotic creatures.	—
+4 Order's Wrath	Damages and dazes chaotic creatures.	—
 5 Dispel Chaos	+4 bonus against attacks by chaotic creatures.	—
 6 Hold Monster	As hold person, but any creature.	—
 7 Dictum	Kills, paralyzes, slows, or deafens nonlawful subjects.	—
@@ -290,7 +290,7 @@ LIBERATION DOMAIN
 
 Granted Power: If you are affected by a charm, compulsion, or fear effect and fail your saving throw, you can attempt it again 1 round later at the same DC. You get only this one extra chance to succeed on your saving throw. This granted power is considered a supernatural ability.
 
-Prerequisite: A cleric’s alignment must be within one step of good.
+Prerequisite: A cleric's alignment must be within one step of good.
 Liberation Domain Spells
 Spell Name	Brief Description	Special
 1 Remove Fear	Suppresses fear or gives +4 on saves against fear for one subject + one per four levels.	—
@@ -325,7 +325,7 @@ Granted Power: Use scrolls, wands, and other devices with spell completion or sp
 
 Magic Domain Spells
 Spell Name	Brief Description	Special
-1 Nystul’s Magic Aura	Alters object's magic aura.	—
+1 Nystul's Magic Aura	Alters object's magic aura.	—
 2 Identify	Determines properties of magic item.	—
 3 Dispel Magic	Cancels magical spells and effects.	—
 4 Imbue with Spell Ability	Transfer spells to subject.	—
@@ -333,13 +333,13 @@ Spell Name	Brief Description	Special
 6 Antimagic Field	Negates magic within 10 ft.	—
 7 Spell Turning	Reflect 1d4+6 spell levels back at caster.	—
 8 Protection from Spells	Confers +8 resistance bonus.	—
-9 Mordenkainen’s Disjunction	Dispels magic, disenchants magic items.	—
+9 Mordenkainen's Disjunction	Dispels magic, disenchants magic items.	—
 
 NOBILITY DOMAIN
 
 Granted Power: You have the spell-like ability to inspire allies, giving them a +2 morale bonus on saving throws, attack and damage rolls, ability checks, and skill checks. Allies must be able to hear you speak for 1 round. Using this ability is a standard action. It lasts a number of rounds equal to your Charisma bonus and can be used once per day.
 
-Prerequisite: A cleric’s alignment must be within one step of lawful.
+Prerequisite: A cleric's alignment must be within one step of lawful.
 Nobility Domain Spells
 Spell Name	Brief Description	Special
 1 Divine Favor	You gain +1 per three levels on attack and damage rolls.	—
@@ -379,7 +379,7 @@ Spell Name	Brief Description	Special
 3 Clairaudience/Clairvoyance	Hear or see at a distance for 1 min./level.	—
 4 Status	Monitors condition, position of allies.	—
 5 Detect Scrying	Alerts you to magical eavesdropping.	—
-6 Heroes’ Feast	Food for one creature/level cures and grants combat bonuses.	—
+6 Heroes' Feast	Food for one creature/level cures and grants combat bonuses.	—
 7 Scrying, Greater	As scrying, but faster and longer.	—
 8 Discern Location	Reveals exact location of creature or object.	—
 9 Time Stop	You act freely for 1d4+1 rounds.	—
@@ -406,7 +406,7 @@ PROTECTION DOMAIN
 
 Granted Power: You can generate a protective ward as a supernatural ability. Grant someone you touch a resistance bonus equal to your cleric level on his or her next saving throw. Activating this power is a standard action. The protective ward is an abjuration effect with a duration of 1 hour that is usable once per day.
 
-Prerequisite: A cleric’s alignment must be within one step of good.
+Prerequisite: A cleric's alignment must be within one step of good.
 Protection Domain Spells
 Spell Name	Brief Description	Special
 1 Sanctuary	Opponents can't attack you, and you can't attack.	—
@@ -431,7 +431,7 @@ Spell Name	Brief Description	Special
 4 Explosive Runes	Deals 6d6 damage when read.	—
 5 Planar Binding, Lesser	Traps extraplanar creature of 6 HD or less until it performs a task.	—
 6 Glyph of Warding, Greater	As glyph of warding, but up to 10d8 damage or 6th-level spell.	—
-7 Drawmij’s Instant Summons	Prepared object appears in your hand.	—
+7 Drawmij's Instant Summons	Prepared object appears in your hand.	—
 8 Symbol of Death	Triggered rune slays nearby creatures.	—
 9 Teleportation Circle	Circle teleports any creature inside to designated spot.	—
 
@@ -478,14 +478,14 @@ Granted Power: You can perform a feat of strength as a supernatural ability. You
 Strength Domain Spells
 Spell Name	Brief Description	Special
 1 Enlarge Person	Humanoid creature doubles in size.	—
-2 Bull’s Strength	Subject gains +4 to Str for 1 min./level.	—
+2 Bull's Strength	Subject gains +4 to Str for 1 min./level.	—
 3 Magic Vestment	Armor or shield gains +1 enhancement per four levels.	—
 4 Spell Immunity	Subject is immune to one spell per four levels.	—
 5 Righteous Might	Your size increases, and you gain combat bonuses.	—
 6 Stoneskin	Ignore 10 points of damage per attack.	—
-7 Bigby’s Grasping Hand	Large hand provides cover, pushes, or grapples.	—
-8 Bigby’s Clenched Fist	Large hand provides cover, pushes, or attacks your foes.	—
-9 Bigby’s Crushing Hand	Large hand provides cover, pushes, or crushes your foes.	—
+7 Bigby's Grasping Hand	Large hand provides cover, pushes, or grapples.	—
+8 Bigby's Clenched Fist	Large hand provides cover, pushes, or attacks your foes.	—
+9 Bigby's Crushing Hand	Large hand provides cover, pushes, or crushes your foes.	—
 
 SUMMONER DOMAIN
 
@@ -509,7 +509,7 @@ SUN DOMAIN
 
 Granted Power: Once per day, you can perform a greater turning against undead in place of a regular turning. The greater turning is like a normal turning except that the undead creatures that would be turned are destroyed instead.
 
-Prerequisite: A cleric’s alignment must be within one step of good.
+Prerequisite: A cleric's alignment must be within one step of good.
 Sun Domain Spells
 Spell Name	Brief Description	Special
 1 Endure Elements	Exist comfortably in hot or cold environments.	—
@@ -546,7 +546,7 @@ TRICKERY DOMAIN
 
 Granted Power: Add Bluff, Disguise, and Hide to your list of cleric class skills.
 
-Prerequisite: A cleric’s alignment must be within one step of chaotic.
+Prerequisite: A cleric's alignment must be within one step of chaotic.
 Trickery Domain Spells
 Spell Name	Brief Description	Special
 1 Disguise Self	Disguise own appearance.	—
@@ -563,7 +563,7 @@ TYRANNY DOMAIN
 
 Granted Power: Add +1 to the save DC of any compulsion spell you cast.
 
-Prerequisite: A cleric’s alignment must be within one step of lawful and evil.
+Prerequisite: A cleric's alignment must be within one step of lawful and evil.
 Tyranny Domain Spells
 Spell Name	Brief Description	Special
 1 Command	One subject obeys selected command for 1 round.	—
@@ -572,7 +572,7 @@ Spell Name	Brief Description	Special
 4 Fear	Subjects within cone flee for 1 round/level.	—
 5 Command, Greater	As command, but affects one subject/level.	—
 6 Geas/Quest	As lesser geas, plus it affects any creature.	—
-7 Bigby’s Grasping Hand	Hand provides cover, pushes, or grapples.	—
+7 Bigby's Grasping Hand	Hand provides cover, pushes, or grapples.	—
 8 Charm Monster, Mass	As charm monster, but all within 30 ft.	—
 9 Dominate Monster	As dominate person, but any creature.	—
 
@@ -580,7 +580,7 @@ UNDEATH DOMAIN
 
 Granted Power: You gain Extra Turning as a bonus feat.
 
-Prerequisite: A cleric’s alignment must be within one step of evil.
+Prerequisite: A cleric's alignment must be within one step of evil.
 Undeath Domain Spells
 Spell Name	Brief Description	Special
 1 Detect Undead	Reveals undead within 60 ft.	—
@@ -635,7 +635,7 @@ Spell Name	Brief Description	Special
 2 Obscure Object	Masks object against scrying.	—
 3 Glyph of Warding	Inscription harms those who pass it.	—
 4 Detect Scrying	Alerts you of magical eavesdropping.	—
-5 Leomund’s Secret Chest	Hides expensive chest on Ethereal Plane; you retrieve it at will.	—
+5 Leomund's Secret Chest	Hides expensive chest on Ethereal Plane; you retrieve it at will.	—
 6 Forbiddance	Blocks planar travel, damages creatures of different alignment.	—
 7 Sequester	Subject is invisible to sight and scrying; renders creature comatose.	—
 8 Discern Location	Reveals exact location of creature or object.	—

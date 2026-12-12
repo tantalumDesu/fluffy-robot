@@ -102,4 +102,4 @@ If the familiar dies or is dismissed by the sorcerer, the sorcerer must attempt 
 
 A character with more than one class that grants a familiar may have only one familiar at a time.
 
-Starting Wealth: 3d4×10 gp (average 75 gp). First character level only.
+Starting Wealth: 3d4x10 gp (average 75 gp). First character level only.

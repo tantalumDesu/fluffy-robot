@@ -23,7 +23,7 @@ _DEFLECT_CLAIM_ID = 'deflect-arrows'
 
 def _require_turn(encounter, actor_id):
     if encounter['phase'] not in ('start', 'acting') or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the actor’s turn')
+        raise ValueError('Not the actor\'s turn')
 
 
 def _round_entry(encounter, actor_id):
@@ -70,7 +70,7 @@ def compose_whirlwind(core, encounter, actor_id, *, opponents_in_reach, feat_ids
 def compose_cleave(core, encounter, actor_id, feat_ids):
     """Cleave on the clock: no extra action, but the round ledger polices it.
 
-    The extra attack "can be taken whenever they apply… an exception to the
+    The extra attack "can be taken whenever they apply... an exception to the
     normal limit" (ACTIONS IN COMBAT.txt, Cleave) — it costs no action, yet
     the machine's own rules bind to the ledger: the attack may not be
     preceded by a 5-foot step (the round ledger knows), and plain Cleave's

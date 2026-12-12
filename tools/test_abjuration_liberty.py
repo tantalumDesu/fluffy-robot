@@ -122,7 +122,7 @@ class ImprisonmentTest(unittest.TestCase):
         self.assertTrue(wish['willReveal']['whereItIsEntombed'])
         self.assertEqual(row['then']['theTarget']['takes']['savePenalty'],
                          -4)
-        self.assertIn('-4 penalty', row['savingThrowSeeTextNote'])
+        self.assertIn('–4 penalty', row['savingThrowSeeTextNote'])
         self.assertEqual(row['duration'], None)
 
 

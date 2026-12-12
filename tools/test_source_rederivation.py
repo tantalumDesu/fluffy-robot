@@ -21,7 +21,7 @@ def source_lines(name):
 
 
 def norm(text):
-    return ' '.join(text.replace('’', "'").replace('–', '-').replace('—', '-').split())
+    return ' '.join(text.replace('\'', "'").replace('–', '-').replace('—', '-').split())
 
 
 LEVEL_CELL = re.compile(r'^(\d+)(?:st|nd|rd|th)\t')
@@ -287,10 +287,10 @@ class SharedRulesAnchorTest(unittest.TestCase):
                     break
                 continue  # skip the sub-header and column-header rows
             started = True
-            cells = [c.strip().replace('’', "'") for c in line.split('\t')]
+            cells = [c.strip().replace('\'', "'") for c in line.split('\t')]
             bonus = [int(c) if c.isdigit() else None for c in cells[2:12]]
             bonus += [None] * (10 - len(bonus))
-            want.append(dict(score=cells[0], modifier=int(cells[1]), bonus=bonus,
+            want.append(dict(score=cells[0], modifier=int(cells[1].replace('\u2013', '-')), bonus=bonus,
                              canCast=not any("can't cast" in c.casefold() for c in cells[2:])))
         self.assertEqual(len(rule['table']['rows']), len(want))
         for row, expected in zip(rule['table']['rows'], want):
@@ -316,7 +316,7 @@ class DispelAlignmentTranscriptionFixTest(unittest.TestCase):
         opposed = {'Dispel Chaos': 'chaotic', 'Dispel Evil': 'evil',
                    'Dispel Good': 'good', 'Dispel Law': 'lawful'}
         for name, tag in opposed.items():
-            desc = self.spells[name]['longDescription'].replace('\u2019', "'")
+            desc = self.spells[name]['longDescription'].replace('\'', "'")
             self.assertIn(f'attacks by {tag} creatures', desc, name)
             self.assertIn(f'attack against {article[tag]} {tag} creature from another plane',
                           desc, name)

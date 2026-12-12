@@ -32,7 +32,7 @@ class PoisonPairTest(unittest.TestCase):
         row = EFFECTS['delay-poison'][0]
         self.assertEqual(row['operation'], 'delay-poison')
         self.assertTrue(row['temporarilyImmuneToPoison'])
-        self.assertIn('until the spell\u2019s duration has expired',
+        self.assertIn('until the spell\'s duration has expired',
                       row['poisonsInSystemOrExposedDuringTheDuration'])
         self.assertTrue(row['doesNotCureDamagePoisonHasAlreadyDone'])
         self.assertEqual(row['duration'], dict(unit='hour', perCasterLevel=1))
@@ -78,7 +78,7 @@ class RemovalQuartetTest(unittest.TestCase):
         self.assertIn('+4 resistance bonus', row['targetCountBands'][1]['outcome'])
         self.assertIn('+2 resistance bonus', row['targetCountBands'][2]['outcome'])
         self.assertEqual(row['noTwoTargetsMoreThanFtApart'], 30)
-        self.assertIn('a ghoul\u2019s touch', row['freesFromTemporaryParalysisOrRelatedMagic'])
+        self.assertIn('a ghoul\'s touch', row['freesFromTemporaryParalysisOrRelatedMagic'])
         self.assertIn('a slow spell', row['freesFromTemporaryParalysisOrRelatedMagic'])
         self.assertTrue(row['doesNotRestoreAbilityScoresReducedByPenaltiesDamageOrDrain'])
 

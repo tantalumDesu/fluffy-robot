@@ -42,7 +42,7 @@ class CompositionRoutingTest(unittest.TestCase):
             compose_manyshot(self.core, state, 'hero', 6, 10, feat_ids=('manyshot',))
 
     def test_manyshot_refuses_off_the_actor_turn(self):
-        with self.assertRaisesRegex(ValueError, 'Not the actor’s turn'):
+        with self.assertRaisesRegex(ValueError, 'Not the actor\'s turn'):
             compose_manyshot(self.core, self.encounter, 'rival', 6, 10, feat_ids=('manyshot',))
 
     def test_whirlwind_spends_the_full_round(self):

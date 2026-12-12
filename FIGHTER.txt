@@ -65,4 +65,4 @@ Bonus Feats: At 1st level, a fighter gets a bonus combat-oriented feat in additi
 
 These bonus feats are in addition to the feat that a character of any class gets from advancing levels. A fighter is not limited to the list of fighter bonus feats when choosing these feats.
 
-Starting Wealth: 6d4×10 gp (average 150 gp). First character level only.
+Starting Wealth: 6d4x10 gp (average 150 gp). First character level only.

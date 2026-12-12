@@ -25,7 +25,7 @@ def strike_chime(core, inventory, encounter, actor_id, instance_id, *, attempt_i
             attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the striking actor’s turn')
+        raise ValueError('Not the striking actor\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = definition.get('chimeInterruptionProfile')

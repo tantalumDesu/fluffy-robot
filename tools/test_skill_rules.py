@@ -173,9 +173,9 @@ class SkillRulesTest(unittest.TestCase):
         sense = next(row for row in druid['abilities'] if row['id'] == 'nature-sense')
         self.assertIn(sense['description'], (ROOT / 'DRUID.txt').read_text(encoding='utf-8'))
         from tools.skill_rules import UNVERIFIED_SYNERGIES, UNVERIFIED_SYNERGY_TEXTS
-        canon = (ROOT / 'SKILLS.txt').read_text(encoding='utf-8').replace('’', "'").replace('–', '-')
+        canon = (ROOT / 'SKILLS.txt').read_text(encoding='utf-8').replace('\'', "'").replace('–', '-')
         missing = {rule['id'] for rule in self.core['skills']['synergies']
-                   if rule['text'].replace('’', "'").replace('–', '-') not in canon}
+                   if rule['text'].replace('\'', "'").replace('–', '-') not in canon}
         self.assertEqual(missing, set())
         self.assertFalse({rule['id'] for rule in self.core['skills']['synergies']} & UNVERIFIED_SYNERGIES)
         for skill in self.core['skills']['skills']:

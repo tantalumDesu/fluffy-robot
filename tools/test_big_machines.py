@@ -189,7 +189,7 @@ class CubeOfForceTest(unittest.TestCase):
                                           reason='a 80-point blow (5 charges beyond '
                                                  'the 30-point threshold)', day_id=0)
         self.assertEqual(report['chargesRemaining'], 30)
-        with self.assertRaisesRegex(ValueError, 'exceeds today’s pool'):
+        with self.assertRaisesRegex(ValueError, 'exceeds today\'s pool'):
             drain_charges(CORE, inventory, key, charges=36,
                           reason='overdrain', day_id=0)
 

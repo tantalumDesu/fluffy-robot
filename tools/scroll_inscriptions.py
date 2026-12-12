@@ -31,13 +31,13 @@ SCROLL_MISHAPS = (
     dict(mishapId='random-location-within-range',
          text='Spell takes effect at some random location within spell range.'),
     dict(mishapId='contrary-effect-on-target',
-         text='Spell’s effect on the target is contrary to the spell’s normal effect.'),
+         text='Spell\'s effect on the target is contrary to the spell\'s normal effect.'),
     dict(mishapId='minor-bizarre-effect',
-         text='The scroll user suffers some minor but bizarre effect related to the spell in some way. Most such effects should last only as long as the original spell’s duration, or 2d10 minutes for instantaneous spells.'),
+         text='The scroll user suffers some minor but bizarre effect related to the spell in some way. Most such effects should last only as long as the original spell\'s duration, or 2d10 minutes for instantaneous spells.'),
     dict(mishapId='innocuous-items-appear',
-         text='Some innocuous item or items appear in the spell’s area.'),
+         text='Some innocuous item or items appear in the spell\'s area.'),
     dict(mishapId='spell-has-delayed-effect',
-         text='Spell has delayed effect. Sometime within the next 1d12 hours, the spell activates. If the scroll user was the intended recipient, the spell takes effect normally. If the user was not the intended recipient, the spell goes off in the general direction of the original recipient or target, up to the spell’s maximum range, if the target has moved away.'),
+         text='Spell has delayed effect. Sometime within the next 1d12 hours, the spell activates. If the scroll user was the intended recipient, the spell takes effect normally. If the user was not the intended recipient, the spell goes off in the general direction of the original recipient or target, up to the spell\'s maximum range, if the target has moved away.'),
 )
 
 SCROLL_UMD_BASE_DC = 20  # SKILLS.txt: "Use a scroll — 20 + caster level"
@@ -208,7 +208,7 @@ def use_scroll_inscription(core, inventory, encounter, actor_id, instance_id, *,
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     now = encounter_clock(encounter)
     plan = scroll_entry_plan(core, inventory, actor_id, instance_id, entry_index=entry_index,
                              target_id=target_id, target_confirmed=target_confirmed,

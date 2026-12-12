@@ -84,7 +84,7 @@ class VocabLinkingTest(unittest.TestCase):
             # A changed robe sentence.
             'good alignment',
             # A changed manual sentence.
-            'craft the golem\u2019s body',
+            'craft the golem\'s body',
         )
         for needle in cases:
             with self.assertRaises(ValueError, msg=needle):

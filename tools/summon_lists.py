@@ -118,8 +118,8 @@ SUMMON_NATURES_ALLY = {
         'Pixie* (sprite) [NG; with sleep and memory loss arrows]', 'Unicorn, celestial charger'],
 }
 
-NA_DANCE_FOOTNOTE = {'cannot': '* Can\u2019t cast Otto\u2019s Irresistible Dance',
-                     'can': '* Can cast Otto\u2019s Irresistible Dance'}
+NA_DANCE_FOOTNOTE = {'cannot': '* Can\'t cast Otto\'s Irresistible Dance',
+                     'can': '* Can cast Otto\'s Irresistible Dance'}
 
 
 def catalog():
@@ -153,5 +153,5 @@ def catalog():
             footnotes=footnotes,
             allCreaturesNeutralUnlessOtherwiseNoted=True,
             rules=dict(shared_rules),
-            source={'file': 'SPELLBOOK.txt', 'heading': f'Summon Nature\u2019s Ally {roman.upper()}'})
+            source={'file': 'SPELLBOOK.txt', 'heading': f'Summon Nature\'s Ally {roman.upper()}'})
     return out

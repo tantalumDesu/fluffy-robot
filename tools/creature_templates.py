@@ -89,11 +89,11 @@ def _validate_lycanthropy_eligibility(entry, base_facts, base_animal_facts):
         raise ValueError(f'The lycanthrope template applies to a Humanoid or Giant '
                          f'base creature, not {creature_type!r}')
     if not base_animal_facts or not base_animal_facts.get('sizeId'):
-        raise ValueError('The lycanthrope template needs the base animal’s facts '
+        raise ValueError('The lycanthrope template needs the base animal\'s facts '
                          '(its size at minimum)')
     creature_size = base_facts.get('sizeId')
     if not creature_size:
-        raise ValueError('The base creature’s size is required for the one-category '
+        raise ValueError('The base creature\'s size is required for the one-category '
                          'gate')
     for name, size in (('base creature', creature_size),
                        ('base animal', base_animal_facts['sizeId'])):
@@ -140,7 +140,7 @@ def acquire_template(core, state, actor_id, template_id, *, base_facts=None,
         raise ValueError(f'{template_id} is already acquired — acquisition records '
                          'once; removal must come first')
     if not base_facts or not base_facts.get('creatureType'):
-        raise ValueError('The base creature’s facts (creature type at minimum) are '
+        raise ValueError('The base creature\'s facts (creature type at minimum) are '
                          'required for eligibility')
     if template_id == 'lycanthrope-common':
         _validate_lycanthropy_eligibility(entry, base_facts, base_animal_facts)
@@ -336,7 +336,7 @@ def template_contributions(core, state, actor_id):
             base_animal = _base_facts(actor, 'lycanthrope-common') \
                 and actor['acquiredById']['lycanthrope-common'].get('baseAnimalFacts')
             if not base_animal:
-                raise ValueError('The animal and hybrid forms read the base animal’s '
+                raise ValueError('The animal and hybrid forms read the base animal\'s '
                                  'physical scores; record them at acquisition')
             form_physical = dict(scoresFrom='base-animal',
                                  baseAnimalName=base_animal.get('name'),

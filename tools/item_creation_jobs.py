@@ -125,7 +125,7 @@ def quote_creation(core, *, feat_id, item_id=None, spell_id=None, caster_level=N
                                    f'scribing the scroll '
                                    f'({profile["material"]["itemText"][0]})')
             if 'XP' in profile['codes']:
-                obligations.append('you must pay the spell’s XP cost when scribing '
+                obligations.append('you must pay the spell\'s XP cost when scribing '
                                    'the scroll')
         elif feat_id == 'craft-wand':
             if level > 4:
@@ -141,14 +141,14 @@ def quote_creation(core, *, feat_id, item_id=None, spell_id=None, caster_level=N
                 obligations.append('you must expend fifty copies of the material '
                                    f'component ({profile["material"]["itemText"][0]})')
             if 'XP' in profile['codes']:
-                obligations.append('you must pay fifty times the spell’s XP cost')
+                obligations.append('you must pay fifty times the spell\'s XP cost')
         if caster_level < 1:
             raise ValueError('The chosen caster level is at least 1st')
         base_price_cp = base_price_gp * 100
         pricing = None
     else:
         if item_id is None:
-            raise ValueError(f'{feat_id} quotes from the item’s table row')
+            raise ValueError(f'{feat_id} quotes from the item\'s table row')
         pricing = _pricing(core, item_id)
         if pricing['itemId'] != item_id:
             raise ValueError('The price row does not name the proposed item')
@@ -188,7 +188,7 @@ def _potion_item(core, spell_id):
                if item.get('family') == 'potion'
                and (item.get('itemUse') or {}).get('spellId') == spell_id]
     if len(matches) != 1:
-        raise ValueError(f'The spell’s potion is not a single catalog row: {matches}')
+        raise ValueError(f'The spell\'s potion is not a single catalog row: {matches}')
     return matches[0]
 
 
@@ -199,7 +199,7 @@ def _scroll_item(core, spell_id, level):
                and (item.get('itemUse') or {}).get('spellId') == spell_id
                and item['itemUse']['spellLevel'] == level]
     if len(matches) != 1:
-        raise ValueError(f'The spell’s scroll is not a single catalog row: {matches}')
+        raise ValueError(f'The spell\'s scroll is not a single catalog row: {matches}')
     return matches[0]
 
 
@@ -209,7 +209,7 @@ def _wand_item(core, spell_id, level):
                if item.get('family') == 'wand'
                and (item.get('itemUse') or {}).get('spellId') == spell_id]
     if len(matches) != 1:
-        raise ValueError(f'The spell’s wand is not a single catalog row: {matches}')
+        raise ValueError(f'The spell\'s wand is not a single catalog row: {matches}')
     return matches[0]
 
 
@@ -242,7 +242,7 @@ def start_creation_job(core, state, creator_id, *, now, feat_id, creator, item_i
         raise ValueError(f'The creator does not own {feat_id}')
     creator_cl = creator.get('casterLevel')
     if not isinstance(creator_cl, int) or isinstance(creator_cl, bool):
-        raise ValueError('The creator’s caster level is a caller fact')
+        raise ValueError('The creator\'s caster level is a caller fact')
     if creator_cl < rule['prerequisiteCasterLevel']:
         raise ValueError(f"{feat_id} requires caster level "
                          f"{rule['prerequisiteCasterLevel']}")

@@ -203,4 +203,4 @@ By contrast, bards not only know how to wear light armor effectively, but they c
 
 If a spell doesn't have a somatic component, an arcane spellcaster can cast it with no problem while wearing armor. Such spells can also be cast even if the caster's hands are bound or if he or she is grappling (although Concentration checks still apply normally). Also, the metamagic feat Still Spell allows a spellcaster to prepare or cast a spell at one spell level higher than normal without the somatic component. This also provides a way to cast a spell while wearing armor without risking arcane spell failure.
 
-Starting Wealth: 3d4×10 gp (average 75 gp). First character level only.
+Starting Wealth: 3d4x10 gp (average 75 gp). First character level only.

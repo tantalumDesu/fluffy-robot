@@ -26,9 +26,9 @@ To have any chance of activating a scroll spell, the scroll user must meet the f
 
     The user must have the requisite ability score.
 
-If the user meets all the requirements noted above, and her caster level is at least equal to the spell’s caster level, she can automatically activate the spell without a check. If she meets all three requirements but her own caster level is lower than the scroll spell’s caster level, then she has to make a caster level check (DC = scroll’s caster level + 1) to cast the spell successfully. If she fails, she must make a DC 5 Wisdom check to avoid a mishap (see Scroll Mishaps, below). A natural roll of 1 always fails, whatever the modifiers.
+If the user meets all the requirements noted above, and her caster level is at least equal to the spell's caster level, she can automatically activate the spell without a check. If she meets all three requirements but her own caster level is lower than the scroll spell's caster level, then she has to make a caster level check (DC = scroll's caster level + 1) to cast the spell successfully. If she fails, she must make a DC 5 Wisdom check to avoid a mishap (see Scroll Mishaps, below). A natural roll of 1 always fails, whatever the modifiers.
 
-Determine Effect: A spell successfully activated from a scroll works exactly like a spell prepared and cast the normal way. Assume the scroll spell’s caster level is always the minimum level required to cast the spell for the character who scribed the scroll (usually twice the spell’s level, minus 1), unless the caster specifically desires otherwise.
+Determine Effect: A spell successfully activated from a scroll works exactly like a spell prepared and cast the normal way. Assume the scroll spell's caster level is always the minimum level required to cast the spell for the character who scribed the scroll (usually twice the spell's level, minus 1), unless the caster specifically desires otherwise.
 
 The writing for an activated spell disappears from the scroll.
 
@@ -40,17 +40,17 @@ Scroll Mishaps: When a mishap occurs, the spell on the scroll has a reversed or 
 
     Spell takes effect at some random location within spell range.
 
-    Spell’s effect on the target is contrary to the spell’s normal effect.
+    Spell's effect on the target is contrary to the spell's normal effect.
 
-    The scroll user suffers some minor but bizarre effect related to the spell in some way. Most such effects should last only as long as the original spell’s duration, or 2d10 minutes for instantaneous spells.
+    The scroll user suffers some minor but bizarre effect related to the spell in some way. Most such effects should last only as long as the original spell's duration, or 2d10 minutes for instantaneous spells.
 
-    Some innocuous item or items appear in the spell’s area.
+    Some innocuous item or items appear in the spell's area.
 
-    Spell has delayed effect. Sometime within the next 1d12 hours, the spell activates. If the scroll user was the intended recipient, the spell takes effect normally. If the user was not the intended recipient, the spell goes off in the general direction of the original recipient or target, up to the spell’s maximum range, if the target has moved away.
+    Spell has delayed effect. Sometime within the next 1d12 hours, the spell activates. If the scroll user was the intended recipient, the spell takes effect normally. If the user was not the intended recipient, the spell goes off in the general direction of the original recipient or target, up to the spell's maximum range, if the target has moved away.
 
-Several arcane spells are different in level for sorcerers and wizards than they are for bards. Such spells appear on the table at the level appropriate to a sorcerer or wizard (considered the default because bards typically don’t involve themselves in scribing scrolls).
+Several arcane spells are different in level for sorcerers and wizards than they are for bards. Such spells appear on the table at the level appropriate to a sorcerer or wizard (considered the default because bards typically don't involve themselves in scribing scrolls).
 
-Likewise, some divine spells are different in level for clerics and druids than they are for paladins and rangers. Such spells appear at the level appropriate to a cleric or druid (considered the default because paladins and rangers typically don’t involve themselves in scribing scrolls).
+Likewise, some divine spells are different in level for clerics and druids than they are for paladins and rangers. Such spells appear at the level appropriate to a cleric or druid (considered the default because paladins and rangers typically don't involve themselves in scribing scrolls).
 
 If a divine spell is cast at different levels by clerics and druids, it appears at the level appropriate to a cleric (considered the default choice between clerics and druids).
 
@@ -62,15 +62,15 @@ A staff is a long shaft of wood that stores several spells. Unlike wands, which 
 
 Physical Description: A typical staff is 4 feet to 7 feet long and 2 inches to 3 inches thick, weighing about 5 pounds. Most staffs are wood, but a rare few are bone, metal, or even glass. (These are extremely exotic.) Staffs often have a gem or some device at their tip or are shod in metal at one or both ends. Staffs are often decorated with carvings or runes. A typical staff is like a walking stick, quarterstaff, or cudgel. It has AC 7, 10 hit points, hardness 5, and a break DC of 24.
 
-Activation: Staffs use the spell trigger activation method, so casting a spell from a staff is usually a standard action that doesn’t provoke attacks of opportunity. (If the spell being cast, however, has a longer casting time than 1 standard action, it takes that long to cast the spell from a staff.) To activate a staff, a character must hold it forth in at least one hand (or whatever passes for a hand, for nonhumanoid creatures).
+Activation: Staffs use the spell trigger activation method, so casting a spell from a staff is usually a standard action that doesn't provoke attacks of opportunity. (If the spell being cast, however, has a longer casting time than 1 standard action, it takes that long to cast the spell from a staff.) To activate a staff, a character must hold it forth in at least one hand (or whatever passes for a hand, for nonhumanoid creatures).
 
-Special Qualities: Roll d%. A 01–30 result indicates that something (a design, inscription, or the like) provides some clue to the staff ’s function, and 31–100 indicates no special qualities.
+Special Qualities: Roll d%. A 01–30 result indicates that something (a design, inscription, or the like) provides some clue to the staff 's function, and 31–100 indicates no special qualities.
 
 Staff Descriptions
 
-Staffs use the wielder’s ability score and relevant feats to set the DC for saves against their spells. Unlike with other sorts of magic items, the wielder can use his caster level when activating the power of a staff if it’s higher than the caster level of the staff.
+Staffs use the wielder's ability score and relevant feats to set the DC for saves against their spells. Unlike with other sorts of magic items, the wielder can use his caster level when activating the power of a staff if it's higher than the caster level of the staff.
 
-This means that staffs are far more potent in the hands of a powerful spellcaster. Because they use the wielder’s ability score to set the save DC for the spell, spells from a staff are often harder to resist than ones from other magic items, which use the minimum ability score required to cast the spell. Not only are aspects of the spell dependant on caster level (range, duration, and so on) potentially higher, but spells from a staff are harder to dispel and have a better chance of overcoming a target’s spell resistance.
+This means that staffs are far more potent in the hands of a powerful spellcaster. Because they use the wielder's ability score to set the save DC for the spell, spells from a staff are often harder to resist than ones from other magic items, which use the minimum ability score required to cast the spell. Not only are aspects of the spell dependant on caster level (range, duration, and so on) potentially higher, but spells from a staff are harder to dispel and have a better chance of overcoming a target's spell resistance.
 
 Furthermore, a staff can hold a spell of any level, unlike a wand, which is limited to spells of 4th level or lower. The minimum caster level of a staff is 8th. Standard staffs are described below.
 
@@ -282,21 +282,21 @@ Woodlands: Appearing to have grown naturally into its shape, this oak, ash, or y
     Speak with animals (1 charge)
     Barkskin (2 charges)
     Wall of thorns (3 charges)
-    Summon nature’s ally VI (3 charges)
+    Summon nature's ally VI (3 charges)
     Animate plants (4 charges)
 
 The staff may be used as a weapon, functioning as a +2 quarterstaff. The staff of the woodlands also allows its wielder to pass without trace at will, with no charge cost. These two attributes continue to function after all the charges are expended.
 
-Moderate varied; CL 13th; Craft Staff, Craft Magic Arms and Armor, animate plants, barkskin, charm animal, pass without trace, speak with animals, summon nature’s ally VI, wall of thorns; Price 101,250 gp.
+Moderate varied; CL 13th; Craft Staff, Craft Magic Arms and Armor, animate plants, barkskin, charm animal, pass without trace, speak with animals, summon nature's ally VI, wall of thorns; Price 101,250 gp.
 WANDS
 
-A wand is a thin baton that contains a single spell of 4th level or lower. Each wand has 50 charges when created, and each charge expended allows the user to use the wand’s spell one time. A wand that runs out of charges is just a stick.
+A wand is a thin baton that contains a single spell of 4th level or lower. Each wand has 50 charges when created, and each charge expended allows the user to use the wand's spell one time. A wand that runs out of charges is just a stick.
 
 Physical Description: A typical wand is 6 inches to 12 inches long and about 1/4 inch thick, and often weighs no more than 1 ounce. Most wands are wood, but some are bone. A rare few are metal, glass, or even ceramic, but these are quite exotic. Occasionally, a wand has a gem or some device at its tip, and most are decorated with carvings or runes. A typical wand has AC 7, 5 hit points, hardness 5, and a break DC of 16.
 
-Activation: Wands use the spell trigger activation method, so casting a spell from a wand is usually a standard action that doesn’t provoke attacks of opportunity. (If the spell being cast, however, has a longer casting time than 1 action, it takes that long to cast the spell from a wand.) To activate a wand, a character must hold it in hand (or whatever passes for a hand, for nonhumanoid creatures) and point it in the general direction of the target or area. A wand may be used while grappling or while swallowed whole.
+Activation: Wands use the spell trigger activation method, so casting a spell from a wand is usually a standard action that doesn't provoke attacks of opportunity. (If the spell being cast, however, has a longer casting time than 1 action, it takes that long to cast the spell from a wand.) To activate a wand, a character must hold it in hand (or whatever passes for a hand, for nonhumanoid creatures) and point it in the general direction of the target or area. A wand may be used while grappling or while swallowed whole.
 
-Special Qualities: Roll d%. A 01–30 result indicates that something (a design, inscription, or the like) provides some clue to the wand’s function, and 31–100 indicates no special qualities.
+Special Qualities: Roll d%. A 01–30 result indicates that something (a design, inscription, or the like) provides some clue to the wand's function, and 31–100 indicates no special qualities.
 
 Wand Descriptions
 

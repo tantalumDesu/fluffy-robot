@@ -3,7 +3,7 @@ import re
 import unicodedata
 
 def normalized(text):
-    text = unicodedata.normalize('NFKC', text).casefold().translate(str.maketrans('’‘“”–—', "''\"\"--"))
+    text = unicodedata.normalize('NFKC', text).casefold().translate(str.maketrans('\'\'""–—', "''\"\"--"))
     return ' '.join(text.split())
 
 
