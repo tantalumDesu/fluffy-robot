@@ -467,7 +467,7 @@ Special Qualities:	Low-light vision
 Saves:	Fort +2, Ref +4, Will +1
 Abilities:	Str 3, Dex 15, Con 10, Int 1, Wis 12, Cha 2
 Skills:	Balance +10, Climb +12, Hide +10 +12, Listen +3, Move Silently +4, Spot +3
-Feats:	Stealthy, Weapon FinesseB
+Feats:	Stealthy, Weapon Finesse B
 Environment:	Warm forests
 Organization:	Solitary
 Challenge Rating:	1/6
@@ -531,7 +531,7 @@ Special Qualities:	Low-light vision
 Saves:	Fort +2, Ref +4, Will +1
 Abilities:	Str 3, Dex 15, Con 10, Int 2, Wis 12, Cha 5
 Skills:	Balance +10 +12, Climb +10, Escape Artist +4, Hide +10, Listen +3, Spot +3
-Feats:	Agile, Weapon FinesseB
+Feats:	Agile, Weapon Finesse B
 Environment:	Warm forests
 Organization:	Troop (10–40)
 Challenge Rating:	1/6

@@ -76,7 +76,7 @@ Special Qualities:	Darkvision 60 ft., elemental traits
 Saves:	Fort +0, Ref +6, Will +0
 Abilities:	Str 10, Dex 17, Con 10, Int 4, Wis 11, Cha 11
 Skills:	Listen +2, Spot +3
-Feats:	Flyby Attack, Improved InitiativeB, Weapon Finesse B
+Feats:	Flyby Attack, Improved Initiative B, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	1
@@ -106,7 +106,7 @@ Special Qualities:	Darkvision 60 ft., elemental traits
 Saves:	Fort +3, Ref +9, Will +1
 Abilities:	Str 12, Dex 21, Con 14, Int 4, Wis 11, Cha 11
 Skills:	Listen +3, Spot +4
-Feats:	Dodge, Flyby Attack, Improved Initiative B, Weapon FinesseB
+Feats:	Dodge, Flyby Attack, Improved Initiative B, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	3
@@ -136,7 +136,7 @@ Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits
 Saves:	Fort +5, Ref +13, Will +2
 Abilities:	Str 14, Dex 25, Con 16, Int 6, Wis 11, Cha 11
 Skills:	Listen +5, Spot +6
-Feats:	Combat Reflexes, Dodge, Flyby Attack, Improved InitiativeB, Weapon FinesseB
+Feats:	Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	5
@@ -166,7 +166,7 @@ Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits
 Saves:	Fort +9, Ref +19, Will +5
 Abilities:	Str 18, Dex 29, Con 18, Int 6, Wis 11, Cha 11
 Skills:	Listen +11, Spot +12
-Feats:	Alertness, Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Mobility, Spring Attack, Weapon FinesseB
+Feats:	Alertness, Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Mobility, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	7
@@ -196,7 +196,7 @@ Special Qualities:	Damage reduction 10/–, darkvision 60 ft., elemental traits
 Saves:	Fort +11, Ref +22, Will +9
 Abilities:	Str 20, Dex 31, Con 18, Int 8, Wis 11, Cha 11
 Skills:	Listen +14, Spot +14
-Feats:	Alertness, Blind-Fight, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon FinesseB
+Feats:	Alertness, Blind-Fight, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	9
@@ -226,7 +226,7 @@ Special Qualities:	Damage reduction 10/–, darkvision 60 ft., elemental traits
 Saves:	Fort +12, Ref +25, Will +10
 Abilities:	Str 22, Dex 33, Con 18, Int 10, Wis 11, Cha 11
 Skills:	Listen +29, Spot +29
-Feats:	Alertness, Blind-Fight, Cleave, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon FinesseB
+Feats:	Alertness, Blind-Fight, Cleave, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	11
@@ -474,7 +474,7 @@ Special Qualities:	Darkvision 60 ft., elemental traits, immunity to fire, vulner
 Saves:	Fort +0, Ref +4, Will +0
 Abilities:	Str 10, Dex 13, Con 10, Int 4, Wis 11, Cha 11
 Skills:	Listen +2, Spot +3
-Feats:	Dodge, Improved InitiativeB, Weapon FinesseB
+Feats:	Dodge, Improved Initiative B, Weapon Finesse B
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	1
@@ -505,7 +505,7 @@ Special Qualities:	Darkvision 60 ft., elemental traits, immunity to fire, vulner
 Saves:	Fort +3, Ref +7, Will +1
 Abilities:	Str 12, Dex 17, Con 14, Int 4, Wis 11, Cha 11
 Skills:	Listen +3, Spot +4
-Feats:	Dodge, Improved InitiativeB, Mobility, Weapon FinesseB
+Feats:	Dodge, Improved Initiative B, Mobility, Weapon Finesse B
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	3
@@ -536,7 +536,7 @@ Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits, 
 Saves:	Fort +5, Ref +11, Will +2
 Abilities:	Str 14, Dex 21, Con 16, Int 6, Wis 11, Cha 11
 Skills:	Listen +5, Spot +6
-Feats:	Dodge, Improved Initiative B, Mobility, Spring Attack, Weapon FinesseB
+Feats:	Dodge, Improved Initiative B, Mobility, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	5
@@ -566,7 +566,7 @@ Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits, 
 Saves:	Fort +9, Ref +17, Will +7
 Abilities:	Str 18, Dex 25, Con 18, Int 6, Wis 11, Cha 11
 Skills:	Listen +11, Spot +12
-Feats:	Alertness, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon FinesseB
+Feats:	Alertness, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	7
@@ -596,7 +596,7 @@ Special Qualities:	Damage reduction 10/–, darkvision 60 ft., elemental traits,
 Saves:	Fort +11, Ref +20, Will +9
 Abilities:	Str 20, Dex 27, Con 18, Int 6, Wis 11, Cha 11
 Skills:	Listen +14, Spot +14
-Feats:	Alertness, Blind Fight, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon FinesseB, Weapon Focus (slam)
+Feats:	Alertness, Blind-Fight, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon Finesse B, Weapon Focus (slam)
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	9
@@ -626,7 +626,7 @@ Special Qualities:	Damage reduction 10/–, darkvision 60 ft., elemental traits,
 Saves:	Fort +14, Ref +23, Will +10
 Abilities:	Str 22, Dex 29, Con 18, Int 6, Wis 11, Cha 11
 Skills:	Listen +28, Spot +29
-Feats:	Alertness, Blind Fight, Combat Reflexes, Dodge, Improved Initiative B, Great Fortitude, Iron Will, Mobility, Spring Attack, Weapon FinesseB, Weapon Focus (slam)
+Feats:	Alertness, Blind-Fight, Combat Reflexes, Dodge, Improved Initiative B, Great Fortitude, Iron Will, Mobility, Spring Attack, Weapon Finesse B, Weapon Focus (slam)
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	11

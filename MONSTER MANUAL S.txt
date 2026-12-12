@@ -447,7 +447,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +0, Ref +1, Will +2	Fort +0, Ref +3, Will +3	Fort +1, Ref +3, Will +4
 Abilities:	Str 13, Dex 13, Con —, Int —, Wis 10, Cha 1	Str 13, Dex 17, Con —, Int —, Wis 10, Cha 1	Str 21, Dex 14, Con —, Int —, Wis 10, Cha 1
 Skills:	—	—	—
-Feats:	Improved Initiative	Improved Initiative	Improved Initiative
+Feats:	Improved Initiative B	Improved Initiative B	Improved Initiative B
 Environment:	Temperate plains	Temperate forests	Temperate forests
 Organization:	Any	Any	Any
 Challenge Rating:	1/3	1	2
@@ -471,7 +471,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +2, Ref +5, Will +5	Fort +3, Ref +5, Will +6	Fort +3, Ref +3, Will +7
 Abilities:	Str 23, Dex 16, Con —, Int —, Wis 10, Cha 1	Str 19, Dex 15, Con —, Int —, Wis 10, Cha 1	Str 23, Dex 10, Con —, Int —, Wis 10, Cha 1
 Skills:	—	—	—
-Feats:	Improved Initiative	Improved Initiative	Improved Initiative
+Feats:	Improved Initiative B	Improved Initiative B	Improved Initiative B
 Environment:	Cold mountains	Temperate hills	Cold hills
 Organization:	Any	Any	Any
 Challenge Rating:	3	4	5
@@ -496,7 +496,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +4, Ref +7, Will +8	Fort +5, Ref +7, Will +10	Fort +6, Ref +7, Will +8
 Abilities:	Str 21, Dex 17, Con —, Int —, Wis 10, Cha 1	Str 35, Dex 15, Con —, Int —, Wis 10, Cha 1	Str 31, Dex 12, Con —, Int —, Wis 10, Cha 1
 Skills:	—	—	—
-Feats:	Improved Initiative	Improved Initiative	Improved Initiative
+Feats:	Improved Initiative B	Improved Initiative B	Improved Initiative B
 Environment:	Warm forests	Temperate mountains	Warm mountains
 Organization:	Any	Any	Any
 Challenge Rating:	6	7	8

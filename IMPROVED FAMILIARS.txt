@@ -979,9 +979,9 @@ Armor Class
 Base Attack / Grapple
     +3/-1
 Attack
-    Claw +4 melee (1d3 and 1d4 fire)
+    Claw +4 melee (1d3 plus 1d4 fire)
 Full Attack
-    2 claws +4 melee (1d3 and 1d4 fire)
+    2 claws +4 melee (1d3 plus 1d4 fire)
 STR
     10
 DEX

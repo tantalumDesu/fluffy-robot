@@ -556,7 +556,7 @@ Saves:	Fort +5, Ref +5, Will +4	Fort +13, Ref +10, Will +9
 Abilities:	Str 13, Dex 13, Con 13, Int 6, Wis 10, Cha 6	Str 26, Dex 14, Con 20, Int 4, Wis 12, Cha 6
 Skills:	Hide +13, Jump +12, Listen +7, Move Silently +13, Spot +7, Survival +7*	Hide +17, Jump +19, Listen +18, Move Silently +21, Spot +18, Survival +8*, Tumble +3
 Feats:	Improved Initiative, Run, Track B	Alertness, Improved Critical (bite), Improved Initiative, Track, Weapon Focus (bite)
-Environment:	Nine Hells of Baator	Nine Hells of Baator (Nessus)
+Environment:	A lawful evil-aligned plane	A lawful evil-aligned plane
 Organization:	Solitary, pair, or pack (5–12)	Solitary, pair, or pack (1–2 Nessian warhounds and 5–12 hell hounds)
 Challenge Rating:	3	9
 Treasure:	None	+2 chain shirt barding

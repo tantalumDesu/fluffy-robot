@@ -120,7 +120,7 @@ Saves:	Fort +12*, Ref +9*, Will +10*
 Abilities:	Str 19, Dex 12, Con 18, Int 11, Wis 15, Cha 12
 Skills:	Bluff +12, Concentration +15, Diplomacy +5, Disguise +1 (+3 acting), Intimidate +14, Listen +15, Ride +12, Sense Motive +13, Spellcraft +11, Spot +15
 Feats:	Alertness, Combat Casting, Mounted Combat
-Environment:	A evil-aligned plane
+Environment:	An evil-aligned plane
 Organization:	Solitary, mounted (1, on nightmare), or covey (3, on nightmares)
 Challenge Rating:	9
 Treasure:	Standard
@@ -166,7 +166,7 @@ Special Qualities:	Darkvision 60 ft., shadow blend, scent
 Saves:	Fort +7, Ref +5, Will +5
 Abilities:	Str 17, Dex 13, Con 17, Int 4, Wis 12, Cha 13
 Skills:	Hide +8, Listen +8, Move Silently +8, Spot +8, Survival +8*
-Feats:	Dodge, Improved Initiative, TrackB
+Feats:	Dodge, Improved Initiative, Track B
 Environment:	Plane of Shadow
 Organization:	Solitary, pair, or pack (5–12)
 Challenge Rating:	5
@@ -202,7 +202,7 @@ Initiative:	+7
 Speed:	40 ft. (8 squares)
 Armor Class:	20 (+3 Dex, +7 natural), touch 13, flat-footed 17
 Base Attack/Grapple:	+5/+7
-Attack:	Short Sword +7 melee (1d6+2/19–20) or claw +7 melee (1d4+2) or longbow +8 ranged (1d8/x3)
+Attack:	Short sword +7 melee (1d6+2/19–20) or claw +7 melee (1d4+2) or longbow +8 ranged (1d8/x3)
 Full Attack:	2 short swords +5 melee (1d6+2/19–20, 1d6+1/19–20) and 2 claws +5 melee (1d4+1); or 4 claws +5 melee (1d4+2, 1d4+1); or 2 longbows +4 ranged (1d8/x3)
 Space/Reach:	5 ft./5 ft.
 Special Attacks:	Implant, improved grab, paralysis
@@ -210,7 +210,7 @@ Special Qualities:	Darkvision 60 ft., planewalk, spell resistance 21
 Saves:	Fort +6, Ref +7, Will +5
 Abilities:	Str 15, Dex 16, Con 15, Int 12, Wis 12, Cha 11
 Skills:	Balance +13, Climb +10, Diplomacy +2, Escape Artist +11, Intimidate +8, Listen +9, Move Silently +11, Sense Motive +8, Spot +9, Tumble +11, Use Rope +3 (+5 with bindings)
-Feats:	Improved Initiative, MultiattackB, Multiweapon Fighting
+Feats:	Improved Initiative, Multiattack B, Multiweapon Fighting
 Environment:	Ethereal Plane
 Organization:	Solitary or gang (2–5)
 Challenge Rating:	6
@@ -354,7 +354,7 @@ Special Qualities:	Darkvision 60 ft., immunity to acid, electricity, and poison,
 Saves:	Fort +12, Ref +14, Will +10
 Abilities:	Str 22, Dex 21, Con 16, Int 10, Wis 13, Cha 13
 Skills:	Diplomacy +3, Escape Artist +23, Knowledge (the planes) +18, Listen +21, Move Silently +23, Search +18, Sense Motive +19, Spot +21, Survival +19 (+21 following tracks, +21 Plane of Air), Use Rope +5 (+7 involving bindings)
-Feats:	Alertness, Blind Fight, Combat Reflexes, Dodge, Flyby Attack, Weapon Finesse, Weapon Focus (bite)B
+Feats:	Alertness, Blind-Fight, Combat Reflexes, Dodge, Flyby Attack, Weapon Finesse, Weapon Focus (bite) B
 Environment:	Elemental Plane of Air
 Organization:	Solitary or clutch (2–4)
 Challenge Rating:	8
@@ -416,7 +416,7 @@ Spell-Like Abilities: At will—darkness, dispel magic, see invisibility, greate
 
 Protective Slime (Su): A slimy red jelly coats the babau’s skin. Any weapon that touches it takes 1d8 points of acid damage from the corrosive goo, and the weapon’s hardness does not reduce this damage. A magic weapon may attempt a DC 18 Reflex save to avoid taking this damage. A creature who strikes the babau with an unarmed attack, unarmed strike, touch spell, or natural weapon takes this damage as well but can negate the damage with a DC 18 Reflex save. The save DCs are Constitution-based.
 
-Summon Demon (Sp):Once per day a babau can attempt to summon 1 babau with a 40% chance of success. This ability is the equivalent of a 3rd-level spell.
+Summon Demon (Sp): Once per day a babau can attempt to summon 1 babau with a 40% chance of success. This ability is the equivalent of a 3rd-level spell.
 
 Skills: Babaus have a +8 racial bonus on Hide, Listen, Move Silently, and Search checks.
 
@@ -646,7 +646,7 @@ Special Qualities:	Damage reduction 10/good, darkvision 60 ft., immunity to elec
 Saves:	Fort +16, Ref +7, Will +9
 Abilities:	Str 21, Dex 10, Con 29, Int 14, Wis 14, Cha 18
 Skills:	Climb +18, Concentration +22, Hide +13, Escape Artist +13, Intimidate +17, Listen +23, Move Silently +13, Search +15, Spellcraft +15, Spot +23, Survival +2 (+4 following tracks), Use Rope +0 (+2 with bindings)
-Feats:	Blind Fight, Cleave, Power Attack, Toughness
+Feats:	Blind-Fight, Cleave, Power Attack, Toughness
 Environment:	A chaotic evil-aligned plane
 Organization:	Solitary or gang (2–4)
 Challenge Rating:	11
@@ -988,7 +988,7 @@ Organization:	Solitary, pair, team (3–5), or squad (6–10)
 Challenge Rating:	11
 Treasure:	Standard
 Alignment:	Always lawful evil
-Advancement:	13–24 (Medium); 25–36 HD (Large)
+Advancement:	13–24 HD (Medium); 25–36 HD (Large)
 Level Adjustment:	—
 
 A barbed devil is about 7 feet tall and weighs about 300 pounds.
@@ -1150,19 +1150,19 @@ Initiative:	+5
 Speed:	30 ft. (6 squares), fly 50 ft. (good)
 Armor Class:	23 (+5 Dex, +8 natural), touch 15, flat-footed 18
 Base Attack/Grapple:	+9/+14
-Attack:	Longsword +14 melee (1d8+5/19–20) or +1 flaming composite longbow (+5 str bonus) +15 ranged (1d8+6/x3 plus 1d6 fire) or rope +14 ranged (entangle)
-Full Attack:	Longsword +14/+9 melee (1d8+5/19–20) or +1 flaming composite longbow (+5 str bonus) +15/+10 ranged (1d8+6/x3 plus 1d6 fire) or rope +14 ranged (entangle)
+Attack:	Longsword +14 melee (1d8+5/19–20) or +1 flaming composite longbow (+5 Str bonus) +15 ranged (1d8+6/x3 plus 1d6 fire) or rope +14 ranged (entangle)
+Full Attack:	Longsword +14/+9 melee (1d8+5/19–20) or +1 flaming composite longbow (+5 Str bonus) +15/+10 ranged (1d8+6/x3 plus 1d6 fire) or rope +14 ranged (entangle)
 Space/Reach:	5 ft./5 ft.
 Special Attacks:	Entangle, spell-like abilities, summon devil
 Special Qualities:	Damage reduction 5/good, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, see in darkness, spell resistance 20, telepathy 100 ft., true seeing
 Saves:	Fort +11, Ref +11, Will +10
 Abilities:	Str 21, Dex 21, Con 21, Int 14, Wis 18, Cha 20
 Skills:	Concentration +17, Diplomacy +7, Escape Artist +17, Hide +17, Knowledge (any two) +14, Listen +16, Move Silently +17, Search +14, Sense Motive +16, Spot +16, Survival +4 (+6 following tracks), Use Rope +5 (+7 with bindings)
-Feats:	DodgeB, MobilityB, Point Blank Shot, Precise Shot, Rapid Shot, Shot on the Run
+Feats:	Dodge B, Mobility B, Point Blank Shot, Precise Shot, Rapid Shot, Shot on the Run
 Environment:	A lawful evil-aligned plane
 Organization:	Solitary
 Challenge Rating:	8
-Treasure:	Standard, plus rope and +1 flaming composite longbow (+5 str bonus)
+Treasure:	Standard, plus rope and +1 flaming composite longbow (+5 Str bonus)
 Alignment:	Always lawful evil
 Advancement:	10–18 HD (Medium)
 Level Adjustment:	+7
@@ -1237,7 +1237,7 @@ Speed:	20 ft. (4 squares), fly 50 ft. (average)
 Armor Class:	35 (–1 size, +7 Dex, +19 natural), touch 16, flat-footed 28
 Base Attack/Grapple:	+15/+29
 Attack:	Spiked chain +25 melee (2d6+15 plus stun) or claw +24 melee (2d6+10) or tail +24 melee (2d6+10 plus infernal wound)
-Full Attack:	Spiked chain +25/+20/+15 melee (2d6+15 plus stun) and bite +22 melee (2d8+5) and tail +22 melee (2d6+5 plus infernal wound); or 2 claws +24 melee (2d6+10) and bite + 22 melee (2d8+5) and tail +22 melee (2d6+5 plus infernal wound)
+Full Attack:	Spiked chain +25/+20/+15 melee (2d6+15 plus stun) and bite +22 melee (2d8+5) and tail +22 melee (2d6+5 plus infernal wound); or 2 claws +24 melee (2d6+10) and bite +22 melee (2d8+5) and tail +22 melee (2d6+5 plus infernal wound)
 Space/Reach:	10 ft./10 ft. (20 ft. with spiked chain)
 Special Attacks:	Fear aura, infernal wound, spell-like abilities, stun, summon devil
 Special Qualities:	Damage reduction 10/good and silver, darkvision 60 ft., immunity to fire and poison, resistance to acid 10 and cold 10, regeneration 5, see in darkness, spell resistance 28, telepathy 100 ft.
@@ -1482,7 +1482,7 @@ Saves:	Fort +10 (+14 against poison), Ref +11, Will +8
 Abilities:	Str 15, Dex 23, Con 20, Int 15, Wis 16, Cha 16
 Skills:	Bluff +13, Concentration +15, Diplomacy +7, Disguise +3 (+5 acting), Handle Animal +13, Hide +16, Intimidate +5, Knowledge (any one) +12, Listen +13, Move Silently +16, Ride +8, Sense Motive +13, Spellcraft +12, Spot +21
 Feats:	Empower Spell-Like Ability (magic missile), Flyby Attack, Weapon Finesse
-Environment:	A good-aligned plane.
+Environment:	A good-aligned plane
 Organization:	Solitary, pair, or squad (3–5)
 Challenge Rating:	9
 Treasure:	No coins; double goods; standard items
@@ -1521,15 +1521,15 @@ Initiative:	+8
 Speed:	40 ft. (8 squares), fly 100 ft. (perfect)
 Armor Class:	20 (+4 Dex, +6 natural), touch 14, flat-footed 16
 Base Attack/Grapple:	+6/+10
-Attack:	+1 holy scimitar +11 melee (1d6+4/18–20) or +1 holy composite longbow (+4 str bonus) +11 ranged (1d8+5/x3) or slam +10 melee (1d6+4)
-Full Attack:	+1 holy scimitar +11/+6 melee (1d6+4/18–20) or +1 holy composite longbow (+4 str bonus) +11/+6 ranged (1d8+5/x3) or slam +10 melee (1d6+4)
+Attack:	+1 holy scimitar +11 melee (1d6+4/18–20) or +1 holy composite longbow (+4 Str bonus) +11 ranged (1d8+5/x3) or slam +10 melee (1d6+4)
+Full Attack:	+1 holy scimitar +11/+6 melee (1d6+4/18–20) or +1 holy composite longbow (+4 Str bonus) +11/+6 ranged (1d8+5/x3) or slam +10 melee (1d6+4)
 Space/Reach:	5 ft./5 ft.
 Special Attacks:	Spell-like abilities, whirlwind blast
 Special Qualities:	Alternate form, damage reduction 10/cold iron or evil, darkvision 60 ft., immunity to electricity and petrification, low-light vision, resistance to cold 10 and fire 10, spell resistance 17, tongues
 Saves:	Fort +8, Ref +9, Will +7
 Abilities:	Str 18, Dex 18, Con 17, Int 13, Wis 14, Cha 14
 Skills:	Concentration +12, Diplomacy +4, Escape Artist +13, Handle Animal +11, Hide +13, Jump +10, Listen +13, Move Silently +13, Ride +6, Sense Motive +11, Spot +13, Tumble +13, Use Rope +4 (+6 with bindings)
-Feats:	Alertness, Blind Fight, Improved Initiative
+Feats:	Alertness, Blind-Fight, Improved Initiative
 Environment:	A chaotic good-aligned plane
 Organization:	Solitary, pair, or squad (3–5)
 Challenge Rating:	6
@@ -1573,7 +1573,7 @@ Special Qualities:	Darkvision 60 ft., ethereal jaunt, telepathy 90 ft.
 Saves:	Fort +8, Ref +9, Will +10
 Abilities:	Str 18, Dex 16, Con 14, Int 17, Wis 19, Cha 17
 Skills:	Concentration +14, Diplomacy +17, Jump +0, Knowledge (any two) +15, Listen +16, Search +15, Sense Motive +16, Spellcraft +15 (+17 scrolls), Spot +16, Survival +4 (+6 following tracks), Tumble +15, Use Magic Device +15 (+17 scrolls)
-Feats:	Dodge, Empower Spell, Eschew MaterialsB, Hover, Improved Initiative
+Feats:	Dodge, Empower Spell, Eschew Materials B, Hover, Improved Initiative
 Environment:	Warm forests
 Organization:	Solitary, pair, or flight (3–6)
 Challenge Rating:	10
@@ -1682,7 +1682,7 @@ Saves:	Fort +13 (+17 against poison), Ref +11, Will +10
 Abilities:	Str 27, Dex 17, Con 20, Int 14, Wis 14, Cha 15
 Skills:	Balance +22, Concentration +12, Diplomacy +4, Hide +22, Intimidate +10, Jump +35, Knowledge (any) +17, Listen +17, Move Silently +22, Sense Motive +17, Spot +17, Survival +17
 Feats:	Ability Focus (roar), Dodge, Mobility, Spring Attack, Track
-Environment:	A good-aligned plane.
+Environment:	A good-aligned plane
 Organization:	Solitary or pride (4–9)
 Challenge Rating:	12
 Treasure:	No coins; double goods; standard items
@@ -1721,8 +1721,8 @@ Initiative:	+3
 Speed:	20 ft. (4 squares), fly 70 ft. (average)
 Armor Class:	17 (–1 size, +3 Dex, +5 natural), touch 12, flat-footed 14
 Base Attack/Grapple:	+7/+16
-Attack:	Short Sword +11 melee (1d8+5/19–20)
-Full Attack:	Short Sword +11/+6 melee (1d8+5/19–20) and tail slap +6 melee (2d6+2)
+Attack:	Short sword +11 melee (1d8+5/19–20)
+Full Attack:	Short sword +11/+6 melee (1d8+5/19–20) and tail slap +6 melee (2d6+2)
 Space/Reach:	10 ft./10 ft.
 Special Attacks:	Constrict 2d6+5, improved grab, spells, spell-like abilities
 Special Qualities:	Darkvision 60 ft., immunity to poison, resistance to fire 10
@@ -1840,7 +1840,7 @@ Special Qualities:	Damage reduction 10/evil, darkvision 60 ft., low-light vision
 Saves:	Fort +14 (+18 against poison), Ref +13, Will +15
 Abilities:	Str 25, Dex 19, Con 20, Int 22, Wis 23, Cha 22
 Skills:	Concentration +22, Craft or Knowledge (any four) +23, Diplomacy +25, Escape Artist +21, Hide +17, Intimidate +23, Listen +23, Move Silently +21, Sense Motive +23, Search +23, Spot +23, Use Rope +4 (+6 with bindings)
-Feats:	Blind Fight, Cleave, Improved Initiative, Improved Sunder, Power Attack
+Feats:	Blind-Fight, Cleave, Improved Initiative, Improved Sunder, Power Attack
 Environment:	Any good-aligned plane
 Organization:	Solitary or pair
 Challenge Rating:	16
@@ -1878,8 +1878,8 @@ Initiative:	+9
 Speed:	50 ft. (10 squares), fly 150 ft. (good)
 Armor Class:	35 (–1 size, +5 Dex, +21 natural), touch 14, flat-footed 30
 Base Attack/Grapple:	+22/+35
-Attack:	+5 dancing greatsword +35 melee (3d6+18/19–20) or +2 composite longbow (+5 str bonus) +28 ranged (2d6+7/x3 plus slaying) or slam +30 melee (2d8+13)
-Full Attack:	+5 dancing greatsword +35/+30/+25/+20 melee (3d6+18/19–20) or +2 composite longbow (+5 str bonus) +28/+23/+18/+13 ranged (2d6+7/x3 plus slaying) or slam +30 melee (2d8+13)
+Attack:	+5 dancing greatsword +35 melee (3d6+18/19–20) or +2 composite longbow (+5 Str bonus) +28 ranged (2d6+7/x3 plus slaying) or slam +30 melee (2d8+13)
+Full Attack:	+5 dancing greatsword +35/+30/+25/+20 melee (3d6+18/19–20) or +2 composite longbow (+5 Str bonus) +28/+23/+18/+13 ranged (2d6+7/x3 plus slaying) or slam +30 melee (2d8+13)
 Space/Reach:	10 ft./10 ft.
 Special Attacks:	Spell-like abilities, spells
 Special Qualities:	Damage reduction 15/epic and evil, darkvision 60 ft., low-light vision, immunity to acid, cold, and petrification, protective aura, regeneration 15, resistance to electricity 10 and fire 10, spell resistance 32, tongues
@@ -2049,7 +2049,7 @@ Special Qualities:	Aura of menace, damage reduction 10/evil, darkvision 60 ft., 
 Saves:	Fort +14 (+18 against poison), Ref +11, Will +11
 Abilities:	Str 20, Dex 17, Con 23, Int 16, Wis 16, Cha 16
 Skills:	Concentration +21, Diplomacy +20, Escape Artist +18, Handle Animal +18, Knowledge (any one) +18, Listen +18, Move Silently +18, Perform (wind instruments) +18, Ride +20, Sense Motive +18, Spot +18, Use Rope +3 (+5 with bindings)
-Feats:	Blind Fight, Cleave, Combat Reflexes, Improved Initiative, Power Attack
+Feats:	Blind-Fight, Cleave, Combat Reflexes, Improved Initiative, Power Attack
 Environment:	A lawful good-aligned plane
 Organization:	Solitary, pair, or squad (3–5)
 Challenge Rating:	14
@@ -2105,7 +2105,7 @@ Special Qualities:	Darkvision 60 ft., immunity to acid, plane shift, telepathy 1
 Saves:	Fort +7, Ref +9, Will +7
 Abilities:	Str 18, Dex 19, Con 14, Int 14, Wis 15, Cha 15
 Skills:	Appraise +12, Concentration +12, Craft (any one) +12, Diplomacy +4, Escape Artist +14, Knowledge (any one) +12, Listen +12, Move Silently +14, Sense Motive +12, Spellcraft +12, Spot +12, Use Rope +4 (+6 with bindings)
-Feats:	Combat Casting, Combat Reflexes, Dodge, Improved InitiativeB
+Feats:	Combat Casting, Combat Reflexes, Dodge, Improved Initiative B
 Environment:	Elemental Plane of Air
 Organization:	Solitary, company (2–4), or band (6–15)
 Challenge Rating:	5 (noble 8)
@@ -2161,7 +2161,7 @@ Special Qualities:	Darkvision 60 ft., immunity to fire, plane shift, telepathy 1
 Saves:	Fort +9, Ref +10, Will +9
 Abilities:	Str 23, Dex 17, Con 14, Int 12, Wis 15, Cha 15
 Skills:	Bluff +15, Craft (any one) +14, Concentration +15, Diplomacy +6, Disguise +2 (+4 acting), Intimidate +17, Listen +15, Move Silently +16, Sense Motive +15, Spellcraft +14, Spot +15
-Feats:	Combat Casting, Combat Reflexes, Dodge, Improved InitiativeB, Quicken Spell-Like Ability (scorching ray)
+Feats:	Combat Casting, Combat Reflexes, Dodge, Improved Initiative B, Quicken Spell-Like Ability (scorching ray)
 Environment:	Elemental Plane of Fire
 Organization:	Solitary, company (2–4), or band (6–15)
 Challenge Rating:	8
@@ -2203,7 +2203,7 @@ Special Qualities:	Darkvision 60 ft., elemental endurance, plane shift, resistan
 Saves:	Fort +6, Ref +7, Will +7
 Abilities:	Str 16, Dex 15, Con 12, Int 14, Wis 15, Cha 13
 Skills:	Appraise +11, Concentration +10, Craft (any two) +11, Diplomacy +3, Escape Artist +6, Listen +11, Move Silently +6, Ride +11, Sense Motive +11, Spot +11, Use Rope +2 (+4 with bindings)
-Feats:	Combat Reflexes, Dodge, Improved InitiativeB, Mobility
+Feats:	Combat Reflexes, Dodge, Improved Initiative B, Mobility
 Environment:	Warm deserts
 Organization:	Solitary, company (2–4), or band (6–15)
 Challenge Rating:	4
@@ -2312,7 +2312,7 @@ Speed:	20 ft. (4 squares)
 Armor Class:	18 (+1 Dex, +7 natural), touch 11, flat-footed 17
 Base Attack/Grapple:	+9/+11
 Attack:	Spear +11 melee (1d8+3/x3 plus 1d6 fire)
-Full Attack:	spear +11/+6 melee (1d8+3/x3 plus 1d6 fire) and tail slap +9 melee (2d6+1 plus 1d6 fire)
+Full Attack:	Spear +11/+6 melee (1d8+3/x3 plus 1d6 fire) and tail slap +9 melee (2d6+1 plus 1d6 fire)
 Space/Reach:	5 ft./5 ft. (10 ft. with tail)
 Special Attacks:	Constrict 2d6+1 plus 1d6 fire, heat, improved grab
 Special Qualities:	Damage reduction 10/magic, darkvision 60 ft., immunity to fire, vulnerability to cold
@@ -2421,7 +2421,7 @@ Special Qualities:	All-around vision, darkvision 60 ft., immunity to acid and co
 Saves:	Fort +5, Ref +4, Will +4
 Abilities:	Str 14, Dex 13, Con 15, Int 10, Wis 12, Cha 9
 Skills:	Diplomacy +1, Escape Artist +7, Hide +11, Knowledge (the planes) +6, Listen +7, Search +6, Spot +9, Sense Motive +7, Survival +1 (+3 other planes and following tracks), Swim +10, Use Rope +1 (+3 with bindings)
-Feats:	Blind Fight, Dodge
+Feats:	Blind-Fight, Dodge
 Environment:	Elemental Plane of Water
 Organization:	Solitary or clutch (2–4)
 Challenge Rating:	3
@@ -2462,7 +2462,7 @@ Special Qualities:	All-around vision, darkvision 60 ft., immunity to acid and co
 Saves:	Fort +7, Ref +6, Will +6
 Abilities:	Str 16, Dex 13, Con 15, Int 10, Wis 12, Cha 9
 Skills:	Diplomacy +1, Escape Artist +11, Hide +11, Knowledge (the planes) +6, Listen +11, Search +14, Sense Motive +11, Spot +15, Survival +1 (+3 other planes and following tracks), Swim +11, Use Rope +1 (+3 with bindings)
-Feats:	Blind Fight, Dodge, Power Attack
+Feats:	Blind-Fight, Dodge, Power Attack
 Environment:	Elemental Plane of Water
 Organization:	Solitary or clutch (2–4)
 Challenge Rating:	5
@@ -2503,7 +2503,7 @@ Special Qualities:	All-around vision, darkvision 60 ft., immunity to acid and co
 Saves:	Fort +13, Ref +10, Will +10
 Abilities:	Str 22, Dex 13, Con 19, Int 10, Wis 12, Cha 9
 Skills:	Escape Artist +19, Hide +15, Intimidate +17, Knowledge (the planes) +18, Listen +21, Search +22, Sense Motive +17, Spot +25, Survival +1 (+3 other planes and following tracks), Swim +14, Use Rope +1 (+3 with bindings)
-Feats:	Alertness, Blind Fight, Cleave, Dodge, Improved Sunder, Power Attack
+Feats:	Alertness, Blind-Fight, Cleave, Dodge, Improved Sunder, Power Attack
 Environment:	Elemental Plane of Water
 Organization:	Solitary or clutch (2–4)
 Challenge Rating:	9
@@ -2598,7 +2598,7 @@ Special Qualities:	All-around vision, earth glide, damage reduction 5/bludgeonin
 Saves:	Fort +7, Ref +5, Will +5
 Abilities:	Str 17, Dex 10, Con 15, Int 10, Wis 11, Cha 10
 Skills:	Hide +10, Intimidate +10, Knowledge (dungeoneering) +10, Listen +10, Move Silently +10, Search +10, Spot +10, Survival +10 (+12 following tracks or underground)
-Feats:	CleaveB, Multiattack, Power Attack, Toughness
+Feats:	Cleave B, Multiattack, Power Attack, Toughness
 Environment:	Elemental Plane of Earth
 Organization:	Solitary, pair, or cluster (3–5)
 Challenge Rating:	6
@@ -2637,7 +2637,7 @@ Special Qualities:	All-around vision, earth glide, damage reduction 5/bludgeonin
 Saves:	Fort +13, Ref +9, Will +9
 Abilities:	Str 25, Dex 10, Con 19, Int 10, Wis 11, Cha 10
 Skills:	Hide +14, Intimidate +18, Knowledge (dungeoneering) +18, Listen +18, Move Silently +18, Search +22, Spot +22, Survival +18 (+20 following tracks or underground)
-Feats:	Awesome Blow, CleaveB, Great Cleave, Improved Bull Rush, Multiattack, Power Attack, Toughness
+Feats:	Awesome Blow, Cleave B, Great Cleave, Improved Bull Rush, Multiattack, Power Attack, Toughness
 Environment:	Elemental Plane of Earth
 Organization:	Solitary, pair, or party (6–11)
 Challenge Rating:	8

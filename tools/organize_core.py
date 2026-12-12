@@ -2158,12 +2158,22 @@ CROSS_CATALOG_REGISTRIES = ('creaturesById', 'improvedFamiliarOptionsById', 'sum
 
 
 def link_monster_copies(monsters, registries):
-    """The older companion catalogs carry their own copies of 125 bestiary
+    """The older companion catalogs carry their own copies of 131 bestiary
     creatures (OUTSIDERS.txt, ELEMENTALS.txt, IMPROVED FAMILIARS.txt, …).
     Both copies stay; each pair is cross-linked — the monster record lists
     its copies under crossReferences, each copy names its monsterId. A pair
     matches by id, by the name's slug, by the improved-familiar creatureId,
-    by the 'mephit-air' → 'air-mephit' order, or by MONSTER_ROLE_ALIASES."""
+    by the 'mephit-air' → 'air-mephit' order, by MONSTER_ROLE_ALIASES, or by
+    the bestiary name less its parenthetical ('Barbed Devil (Hamatula)' →
+    OUTSIDERS 'barbed-devil') when that base name is unique."""
+    bases = {}
+    for monster_id, monster in monsters.items():
+        name = monster.get('name') or ''
+        if '(' in name:
+            bases.setdefault(slug(re.sub(r'\s*\(.*?\)\s*$', '', name)), []).append(monster_id)
+    unique_bases = {base: ids[0] for base, ids in bases.items()
+                    if len(ids) == 1 and base not in monsters}
+
     def target(record_id, record):
         candidates = [record.get('creatureId'), record_id, slug(record.get('name') or '')]
         for candidate in filter(None, candidates):
@@ -2171,6 +2181,8 @@ def link_monster_copies(monsters, registries):
                 return MONSTER_ROLE_ALIASES[candidate][0]
             if candidate in monsters:
                 return candidate
+            if candidate in unique_bases:
+                return unique_bases[candidate]
             mephit = re.match(r'^mephit-(\w+)$', candidate)
             if mephit and f'{mephit.group(1)}-mephit' in monsters:
                 return f'{mephit.group(1)}-mephit'

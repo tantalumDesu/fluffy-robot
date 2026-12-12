@@ -44,7 +44,7 @@ Special Qualities:	Scent, vermin traits
 Saves:	Fort +3, Ref +0, Will +0
 Abilities:	Str 10, Dex 10, Con 10, Int —, Wis 11, Cha 9
 Skills:	Climb +8
-Feats:	Track
+Feats:	Track B
 Environment:	Temperate plains
 Organization:	Gang (2–6) or crew (6–11 plus 1 giant ant soldier)
 Challenge Rating:	1
@@ -76,7 +76,7 @@ Special Qualities:	Scent, vermin traits
 Saves:	Fort +4, Ref +0, Will +1
 Abilities:	Str 14, Dex 10, Con 13, Int —, Wis 13, Cha 11
 Skills:	Climb +10
-Feats:	Track
+Feats:	Track B
 Environment:	Temperate plains
 Organization:	Solitary or gang (2–4)
 Challenge Rating:	2
@@ -110,7 +110,7 @@ Special Qualities:	Scent, vermin traits
 Saves:	Fort +5, Ref +0, Will +2
 Abilities:	Str 16, Dex 9, Con 13, Int —, Wis 13, Cha 11
 Skills:	—
-Feats:	Track
+Feats:	Track B
 Environment:	Temperate plains
 Organization:	Hive (1 plus 10–100 workers and 5–20 soldiers)
 Challenge Rating:	2
@@ -198,7 +198,7 @@ Space/Reach:	50 ft./40 ft.
 Special Attacks:	Trample 30d10+24, acid cloud
 Special Qualities:	Darkvision 300 ft., SR 60, DR 20/–
 Saves:	Fort +84, Ref +52, Will +42
-Abilities:	Str 42, Dex 31, Con 46, Int –, Wis 10, Cha 9
+Abilities:	Str 42, Dex 31, Con 46, Int —, Wis 10, Cha 9
 Skills:	Jump +31, Listen +0, Spot +0
 Feats:	—
 Environment:	Any land
@@ -285,7 +285,7 @@ Special Qualities:	Darkvision 60 ft., immune to weapon damage, swarm traits, tre
 Saves:	Fort +5, Ref +7, Will +3
 Abilities:	Str 1, Dex 19, Con 8, Int —, Wis 10, Cha 2
 Skills:	Climb +12, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Solitary, tangle (2–4 swarms), or colony (7–12 swarms)
 Challenge Rating:	4
@@ -319,7 +319,7 @@ Special Qualities:	Darkvision 60 ft., vermin traits
 Saves:	Fort +2, Ref +2, Will +0
 Abilities:	Str 1, Dex 15, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +10, Hide +18, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Colony (8–16)
 Challenge Rating:	1/8
@@ -352,7 +352,7 @@ Special Qualities:	Darkvision 60 ft., vermin traits
 Saves:	Fort +2, Ref +2, Will +0
 Abilities:	Str 5, Dex 15, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +10, Hide +14, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Colony (2–5) or swarm (6–11)
 Challenge Rating:	1/4
@@ -385,7 +385,7 @@ Special Qualities:	Darkvision 60 ft., vermin traits
 Saves:	Fort +2, Ref +2, Will +0
 Abilities:	Str 9, Dex 15, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +10, Hide +10, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Solitary or colony (2–5)
 Challenge Rating:	1/2
@@ -418,7 +418,7 @@ Special Qualities:	Darkvision 60 ft., vermin traits
 Saves:	Fort +3, Ref +3, Will +1
 Abilities:	Str 13, Dex 15, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +10, Hide +6, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Underground
 Organization:	Solitary or colony (2–5)
 Challenge Rating:	1
@@ -548,7 +548,7 @@ Space/Reach:	50 ft./40 ft.
 Special Attacks:	Poison
 Special Qualities:	Darkvision 300 ft., SR 50, DR 10/–
 Saves:	Fort +75, Ref +55, Will +42
-Abilities:	Str 33, Dex 37, Con 29, Int –, Wis 10, Cha 2
+Abilities:	Str 33, Dex 37, Con 29, Int —, Wis 10, Cha 2
 Skills:	Climb +19, Hide +1, Jump +31, Spot +8
 Feats:	—
 Environment:	Any land
@@ -685,7 +685,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +4, Ref +0, Will +0
 Abilities:	Str 3, Dex 10, Con 14, Int —, Wis 10, Cha 2
 Skills:	Climb +0, Hide +12, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Warm deserts
 Organization:	Colony (8–16)
 Challenge Rating:	1/4
@@ -722,7 +722,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +4, Ref +0, Will +0
 Abilities:	Str 9, Dex 10, Con 14, Int —, Wis 10, Cha 2
 Skills:	Climb +3, Hide +8, Spot +4
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Warm deserts
 Organization:	Colony (2–5) or swarm (6–11)
 Challenge Rating:	1/2
@@ -942,7 +942,7 @@ Space/Reach:	50 ft./40 ft.
 Special Attacks:	Improved grab, squeeze, poison
 Special Qualities:	Darkvision 300 ft., SR 50, DR 15/–
 Saves:	Fort +77, Ref +54, Will +42
-Abilities:	Str 38, Dex 35, Con 32, Int –, Wis 10, Cha 2
+Abilities:	Str 38, Dex 35, Con 32, Int —, Wis 10, Cha 2
 Skills:	Climb +22, Hide +4, Jump +42, Spot +8
 Feats:	—
 Environment:	Any land
@@ -1012,7 +1012,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +2, Ref +3, Will +0
 Abilities:	Str 3, Dex 17, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +11, Hide +15*, Jump –4*, Spot +4*
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Temperate forests
 Organization:	Colony (8–16)
 Challenge Rating:	1/4
@@ -1057,7 +1057,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +2, Ref +3, Will +0
 Abilities:	Str 7, Dex 17, Con 10, Int —, Wis 10, Cha 2
 Skills:	Climb +11, Hide +11*, Jump –2*, Spot +4*
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Temperate forests
 Organization:	Colony (2–5) or swarm (6–11)
 Challenge Rating:	1/2
@@ -1102,7 +1102,7 @@ Special Qualities:	Darkvision 60 ft., tremorsense 60 ft., vermin traits
 Saves:	Fort +4, Ref +3, Will +0
 Abilities:	Str 11, Dex 17, Con 12, Int —, Wis 10, Cha 2
 Skills:	Climb +11, Hide +7*, Jump +0*, Spot +4*
-Feats:	Weapon Finesse
+Feats:	Weapon Finesse B
 Environment:	Temperate forests
 Organization:	Solitary or colony (2–5)
 Challenge Rating:	1
@@ -1325,7 +1325,7 @@ Space/Reach:	50 ft./40 ft.
 Special Attacks:	Poison
 Special Qualities:	Darkvision 300 ft., SR 50, DR 10/–
 Saves:	Fort +76, Ref +56, Will +42
-Abilities:	Str 37, Dex 39, Con 30, Int –, Wis 10, Cha 2
+Abilities:	Str 37, Dex 39, Con 30, Int —, Wis 10, Cha 2
 Skills:	Climb +21, Hide +2 (-2), Jump +25 (+39), Move Silently +14, Spot +8 (+12)
 Feats:	—
 Environment:	Any land

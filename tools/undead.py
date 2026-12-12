@@ -157,7 +157,7 @@ def _derived_record(figure, template_tables_line):
         claw_bonus = bab + str_bonus
         attack_text = f'2 claws +{claw_bonus} melee ({claw_damage})'
         attack = [dict(count=2, name='claws', attackBonus=claw_bonus, damageText=claw_damage)]
-        feats = 'Improved Initiative'
+        feats = 'Improved Initiative B'
         qualities = ['Damage reduction 5/bludgeoning', 'darkvision 60 ft.',
                      'immunity to cold', 'undead traits']
         dr = dict(amount=5, damageType='bludgeoning')
@@ -179,7 +179,7 @@ def _derived_record(figure, template_tables_line):
         else:
             attack_text = f'Slam +{slam_bonus} melee ({slam_damage}+{str_bonus})'
             attack = [_attack('slam', slam_bonus, f'{slam_damage}+{str_bonus}')]
-        feats = 'Toughness'
+        feats = 'Toughness B'
         qualities = ['Single actions only', 'Damage reduction 5/slashing',
                      'darkvision 60 ft.', 'undead traits']
         dr = dict(amount=5, damageType='slashing')

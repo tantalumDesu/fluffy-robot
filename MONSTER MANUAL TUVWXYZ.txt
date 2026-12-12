@@ -90,7 +90,7 @@ Heat (Ex): Merely touching or being touched by a thoqqua automatically deals 2d6
 
 Burn (Ex): When a thoqqua hits with its slam attack, the opponent must succeed on a DC 12 Reflex save or catch fire. The save DC is Constitution-based. The flame burns for 1d4 rounds if not extinguished sooner. A burning creature can use a full-round action to put out the flame.
 TITAN
-Huge Outsider (Chaotic, Extraplanar) Hit Dice: 20d8+280 (370 hp) Initiative: +1 Speed: 40 ft. in half-plate armor (8 squares); base speed 60 ft. Armor Class: 38 (–2 size, +19 natural, +11 +4 half-plate armor), touch 8, flat-footed 38 Base Attack/Grapple: +20/+44 Attack: Gargantuan +3 adamantine warhammer +37 melee (4d6+27/x3) or +3 javelin +22 ranged (2d6+19) or slam +34 melee (1d8+16) Full Attack: Gargantuan +3 adamantine warhammer +37/+32/+27/+22 melee (4d6+27/x3) or +3 javelin +22 ranged (2d6+19) or 2 slams +34 melee (1d8+16) Space/Reach: 15 ft./15 ft. Special Attacks: Oversized weapon, spell-like abilities Special Qualities: Damage reduction 15/lawful, darkvision 60 ft., spell resistance 32 Saves: Fort +26, Ref +13, Will +21 Abilities: Str 43, Dex 12, Con 39, Int 21, Wis 28, Cha 24 Skills: Balance +7, Bluff +19, Climb +22, Concentration +37, Craft (any one) +28, Diplomacy +11, Disguise +7 (+9 acting), Heal +20, Intimidate +32, Jump +38, Knowledge (any one) +28, Listen +32, Perform (oratory) +30, Sense Motive +32, Search +28, Spellcraft +17, Spot +32, Survival +9 (+11 following tracks), Swim +16 Feats: Awesome Blow, Blind-Fight, Cleave, Improved Bull Rush, Improved Sunder, Power Attack, Quicken Spell-Like Ability (chain lightning) Environment: Olympian Glades of Arborea Organization: Solitary or pair Challenge Rating: 21 Treasure: Double standard plus +4 half-plate armor and Gargantuan +3 adamantine warhammer Alignment: Always chaotic (any) Advancement: 21–30 HD (Huge); 31–60 HD (Gargantuan) Level Adjustment: —
+Huge Outsider (Chaotic, Extraplanar) Hit Dice: 20d8+280 (370 hp) Initiative: +1 Speed: 40 ft. in half-plate armor (8 squares); base speed 60 ft. Armor Class: 38 (–2 size, +19 natural, +11 +4 half-plate armor), touch 8, flat-footed 38 Base Attack/Grapple: +20/+44 Attack: Gargantuan +3 adamantine warhammer +37 melee (4d6+27/x3) or +3 javelin +22 ranged (2d6+19) or slam +34 melee (1d8+16) Full Attack: Gargantuan +3 adamantine warhammer +37/+32/+27/+22 melee (4d6+27/x3) or +3 javelin +22 ranged (2d6+19) or 2 slams +34 melee (1d8+16) Space/Reach: 15 ft./15 ft. Special Attacks: Oversized weapon, spell-like abilities Special Qualities: Damage reduction 15/lawful, darkvision 60 ft., spell resistance 32 Saves: Fort +26, Ref +13, Will +21 Abilities: Str 43, Dex 12, Con 39, Int 21, Wis 28, Cha 24 Skills: Balance +7, Bluff +19, Climb +22, Concentration +37, Craft (any one) +28, Diplomacy +11, Disguise +7 (+9 acting), Heal +20, Intimidate +32, Jump +38, Knowledge (any one) +28, Listen +32, Perform (oratory) +30, Sense Motive +32, Search +28, Spellcraft +17, Spot +32, Survival +9 (+11 following tracks), Swim +16 Feats: Awesome Blow, Blind-Fight, Cleave, Improved Bull Rush, Improved Sunder, Power Attack, Quicken Spell-Like Ability (chain lightning) Environment: A chaotic good-aligned plane Organization: Solitary or pair Challenge Rating: 21 Treasure: Double standard plus +4 half-plate armor and Gargantuan +3 adamantine warhammer Alignment: Always chaotic (any) Advancement: 21–30 HD (Huge); 31–60 HD (Gargantuan) Level Adjustment: —
 
     This being looks like a giant-sized human of great physical strength and beauty. It carries an enormous warhammer. It seems very lively and self-assured.
 
@@ -453,7 +453,7 @@ Saves:	Fort +9, Ref +7, Will +6	Fort +16, Ref +12, Will +15
 Abilities:	Str 20, Dex 17, Con 21, Int 10, Wis 21, Cha 24	Str 24, Dex 18, Con 20, Int 13, Wis 27, Cha 22
 Skills:	Jump +21, Listen +11, Move Silently +9, Spot +11, Survival +8*	Concentration +11, Knowledge (nature) +9, Knowledge (religion) +8, Listen +15, Move Silently +12, Spellcraft +5, Spot +15, Survival +15 (+17 aboveground)*
 Feats:	Alertness, Skill Focus (Survival)	Alertness, Combat Casting, Extra Turning, Improved Turning, Run, Skill Focus (Survival)
-Environment:	Temperate forests	Seven Mounting Heavens of Celestia
+Environment:	Temperate forests	A lawful good-aligned plane
 Organization:	Solitary, pair, or grace (3–6)	Solitary
 Challenge Rating:	3	13
 Treasure:	None	None
@@ -978,7 +978,7 @@ All-Around Vision (Ex): A xorn’s symmetrically placed eyes allow it to look in
 
 Earth Glide (Ex): A xorn can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing xorn flings the xorn back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save.
 YETH HOUND
-Medium Outsider (Extraplanar, Evil) Hit Dice: 3d8+6 (19 hp) Initiative: +6 Speed: 40 ft. (8 squares), fly 60 ft. (good) Armor Class: 20 (+2 Dex, +8 natural), touch 12, flat-footed 18 Base Attack/Grapple: +3/+6 Attack: Bite +6 melee (1d8+4) Full Attack: Bite +6 melee (1d8+4) Space/Reach: 5 ft./5 ft. Special Attacks: Bay, trip Special Qualities: Damage reduction 10/silver, darkvision 60 ft., flight, scent Saves: Fort +5, Ref +5, Will +5 Abilities: Str 17, Dex 15, Con 15, Int 6, Wis 14, Cha 10 Skills: Listen +11, Spot +11, Search +7, Survival +11 (+13 following tracks)* Feats: Improved Initiative, Track Environment: Gray Waste of Hades Organization: Solitary, pair, or pack (6–11) Challenge Rating: 3 Treasure: None Alignment: Always neutral evil Advancement: 4–6 HD (Medium); 7–9 HD (Large) Level Adjustment: +3 (cohort)
+Medium Outsider (Extraplanar, Evil) Hit Dice: 3d8+6 (19 hp) Initiative: +6 Speed: 40 ft. (8 squares), fly 60 ft. (good) Armor Class: 20 (+2 Dex, +8 natural), touch 12, flat-footed 18 Base Attack/Grapple: +3/+6 Attack: Bite +6 melee (1d8+4) Full Attack: Bite +6 melee (1d8+4) Space/Reach: 5 ft./5 ft. Special Attacks: Bay, trip Special Qualities: Damage reduction 10/silver, darkvision 60 ft., flight, scent Saves: Fort +5, Ref +5, Will +5 Abilities: Str 17, Dex 15, Con 15, Int 6, Wis 14, Cha 10 Skills: Listen +11, Spot +11, Search +7, Survival +11 (+13 following tracks)* Feats: Improved Initiative, Track Environment: An evil-aligned plane Organization: Solitary, pair, or pack (6–11) Challenge Rating: 3 Treasure: None Alignment: Always neutral evil Advancement: 4–6 HD (Medium); 7–9 HD (Large) Level Adjustment: +3 (cohort)
 
     This creature looks something like an oversized greyhound with dull black fur. Its eyes glow cherry red.
 
@@ -1253,7 +1253,7 @@ Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 
 Saves:	Fort +0, Ref +0, Will +3	Fort +0, Ref –1, Will +3	Fort +1, Ref –1, Will +4
 Abilities:	Str 8, Dex 11, Con —, Int —, Wis 10, Cha 1	Str 12, Dex 8, Con —, Int —, Wis 10, Cha 1	Str 12, Dex 7, Con —, Int —, Wis 10, Cha 1
 Skills:	—	—	—
-Feats:	Toughness	Toughness	Toughness
+Feats:	Toughness B	Toughness B	Toughness B
 Environment:	Temperate forests	Any	Underground
 Organization:	Any	Any	Any
 Challenge Rating:	1/2	1/2	1
@@ -1278,7 +1278,7 @@ Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 
 Saves:	Fort +2, Ref +2, Will +5	Fort +2, Ref +0, Will +6	Fort +4, Ref +3, Will +8
 Abilities:	Str 17, Dex 10, Con —, Int —, Wis 10, Cha 1	Str 23, Dex 6, Con —, Int —, Wis 10, Cha 1	Str 21, Dex 8, Con —, Int —, Wis 10, Cha 1
 Skills:	—	—	—
-Feats:	Toughness	Toughness	Toughness
+Feats:	Toughness B	Toughness B	Toughness B
 Environment:	Temperate mountains	Temperate hills	Underground
 Organization:	Any	Any	Any
 Challenge Rating:	2	3	4
@@ -1303,7 +1303,7 @@ Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 
 Saves:	Fort +4, Ref +4, Will +9	Fort +6, Ref +5, Will +12
 Abilities:	Str 21, Dex 10, Con —, Int —, Wis 10, Cha 1	Str 25, Dex 8, Con —, Int —, Wis 10, Cha 1
 Skills:	—	—
-Feats:	Toughness	Toughness
+Feats:	Toughness B	Toughness B
 Environment:	Warm hills	Temperate marshes
 Organization:	Any	Any
 Challenge Rating:	4	6

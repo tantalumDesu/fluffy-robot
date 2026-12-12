@@ -413,10 +413,10 @@ class MonsterManualCDTest(unittest.TestCase):
         self.assertEqual([(entry['name'], entry['count']) for entry in sla['perDay']],
                          [('fire storm', 1), ('implosion', 1)])
         # The fiend trait families record with their bullet lists verbatim.
-        self.assertIn('Tanar’ri Traits:', self.families['demon']['descriptionText'])
+        self.assertIn('Demon Traits:', self.families['demon']['descriptionText'])
         self.assertIn('Immunity to electricity and poison.',
                       self.families['demon']['descriptionText'])
-        self.assertIn('See in Darkness (Su): All baatezu can see',
+        self.assertIn('See in Darkness (Su): All devils can see',
                       self.families['devil']['descriptionText'])
 
     def test_the_round_by_round_tactics_sections_ride_the_records(self):
@@ -442,9 +442,9 @@ class MonsterManualCDTest(unittest.TestCase):
         babau = self.monsters['babau']
         self.assertIn('before going into action—always making sure',
                       babau['descriptionText'])
-        self.assertIn('Summon Tanar’ri (Sp): Once per day', babau['combatText'])
+        self.assertIn('Summon Demon (Sp): Once per day', babau['combatText'])
         self.assertIn('stronger than even', self.monsters['dretch']['combatText'])
-        self.assertIn('Most baatezu possess the following traits',
+        self.assertIn('Most devils possess the following traits',
                       self.families['devil']['descriptionText'])
         self.assertIn('The save DC is Charisma-based.\n\nA slain creature',
                       self.monsters['devourer']['combatText'])
@@ -477,7 +477,7 @@ class MonsterManualCDTest(unittest.TestCase):
             self.assertIsNone(self.monsters[monster_id]['levelAdjustment'])
         self.assertEqual(self.monsters['hezrou']['levelAdjustment'], 9)
         self.assertEqual(sorted(self.monsters['succubus']['subtypes']),
-                         ['chaotic', 'evil', 'extraplanar', 'tanar\'ri'])
+                         ['chaotic', 'demon', 'evil', 'extraplanar'])
 
     def test_the_semicolonless_at_will_list_types_fully(self):
         horned = self.monsters['horned-devil-cornugon']
@@ -1703,7 +1703,7 @@ class MonsterManualTUVWXYZTest(unittest.TestCase):
             self.assertEqual((record['typeId'], record['templateFamilyId'], record['skills'],
                               record['feats'], record['damageReduction']),
                              ('undead', 'creating-a-zombie', [],
-                              [dict(name='Toughness', bonusFeat=False)],
+                              [dict(name='Toughness', bonusFeat=True)],
                               dict(amount=5, damageType='slashing')))
         template = self.families['creating-a-zombie']['descriptionText']
         self.assertTrue(template.startswith('“Zombie” is an acquired template'))
@@ -2106,7 +2106,7 @@ class BestiaryAuditTest(unittest.TestCase):
         links = [(monster_id, link['registry'], link['recordId'])
                  for monster_id, record in self.monsters.items()
                  for link in record.get('crossReferences', ())]
-        self.assertEqual(len(links), 125)
+        self.assertEqual(len(links), 131)
         self.assertIn(('quasit', 'improvedFamiliarOptionsById', 'quasit'), links)
         self.assertIn(('quasit', 'outsidersById', 'quasit'), links)
         self.assertEqual(self.companions['outsidersById']['hellcat']['monsterId'],

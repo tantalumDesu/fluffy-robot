@@ -81,7 +81,7 @@ Saves:	Fort +9, Ref +4, Will +3	Fort +18, Ref +12, Will +8
 Abilities:	Str 15, Dex 8, Con 15, Int 2, Wis 12, Cha 11	Str 24, Dex 8, Con 21, Int 3, Wis 10, Cha 15
 Skills:	Hide +0*, Listen +7, Spot +7	Hide +0*, Listen +10, Spot +10
 Feats:	Alertness, Blind-Fight, Great Fortitude	Alertness, Blind-Fight, Great Fortitude, Iron Will, Improved Natural Attack (bite), Lightning Reflexes, Weapon Focus (bite)
-Environment:	Warm deserts	Infinite Layers of the Abyss
+Environment:	Warm deserts	A chaotic evil-aligned plane
 Organization:	Solitary or colony (3–6)	Solitary or colony (3–6)
 Challenge Rating:	5	12
 Treasure:	None	Standard
@@ -262,7 +262,7 @@ Blink (Su): A blink dog can use blink as the spell (caster level 8th), and can e
 Dimension Door (Su): A blink dog can teleport, as dimension door (caster level 8th), once per round as a free action. The ability affects only the blink dog, which never appears within a solid object and can act immediately after teleporting.
 
 BODAK
-Medium Undead (Extraplanar) Hit Dice: 9d12 (58 hp) Initiative: +6 Speed: 20 ft. (4 squares) Armor Class: 20 (+2 Dex, +8 natural), touch 12, flat-footed 18 Base Attack/Grapple: +4/+5 Attack: Slam +6 melee (1d8+1) Full Attack: Slam +6 melee (1d8+1) Space/Reach: 5 ft./5 ft. Special Attacks: Death gaze Special Qualities: Damage reduction 10/cold iron, darkvision 60 ft., immunity to electricity, resistance to acid 10 and fire 10, undead traits, vulnerability to sunlight Saves: Fort +3, Ref +5, Will +7 Abilities: Str 13, Dex 15, Con —, Int 6, Wis 12, Cha 12 Skills: Listen +11, Move Silently +10, Spot +11 Feats: Alertness, Dodge, Improved Initiative, Weapon Focus (slam) Environment: Infinite Layers of the Abyss Organization: Solitary or gang (2–4) Challenge Rating: 8 Treasure: None Alignment: Always chaotic evil Advancement: 10–13 HD (Medium); 14–27 HD (Large) Level Adjustment: —
+Medium Undead (Extraplanar) Hit Dice: 9d12 (58 hp) Initiative: +6 Speed: 20 ft. (4 squares) Armor Class: 20 (+2 Dex, +8 natural), touch 12, flat-footed 18 Base Attack/Grapple: +4/+5 Attack: Slam +6 melee (1d8+1) Full Attack: Slam +6 melee (1d8+1) Space/Reach: 5 ft./5 ft. Special Attacks: Death gaze Special Qualities: Damage reduction 10/cold iron, darkvision 60 ft., immunity to electricity, resistance to acid 10 and fire 10, undead traits, vulnerability to sunlight Saves: Fort +3, Ref +5, Will +7 Abilities: Str 13, Dex 15, Con —, Int 6, Wis 12, Cha 12 Skills: Listen +11, Move Silently +10, Spot +11 Feats: Alertness, Dodge, Improved Initiative, Weapon Focus (slam) Environment: A chaotic evil-aligned plane Organization: Solitary or gang (2–4) Challenge Rating: 8 Treasure: None Alignment: Always chaotic evil Advancement: 10–13 HD (Medium); 14–27 HD (Large) Level Adjustment: —
 
     This creature is a gray-fleshed, hairless humanoid with an elongated skull-like head, noseless face, and white, empty eyes.
 

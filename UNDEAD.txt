@@ -92,7 +92,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +0, Ref +1, Will +2
 Abilities:	Str 13, Dex 13, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Improved Initiative
+Feats:	Improved Initiative B
 Environment:	Temperate plains
 Organization:	Any
 Challenge Rating:	1/3
@@ -121,7 +121,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +0, Ref +3, Will +3
 Abilities:	Str 13, Dex 17, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Improved Initiative
+Feats:	Improved Initiative B
 Environment:	Temperate forests
 Organization:	Any
 Challenge Rating:	1
@@ -150,7 +150,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +1, Ref +3, Will +4
 Abilities:	Str 21, Dex 14, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Improved Initiative
+Feats:	Improved Initiative B
 Environment:	Temperate forests
 Organization:	Any
 Challenge Rating:	2
@@ -179,7 +179,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +2, Ref +5, Will +5
 Abilities:	Str 23, Dex 16, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Improved Initiative
+Feats:	Improved Initiative B
 Environment:	Cold mountains
 Organization:	Any
 Challenge Rating:	3
@@ -208,7 +208,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +3, Ref +5, Will +6
 Abilities:	Str 19, Dex 15, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Improved Initiative
+Feats:	Improved Initiative B
 Environment:	Temperate hills
 Organization:	Any
 Challenge Rating:	4
@@ -237,7 +237,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., darkvision
 Saves:	Fort +3, Ref +3, Will +7
 Abilities:	Str 23, Dex 10, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Improved Initiative
+Feats:	Improved Initiative B
 Environment:	Cold hills
 Organization:	Any
 Challenge Rating:	5
@@ -266,7 +266,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +4, Ref +7, Will +8
 Abilities:	Str 21, Dex 17, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Improved Initiative
+Feats:	Improved Initiative B
 Environment:	Warm forests
 Organization:	Any
 Challenge Rating:	6
@@ -295,7 +295,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +5, Ref +7, Will +10
 Abilities:	Str 35, Dex 15, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Improved Initiative
+Feats:	Improved Initiative B
 Environment:	Temperate mountains
 Organization:	Any
 Challenge Rating:	7
@@ -324,7 +324,7 @@ Special Qualities:	Damage reduction 5/bludgeoning, darkvision 60 ft., immunity t
 Saves:	Fort +6, Ref +7, Will +8
 Abilities:	Str 31, Dex 12, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Improved Initiative
+Feats:	Improved Initiative B
 Environment:	Warm mountains
 Organization:	Any
 Challenge Rating:	8
@@ -432,7 +432,7 @@ Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 
 Saves:	Fort +0, Ref +0, Will +3
 Abilities:	Str 8, Dex 11, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Toughness
+Feats:	Toughness B
 Environment:	Temperate forests
 Organization:	Any
 Challenge Rating:	1/2
@@ -461,7 +461,7 @@ Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 
 Saves:	Fort +0, Ref –1, Will +3
 Abilities:	Str 12, Dex 8, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Toughness
+Feats:	Toughness B
 Environment:	Any
 Organization:	Any
 Challenge Rating:	1/2
@@ -482,15 +482,15 @@ Initiative:	–2
 Speed:	30 ft. (6 squares; can’t run)
 Armor Class:	16 (–2 Dex, +8 natural),, touch 8, flat-footed 16
 Base Attack/Grapple:	+2/+3
-Attack:	greatclub +3 melee (1d10+1) or bite +3 melee (1d4+1) or slam +3 melee (1d6+1) or javelin +0 ranged (1d6+1)
-Full Attack:	greatclub +3 melee (1d10+1) or bite +3 melee (1d4+1) or slam +3 melee (1d6+1) or javelin +0 ranged (1d6+1)
+Attack:	Greatclub +3 melee (1d10+1) or bite +3 melee (1d4+1) or slam +3 melee (1d6+1) or javelin +0 ranged (1d6+1)
+Full Attack:	Greatclub +3 melee (1d10+1) or bite +3 melee (1d4+1) or slam +3 melee (1d6+1) or javelin +0 ranged (1d6+1)
 Space/Reach:	5 ft./5 ft
 Special Attacks:	—
 Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 60 ft., undead traits
 Saves:	Fort +1, Ref –1, Will +4
 Abilities:	Str 12, Dex 7, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Toughness
+Feats:	Toughness B
 Environment:	Underground
 Organization:	Any
 Challenge Rating:	1
@@ -519,7 +519,7 @@ Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 
 Saves:	Fort +2, Ref +2, Will +5
 Abilities:	Str 17, Dex 10, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Toughness
+Feats:	Toughness B
 Environment:	Temperate mountains
 Organization:	Any
 Challenge Rating:	2
@@ -540,15 +540,15 @@ Initiative:	–2
 Speed:	40 ft. (8 squares; can’t run)
 Armor Class:	15 (–1 size, –2 Dex, +8 natural), touch 7, flat-footed 15
 Base Attack/Grapple:	+4/+14
-Attack:	greatclub +9 melee (2d8+9) or slam +9 melee (1d8+9) or javelin +1 ranged (1d8+6)
-Full Attack:	greatclub +9 melee (2d8+9) or slam +9 melee (1d8+9) or javelin +1 ranged (1d8+6)
+Attack:	Greatclub +9 melee (2d8+9) or slam +9 melee (1d8+9) or javelin +1 ranged (1d8+6)
+Full Attack:	Greatclub +9 melee (2d8+9) or slam +9 melee (1d8+9) or javelin +1 ranged (1d8+6)
 Space/Reach:	10 ft./10 ft.
 Special Attacks:	—
 Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 60 ft., undead traits
 Saves:	Fort +2, Ref +0, Will +6
 Abilities:	Str 23, Dex 6, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Toughness
+Feats:	Toughness B
 Environment:	Temperate hills
 Organization:	Any
 Challenge Rating:	3
@@ -577,7 +577,7 @@ Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 
 Saves:	Fort +4, Ref +3, Will +8
 Abilities:	Str 21, Dex 8, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Toughness
+Feats:	Toughness B
 Environment:	Underground
 Organization:	Any
 Challenge Rating:	4
@@ -606,7 +606,7 @@ Special Qualities:	Single actions only, damage reduction 5/slashing, darkvision 
 Saves:	Fort +4, Ref +4, Will +9
 Abilities:	Str 21, Dex 10, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	Toughness
+Feats:	Toughness B
 Environment:	Warm hills
 Organization:	Any
 Challenge Rating:	4
@@ -635,7 +635,7 @@ Special Qualities:	Damage reduction 5/slashing, darkvision 60 ft., standard acti
 Saves:	Fort +6, Ref +5, Will +12
 Abilities:	Str 25, Dex 8, Con —, Int —, Wis 10, Cha 1
 Skills:	—
-Feats:	ToughnessB
+Feats:	Toughness B
 Environment:	Any land and underground
 Organization:	Any
 Challenge Rating:	6
