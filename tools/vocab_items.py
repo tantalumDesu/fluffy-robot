@@ -130,7 +130,7 @@ def link_vocab_items(items, lines, source):
         capacityLevels=3, placedBySpellcaster=True, usedByAnyone=True,
         asItem='ring of spell storing (minor capacity)',
         casterLevel='the minimum level needed to cast that spell',
-        activation='the stored spell’s casting time, with a minimum of 1 standard action',
+        activation='the stored spell\'s casting time, with a minimum of 1 standard action',
         componentless=True, noXpCost=True, noArcaneSpellFailure=True,
         storingRule='a spellcaster casts the spell into the stone — total stored levels '
                     '<= capacity; a scroll works too (as the minor ring)',
@@ -272,7 +272,7 @@ def link_vocab_items(items, lines, source):
     manual_intro = next(i for i, row in enumerate(text, 1)
                         if row.startswith('Golem Manual:'))
     window = _window(text, manual_intro)
-    for phrase in ('grant a +5 competence bonus on skill checks made to craft the golem’s body',
+    for phrase in ('grant a +5 competence bonus on skill checks made to craft the golem\'s body',
                    'effectively grants the builder use of the Craft Construct feat during the '
                    'construction of the golem',
                    'grants the character an increase to her caster level for the purpose of '
@@ -281,7 +281,7 @@ def link_vocab_items(items, lines, source):
                    'require a spell trigger activation and can be activated only to assist in '
                    'the construction of a golem',
                    'the writing in the manual fades and the book is consumed in flames',
-                   'When the book’s ashes are sprinkled upon the golem, it becomes fully '
+                   'When the book\'s ashes are sprinkled upon the golem, it becomes fully '
                    'animated'):
         if phrase not in window:
             raise ValueError(f'Golem Manual source changed: missing {phrase!r}')
@@ -291,7 +291,7 @@ def link_vocab_items(items, lines, source):
             casterLevelBonus=2, suppliesXp=1540, priceText='12,000 gp', costGp=2150,
             costXp=1712, creatorCasterLevel=11),
         'magic:wondrous:golem-manual-flesh': dict(
-            golem='flesh', spells=['animate dead', 'bull’s strength', 'geas/quest',
+            golem='flesh', spells=['animate dead', 'bull\'s strength', 'geas/quest',
                                    'limited wish'],
             casterLevelBonus=1, suppliesXp=780, priceText='8,000 gp', costGp=2050,
             costXp=944, creatorCasterLevel=8),
@@ -323,21 +323,21 @@ def link_vocab_items(items, lines, source):
         item['craftingContext'] = dict(
             golem=facts['golem'],
             craftCheckBonus=dict(amount=5, bonusType='competence',
-                                 appliesTo='skill checks made to craft the golem’s body'),
+                                 appliesTo='skill checks made to craft the golem\'s body'),
             grantsPrerequisiteSpells=True,
             grantsCraftConstructFeat='effectively — during the construction of the golem',
             casterLevelBonus=dict(amount=facts['casterLevelBonus'],
                                   appliesTo='for the purpose of crafting a '
                                             f'{facts["golem"]} golem'),
             suppliesXp=dict(amount=facts['suppliesXp'],
-                            note='the requisite XP are “contained” in the book and '
-                                 '“expended” by the book during the creation process'),
+                            note='the requisite XP are "contained" in the book and '
+                                 '"expended" by the book during the creation process'),
             costGp=facts['costGp'], costXp=facts['costXp'], priceText=facts['priceText'],
             creatorCasterLevel=facts['creatorCasterLevel'],
             spellTriggerOnly='the contained spells require a spell trigger activation and '
                              'can be activated only to assist in the construction of a golem',
             completion=dict(consumed=True,
-                            ashes='when the book’s ashes are sprinkled upon the golem, it '
+                            ashes='when the book\'s ashes are sprinkled upon the golem, it '
                                   'becomes fully animated'),
             workDays='not stated in the manual prose — the caller confirms the construction '
                      'schedule')

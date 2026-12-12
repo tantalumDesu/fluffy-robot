@@ -139,7 +139,7 @@ def use_trigger(core, inventory, encounter, actor_id, instance_id, *, attempt_id
     if attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('Item use already resolved')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     now = encounter_clock(encounter)
     plan = preview_trigger(core, inventory, actor_id, instance_id, spell_list_ids=spell_list_ids,
                            game_seconds=now['gameSeconds'], target_confirmed=target_confirmed, power_id=power_id,
@@ -291,7 +291,7 @@ def use_single(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     plan = single_use_plan(core, inventory, actor_id, instance_id, target_id=target_id,
                            encounter=encounter, **facts)
     if plan['blockerIds']:
@@ -366,7 +366,7 @@ def use_wondrous_dose(core, inventory, encounter, actor_id, instance_id, *, atte
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     dose = definition.get('timedDose')
@@ -409,7 +409,7 @@ def use_salve(core, inventory, encounter, actor_id, instance_id, *, attempt_id, 
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the applying actor’s turn')
+        raise ValueError('Not the applying actor\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = definition.get('salveProfile')
@@ -453,7 +453,7 @@ def hurl_bead(core, inventory, encounter, actor_id, instance_id, *, attempt_id, 
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the wearer’s turn')
+        raise ValueError('Not the wearer\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = definition.get('beadProfile')
@@ -490,7 +490,7 @@ def detonate_remaining_beads(core, inventory, encounter, actor_id, instance_id, 
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the wearer’s turn')
+        raise ValueError('Not the wearer\'s turn')
     if not chain_save_failed:
         raise ValueError('Confirm the necklace failed its own saving throw')
     item = inventory['itemsByInstanceId'][instance_id]
@@ -527,7 +527,7 @@ def strike_chime(core, inventory, encounter, actor_id, instance_id, *, attempt_i
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the striking actor’s turn')
+        raise ValueError('Not the striking actor\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = definition.get('chimeProfile')
@@ -563,7 +563,7 @@ def detach_patch(core, inventory, encounter, actor_id, instance_id, *, attempt_i
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the wearer’s turn')
+        raise ValueError('Not the wearer\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = definition.get('patchProfile')
@@ -611,7 +611,7 @@ def recall_with_pearl(core, inventory, encounter, actor_id, instance_id, *, atte
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the possessor’s turn')
+        raise ValueError('Not the possessor\'s turn')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = definition.get('pearlProfile')
@@ -695,11 +695,11 @@ def use_wondrous_timed_power(core, inventory, encounter, actor_id, instance_id, 
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the wearer’s turn')
+        raise ValueError('Not the wearer\'s turn')
     if type(day_id) is not int or day_id < 0:
         raise ValueError('Use an explicit campaign day number')
     if type(duration) is not int or duration < 1:
-        raise ValueError('Confirm a positive activation duration in the item’s own unit')
+        raise ValueError('Confirm a positive activation duration in the item\'s own unit')
     item = inventory['itemsByInstanceId'][instance_id]
     definition = core['inventory']['itemsById'][item['itemId']]
     profile = definition.get('timedPower')
@@ -846,7 +846,7 @@ def use_consumable(core, inventory, encounter, actor_id, instance_id, *, attempt
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     item, definition, profile = _consumable_profile(core, inventory, instance_id)
     if not profile or item['state'].get('consumed'):
         raise ValueError('A supported, unconsumed one-use item is required')
@@ -858,7 +858,7 @@ def use_consumable(core, inventory, encounter, actor_id, instance_id, *, attempt
         attunements = {a['attunementId']: a for a in profile['attunements']}
         attunement = attunements.get(attunement_id)
         if not attunement:
-            raise ValueError('Confirm the gem’s attunement from its coloration')
+            raise ValueError('Confirm the gem\'s attunement from its coloration')
         spent = spend_action(encounter, 'standard')
         payload = dict(deepcopy(profile['payload']), attunement=deepcopy(attunement))
     elif kind == 'token':
@@ -910,9 +910,9 @@ def light_candle(core, inventory, now_seconds, actor_id, instance_id, *, attempt
     alignment = state.get('alignmentId')
     if 'alignmentAura' in profile:
         if alignment_id is None and not alignment:
-            raise ValueError('Confirm the candle’s dedicated alignment')
+            raise ValueError('Confirm the candle\'s dedicated alignment')
         if alignment_id and alignment and alignment_id != alignment:
-            raise ValueError('The candle’s alignment does not change')
+            raise ValueError('The candle\'s alignment does not change')
         alignment = alignment or alignment_id
     updated = deepcopy(inventory)
     state = updated['itemsByInstanceId'][instance_id].setdefault('state', {})
@@ -979,7 +979,7 @@ def cast_gate_from_candle(core, inventory, encounter, actor_id, instance_id, *, 
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     item, definition, profile = _consumable_profile(core, inventory, instance_id)
     if not profile or profile.get('kind') != 'candle' or 'gate' not in profile:
         raise ValueError('This candle cannot open a gate')
@@ -1017,7 +1017,7 @@ def light_incense_of_meditation(core, inventory, now_seconds, actor_id, instance
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if not divine_spellcaster_confirmed:
-        raise ValueError('Only a divine spellcaster’s meditation lights the block’s power')
+        raise ValueError('Only a divine spellcaster\'s meditation lights the block\'s power')
     item, definition, profile = _consumable_profile(core, inventory, instance_id)
     if not profile or profile.get('kind') != 'incense' or item['state'].get('consumed'):
         raise ValueError('A supported, unburned incense block is required')
@@ -1080,14 +1080,14 @@ def pour_sovereign_glue(core, inventory, encounter, actor_id, instance_id, *, at
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the pouring actor’s turn')
+        raise ValueError('Not the pouring actor\'s turn')
     item, definition, profile = _consumable_profile(core, inventory, instance_id)
     if not profile or profile.get('kind') != 'glue' or item['state'].get('consumed'):
         raise ValueError('A supported flask of sovereign glue is required')
     _carried_by(item, actor_id)
     ounces = item['state'].get('ounces')
     if ounces is None:
-        raise ValueError('Record the flask’s rolled ounces (1d8–1, minimum 1) at the find')
+        raise ValueError('Record the flask\'s rolled ounces (1d8–1, minimum 1) at the find')
     if ounces < 1:
         raise ValueError('The flask holds no glue')
     if confirmed_action not in ('standard', 'move', 'full-round', 'free'):
@@ -1116,7 +1116,7 @@ def apply_silversheen(core, inventory, encounter, actor_id, instance_id, *, atte
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the applying actor’s turn')
+        raise ValueError('Not the applying actor\'s turn')
     item, definition, profile = _consumable_profile(core, inventory, instance_id)
     if not profile or profile.get('kind') != 'coating' or item['state'].get('consumed'):
         raise ValueError('A supported, unopened vial of silversheen is required')

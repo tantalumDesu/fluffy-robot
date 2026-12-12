@@ -53,7 +53,7 @@ class TooltipTest(unittest.TestCase):
                                       current_alignment=dict(alignmentId='NG', deityKnown=True))
         prompt = cleric_deity_prompt(self.core, cleric)
         result = tooltip(self.core, 'cleric-deity', prompt)
-        self.assertEqual(result['title'], 'Name this cleric’s deity (DM fiat)')
+        self.assertEqual(result['title'], 'Name this cleric\'s deity (DM fiat)')
         self.assertEqual([row['value'] for row in result['rows']],
                          [prompt['status'], prompt['clericAlignmentName'], prompt['domainNames'],
                           prompt['deity']['alignmentCandidates'], prompt['deity']['requiredDomainIds'],

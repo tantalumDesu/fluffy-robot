@@ -39,7 +39,7 @@ def _new_attempt(inventory, attempt_id):
 
 def _on_turn(encounter, actor_id):
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the actor’s turn')
+        raise ValueError('Not the actor\'s turn')
 
 
 def don_cursed_item(core, inventory, encounter, actor_id, instance_id, *, attempt_id,
@@ -190,7 +190,7 @@ def read_vacuous_grimoire(core, inventory, encounter, actor_id, instance_id, *,
     for taken in (int_drain_taken, wis_drain_taken):
         if taken not in (0, 1, 2):
             raise ValueError('Confirm the drain taken: 0 on a successful save, or '
-                             'the failed save’s amount (1 Int / 2 Wis)')
+                             'the failed save\'s amount (1 Int / 2 Wis)')
     spent = spend_action(encounter, confirmed_action)
     receipt = dict(attemptId=attempt_id, actorId=actor_id, itemInstanceId=instance_id,
                    intelligenceDrainTaken=int_drain_taken,

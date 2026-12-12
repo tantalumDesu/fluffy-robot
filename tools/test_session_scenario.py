@@ -747,7 +747,7 @@ class SessionCastingClusterTest(unittest.TestCase):
         ledger['inventory'], stored = store_spell(
             CORE, ledger['inventory'], 'hero', normal, attempt_id='store-normal-1',
             spell_id='bulls-strength', storing_cast_confirmed=True)
-        self.assertEqual(stored['storedSpellNames'], ['Bull’s Strength'])
+        self.assertEqual(stored['storedSpellNames'], ['Bull\'s Strength'])
         encounter = open_turn('hero')
         with self.assertRaisesRegex(ValueError, 'The wearer casts the stored spells'):
             cast_stored_spell(CORE, ledger['inventory'], encounter, 'hero', normal,

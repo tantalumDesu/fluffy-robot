@@ -102,7 +102,7 @@ Wild Empathy (Ex): A druid can improve the attitude of an animal. This ability f
 
 To use wild empathy, the druid and the animal must be able to study each other, which means that they must be within 30 feet of one another under normal conditions. Generally, influencing an animal in this way takes 1 minute but, as with influencing people, it might take more or less time.
 
-A druid can also use this ability to influence a magical beast with an Intelligence score of 1 or 2, but she takes a -4 penalty on the check.
+A druid can also use this ability to influence a magical beast with an Intelligence score of 1 or 2, but she takes a –4 penalty on the check.
 
 Woodland Stride (Ex): Starting at 2nd level, a druid may move through any sort of undergrowth (such as natural thorns, briars, overgrown areas, and similar terrain) at her normal speed and without taking damage or suffering any other impairment. However, thorns, briars, and overgrown areas that have been magically manipulated to impede motion still affect her.
 
@@ -172,17 +172,17 @@ Evasion (Ex): If an animal companion is subjected to an attack that normally all
 
 Devotion (Ex): An animal companion gains a +4 morale bonus on Will saves against enchantment spells and effects.
 
-Multiattack: An animal companion gains Multiattack as a bonus feat if it has three or more natural attacks and does not already have that feat. If it does not have the requisite three or more natural attacks, the animal companion instead gains a second attack with its primary natural weapon, albeit at a -5 penalty.
+Multiattack: An animal companion gains Multiattack as a bonus feat if it has three or more natural attacks and does not already have that feat. If it does not have the requisite three or more natural attacks, the animal companion instead gains a second attack with its primary natural weapon, albeit at a –5 penalty.
 
 Improved Evasion (Ex): When subjected to an attack that normally allows a Reflex saving throw for half damage, an animal companion takes no damage if it makes a successful saving throw and only half damage if the saving throw fails.
 
 ALTERNATIVE ANIMAL COMPANIONS
 
 A druid of sufficiently high level can select her animal companion from one of the following lists, applying the indicated adjustment to the druid's level (in parentheses) for purposes of determining the companion's characteristics and special abilities.
-4th Level or Higher (Level -3): Ape (animal); Dire weasel; Bear, black (animal); Leopard (animal); Bison (animal); Lizard, monitor (animal); Boar (animal); Shark, Large (animal); Cheetah (animal); Snake, constrictor (animal); Crocodile (animal); Snake, Large viper (animal); Dire badger; Wolverine (animal); Dire bat.	
-7th Level or Higher (Level -6): Bear, brown (animal); Dire wolf; Dire wolverine; Elasmosaurus (dinosaur); Crocodile, giant (animal); Lion (animal); Deinonychus (dinosaur); Rhinoceros (animal); Dire ape; Snake, Huge viper (animal); Dire boar; Tiger (animal).
-10th Level or Higher (Level -9): Bear, polar (animal); Shark, Huge (animal); Dire lion; Snake, giant constrictor (animal); Megaraptor (dinosaur); Whale, orca (animal).
-13th Level or Higher (Level -12): Dire bear; Octopus, giant (animal); Elephant (animal).
-16th Level or Higher (Level -15): Dire shark; Triceratops (dinosaur); Dire tiger; Tyrannosaurus (dinosaur); Squid, giant (animal).
+4th Level or Higher (Level –3): Ape (animal); Dire weasel; Bear, black (animal); Leopard (animal); Bison (animal); Lizard, monitor (animal); Boar (animal); Shark, Large (animal); Cheetah (animal); Snake, constrictor (animal); Crocodile (animal); Snake, Large viper (animal); Dire badger; Wolverine (animal); Dire bat.	
+7th Level or Higher (Level –6): Bear, brown (animal); Dire wolf; Dire wolverine; Elasmosaurus (dinosaur); Crocodile, giant (animal); Lion (animal); Deinonychus (dinosaur); Rhinoceros (animal); Dire ape; Snake, Huge viper (animal); Dire boar; Tiger (animal).
+10th Level or Higher (Level –9): Bear, polar (animal); Shark, Huge (animal); Dire lion; Snake, giant constrictor (animal); Megaraptor (dinosaur); Whale, orca (animal).
+13th Level or Higher (Level –12): Dire bear; Octopus, giant (animal); Elephant (animal).
+16th Level or Higher (Level –15): Dire shark; Triceratops (dinosaur); Dire tiger; Tyrannosaurus (dinosaur); Squid, giant (animal).
 
-Starting Wealth: 2d4×10 gp (average 50 gp). First character level only.
+Starting Wealth: 2d4x10 gp (average 50 gp). First character level only.

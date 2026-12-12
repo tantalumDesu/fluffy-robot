@@ -38,7 +38,7 @@ class BigbyHandTest(unittest.TestCase):
             row = EFFECTS[sid][0]
             self.assertEqual(row['operation'], 'bigby-hand', sid)
             self.assertEqual(row['armorClass'], 20, sid)
-            self.assertEqual(row['armorClassComponents'], '-1 size, +11 natural')
+            self.assertEqual(row['armorClassComponents'], '–1 size, +11 natural')
             self.assertIn('your undamaged hit points', row['hitPointsEqual'])
             self.assertTrue(row['neverProvokesAttacksOfOpportunity'])
             self.assertTrue(row['cannotPushThroughAWallOfForceOrEnterAnAntimagicField'])
@@ -68,7 +68,7 @@ class BigbyHandTest(unittest.TestCase):
     def test_grasping(self):
         grapple = EFFECTS['bigbys-grasping-hand'][0]['grapplesOneOpponent']
         self.assertIn('+10 (Strength 31)', grapple['attackBonusToMakeContact'])
-        self.assertIn('+4 for Large instead of -1', grapple['grappleBonus'])
+        self.assertIn('+4 for Large instead of –1', grapple['grappleBonus'])
         self.assertTrue(grapple['holdsButDoesNotHarm'])
         bull = EFFECTS['bigbys-grasping-hand'][0]['canAlsoBullRush']
         self.assertEqual(bull['strengthCheckBonus'], 16)

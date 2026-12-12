@@ -7,12 +7,17 @@ ARMOR_HEADING = 'ARMOR FOR UNUSUAL CREATURES'
 DAMAGE_HEADING = 'Table: Tiny and Large Weapon Damage'
 
 
+def _int(text):
+    """A signed table cell; the canon's minus sign is the en dash."""
+    return int(text.replace('\u2013', '-'))
+
+
 def catalogs(lines, table):
     sizes = {}
     for order, (line, (name, combat, grapple, hide, space, reach, biped, quadruped)) in enumerate(table('RULES.txt', SIZE_HEADING)):
-        sizes[name.lower()] = dict(order=order, acAndAttack=int(combat), grapple=int(grapple), hide=int(hide),
+        sizes[name.lower()] = dict(order=order, acAndAttack=_int(combat), grapple=_int(grapple), hide=_int(hide),
                                   spaceFt=float(space.removesuffix(' ft.')), reachFt=float(reach.removesuffix(' ft.')),
-                                  carryMultipliers={'biped': biped.removeprefix('×'), 'quadruped': quadruped.removeprefix('×')},
+                                  carryMultipliers={'biped': biped.removeprefix('x'), 'quadruped': quadruped.removeprefix('x')},
                                   source={'file': 'RULES.txt', 'line': line})
     armor_text = lines('ARMOR.txt')
     start = next(i for i, line in enumerate(armor_text) if [cell.strip() for cell in line.split('\t')[:2]] == ['Size', 'Cost']) + 1

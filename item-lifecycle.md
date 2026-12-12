@@ -8,7 +8,7 @@ D&D 3.5 RAW. There is no automatic deletion.
   prefix on the instance ID when the first owner is known at creation; keep original ownership
   separately and never rename an existing instance to update ownership.
 - **Transfer:** A permanent transfer sets `currentOwnerId` to the new owner and clears the former
-  holder’s equipment assignment. It preserves `instanceId`, original ownership, and item state.
+  holder's equipment assignment. It preserves `instanceId`, original ownership, and item state.
   Dropping changes location, not ownership; lending changes custody, not ownership.
 - **Concealed loot:** An apparent name and reveal state travel with the item instance. Reveals are
   tracked per observer — a reveal can name the observers who know (cumulative) or be public — and

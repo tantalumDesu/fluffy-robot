@@ -182,7 +182,7 @@ class StackingBonusTest(unittest.TestCase):
 
 
 class BardicAndWildShapeTest(unittest.TestCase):
-    """Lasting Inspiration's ×10 and Natural Spell's wild-shape casting."""
+    """Lasting Inspiration's x10 and Natural Spell's wild-shape casting."""
 
     def test_the_lasting_durations(self):
         result = lasting_inspiration_durations(CORE, ['lasting-inspiration'],

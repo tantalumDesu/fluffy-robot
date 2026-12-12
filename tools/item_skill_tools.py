@@ -18,8 +18,8 @@ def catalog(items, lines, source):
         ('gear:climber-s-kit', 'climb', 'kit gives you a +2 circumstance bonus on Climb'),
         ('gear:healer-s-kit', 'heal', 'kit gives you a +2 circumstance bonus on Heal'),
         ('gear:disguise-kit', 'disguise', 'use of a disguise kit provides'),
-        ('gear:artisan-s-tools-masterwork', 'craft', 'masterwork artisan’s tools provide'),
-        ('gear:alchemist-s-lab', 'craft', 'maintaining an alchemist’s lab grants'),
+        ('gear:artisan-s-tools-masterwork', 'craft', 'masterwork artisan\'s tools provide'),
+        ('gear:alchemist-s-lab', 'craft', 'maintaining an alchemist\'s lab grants'),
         ('gear:rope-silk-50-ft', 'use-rope', 'A silk rope gives you'),
     ):
         requirements = {'requiredSpecialtyId': 'alchemy'} if item_id == 'gear:alchemist-s-lab' else {}
@@ -28,12 +28,12 @@ def catalog(items, lines, source):
         add(item_id, skill_id, rule(fragment), **requirements)
     for item_id, fact, pattern in (
         ('gear:magnifying-glass', 'smallOrDetailedItem', r'magnifying glass gives you a \+(\d+)'),
-        ('gear:scale-merchant-s', 'valuedByWeight', r'merchant’s scale gives you a \+(\d+)'),
+        ('gear:scale-merchant-s', 'valuedByWeight', r"merchant's scale gives you a \+(\d+)"),
     ):
         add(item_id, 'appraise', rule('magnifying glass gives you', pattern),
             requiredFactId=fact, stackingGroup=item_id)
-    for skill, fragment in (('disable-device', 'The use of masterwork thieves’ tools enables'),
-                            ('open-lock', 'If you use masterwork thieves’ tools')):
+    for skill, fragment in (('disable-device', 'The use of masterwork thieves\' tools enables'),
+                            ('open-lock', 'If you use masterwork thieves\' tools')):
         add('gear:thieves-tools-masterwork', skill, rule(fragment))
     instruments = [key for key, item in items.items() if key.endswith('-masterwork') and
                    (item['category'] == 'Musical Instrument' or key == 'gear:musical-instrument-masterwork')]

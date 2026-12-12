@@ -31,7 +31,7 @@ Evasion (Ex): If an animal companion is subjected to an attack that normally all
 
 Devotion (Ex): An animal companion gains a +4 morale bonus on Will saves against enchantment spells and effects.
 
-Multiattack: An animal companion gains Multiattack as a bonus feat if it has three or more natural attacks and does not already have that feat. If it does not have the requisite three or more natural attacks, the animal companion instead gains a second attack with its primary natural weapon, albeit at a -5 penalty.
+Multiattack: An animal companion gains Multiattack as a bonus feat if it has three or more natural attacks and does not already have that feat. If it does not have the requisite three or more natural attacks, the animal companion instead gains a second attack with its primary natural weapon, albeit at a –5 penalty.
 
 Improved Evasion (Ex): When subjected to an attack that normally allows a Reflex saving throw for half damage, an animal companion takes no damage if it makes a successful saving throw and only half damage if the saving throw fails.
 
@@ -48,11 +48,11 @@ Speed
 Armor Class
     15, touch 14, flat-footed 12
 Base Attack / Grapple
-    +0/-5
+    +0/–5
 Attack
-    Claw +4 melee (1d2-1)
+    Claw +4 melee (1d2–1)
 Full Attack
-    2 claws +4 melee (1d2-1) and bite -1 melee (1d3-1)
+    2 claws +4 melee (1d2–1) and bite –1 melee (1d3–1)
 STR
     8
 DEX
@@ -97,7 +97,7 @@ Combat
 
 Badgers attack with their sharp claws and teeth.
 
-Rage (Ex): A badger that takes damage in combat flies into a berserk rage on its next turn, clawing and biting madly until either it or its opponent is dead. It gains +4 to Strength, +4 to Constitution, and −2 to Armor Class. The creature cannot end its rage voluntarily.
+Rage (Ex): A badger that takes damage in combat flies into a berserk rage on its next turn, clawing and biting madly until either it or its opponent is dead. It gains +4 to Strength, +4 to Constitution, and –2 to Armor Class. The creature cannot end its rage voluntarily.
 
 Skills: A badger has a +4 racial bonus on Escape Artist checks.
 
@@ -162,7 +162,7 @@ Carrying Capacity: A light load for a camel is up to 300 pounds; a medium load, 
 
 Combat
 
-A camel’s bite is treated as a secondary attack and adds only half the camel’s Strength bonus to the damage roll.
+A camel's bite is treated as a secondary attack and adds only half the camel's Strength bonus to the damage roll.
 
 Rat, Dire
 
@@ -177,7 +177,7 @@ Speed
 Armor Class
     15, touch 14, flat-footed 12
 Base Attack / Grapple
-    +0/-4
+    +0/–4
 Attack
     Bite +4 melee (1d4 plus disease)
 Full Attack
@@ -250,7 +250,7 @@ Speed
 Armor Class
     15, touch 14, flat-footed 12
 Base Attack / Grapple
-    +0/-3
+    +0/–3
 Attack
     Bite +2 melee (1d4+1)
 Full Attack
@@ -380,11 +380,11 @@ Speed
 Armor Class
     14, touch 13, flat-footed 12
 Base Attack / Grapple
-    +0/-4
+    +0/–4
 Attack
     Talons +3 melee (1d4)
 Full Attack
-    2 talons +3 melee (1d4) and bite -2 melee (1d4)
+    2 talons +3 melee (1d4) and bite –2 melee (1d4)
 STR
     10
 DEX
@@ -441,11 +441,11 @@ Speed
 Armor Class
     17, touch 15, flat-footed 14
 Base Attack / Grapple
-    +0/-10
+    +0/–10
 Attack
-    Talons +5 melee (1d4-2)
+    Talons +5 melee (1d4–2)
 Full Attack
-    Talons +5 melee (1d4-2)
+    Talons +5 melee (1d4–2)
 STR
     6
 DEX
@@ -504,9 +504,9 @@ Armor Class
 Base Attack / Grapple
     +2/+8
 Attack
-    Hoof -2 melee (1d4+1°)
+    Hoof –2 melee (1d4+1°)
 Full Attack
-    2 hooves -2 melee (1d4+1°)
+    2 hooves –2 melee (1d4+1°)
 STR
     14
 DEX
@@ -552,7 +552,7 @@ Carrying Capacity: A light load for a light horse is up to 150 pounds; a medium 
 
 Combat
 
-A horse not trained for war does not normally use its hooves to attack. Its hoof attack is treated as a secondary attack and adds only half the horse’s Strength bonus to damage. (These secondary attacks are noted with an asterisk in the Attack and Full Attack entries for the heavy horse and the light horse.)
+A horse not trained for war does not normally use its hooves to attack. Its hoof attack is treated as a secondary attack and adds only half the horse's Strength bonus to damage. (These secondary attacks are noted with an asterisk in the Attack and Full Attack entries for the heavy horse and the light horse.)
 
 Horse, Heavy
 
@@ -569,9 +569,9 @@ Armor Class
 Base Attack / Grapple
     +2/+9
 Attack
-    Hoof -1 melee (1d6+1°)
+    Hoof –1 melee (1d6+1°)
 Full Attack
-    2 hooves -1 melee (1d6+1°)
+    2 hooves –1 melee (1d6+1°)
 STR
     16
 DEX
@@ -617,7 +617,7 @@ Carrying Capacity: A light load for a heavy horse is up to 200 pounds; a medium 
 
 Combat
 
-A horse not trained for war does not normally use its hooves to attack. Its hoof attack is treated as a secondary attack and adds only half the horse’s Strength bonus to damage. (These secondary attacks are noted with an asterisk in the Attack and Full Attack entries for the heavy horse and the light horse.)
+A horse not trained for war does not normally use its hooves to attack. Its hoof attack is treated as a secondary attack and adds only half the horse's Strength bonus to damage. (These secondary attacks are noted with an asterisk in the Attack and Full Attack entries for the heavy horse and the light horse.)
 
 Owl
 
@@ -632,11 +632,11 @@ Speed
 Armor Class
     17, touch 15, flat-footed 14
 Base Attack / Grapple
-    +0/-11
+    +0/–11
 Attack
-    Talons +5 melee (1d4-3)
+    Talons +5 melee (1d4–3)
 Full Attack
-    Talons +5 melee (1d4-3)
+    Talons +5 melee (1d4–3)
 STR
     4
 DEX
@@ -695,9 +695,9 @@ Armor Class
 Base Attack / Grapple
     +1/+2
 Attack
-    Hoof -3 melee (1d3*)
+    Hoof –3 melee (1d3*)
 Full Attack
-    2 hooves -3 melee (1d3*)
+    2 hooves –3 melee (1d3*)
 STR
     13
 DEX
@@ -740,7 +740,7 @@ Carrying Capacity: A light load for a pony is up to 75 pounds; a medium load, 76
 
 Combat
 
-A pony not trained for war does not normally use its hooves to attack but rather to run. Its hoof attack is treated as a secondary attack and adds only half the pony’s Strength bonus to damage.
+A pony not trained for war does not normally use its hooves to attack but rather to run. Its hoof attack is treated as a secondary attack and adds only half the pony's Strength bonus to damage.
 
 Snake, Viper Small
 
@@ -755,11 +755,11 @@ Speed
 Armor Class
     17, touch 14, flat-footed 14
 Base Attack / Grapple
-    +0/-6
+    +0/–6
 Attack
-    Bite +4 melee (1d2-2 plus poison)
+    Bite +4 melee (1d2–2 plus poison)
 Full Attack
-    Bite +4 melee (1d2-2 plus poison)
+    Bite +4 melee (1d2–2 plus poison)
 STR
     6
 DEX
@@ -819,9 +819,9 @@ Armor Class
 Base Attack / Grapple
     +1/+0
 Attack
-    Bite +4 melee (1d4-1 plus poison)
+    Bite +4 melee (1d4–1 plus poison)
 Full Attack
-    Bite +4 melee (1d4-1 plus poison)
+    Bite +4 melee (1d4–1 plus poison)
 STR
     8
 DEX
@@ -905,7 +905,7 @@ Challenge Rating
 Alignment
     Always Neutral
 Organization
-    Solitary, pair, or pack (7−16)
+    Solitary, pair, or pack (7–16)
 Treasure
     None
 Environment
@@ -1061,9 +1061,9 @@ A typical porpoise is 4 to 6 feet long and weighs 110 to 160 pounds. The statist
 
 Combat
 
-Blindsight (Ex): Porpoises can “see” by emitting high-frequency sounds, inaudible to most other creatures, that allow them to locate objects and creatures within 120 feet. A silence spell negates this and forces the porpoise to rely on its vision, which is approximately as good as a human’s.
+Blindsight (Ex): Porpoises can "see" by emitting high-frequency sounds, inaudible to most other creatures, that allow them to locate objects and creatures within 120 feet. A silence spell negates this and forces the porpoise to rely on its vision, which is approximately as good as a human's.
 
-Hold Breath (Ex): A porpoise can hold its breath for a number of rounds equal to 6 × its Constitution score before it risks drowning.
+Hold Breath (Ex): A porpoise can hold its breath for a number of rounds equal to 6 x its Constitution score before it risks drowning.
 
 Skills: A porpoise has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line. *A porpoise has a +4 racial bonus on Spot and Listen checks. These bonuses are lost if its blindsight is negated.
 
@@ -1104,7 +1104,7 @@ Challenge Rating
 Alignment
     Always Neutral
 Organization
-    Solitary, school (2−5), or pack (6−11)
+    Solitary, school (2–5), or pack (6–11)
 Treasure
     None
 Environment
@@ -1150,7 +1150,7 @@ Base Attack / Grapple
 Attack
     Arms +4 melee (0)
 Full Attack
-    Arms +4 melee (0) and bite -1 melee (1d6+1)
+    Arms +4 melee (0) and bite –1 melee (1d6+1)
 STR
     14
 DEX
@@ -1170,7 +1170,7 @@ Challenge Rating
 Alignment
     Always Neutral
 Organization
-    Solitary or school (6−11)
+    Solitary or school (6–11)
 Treasure
     None
 Environment

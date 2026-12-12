@@ -216,7 +216,7 @@ def spend_action(encounter, action, *, movement_ft=None):
         state.setdefault('spentActions', []).append(['swift'])
     elif action == 'five-foot-step':
         # "You can move 5 feet in any round when you don't perform any other
-        # kind of movement… You can't take more than one 5-foot step in a
+        # kind of movement... You can't take more than one 5-foot step in a
         # round" (Take 5-Foot Step). It costs no action and is round-scoped,
         # so it lives on the round ledger, not the turn budget.
         entry = _round_entry(state, actor)
@@ -254,7 +254,7 @@ def use_immediate_action(encounter, actor_id, *, flat_footed):
     if actor_id == current and state['phase'] in ('start', 'acting'):
         return spend_action(state, 'swift')
     if state.get('pendingSwiftLossByActorId', {}).get(actor_id):
-        raise ValueError('No immediate or swift action until after the actor’s next turn')
+        raise ValueError('No immediate or swift action until after the actor\'s next turn')
     state.setdefault('pendingSwiftLossByActorId', {})[actor_id] = True
     return state
 
@@ -299,12 +299,12 @@ def record_opportunity_spend(encounter, actor_id, provoker_id, *, allowance, mov
     """
     _require_member(encounter, actor_id)
     if type(allowance) is not int or allowance < 0:
-        raise ValueError('The allowance is the actor’s computed per-round limit')
+        raise ValueError('The allowance is the actor\'s computed per-round limit')
     state = deepcopy(encounter)
     entry = _round_entry(state, actor_id)
     spends = entry.setdefault('opportunityAttacks', [])
     if flat_footed:
-        raise ValueError('A flat-footed character can’t make attacks of opportunity')
+        raise ValueError('A flat-footed character can\'t make attacks of opportunity')
     if movement and any(s['provokerId'] == provoker_id and s['movement'] for s in spends):
         raise ValueError('Moving out of more than one square threatened by the same opponent '
                          'counts as one opportunity for that opponent')
@@ -324,7 +324,7 @@ def opportunity_spends(encounter, actor_id):
 def schedule_cast(encounter, actor, plan):
     """Commit the action; delayed spells return only when their timing resolves."""
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor:
-        raise ValueError('Not the caster’s turn')
+        raise ValueError('Not the caster\'s turn')
     if plan.get('componentCheck', {}).get('status') == 'blocked':
         raise ValueError('Casting components unavailable: ' + ', '.join(plan['componentCheck']['blockedReasons']))
     if actor in encounter['pending']:

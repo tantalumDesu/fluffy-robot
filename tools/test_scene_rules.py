@@ -37,7 +37,7 @@ class AttitudeTest(unittest.TestCase):
         moved = improve_attitude(CORE, current='unfriendly', check_result=25)
         self.assertEqual((moved['toAttitude'], moved['dc'], moved['success']),
                          ('indifferent', 15, True))
-        self.assertEqual(moved['behavior']['means'], 'Doesn’t much care')
+        self.assertEqual(moved['behavior']['means'], 'Doesn\'t much care')
 
     def test_the_ladder_tops_out_and_unknown_attitudes_refuse(self):
         with self.assertRaises(ValueError):

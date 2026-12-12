@@ -83,7 +83,7 @@ Commits, oldest first: `77c0837`, `8efddc6`, `458a65c`, `9bff7a1`, `9849ba0`, `6
   the seven transcribed mishap outcomes (caller-confirmed, the delayed-effect entry taking rolled
   hours); failure consumption stays a confirmed ruling. Use Magic Device activation uses the
   SKILLS.txt numbers — list emulation DC 20 + scroll caster level, effective ability score = result
-  − 15 — and a natural 1 with failure locks that actor out of that item for 24 hours. Staffs work
+  – 15 — and a natural 1 with failure locks that actor out of that item for 24 hours. Staffs work
   without a confirmed casting track: the UMD path (DC 20) uses the staff's own caster level floor,
   welcomes the wielder's own CL as a fact, and records an uncomputed save DC rather than conjuring
   inputs; a claimed-but-invalid list still fails closed. Long-activation uses
@@ -425,7 +425,7 @@ verification of the present.
   no-expiry outcome durations. See the dated subsection in CANON-AUDIT.md.
 - Six context-gated feats typed (36 → 42): combat-casting, endurance, run, augment-summoning,
   blind-fight, and diehard — the last wired into `resolve_damage(diehard=True)` for automatic
-  stabilization between −1 and −9 (massive-damage death still wins; the act-as-disabled choice stays
+  stabilization between –1 and –9 (massive-damage death still wins; the act-as-disabled choice stays
   the caller's flag). The remaining 85 untyped feats are triaged and recorded: 30 already wired
   through other records, ~50 combat-option feats reference-only by design, eschew-materials and
   spell-mastery noted as the next wiring candidates.
@@ -449,7 +449,7 @@ verification of the present.
   modifiers with named-vs-unnamed bonus types, creation blocks, animate-dead doubling, fixture
   doubling, the curse secondary function), hallow/unhallow's site wards and one-year fixable spell
   effects, implosion's death effect, and the prismatic family (spray beam table, the shared
-  seven-color wall/sphere table, sight-gated blindness with a ×10 minutes multiplier around the
+  seven-color wall/sphere table, sight-gated blindness with a x10 minutes multiplier around the
   sphere). Resolver: skip-not-refuse Hit-Die bands, automatic no-save rows, minutes dice
   multipliers. See the dated subsection in CANON-AUDIT.md. 1007 tests OK.
 
@@ -563,10 +563,10 @@ verification of the present.
   adjudicated against the official MM v.3.5 errata (6/15/04) and the Fandom/dandwiki SRD mirrors.
 - Transcription fixes (fix rule): the megaraptor's `Hide ++9` → `Hide +9`; the Hoary Steed's
   copy-pasted `Size/Type: Medium Fey (Cold)` → `Large Magical Beast (Cold)` (SRD steed column;
-  explains its d10 Hit Dice, −1-size AC 23, and grapple +12+6+4 = +22 — the steed rejoins the
+  explains its d10 Hit Dice, –1-size AC 23, and grapple +12+6+4 = +22 — the steed rejoins the
   grapple census).
 - Recorded, not changed: lizard/monkey/grig/nixie/pixie's doubled skill values (`Hide +10 +12`,
-  `Listen +6 +8`, …) and additional feats (Stealthy/Agile/Alertness) are the official SRD's own
+  `Listen +6 +8`, ...) and additional feats (Stealthy/Agile/Alertness) are the official SRD's own
   rendering of the errata's Weapon Finesse bonus-feat table, `^B` markers included — d20srd.org
   silently cleans them and the mirror dropped the feats; Deinonychus and Megaraptor are the
   post-errata stat blocks (the cloned mirror retains superseded 3.0-era values for both — TXT is
@@ -600,7 +600,7 @@ verification of the present.
   capped 5/10/15/20 (mass 25/30/35/40); heal/harm 10-per-level cap 150, each inverting on undead,
   heal's 15-condition end list verbatim, harm's floor of 1 hp.
 - Summon control typed: charm monster, dominate monster, baleful polymorph, flesh to stone
-  (`petrified` condition), slow (with −1 attack/AC/Reflex modifiers).
+  (`petrified` condition), slow (with –1 attack/AC/Reflex modifiers).
 - Duration parser: "One day/level" normalizes to elapsed 1 day/level (19 spells); scroll
   inscriptions tolerate instantaneous typed spells.
 - `resolve_summon_entry` / `resolve_summon_list` accept `augment_summoning=True` — the +4 Str/Con
@@ -1114,7 +1114,7 @@ and vampiric-touch. Process notes: the heredoc block needed four balance repairs
 tail had a stray `duration=False` inside the `_energy_blast` call (removed; the registry
 auto-derives instantaneous), command-undead and the halt/spectral pair were rebuilt flat or
 programmatically (pformat body already closes `}]`, so the spell-call tail is a bare `)`), and the
-KWPRE scan caught `if=`×2/`not=` (→ `when=`, `butNot=`). The pformat rebuild is now the standard for
+KWPRE scan caught `if=`x2/`not=` (→ `when=`, `butNot=`). The pformat rebuild is now the standard for
 wide rows: build the dict in Python, format, append `)`. `tools/test_necromancy_command.py` (10
 tests, one first-run fix — `corpseOrSkeleton` typo read from baked JSON). Suite 1642 OK. Gate 0.
 
@@ -1137,8 +1137,8 @@ curse-water (unholy-water), gentle-repose (corpse-preservation), and the four sy
 `_symbol_common(effect, hp_budget, rogue_dc, material, save_type, active_window)` helper — the
 biggest shared-prose family in the TXT so far. Process notes: after two failed surgical patch
 attempts on the first generator, sheet_effects.py was reverted to HEAD and the generator was
-rewritten cleanly from scratch (KWPRE pre-scan on the generator source caught `and=`, `if=`×2,
-`or=`, `for=`×2, `with=`; the depth-scan-over-each-append diagnostic caught the remaining chain
+rewritten cleanly from scratch (KWPRE pre-scan on the generator source caught `and=`, `if=`x2,
+`or=`, `for=`x2, `with=`; the depth-scan-over-each-append diagnostic caught the remaining chain
 imbalances). Lesson reinforced: never patch a failed generator piecemeal — revert to HEAD and
 regenerate with the scan baked in. Symbol rows are kind=manual → duration=False emitted by the
 generator itself (no post-hoc tail surgery). `tools/test_necromancy_creation.py` (11 tests, first
@@ -1184,7 +1184,7 @@ instead of its boolean leaf). Suite 1697 OK. Gate 0.
 Ten spells (Enchantment 15/31). Row shapes reused from baked precedents: deep slumber on sleep's
 condition-delivery shape (hitDicePool 10), hold animal on hold-person's shape (escapeSave
 machinery), the command pair sharing the five-command choices list. New ops: animal-errand, calming
-(×2), verbal-command (×2), mental-domination, drowsiness, truth-zone. Calm emotions and lullaby
+(x2), verbal-command (x2), mental-domination, drowsiness, truth-zone. Calm emotions and lullaby
 carry registry concentration durations (dismissible auto-added). JSON-splice first try.
 `tools/test_enchantment_compulsion_opener.py` (11 tests, 1 first-run fix: the recurring multi-line
 subscript-chain split). Suite 1710 OK. Gate 0.
@@ -1242,7 +1242,7 @@ nine schools closed. The shadow family rode two deep-copied bases (conjuration 3
 20/60/80%, evocation 4/7 at 20/60%); five registry kind=manual rows took duration=False with
 durationNotes. Permanency's three tables went in as pinned dictionaries (7 + 6 + 26 entries). Wish's
 twelve-effect list is structured end to end, including the reroll-may-be-worse clause and the full
-XP rules. Row authoring needed the depth-scan loop three times (arcane-mark, nightmare ×2) — the
+XP rules. Row authoring needed the depth-scan loop three times (arcane-mark, nightmare x2) — the
 file-based draft plus the string-masked brace scanner caught every over/under-close mechanically.
 One stale pin ("only Universal remains") flipped to completion semantics per the standing pattern.
 tools/test_illusion_shadow_phantasm.py (14) + tools/test_universal_spellbook_complete.py (11). Suite
@@ -1325,11 +1325,11 @@ Suite 1877 OK. Gate 0. Bake --check 0.
 
 ## Wondrous uniques: command-word tools and continual defenses (2026-12-05)
 
-Fifteen uniques typed in `link_wondrous_uniques` on existing machines: carpets ×3, broom, decanter,
+Fifteen uniques typed in `link_wondrous_uniques` on existing machines: carpets x3, broom, decanter,
 rope of climbing, instant fortress, folding boat, scabbard of keen edges (command-word activations
 with confirmed timing), displacement cloaks (grant + pooled timed power), amulet of proof (fixed-DC
 divination defense), brooch of shielding (new absorption machine in magic_item_use), efreeti bottle,
-bottle of air. The 6×9 carpet stays (no transcribed row). The remaining ~85-item tail stays by
+bottle of air. The 6x9 carpet stays (no transcribed row). The remaining ~85-item tail stays by
 grouped audit need (recorded in CANON-AUDIT). tools/test_wondrous_uniques.py 12 tests. UNTYPED
 187→172 (wondrous 123→108). Suite 1889 OK. Gate 0. Bake --check 0.
 
@@ -1644,7 +1644,7 @@ buckets them as machinery-ready; the owner resolves the conflict with the item-a
 purchased item is one dose, spent whole per use exactly like the bead of force and the feather
 tokens, superseding the stays. Each use confirms its mode from the item's prose through the powder
 machine (tools/consumable_powders.py, 11 tests): the dust of appearance's flung 10-foot radius (as
-faerie fire, blur and displacement negated, Hide −30, 5 minutes), the dust of disappearance's
+faerie fire, blur and displacement negated, Hide –30, 5 minutes), the dust of disappearance's
 touched greater invisibility (2d6 rounds confirmed, magic-undetectable, revealed by the dust of
 appearance), the dust of dryness's two uses (100 gallons to a marble-sized pellet, or the
 water-subtype elemental's DC 18 Fortitude destroy with 5d6 even on a success), the dust of
@@ -1717,7 +1717,7 @@ DC 20 break free, the rope's own AC/HP/hardness body), and the scarab golembane 
 golem detection, the DR bypass). Profile and passive records: the dimensional shackles (dimensional
 anchor while bound, no save, break DC 30), the phylactery of faithfulness (the pre-action alignment
 awareness), the phylactery of undead turning (turning at +4 levels — the corpus carries no typed
-turning engine, recorded), the periapt of wound closure (auto-stabilize at −1..−9, doubled healing,
+turning engine, recorded), the periapt of wound closure (auto-stabilize at –1..–9, doubled healing,
 bleeding HP negated with Con loss still applying), and the mattock/maul of the titans (weapon
 equivalences, digging rates, the Str-18 gate). Two small machines: the bracelet of friends
 (tools/bracelet_of_friends.py — key_charm, call_charm; the prose-pinned standard actions, the
@@ -1902,7 +1902,7 @@ The double-proficiency question probed the numeric layer first and found it alre
 derived_stats unions the per-weapon feat grants with the class/race proficiencies into one set (a
 drow fighter's rapier line credits exactly one proficiency breakdown entry with the redundant
 martial-weapon-proficiency pick present or absent), and weapon_fit's nonproficiency penalty is
-binary per weapon line, so no double credit or doubled −4 can arise. The real gap was at selection
+binary per weapon line, so no double credit or doubled –4 can arise. The real gap was at selection
 time: nothing refused a proficiency feat whose grant the character already holds, and a DM-confirmed
 redundant take would spend the feat for nothing. check_feat_selection now carries the redundancy
 gate: martial and exotic weapon-proficiency fail with "You are already proficient with <weapon>"
@@ -1932,18 +1932,18 @@ same check against the defender's better of Dexterity or Strength, with the touc
 armed-only provocation (Improved Trip or Improved Unarmed Strike removes it; a weapon trip never
 provokes and may drop the weapon to dodge the counter-trip), the mounted Ride substitution, and
 Improved Trip's immediate follow-up attack; disarm and sunder are opposed attack rolls with the
-two-handed +4 and light −4 grip modifiers and the +4-per-size-difference bonus (spiked gauntlets
+two-handed +4 and light –4 grip modifiers and the +4-per-size-difference bonus (spiked gauntlets
 cannot be disarmed, a locked gauntlet adds +10, the defender's attack of opportunity interrupts a
 disarm that wounds, the disarm's counter and the overrun's counter-knockdown resolve with size-only
 modifiers, and sunder applies the hardness and hit-point table with per-size scaling); feint is
-Bluff against Sense Motive plus base attack with the −4 nonhumanoid and −8 animal-Intelligence
+Bluff against Sense Motive plus base attack with the –4 nonhumanoid and –8 animal-Intelligence
 penalties and Impossible against nonintelligent creatures; the grapple start uses the special size
-column (Fine −16 … Colossal +16) after the touch attack, auto-grabbing an already-grappling target.
-The eight Improved feats carry their verbatim benefits as maneuverGrant and unarmedStrikeGrant
-stamps (feat_selection.MANEUVER_GRANTS) and flip to pointers naming the consuming resolvers; the
-tail reads 45 of 127. The owner pinned the feat bugcheck sweep: once the transcription closes, every
-typed feat machine is re-probed end to end rather than trusting each slice's own tests. Suite 2300
-OK. All --checks 0.
+column (Fine –16 ... Colossal +16) after the touch attack, auto-grabbing an already-grappling
+target. The eight Improved feats carry their verbatim benefits as maneuverGrant and
+unarmedStrikeGrant stamps (feat_selection.MANEUVER_GRANTS) and flip to pointers naming the consuming
+resolvers; the tail reads 45 of 127. The owner pinned the feat bugcheck sweep: once the
+transcription closes, every typed feat machine is re-probed end to end rather than trusting each
+slice's own tests. Suite 2300 OK. All --checks 0.
 
 ## The ranged and mounted machines: nine ranged feats and five mounted feats type (2026-12-06)
 
@@ -1951,10 +1951,10 @@ Slice four of the feat tail: the ranged and mounted families land. The ranged pl
 (tools/ranged_attacks.py) classify each catalogue weapon's delivery from WEAPONS.txt's Thrown
 Weapons and Projectile Weapons prose lists (the comma-name variants reorder to the prose's word
 order; a melee weapon without a range increment can still be hurled as an improvised throw at 10
-feet and −4), then plan the attacks: Far Shot's 1-1/2 projectile and doubled thrown increment
-multipliers, Precise Shot's into-melee −4 removal, Improved Precise Shot's cover/concealment
+feet and –4), then plan the attacks: Far Shot's 1-1/2 projectile and doubled thrown increment
+multipliers, Precise Shot's into-melee –4 removal, Improved Precise Shot's cover/concealment
 ignoring below total plus the chosen-grappled-opponent strike, Rapid Shot's full-attack extra roll
-at −2 across the round, Manyshot's 30-foot two-to-four-arrow single-roll volley (−4, −2 per arrow
+at –2 across the round, Manyshot's 30-foot two-to-four-arrow single-roll volley (–4, –2 per arrow
 after the second; resistances per arrow, precision once), Shot on the Run's move-before-and-after
 attack action within speed, Deflect Arrows' once-per-round no-action reaction (free hand, aware, not
 flat-footed; massive weapons and spell effects refused), Snatch Arrows' catch with the
@@ -1974,7 +1974,7 @@ Slice five of the feat tail, split per the owner's ruling: the declared attack t
 slice before the class-support oddballs. The new machines (tools/attack_trades.py) resolve the
 trades the prose caps: Power Attack's BAB-capped subtraction doubled on two-handed grips, nothing on
 light weapons (unarmed strikes and natural weapons excepted, the penalty applying either way) and
-lasting until the attacker's next turn; Combat Expertise's −5/BAB-capped attack penalty into the
+lasting until the attacker's next turn; Combat Expertise's –5/BAB-capped attack penalty into the
 same dodge bonus to AC until the next action; the Cleave pair's extra same-weapon, same-bonus attack
 on a drop (once per round with no 5-foot step before it, unlimited for Great Cleave; the
 mighty-cleaving weapon trait keys on owning cleave); Whirlwind Attack's full-round
@@ -1986,8 +1986,8 @@ into the derived sheet (finesse_applies consumed at the melee attack lines): a l
 whip, or spiked chain made for the wielder's size swaps Strength for Dexterity, and a carried
 shield's armor check penalty still applies to the attack roll — natural weapons are always
 considered light. Four feats already ride existing machines and flip with pointers:
-two_weapon_routine's baked penalty table (−4/−4 with the feat) carries Two-Weapon Fighting with
-Improved's second off-hand attack at −5 and Greater's third at −10, and derived_stats' shield-bash
+two_weapon_routine's baked penalty table (–4/–4 with the feat) carries Two-Weapon Fighting with
+Improved's second off-hand attack at –5 and Greater's third at –10, and derived_stats' shield-bash
 suppression is exactly what Improved Shield Bash exists to skip. The tail reads 19 of 127. Suite
 2335 OK. All --checks 0.
 
@@ -2002,8 +2002,8 @@ doublings equal a tripling), improved_turning raises the machinery's own effecti
 one (failing closed without the ability), planar_turning_facts carries the outsider-as-undead
 channel with turn resistance at half spell resistance, the stacking +1 feats (favored enemy, sneak
 attack, and stunning fist's +2 DC per take inside the existing profile) and the counterspell plan,
-lasting inspiration's ×10 post-song durations, natural spell's wild-shape casting gate,
-multiattack's −2 secondary penalty, and the flyby/wingover aerial patterns complete the new machines
+lasting inspiration's x10 post-song durations, natural spell's wild-shape casting gate,
+multiattack's –2 secondary penalty, and the flyby/wingover aerial patterns complete the new machines
 in tools/feat_oddballs.py; improved-elemental-wild-shape expands the wild-shape plan and form
 transaction in place; eschew-materials, improved-familiar, and improved-natural-attack point at the
 machinery that already consumed them. The audit's feat count reads 0 of 127. The feat bugcheck sweep
@@ -2635,6 +2635,29 @@ direction: '60-foot line', 'cryo-', 'hydra's heads writhe', 'coal-black', 'Const
 en dashes in table numerics, and the half-fiend's damaged cleric list ('summon monster IV', the
 domain stars, and the Erythnul/Evil/War footnote). Suite 2664 OK. All --checks 0.
 
+## The owner's audit rulings: fiend wording, older catalogs, one house style (2026-12-12)
+
+Commits: `db2b6f0` (rulings 1–2) and the ruling-3 commit on top of it. These apply the owner's three
+rulings on the bestiary audit's open decisions.
+
+- **Flavour against mechanics.** Canon flavour prose keeps tanar'ri, baatezu and the named planes.
+  The stat blocks and everything that spells read use the mechanical OUTSIDERS text:
+  - Demon/Devil subtypes, "summon demon/devil", and the Demon/Devil Traits headings.
+  - The aligned-plane Environment wording.
+  - The six parenthetically named MM devils now cross-link their OUTSIDERS copies (125 → 131 links).
+- **Older catalogs normalised to the bestiary:**
+  - Spaced bonus-feat markers.
+  - Mindless creatures' feats marked bonus (CREATURE ADVANCEMENT: Int — gains no feats).
+  - "Blind-Fight", the weapon capitals, "Str bonus" and VERMIN's Int em dashes.
+- **One house style, enforced by `format_canon.py --check`** and documented in its docstring:
+  - Straight quotes, the letter x, "/" and "...".
+  - The en dash as the minus sign and range dash.
+  - Hyphens in compounds, mixed numbers and dates.
+  - Parsers read –, − and - alike (`signed_int`). Persisted bake text took the same style, character
+    for character: 540,926 JSON nodes before and after, and no field lost (each diff classified as a
+    style swap).
+  - Tests pin the style on the canon and the bake.
+
 ## The bestiary audit (2026-12-10)
 
 Commit: `5a24927`. An audit of all 479 monster records, run before the owner's pending rulings.
@@ -2654,8 +2677,8 @@ Commit: `5a24927`. An audit of all 479 monster records, run before the owner's p
   - Every column record's `statBlockText` trimmed to its own column, and every dragon age's to its
     own rows.
 - **Source-only fills:**
-  - The true dragons' cumulative by-age abilities and defenses, plus space/reach and
-    `dragonAttacks` from the size table.
+  - The true dragons' cumulative by-age abilities and defenses, plus space/reach and `dragonAttacks`
+    from the size table.
   - Race sections carried verbatim on their creatures (`characterSectionText`) and race options
     (`characterText`).
   - The DWARF/ELF SOCIETY combat prose on the warrior columns.
@@ -2793,13 +2816,13 @@ nightcrawler, nightwalker and nightwing with NIGHTSHADE, and the nymph. The cata
 creatures and 98 families across nine volumes. The mind flayer (LA +7) joins the races (28 races);
 its bullets print no size line, so the stat block's size stands in, flagged `sizeFromStatBlock`.
 MINOTAURS AS CHARACTERS parses but RACES.txt's minotaur stays, as with the bugbear. Machinery: the
-mephits' prose cadences ('Once per hour … duplicating the effect of a blur spell (caster level 3rd).
-Once per day it can use gust of wind (DC 14, caster level 6th).') type into the spell-like body,
-with a `1/hour` cadence on `perHour` (present only when printed) and the runs that name no spell
-(the salt mephit's moisture draw, the steam mephit's boiling rainstorm) kept on `untypedUses` with
-their cadence, DC and caster level; a spell-like entry keeps a per-entry caster level and casting
-note ('scorching ray (DC 14) as the spell cast by a 3rd-level sorcerer'); the nightwalker's closing
-'and unholy blight' drops its conjunction; the minotaur's 'flat-footed — (see text)' types
+mephits' prose cadences ('Once per hour ... duplicating the effect of a blur spell (caster level
+3rd). Once per day it can use gust of wind (DC 14, caster level 6th).') type into the spell-like
+body, with a `1/hour` cadence on `perHour` (present only when printed) and the runs that name no
+spell (the salt mephit's moisture draw, the steam mephit's boiling rainstorm) kept on `untypedUses`
+with their cadence, DC and caster level; a spell-like entry keeps a per-entry caster level and
+casting note ('scorching ray (DC 14) as the spell cast by a 3rd-level sorcerer'); the nightwalker's
+closing 'and unholy blight' drops its conjunction; the minotaur's 'flat-footed — (see text)' types
 `flatFootedAc` None with the printed cell on `flatFootedText`; a capitalized natural-weapon bullet
 ('Gore (1d8)') and plural names type through natural_weapons' aliases; and the bake resolves
 `perHour` entries against the spell catalog. Every MN spell entry resolves. Corrections at intake

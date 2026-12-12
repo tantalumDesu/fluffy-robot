@@ -60,7 +60,7 @@ Spellgifted's caster-level shift). Two traits stay reference-only on their varia
 (Distinctive, Inattentive); the intro's "Table: Character Traits" remains a pointer.
 
 **Resolved (2026-12-07): the reputation implementation.** The bake carries
-`characterOptions.reputation`: the score table (`scoresByColumnId`, four columns × twenty levels),
+`characterOptions.reputation`: the score table (`scoresByColumnId`, four columns x twenty levels),
 the footnote class assignments (`columnsByClassId` — sixteen classes across A–D, validated against
 the corpus's class ids at bake time), the check rules (die 1d20, standard DC 25, the Knowledge
 substitution, the three situational modifiers with verbatim texts and sources), the recognition
@@ -250,15 +250,16 @@ and magma/steam mephit pairs print identical stat lines, but their breath weapon
 so they stay separate.
 
 **Corrections applied, for the DM's canon review:**
-- MONSTER MANUAL A: periods restored on four lines; the elder arrowhawk's Use Rope note reads
-  "(+7 involving bindings)", as in OUTSIDERS.
-- MONSTER MANUAL B: the carrion crawler's Attack reads "Tentacle +3 melee (paralysis)", from its
-  own Full Attack.
+
+- MONSTER MANUAL A: periods restored on four lines; the elder arrowhawk's Use Rope note reads "(+7
+  involving bindings)", as in OUTSIDERS.
+- MONSTER MANUAL B: the carrion crawler's Attack reads "Tentacle +3 melee (paralysis)", from its own
+  Full Attack.
 - MONSTER MANUAL CD: the glabrezu's advancement reads "19–36 HD (Gargantuan)", as in OUTSIDERS.
 - MONSTER MANUAL G: the leonal's AC gains its printed touch and flat-footed values from OUTSIDERS.
 - Eleven volumes: spaced hyphens set as em dashes.
-- IMPROVED FAMILIARS: the earth/fire/ice/ooze/steam mephit grapples now match BAB + size + Str.
-  The quasit's AC, grapple, Attack and Cha had been copied from the imp; they now match the MM and
+- IMPROVED FAMILIARS: the earth/fire/ice/ooze/steam mephit grapples now match BAB + size + Str. The
+  quasit's AC, grapple, Attack and Cha had been copied from the imp; they now match the MM and
   OUTSIDERS quasit.
 - OUTSIDERS: missing signs and spaces ("Search 23", "+15/26", "Survival+10", "Use Rope+1"); the
   ghaele's missing comma.
@@ -266,18 +267,51 @@ so they stay separate.
 - ANIMALS: the roc's missing "HD".
 - UNDEAD: the commoner zombie's "Slam+2 melee,".
 
+**Resolved (2026-12-12): the owner's rulings on the audit decisions.**
+
+1. _Planes and summon wording_ — "use the specific phrasing in the canon docs' flavour text, but use
+   the mechanical text in the stat block and for the purposes of spells etc.":
+   - The MM fiends' type lines take their OUTSIDERS copies' text (Demon/Devil subtypes).
+   - Special Attacks, the ability headings and the pit fiend's tactics read "summon demon/devil",
+     and the subtype trait blocks are headed Demon/Devil Traits.
+   - Environment lines use the OUTSIDERS wording for the nine named aligned planes.
+   - The flavour prose keeps tanar'ri, baatezu and the plane names.
+   - The six parenthetically named MM devils now cross-link their OUTSIDERS copies (131 links). The
+     barbed devil's advancement HD and the horned devil's "bite +22" were corrected from those
+     copies.
+2. _Normalise the older catalogs:_ spaced " B" bonus-feat markers. Mindless (Int —) vermin and
+   skeleton/zombie feats are marked bonus, per CREATURE ADVANCEMENT ("gains no skill points or
+   feats"). Also normalised: "Blind-Fight", the weapon-name capitals, "Str bonus", the fire mephit's
+   "plus 1d4 fire" and VERMIN's Int em dashes.
+3. _One style, the least confusing_ — the house style lives in the `tools/format_canon.py` docstring
+   and is enforced on every canon file by `format_canon.py --check`:
+   - Straight ' and " (also the inch mark), the letter x for multiplication and crit multipliers,
+     "/" for ÷, "..." for the ellipsis, and a plain space for the narrow no-break space. These are
+     the characters a reader types and searches for.
+   - The minus sign is the en dash, as most of the bestiary already printed it ("–4", "+0/–5",
+     "1d4–3"). The U+2212 minus and a hyphen-minus before a number become –, and so do number ranges
+     ("17–20").
+   - A hyphen stays in compounds, in mixed numbers ("2-1/2 ft.") and in dates. The em dash keeps its
+     uses, and ¼ ½ ° • § are kept.
+   - Parsers accept –, − and - alike (`signed_int` in organize_core, the creature-size and
+     companion-sheet readers). Fields rebuilt from parsed numbers restore the en dash
+     (`_canon_minus`).
+   - The bake applies the same style to its persisted text: the JSON keeps its 540,926 nodes, and
+     each change is a character swap. Computed signed numbers (an effect's `display` "-2") stay as
+     Python formats them. The Markdown docs took the ASCII map and U+2212 → – only.
+
 **Awaiting owner rulings:**
-- OUTSIDERS prints generic environments ("A chaotic evil-aligned plane") and "summon
-  demon/devil", where MM prints the named planes and "summon Tanar'ri/baatezu". Both copies are
-  kept as printed.
-- Formatting only, left as printed in the older catalogs:
-  - "TrackB"-style bonus-feat markers;
-  - "Blind Fight";
-  - "Short Sword", "str bonus" and "Shortbow" capitals;
-  - VERMIN.txt printing no bonus-feat markers (the MM centipede swarm's "Weapon Finesse B").
-- Still undecided in the bestiary: × vs x crit multipliers, and straight vs curly quotes.
+
+- Fiend subtypes, where the two printings disagree. The MM printed tanar'ri on the quasit and
+  bebilith, and baatezu on the chain devil, hellcat, imp and lemure; OUTSIDERS prints neither. The
+  OUTSIDERS hezrou and nalfeshnee carry Demon, which the MM never printed. Under ruling 1 both
+  copies now follow OUTSIDERS. MM CD's prose says only "a number of demons belong to a race (and
+  subtype) known as the tanar'ri".
+- Gehenna, Carceri, Pandemonium and Mechanus (and the Astral and Positive Energy Planes) keep their
+  printed names, because OUTSIDERS gives no aligned-plane wording for them.
 
 **Gaps the source cannot fill (left as printed):**
+
 - Dragon skills and feats: the source gives only purchase guidance.
 - Per-sample prose for the skeleton/zombie samples (they link their template family) and for the
   sample ghost's combat.
@@ -329,13 +363,13 @@ Still open from the same conversation: none — reach stays caller-confirmed by 
 
 **Resolved (2026-12-07): the transcribed Table: Actions in Combat answers the 2026-12-04 provocation
 questions.** Reading a scroll provokes — the table's "Read a scroll" row and the Spell Completion
-Items prose ("the equivalent of casting a spell… provokes attacks of opportunity"), with the prose's
-on-the-defensive option now surfaced on the scroll plans as `defensiveActivationDc` (Concentration
-DC 15 + spell level). Command-word activation never provokes — "Spell Trigger, Command Word, or
-Use-Activated Items: … does not provoke attacks of opportunity", backed by the table row "Activate a
-magic item other than a potion or oil — No" — so the armor, shield, weapon, wondrous, and rod
-command-word policies type `provokes: false`; each item's prose still confirms its action, and
-`caller_provokes` keeps confirming prose exceptions only. Implemented in
+Items prose ("the equivalent of casting a spell... provokes attacks of opportunity"), with the
+prose's on-the-defensive option now surfaced on the scroll plans as `defensiveActivationDc`
+(Concentration DC 15 + spell level). Command-word activation never provokes — "Spell Trigger,
+Command Word, or Use-Activated Items: ... does not provoke attacks of opportunity", backed by the
+table row "Activate a magic item other than a potion or oil — No" — so the armor, shield, weapon,
+wondrous, and rod command-word policies type `provokes: false`; each item's prose still confirms its
+action, and `caller_provokes` keeps confirming prose exceptions only. Implemented in
 `tools/magic_accessory_tables.py` (the policy anchors), `tools/scroll_inscriptions.py`,
 `tools/magic_item_use.py`, and `tools/item_command_word.py`.
 
@@ -377,7 +411,7 @@ and Weight (base and modifier columns per sex). The deduplication check found no
 tables in the corpus — RACES.txt's prose descriptions (adulthood ages, height and weight ranges in
 narrative) stay as the flavor text, description rather than generation table. No machinery consumes
 the new file yet; generic sources-manifest intake only. Transcription quirks are preserved verbatim
-(the height column's `4´ 10?` inch-mark mangling, the percentile `2d%` notation, the spanning-header
+(the height column's `4' 10?` inch-mark mangling, the percentile `2d%` notation, the spanning-header
 empty cell in the ages table) — canon text is the owner's to revise.
 
 **Resolved (2026-12-07): encounter membership mechanics.** The owner's rulings: membership is the

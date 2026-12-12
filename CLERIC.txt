@@ -104,4 +104,4 @@ Ex-Clerics
 
 A cleric who grossly violates the code of conduct required by his god loses all spells and class features, except for armor and shield proficiencies and proficiency with simple weapons. He cannot thereafter gain levels as a cleric of that god until he atones (see the atonement spell description).#
 
-Starting Wealth: 5d4×10 gp (average 125 gp). First character level only.
+Starting Wealth: 5d4x10 gp (average 125 gp). First character level only.

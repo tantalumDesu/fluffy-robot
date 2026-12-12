@@ -10,7 +10,7 @@ def command_weapon_property(core, inventory, encounter, actor_id, instance_id, p
     from .item_custody import equipment_for
 
     if encounter['phase'] not in ('start', 'acting') or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('It is not the wielder’s action phase')
+        raise ValueError('It is not the wielder\'s action phase')
     entry = next((e for e in equipment_for(inventory, actor_id) if e['instanceId'] == instance_id), None)
     if not entry or not (entry.get('hand') or entry.get('gripHands')) or not entry.get('held', True):
         raise ValueError('The weapon must be wielded to speak the command')

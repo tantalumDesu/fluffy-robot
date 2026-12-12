@@ -49,7 +49,7 @@ def rod_metamagic_feats(core):
 def metamagic_catalog(feats, lines, source):
     result = {}
     for key, operation in _METAMAGIC_OPERATIONS.items():
-        text = feats[key]['text'].replace('’', "'")
+        text = feats[key]['text'].replace('\'', "'")
         match = re.search(r'uses up a spell slot (\w+) levels? higher than the spell.s actual level', text)
         if key == 'heighten-spell':
             if match:
@@ -66,7 +66,7 @@ def metamagic_catalog(feats, lines, source):
     rule.update(spontaneousAllowed=False, provokes=False, action='free', oncePerRound=True,
                 spontaneousRod=dict(allowed=True, retainsMetamagicCastingTime=True, provokes=False,
                                     description=text, source=source(file, line=line)))
-    text = feats['improved-metamagic']['text'].replace('’', "'")
+    text = feats['improved-metamagic']['text'].replace('\'', "'")
     lower = re.search(r'is (\w+) levels? lower than normal \(to a minimum of (\w+) levels? higher', text)
     if not lower or lower.group(1) not in _NUMBER_WORDS or lower.group(2) not in _NUMBER_WORDS:
         raise ValueError('Improved Metamagic reduction missing from source')
@@ -223,7 +223,7 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
             raise ValueError('Spell is not available at that level in a domain casting pool')
     family = conversion_rule['familyBySpellId'].get(spell_id) if conversion else None
     if conversion and not family:
-        raise ValueError('Spell is outside this class’s spontaneous conversion choices')
+        raise ValueError('Spell is outside this class\'s spontaneous conversion choices')
     if class_id == 'wizard' and not school_access(core, spell, specialization):
         raise ValueError('Spell belongs to a prohibited Wizard school')
     if specialist_slot and (class_id != 'wizard' or domain_spell_levels is not None or
@@ -266,7 +266,7 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
     elif heighten_to is not None:
         raise ValueError('Heighten level requires Heighten Spell')
     if metamagic_rod is not None and effective > metamagic_rod['maximumSpellLevel']:
-        raise ValueError('Spell level exceeds this rod’s tier')
+        raise ValueError('Spell level exceeds this rod\'s tier')
     if ability_score < 10 + effective:
         raise ValueError('Casting ability is too low for the effective spell level')
     spontaneous = profile['mode'] == 'spontaneous' or conversion

@@ -69,7 +69,7 @@ class SkeletonTest(unittest.TestCase):
             acquire_template(CORE, self.state, 'ooze', 'zombie',
                              base_facts=dict(creatureType='ooze', sizeId='medium',
                                              corporeal=True, hasSkeletalSystem=False))
-        with self.assertRaisesRegex(ValueError, 'base creature’s facts'):
+        with self.assertRaisesRegex(ValueError, 'base creature\'s facts'):
             acquire_template(CORE, self.state, 'bare', 'zombie')
         with self.assertRaisesRegex(ValueError, 'not a persistent template'):
             acquire_template(CORE, self.state, 'shape', 'lycanthrope-humanoid-form',

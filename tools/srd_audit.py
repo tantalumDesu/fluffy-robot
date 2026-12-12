@@ -144,7 +144,7 @@ def mount_sheet_blocks(file_name):
 
 
 def corpus_blocks(file_name):
-    """{block id: {'name': …, 'alternateName': …, 'fields': {label: value}}}
+    """{block id: {'name': ..., 'alternateName': ..., 'fields': {label: value}}}
     straight from a transcribed file, through the shared parser."""
     shared, sections, creatures = statblock_file.catalog(
         file_name, lambda name: Path(name).read_text(encoding='utf-8').splitlines())
@@ -175,7 +175,7 @@ _RANK_WORDS = {'fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge',
 
 
 def run_audit(files=FILES):
-    """{'files': {file: {'blocks': n}}} with {'error': …} for any file whose
+    """{'files': {file: {'blocks': n}}} with {'error': ...} for any file whose
     stat blocks fail to parse — the intake work list."""
     report = {}
     for file_name in files:

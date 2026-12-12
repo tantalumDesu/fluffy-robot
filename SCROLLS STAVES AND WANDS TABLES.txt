@@ -7,7 +7,7 @@ Medium scroll	1d4 spells
 Major scroll	1d6 spells
 
 Table: SCROLL SPELL LEVELS
-Spell Level	Spell’s Caster Level1
+Spell Level	Spell's Caster Level1
 0	1st
 1st	1st
 2nd	3rd
@@ -97,12 +97,12 @@ Spell	Market Price
 animal messenger	200 gp
 animal trance	200 gp
 arcane lock	175 gp
-bear’s endurance	150 gp
+bear's endurance	150 gp
 blindness/deafness	150 gp
 blur	150 gp
-bull’s strength	150 gp
+bull's strength	150 gp
 calm emotions	200 gp
-cat’s grace	150 gp
+cat's grace	150 gp
 command undead	150 gp
 continual flame	200 gp
 cure moderate wounds	200 gp
@@ -112,12 +112,12 @@ daze monster	150 gp
 delay poison	200 gp
 detect thoughts	150 gp
 disguise self	150 gp
-eagle’s splendor	150 gp
+eagle's splendor	150 gp
 enthrall	200 gp
 false life	150 gp
 flaming sphere	150 gp
 fog cloud	150 gp
-fox’s cunning	150 gp
+fox's cunning	150 gp
 ghoul touch	150 gp
 glitterdust	150 gp
 gust of wind	150 gp
@@ -133,7 +133,7 @@ minor image	150 gp
 mirror image	150 gp
 misdirection	150 gp
 obscure object	150 gp
-owl’s wisdom	150 gp
+owl's wisdom	150 gp
 protection from arrows	150 gp
 pyrotechnics	150 gp
 resist energy	150 gp
@@ -278,8 +278,8 @@ magic jar	1,125 gp
 major creation	1,125 gp	
 mind fog	1,125 gp	
 mirage arcana	1,125 gp	
-mage’s faithful hound	1,125 gp	
-mage’s private sanctum	1,125 gp	
+mage's faithful hound	1,125 gp	
+mage's private sanctum	1,125 gp	
 nightmare	1,125 gp	
 overland flight	1,125 gp	
 passwall	1,125 gp	
@@ -309,10 +309,10 @@ acid fog	1,650 gp
 analyze dweomer	1,650 gp
 animate objects	2,400 gp
 antimagic field	1,650 gp
-bear’s endurance, mass	1,650 gp
+bear's endurance, mass	1,650 gp
 forceful hand	1,650 gp
-bull’s strength, mass	1,650 gp
-cat’s grace, mass	1,650 gp
+bull's strength, mass	1,650 gp
+cat's grace, mass	1,650 gp
 chain lightning	1,650 gp
 circle of death	2,150 gp
 contingency	1,650 gp
@@ -321,22 +321,22 @@ create undead	2,350 gp
 cure moderate wounds, mass	2,400 gp
 disintegrate	1,650 gp
 dispel magic, greater	1,650 gp
-eagle’s splendor, mass	1,650 gp
+eagle's splendor, mass	1,650 gp
 eyebite	1,650 gp
 find the path	2,400 gp
 flesh to stone	1,650 gp
-fox’s cunning, mass	1,650 gp
+fox's cunning, mass	1,650 gp
 geas/quest	1,650 gp
 globe of invulnerability	1,650 gp
 guards and wards	1,650 gp
-heroes’ feast	2,400 gp
+heroes' feast	2,400 gp
 heroism, greater	1,650 gp
 legend lore	1,900 gp
 mislead	1,650 gp
-mage’s lucubration	1,650 gp
+mage's lucubration	1,650 gp
 move earth	1,650 gp
 freezing sphere	1,650 gp
-owl’s wisdom, mass	1,650 gp
+owl's wisdom, mass	1,650 gp
 permanent image	1,650 gp
 planar binding	1,650 gp
 programmed image	1,675 gp
@@ -370,8 +370,8 @@ hold person, mass	2,275 gp
 insanity	2,275 gp	
 invisibility, mass	2,275 gp	
 limited wish	3,775 gp1	Assumes no material component in excess of 1,000 gp and no XP cost in excess of 300 XP.
-mage’s magnificent mansion	2,275 gp	
-mage’s sword	2,275 gp	
+mage's magnificent mansion	2,275 gp	
+mage's sword	2,275 gp	
 phase door	2,275 gp	
 plane shift	2,275 gp	
 power word blind	2,275 gp	
@@ -443,7 +443,7 @@ gate	8,825 gp
 hold monster, mass	3,825 gp	
 imprisonment	3,825 gp	
 meteor swarm	3,825 gp	
-mage’s disjunction	3,825 gp	
+mage's disjunction	3,825 gp	
 power word kill	3,825 gp	
 prismatic sphere	3,825 gp	
 refuge	3,825 gp	
@@ -519,7 +519,7 @@ shield of faith	25 gp
 shillelagh	25 gp	
 speak with animals	25 gp	
 summon monster I	25 gp	
-summon nature’s ally I	25 gp	
+summon nature's ally I	25 gp	
 
 2nd-Level Divine Spells		
 Spell	Market Price	
@@ -527,10 +527,10 @@ animal messenger	150 gp
 animal trance	150 gp	
 augury	175 gp	
 barkskin	150 gp	
-bear’s endurance	150 gp	
-bull’s strength	150 gp	
+bear's endurance	150 gp	
+bull's strength	150 gp	
 calm emotions	150 gp	
-cat’s grace	150 gp	
+cat's grace	150 gp	
 chill metal	150 gp	
 consecrate	200 gp	
 cure moderate wounds	150 gp	
@@ -538,7 +538,7 @@ darkness	150 gp
 death knell	150 gp	
 delay poison	150 gp	
 desecrate	200 gp	
-eagle’s splendor	150 gp	
+eagle's splendor	150 gp	
 enthrall	150 gp	
 find traps	150 gp	
 fire trap	175 gp	
@@ -552,7 +552,7 @@ hold animal	150 gp
 hold person	150 gp	
 inflict moderate wounds	150 gp	
 make whole	150 gp	
-owl’s wisdom	150 gp	
+owl's wisdom	150 gp	
 reduce animal	150 gp	
 remove paralysis	150 gp	
 resist energy	150 gp	
@@ -568,7 +568,7 @@ spider climb	150 gp
 spiritual weapon	150 gp	
 status	150 gp	
 summon monster II	150 gp	
-summon nature’s ally II	150 gp	
+summon nature's ally II	150 gp	
 summon swarm	150 gp	
 tree shape	150 gp	
 undetectable alignment	150 gp	
@@ -619,7 +619,7 @@ speak with plants	375 gp
 spike growth	375 gp	
 stone shape	375 gp	
 summon monster III	375 gp	
-summon nature’s ally III	375 gp	
+summon nature's ally III	375 gp	
 water breathing	375 gp	
 water walk	375 gp	
 wind wall	375 gp	
@@ -656,7 +656,7 @@ sending	700 gp
 spell immunity	700 gp	
 spike stones	700 gp	
 summon monster IV	700 gp	
-summon nature’s ally IV	700 gp	
+summon nature's ally IV	700 gp	
 tongues	700 gp	
 tree stride	700 gp	
 
@@ -689,7 +689,7 @@ slay living	1,125 gp
 spell resistance	1,125 gp	
 stoneskin	1,375 gp	
 summon monster V	1,125 gp	
-summon nature’s ally V	1,125 gp	
+summon nature's ally V	1,125 gp	
 symbol of pain	2,125 gp	
 symbol of sleep	2,125 gp	
 transmute mud to rock	1,125 gp	
@@ -705,14 +705,14 @@ Spell	Market Price	Special
 animate objects	1,650 gp	
 antilife shell	1,650 gp	
 banishment	1,650 gp	
-bear’s endurance, mass	1,650 gp	
+bear's endurance, mass	1,650 gp	
 blade barrier	1,650 gp	
-bull’s strength, mass	1,650 gp	
-cat’s grace, mass	1,650 gp	
+bull's strength, mass	1,650 gp	
+cat's grace, mass	1,650 gp	
 create undead	1,650 gp	
 cure moderate wounds, mass	1,650 gp	
 dispel magic, greater	1,650 gp	
-eagle’s splendor, mass	1,650 gp	
+eagle's splendor, mass	1,650 gp	
 find the path	1,650 gp	
 fire seeds	1,650 gp	
 forbiddance	4,650 gp1	Assumes an area equivalent to one 60-foot cube.
@@ -720,18 +720,18 @@ geas/quest	1,650 gp
 glyph of warding, greater	1,650 gp	
 harm	1,650 gp	
 heal	1,650 gp	
-heroes’ feast	1,650 gp	
+heroes' feast	1,650 gp	
 inflict moderate wounds, mass	1,650 gp	
 ironwood	1,650 gp	
 liveoak	1,650 gp	
 move earth	1,650 gp	
-owl’s wisdom, mass	1,650 gp	
+owl's wisdom, mass	1,650 gp	
 planar ally	2,400 gp	
 repel wood	1,650 gp	
 spellstaff	1,650 gp	
 stone tell	1,650 gp	
 summon monster VI	1,650 gp	
-summon nature’s ally VI	1,650 gp	
+summon nature's ally VI	1,650 gp	
 symbol of fear	2,650 gp	
 symbol of persuasion	6,650 gp	
 transport via plants	1,650 gp	
@@ -759,7 +759,7 @@ restoration, greater	4,775 gp
 resurrection	12,275 gp	
 scrying, greater	2,275 gp	
 summon monster VII	2,275 gp	
-summon nature’s ally VII	2,275 gp	
+summon nature's ally VII	2,275 gp	
 sunbeam	2,275 gp	
 symbol of stunning	7,275 gp	
 symbol of weakness	7,275 gp	
@@ -787,7 +787,7 @@ reverse gravity	3,000 gp
 shield of law	3,000 gp	
 spell immunity, greater	3,000 gp	
 summon monster VIII	3,000 gp	
-summon nature’s ally VIII	3,000 gp	
+summon nature's ally VIII	3,000 gp	
 sunburst	3,000 gp	
 symbol of death	8,000 gp	
 symbol of insanity	8,000 gp	
@@ -812,7 +812,7 @@ shapechange	3,825 gp
 soul bind	3,825 gp	
 storm of vengeance	3,825 gp	
 summon monster IX	3,825 gp	
-summon nature’s ally IX	3,825 gp	
+summon nature's ally IX	3,825 gp	
 sympathy	5,325 gp	
 true resurrection	28,825 gp	
 
@@ -856,16 +856,16 @@ Shocking grasp	750 gp
 Summon monster I	750 gp	
 Magic missile (3rd)	2,250 gp	
 Magic missile (5th)	3,750 gp	
-Bear’s endurance	4,500 gp	
-Bull’s strength	4,500 gp	
-Cat’s grace	4,500 gp	
+Bear's endurance	4,500 gp	
+Bull's strength	4,500 gp	
+Cat's grace	4,500 gp	
 Cure moderate wounds	4,500 gp	
 Darkness	4,500 gp	
 Daylight	4,500 gp	
 Delay poison	4,500 gp	
-Eagle’s splendor	4,500 gp	
+Eagle's splendor	4,500 gp	
 False life	4,500 gp	
-Fox’s cunning	4,500 gp	
+Fox's cunning	4,500 gp	
 Ghoul touch	4,500 gp	
 Hold person	4,500 gp	
 Invisibility	4,500 gp	
@@ -873,7 +873,7 @@ Knock	4,500 gp
 Levitate	4,500 gp	
 Acid arrow	4,500 gp	
 Mirror image	4,500 gp	
-Owl’s wisdom	4,500 gp	
+Owl's wisdom	4,500 gp	
 Shatter	4,500 gp	
 Silence	4,500 gp	
 Summon monster II	4,500 gp	
@@ -919,7 +919,7 @@ Fireball (10th)	22,500 gp
 Lightning bolt (10th)	22,500 gp	
 Chaos hammer (8th)	24,000 gp	
 Holy smite (8th)	24,000 gp	
-Order’s wrath (8th)	24,000 gp	
+Order's wrath (8th)	24,000 gp	
 Unholy blight (8th)	24,000 gp	
 Restoration	26,000 gp	The cost to create a wand of restoration is 10,500 gp, 840 XP, plus 5,000 gp for the material components.
 Stoneskin	33,500 gp	The cost to create a wand of stoneskin is 10,500 gp, 840 XP, plus 12,500 gp for the material components.

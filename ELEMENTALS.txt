@@ -12,12 +12,12 @@ An elemental has the following features.
 
 Traits
 
-An elemental possesses the following traits (unless otherwise noted in a creature’s entry):
+An elemental possesses the following traits (unless otherwise noted in a creature's entry):
 
     Darkvision out to 60 feet.
     Immunity to poison, sleep effects, paralysis, and stunning.
     Not subject to critical hits or flanking.
-    Unlike most other living creatures, an elemental does not have a dual nature—its soul and body form one unit. When an elemental is slain, no soul is set loose. Spells that restore souls to their bodies, such as raise dead, reincarnate, and resurrection, don’t work on an elemental. It takes a different magical effect, such as limited wish, wish, miracle, or true resurrection, to restore it to life.
+    Unlike most other living creatures, an elemental does not have a dual nature—its soul and body form one unit. When an elemental is slain, no soul is set loose. Spells that restore souls to their bodies, such as raise dead, reincarnate, and resurrection, don't work on an elemental. It takes a different magical effect, such as limited wish, wish, miracle, or true resurrection, to restore it to life.
     Proficient with natural weapons only, unless generally humanoid in form, in which case proficient with all simple weapons and any weapons mentioned in its entry.
     Proficient with whatever type of armor (light, medium, or heavy) that it is described as wearing, as well as all lighter types. Elementals not indicated as wearing armor are not proficient with armor. Elementals are proficient with shields if they are proficient with any form of armor.
     Elementals do not eat, sleep, or breathe.
@@ -33,19 +33,19 @@ Air Mastery (Ex): Airborne creatures take a –1 penalty on attack and damage ro
 
 Whirlwind (Su): The elemental can transform itself into a whirlwind once every 10 minutes and remain in that form for up to 1 round for every 2 HD it has. In this form, the elemental can move through the air or along a surface at its fly speed.
 
-The whirlwind is 5 feet wide at the base, up to 30 feet wide at the top, and up to 50 feet tall, depending on the elemental’s size. The elemental controls the exact height, but it must be at least 10 feet.
+The whirlwind is 5 feet wide at the base, up to 30 feet wide at the top, and up to 50 feet tall, depending on the elemental's size. The elemental controls the exact height, but it must be at least 10 feet.
 
-The elemental’s movement while in whirlwind form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the whirlwind if it touches or enters the whirlwind, or if the elemental moves into or through the creature’s space.
+The elemental's movement while in whirlwind form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the whirlwind if it touches or enters the whirlwind, or if the elemental moves into or through the creature's space.
 
-Creatures one or more size categories smaller than the elemental might take damage when caught in the whirlwind (see the table below for details) and may be lifted into the air. An affected creature must succeed on a Reflex save when it comes into contact with the whirlwind or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful winds, automatically taking the indicated damage each round. A creature that can fly is allowed a Reflex save each round to escape the whirlwind. The creature still takes damage but can leave if the save is successful. The DC for saves against the whirlwind’s effects varies with the elemental’s size (see the table). The save DC is Strength based.
+Creatures one or more size categories smaller than the elemental might take damage when caught in the whirlwind (see the table below for details) and may be lifted into the air. An affected creature must succeed on a Reflex save when it comes into contact with the whirlwind or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful winds, automatically taking the indicated damage each round. A creature that can fly is allowed a Reflex save each round to escape the whirlwind. The creature still takes damage but can leave if the save is successful. The DC for saves against the whirlwind's effects varies with the elemental's size (see the table). The save DC is Strength based.
 
 Creatures trapped in the whirlwind cannot move except to go where the elemental carries them or to escape the whirlwind.
 
-Creatures caught in the whirlwind can otherwise act normally, but must succeed on a Concentration check (DC 15 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the whirlwind at one time as will fit inside the whirlwind’s volume.
+Creatures caught in the whirlwind can otherwise act normally, but must succeed on a Concentration check (DC 15 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the whirlwind at one time as will fit inside the whirlwind's volume.
 
 The elemental can eject any carried creatures whenever it wishes, depositing them wherever the whirlwind happens to be. A summoned elemental always ejects trapped creatures before returning to its home plane.
 
-If the whirlwind’s base touches the ground, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the whirlwind’s height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.
+If the whirlwind's base touches the ground, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the whirlwind's height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.
 
 Those caught in the cloud must succeed on a Concentration check (DC 15 + spell level) to cast a spell.
 
@@ -76,7 +76,7 @@ Special Qualities:	Darkvision 60 ft., elemental traits
 Saves:	Fort +0, Ref +6, Will +0
 Abilities:	Str 10, Dex 17, Con 10, Int 4, Wis 11, Cha 11
 Skills:	Listen +2, Spot +3
-Feats:	Flyby Attack, Improved InitiativeB, Weapon Finesse B
+Feats:	Flyby Attack, Improved Initiative B, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	1
@@ -106,7 +106,7 @@ Special Qualities:	Darkvision 60 ft., elemental traits
 Saves:	Fort +3, Ref +9, Will +1
 Abilities:	Str 12, Dex 21, Con 14, Int 4, Wis 11, Cha 11
 Skills:	Listen +3, Spot +4
-Feats:	Dodge, Flyby Attack, Improved Initiative B, Weapon FinesseB
+Feats:	Dodge, Flyby Attack, Improved Initiative B, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	3
@@ -136,7 +136,7 @@ Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits
 Saves:	Fort +5, Ref +13, Will +2
 Abilities:	Str 14, Dex 25, Con 16, Int 6, Wis 11, Cha 11
 Skills:	Listen +5, Spot +6
-Feats:	Combat Reflexes, Dodge, Flyby Attack, Improved InitiativeB, Weapon FinesseB
+Feats:	Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	5
@@ -166,7 +166,7 @@ Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits
 Saves:	Fort +9, Ref +19, Will +5
 Abilities:	Str 18, Dex 29, Con 18, Int 6, Wis 11, Cha 11
 Skills:	Listen +11, Spot +12
-Feats:	Alertness, Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Mobility, Spring Attack, Weapon FinesseB
+Feats:	Alertness, Combat Reflexes, Dodge, Flyby Attack, Improved Initiative B, Mobility, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	7
@@ -196,7 +196,7 @@ Special Qualities:	Damage reduction 10/–, darkvision 60 ft., elemental traits
 Saves:	Fort +11, Ref +22, Will +9
 Abilities:	Str 20, Dex 31, Con 18, Int 8, Wis 11, Cha 11
 Skills:	Listen +14, Spot +14
-Feats:	Alertness, Blind-Fight, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon FinesseB
+Feats:	Alertness, Blind-Fight, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	9
@@ -226,7 +226,7 @@ Special Qualities:	Damage reduction 10/–, darkvision 60 ft., elemental traits
 Saves:	Fort +12, Ref +25, Will +10
 Abilities:	Str 22, Dex 33, Con 18, Int 10, Wis 11, Cha 11
 Skills:	Listen +29, Spot +29
-Feats:	Alertness, Blind-Fight, Cleave, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon FinesseB
+Feats:	Alertness, Blind-Fight, Cleave, Combat Reflexes, Flyby Attack, Improved Initiative B, Iron Will, Mobility, Power Attack, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Air
 Organization:	Solitary
 Challenge Rating:	11
@@ -248,11 +248,11 @@ When summoned to the Material Plane, an earth elemental consists of whatever typ
 Earth elementals speak Terran but rarely choose to do so.
 COMBAT
 
-Though an earth elemental moves slowly, it is a relentless opponent. It can travel though solid ground or stone as easily as humans walk on the earth’s surface. It cannot swim, however, and must either walk around a body of water or go through the ground under it. An earth elemental can move along the bottom of a body of water but prefers not to.
+Though an earth elemental moves slowly, it is a relentless opponent. It can travel though solid ground or stone as easily as humans walk on the earth's surface. It cannot swim, however, and must either walk around a body of water or go through the ground under it. An earth elemental can move along the bottom of a body of water but prefers not to.
 
 Earth Mastery (Ex): An earth elemental gains a +1 bonus on attack and damage rolls if both it and its foe are touching the ground. If an opponent is airborne or waterborne, the elemental takes a –4 penalty on attack and damage rolls. (These modifiers are not included in the statistics block.)
 
-Push (Ex): An earth elemental can start a bull rush maneuver without provoking an attack of opportunity. The combat modifiers given in Earth Mastery, above, also apply to the elemental’s opposed Strength checks.
+Push (Ex): An earth elemental can start a bull rush maneuver without provoking an attack of opportunity. The combat modifiers given in Earth Mastery, above, also apply to the elemental's opposed Strength checks.
 
 Earth Glide (Ex): An earth elemental can glide through stone, dirt, or almost any other sort of earth except metal as easily as a fish swims through water. Its burrowing leaves behind no tunnel or hole, nor does it create any ripple or other signs of its presence. A move earth spell cast on an area containing a burrowing earth elemental flings the elemental back 30 feet, stunning the creature for 1 round unless it succeeds on a DC 15 Fortitude save.
 
@@ -445,9 +445,9 @@ COMBAT
 
 A fire elemental is a fierce opponent that attacks its enemies directly and savagely. It takes joy in burning the creatures and objects of the Material Plane to ashes.
 
-Burn (Ex): A fire elemental’s slam attack deals bludgeoning damage plus fire damage from the elemental’s flaming body. Those hit by a fire elemental‘s slam attack also must succeed on a Reflex save or catch on fire. The flame burns for 1d4 rounds. The save DC varies with the elemental’s size (see the table below). A burning creature can take a move action to put out the flame. The save DC is Constitution- based.
+Burn (Ex): A fire elemental's slam attack deals bludgeoning damage plus fire damage from the elemental's flaming body. Those hit by a fire elemental's slam attack also must succeed on a Reflex save or catch on fire. The flame burns for 1d4 rounds. The save DC varies with the elemental's size (see the table below). A burning creature can take a move action to put out the flame. The save DC is Constitution- based.
 
-Creatures hitting a fire elemental with natural weapons or unarmed attacks take fire damage as though hit by the elemental’s attack, and also catch on fire unless they succeed on a Reflex save.
+Creatures hitting a fire elemental with natural weapons or unarmed attacks take fire damage as though hit by the elemental's attack, and also catch on fire unless they succeed on a Reflex save.
 
 Fire Elemental Sizes
 Elemental	Height	Weight	Burn Save DC
@@ -474,7 +474,7 @@ Special Qualities:	Darkvision 60 ft., elemental traits, immunity to fire, vulner
 Saves:	Fort +0, Ref +4, Will +0
 Abilities:	Str 10, Dex 13, Con 10, Int 4, Wis 11, Cha 11
 Skills:	Listen +2, Spot +3
-Feats:	Dodge, Improved InitiativeB, Weapon FinesseB
+Feats:	Dodge, Improved Initiative B, Weapon Finesse B
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	1
@@ -505,7 +505,7 @@ Special Qualities:	Darkvision 60 ft., elemental traits, immunity to fire, vulner
 Saves:	Fort +3, Ref +7, Will +1
 Abilities:	Str 12, Dex 17, Con 14, Int 4, Wis 11, Cha 11
 Skills:	Listen +3, Spot +4
-Feats:	Dodge, Improved InitiativeB, Mobility, Weapon FinesseB
+Feats:	Dodge, Improved Initiative B, Mobility, Weapon Finesse B
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	3
@@ -536,7 +536,7 @@ Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits, 
 Saves:	Fort +5, Ref +11, Will +2
 Abilities:	Str 14, Dex 21, Con 16, Int 6, Wis 11, Cha 11
 Skills:	Listen +5, Spot +6
-Feats:	Dodge, Improved Initiative B, Mobility, Spring Attack, Weapon FinesseB
+Feats:	Dodge, Improved Initiative B, Mobility, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	5
@@ -566,7 +566,7 @@ Special Qualities:	Damage reduction 5/–, darkvision 60 ft., elemental traits, 
 Saves:	Fort +9, Ref +17, Will +7
 Abilities:	Str 18, Dex 25, Con 18, Int 6, Wis 11, Cha 11
 Skills:	Listen +11, Spot +12
-Feats:	Alertness, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon FinesseB
+Feats:	Alertness, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon Finesse B
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	7
@@ -596,7 +596,7 @@ Special Qualities:	Damage reduction 10/–, darkvision 60 ft., elemental traits,
 Saves:	Fort +11, Ref +20, Will +9
 Abilities:	Str 20, Dex 27, Con 18, Int 6, Wis 11, Cha 11
 Skills:	Listen +14, Spot +14
-Feats:	Alertness, Blind Fight, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon FinesseB, Weapon Focus (slam)
+Feats:	Alertness, Blind-Fight, Combat Reflexes, Dodge, Improved Initiative B, Iron Will, Mobility, Spring Attack, Weapon Finesse B, Weapon Focus (slam)
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	9
@@ -626,7 +626,7 @@ Special Qualities:	Damage reduction 10/–, darkvision 60 ft., elemental traits,
 Saves:	Fort +14, Ref +23, Will +10
 Abilities:	Str 22, Dex 29, Con 18, Int 6, Wis 11, Cha 11
 Skills:	Listen +28, Spot +29
-Feats:	Alertness, Blind Fight, Combat Reflexes, Dodge, Improved Initiative B, Great Fortitude, Iron Will, Mobility, Spring Attack, Weapon FinesseB, Weapon Focus (slam)
+Feats:	Alertness, Blind-Fight, Combat Reflexes, Dodge, Improved Initiative B, Great Fortitude, Iron Will, Mobility, Spring Attack, Weapon Finesse B, Weapon Focus (slam)
 Environment:	Elemental Plane of Fire
 Organization:	Solitary
 Challenge Rating:	11
@@ -643,7 +643,7 @@ Elder	40 ft.	12 lb.	26
 
 WATER ELEMENTAL
 
-A water elemental can’t venture more than 180 feet from the body of water from which it was conjured.
+A water elemental can't venture more than 180 feet from the body of water from which it was conjured.
 
 Water elementals speak Aquan but rarely choose to do so.
 COMBAT
@@ -654,19 +654,19 @@ Water Mastery (Ex): A water elemental gains a +1 bonus on attack and damage roll
 
 A water elemental can be a serious threat to a ship that crosses its path. An elemental can easily overturn small craft (5 feet of length per Hit Die of the elemental) and stop larger vessels (10 feet long per HD). Even large ships (20 feet long per HD) can be slowed to half speed.
 
-Drench (Ex): The elemental’s touch puts out torches, campfires, exposed lanterns, and other open flames of nonmagical origin if these are of Large size or smaller. The creature can dispel magical fire it touches as dispel magic (caster level equals elemental’s HD).
+Drench (Ex): The elemental's touch puts out torches, campfires, exposed lanterns, and other open flames of nonmagical origin if these are of Large size or smaller. The creature can dispel magical fire it touches as dispel magic (caster level equals elemental's HD).
 
-Vortex (Su): The elemental can transform itself into a whirlpool once every 10 minutes, provided it is underwater, and remain in that form for up to 1 round for every 2 HD it has. In vortex form, the elemental can move through the water or along the bottom at its swim speed. The vortex is 5 feet wide at the base, up to 30 feet wide at the top, and 10 feet or more tall, depending on the elemental’s size. The elemental controls the exact height, but it must be at least 10 feet.
+Vortex (Su): The elemental can transform itself into a whirlpool once every 10 minutes, provided it is underwater, and remain in that form for up to 1 round for every 2 HD it has. In vortex form, the elemental can move through the water or along the bottom at its swim speed. The vortex is 5 feet wide at the base, up to 30 feet wide at the top, and 10 feet or more tall, depending on the elemental's size. The elemental controls the exact height, but it must be at least 10 feet.
 
-The elemental’s movement while in vortex form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the vortex if it touches or enters the vortex, or if the elemental moves into or through the creature’s space.
+The elemental's movement while in vortex form does not provoke attacks of opportunity, even if the elemental enters the space another creature occupies. Another creature might be caught in the vortex if it touches or enters the vortex, or if the elemental moves into or through the creature's space.
 
-Creatures one or more size categories smaller than the elemental might take damage when caught in the vortex (see the table below for details) and may be swept up by it. An affected creature must succeed on a Reflex save when it comes into contact with the vortex or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful currents, automatically taking damage each round. An affected creature is allowed a Reflex save each round to escape the vortex. The creature still takes damage, but can leave if the save is successful. The DC for saves against the vortex’s effects varies with the elemental’s size. The save DC is Strength-based.
+Creatures one or more size categories smaller than the elemental might take damage when caught in the vortex (see the table below for details) and may be swept up by it. An affected creature must succeed on a Reflex save when it comes into contact with the vortex or take the indicated damage. It must also succeed on a second Reflex save or be picked up bodily and held suspended in the powerful currents, automatically taking damage each round. An affected creature is allowed a Reflex save each round to escape the vortex. The creature still takes damage, but can leave if the save is successful. The DC for saves against the vortex's effects varies with the elemental's size. The save DC is Strength-based.
 
-Creatures trapped in the vortex cannot move except to go where the elemental carries them or to escape the whirlwind. Creatures caught in the whirlwind can otherwise act normally, but must make a Concentration check (DC 10 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the vortex at one time as will fit inside the vortex’s volume.
+Creatures trapped in the vortex cannot move except to go where the elemental carries them or to escape the whirlwind. Creatures caught in the whirlwind can otherwise act normally, but must make a Concentration check (DC 10 + spell level) to cast a spell. Creatures caught in the whirlwind take a –4 penalty to Dexterity and a –2 penalty on attack rolls. The elemental can have only as many creatures trapped inside the vortex at one time as will fit inside the vortex's volume.
 
 The elemental can eject any carried creatures whenever it wishes, depositing them wherever the vortex happens to be. A summoned elemental always ejects trapped creatures before returning to its home plane.
 
-If the vortex’s base touches the bottom, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the vortex’s height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.
+If the vortex's base touches the bottom, it creates a swirling cloud of debris. This cloud is centered on the elemental and has a diameter equal to half the vortex's height. The cloud obscures all vision, including darkvision, beyond 5 feet. Creatures 5 feet away have concealment, while those farther away have total concealment.
 
 Those caught in the cloud must make a Concentration check (DC 15 + spell level) to cast a spell.
 
@@ -891,7 +891,7 @@ Alignment:	Usually neutral evil
 Advancement:	8–10 HD (Large); 11–21 HD (Huge)
 Level Adjustment:	—
 
-Belkers are creatures from the Plane of Air. They are composed primarily of smoke. Although undeniably evil, they are very reclusive and usually have no interest in the affairs of others. A belker’s winged shape makes it look distinctly demonic. It is about 7 feet long and weighs about 8 pounds.
+Belkers are creatures from the Plane of Air. They are composed primarily of smoke. Although undeniably evil, they are very reclusive and usually have no interest in the affairs of others. A belker's winged shape makes it look distinctly demonic. It is about 7 feet long and weighs about 8 pounds.
 
 Belkers speak Auran.
 COMBAT
@@ -938,7 +938,7 @@ COMBAT
 
 Psi-Like Abilities: At will—control object, control sound, detect psionics, empty mind, mind thrust (2d10, DC 13*); 3/day—psionic dimension door. Manifester level 2nd. The save DCs are Charisma-based.
 
-*Includes augmentation for the crysmal’s manifester level.
+*Includes augmentation for the crysmal's manifester level.
 
 Skills: Crysmals have a +8 racial bonus on Appraise checks and Spot checks.
 
@@ -982,7 +982,7 @@ An invisible stalker can be killed only when it is on the Elemental Plane of Air
 
 Natural Invisibility (Su): This ability is constant, allowing a stalker to remain invisible even when attacking. This ability is inherent and not subject to the invisibility purge spell.
 
-Improved Tracking (Ex): An invisible stalker is a consummate tracker and makes Spot checks instead of the usual Survival checks to trace a creature’s passage.
+Improved Tracking (Ex): An invisible stalker is a consummate tracker and makes Spot checks instead of the usual Survival checks to trace a creature's passage.
 
 
 MAGMIN
@@ -1016,9 +1016,9 @@ COMBAT
 
 Although small, magmins are dangerous opponents. Their touch is effective against those who lack protection or immunity from heat and flames, but if faced with opponents who have immunity to fire, magmins rely on their slam attack. In any case, magmins are not valiant fighters. They usually flee if injured, although often only far enough to set up a fiery ambush for their enemies.
 
-A magmin’s natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
+A magmin's natural weapons are treated as magic weapons for the purpose of overcoming damage reduction.
 
-Combustion (Ex): Anyone a magmin touches must succeed on a DC 12 Reflex save or take an extra 1d8 points of fire damage as clothes ignite or armor becomes searing hot. The damage continues for another 1d4+2 rounds after the magmin’s last successful attack. Magmins can also ignite flammable materials with a touch. The save DC is Constitution-based.
+Combustion (Ex): Anyone a magmin touches must succeed on a DC 12 Reflex save or take an extra 1d8 points of fire damage as clothes ignite or armor becomes searing hot. The damage continues for another 1d4+2 rounds after the magmin's last successful attack. Magmins can also ignite flammable materials with a touch. The save DC is Constitution-based.
 
 Fiery Aura (Ex): Anyone within 20 feet of a magmin must succeed on a DC 12 Fortitude save or take 1d6 points of heat damage per round from the intense heat. The save DC is Constitution-based.
 

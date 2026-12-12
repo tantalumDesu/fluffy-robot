@@ -41,7 +41,7 @@ _BEAD_TABLE = {
     'healing': 'Wearer can cast his choice of cure serious wounds, remove blindness/deafness, '
                'or remove disease.',
     'karma': 'Wearer casts his spells at +4 caster level. Effect lasts 10 minutes.',
-    'smiting': 'Wearer can cast chaos hammer, holy smite, order’s wrath, or unholy blight '
+    'smiting': 'Wearer can cast chaos hammer, holy smite, order\'s wrath, or unholy blight '
                '(Will DC 17 partial).',
     'summons': 'Summons a powerful creature of appropriate alignment from the Outer Planes '
                '(an angel, devil, etc.) to aid the wearer for one day.',
@@ -130,8 +130,8 @@ def link_strand_profiles(items, lines, source):
                 resolution='caller-side powerful outsider of appropriate alignment from the '
                            'Outer Planes',
                 frivolousPunishment='If the wearer uses the bead of summons to summon a '
-                                    'deity’s emissary frivolously, the deity takes that '
-                                    'character’s items and places a geas upon him as '
+                                    'deity\'s emissary frivolously, the deity takes that '
+                                    'character\'s items and places a geas upon him as '
                                     'punishment in the very least.')
         return spec
 
@@ -178,7 +178,7 @@ def use_bead(core, inventory, encounter, actor_id, instance_id, *, attempt_id, b
     if not isinstance(attempt_id, str) or not attempt_id or attempt_id in inventory.get('resolvedItemUses', {}):
         raise ValueError('A new attempt ID is required')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the activating actor’s turn')
+        raise ValueError('Not the activating actor\'s turn')
     if type(day_id) is not int or day_id < 0:
         raise ValueError('A daily bead use needs the campaign day number')
     item = inventory['itemsByInstanceId'][instance_id]
@@ -188,7 +188,7 @@ def use_bead(core, inventory, encounter, actor_id, instance_id, *, attempt_id, b
         raise ValueError('A strand of prayer beads with a bead inventory is required')
     bead = profile['beadsById'].get(bead_id)
     if not bead:
-        raise ValueError(f'Name one of the strand’s beads: {sorted(profile["beadsById"])}')
+        raise ValueError(f'Name one of the strand\'s beads: {sorted(profile["beadsById"])}')
     state = item['state']
     bead_state = (state.get('beadsById') or {}).get(bead_id) or {}
     if bead_state.get('nonmagical'):
@@ -200,14 +200,14 @@ def use_bead(core, inventory, encounter, actor_id, instance_id, *, attempt_id, b
     if bead['kind'] == 'spell-trigger':
         if not trigger_confirmed:
             raise ValueError('A spell-trigger bead needs the trigger capability confirmed '
-                             '(the spell on the wearer’s list or Use Magic Device)')
+                             '(the spell on the wearer\'s list or Use Magic Device)')
         if spell_id not in bead['spells']:
             raise ValueError(f'The bead of {bead_id} casts one of: {sorted(bead["spells"])}')
         if type(caster_level) is not int or caster_level < 1:
             raise ValueError('Confirm a positive caster level (the prose states none)')
         catalog = core['effects']['spellEffectsBySpellId']
         if spell_id not in catalog:
-            raise ValueError(f'The bead’s spell has no typed effects: {spell_id}')
+            raise ValueError(f'The bead\'s spell has no typed effects: {spell_id}')
         needs_die = any(isinstance(e.get('amount'), dict) and e['amount'].get('dice')
                         or e.get('dice') for e in catalog[spell_id])
         if needs_die and roll_die is None:

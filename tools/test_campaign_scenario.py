@@ -90,7 +90,7 @@ class CampaignScenarioTest(unittest.TestCase):
         # An award crossing into level 4 requires exactly one class choice.
         with self.assertRaisesRegex(ValueError, 'Choose exactly one class'):
             advance_level_history(CORE, choices, xp, 3000)
-        # …and a class choice without a crossing is refused.
+        # ...and a class choice without a crossing is refused.
         with self.assertRaisesRegex(ValueError, 'Choose exactly one class'):
             advance_level_history(CORE, choices, xp, 100, class_id='wizard')
         # Brew Potion becomes selectable at caster level 3.

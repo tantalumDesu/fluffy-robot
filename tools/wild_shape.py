@@ -143,7 +143,7 @@ def assume_elemental_form(core, state, encounter, actor_id, class_levels, *,
     if block is None:
         raise ValueError(f'No transcribed elemental block for {block_id}')
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the druid’s turn')
+        raise ValueError('Not the druid\'s turn')
     spent = spend_action(encounter, 'standard')
     clock = encounter_clock(encounter)
     expiry = expiry_at(clock, 'hour', plan['duration']['amount'])
@@ -170,7 +170,7 @@ def revert_elemental_form(core, state, encounter, actor_id, *, attempt_id):
     not refunded — the daily budget counts uses, not active time.
     """
     if encounter['index'] < 0 or encounter['order'][encounter['index']] != actor_id:
-        raise ValueError('Not the druid’s turn')
+        raise ValueError('Not the druid\'s turn')
     usage = _usage_state(state, actor_id)
     if not usage.get('activeForm'):
         raise ValueError('No elemental form is active')

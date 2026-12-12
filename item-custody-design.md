@@ -48,7 +48,7 @@ nothing is silently lost.
 ## Verified lifecycle and current limits
 
 [Custody tests](tools/test_item_custody.py) move nested gear from a character to an ordinary puller
-and then a Paladin mount. They check that dismissal hides the mount’s gear, recall restores access,
+and then a Paladin mount. They check that dismissal hides the mount's gear, recall restores access,
 and death leaves the container and its contents at a confirmed world location. The ledger also
 handles mundane purchases and sales, a copper-valued purse, tracked storage, and explicit
 leave-behind. Stated container content limits, the saddlebags' mount-only light load, container wear

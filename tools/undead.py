@@ -47,8 +47,8 @@ _BASE_GOBLIN = dict(size='Small', hitDice=1, strength=11, dexterity=15, constitu
                            '1 HD (1d8), Str 11, Dex 15, Con 10, 30 ft.')
 _BASE_HUMAN_COMMONER = dict(size='Medium', hitDice=1, strength=10, dexterity=10,
                             constitution=10, speedFt=30, hands=2,
-                            source='the human commoner behind the file’s own Human '
-                                   'Commoner Zombie block (Str 12 −2, Dex 8 +2, Wis 10)')
+                            source='the human commoner behind the file\'s own Human '
+                                   'Commoner Zombie block (Str 12 –2, Dex 8 +2, Wis 10)')
 _BASE_WOLF = dict(size='Medium', hitDice=2, strength=13, dexterity=15, constitution=15,
                   speedFt=50, hands=0, naturalWeapon=dict(name='bite', damageText='1d6',
                                                           note='1d6+1 at Str 13 in the base block'),
@@ -76,7 +76,7 @@ def _template_lines(lines):
 
 def _block_bounds(text_lines, title):
     """A sample block's line range: its ALL-CAPS title through the blank line
-    before the trailing prose (the shared 'Skeletons are…'/'Zombies are…')."""
+    before the trailing prose (the shared 'Skeletons are...'/'Zombies are...')."""
     start, = (i for i, row in enumerate(text_lines) if row.rstrip() == title)
     for end in range(start + 1, len(text_lines)):
         if text_lines[end].startswith('Skeletons are the animated bones') or \
@@ -157,7 +157,7 @@ def _derived_record(figure, template_tables_line):
         claw_bonus = bab + str_bonus
         attack_text = f'2 claws +{claw_bonus} melee ({claw_damage})'
         attack = [dict(count=2, name='claws', attackBonus=claw_bonus, damageText=claw_damage)]
-        feats = 'Improved Initiative'
+        feats = 'Improved Initiative B'
         qualities = ['Damage reduction 5/bludgeoning', 'darkvision 60 ft.',
                      'immunity to cold', 'undead traits']
         dr = dict(amount=5, damageType='bludgeoning')
@@ -175,24 +175,24 @@ def _derived_record(figure, template_tables_line):
             attack_text = f'Bite +{slam_bonus} melee ({bite}) or slam +{slam_bonus} ' \
                           f'melee ({slam})'
             attack = [_attack('bite', slam_bonus, bite), _attack('slam', slam_bonus, slam)]
-            retained = f' The bite is the wolf’s retained natural weapon ({bite}).'
+            retained = f' The bite is the wolf\'s retained natural weapon ({bite}).'
         else:
             attack_text = f'Slam +{slam_bonus} melee ({slam_damage}+{str_bonus})'
             attack = [_attack('slam', slam_bonus, f'{slam_damage}+{str_bonus}')]
-        feats = 'Toughness'
+        feats = 'Toughness B'
         qualities = ['Single actions only', 'Damage reduction 5/slashing',
                      'darkvision 60 ft.', 'undead traits']
         dr = dict(amount=5, damageType='slashing')
         immunities = []
         qualities_text = ('Single actions only, damage reduction 5/slashing, '
                           'darkvision 60 ft., undead traits')
-        hit_dice_note = 'the zombie template doubles the base creature’s Hit Dice'
+        hit_dice_note = 'the zombie template doubles the base creature\'s Hit Dice'
     fort = hd // 3
     ref = hd // 3 + dex_bonus
     will = hd // 2 + 2
     cr = ({1: '1/3', 2: '1/2', 4: '1'}[hd] if template == 'zombie'
           else {1: '1/3', 2: '1'}[hd])
-    speed_note = '; can’t run' if template == 'zombie' else ''
+    speed_note = '; can\'t run' if template == 'zombie' else ''
     classification = f'{"Small" if size == "small" else "Medium"} Undead'
     names = {('goblin-skeleton-small', 'skeleton'): 'Goblin Skeleton, Small',
              ('human-commoner-skeleton-medium', 'skeleton'): 'Human Commoner Skeleton, Medium',

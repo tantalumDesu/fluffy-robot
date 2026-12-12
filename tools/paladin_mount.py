@@ -37,7 +37,7 @@ def transition_mount(core, history, state, event, *, game_seconds, day_id, falle
     link = result.get('mountLink')
     if event in ('call', 'dismiss') and battle is not None:
         if actor_id is None or battle['phase'] not in ('start', 'acting') or battle['order'][battle['index']] != actor_id:
-            raise ValueError('It is not the Paladin’s action phase')
+            raise ValueError('It is not the Paladin\'s action phase')
         battle = spend_action(battle, rules['callAction' if event == 'call' else 'dismissAction'])
     if event == 'call':
         if state.get('expiresAtSeconds') is not None and not status['active']:
@@ -85,7 +85,7 @@ def transition_mount(core, history, state, event, *, game_seconds, day_id, falle
 def update_mount_gear(core, history, state, gear, **clock):
     """Record the complete mount gear list while present; no ownership transfer implied."""
     if not mount_service(core, history, state, **clock)['gearAccessible']:
-        raise ValueError('The special mount’s gear is not accessible')
+        raise ValueError('The special mount\'s gear is not accessible')
     gear = list(gear)
     ids = [entry['instanceId'] for entry in gear]
     if len(ids) != len(set(ids)) or any(entry['itemId'] not in core['inventory']['itemsById'] for entry in gear):

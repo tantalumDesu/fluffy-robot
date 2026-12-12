@@ -110,7 +110,7 @@ class AreaHazardTest(unittest.TestCase):
                          (40, 20))
         self.assertTrue(row['blocksAllSightEvenDarkvision'])
         self.assertEqual(row['icyGround']['walkAtHalfSpeedWithBalanceDc'], 10)
-        self.assertEqual(row['icyGround']['failure'], 'can\u2019t move that round')
+        self.assertEqual(row['icyGround']['failure'], 'can\'t move that round')
         self.assertIn('falls', row['icyGround']['failureBy5OrMore'])
         self.assertTrue(row['extinguishesTorchesAndSmallFires'])
 

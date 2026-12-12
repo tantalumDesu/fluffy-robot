@@ -1,14 +1,53 @@
-"""Normalize the parser-sensitive plain-text canon without reflowing its lines."""
+"""Normalize the parser-sensitive plain-text canon without reflowing its lines.
+
+House style (owner ruling 2026-12-12: "choose one style and stick with it,
+whatever is less likely to cause confusion"):
+
+- The characters a reader types and searches for are ASCII: straight
+  apostrophes and quotation marks (' and "), the letter x for multiplication
+  and crit multipliers ("x3", "2d6x10"), "/" for division, "..." for an
+  ellipsis, and a plain space for a narrow no-break space.
+- A minus sign is the en dash, as in ranges: "\u20134 penalty", "+0/\u20135",
+  "1d4\u20133", "19\u201320". The canon already printed it so in its stat blocks; the
+  U+2212 minus sign and the hyphen-minus join it. A hyphen stays a hyphen in
+  compounds, mixed numbers ("2-1/2 feet") and dates ("2026-12-04").
+- The em dash keeps its uses: a dash-printed value and an aside.
+"""
 import argparse
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Typographic character -> house-style text.
+STYLE_MAP = str.maketrans({'\u2019': "'", '\u2018': "'", '\u201c': '"', '\u201d': '"',
+                           '\u00d7': 'x', '\u00b4': "'", '\u00f7': '/', '\u202f': ' ',
+                           '\u2026': '...', '\u2212': '\u2013'})
+
+_LEADING_MINUS = re.compile(r'(?<![\w\-\u2013\u2014.])-(?=\d)')
+_BETWEEN_DIGITS = re.compile(r'(?<=\d)-(?=\d)')
+
+
+def minus_style(line):
+    """Set the hyphen-minus used as a minus sign or range dash as an en dash."""
+    line = _LEADING_MINUS.sub('\u2013', line)
+
+    def between(match):
+        before, after = line[:match.start()], line[match.end():]
+        if re.match(r'\d+/\d', after):                       # 2-1/2 (a mixed number)
+            return '-'
+        if re.search(r'(?<!\d)\d{4}$', before) and re.match(r'\d{2}-\d{2}(?!\d)', after):
+            return '-'                                        # 2026-12-04 (a date)
+        if re.search(r'(?<!\d)\d{4}-\d{2}$', before) and re.match(r'\d{2}(?!\d)', after):
+            return '-'
+        return '\u2013'
+    return _BETWEEN_DIGITS.sub(between, line)
+
 
 def format_text(text):
-    """Use LF and unpadded tab-delimited cells while retaining lines and empty cells."""
-    lines = text.splitlines()
+    """Use LF, unpadded tab-delimited cells and the house-style characters,
+    retaining lines and empty cells."""
+    lines = text.translate(STYLE_MAP).splitlines()
     result = []
     for line in lines:
         if not line.strip(' \t'):
@@ -16,7 +55,7 @@ def format_text(text):
         else:
             # A trailing tab is an empty final column, not trailing whitespace.
             line = re.sub(r' *\t *', '\t', line).rstrip(' ')
-            result.append(line)
+            result.append(minus_style(line))
     return '\n'.join(result) + ('\n' if result else '')
 
 
