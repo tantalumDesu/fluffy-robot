@@ -44,8 +44,8 @@ def _is_vehicle(core, item_id):
     return 'pulledVehicle' in core['inventory']['itemsById'][item_id]
 
 
-def _weight_lb(core, item_id):
-    pounds = core['inventory']['itemsById'][item_id].get('weightLb')
+def _weight_lb(core, item_id, item=None):
+    pounds = (item or {}).get('weightLbOverride', core['inventory']['itemsById'][item_id].get('weightLb'))
     if pounds is None:
         raise ValueError(f'Unknown weight for {item_id}; a content limit cannot be checked')
     return Decimal(str(pounds))
@@ -54,7 +54,7 @@ def _weight_lb(core, item_id):
 def _content_weight_lb(core, items, container_id, *, exclude=()):
     """Own-weight sum of the container's descendants, each counted exactly once."""
     descendants = _subtree(items, container_id) - {container_id} - set(exclude)
-    return sum((_weight_lb(core, items[key]['itemId']) for key in descendants), Decimal(0))
+    return sum((_weight_lb(core, items[key]['itemId'], items[key]) for key in descendants), Decimal(0))
 
 
 def _container_capacity_lb(core, state, items, container_id):
@@ -102,8 +102,12 @@ def _available(root, unavailable):
 def _location(core, items, location):
     kind = location.get('kind')
     field = {'carrier': 'actorId', 'container': 'containerInstanceId', 'world': 'locationId'}.get(kind)
-    if not field or not isinstance(location.get(field), str) or not location[field]:
+    if not field or (kind != 'world' and
+                     (not isinstance(location.get(field), str) or not location[field])):
         raise ValueError('Invalid item location')
+    if kind == 'world' and location.get('locationId') is not None and (
+            not isinstance(location['locationId'], str) or not location['locationId']):
+        raise ValueError('Invalid world location')
     if kind == 'container':
         host = items.get(location[field])
         if (not host or core['inventory']['itemsById'][host['itemId']].get('baseItemId', host['itemId'])
@@ -122,11 +126,20 @@ def _clear_equipment(state, instance_ids):
             assignments.pop(instance_id, None)
 
 
-def add_item(core, state, item_id, location, *, owner_id=None, instance_id=None, item_state=None):
+def add_item(core, state, item_id, location, *, owner_id=None, instance_id=None, item_state=None,
+             weight_lb=None):
     """Register purchased, granted, or discovered gear without changing funds."""
     core = effective_item_core(core, state)
     if item_id not in core['inventory']['itemsById']:
         raise ValueError('Unknown catalogue item')
+    if weight_lb is not None:
+        try:
+            weight = Decimal(str(weight_lb))
+        except Exception as exc:
+            raise ValueError('Weight override must be a known nonnegative number') from exc
+        if not weight.is_finite() or weight < 0:
+            raise ValueError('Weight override must be a known nonnegative number')
+        weight_lb = float(weight)
     out = deepcopy(state)
     items = out['itemsByInstanceId']
     prefix = re.sub(r'[^A-Za-z0-9]', '', owner_id or '') or 'UNOWNED'
@@ -139,10 +152,14 @@ def add_item(core, state, item_id, location, *, owner_id=None, instance_id=None,
     if _is_vehicle(core, item_id) and target['kind'] != 'world':
         raise ValueError('A pulled vehicle is held at a world location, never carried or nested')
     if target['kind'] == 'container':
-        _check_container_capacity(core, state, items, target, incoming_lb=_weight_lb(core, item_id))
+        _check_container_capacity(core, state, items, target,
+                                  incoming_lb=_weight_lb(core, item_id, {'weightLbOverride': weight_lb}
+                                                         if weight_lb is not None else {}))
     items[key] = dict(instanceId=key, itemId=item_id, originalOwnerId=owner_id,
                       currentOwnerId=owner_id, location=target,
                       state=deepcopy(item_state or {}))
+    if weight_lb is not None:
+        items[key]['weightLbOverride'] = weight_lb
     return out, key
 
 
@@ -154,7 +171,11 @@ def buy_items(core, state, buyer_id, quantities_by_item_id, **context):
     created = []
     for line in receipt['lines']:
         for _ in range(line['quantity']):
-            out, key = add_item(core, out, line['itemId'], dict(kind='carrier', actorId=buyer_id), owner_id=buyer_id)
+            if _is_vehicle(core, line['itemId']):
+                location = dict(kind='world', stored=True, storedByActorId=buyer_id)
+            else:
+                location = dict(kind='carrier', actorId=buyer_id)
+            out, key = add_item(core, out, line['itemId'], location, owner_id=buyer_id)
             created.append(key)
     out['balancesCp'][buyer_id] = receipt['remainingCp']
     return out, dict(receipt, instanceIds=created)
@@ -175,7 +196,7 @@ def move_item(core, state, instance_id, destination, *, access_confirmed=False, 
         raise ValueError('A pulled vehicle is held at a world location, never carried or nested')
     if target['kind'] == 'container':
         moved = _subtree(items, instance_id)
-        incoming = sum((_weight_lb(core, items[key]['itemId']) for key in moved), Decimal(0))
+        incoming = sum((_weight_lb(core, items[key]['itemId'], items[key]) for key in moved), Decimal(0))
         _check_container_capacity(core, state, items, target, exclude=moved, incoming_lb=incoming)
     items[instance_id]['location'] = target
     _available(_root(items, instance_id), unavailable)
@@ -192,18 +213,22 @@ def transfer_item(core, state, instance_id, new_owner_id, destination, **access)
     return out
 
 
-def drop_item(core, state, instance_id, location_id, **access):
+def drop_item(core, state, instance_id, location_id=None, **access):
     root = _root(state['itemsByInstanceId'], instance_id)
-    destination = dict(kind='world', locationId=location_id, dropped=True)
+    destination = dict(kind='world', dropped=True)
+    if location_id is not None:
+        destination['locationId'] = location_id
     if root['kind'] == 'carrier':
         destination['droppedByActorId'] = root['actorId']
     return move_item(core, state, instance_id, destination, **access)
 
 
-def store_item(core, state, instance_id, location_id, **access):
-    """Set an item aside at a tracked world location without abandoning it."""
+def store_item(core, state, instance_id, location_id=None, **access):
+    """Set an item aside in tracked world custody without requiring a location identifier."""
     root = _root(state['itemsByInstanceId'], instance_id)
-    destination = dict(kind='world', locationId=location_id, stored=True)
+    destination = dict(kind='world', stored=True)
+    if location_id is not None:
+        destination['locationId'] = location_id
     actor = root.get('actorId') or root.get('storedByActorId') or root.get('droppedByActorId')
     if actor is not None:
         destination['storedByActorId'] = actor
@@ -222,7 +247,7 @@ def preview_leave_behind(core, state, instance_id):
     core = effective_item_core(core, state)
     items = state['itemsByInstanceId']
     removed = _leave_set(items, instance_id)
-    return dict(instanceId=instance_id, locationId=items[instance_id]['location']['locationId'],
+    return dict(instanceId=instance_id, locationId=items[instance_id]['location'].get('locationId'),
                 requiresContentsConfirmation=len(removed) > 1,
                 items=[dict(instanceId=key, itemId=items[key]['itemId'],
                             name=core['inventory']['itemsById'][items[key]['itemId']]['name'],
@@ -310,7 +335,9 @@ def inventory_for(core, state, actor_id, *, unavailable_actor_ids=()):
         root = _root(items, key)
         if root.get('actorId') == actor_id and available:
             carried.append(key)
-            pounds = core['inventory']['itemsById'][item['itemId']].get('weightLb')
+            pounds = _weight_lb(core, item['itemId'], item) if (
+                item.get('weightLbOverride') is not None or
+                core['inventory']['itemsById'][item['itemId']].get('weightLb') is not None) else None
             if pounds is None:
                 unknown.append(key)
             else:
@@ -362,8 +389,6 @@ def transition_mount_inventory(core, history, mount_state, inventory_state, even
         carrier = outcome['mountInstanceId']
         roots = [key for key, item in inventory['itemsByInstanceId'].items()
                  if item['location'] == dict(kind='carrier', actorId=carrier)]
-        if roots and not drop_location_id:
-            raise ValueError('Confirm the mount death drop location')
         for key in roots:
             inventory = drop_item(core, inventory, key, drop_location_id, access_confirmed=True)
         outcome['droppedInstanceIds'] = roots
@@ -412,7 +437,11 @@ def quote_sale(core, state, seller_id, instance_ids):
             raise ValueError('Only the current owner can sell an item')
         root = _root(items, key)
         _available(root, _unavailable(state))
-        if root['kind'] != 'carrier':
+        is_vehicle = _is_vehicle(core, item['itemId'])
+        if is_vehicle:
+            if root['kind'] != 'world':
+                raise ValueError('A pulled vehicle must remain at its world location for sale')
+        elif root['kind'] != 'carrier':
             raise ValueError('Retrieve the item before selling it')
         if len(_subtree(items, key)) != 1:
             raise ValueError('Empty the container before selling it')
@@ -444,8 +473,13 @@ def sell_items(core, state, seller_id, merchant_id, instance_ids, *, sale_confir
     receipt = quote_sale(core, state, seller_id, instance_ids)
     out = state
     for line in receipt['lines']:
+        item = out['itemsByInstanceId'][line['instanceId']]
+        if _is_vehicle(core, item['itemId']):
+            destination = deepcopy(item['location'])
+        else:
+            destination = dict(kind='carrier', actorId=merchant_id)
         out = transfer_item(core, out, line['instanceId'], merchant_id,
-                            dict(kind='carrier', actorId=merchant_id), access_confirmed=True)
+                            destination, access_confirmed=True)
     out['balancesCp'][seller_id] = receipt['resultingBalanceCp']
     return out, receipt
 

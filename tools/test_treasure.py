@@ -24,6 +24,25 @@ class TreasureGeneratorTests(unittest.TestCase):
     def setUpClass(cls):
         cls.tables = _tables()
 
+    def test_generated_treasure_exposes_canonical_weights_and_marks_unknown_loads(self):
+        result = generate_treasure(9, rng=random.Random(147))
+        catalogue = _core()['inventory']['itemsById']
+        for entry in result['items']['items']:
+            candidate_ids = (entry.get('coreItemId'), entry.get('baseItemId'), entry.get('itemId'))
+            source_id = next((item_id for item_id in candidate_ids if item_id in catalogue), None)
+            if source_id is None and entry.get('details'):
+                source_id = next((entry['details'].get(key) for key in ('baseItemId', 'itemId')
+                                  if entry['details'].get(key) in catalogue), None)
+            self.assertIn('weightLb', entry)
+            if source_id:
+                self.assertEqual(entry['weightLb'], catalogue[source_id].get('weightLb'))
+                self.assertEqual(entry['weightSourceItemId'], source_id)
+            else:
+                self.assertIsNone(entry['weightLb'])
+        for entry in result['goods']['items']:
+            self.assertIn('weightLb', entry)
+            self.assertIsNone(entry['weightLb'])
+
     def test_all_treasure_level_ranges_cover_one_to_one_hundred(self):
         table = next(t for t in self.tables if t['name'] == 'Treasure Level')
         for level in range(1, 21):

@@ -8,6 +8,15 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-13 — pulled-vehicle commerce and custody
+
+- Enabled ordinary purchases and merchant sales for all 14 pulled vehicle catalogue entries.
+- Vehicle purchases use generic world-held custody without requiring campaign-specific location IDs;
+  sale transfers ownership without moving the vehicle into an impossible carrier inventory. Existing
+  vehicle cargo remains attached.
+- Added regression coverage for each vehicle's purchase, offer, completed sale, and required
+  purchase location.
+
 ## 2026-12-03 — class sweeps, spell families, the item-system audit, gaps 1–4 and 6
 
 Commits, oldest first: `77c0837`, `8efddc6`, `458a65c`, `9bff7a1`, `9849ba0`, `6234808`, `5678e32`,

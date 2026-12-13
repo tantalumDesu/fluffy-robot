@@ -34,9 +34,10 @@ somebody else put in it.
 
 For a dismissed Paladin mount, leave the custody links intact and mark its carrier root unavailable:
 no descendant can be accessed, equipped by someone else, or retrieved remotely. On mount death,
-relocate the top-level gear to the confirmed world location; leave container relationships intact.
-Neither case requires minting replacement IDs. The ledger-backed mount transition is implemented. Do
-not populate the legacy mount gear list alongside ledger custody.
+relocate top-level gear to tracked world custody; a descriptive location ID is optional, and
+container relationships stay intact. Neither case requires minting replacement IDs. The
+ledger-backed mount transition is implemented. Do not populate the legacy mount gear list alongside
+ledger custody.
 
 Show a dropped instance on the sheet as **Dropped**, without counting it as carried or equipped.
 This is a view of the same instance at a world location, not a second inventory record. Pickup
@@ -51,8 +52,16 @@ nothing is silently lost.
 and then a Paladin mount. They check that dismissal hides the mount's gear, recall restores access,
 and death leaves the container and its contents at a confirmed world location. The ledger also
 handles mundane purchases and sales, a copper-valued purse, tracked storage, and explicit
-leave-behind. Stated container content limits, the saddlebags' mount-only light load, container wear
-slots, and vehicle cargo are enforced; reach stays caller-confirmed.
+leave-behind. All 14 pulled vehicle catalogue entries can be purchased and sold: purchase requires a
+generic world-held custody record with no campaign-specific location ID, and that record remains
+unchanged through sale while ownership changes. World location IDs remain optional for
+campaign-agnostic play. Dropping, storage, party-member removal, vehicle purchase, and mount-death
+custody transitions all work without a campaign map or location identifier. Vehicles cannot be
+assigned to a character inventory or nested in another container. Standard merchant offers continue
+to use the configured sale fraction of listed market price; linked magical items without a supported
+listed price remain unavailable for ordinary purchase or sale until their pricing basis is defined.
+Stated container content limits, the saddlebags' mount-only light load, container wear slots, and
+vehicle cargo are enforced; reach stays caller-confirmed.
 
 Magic arms and armor use the ledger for composed loot. Immediate magic item uses share inventory,
 encounter actions and effect state, and timed wondrous items and tomes keep their own item or

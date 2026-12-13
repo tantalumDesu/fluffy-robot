@@ -60,7 +60,11 @@ for probabilities and multipliers. Check `followUpRequired` on the preview and `
 flagged items before awarding loot. The Ring of Meld into Stone resolves separately from the earth
 elemental command ring. Grouped spells and potion/oil forms expose `itemChoices` for the DM. Major
 scroll rolls 86–95 select 8th level and 96–100 select 9th level. This is a read-only DM preview; it
-does not add treasure to a ledger or assign ownership. See the [treasure audit](TREASURE-AUDIT.md).
+does not add treasure to a ledger or assign ownership. Resolved catalogue-backed items expose
+`weightLb` from their canonical base item; unlinked goods and unresolved items expose `null` rather
+than being treated as weightless. When registering a generated item with custody, pass its known
+weight as `add_item(..., weight_lb=...)` so its instance contributes that weight to carried load.
+See the [treasure audit](TREASURE-AUDIT.md).
 
 ```sh
 python -m tools.treasure 5 --seed 123  # Reproducible JSON preview; omit --seed for random rolls
