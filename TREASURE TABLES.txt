@@ -959,7 +959,7 @@ Minor 	Medium 	Major 	Spell Level 	Spell’s Caster Level1
 — 	— 	51-70 	6th 	11th
 — 	— 	71-85 	7th 	13th
 — 	— 	86-95 	8th 	15th
-— 	— 	95-100 	9th 	17th
+— 	— 	94-100 	9th 	17th
     1: These numbers assume that the creator is a cleric, druid, or wizard.
 
  Table: Arcane Spell Scrolls 
