@@ -158,7 +158,7 @@ Fire: Crafted from bronzewood with brass bindings, this staff allows use of the 
     Fireball (1 charge)
     Wall of fire (2 charges)
 
-Moderate evocation; CL 8th; Craft Staff, burning hands, fireball, wall of fire; Price 17,750 gp.
+Moderate evocation; CL 8th; Craft Staff, burning hands, fireball, wall of fire; Price 28,500 gp.
 
 Frost: Tipped on either end with a glistening diamond, this rune-covered staff allows use of the following spells:
 

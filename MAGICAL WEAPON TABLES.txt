@@ -28,7 +28,7 @@ Nunchaku	+302 gp
 Quarterstaff	+600 gp
 Rapier	+320 gp
 Scimitar	+315 gp
-Shortspear	+302 gp
+Shortspear	+301 gp
 Siangham	+303 gp
 Sword, bastard	+335 gp
 Sword, short	+310 gp
@@ -75,7 +75,7 @@ Glaive	+308 gp
 Greatclub	+305 gp
 Guisarme	+309 gp
 Halberd	+310 gp
-Halfspear	+301 gp
+Spear	+302 gp
 Hammer, gnome hooked	+620 gp
 Hammer, light	+301 gp
 Handaxe	+306 gp

@@ -61,7 +61,7 @@ boundaries.
   Light (375 gp), with one charge per activation, and test both a fully charged creation and an
   explicitly partially charged find.
 - **Staffs and rods:** The staff table prices whole named staffs, not individual powers. Join Fire
-  (17,750 gp), for example, to its prose for CL and costs; do not derive its power costs from its
+  (28,500 gp), for example, to its prose for CL and costs; do not derive its power costs from its
   table price. The rod table lists lesser, unqualified, and greater metamagic versions separately.
   The prose gives their eligible spell-level ceilings (3/6/9) and three uses per day; the market
   rows do not imply charges or rest-based recovery.

@@ -68,6 +68,11 @@ def build_tooltips(core):
                                       sourcePath=f'/sources/{key}/file')
     # Bind to existing projections, not copies of the computations or DC tables.
     contexts = {
+        'treasure-preview': ('Treasure preview (DM)', '/sources/TREASURE TABLES.txt',
+                             ('level', 'treasureValue.baseLevel', 'treasureValue.additionalMajorItems',
+                              'goods.totalValueGp', 'followUpRequired')),
+        'treasure-good': ('Treasure appraisal (DM)', '/sources/TREASURE TABLES.txt',
+                          ('name', 'description', 'valueGp')),
         'driven-work': ('Command a puller to Work', '/inventory/pulledVehicleRules/driverAssignment',
                         ('status', 'blockerIds', 'actorId', 'targetId', 'action', 'check.skillId', 'check.dc')),
         'cleric-deity': ('Name this cleric\'s deity (DM fiat)', '/mechanics/alignmentsById',
@@ -99,7 +104,7 @@ def build_tooltips(core):
                                  ('gameSeconds', 'dayId', 'elapsedSeconds', 'remainingSeconds',
                                   'requestedGameSeconds', 'dueDeadlines')),
         'wondrous-item-use': ('Wondrous item', '/inventory/wondrousItemTables',
-                              ('itemId', 'itemInstanceId', 'recipientId', 'expiry', 'modifier', 'resolution', 'source')),
+                              ('itemId', 'itemInstanceId', 'recipientId', 'spellId', 'expiry', 'modifier', 'resolution', 'source')),
         'magic-item-use': ('Use a magic item', '/inventory/magicAccessoryTables',
                            ('spellId', 'powerId', 'casterLevel', 'saveDc', 'action', 'provokes',
                             'chargeCost', 'remainingCharges', 'activationCheck', 'blockerIds',

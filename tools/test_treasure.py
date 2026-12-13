@@ -1,7 +1,11 @@
 import random
 import unittest
+from itertools import product
+from unittest.mock import patch
 
-from tools.treasure import (_magic_item, _pick, _tables, generate_treasure, treasure_value)
+from tools.tooltip_catalog import pointer, tooltip
+from tools.treasure import (_appraise_good, _core, _goods_catalogue, _magic_item, _mundane_item,
+                            _pick, _spell_table, _table, _tables, generate_treasure, treasure_value)
 
 
 class SequenceRng:
@@ -36,6 +40,7 @@ class TreasureGeneratorTests(unittest.TestCase):
                     bounds = row['cells'][column + offset]
                     if not bounds or bounds == '—':
                         continue
+                    bounds = bounds.replace('-', '–')
                     if '–' in bounds:
                         first, last = map(int, bounds.split('–'))
                     else:
@@ -53,7 +58,7 @@ class TreasureGeneratorTests(unittest.TestCase):
     def test_coin_goods_and_a_magic_item_are_resolved_from_source_rows(self):
         # Coins: 2d8 x 10 gp; goods: one art object; items: one minor wondrous item.
         # The art row at 100 is 2d6 x 1,000 gp. Minor-item category 92+ is wondrous; row 10 is an elixir.
-        rng = SequenceRng([60, 100, 96, 2, 3, 100, 2, 3, 92, 10])
+        rng = SequenceRng([60, 100, 96, 2, 3, 100, 2, 3, 92, 10, 1, 50, 50, 50, 50])
         result = generate_treasure(1, rng=rng)
         self.assertEqual(result['coins']['amount'], 50)
         self.assertEqual(result['coins']['denomination'], 'gp')
@@ -64,6 +69,134 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertEqual(result['items']['items'][0]['coreItemId'], 'magic:wondrous:elixir-of-vision')
         self.assertFalse(result['items']['items'][0]['followUpRequired'])
 
+    def test_every_goods_entry_and_variant_in_its_source_bracket(self):
+        gem_rolls = list(product([1, 11, 31, 76, 96], [1, 26, 76]))
+        art_rolls = list(product([1, 26, 76], repeat=2))
+        for table, kind, details in (('Gems', 'gem', gem_rolls), ('Art Objects', 'art', art_rolls)):
+            groups = _goods_catalogue()[table]
+            self.assertEqual(set(groups), {r['cells'][0] for r in _table(table, self.tables)['rows']})
+            seen = set()
+            for bracket, entries in groups.items():
+                self.assertEqual(len(entries), 20)
+                for index, entry in enumerate(entries, 1):
+                    if kind == 'art':
+                        self.assertEqual(entry['template'].count('{}'), 1)
+                        self.assertEqual(len(set(entry['materials'])), 3)
+                    for rolls in details:
+                        item = _appraise_good(dict(kind=kind, bracket=bracket, baseValueGp=5),
+                                              SequenceRng([index, *rolls, 50, 50]))
+                        self.assertNotIn('×', item['description'])
+                        self.assertNotIn('×', item['name'])
+                        self.assertNotIn(';', item['description'])
+                        self.assertNotIn(item['description'], seen)
+                        seen.add(item['description'])
+                        if kind == 'art':
+                            self.assertIn(item['material'], item['name'])
+                            profile = _goods_catalogue()['Embellishments'][entry['decoration']]
+                            ornament = profile['options'][[1, 26, 76].index(rolls[1])]
+                            self.assertEqual(item['embellishment'], ornament['name'])
+                            self.assertIn(ornament['description'], item['description'])
+                            self.assertIn(ornament['name'].lower(), item['name'])
+                            for field in ('craftsmanship', 'condition'):
+                                if field in entry:
+                                    self.assertNotIn(field + 'Roll', item)
+                                    self.assertEqual(item[field], entry[field])
+                                    self.assertEqual(item[field + 'Multiplier'], 1)
+                            name = item['name'].lower()
+                            if 'tapestry' in name:
+                                self.assertRegex(name, 'silk|wool|linen|cloth of gold')
+                            if 'statue' in name:
+                                self.assertNotRegex(name, 'wool|linen|cloth|silk')
+
+    def test_every_percentile_and_exact_expected_value(self):
+        gem = dict(kind='gem', bracket='01–25', baseValueGp=5)
+        qualities = [50] * 10 + [75] * 20 + [100] * 45 + [125] * 20 + [200] * 5
+        sizes = [60] * 25 + [100] * 50 + [140] * 25
+        total = 0
+        for q, quality in enumerate(qualities, 1):
+            for s, size in enumerate(sizes, 1):
+                item = _appraise_good(gem, SequenceRng([1, q, s]))
+                self.assertEqual(item['valueCp'] * 100, 5 * quality * size)
+                total += item['valueCp']
+        self.assertEqual(total, 10000 * 500)
+
+        art = dict(kind='art', bracket='01–10', baseValueGp=5)
+        prices = [_appraise_good(art, SequenceRng([1, roll, 50, 50, 50]))['valueCp']
+                  for roll in range(1, 101)]
+        self.assertEqual(prices, [375] * 25 + [500] * 50 + [625] * 25)
+        self.assertEqual(sum(prices), 100 * 500)
+
+    def test_same_gem_independent_grades_and_fractional_prices(self):
+        rng = SequenceRng([1, 82, 1, 3] + [1, 1, 1, 1, 2] * 3 + [1, 10, 76, 1, 11, 26, 1, 96, 25])
+        goods = generate_treasure(2, rng=rng)['goods']
+        items = goods['items']
+        self.assertEqual([r['baseName'] for r in items], ['Banded agate'] * 3)
+        self.assertEqual(items[2]['name'], 'Small, flawless banded agate')
+        self.assertEqual([r['quality'] for r in items], ['Rough', 'Included', 'Flawless'])
+        self.assertEqual([r['size'] for r in items], ['Large', 'Medium', 'Small'])
+        self.assertEqual([r['valueGp'] for r in items], [3.5, 3.75, 6])
+        self.assertEqual((goods['totalValueCp'], goods['totalValueGp']), (1325, 13.25))
+        rows = tooltip(_core(), 'treasure-good', items[2])['rows']
+        self.assertIn('no visible flaw', items[2]['description'])
+        self.assertEqual([row['label'] for row in rows], ['Name', 'Description', 'Value gp'])
+        self.assertEqual(rows[2]['value'], 6)
+
+    def test_art_material_prices_use_the_selected_design(self):
+        for roll, material, gp in [(25, 'linen', 75), (26, 'wool', 100), (76, 'silk', 125)]:
+            result = generate_treasure(1, rng=SequenceRng([1, 96, 1, 26, 1, 1, roll, 50, 50]))
+            item, = result['goods']['items']
+            self.assertEqual(item['baseName'], f'Large {material} tapestry of the midsummer hunt')
+            self.assertEqual(item['baseValueGp'], 100)
+            self.assertEqual(result['goods']['totalValueGp'], gp)
+            rows = tooltip(_core(), 'treasure-good', item)['rows']
+            self.assertIn(material, item['description'])
+            self.assertIn({'label': 'Value gp', 'value': gp}, rows)
+            self.assertNotIn('Quality', [row['label'] for row in rows])
+
+    def test_art_axes_independent_percentiles_and_expected_prices(self):
+        art = dict(kind='art', bracket='01–10', baseValueGp=100)
+        for axis, expected in enumerate((
+                [75] * 25 + [100] * 50 + [125] * 25,
+                [80] * 25 + [100] * 50 + [120] * 25,
+                [50] * 5 + [75] * 20 + [100] * 50 + [125] * 20 + [150] * 5,
+                [50] * 5 + [75] * 15 + [100] * 55 + [125] * 25)):
+            for roll, gp in enumerate(expected, 1):
+                dice = [50] * 4
+                dice[axis] = roll
+                result = _appraise_good(art, SequenceRng([1, *dice]))
+                self.assertEqual(result['valueGp'], gp)
+            self.assertEqual(sum(expected), 10000)
+
+    def test_art_rounds_only_after_all_factors_and_projects_the_result(self):
+        result = generate_treasure(1, rng=SequenceRng([1, 96, 1, 1, 1, 9, 1, 1, 6, 6]))
+        item, = result['goods']['items']
+        self.assertEqual(item['name'], 'Halfling carved birch pipe with silver fittings — '
+                         'simply made and worn, with scored lines')
+        self.assertEqual(item['embellishment'], 'Scored lines')
+        self.assertEqual(item['craftsmanship'], 'Ordinary')
+        self.assertEqual(item['condition'], 'Worn')
+        # 10 gp × .75 × .8 × .75 × .75 = 337.5 cp.
+        self.assertEqual(item['valueCp'], 338)
+        self.assertEqual(result['goods']['totalValueCp'], 338)
+        rows = tooltip(_core(), 'treasure-good', item)['rows']
+        self.assertIn({'label': 'Name', 'value': item['name']}, rows)
+        self.assertIn({'label': 'Description', 'value': item['description']}, rows)
+        self.assertIn('rubbed the high points smooth', item['description'])
+        self.assertNotIn('×', str(rows))
+
+    def test_design_traits_are_not_rerolled_or_charged_twice(self):
+        art = dict(kind='art', bracket='100', baseValueGp=7000)
+        item = _appraise_good(art, SequenceRng([9, 50, 50, 1]))
+        self.assertIn('Ancient elven masterpiece', item['name'])
+        self.assertEqual(item['craftsmanship'], 'Masterpiece')
+        self.assertEqual(item['condition'], 'Damaged')
+        self.assertEqual(item['valueGp'], 3500)
+        self.assertNotIn('craftsmanshipRoll', item)
+        vessel = _appraise_good(dict(art, bracket='51–60'), SequenceRng([18, 50, 50, 1]))
+        self.assertEqual(vessel['condition'], 'Pristine')
+        self.assertEqual(vessel['craftsmanship'], 'Crude')
+        self.assertNotIn('conditionRoll', vessel)
+
     def test_scroll_spells_resolve_to_canonical_core_item_ids(self):
         # Minor scroll, arcane, one spell, cantrip-level roll, first arcane cantrip.
         result = _magic_item('minor', SequenceRng([47, 1, 1, 1, 1]), self.tables)
@@ -71,6 +204,47 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertEqual(result['spells'][0]['name'], 'acid splash')
         self.assertEqual(result['spells'][0]['itemId'], 'magic:arcane-scrolls:0:acid-splash')
         self.assertFalse(result['followUpRequired'])
+
+    def test_standard_scroll_prices_include_only_applicable_components(self):
+        for tradition, level, spell, base, component in (
+                ('arcane', 3, 'daylight', 375, 0),
+                ('divine', 3, 'daylight', 375, 0),
+                ('divine', 4, 'reincarnate', 700, 1000),
+                ('arcane', 7, 'forcecage', 2275, 1500)):
+            with self.subTest(tradition=tradition, spell=spell):
+                key = f'{tradition}-scrolls/rowsById/{level}:{spell}'
+                tip = tooltip(_core(), 'inventory.magicAccessoryTables/tablesById/' + key)
+                catalogue = pointer(_core(), tip['corePath'])
+                rolled, = (r for r in _spell_table(tradition, level)['rows']
+                           if r['cells'][1] == spell)
+                self.assertEqual(rolled['itemId'], catalogue['itemId'])
+                self.assertEqual(catalogue['priceCp'], (base + component) * 100)
+                self.assertEqual(catalogue['priceText'], rolled['cells'][2])
+
+    def test_mundane_treasure_uses_catalogue_market_prices(self):
+        for dice, key, gp in (([1, 63], 'everburning-torch', 110),
+                              ([84, 96], 'thieves-tools-masterwork', 100)):
+            with self.subTest(key=key):
+                tip = tooltip(_core(), 'inventory.itemsById/gear:' + key)
+                self.assertEqual(pointer(_core(), tip['corePath'])['priceCp'], gp * 100)
+                item = _mundane_item(SequenceRng(dice), self.tables)
+                self.assertEqual(item['marketPriceEachGp'], gp)
+                self.assertEqual(item['totalMarketPriceGp'], gp)
+
+    def test_spears_use_the_same_masterwork_base_in_both_tables(self):
+        prices = _core()['inventory']['magicItemCreation']['pricing']['masterworkByNameId']
+        for key, group, magic_group, roll in (('shortspear', 1, 1, 67), ('spear', 51, 71, 49)):
+            with self.subTest(key=key):
+                tip = tooltip(_core(), 'inventory.itemsById/weapon:' + key)
+                base = pointer(_core(), tip['corePath'])
+                gp = base['priceCp'] // 100 + 300
+                self.assertEqual(prices[key]['baseItemId'], base['id'])
+                self.assertEqual(prices[key]['priceCp'], gp * 100)
+                item = _mundane_item(SequenceRng([51, group, roll]), self.tables)
+                self.assertEqual(item['item'], base['name'] + ', masterwork')
+                self.assertEqual(item['marketPrice'], f'+{gp} gp')
+                magic = _magic_item('minor', SequenceRng([5, 1, magic_group, roll]), self.tables)
+                self.assertEqual(magic['marketPrice'], f'{2000 + gp:,} gp')
 
     def test_seeded_mundane_items_resolve_nested_weapon_and_gear_tables(self):
         result = generate_treasure(3, rng=random.Random(0))
@@ -93,16 +267,153 @@ class TreasureGeneratorTests(unittest.TestCase):
                     self.assertIn('source', result)
                     self.assertFalse(result.get('followUpRequired', False), result)
 
-    def test_ambiguous_source_range_is_returned_for_manual_follow_up(self):
-        result = _magic_item('major', SequenceRng([50, 10, 1, 95]), self.tables)
-        self.assertEqual(result['category'], 'Scrolls')
-        self.assertTrue(result['followUpRequired'])
-        self.assertEqual(result['followUpReason'], 'overlapping-source-roll-ranges')
+    def test_major_scroll_boundary_and_coverage(self):
+        for roll in range(1, 101):
+            _pick('Scroll Spell Levels', roll, 'Major', self.tables)
+        for roll, expected in [(85, 7), (86, 8), (94, 8), (95, 8), (96, 9), (100, 9)]:
+            with self.subTest(roll=roll):
+                item = _magic_item('major', SequenceRng([50, 10, 1, roll, 1]), self.tables)
+                self.assertEqual(item['spells'][0]['level'], expected)
+                self.assertFalse(item['followUpRequired'])
 
     def test_value_table_and_above_twentieth_level_additions(self):
         self.assertEqual(treasure_value(20)['valueGp'], 80_000)
         self.assertEqual(treasure_value(21)['additionalMajorItems'], 1)
         self.assertEqual(treasure_value(30)['additionalMajorItems'], 42)
+
+    def test_padded_epic_cells_are_accepted(self):
+        with patch('tools.treasure.SOURCE') as source:
+            source.read_text.return_value = '21st \t +1 \n'
+            self.assertEqual(treasure_value(21, self.tables)['additionalMajorItems'], 1)
+
+    def test_epic_levels_add_major_items_even_without_base_items(self):
+        for level, count in enumerate((1, 2, 4, 6, 9, 12, 17, 23, 31, 42), 21):
+            with self.subTest(level=level):
+                result = generate_treasure(level, rng=SequenceRng([1, 1, 1] + [76, 100] * count))
+                self.assertEqual(result['items']['extraMajorItems'], count)
+                self.assertEqual([i['tier'] for i in result['items']['items']], ['major'] * count)
+                self.assertFalse(result['followUpRequired'])
+        result = generate_treasure(21, rng=SequenceRng([1, 1, 26, 1, 69, 1, 76, 100]))
+        self.assertNotIn('tier', result['items'])
+        self.assertEqual([i['tier'] for i in result['items']['items']], ['medium', 'major'])
+
+    def test_wands_never_borrow_another_catalogues_id_or_price(self):
+        table = _core()['inventory']['magicAccessoryTables']['tablesById']['wands']
+        wand_ids = {row['itemId'] for row in table['rowsById'].values()}
+        for tier, category in [('minor', 82), ('medium', 69), ('major', 76)]:
+            for roll in range(1, 101):
+                with self.subTest(tier=tier, roll=roll):
+                    item = _magic_item(tier, SequenceRng([category, roll]), self.tables)
+                    self.assertIn(item['coreItemId'], wand_ids)
+                    self.assertEqual(item['marketPrice'], item['priceText'])
+                    self.assertFalse(item['followUpRequired'])
+        daze = _magic_item('minor', SequenceRng([82, 52]), self.tables)
+        stock = _core()['inventory']['itemsById'][daze['coreItemId']]
+        self.assertEqual(stock['family'], 'wand')
+        self.assertEqual(stock['itemUse']['spellId'], 'daze-monster')
+        wand = _magic_item('minor', SequenceRng([82, 1]), self.tables)
+        self.assertEqual(wand['coreItemId'], 'magic:wands:detect-magic')
+        self.assertEqual(wand['priceCp'], 37500)
+
+    def test_treasure_catalogue_and_prose_prices_agree(self):
+        for tier, dice, price in [('medium', [66, 16], 28500), ('major', [56, 4], 28500),
+                                  ('medium', [84, 22], 9600), ('medium', [84, 88], 25800),
+                                  ('major', [81, 72], 95800), ('medium', [84, 29], 10000),
+                                  ('minor', [92, 94], 6600)]:
+            with self.subTest(dice=dice):
+                item = _magic_item(tier, SequenceRng(dice), self.tables)
+                self.assertEqual(item['marketPrice'], f'{price:,} gp')
+                self.assertEqual(item['priceCp'], price * 100)
+                self.assertFalse(item['followUpRequired'])
+                self.assertIn('inventory.itemsById/' + item['coreItemId'], _core()['ruleTooltips']['byId'])
+
+    def test_conflicting_price_is_not_silently_imported(self):
+        with patch('tools.treasure._core_item', return_value={'itemId': 'example', 'priceText': '1 gp'}):
+            staff = _magic_item('medium', SequenceRng([66, 16]), self.tables)
+        self.assertEqual(staff['marketPrice'], '28,500 gp')
+        self.assertEqual(staff['followUpReason'], 'conflicting-catalogue-price')
+        self.assertNotIn('priceCp', staff)
+
+    def test_wondrous_rolls_have_300_distinct_matches_not_the_talisman(self):
+        ids = set()
+        for tier, category in [('minor', 92), ('medium', 84), ('major', 81)]:
+            for roll in range(1, 101):
+                item = _magic_item(tier, SequenceRng([category, roll]), self.tables)
+                self.assertFalse(item['followUpRequired'], item)
+                ids.add(item['coreItemId'])
+        self.assertEqual(len(ids), 300)
+        catalogue = _core()['inventory']['wondrousItemTables']['rowsById']
+        self.assertEqual({r['itemId'] for r in catalogue.values()} - ids,
+                         {catalogue['talisman-of-the-sphere']['itemId']})
+
+    def test_quickness_manual_preserves_each_bonus(self):
+        for bonus, roll in enumerate([97, 42, 65, 81, 90], 1):
+            tier, category = ('medium', 84) if bonus == 1 else ('major', 81)
+            item = _magic_item(tier, SequenceRng([category, roll]), self.tables)
+            self.assertEqual(item['coreItemId'], f'magic:wondrous:manual-of-quickness-in-action-{bonus}')
+
+    def test_alternatives_use_distinct_stock_ids_without_guessing(self):
+        potion = _magic_item('minor', SequenceRng([10, 79]), self.tables)
+        self.assertEqual([c['form'] for c in potion['itemChoices']], ['potion', 'oil'])
+        self.assertTrue(potion['followUpRequired'])
+        self.assertNotIn('coreItemId', potion)
+        scroll = _magic_item('minor', SequenceRng([47, 1, 1, 10, 67]), self.tables)
+        choices = scroll['spells'][0]['itemChoices']
+        self.assertEqual(len({c['itemId'] for c in choices}), 4)
+        self.assertEqual({c['spellId'] for c in choices},
+                         {'protection-from-' + a for a in ('chaos', 'evil', 'good', 'law')})
+
+    def test_meld_ring_is_not_an_elemental_command_ring(self):
+        for tier, category, rolls in [('medium', 31, range(96, 99)), ('major', 26, range(33, 37))]:
+            for roll in rolls:
+                ring = _magic_item(tier, SequenceRng([category, roll]), self.tables)
+                self.assertEqual(ring['coreItemId'], 'magic:rings:meld-into-stone')
+                self.assertEqual(ring['priceCp'], 2700000)
+                self.assertFalse(ring['followUpRequired'])
+
+    def test_equipment_totals_include_base_and_specific_prices(self):
+        for dice, price in [([5, 1, 1, 1], '2,302 gp'), ([5, 86, 1], '132 gp'),
+                            ([1, 1, 1], '1,165 gp'), ([5, 1, 81, 1, 1], '2,302 gp 5 sp')]:
+            item = _magic_item('minor', SequenceRng(dice), self.tables)
+            self.assertEqual(item['marketPrice'], price)
+            self.assertEqual(item['details']['marketPrice'], price)
+
+    def test_mundane_shield_keeps_parent_modifier_and_leaf_source(self):
+        item = _mundane_item(SequenceRng([18, 1, 91, 1]), self.tables)
+        self.assertEqual(item['item'], 'Masterwork Buckler')
+        self.assertEqual((item['source']['parentLine'], item['source']['line']), (206, 207))
+
+    def test_ability_table_follows_final_type_and_directives_expand(self):
+        for dice, abilities in [([1, 92, 1, 1, 1], ['Arrow catching']),
+                                ([1, 92, 61, 1, 1], ['Glamered']),
+                                ([5, 91, 71, 13, 1, 13], ['Distance']),
+                                ([5, 91, 1, 1, 91, 1, 1, 1, 11], ['Bane', 'Defending']),
+                                ([5, 91, 1, 1, 1, 100, 100, 1, 11, 18], ['Bane', 'Defending', 'Flaming']),
+                                ([5, 91, 1, 42, 1, 57, 11], ['Defending'])]:
+            with self.subTest(dice=dice):
+                item = _magic_item('minor', SequenceRng(dice), self.tables)
+                self.assertEqual(item['details']['specialAbilities'], abilities)
+                self.assertTrue(item['followUpRequired'])
+                self.assertIsNone(item['marketPrice'])
+
+    def test_weapon_bonus_limit_rerolls_overflow(self):
+        # +5, Speed (+3), then Brilliant energy (+4) must reroll before Holy (+2).
+        dice = [11, 64, 1, 1, 39, 91, 79, 84, 60]
+        result = _magic_item('major', SequenceRng(dice), self.tables)
+        self.assertEqual(result['details']['specialAbilities'], ['Speed', 'Holy'])
+
+    def test_nested_ability_rolls_are_bounded(self):
+        item = _magic_item('minor', SequenceRng([1, 92, 1, 1] + [100] * 64), self.tables)
+        self.assertEqual(item['followUpReason'], 'ability-roll-limit')
+        self.assertEqual(item['details']['specialAbilities'], [])
+
+    def test_scroll_choice_reaches_dm_preview_tooltip(self):
+        result = generate_treasure(1, rng=SequenceRng([1, 1, 96, 47, 1, 1, 10, 67]))
+        self.assertTrue(result['followUpRequired'])
+        self.assertEqual(result['items']['items'][0]['followUpReason'], 'unresolved-scroll-spell')
+        rows = tooltip(_core(), 'treasure-preview', result)['rows']
+        self.assertIn({'label': 'Follow up required', 'value': True}, rows)
+        self.assertEqual(tooltip(_core(), 'treasure-preview')['rows'], [])
 
     def test_level_validation_and_table_roll_validation(self):
         for invalid in (0, 31, True, 2.5):
@@ -110,9 +421,10 @@ class TreasureGeneratorTests(unittest.TestCase):
                 generate_treasure(invalid)
         with self.assertRaises(ValueError):
             _pick('Gems', 101, 'd%', self.tables)
-        for roll in (94, 95):
-            with self.subTest(roll=roll), self.assertRaisesRegex(ValueError, f'Ambiguous roll {roll}'):
-                _pick('Scroll Spell Levels', roll, 'Major', self.tables)
+        overlap = [{'name': 'Example', 'headers': ['d%'], 'rows': [
+            {'cells': ['01–95'], 'line': 1}, {'cells': ['94–100'], 'line': 2}]}]
+        with self.assertRaisesRegex(ValueError, 'Ambiguous roll 95'):
+            _pick('Example', 95, 'd%', overlap)
 
 
 if __name__ == '__main__':

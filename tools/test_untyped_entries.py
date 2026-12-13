@@ -20,10 +20,11 @@ class UntypedEntriesDocTest(unittest.TestCase):
 
     def test_document_covers_every_reference_only_entry(self):
         document, reference = build_document(CORE)
-        self.assertEqual(len(reference), 3)  # the wondrous recorded stays
+        self.assertEqual(len(reference), 4)
+        self.assertIn('magic:wondrous:shrouds-of-disintegration', reference)
         for item_id in reference:
             self.assertIn(f'`{item_id}`', document, item_id)
-        for section, count in (('Wondrous items (3)', 3),):
+        for section, count in (('Wondrous items (4)', 4),):
             self.assertIn(f'## {section}', document)
         # The specific curses all type via their curseProfiles; the sphere and
         # the talisman of the sphere ride their existing machines.
