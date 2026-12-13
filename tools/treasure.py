@@ -13,6 +13,10 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from .treasure_materials import (CATEGORY_LABELS, material_category, material_value_percent,
+                                 uniform_category, uniform_material)
+from .treasure_weights import estimate_good_weight
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'TREASURE TABLES.txt'
 CORE_FILE = ROOT / 'dnd-core.json'
@@ -232,12 +236,16 @@ _CRAFT_PROSE = {
 
 
 def _art_prose(entry, result, ornament, condition_text):
-    base = entry['template'].format(result['material'])
+    if 'decorativeMaterial' in result:
+        base = entry['template'].format(result['material'], result['decorativeMaterial'])
+    else:
+        base = entry['template'].format(result['material'])
     subject = base[0].lower() + base[1:]
     article = 'An' if subject[0] in 'aeiou' else 'A'
     opening = base if entry.get('plural') else f'{article} {subject}'
     phrases = []
-    sentences = [entry.get('opening', opening + '.').format(result['material']), ornament['description']]
+    format_values = (result['material'], result.get('decorativeMaterial'))
+    sentences = [entry.get('opening', opening + '.').format(*format_values), ornament['description']]
     if 'craftsmanship' not in entry:
         phrase, evidence = _CRAFT_PROSE[result['craftsmanship']]
         phrases.append(phrase)
@@ -253,12 +261,37 @@ def _art_prose(entry, result, ornament, condition_text):
 def _appraise_art(item, entry, rng):
     """Price the whole object once. Traits intrinsic to the design are in its base dice."""
     result = dict(item)
+    for field in ('weightMaterial', 'weightMaterialNote'):
+        if field in entry:
+            result[field] = entry[field]
     profile = _goods_catalogue()['Embellishments'][entry['decoration']]
     product = 1
     for field, tiers in (('material', _ART_MATERIAL), ('embellishment', _ART_EMBELLISHMENT),
                          ('craftsmanship', _ART_CRAFT), ('condition', _ART_CONDITION)):
         if field in ('craftsmanship', 'condition') and field in entry:
             detail, percent = entry[field], 100
+        elif field == 'material' and 'primaryMaterialsByCategory' in entry:
+            by_category = entry['primaryMaterialsByCategory']
+            category_id, category_roll, category_total = uniform_category(list(by_category), rng)
+            if category_id not in CATEGORY_LABELS:
+                raise ValueError(f'Unknown primary material category: {category_id!r}')
+            detail, material_roll, material_total = uniform_material(by_category[category_id], rng)
+            if material_category(detail) != category_id:
+                raise ValueError(f'Material {detail!r} is not assigned to category {category_id!r}')
+            result.update(materialCategoryId=category_id,
+                          materialCategory=CATEGORY_LABELS[category_id],
+                          materialCategoryRoll=category_roll,
+                          materialCategoryRollTotal=category_total,
+                          materialRoll=material_roll,
+                          materialRollTotal=material_total,
+                          detailRoll=material_roll)
+            percent = material_value_percent(detail, category_id)
+            if 'decorativeMaterials' in entry:
+                decorative_material, decorative_roll, decorative_total = uniform_material(
+                    entry['decorativeMaterials'], rng)
+                result.update(decorativeMaterial=decorative_material,
+                              decorativeMaterialRoll=decorative_roll,
+                              decorativeMaterialRollTotal=decorative_total)
         else:
             roll = _die(rng, 100)
             result[field + 'Roll'] = roll
@@ -821,9 +854,9 @@ def _treasure_outcome(level, roll, roll_column, tables):
 def _attach_inventory_weights(items, goods):
     """Project canonical item weight onto treasure entries without inventing missing weights.
 
-    Equipment variants inherit the weight of their canonical base item. Entries with no resolvable
-    catalogue record retain ``weightLb: None`` so inventory placement can fail closed rather than
-    silently treating an unknown load as weightless.
+    Equipment variants inherit the weight of their canonical base item. Unresolved equipment
+    retains ``weightLb: None``; gems and art are then projected by the explicit estimate model in
+    ``treasure_weights``. Unknown goods remain null rather than silently weightless.
     """
     catalogue = _core()['inventory']['itemsById']
 
@@ -847,6 +880,10 @@ def _attach_inventory_weights(items, goods):
         annotate(entry.get('details'))
     for entry in goods.get('items', []):
         annotate(entry)
+        weight, basis = estimate_good_weight(entry)
+        entry['weightLb'] = weight
+        entry['weightSourceItemId'] = None
+        entry['weightBasis'] = basis
 
 
 def generate_treasure(level, *, rng=None):

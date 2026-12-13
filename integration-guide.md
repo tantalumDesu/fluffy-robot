@@ -1522,19 +1522,24 @@ authority, and its receipts pass through verbatim with the operation and attempt
   use `description` for the individual find and render `treasure-good` with that record for the DM.
   `baseValueGp` is the dice result; `averageGp` is the original bracket mean, not a quote. The final
   `valueGp` already includes the `multiplier`: for gems this combines `sizeMultiplier` and
-  `qualityMultiplier`; for art it combines `materialMultiplier`, `embellishmentMultiplier`,
-  `craftsmanshipMultiplier` and `conditionMultiplier`. Each art trait has a corresponding `Roll`
-  field (e.g. `materialRoll`) unless fixed by the design, in which case the factor is 1 and no roll
-  is consumed. `detailRoll` remains an alias for the material roll on art. `baseName` is the plain
-  object, `name` includes its distinguishing traits and `description` narrates the visible evidence
-  for the appraisal. The DM tooltip displays the name, prose and final price, not the underlying
-  rolls or multipliers. Use `valueCp` and `goods.totalValueCp` for exact amounts. These are
-  appraisals, not merchant offers or confirmed awards. If `followUpRequired` is true, inspect
-  `items.items` for flagged results and their reasons. For a grouped item or scroll spell,
-  `itemChoices` lists the possible stock IDs, forms and spell IDs. No choice is a confirmed grant.
-  An absent or null price is unknown, not zero. Read the tier from each item for mixed results above
-  level 20. Confirm awards separately; do not pass raw rolls, catalogue IDs, or the DM tooltip to
-  players.
+  `qualityMultiplier`; for art it combines the concrete primary-material, embellishment,
+  craftsmanship and condition factors. Category-based art records `materialCategoryId` and
+  `materialCategory`, plus `materialCategoryRoll` and `materialRoll` (with `detailRoll` as an alias
+  for the latter). A separately modeled decoration may record `decorativeMaterial` and its roll; do
+  not use that field as the object's structural material. Art traits fixed by the design use a
+  factor of 1 and consume no roll. `baseName` is the plain object, `name` includes its
+  distinguishing traits and `description` narrates the visible evidence for the appraisal. Goods
+  include `weightLb` and `weightBasis`: gem size uses an explicit equivalent diameter and
+  mineral-density model; art uses an object-form volume profile and effective material density.
+  These estimates are not canon facts; inspect the provenance and use an adjudicated value when
+  precision matters. Unknown inputs remain `null` with a reason. The DM tooltip displays the name,
+  prose, final price and estimated weight/basis, not the underlying appraisal rolls or multipliers.
+  Use `valueCp` and `goods.totalValueCp` for exact amounts. These are appraisals, not merchant
+  offers or confirmed awards. If `followUpRequired` is true, inspect `items.items` for flagged
+  results and their reasons. For a grouped item or scroll spell, `itemChoices` lists the possible
+  stock IDs, forms and spell IDs. No choice is a confirmed grant. An absent or null price is
+  unknown, not zero. Read the tier from each item for mixed results above level 20. Confirm awards
+  separately; do not pass raw rolls, catalogue IDs, or the DM tooltip to players.
 - `adjust_purses(core, ledger, adjustments_cp, reason=...)` records confirmed treasure awards or
   expenses outside a purchase or sale: a mapping of party member to a nonzero whole-copper delta
   with the reason. The split is the DM's decision, recorded as made; negative deltas refuse when the

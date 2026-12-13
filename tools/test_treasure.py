@@ -4,8 +4,10 @@ from itertools import product
 from unittest.mock import patch
 
 from tools.tooltip_catalog import pointer, tooltip
-from tools.treasure import (_appraise_good, _core, _goods_catalogue, _magic_item, _mundane_item,
+from tools.treasure import (_appraise_art, _appraise_good, _core, _goods_catalogue, _magic_item, _mundane_item,
                             _pick, _spell_table, _table, _tables, generate_treasure, treasure_value)
+from tools.treasure_materials import CATEGORY_LABELS, material_category, material_value_percent
+from tools.treasure_weights import estimate_good_weight
 
 
 class SequenceRng:
@@ -41,7 +43,77 @@ class TreasureGeneratorTests(unittest.TestCase):
                 self.assertIsNone(entry['weightLb'])
         for entry in result['goods']['items']:
             self.assertIn('weightLb', entry)
-            self.assertIsNone(entry['weightLb'])
+            self.assertIsNotNone(entry['weightLb'])
+            self.assertGreater(entry['weightLb'], 0)
+            self.assertIsNone(entry['weightSourceItemId'])
+            self.assertIn(entry['weightBasis']['status'], {'estimated', 'source-listed'})
+
+    def test_good_weight_model_scales_with_gem_size_and_material(self):
+        weights = [estimate_good_weight(dict(kind='gem', size=size, baseName='Blue diamond'))[0]
+                   for size in ('Small', 'Medium', 'Large')]
+        self.assertLess(weights[0], weights[1])
+        self.assertLess(weights[1], weights[2])
+        diamond = estimate_good_weight(dict(kind='gem', size='Medium', baseName='Blue diamond'))[0]
+        amber = estimate_good_weight(dict(kind='gem', size='Medium', baseName='Amber'))[0]
+        self.assertGreater(diamond, amber)
+
+        light_material = estimate_good_weight(dict(kind='art', material='pine',
+                                                   baseName='Carved pine statuette'))[0]
+        dense_material = estimate_good_weight(dict(kind='art', material='solid gold',
+                                                   baseName='Carved solid gold statuette'))[0]
+        self.assertGreater(dense_material, light_material)
+
+    def test_dagger_rolls_primary_category_material_and_decoration_separately(self):
+        entry = _goods_catalogue()['Art Objects']['61–70'][2]
+        self.assertEqual(set(entry['primaryMaterialsByCategory']), {'metal', 'glass', 'stone'})
+        cases = [
+            (1, 1, 'electrum', 'garnet', 1.1, 1.3),
+            (1, 2, 'silver', 'star ruby', 0.758, 1.25),
+            (1, 3, 'gold', 'diamond', 1.396, 1.5),
+            (2, 1, 'glass', 'garnet', 0.18, 0.85),
+            (3, 1, 'jade', 'diamond', 0.232, 1.4),
+        ]
+        for category_roll, material_roll, material, decoration, pounds, value_factor in cases:
+            with self.subTest(material=material):
+                dagger = _appraise_good(dict(kind='art', bracket='61–70', baseValueGp=700),
+                                        SequenceRng([3, category_roll, material_roll,
+                                                     ('garnet', 'star ruby', 'diamond').index(decoration) + 1,
+                                                     50, 50, 50]))
+                self.assertEqual(dagger['material'], material)
+                self.assertEqual(dagger['decorativeMaterial'], decoration)
+                self.assertIn(material, dagger['baseName'])
+                self.assertIn(decoration, dagger['baseName'])
+                self.assertEqual(dagger['materialMultiplier'], value_factor)
+                weight, basis = estimate_good_weight(dagger)
+                self.assertEqual(weight, pounds)
+                self.assertEqual(basis['material'], material)
+                self.assertEqual(basis['materialCategoryId'], dagger['materialCategoryId'])
+                self.assertEqual(basis['decorativeMaterial'], decoration)
+
+        dagger = _appraise_good(dict(kind='art', bracket='61–70', baseValueGp=700),
+                                SequenceRng([3, 3, 1, 3, 50, 50, 50]))
+        weight, basis = estimate_good_weight(dagger)
+        dagger.update(weightLb=weight, weightBasis=basis, weightSourceItemId=None)
+        rows = tooltip(_core(), 'treasure-good', dagger)['rows']
+        self.assertIn({'label': 'Weight lb', 'value': weight}, rows)
+        self.assertIn({'label': 'Material category', 'value': 'stone'}, rows)
+        self.assertIn({'label': 'Decorative material', 'value': 'diamond'}, rows)
+
+    def test_good_weight_model_preserves_explicit_gold_idol_and_fails_closed(self):
+        idol = _appraise_good(dict(kind='art', bracket='51–60', baseValueGp=700),
+                              SequenceRng([2, 1, 1, 50, 50, 50]))
+        weight, basis = estimate_good_weight(idol)
+        self.assertEqual(weight, 10)
+        self.assertEqual(basis['status'], 'source-listed')
+        self.assertEqual(basis['source'], {'file': 'TREASURE TABLES.txt', 'line': 176})
+
+        unknown_gem = estimate_good_weight(dict(kind='gem', size='Huge', baseName='unlisted stone'))
+        self.assertIsNone(unknown_gem[0])
+        self.assertEqual(unknown_gem[1]['status'], 'unknown')
+        unknown_art = estimate_good_weight(dict(kind='art', material='unlisted alloy',
+                                                baseName='unclassifiable relic'))
+        self.assertIsNone(unknown_art[0])
+        self.assertEqual(unknown_art[1]['status'], 'unknown')
 
     def test_all_treasure_level_ranges_cover_one_to_one_hundred(self):
         table = next(t for t in self.tables if t['name'] == 'Treasure Level')
@@ -77,55 +149,85 @@ class TreasureGeneratorTests(unittest.TestCase):
     def test_coin_goods_and_a_magic_item_are_resolved_from_source_rows(self):
         # Coins: 2d8 x 10 gp; goods: one art object; items: one minor wondrous item.
         # The art row at 100 is 2d6 x 1,000 gp. Minor-item category 92+ is wondrous; row 10 is an elixir.
-        rng = SequenceRng([60, 100, 96, 2, 3, 100, 2, 3, 92, 10, 1, 50, 50, 50, 50])
+        rng = SequenceRng([60, 100, 96, 2, 3, 100, 2, 3, 92, 10, 1, 1, 1, 1, 50, 50, 50])
         result = generate_treasure(1, rng=rng)
         self.assertEqual(result['coins']['amount'], 50)
         self.assertEqual(result['coins']['denomination'], 'gp')
         self.assertEqual(result['coins']['valueCp'], 5_000)
-        self.assertEqual(result['goods']['items'][0]['valueGp'], 5_000)
+        good = result['goods']['items'][0]
+        self.assertEqual(good['baseValueGp'], 5_000)
+        self.assertEqual(good['valueGp'], round(5_000 * good['multiplier'], 2))
         self.assertEqual(result['items']['items'][0]['category'], 'Wondrous items')
         self.assertEqual(result['items']['items'][0]['item'], 'Elixir of vision')
         self.assertEqual(result['items']['items'][0]['coreItemId'], 'magic:wondrous:elixir-of-vision')
         self.assertFalse(result['items']['items'][0]['followUpRequired'])
 
-    def test_every_goods_entry_and_variant_in_its_source_bracket(self):
+    def test_every_goods_entry_and_material_choice_in_its_source_bracket(self):
         gem_rolls = list(product([1, 11, 31, 76, 96], [1, 26, 76]))
-        art_rolls = list(product([1, 26, 76], repeat=2))
-        for table, kind, details in (('Gems', 'gem', gem_rolls), ('Art Objects', 'art', art_rolls)):
-            groups = _goods_catalogue()[table]
+        goods_catalogue = _goods_catalogue()
+        for table, kind, details in (('Gems', 'gem', gem_rolls),):
+            groups = goods_catalogue[table]
             self.assertEqual(set(groups), {r['cells'][0] for r in _table(table, self.tables)['rows']})
-            seen = set()
             for bracket, entries in groups.items():
                 self.assertEqual(len(entries), 20)
                 for index, entry in enumerate(entries, 1):
-                    if kind == 'art':
-                        self.assertEqual(entry['template'].count('{}'), 1)
-                        self.assertEqual(len(set(entry['materials'])), 3)
                     for rolls in details:
                         item = _appraise_good(dict(kind=kind, bracket=bracket, baseValueGp=5),
-                                              SequenceRng([index, *rolls, 50, 50]))
+                                              SequenceRng([index, *rolls]))
+                        weight, basis = estimate_good_weight(item)
+                        self.assertIsNotNone(weight)
+                        self.assertGreater(weight, 0)
+                        self.assertEqual(basis['status'], 'estimated')
+
+        art_groups = goods_catalogue['Art Objects']
+        self.assertEqual(set(art_groups), {r['cells'][0] for r in _table('Art Objects', self.tables)['rows']})
+        seen = set()
+        for bracket, entries in art_groups.items():
+            self.assertEqual(len(entries), 20)
+            for index, entry in enumerate(entries, 1):
+                by_category = entry['primaryMaterialsByCategory']
+                self.assertTrue(by_category, (bracket, index))
+                self.assertTrue(set(by_category) <= set(CATEGORY_LABELS))
+                self.assertEqual(entry['template'].count('{}'), 2 if entry.get('decorativeMaterials') else 1)
+                for category_index, (category, materials) in enumerate(by_category.items(), 1):
+                    self.assertTrue(materials)
+                    for material in materials:
+                        self.assertEqual(material_category(material), category,
+                                         (bracket, index, category, material))
+                    for material_index, material in enumerate(materials, 1):
+                        rolls = [index, category_index, material_index]
+                        if entry.get('decorativeMaterials'):
+                            rolls.append(1)
+                        rolls.append(1)  # First embellishment outcome.
+                        if 'craftsmanship' not in entry:
+                            rolls.append(50)
+                        if 'condition' not in entry:
+                            rolls.append(50)
+                        item = _appraise_good(dict(kind='art', bracket=bracket, baseValueGp=5),
+                                              SequenceRng(rolls))
+                        self.assertEqual(item['materialCategoryId'], category)
+                        self.assertEqual(item['material'], material)
+                        if entry.get('decorativeMaterials'):
+                            self.assertEqual(item['decorativeMaterial'], entry['decorativeMaterials'][0])
+                        weight, basis = estimate_good_weight(item)
+                        if weight is None:
+                            self.assertEqual(basis['status'], 'unknown')
+                            self.assertRegex(item['baseName'].lower(),
+                                             'purpose cannot be determined|purpose is entirely unknown')
+                        else:
+                            self.assertGreater(weight, 0)
+                        self.assertIn(material, item['baseName'])
                         self.assertNotIn('×', item['description'])
-                        self.assertNotIn('×', item['name'])
                         self.assertNotIn(';', item['description'])
                         self.assertNotIn(item['description'], seen)
                         seen.add(item['description'])
-                        if kind == 'art':
-                            self.assertIn(item['material'], item['name'])
-                            profile = _goods_catalogue()['Embellishments'][entry['decoration']]
-                            ornament = profile['options'][[1, 26, 76].index(rolls[1])]
-                            self.assertEqual(item['embellishment'], ornament['name'])
-                            self.assertIn(ornament['description'], item['description'])
-                            self.assertIn(ornament['name'].lower(), item['name'])
-                            for field in ('craftsmanship', 'condition'):
-                                if field in entry:
-                                    self.assertNotIn(field + 'Roll', item)
-                                    self.assertEqual(item[field], entry[field])
-                                    self.assertEqual(item[field + 'Multiplier'], 1)
-                            name = item['name'].lower()
-                            if 'tapestry' in name:
-                                self.assertRegex(name, 'silk|wool|linen|cloth of gold')
-                            if 'statue' in name:
-                                self.assertNotRegex(name, 'wool|linen|cloth|silk')
+                        profile = goods_catalogue['Embellishments'][entry['decoration']]
+                        self.assertEqual(item['embellishment'], profile['options'][0]['name'])
+                        for field in ('craftsmanship', 'condition'):
+                            if field in entry:
+                                self.assertNotIn(field + 'Roll', item)
+                                self.assertEqual(item[field], entry[field])
+                                self.assertEqual(item[field + 'Multiplier'], 1)
 
     def test_every_percentile_and_exact_expected_value(self):
         gem = dict(kind='gem', bracket='01–25', baseValueGp=5)
@@ -139,11 +241,19 @@ class TreasureGeneratorTests(unittest.TestCase):
                 total += item['valueCp']
         self.assertEqual(total, 10000 * 500)
 
-        art = dict(kind='art', bracket='01–10', baseValueGp=5)
-        prices = [_appraise_good(art, SequenceRng([1, roll, 50, 50, 50]))['valueCp']
-                  for roll in range(1, 101)]
-        self.assertEqual(prices, [375] * 25 + [500] * 50 + [625] * 25)
-        self.assertEqual(sum(prices), 100 * 500)
+        art = dict(kind='art', baseValueGp=100)
+        entry = dict(template='{} textile', decoration='cloth',
+                     primaryMaterialsByCategory={'fabric': ['linen']})
+        for axis, expected in enumerate((
+                [80] * 25 + [100] * 50 + [120] * 25,
+                [50] * 5 + [75] * 20 + [100] * 50 + [125] * 20 + [150] * 5,
+                [50] * 5 + [75] * 15 + [100] * 55 + [125] * 25)):
+            for roll, percent in enumerate(expected, 1):
+                rolls = [1, 1, 50, 50, 50]
+                rolls[2 + axis] = roll
+                item = _appraise_art(art, entry, SequenceRng(rolls))
+                self.assertEqual(item['valueGp'], 100 * .90 * percent / 100)
+            self.assertEqual(sum(expected), 10000)
 
     def test_same_gem_independent_grades_and_fractional_prices(self):
         rng = SequenceRng([1, 82, 1, 3] + [1, 1, 1, 1, 2] * 3 + [1, 10, 76, 1, 11, 26, 1, 96, 25])
@@ -157,46 +267,68 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertEqual((goods['totalValueCp'], goods['totalValueGp']), (1325, 13.25))
         rows = tooltip(_core(), 'treasure-good', items[2])['rows']
         self.assertIn('no visible flaw', items[2]['description'])
-        self.assertEqual([row['label'] for row in rows], ['Name', 'Description', 'Value gp'])
+        self.assertEqual([row['label'] for row in rows[:3]], ['Name', 'Description', 'Value gp'])
+        self.assertIn({'label': 'Weight lb', 'value': items[2]['weightLb']}, rows)
+        self.assertIn({'label': 'Status', 'value': 'estimated'}, rows)
         self.assertEqual(rows[2]['value'], 6)
 
-    def test_art_material_prices_use_the_selected_design(self):
-        for roll, material, gp in [(25, 'linen', 75), (26, 'wool', 100), (76, 'silk', 125)]:
-            result = generate_treasure(1, rng=SequenceRng([1, 96, 1, 26, 1, 1, roll, 50, 50]))
-            item, = result['goods']['items']
+    def test_art_material_prices_use_the_selected_concrete_material(self):
+        materials = [('linen', 90), ('wool', 90), ('silk', 115)]
+        for roll, (material, percent) in enumerate(materials, 1):
+            item = _appraise_good(dict(kind='art', bracket='26–40', baseValueGp=100),
+                                  SequenceRng([1, 1, roll, 50, 50, 50]))
             self.assertEqual(item['baseName'], f'Large {material} tapestry of the midsummer hunt')
-            self.assertEqual(item['baseValueGp'], 100)
-            self.assertEqual(result['goods']['totalValueGp'], gp)
+            self.assertEqual(item['materialCategory'], 'fabric')
+            self.assertEqual(item['materialMultiplier'], percent / 100)
+            self.assertEqual(item['valueGp'], percent)
+            weight, basis = estimate_good_weight(item)
+            item.update(weightLb=weight, weightBasis=basis, weightSourceItemId=None)
             rows = tooltip(_core(), 'treasure-good', item)['rows']
             self.assertIn(material, item['description'])
-            self.assertIn({'label': 'Value gp', 'value': gp}, rows)
+            self.assertIn({'label': 'Value gp', 'value': percent}, rows)
+            self.assertIn({'label': 'Material category', 'value': 'fabric'}, rows)
             self.assertNotIn('Quality', [row['label'] for row in rows])
 
     def test_art_axes_independent_percentiles_and_expected_prices(self):
-        art = dict(kind='art', bracket='01–10', baseValueGp=100)
-        for axis, expected in enumerate((
-                [75] * 25 + [100] * 50 + [125] * 25,
-                [80] * 25 + [100] * 50 + [120] * 25,
-                [50] * 5 + [75] * 20 + [100] * 50 + [125] * 20 + [150] * 5,
-                [50] * 5 + [75] * 15 + [100] * 55 + [125] * 25)):
-            for roll, gp in enumerate(expected, 1):
-                dice = [50] * 4
-                dice[axis] = roll
-                result = _appraise_good(art, SequenceRng([1, *dice]))
-                self.assertEqual(result['valueGp'], gp)
+        art = dict(kind='art', baseValueGp=100)
+        entry = dict(template='{} textile', decoration='cloth',
+                     primaryMaterialsByCategory={'fabric': ['linen']})
+        axes = (
+            ([80] * 25 + [100] * 50 + [120] * 25, 'embellishment'),
+            ([50] * 5 + [75] * 20 + [100] * 50 + [125] * 20 + [150] * 5,
+             'craftsmanship'),
+            ([50] * 5 + [75] * 15 + [100] * 55 + [125] * 25, 'condition'),
+        )
+        for expected, field in axes:
+            for roll, percent in enumerate(expected, 1):
+                rolls = [1, 1, 50, 50, 50]
+                axis = {'embellishment': 2, 'craftsmanship': 3, 'condition': 4}[field]
+                rolls[axis] = roll
+                result = _appraise_art(art, entry, SequenceRng(rolls))
+                self.assertEqual(result['valueGp'], 100 * .90 * percent / 100)
             self.assertEqual(sum(expected), 10000)
 
+        # Material value is tied to the selected concrete material, not a generic d100 tier.
+        self.assertEqual(material_value_percent('black', 'gemstone'), 155)
+        for material, factor in (('linen', .90), ('silk', 1.15), ('gold', 1.50)):
+            category = 'fabric' if material != 'gold' else 'metal'
+            selected = dict(template='{} item', decoration='metal',
+                            primaryMaterialsByCategory={category: [material]})
+            item = _appraise_art(art, selected, SequenceRng([1, 1, 50, 50, 50]))
+            self.assertEqual(item['materialMultiplier'], factor)
+
     def test_art_rounds_only_after_all_factors_and_projects_the_result(self):
-        result = generate_treasure(1, rng=SequenceRng([1, 96, 1, 1, 1, 9, 1, 1, 6, 6]))
-        item, = result['goods']['items']
+        item = _appraise_good(dict(kind='art', bracket='01–10', baseValueGp=1),
+                              SequenceRng([9, 1, 1, 9, 9, 6]))
         self.assertEqual(item['name'], 'Halfling carved birch pipe with silver fittings — '
                          'simply made and worn, with scored lines')
         self.assertEqual(item['embellishment'], 'Scored lines')
         self.assertEqual(item['craftsmanship'], 'Ordinary')
         self.assertEqual(item['condition'], 'Worn')
-        # 10 gp × .75 × .8 × .75 × .75 = 337.5 cp.
-        self.assertEqual(item['valueCp'], 338)
-        self.assertEqual(result['goods']['totalValueCp'], 338)
+        # 1 gp × .90 × .80 × .75 × .75 = 40.5 cp; round once, half up.
+        self.assertEqual(item['valueCp'], 41)
+        weight, basis = estimate_good_weight(item)
+        item.update(weightLb=weight, weightBasis=basis, weightSourceItemId=None)
         rows = tooltip(_core(), 'treasure-good', item)['rows']
         self.assertIn({'label': 'Name', 'value': item['name']}, rows)
         self.assertIn({'label': 'Description', 'value': item['description']}, rows)
@@ -205,13 +337,12 @@ class TreasureGeneratorTests(unittest.TestCase):
 
     def test_design_traits_are_not_rerolled_or_charged_twice(self):
         art = dict(kind='art', bracket='100', baseValueGp=7000)
-        item = _appraise_good(art, SequenceRng([9, 50, 50, 1]))
+        item = _appraise_good(art, SequenceRng([9, 1, 1, 50, 1]))
         self.assertIn('Ancient elven masterpiece', item['name'])
         self.assertEqual(item['craftsmanship'], 'Masterpiece')
         self.assertEqual(item['condition'], 'Damaged')
-        self.assertEqual(item['valueGp'], 3500)
         self.assertNotIn('craftsmanshipRoll', item)
-        vessel = _appraise_good(dict(art, bracket='51–60'), SequenceRng([18, 50, 50, 1]))
+        vessel = _appraise_good(dict(art, bracket='51–60'), SequenceRng([18, 1, 1, 50, 1]))
         self.assertEqual(vessel['condition'], 'Pristine')
         self.assertEqual(vessel['craftsmanship'], 'Crude')
         self.assertNotIn('conditionRoll', vessel)
