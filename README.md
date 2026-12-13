@@ -47,48 +47,35 @@ machine inventory across one ledger, clock, effects pipeline, and receipt space 
 [the integration pass plan](INTEGRATION-PASS.md)), and `audit_docs.py` keeps the documentation
 naming only what the repository has.
 
-Potential direction, roughly in impact order:
+## Treasure generation
 
-- **Combat adjudication, landed.** The transcribed action economy enforces on the encounter's round
-  ledger (swift once per turn, the five-foot step on declared movement, immediate actions,
-  once-per-round claims, opportunity-attack spends), and encounter membership is resolved — the
-  immutable initiative roster gates custody fail-closed across the generic and artifact activation
-  machines. [The composition design](combat-composition-design.md) records the slices and anchors; a
-  hardening pass probed the machinery and closed the ledger's non-member holes (see
-  [the exploit findings](EXPLOIT-FINDINGS.md)).
-- **The hireling and follower economy.** The wages table ([HIRELINGS.txt](HIRELINGS.txt)) and the
-  cohort XP rules (FEATS.txt's Leadership) are in canon; the owner's design decisions — danger pay,
-  the follower-versus-hireling line, and qualifying NPC classes — stay pinned in
-  [pending rules](pending-rules.md) before the build.
-- **The reference-only item tail.** Every family's recorded design need is typed through the item
-  machines, and the five-stage all-machines integration pass composes them on one ledger; the
-  remaining reference-only definitions stay reference-only on deliberate recorded reasons — 16 in
-  all: the three wondrous stays (the flagged 6-ft-by-9-ft carpet — a known mistake for this edition,
-  per the owner's ruling — the caller-gated bracers, the flask and unguent consumption questions)
-  and 13 artifact profiles whose machines are delivered while the profiles carry the prose facts
-  (artifacts enter campaigns only by deliberate choice; the source omits a generation table). The
-  full adjudication list with per-family notes lives in [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md),
-  generated from those definitions — its generator now scans the artifact catalogue too (the audit's
-  finding; the section machinery existed, the pool did not).
-- **The feat tail is closed.** The spell catalog is fully typed (611 of 611) and all 127 feats are
-  typed — the eight item-creation feats on the creation machines (formulas and table prices quoted,
-  the partial final day confirmed, mends quote-only), the leadership tables on the leadership
-  machine, and the rest across the feat machines and oddballs. Sheet consumption grows with each
-  family; the `audit_core.py` count tracks it.
-- **The later-source rule chapters.** Curse activation (the typed don and use triggers, consumable
-  traps, and readers), the intelligent-item generation and ego machinery, the specific cursed items,
-  all fifteen artifacts, and the artifact machines are delivered; the owner has ruled cursed-item
-  and artifact creation out of scope outright (cursed items substitute a rolled magical treasure,
-  artifacts are quest or campaign rewards), and the remaining chapters (intelligent items, epic
-  magic items) are tracked in [pending rules](pending-rules.md).
-- **A multi-user service boundary.** The ledger is server-shaped already (authoritative state,
-  fail-closed guards, allowlisted views), and the two prerequisites for a real deployment now exist:
-  schema-versioned campaign persistence ([`tools/campaign_save.py`](tools/campaign_save.py)) and the
-  operations facade ([`tools/operations.py`](tools/operations.py)) — a deployment adds a thin
-  process holding the ledger, authorizing DM operations over the facade's registry, and handing out
-  the allowlisted views; the helpers remain the engine it wraps.
-- **Dynamic sheet explanations.** Rule tooltips exist; binding more helper outputs to context-aware
-  explanations continues the pattern in [rule dialogues](rule-dialogues.md).
+`tools/treasure.py` generates the source table's three independent coin, goods, and item results for
+treasure levels 1–20; levels 21–30 use the 20th-level row plus the listed additional major-item
+rolls. It resolves nested mundane and magic-item tables, uses `dnd-core.json` to attach canonical
+item IDs and spell references, and preserves source-line citations. A source-table overlap at major
+scroll spell-level rolls 94–95 is explicitly flagged rather than silently adjudicated. The generator
+is a read-only preview: it does not add treasure to a campaign ledger or assign ownership.
+
+```sh
+python -m tools.treasure 5 --seed 123  # Reproducible JSON preview; omit --seed for random rolls
+```
+
+## Ranked next tasks
+
+These are project proposals rather than approved rules changes. Impact reflects breadth of play and
+user value; each task should retain the project's source-backed, fail-closed boundaries.
+
+| Rank | Impact | Task                                                             | Why it matters / first step                                                                                                                                                                                                                                                                                                                                                                          |
+| ---- | ------ | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | High   | **Define and deliver encounter difficulty and XP awards.**       | The supplied treasure tables now support loot generation, but the separate DMG Encounter Levels and Experience Point Awards tables remain untranscribed. Those source tables are still needed for trustworthy encounter selection and XP automation; then build a bounded encounter/award workflow. Open source gap: [pending decisions](pending-rules.md#encounter-and-combat-scope).               |
+| 2    | High   | **Choose the combat-engine boundary and unify turn resolution.** | Existing initiative, budgets, attacks, maneuvers, conditions, and membership are separate workflows; a single resolver could make common encounters safer and easier to use. First decide which reactions and world facts remain caller/DM supplied. See [combat composition](combat-composition-design.md) and [pending decisions](pending-rules.md#encounter-and-combat-scope).                    |
+| 3    | High   | **Settle the hireling/follower economy, then implement it.**     | Wages and cohort rules are transcribed, but danger pay, the follower/hireling distinction, and eligible NPC classes are unresolved. Resolve those policy choices before adding economic machinery. See [pending decisions](pending-rules.md#hireling-and-follower-economy).                                                                                                                          |
+| 4    | Medium | **Build an overland encounter and travel loop.**                 | Movement and travel rules are represented, but encounter tables, hazards, and pacing are not. Identify and transcribe the required source tables before designing random encounter or hazard resolution. See [pending decisions](pending-rules.md#encounter-and-combat-scope).                                                                                                                       |
+| 5    | Medium | **Prototype a multi-user service boundary.**                     | The campaign ledger, persistence, and operations facade provide a foundation, but the player view is not authentication or authorization. Define identity, DM permissions, persistence/recovery, and deployment threat model before exposing a service. See [`campaign_save.py`](tools/campaign_save.py), [`operations.py`](tools/operations.py), and the [integration guide](integration-guide.md). |
+
+The former item and feat coverage milestones are delivered; remaining reference-only item records
+have deliberate boundaries, documented in [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md). Dynamic sheet
+explanations remain a smaller quality-of-life opportunity, not a top-five project milestone.
 
 **The DM has the final say.** Automatically apply only confirmed numeric effects on the recipient's
 sheet. Effects beyond the recipient or without a sheet-number change keep their source text for
@@ -112,7 +99,7 @@ python tools/audit_core.py                       # Check structure and reference
 python tools/source_audit.py                     # Compare retained text against TXT sources
 python tools/audit_docs.py                       # Check the docs name only what exists
 python tools/normalize_templates.py --check     # Verify embedded template records in dnd-core.json
-python -m unittest discover -s tools             # Run the tests
+python -m unittest discover -s tools -t .       # Run the tests
 ```
 
 ### Documentation formatting
@@ -184,8 +171,8 @@ distinction between reference, display, and resolution.
   reference-only definition with its canon text.
 - [Item lifecycle rules](item-lifecycle.md) — identity, ownership transfer, and recovery of dropped
   items.
-- [Rules pending an implementation decision](pending-rules.md) — provisional rules and decisions
-  still open.
+- [Pending decisions and source questions](pending-rules.md) — open choices and unresolved canon
+  questions only still open.
 - [Item custody design](item-custody-design.md) — inventory locations, ownership, equipment,
   containers, and absent mounts.
 - [Magic item creation design](magic-item-creation-design.md) — recipe composition, eligibility,

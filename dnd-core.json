@@ -547833,6 +547833,9 @@
     "TRAITS.txt": {
       "file": "TRAITS.txt"
     },
+    "TREASURE TABLES.txt": {
+      "file": "TREASURE TABLES.txt"
+    },
     "UNDEAD.txt": {
       "file": "UNDEAD.txt"
     },
@@ -746820,6 +746823,12 @@
         "kind": "reference",
         "corePath": "/sources/TRAITS.txt",
         "sourcePath": "/sources/TRAITS.txt/file"
+      },
+      "canon/TREASURE TABLES.txt": {
+        "title": "TREASURE TABLES.txt",
+        "kind": "reference",
+        "corePath": "/sources/TREASURE TABLES.txt",
+        "sourcePath": "/sources/TREASURE TABLES.txt/file"
       },
       "canon/UNDEAD.txt": {
         "title": "UNDEAD.txt",
