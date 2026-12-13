@@ -818,6 +818,37 @@ def _treasure_outcome(level, roll, roll_column, tables):
     raise ValueError(f'No treasure-table outcome at level {level}, roll {roll}')
 
 
+def _attach_inventory_weights(items, goods):
+    """Project canonical item weight onto treasure entries without inventing missing weights.
+
+    Equipment variants inherit the weight of their canonical base item. Entries with no resolvable
+    catalogue record retain ``weightLb: None`` so inventory placement can fail closed rather than
+    silently treating an unknown load as weightless.
+    """
+    catalogue = _core()['inventory']['itemsById']
+
+    def annotate(entry):
+        if not isinstance(entry, dict):
+            return
+        item_id = entry.get('coreItemId') or entry.get('baseItemId') or entry.get('itemId')
+        if item_id not in catalogue and isinstance(entry.get('details'), dict):
+            details = entry['details']
+            item_id = details.get('baseItemId') or details.get('coreItemId') or details.get('itemId')
+        if item_id in catalogue:
+            weight = catalogue[item_id].get('weightLb')
+            entry['weightLb'] = weight
+            entry['weightSourceItemId'] = item_id
+        else:
+            entry['weightLb'] = None
+            entry['weightSourceItemId'] = None
+
+    for entry in items.get('items', []):
+        annotate(entry)
+        annotate(entry.get('details'))
+    for entry in goods.get('items', []):
+        annotate(entry)
+
+
 def generate_treasure(level, *, rng=None):
     """Generate a source-table treasure result for encounter CR 1–30.
 
@@ -851,6 +882,7 @@ def generate_treasure(level, *, rng=None):
         items['extraMajorItems'] = value['additionalMajorItems']
     # Draw individual details last so they never shift the encounter's other rolls.
     goods = _appraise_goods(goods, rng)
+    _attach_inventory_weights(items, goods)
     return {'level': level, 'treasureValue': value,
             'followUpRequired': any(item['followUpRequired'] for item in items['items']),
             'rolls': {'coins': coin_roll, 'goods': goods_roll, 'items': items_roll},

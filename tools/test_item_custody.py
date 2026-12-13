@@ -16,6 +16,16 @@ class CustodyTest(unittest.TestCase):
     def setUpClass(cls):
         cls.core = load_core()
 
+    def test_instance_weight_override_contributes_to_encumbrance(self):
+        inventory, instance_id = add_item(
+            self.core, new_inventory(), 'weapon:dagger',
+            dict(kind='carrier', actorId='hero'), owner_id='hero', weight_lb=3.5)
+        self.assertEqual(inventory_for(self.core, inventory, 'hero')['carriedWeightLb'], 3.5)
+        self.assertEqual(inventory['itemsByInstanceId'][instance_id]['weightLbOverride'], 3.5)
+        with self.assertRaisesRegex(ValueError, 'Weight override'):
+            add_item(self.core, inventory, 'weapon:dagger',
+                     dict(kind='carrier', actorId='hero'), weight_lb=-1)
+
     def test_purchase_equip_drop_recover_transfer_and_leave(self):
         core = self.core
         original = new_inventory(balances_cp={'A7': 500})
@@ -67,7 +77,8 @@ class CustodyTest(unittest.TestCase):
         sheet = derive_sheet(core, history, 'human', scores, inventory_state=inventory, actor_id='paladin',
                              paladin_mount_state=mount, game_seconds=86400, day_id=2)
         self.assertEqual(sheet['companions'][0]['inventory']['carriedWeightLb'], load)
-        _, dropped, _, outcome = change(mount, inventory, 'death', drop_location_id='road', game_seconds=86400, day_id=2)
+        _, dropped, _, outcome = change(mount, inventory, 'death', game_seconds=86400, day_id=2)
+        self.assertNotIn('locationId', dropped['itemsByInstanceId'][bag]['location'])
         self.assertEqual(outcome['droppedInstanceIds'], [bag])
         self.assertEqual(inventory_for(core, dropped, 'paladin')['droppedInstanceIds'], [bag, contents])
         with self.assertRaisesRegex(ValueError, 'contents'):
@@ -90,6 +101,29 @@ class CustodyTest(unittest.TestCase):
         self.assertEqual(purse_for(core, equipped, 'seller')['balanceCp'], 1034)
         with self.assertRaisesRegex(ValueError, 'current owner'):
             sell_items(core, sold, 'seller', 'merchant', [item], sale_confirmed=True)
+
+    def test_every_pulled_vehicle_can_be_bought_and_sold_at_its_world_location(self):
+        core = self.core
+        vehicles = {item_id: 1 for item_id, item in core['inventory']['itemsById'].items()
+                    if 'pulledVehicle' in item}
+        self.assertEqual(len(vehicles), 14)
+        for item_id in vehicles:
+            with self.subTest(item_id=item_id):
+                original = new_inventory(balances_cp={'buyer': 2_000_000})
+                bought, receipt = buy_items(core, original, 'buyer', {item_id: 1})
+                instance_id, = receipt['instanceIds']
+                item = bought['itemsByInstanceId'][instance_id]
+                self.assertEqual(item['location']['kind'], 'world')
+                self.assertNotIn('locationId', item['location'])
+                self.assertEqual(item['location']['kind'], 'world')
+                self.assertEqual(quote_sale(core, bought, 'buyer', [instance_id])['totalCp'],
+                                 receipt['totalCp'] // 2)
+                sold, sale = sell_items(core, bought, 'buyer', 'merchant', [instance_id],
+                                        sale_confirmed=True)
+                self.assertEqual(sale['totalCp'], receipt['totalCp'] // 2)
+                self.assertEqual(sold['itemsByInstanceId'][instance_id]['currentOwnerId'], 'merchant')
+                self.assertEqual(sold['itemsByInstanceId'][instance_id]['location'], item['location'])
+                self.assertEqual(original['balancesCp']['buyer'], 2_000_000)
 
     def test_dropped_gear_has_to_be_recovered_before_sale(self):
         core = self.core

@@ -123,12 +123,10 @@ class CampaignLedgerTest(unittest.TestCase):
             self.member(ledger)
         ledger, key = grant_item(CORE, ledger, 'magic:wondrous:broom-of-flying',
                                  dict(kind='carrier', actorId='hero'), owner_id='hero')
-        with self.assertRaisesRegex(ValueError, 'still holds 1 item'):
-            remove_party_member(CORE, ledger, 'hero')
-        left = remove_party_member(CORE, ledger, 'hero',
-                                   drop_location=dict(kind='world', locationId='camp'))
+        left = remove_party_member(CORE, ledger, 'hero')
         self.assertEqual(left['party'], [])
         self.assertEqual(left['inventory']['itemsByInstanceId'][key]['location']['kind'], 'world')
+        self.assertNotIn('locationId', left['inventory']['itemsByInstanceId'][key]['location'])
         with self.assertRaisesRegex(ValueError, 'not in the party'):
             remove_party_member(CORE, left, 'hero')
 

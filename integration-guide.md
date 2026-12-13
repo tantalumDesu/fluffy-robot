@@ -1109,19 +1109,23 @@ supplied by the caller.
 
 `tools.item_custody.new_inventory` creates campaign state, separate from the catalogue. `buy_items`
 applies funds and mints instances in the same returned state; `add_item` registers grants or
-discoveries. Persist the returned state atomically. Use `move_item` for custody changes (including
-pickup), `transfer_item` for ownership changes, and `equip_item` / `unequip_item` for slot
-assignments. Confirm access externally before moves. `drop_item` leaves a visible Dropped entry and
-clears obsolete assignments; `leave_behind` removes it permanently and requires confirmation for a
-container with contents. `replace_item_definition` preserves instance ID, ownership, and state but
-clears equipment assignment so the new form can be equipped and validated.
+discoveries. Persist the returned state atomically. Use `add_item(..., weight_lb=...)` when a
+catalogue-backed instance has a known generated or adjudicated weight different from its base
+catalogue weight; this per-instance override feeds carried load and container capacity without
+changing the shared definition. Unknown weights still fail closed. Use `move_item` for custody
+changes (including pickup), `transfer_item` for ownership changes, and `equip_item` / `unequip_item`
+for slot assignments. Confirm access externally before moves. `drop_item` leaves a visible Dropped
+entry and clears obsolete assignments; `leave_behind` removes it permanently and requires
+confirmation for a container with contents. `replace_item_definition` preserves instance ID,
+ownership, and state but clears equipment assignment so the new form can be equipped and validated.
 
 Call `derive_sheet(..., inventory_state=ledger, actor_id=...)` instead of passing equipment and
 weight independently. Linked creatures get their own inventory views. Use
 `transition_mount_inventory` for ledger-backed Paladin mounts: sync expiry and conduct state before
-inventory actions. It toggles carrier access and requires a confirmed world location for gear left
-on death. Vehicle cargo, detailed container capacity, reach, and mounted tack resolution still use
-caller-confirmed inputs; the ledger does not guess them.
+inventory actions. It toggles carrier access and moves gear left on death to generic tracked world
+custody; a descriptive location ID is optional. Pulled vehicles also use world custody without a
+required location ID. Vehicle cargo, detailed container capacity, reach, and mounted tack resolution
+still use caller-confirmed inputs; the ledger does not guess them.
 
 ### Purse and mundane sales
 
@@ -1401,9 +1405,9 @@ authority, and its receipts pass through verbatim with the operation and attempt
   mints today, malformed records refuse, and older saves load only through a registered migration
   step per schema version. `save_campaign_json` / `load_campaign_json` are the file-format boundary.
   Saves are DM-side like the ledger itself — a player view refuses to save.
-- `add_party_member` / `remove_party_member` manage the roster. Leaving while still holding or
-  wearing gear refuses; pass `drop_location` (a world location) to drop everything carried or worn,
-  contents included. Owned items in tracked storage stay owned — transfer them deliberately.
+- `add_party_member` / `remove_party_member` manage the roster. Leaving drops everything carried or
+  worn into generic tracked world custody; `drop_location` is an optional descriptive location.
+  Owned items in tracked storage stay owned — transfer them deliberately.
 - `grant_item` grants any catalogue item through ordinary custody. Specific cursed items conceal by
   default (`Unidentified item` unless an `apparent_name` is supplied); non-cursed items conceal only
   when the DM names them. Canon: SPECIFIC CURSED ITEMS.txt's introduction — detect magic yields a

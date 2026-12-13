@@ -84,10 +84,10 @@ def add_party_member(ledger, actor_id, *, record=None):
 
 
 def remove_party_member(core, ledger, actor_id, *, drop_location=None):
-    """Leave the party; refuse while the actor still holds or wears items.
+    """Remove a party member, dropping carried/worn items into tracked world custody.
 
-    `drop_location` (a world location) moves everything the actor carries or
-    wears there first, contents included; owned items in tracked storage stay
+    A caller may include an optional descriptive world location, but the ledger
+    does not require campaign geography. Owned items in tracked storage stay
     owned and must be transferred or taken by the leaving actor's own choice.
     """
     if actor_id not in ledger['party']:
@@ -96,15 +96,14 @@ def remove_party_member(core, ledger, actor_id, *, drop_location=None):
     state = updated['inventory']
     held = {key for key in inventory_for(core, state, actor_id)['carriedInstanceIds']}
     worn = {entry['instanceId'] for entry in equipment_for(state, actor_id)}
-    if (held or worn) and drop_location is None:
-        raise ValueError(f'{actor_id} still holds {len(held | worn)} item(s); '
-                         'confirm a drop location or transfer them first')
-    if drop_location is not None:
+    if held or worn:
         for key in sorted(worn):
             from .item_custody import unequip_item
             state = unequip_item(state, actor_id, key)
+        destination = drop_location or dict(kind='world', dropped=True,
+                                            droppedByActorId=actor_id)
         for key in sorted(held | worn):
-            state = move_item(core, state, key, drop_location, access_confirmed=True)
+            state = move_item(core, state, key, destination, access_confirmed=True)
     updated['inventory'] = state
     updated['party'] = [member for member in updated['party'] if member != actor_id]
     return updated

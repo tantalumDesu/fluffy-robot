@@ -1,5 +1,15 @@
 # Treasure engine audit
 
+## Inventory weight projection
+
+Generated item entries expose `weightLb` where a canonical base-item record provides one, with
+`weightSourceItemId` identifying that record. Enchanted weapons and armor use their base equipment
+weight; their enhancements do not silently change encumbrance. Gems and art objects currently have
+no source-backed physical weights, so they report `weightLb: null` rather than zero. A DM can
+provide an adjudicated instance weight through `add_item(..., weight_lb=...)`; the override affects
+carried load and container capacity without modifying the shared catalogue. Unknown weights remain
+fail-closed for container capacity checks.
+
 ## Goods appraisal
 
 `TREASURE TABLES.txt:163–183` supplies the original percentile brackets, base dice and means.
