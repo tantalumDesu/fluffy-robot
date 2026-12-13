@@ -54,17 +54,20 @@ treasure levels 1–20; levels 21–30 use the 20th-level row plus the listed ad
 rolls. It resolves nested tables, matches IDs within the rolled catalogue and cites source lines.
 Each gem or art object has a descriptive name, prose describing its visible qualities and a separate
 appraised price. The generator selects from 120 gem entries and 240 art designs. Gems roll size and
-quality independently. Art appraisals use material, embellishment, craftsmanship and condition,
-respecting traits built into the design. See [goods appraisal](TREASURE-AUDIT.md#goods-appraisal)
-for probabilities and multipliers. Check `followUpRequired` on the preview and `followUpReason` on
-flagged items before awarding loot. The Ring of Meld into Stone resolves separately from the earth
-elemental command ring. Grouped spells and potion/oil forms expose `itemChoices` for the DM. Major
-scroll rolls 86–95 select 8th level and 96–100 select 9th level. This is a read-only DM preview; it
-does not add treasure to a ledger or assign ownership. Resolved catalogue-backed items expose
-`weightLb` from their canonical base item; unlinked goods and unresolved items expose `null` rather
-than being treated as weightless. When registering a generated item with custody, pass its known
-weight as `add_item(..., weight_lb=...)` so its instance contributes that weight to carried load.
-See the [treasure audit](TREASURE-AUDIT.md).
+quality independently. Art appraisals first choose a design-assigned primary-material category, then
+a concrete material within that category; selected material can affect both estimated weight and
+appraisal value. Decorative materials and embellishments are separate traits. Craftsmanship and
+condition respect traits built into the design. See
+[goods appraisal](TREASURE-AUDIT.md#goods-appraisal) for probabilities and multipliers. Check
+`followUpRequired` on the preview and `followUpReason` on flagged items before awarding loot. The
+Ring of Meld into Stone resolves separately from the earth elemental command ring. Grouped spells
+and potion/oil forms expose `itemChoices` for the DM. Major scroll rolls 86–95 select 8th level and
+96–100 select 9th level. This is a read-only DM preview; it does not add treasure to a ledger or
+assign ownership. Resolved catalogue-backed items expose `weightLb` from their canonical base item.
+Gem and art weights use an explicit estimate model (`weightBasis` records the profile and material);
+the model is not canon, and unresolved inputs stay `null` rather than weightless. The model
+preserves the source-listed 10 lb solid-gold idol. See the [treasure audit](TREASURE-AUDIT.md) for
+assumptions and limitations.
 
 ```sh
 python -m tools.treasure 5 --seed 123  # Reproducible JSON preview; omit --seed for random rolls

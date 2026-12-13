@@ -747271,6 +747271,86 @@
           {
             "path": "/valueGp",
             "label": "Value gp"
+          },
+          {
+            "path": "/weightLb",
+            "label": "Weight lb"
+          },
+          {
+            "path": "/weightBasis/status",
+            "label": "Status"
+          },
+          {
+            "path": "/weightBasis/modelId",
+            "label": "Model id"
+          },
+          {
+            "path": "/weightBasis/method",
+            "label": "Method"
+          },
+          {
+            "path": "/weightBasis/reason",
+            "label": "Reason"
+          },
+          {
+            "path": "/weightBasis/size",
+            "label": "Size"
+          },
+          {
+            "path": "/weightBasis/equivalentDiameterIn",
+            "label": "Equivalent diameter in"
+          },
+          {
+            "path": "/weightBasis/sizeProfile",
+            "label": "Size profile"
+          },
+          {
+            "path": "/weightBasis/volumeIn3",
+            "label": "Volume in3"
+          },
+          {
+            "path": "/weightBasis/material",
+            "label": "Material"
+          },
+          {
+            "path": "/weightBasis/materialCategoryId",
+            "label": "Material category id"
+          },
+          {
+            "path": "/weightBasis/materialCategory",
+            "label": "Material category"
+          },
+          {
+            "path": "/weightBasis/materialValueMultiplier",
+            "label": "Material value multiplier"
+          },
+          {
+            "path": "/weightBasis/decorativeMaterial",
+            "label": "Decorative material"
+          },
+          {
+            "path": "/weightBasis/materialBasis",
+            "label": "Material basis"
+          },
+          {
+            "path": "/weightBasis/materialNote",
+            "label": "Material note"
+          },
+          {
+            "path": "/weightBasis/materialFamily",
+            "label": "Material family"
+          },
+          {
+            "path": "/weightBasis/densityGPerCm3",
+            "label": "Density gper cm3"
+          },
+          {
+            "path": "/weightBasis/densityLbPerIn3",
+            "label": "Density lb per in3"
+          },
+          {
+            "path": "/weightBasis/source",
+            "label": "Source"
           }
         ]
       },

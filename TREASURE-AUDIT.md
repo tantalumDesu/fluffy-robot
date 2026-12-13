@@ -4,10 +4,31 @@
 
 Generated item entries expose `weightLb` where a canonical base-item record provides one, with
 `weightSourceItemId` identifying that record. Enchanted weapons and armor use their base equipment
-weight; their enhancements do not silently change encumbrance. Gems and art objects currently have
-no source-backed physical weights, so they report `weightLb: null` rather than zero. A DM can
-provide an adjudicated instance weight through `add_item(..., weight_lb=...)`; the override affects
-carried load and container capacity without modifying the shared catalogue. Unknown weights remain
+weight; their enhancements do not silently change encumbrance.
+
+Gem and art treasure entries now expose an estimated `weightLb` and a `weightBasis` record. This is
+an engine-side estimate, not a new canon fact. Unknown sizes, materials or forms stay `null` with an
+explicit reason; zero is never used as a substitute. The solid-gold idol remains exactly 10 lb from
+`TREASURE TABLES.txt:176`. The other weights use these transparent conventions:
+
+- Gems use the generator's Small/Medium/Large size roll as a round-brilliant equivalent diameter of
+  0.25/0.5/1 inch. Weight is sphere volume times a rounded typical mineral density. Named materials
+  resolve through the explicit family table in `tools/treasure_weights.py`; an unrecognized stone
+  stays unknown. Quality affects appraisal only, not physical mass.
+- Art designs resolve to a solid-equivalent volume profile for their physical form. The profile and
+  an effective material density are listed in `weightBasis`. The selected primary material
+  determines the modeled body density; separately rolled decorative materials do not replace it. For
+  example, ceremonial daggers select a construction-appropriate primary material and roll hilt
+  treatment separately. Profiles are approximations, not measured dimensions, and should be replaced
+  by an adjudicated value when precision matters. Designs whose purpose is explicitly unknown have
+  no form profile and remain `null`.
+- Every generated estimate carries model ID `treasure-goods-physical-estimate-v1`, method, material,
+  size/profile and provenance. `weightSourceItemId` remains `null` for goods because no catalogue
+  item definition is being claimed.
+
+The DM `treasure-good` tooltip displays weight and available basis fields. A DM can still provide an
+adjudicated instance weight through `add_item(..., weight_lb=...)`; the override affects carried
+load and container capacity without modifying the shared catalogue. Unknown weights remain
 fail-closed for container capacity checks.
 
 ## Goods appraisal
@@ -49,16 +70,33 @@ including the campaign's cultural and ancient finds. The half-orcish belt appear
 first two brackets; the second version has a braided keeper. These are generator examples, not new
 canonical inventory items. An unknown script, maker or function remains unknown.
 
-Each design lists three compatible material choices. The material can refer to the object or one
-part of it; a silver comb stays silver when the stones change. Its decoration profile determines
-which additional embellishments make sense. For example, a tapestry gets an edging or border, not
-metal chasing. Both rolls modify the object's appraisal, not the price of raw commodities.
+Every art design in `tools/treasure_goods.json` has a `primaryMaterialsByCategory` mapping (240
+mappings total); 47 designs also have independent `decorativeMaterials` pools. These are
+construction-appropriate primary-material possibilities, not a re-labelling of every named variant
+in the original prose. The generator first chooses uniformly among the categories assigned to that
+design, then uniformly chooses one of that category's concrete materials. Thus a design with one
+category always uses it, while a design with several categories gives each category equal chance
+regardless of how many concrete materials its pool contains. The rolled concrete primary material
+carries the modeled appraisal multiplier and effective density used by weight estimates. Category
+assignments and concrete-material value factors are engine assumptions, not canon statements; they
+are explicitly inspectable in `tools/treasure_goods.json` and `tools/treasure_materials.py`. Broad
+category factors range from 0.85 (glass) through 1.50 (gemstone), with concrete-material overrides
+for premium substances such as gold, diamond and ruby. This permits substantial individual appraisal
+variation and can create windfalls beyond the source bracket's base dice.
 
-| d100   | Material | Hunt tapestry | Pilgrim statue   | Silver comb inlay | Embellishment (separate d100) | Example for the tapestry |
-| ------ | -------- | ------------- | ---------------- | ----------------- | ----------------------------- | ------------------------ |
-| 01–25  | 0.75     | Linen         | Granite          | Blue quartz       | 0.80                          | Braided edging           |
-| 26–75  | 1.00     | Wool          | Marble           | Moonstones        | 1.00                          | Silk-stitched border     |
-| 76–100 | 1.25     | Silk          | Veined alabaster | Opals             | 1.20                          | Gold-thread border       |
+Designs with a `decorativeMaterials` pool roll that detail independently of the primary material;
+for example, a dagger's blade/body and hilt treatment are distinct. This decorative roll describes
+the object and is not treated as its structural material. The decoration profile separately
+constrains embellishments: a tapestry gets an edging or border, not metal chasing. Material,
+decoration and embellishment are distinct appraisal axes; the specific decorative material does not
+overwrite the primary-material value or weight basis.
+
+| d100 roll | Meaning                                                                    | Result fields                                  |
+| --------- | -------------------------------------------------------------------------- | ---------------------------------------------- |
+| 1–N       | Choose category from this design's assigned categories                     | `materialCategoryId`, `materialCategoryRoll`   |
+| 1–M       | Choose concrete primary material in that category                          | `material`, `materialRoll`, `detailRoll`       |
+| 1–K       | If present, choose separate decorative material                            | `decorativeMaterial`, `decorativeMaterialRoll` |
+| 1–100     | Roll compatible embellishment, craftsmanship and condition where not fixed | corresponding trait and `Roll` fields          |
 
 | Craftsmanship d100 | Grade       | Factor | Condition d100 | State    | Factor |
 | ------------------ | ----------- | ------ | -------------- | -------- | ------ |
@@ -68,23 +106,23 @@ metal chasing. Both rolls modify the object's appraisal, not the price of raw co
 | 76–95              | Exceptional | 1.25   | 76–100         | Pristine | 1.25   |
 | 96–100             | Masterpiece | 1.50   | —              | —        | —      |
 
-Roll each axis independently in order: material, embellishment, craftsmanship, condition. If the
-design specifies craftsmanship or condition, the base price already accounts for that trait. Keep
-it, skip its roll and use a factor of 1. A named masterpiece can be damaged but cannot also be
-crude. There are 217 fully variable designs, 22 with fixed craftsmanship and one with fixed
-condition, giving 39,897 combinations before base dice.
+On category-based designs the detail order is category, concrete primary material, optional
+decorative material, embellishment, craftsmanship, then condition. Designs with fixed craftsmanship
+or condition use a factor of 1 and consume no roll for that axis. Legacy catalogue-compatible art
+entries without category mappings retain their original material percentile table. Appraisal factors
+are multiplied as integer percentages and the final price is rounded once to the nearest copper,
+half up. This is not a weight-based salvage calculation; no melt-value floor or resale discount is
+applied.
 
-For example, a gnomish music box with a 300 gp base, rosewood case (1.25), enamelled celestial
-motifs (1.20), exceptional craftsmanship (1.25) and wear (0.75) is worth **421.88 gp**. Multiply
-first and round once to the nearest copper, half up. This is not a weight-based salvage calculation;
-no melt-value floor or resale discount is applied.
-
-Each independent axis has mean multiplier 1, preserving the expected base price before copper
-rounding. Individual appraisals can fall outside the bracket's dice range. `roll` identifies the
-source bracket; `entryRoll` selects the entry, `detailRoll` selects gem quality or art material, and
-`sizeRoll` applies only to gems. All detail draws occur after all base and equipment rolls,
-including extra major items. Starting a preview with the same seed preserves its base rolls and
-equipment; reusing one RNG across successive previews consumes additional draws.
+Material factors are model choices and do not preserve the old neutral-mean guarantee: individual
+appraisals, and potentially expected values for a design, can move outside its bracket's base-dice
+range. Embellishment, craftsmanship and condition keep their separate factors. `roll` identifies the
+source bracket; `entryRoll` selects the entry; `materialCategoryRoll` and `materialRoll` record the
+two primary-material draws; `detailRoll` aliases the concrete material roll on category-based art
+(and remains the legacy material percentile roll otherwise). `sizeRoll` applies only to gems. All
+detail draws occur after all base and equipment rolls, including extra major items. Starting a
+preview with the same seed preserves its base rolls and equipment; reusing one RNG across successive
+previews consumes additional draws.
 
 ## Remediation status
 

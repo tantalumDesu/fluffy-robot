@@ -137,2215 +137,3087 @@
     "01–10": [
       {
         "template": "{} ewer with a swan neck",
-        "materials": [
-          "Pewter",
-          "Silver",
-          "Gilt silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gilt silver",
+            "Pewter"
+          ]
+        }
       },
       {
         "template": "Carved {} statuette of a sleeping hound",
-        "materials": [
-          "antler",
-          "bone",
-          "ivory"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "antler",
+            "bone",
+            "ivory"
+          ]
+        }
       },
       {
         "template": "Carved {} statuette of a river spirit",
-        "materials": [
-          "boxwood",
-          "ivory",
-          "jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "boxwood"
+          ],
+          "bone-horn": [
+            "ivory"
+          ],
+          "stone": [
+            "jade"
+          ]
+        }
       },
       {
         "template": "Finely wrought small filigree bracelet of {}",
-        "materials": [
-          "brass",
-          "gold",
-          "rose gold"
-        ],
         "decoration": "jewel",
-        "craftsmanship": "Fine"
+        "craftsmanship": "Fine",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "rose gold",
+            "brass"
+          ]
+        }
       },
       {
         "template": "{} brooch shaped like a hare",
-        "materials": [
-          "Bronze",
-          "Silver",
-          "Gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Bronze"
+          ]
+        }
       },
       {
         "template": "Painted {} fan with a heron motif",
-        "materials": [
-          "linen",
-          "silk",
-          "gold-thread silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen",
+            "silk",
+            "gold-thread silk"
+          ]
+        }
       },
       {
         "template": "{} snuffbox engraved with sailing ships",
-        "materials": [
-          "Copper",
-          "Silver",
-          "Enamelled silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Enamelled silver",
+            "Copper"
+          ]
+        }
       },
       {
         "template": "{} seal carved with a sheaf of wheat",
-        "materials": [
-          "Horn",
-          "Agate",
-          "Carnelian"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "Horn"
+          ],
+          "gemstone": [
+            "Agate",
+            "Carnelian"
+          ]
+        }
       },
       {
         "template": "Halfling carved {} pipe with silver fittings",
-        "materials": [
-          "birch",
-          "briarwood",
-          "ebony"
-        ],
         "decoration": "carving",
-        "opening": "Silver fittings cap the bowl and stem of this halfling pipe, carved from {}."
+        "opening": "Silver fittings cap the bowl and stem of this halfling pipe, carved from {}.",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "birch",
+            "briarwood",
+            "ebony"
+          ]
+        }
       },
       {
         "template": "Gnomish engraved {} snuffbox",
-        "materials": [
-          "copper",
-          "brass",
-          "silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "copper",
+            "brass"
+          ]
+        }
       },
       {
         "template": "Dwarven {} brooch bearing a clan mark",
-        "materials": [
-          "copper",
-          "bronze",
-          "silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "copper",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Human {} seal depicting a local ruler",
-        "materials": [
-          "copper",
-          "bronze",
-          "silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "copper",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Elven {} hairpin carved in the shape of a flower",
-        "materials": [
-          "maple",
-          "cherrywood",
-          "ebony"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "maple",
+            "cherrywood",
+            "ebony"
+          ]
+        }
       },
       {
-        "template": "Half-orcish leather belt with an ornate {} buckle",
-        "materials": [
-          "copper",
-          "bronze",
-          "silver"
-        ],
-        "decoration": "leather"
-      },
-      {
-        "template": "Small hand mirror with a {} back",
-        "materials": [
-          "brass",
+        "template": "Half-orcish {} belt with an ornate {} buckle",
+        "decoration": "leather",
+        "primaryMaterialsByCategory": {
+          "leather": [
+            "leather",
+            "tooled leather",
+            "dyed leather"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
-          "gilt silver"
-        ],
-        "decoration": "metal"
+          "copper",
+          "bronze"
+        ]
+      },
+      {
+        "template": "Small {} hand mirror with a {} back",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "glass": [
+            "glass",
+            "crystal glass",
+            "stained glass"
+          ]
+        },
+        "decorativeMaterials": [
+          "silver",
+          "gilt silver",
+          "brass"
+        ]
       },
       {
         "template": "{} gaming pieces depicting animals",
-        "materials": [
-          "Bone",
-          "Ivory",
-          "Jade"
-        ],
         "decoration": "carving",
-        "plural": true
+        "plural": true,
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "Bone",
+            "Ivory"
+          ],
+          "stone": [
+            "Jade"
+          ]
+        }
       },
       {
         "template": "Ancient {} amulet bearing an unfamiliar geometric symbol",
-        "materials": [
-          "tin",
-          "copper",
-          "electrum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "electrum",
+            "tin",
+            "copper"
+          ]
+        }
       },
       {
         "template": "{} purse embroidered with a leaping trout",
-        "materials": [
-          "Linen",
-          "Wool",
-          "Silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Linen",
+            "Wool",
+            "Silk"
+          ]
+        }
       },
       {
         "template": "Carved {} whistle shaped like a wren",
-        "materials": [
-          "reed",
-          "boxwood",
-          "bone"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "reed",
+            "boxwood"
+          ],
+          "bone-horn": [
+            "bone"
+          ]
+        }
       },
       {
         "template": "{} token of the ferrymen's guild",
-        "materials": [
-          "Clay",
-          "Bronze",
-          "Silver"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "Clay"
+          ],
+          "metal": [
+            "Silver",
+            "Bronze"
+          ]
+        }
       }
     ],
     "11–25": [
       {
         "template": "Vestments of {} with a sunburst border",
-        "materials": [
-          "dyed linen",
-          "cloth of gold",
-          "pearl-sewn cloth of gold"
-        ],
         "decoration": "cloth",
-        "plural": true
+        "plural": true,
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "dyed linen",
+            "cloth of gold",
+            "pearl-sewn cloth of gold"
+          ]
+        }
       },
       {
-        "template": "Black velvet mask studded with {}",
-        "materials": [
+        "template": "Black {} mask studded with {}",
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "velvet",
+            "silk",
+            "wool"
+          ]
+        },
+        "decorativeMaterials": [
           "amber beads",
           "citrines",
           "garnets"
-        ],
-        "decoration": "cloth"
+        ]
       },
       {
-        "template": "Silver chalice set with {}",
-        "materials": [
+        "template": "{} chalice set with {}",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "pewter",
+            "gold"
+          ]
+        },
+        "decorativeMaterials": [
           "blue glass",
           "lapis lazuli",
           "turquoise"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
         "template": "{} hand mirror with a chased handle",
-        "materials": [
-          "Polished bronze",
-          "Silver",
-          "Gold-backed silver"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold-backed silver",
+            "Polished bronze"
+          ]
+        }
       },
       {
         "template": "{} hairpin tipped with a seed pearl",
-        "materials": [
-          "Bone",
-          "Silver",
-          "Gold"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "Bone"
+          ],
+          "metal": [
+            "Silver",
+            "Gold"
+          ]
+        }
       },
       {
         "template": "{} incense burner in the form of a carp",
-        "materials": [
-          "Brass",
-          "Silver",
-          "Gilt silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gilt silver",
+            "Brass"
+          ]
+        }
       },
       {
         "template": "{} bowl painted with plum blossoms",
-        "materials": [
-          "Glazed clay",
-          "Porcelain",
-          "Gilded porcelain"
-        ],
-        "decoration": "glass"
+        "decoration": "glass",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "Glazed clay",
+            "Porcelain",
+            "Gilded porcelain"
+          ]
+        }
       },
       {
         "template": "Chess knight carved from {}",
-        "materials": [
-          "ebony",
-          "ivory",
-          "jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "ebony"
+          ],
+          "bone-horn": [
+            "ivory"
+          ],
+          "stone": [
+            "jade"
+          ]
+        }
       },
       {
         "template": "Elven {} hairpin worked into a leaf pattern",
-        "materials": [
-          "bronze",
-          "silver",
-          "gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Human devotional medallion of {}",
-        "materials": [
-          "copper",
-          "gilded copper",
-          "gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "copper",
+            "gilded copper"
+          ]
+        }
       },
       {
-        "template": "Half-orcish leather belt with an ornate {} buckle and a braided keeper",
-        "materials": [
+        "template": "Half-orcish {} belt with an ornate {} buckle and a braided keeper",
+        "decoration": "leather",
+        "primaryMaterialsByCategory": {
+          "leather": [
+            "leather",
+            "tooled leather",
+            "dyed leather"
+          ]
+        },
+        "decorativeMaterials": [
+          "electrum",
           "brass",
-          "bronze",
-          "electrum"
-        ],
-        "decoration": "leather"
+          "bronze"
+        ]
       },
       {
         "template": "Dwarven engraved {} drinking cup",
-        "materials": [
-          "copper",
-          "bronze",
-          "silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "copper",
+            "bronze"
+          ]
+        }
       },
       {
-        "template": "Halfling snuffbox with {} mounts",
-        "materials": [
+        "template": "{} snuffbox with {} mounts",
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "walnut",
+            "ebony",
+            "rosewood"
+          ]
+        },
+        "decorativeMaterials": [
           "brass",
           "silver",
           "gold"
-        ],
-        "decoration": "case"
+        ]
       },
       {
         "template": "Gnomish miniature {} astrolabe",
-        "materials": [
-          "bronze",
-          "brass",
-          "silver"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "bronze",
+            "brass"
+          ]
+        }
       },
       {
         "template": "Finely embroidered {} handkerchief",
-        "materials": [
-          "linen",
-          "silk",
-          "silk gauze"
-        ],
         "decoration": "cloth",
-        "craftsmanship": "Fine"
+        "craftsmanship": "Fine",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen",
+            "silk",
+            "silk gauze"
+          ]
+        }
       },
       {
         "template": "Small carved {} figurine",
-        "materials": [
-          "horn",
-          "amber",
-          "jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "horn"
+          ],
+          "gemstone": [
+            "amber"
+          ],
+          "stone": [
+            "jade"
+          ]
+        }
       },
       {
         "template": "Ancient {} tablet covered in an undeciphered script",
-        "materials": [
-          "sun-dried clay",
-          "fired clay",
-          "glazed clay"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "sun-dried clay",
+            "fired clay",
+            "glazed clay"
+          ]
+        }
       },
       {
         "template": "{} pilgrim badge bearing a scallop shell",
-        "materials": [
-          "Pewter",
-          "Silver",
-          "Gilt silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gilt silver",
+            "Pewter"
+          ]
+        }
       },
       {
         "template": "Coastal chart painted on {}",
-        "materials": [
-          "linen",
-          "parchment",
-          "vellum"
-        ],
-        "decoration": "painting"
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen"
+          ],
+          "paper": [
+            "parchment",
+            "vellum"
+          ]
+        }
       },
       {
         "template": "{} earrings shaped like tiny pears",
-        "materials": [
-          "Bronze",
-          "Silver",
-          "Gold"
-        ],
         "decoration": "jewel",
-        "plural": true
+        "plural": true,
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Bronze"
+          ]
+        }
       }
     ],
     "26–40": [
       {
         "template": "Large {} tapestry of the midsummer hunt",
-        "materials": [
-          "linen",
-          "wool",
-          "silk"
-        ],
         "decoration": "cloth",
-        "craftsmanship": "Fine"
+        "craftsmanship": "Fine",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen",
+            "wool",
+            "silk"
+          ]
+        }
       },
       {
-        "template": "Brass mug with {} inlays",
-        "materials": [
+        "template": "{} mug with {} inlays",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "brass",
+            "bronze",
+            "copper"
+          ]
+        },
+        "decorativeMaterials": [
           "malachite",
           "jade",
           "mother-of-pearl"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
         "template": "{} statuette of a masked dancer",
-        "materials": [
-          "Bronze",
-          "Alabaster",
-          "Jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Bronze"
+          ],
+          "stone": [
+            "Alabaster",
+            "Jade"
+          ]
+        }
       },
       {
         "template": "{} reliquary lined with blue velvet",
-        "materials": [
-          "Carved oak",
-          "Silver",
-          "Gold"
-        ],
-        "decoration": "case"
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Carved oak"
+          ],
+          "metal": [
+            "Silver",
+            "Gold"
+          ]
+        }
       },
       {
         "template": "{} astrolabe engraved with the winter sky",
-        "materials": [
-          "Brass",
-          "Silver",
-          "Gilt silver"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gilt silver",
+            "Brass"
+          ]
+        }
       },
       {
         "template": "{} mosaic panel depicting a sea voyage",
-        "materials": [
-          "Terracotta",
-          "Coloured glass",
-          "Gold-backed glass"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "Terracotta"
+          ],
+          "glass": [
+            "Coloured glass",
+            "Gold-backed glass"
+          ]
+        }
       },
       {
         "template": "Lacquered {} writing case with silver hinges",
-        "materials": [
-          "maple",
-          "rosewood",
-          "ebony"
-        ],
-        "decoration": "case"
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "maple",
+            "rosewood",
+            "ebony"
+          ]
+        }
       },
       {
         "template": "{} necklace with a carved coral clasp",
-        "materials": [
-          "Amber",
-          "Jade",
-          "Pearl"
-        ],
-        "decoration": "beads"
+        "decoration": "beads",
+        "primaryMaterialsByCategory": {
+          "gemstone": [
+            "Amber",
+            "Pearl"
+          ],
+          "stone": [
+            "Jade"
+          ]
+        }
       },
       {
-        "template": "Halfling landscape painting in a carved {} frame",
-        "materials": [
+        "template": "Halfling {} landscape painting in a carved {} frame",
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen",
+            "silk",
+            "canvas"
+          ]
+        },
+        "decorativeMaterials": [
           "pine",
           "oak",
           "walnut"
-        ],
-        "decoration": "painting"
+        ]
       },
       {
         "template": "Dwarven engraved {} wall plaque depicting a legendary ancestor",
-        "materials": [
-          "copper",
-          "bronze",
-          "silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "copper",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Gnomish mechanical music box in a {} case playing a simple melody",
-        "materials": [
-          "pine",
-          "walnut",
-          "rosewood"
-        ],
         "decoration": "mechanical",
-        "opening": "A simple melody plays when the lid of this gnomish music box is lifted. The case is made of {}."
+        "opening": "A simple melody plays when the lid of this gnomish music box is lifted. The case is made of {}.",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "pine",
+            "walnut",
+            "rosewood"
+          ]
+        }
       },
       {
         "template": "Elven carved {} jewellery casket with mother-of-pearl inlay",
-        "materials": [
-          "maple",
-          "walnut",
-          "ebony"
-        ],
-        "decoration": "case"
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "maple",
+            "walnut",
+            "ebony"
+          ]
+        }
       },
       {
-        "template": "Human ceremonial dagger with an engraved {} hilt",
-        "materials": [
-          "bronze",
+        "template": "Human ceremonial {} dagger with an engraved {} hilt",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "steel",
+            "iron",
+            "bronze"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
-          "gold"
-        ],
-        "decoration": "metal"
+          "gold",
+          "bronze"
+        ]
       },
       {
         "template": "Half-orcish carved {} drinking vessel",
-        "materials": [
-          "horn",
-          "bone",
-          "ivory"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "horn",
+            "bone",
+            "ivory"
+          ]
+        }
       },
       {
-        "template": "Ivory comb with {} mounts",
-        "materials": [
+        "template": "{} comb with {} mounts",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "ivory",
+            "bone",
+            "horn"
+          ]
+        },
+        "decorativeMaterials": [
           "brass",
           "silver",
           "gold"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
-        "template": "Small stained-glass window with {} tracery depicting a religious scene",
-        "materials": [
+        "template": "Small {} window with {} tracery depicting a religious scene",
+        "decoration": "glass",
+        "primaryMaterialsByCategory": {
+          "glass": [
+            "stained glass",
+            "blue glass",
+            "coloured glass"
+          ]
+        },
+        "decorativeMaterials": [
           "lead",
-          "brass",
-          "silver"
-        ],
-        "decoration": "glass"
+          "silver",
+          "brass"
+        ]
       },
       {
         "template": "Ancient {} mask with features unlike any known humanoid race",
-        "materials": [
-          "copper",
-          "bronze",
-          "silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "copper",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Unusually delicate {} carving of an unfamiliar animal",
-        "materials": [
-          "limestone",
-          "soapstone",
-          "alabaster"
-        ],
         "decoration": "carving",
-        "craftsmanship": "Fine"
+        "craftsmanship": "Fine",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "limestone",
+            "soapstone",
+            "alabaster"
+          ]
+        }
       },
       {
         "template": "{} banner depicting a pair of foxes",
-        "materials": [
-          "Linen",
-          "Velvet",
-          "Silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Linen",
+            "Velvet",
+            "Silk"
+          ]
+        }
       },
       {
         "template": "{} platter shaped like a scallop shell",
-        "materials": [
-          "Stoneware",
-          "Porcelain",
-          "Silver"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "Stoneware",
+            "Porcelain"
+          ],
+          "metal": [
+            "Silver"
+          ]
+        }
       }
     ],
     "41–50": [
       {
-        "template": "Silver comb set with {}",
-        "materials": [
+        "template": "{} comb set with {}",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "electrum"
+          ]
+        },
+        "decorativeMaterials": [
           "blue quartz",
           "moonstones",
           "opals"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
-        "template": "Silver-plated steel longsword with a {} in the hilt",
-        "materials": [
+        "template": "{} longsword with a {} in the hilt",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "steel",
+            "iron",
+            "bronze"
+          ]
+        },
+        "decorativeMaterials": [
           "smoky quartz",
           "jet jewel",
           "black pearl"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
         "template": "{} statue of a pilgrim at a well",
-        "materials": [
-          "Granite",
-          "Marble",
-          "Veined alabaster"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Granite",
+            "Marble",
+            "Veined alabaster"
+          ]
+        }
       },
       {
         "template": "{} shawl embroidered with constellations",
-        "materials": [
-          "Fine wool",
-          "Silk",
-          "Gold-thread silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Fine wool",
+            "Silk",
+            "Gold-thread silk"
+          ]
+        }
       },
       {
         "template": "{} flute engraved with ivy leaves",
-        "materials": [
-          "Boxwood",
-          "Silver",
-          "Gold"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Boxwood"
+          ],
+          "metal": [
+            "Silver",
+            "Gold"
+          ]
+        }
       },
       {
         "template": "{} casket with a hidden portrait in its lid",
-        "materials": [
-          "Walnut",
-          "Sandalwood",
-          "Ivory-inlaid ebony"
-        ],
-        "decoration": "case"
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Walnut",
+            "Sandalwood",
+            "Ivory-inlaid ebony"
+          ]
+        }
       },
       {
         "template": "{} teapot with a dragon spout",
-        "materials": [
-          "Porcelain",
-          "Silver",
-          "Gold"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "Porcelain"
+          ],
+          "metal": [
+            "Silver",
+            "Gold"
+          ]
+        }
       },
       {
         "template": "{} medallion bearing a lost city's crest",
-        "materials": [
-          "Silver",
-          "Electrum",
-          "Gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Electrum",
+            "Gold"
+          ]
+        }
       },
       {
         "template": "Human nobleman's ceremonial shield of {} bearing elaborate heraldry",
-        "materials": [
-          "bronze",
-          "silver",
-          "gilt silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gilt silver",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Elven {} and amber necklace of exceptional workmanship",
-        "materials": [
-          "bronze",
-          "silver",
-          "gold"
-        ],
         "decoration": "jewel",
-        "craftsmanship": "Exceptional"
+        "craftsmanship": "Exceptional",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Dwarven engraved {} drinking cup with a mountain scene",
-        "materials": [
-          "bronze",
-          "silver",
-          "electrum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "electrum",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Gnomish miniature mechanical automaton of a dancing figure in {}",
-        "materials": [
-          "brass",
-          "silver",
-          "gold"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "brass"
+          ]
+        }
       },
       {
-        "template": "Halfling family portrait in an elaborate {} frame",
-        "materials": [
+        "template": "Halfling family portrait painted on {} in an elaborate {} frame",
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen",
+            "silk",
+            "canvas"
+          ]
+        },
+        "decorativeMaterials": [
           "pine",
           "oak",
           "rosewood"
-        ],
-        "decoration": "painting"
+        ]
       },
       {
         "template": "Half-orcish ceremonial axe with an engraved {} head",
-        "materials": [
-          "copper",
-          "bronze",
-          "silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "copper",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Gold-inlaid {} writing case",
-        "materials": [
-          "maple",
-          "walnut",
-          "ebony"
-        ],
-        "decoration": "case"
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "maple",
+            "walnut",
+            "ebony"
+          ]
+        }
       },
       {
         "template": "{} chess set depicting mythical creatures",
-        "materials": [
-          "Bone",
-          "Ivory",
-          "Jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "Bone",
+            "Ivory"
+          ],
+          "stone": [
+            "Jade"
+          ]
+        }
       },
       {
         "template": "Ancient {} mask depicting an unfamiliar humanoid face",
-        "materials": [
-          "bronze",
-          "silver",
-          "gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Small {} relief showing a procession of strangely proportioned figures",
-        "materials": [
-          "limestone",
-          "marble",
-          "alabaster"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "limestone",
+            "marble",
+            "alabaster"
+          ]
+        }
       },
       {
         "template": "{} bed curtain embroidered with a labyrinth",
-        "materials": [
-          "Wool",
-          "Velvet",
-          "Silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Wool",
+            "Velvet",
+            "Silk"
+          ]
+        }
       },
       {
         "template": "{} moon dial painted with the tides",
-        "materials": [
-          "Oak",
-          "Ivory",
-          "Silver"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Oak"
+          ],
+          "bone-horn": [
+            "Ivory"
+          ],
+          "metal": [
+            "Silver"
+          ]
+        }
       }
     ],
     "51–60": [
       {
         "template": "Carved {} harp with ivory inlay and zircons",
-        "materials": [
-          "maple",
-          "rosewood",
-          "ebony"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "maple",
+            "rosewood",
+            "ebony"
+          ]
+        }
       },
       {
         "template": "{} idol of a seated bull (10 lb.)",
-        "materials": [
-          "Gilt bronze",
-          "Solid gold",
-          "Ruby-studded gold"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Solid gold",
+            "Ruby-studded gold",
+            "Gilt bronze"
+          ]
+        }
       },
       {
         "template": "{} gaming board with a mother-of-pearl border",
-        "materials": [
-          "Walnut",
-          "Ebony",
-          "Jade"
-        ],
-        "decoration": "case"
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Walnut",
+            "Ebony"
+          ],
+          "stone": [
+            "Jade"
+          ]
+        }
       },
       {
         "template": "Pair of {} candlesticks cast as climbing vines",
-        "materials": [
-          "bronze",
-          "silver",
-          "gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "{} folding screen painted with a storm at sea",
-        "materials": [
-          "Linen",
-          "Silk",
-          "Gold-leaf silk"
-        ],
-        "decoration": "painting"
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Linen",
+            "Silk",
+            "Gold-leaf silk"
+          ]
+        }
       },
       {
         "template": "{} fountain basin carved with leaping salmon",
-        "materials": [
-          "Granite",
-          "Marble",
-          "Alabaster"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Granite",
+            "Marble",
+            "Alabaster"
+          ]
+        }
       },
       {
         "template": "{} cloak clasp with twin garnet eyes",
-        "materials": [
-          "Silver",
-          "Electrum",
-          "Gold"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Electrum",
+            "Gold"
+          ]
+        }
       },
       {
         "template": "{} perfume flask with a gold stopper",
-        "materials": [
-          "Cut glass",
-          "Rock crystal",
-          "Amethyst"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "glass": [
+            "Cut glass"
+          ],
+          "stone": [
+            "Rock crystal"
+          ],
+          "gemstone": [
+            "Amethyst"
+          ]
+        }
       },
       {
         "template": "Halfling family portrait painted on a {} panel",
-        "materials": [
-          "pine",
-          "oak",
-          "rosewood"
-        ],
-        "decoration": "painting"
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "pine",
+            "oak",
+            "rosewood"
+          ]
+        }
       },
       {
         "template": "Dwarven ceremonial drinking vessel of polished {} with silver and enamel decoration",
-        "materials": [
-          "copper",
-          "brass",
-          "electrum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "electrum",
+            "copper",
+            "brass"
+          ]
+        }
       },
       {
         "template": "Elven ceremonial bow of {} with silver ornamentation",
-        "materials": [
-          "ash",
-          "yew",
-          "ebony"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "ash",
+            "yew",
+            "ebony"
+          ]
+        }
       },
       {
         "template": "Human illuminated manuscript on {} containing a beautifully illustrated religious text",
-        "materials": [
-          "paper",
-          "parchment",
-          "vellum"
-        ],
         "decoration": "book",
-        "craftsmanship": "Fine"
+        "craftsmanship": "Fine",
+        "primaryMaterialsByCategory": {
+          "paper": [
+            "paper",
+            "parchment",
+            "vellum"
+          ]
+        }
       },
       {
         "template": "Gnomish precision-made mechanical clock in a {} case",
-        "materials": [
-          "brass",
-          "silver",
-          "gold"
-        ],
         "decoration": "mechanical",
-        "craftsmanship": "Fine"
+        "craftsmanship": "Fine",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "brass"
+          ]
+        }
       },
       {
         "template": "Half-orcish ancestral war standard of embroidered {}",
-        "materials": [
-          "wool",
-          "velvet",
-          "silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "wool",
+            "velvet",
+            "silk"
+          ]
+        }
       },
       {
         "template": "{} and silver incense burner",
-        "materials": [
-          "Bronze",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Gold",
+            "Platinum",
+            "Bronze"
+          ]
+        }
       },
       {
-        "template": "Ivory musical instrument with {} mounts",
-        "materials": [
+        "template": "{} musical instrument with {} mounts",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "ivory",
+            "bone",
+            "horn"
+          ]
+        },
+        "decorativeMaterials": [
           "brass",
           "silver",
           "gold"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
         "template": "Ancient {} figurine of an unidentified creature",
-        "materials": [
-          "silver",
-          "electrum",
-          "gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "electrum",
+            "gold"
+          ]
+        }
       },
       {
         "template": "Beautifully preserved {} vessel decorated with unfamiliar constellations",
-        "materials": [
-          "earthenware",
-          "ceramic",
-          "porcelain"
-        ],
         "decoration": "surface",
-        "condition": "Pristine"
+        "condition": "Pristine",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "earthenware",
+            "ceramic",
+            "porcelain"
+          ]
+        }
       },
       {
         "template": "{} folding map of a vanished archipelago",
-        "materials": [
-          "Linen",
-          "Parchment",
-          "Vellum"
-        ],
-        "decoration": "painting"
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Linen"
+          ],
+          "paper": [
+            "Parchment",
+            "Vellum"
+          ]
+        }
       },
       {
         "template": "{} girdle with a hummingbird clasp",
-        "materials": [
-          "Silver",
-          "Electrum",
-          "Gold"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Electrum",
+            "Gold"
+          ]
+        }
       }
     ],
     "61–70": [
       {
-        "template": "Gold dragon comb with a {} eye",
-        "materials": [
+        "template": "{} dragon comb with a {} eye",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "silver",
+            "electrum"
+          ]
+        },
+        "decorativeMaterials": [
           "carnelian",
           "red garnet",
           "ruby"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
-        "template": "Gold bottle stopper set with {}",
-        "materials": [
+        "template": "{} bottle stopper set with {}",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "silver",
+            "electrum"
+          ]
+        },
+        "decorativeMaterials": [
           "citrine",
           "topaz",
           "sapphire"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
-        "template": "Ceremonial electrum dagger with a {} in the pommel",
-        "materials": [
+        "template": "Ceremonial {} dagger with a {} in the hilt",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "electrum",
+            "silver",
+            "gold"
+          ],
+          "glass": [
+            "glass",
+            "coloured glass",
+            "crystal glass"
+          ],
+          "stone": [
+            "jade",
+            "obsidian",
+            "lapis lazuli"
+          ]
+        },
+        "decorativeMaterials": [
           "garnet",
           "star ruby",
           "diamond"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
         "template": "{} bust of a queen in mourning",
-        "materials": [
-          "Limestone",
-          "Marble",
-          "Jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Limestone",
+            "Marble",
+            "Jade"
+          ]
+        }
       },
       {
         "template": "{} canopy embroidered with the phases of the moon",
-        "materials": [
-          "Velvet",
-          "Silk",
-          "Silver-thread silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Velvet",
+            "Silk",
+            "Silver-thread silk"
+          ]
+        }
       },
       {
         "template": "{} bell with a handle shaped like a crane",
-        "materials": [
-          "Bronze",
-          "Silver",
-          "Gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Bronze"
+          ]
+        }
       },
       {
         "template": "{} triptych painted with scenes of the harvest",
-        "materials": [
-          "Oak",
-          "Ivory",
-          "Gold-leaf ivory"
-        ],
-        "decoration": "painting"
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Oak"
+          ],
+          "bone-horn": [
+            "Ivory",
+            "Gold-leaf ivory"
+          ]
+        }
       },
       {
         "template": "{} torc with intertwined serpent heads",
-        "materials": [
-          "Silver",
-          "Electrum",
-          "Gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Electrum",
+            "Gold"
+          ]
+        }
       },
       {
         "template": "Gnomish astronomical instrument of {} and silver",
-        "materials": [
-          "copper",
-          "brass",
-          "gold"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "copper",
+            "brass"
+          ]
+        }
       },
       {
         "template": "Elven {} circlet set with small emeralds",
-        "materials": [
-          "bronze",
-          "silver",
-          "gold"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "bronze"
+          ]
+        }
       },
       {
-        "template": "Dwarven masterwork shield with elaborate {} inlay and engraved historical scenes",
-        "materials": [
-          "bronze",
-          "silver",
-          "gold"
-        ],
+        "template": "Dwarven masterwork {} shield with elaborate {} inlay and engraved historical scenes",
         "decoration": "metal",
-        "craftsmanship": "Masterwork"
+        "craftsmanship": "Masterwork",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "oak",
+            "walnut",
+            "ebony"
+          ]
+        },
+        "decorativeMaterials": [
+          "bronze",
+          "silver",
+          "gold"
+        ]
       },
       {
-        "template": "Human ceremonial sceptre with a large polished {}",
-        "materials": [
+        "template": "Human {} ceremonial sceptre with a large polished {}",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "electrum"
+          ]
+        },
+        "decorativeMaterials": [
           "agate",
           "garnet",
           "sapphire"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
         "template": "Halfling {} tea service with elaborate engraving",
-        "materials": [
-          "brass",
-          "silver",
-          "gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "brass"
+          ]
+        }
       },
       {
-        "template": "Half-orcish ceremonial helmet with {} ornamentation",
-        "materials": [
+        "template": "Half-orcish ceremonial {} helmet with {} ornamentation",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "steel",
+            "iron",
+            "bronze"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
           "gold",
           "platinum"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
-        "template": "Writing desk with elaborate {} mounts",
-        "materials": [
+        "template": "{} writing desk with elaborate {} mounts",
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "oak",
+            "walnut",
+            "ebony"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
           "gold",
-          "platinum"
-        ],
-        "decoration": "case"
+          "brass"
+        ]
       },
       {
         "template": "Ancient {} statuette of a many-limbed figure",
-        "materials": [
-          "copper",
-          "bronze",
-          "gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "copper",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Small collection of ancient {} coins bearing unfamiliar rulers and denominations",
-        "materials": [
-          "bronze",
-          "silver",
-          "electrum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "electrum",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "{} panel depicting the first snowfall",
-        "materials": [
-          "Pine",
-          "Walnut",
-          "Ivory"
-        ],
-        "decoration": "painting"
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Pine",
+            "Walnut"
+          ],
+          "bone-horn": [
+            "Ivory"
+          ]
+        }
       },
       {
         "template": "{} ceremonial stole with a river motif",
-        "materials": [
-          "Velvet",
-          "Silk",
-          "Cloth of gold"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Velvet",
+            "Silk",
+            "Cloth of gold"
+          ]
+        }
       },
       {
         "template": "{} vase bearing the names of twelve queens",
-        "materials": [
-          "Porcelain",
-          "Silver",
-          "Jade"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "Porcelain"
+          ],
+          "stone": [
+            "Jade"
+          ],
+          "metal": [
+            "Silver"
+          ]
+        }
       }
     ],
     "71–80": [
       {
-        "template": "Eyepatch with a mock eye of {} and moonstone",
-        "materials": [
+        "template": "{} eyepatch with a mock eye of {} and moonstone",
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "leather": [
+            "leather",
+            "tooled leather"
+          ],
+          "fabric": [
+            "velvet",
+            "silk"
+          ]
+        },
+        "decorativeMaterials": [
           "blue spinel",
           "sapphire",
           "blue diamond"
-        ],
-        "decoration": "cloth"
+        ]
       },
       {
-        "template": "Fire opal pendant on a fine {} chain",
-        "materials": [
+        "template": "Fire {} pendant on a fine {} chain",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "gemstone": [
+            "opal",
+            "sapphire",
+            "ruby"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
           "gold",
           "platinum"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
         "template": "Old masterpiece painted on {}",
-        "materials": [
-          "linen",
-          "oak panel",
-          "ivory"
-        ],
         "decoration": "painting",
-        "craftsmanship": "Masterpiece"
+        "craftsmanship": "Masterpiece",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen"
+          ],
+          "wood": [
+            "oak panel"
+          ],
+          "bone-horn": [
+            "ivory"
+          ]
+        }
       },
       {
         "template": "{} altar cloth embroidered with silver lilies",
-        "materials": [
-          "Velvet",
-          "Silk",
-          "Cloth of gold"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Velvet",
+            "Silk",
+            "Cloth of gold"
+          ]
+        }
       },
       {
         "template": "{} statue of a child holding a dove",
-        "materials": [
-          "Marble",
-          "Alabaster",
-          "Jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Marble",
+            "Alabaster",
+            "Jade"
+          ]
+        }
       },
       {
         "template": "{} hourglass with a sculpted phoenix frame",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} signet ring with a miniature portrait",
-        "materials": [
-          "Electrum",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Electrum",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} vase etched with a map of the heavens",
-        "materials": [
-          "Porcelain",
-          "Rock crystal",
-          "Amethyst"
-        ],
-        "decoration": "glass"
+        "decoration": "glass",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "Porcelain"
+          ],
+          "stone": [
+            "Rock crystal"
+          ],
+          "gemstone": [
+            "Amethyst"
+          ]
+        }
       },
       {
         "template": "Human nobleman's {} ceremonial mantle embroidered with gold thread",
-        "materials": [
-          "wool",
-          "velvet",
-          "silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "wool",
+            "velvet",
+            "silk"
+          ]
+        }
       },
       {
         "template": "Elven {} sculpture depicting a mythical creature",
-        "materials": [
-          "tinted glass",
-          "blown glass",
-          "crystal glass"
-        ],
-        "decoration": "glass"
+        "decoration": "glass",
+        "primaryMaterialsByCategory": {
+          "glass": [
+            "tinted glass",
+            "blown glass",
+            "crystal glass"
+          ]
+        }
       },
       {
         "template": "Half-orcish ceremonial war mask of engraved {} decorated with carved bone and coloured enamel",
-        "materials": [
-          "copper",
-          "bronze",
-          "silver"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "copper",
+            "bronze"
+          ]
+        }
       },
       {
-        "template": "Dwarven ceremonial breastplate with {} inlay",
-        "materials": [
+        "template": "{} ceremonial breastplate with {} inlay",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "steel",
+            "iron",
+            "bronze"
+          ]
+        },
+        "decorativeMaterials": [
           "bronze",
           "silver",
           "gold"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
         "template": "Gnomish mechanical musical instrument in a {} case",
-        "materials": [
-          "walnut",
-          "rosewood",
-          "ebony"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "walnut",
+            "rosewood",
+            "ebony"
+          ]
+        }
       },
       {
         "template": "Halfling ancestral genealogy embroidered on {}",
-        "materials": [
-          "linen",
-          "silk",
-          "cloth of gold"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen",
+            "silk",
+            "cloth of gold"
+          ]
+        }
       },
       {
         "template": "Gold-mounted {} statuette",
-        "materials": [
-          "bone",
-          "ivory",
-          "jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "bone",
+            "ivory"
+          ],
+          "stone": [
+            "jade"
+          ]
+        }
       },
       {
         "template": "Ancient {} tablet depicting a celestial arrangement unknown to modern astronomers",
-        "materials": [
-          "slate",
-          "marble",
-          "alabaster"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "slate",
+            "marble",
+            "alabaster"
+          ]
+        }
       },
       {
         "template": "Intricately worked {} and copper object whose purpose cannot be determined",
-        "materials": [
-          "silver",
-          "gold",
-          "platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "platinum"
+          ]
+        }
       },
       {
         "template": "Court miniature painted on {}",
-        "materials": [
-          "paper",
-          "vellum",
-          "ivory"
-        ],
-        "decoration": "painting"
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "paper": [
+            "paper",
+            "vellum"
+          ],
+          "bone-horn": [
+            "ivory"
+          ]
+        }
       },
       {
         "template": "{} urn depicting a procession of cranes",
-        "materials": [
-          "Porcelain",
-          "Silver",
-          "Gold"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "Porcelain"
+          ],
+          "metal": [
+            "Silver",
+            "Gold"
+          ]
+        }
       },
       {
         "template": "{} cabinet of miniature stage scenery",
-        "materials": [
-          "Walnut",
-          "Sandalwood",
-          "Ebony"
-        ],
-        "decoration": "case"
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Walnut",
+            "Sandalwood",
+            "Ebony"
+          ]
+        }
       }
     ],
     "81–85": [
       {
-        "template": "Silk and velvet mantle embroidered with {}",
-        "materials": [
+        "template": "{} mantle embroidered with {}",
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "silk",
+            "velvet",
+            "wool"
+          ]
+        },
+        "decorativeMaterials": [
           "seed pearls",
           "moonstones",
           "white opals"
-        ],
-        "decoration": "cloth"
+        ]
       },
       {
-        "template": "Sapphire pendant on a {} chain",
-        "materials": [
+        "template": "{} pendant on a fine {} chain",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "gemstone": [
+            "sapphire",
+            "ruby",
+            "emerald"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
           "gold",
           "platinum"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
         "template": "{} lyre with pearl tuning pegs",
-        "materials": [
-          "Rosewood",
-          "Ebony",
-          "Gold-inlaid ebony"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Rosewood",
+            "Ebony",
+            "Gold-inlaid ebony"
+          ]
+        }
       },
       {
         "template": "{} processional mask with a sunburst halo",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} relief of a city rising from the waves",
-        "materials": [
-          "Marble",
-          "Ivory",
-          "Jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Marble",
+            "Jade"
+          ],
+          "bone-horn": [
+            "Ivory"
+          ]
+        }
       },
       {
         "template": "{} reliquary in the shape of a tiny cathedral",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Gem-set gold"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Gem-set gold"
+          ]
+        }
       },
       {
         "template": "{} necklace with a black pearl clasp",
-        "materials": [
-          "Coral",
-          "Aquamarine",
-          "Emerald"
-        ],
-        "decoration": "beads"
+        "decoration": "beads",
+        "primaryMaterialsByCategory": {
+          "gemstone": [
+            "Coral",
+            "Emerald"
+          ],
+          "stone": [
+            "Aquamarine"
+          ]
+        }
       },
       {
         "template": "{} ceremonial drinking horn with gold bands",
-        "materials": [
-          "Ox horn",
-          "Ivory",
-          "Rock crystal"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "Ox horn",
+            "Ivory"
+          ],
+          "stone": [
+            "Rock crystal"
+          ]
+        }
       },
       {
         "template": "Dwarven {} drinking vessel with intricate engraving and several small gemstones",
-        "materials": [
-          "bronze",
-          "silver",
-          "gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Halfling ancestral tapestry in {} depicting generations of a prominent family",
-        "materials": [
-          "wool",
-          "silk",
-          "cloth of gold"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "wool",
+            "silk",
+            "cloth of gold"
+          ]
+        }
       },
       {
         "template": "Elven {} sculpture of exceptional delicacy",
-        "materials": [
-          "bone",
-          "ivory",
-          "jade"
-        ],
         "decoration": "carving",
-        "craftsmanship": "Exceptional"
+        "craftsmanship": "Exceptional",
+        "primaryMaterialsByCategory": {
+          "bone-horn": [
+            "bone",
+            "ivory"
+          ],
+          "stone": [
+            "jade"
+          ]
+        }
       },
       {
         "template": "Human religious icon painted on a gilded {} panel",
-        "materials": [
-          "pine",
-          "oak",
-          "ebony"
-        ],
-        "decoration": "painting"
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "pine",
+            "oak",
+            "ebony"
+          ]
+        }
       },
       {
-        "template": "Half-orcish ceremonial sword with a {}-inlaid hilt",
-        "materials": [
+        "template": "{} ceremonial sword with a {}-inlaid hilt",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "steel",
+            "iron",
+            "bronze"
+          ]
+        },
+        "decorativeMaterials": [
           "bronze",
           "silver",
           "gold"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
-        "template": "Gnomish mechanical astronomical clock with a {} dial",
-        "materials": [
+        "template": "{} mechanical astronomical clock with a {} dial",
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "brass",
+            "bronze",
+            "steel"
+          ]
+        },
+        "decorativeMaterials": [
           "brass",
           "silver",
           "gold"
-        ],
-        "decoration": "mechanical"
+        ]
       },
       {
         "template": "Exceptionally fine human royal portrait on {}",
-        "materials": [
-          "linen",
-          "oak",
-          "ivory"
-        ],
         "decoration": "painting",
-        "craftsmanship": "Exceptional"
+        "craftsmanship": "Exceptional",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen"
+          ],
+          "wood": [
+            "oak"
+          ],
+          "bone-horn": [
+            "ivory"
+          ]
+        }
       },
       {
         "template": "Elaborate {} and pearl necklace",
-        "materials": [
-          "silver",
-          "gold",
-          "platinum"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "platinum"
+          ]
+        }
       },
       {
         "template": "Ancient {} figurine depicting an unknown animal",
-        "materials": [
-          "soapstone",
-          "jade",
-          "amethyst"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "soapstone",
+            "jade"
+          ],
+          "gemstone": [
+            "amethyst"
+          ]
+        }
       },
       {
         "template": "{} funerary mask bearing unfamiliar inscriptions",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} basin modelled on a water lily",
-        "materials": [
-          "Porcelain",
-          "Rock crystal",
-          "Jade"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "ceramic": [
+            "Porcelain"
+          ],
+          "stone": [
+            "Rock crystal",
+            "Jade"
+          ]
+        }
       },
       {
         "template": "Poetic cycle copied on {} in seven scripts",
-        "materials": [
-          "paper",
-          "parchment",
-          "vellum"
-        ],
-        "decoration": "book"
+        "decoration": "book",
+        "primaryMaterialsByCategory": {
+          "paper": [
+            "paper",
+            "parchment",
+            "vellum"
+          ]
+        }
       }
     ],
     "86–90": [
       {
-        "template": "Embroidered velvet glove sewn with {}",
-        "materials": [
+        "template": "{} glove sewn with {}",
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "leather": [
+            "leather",
+            "soft hide"
+          ],
+          "fabric": [
+            "velvet",
+            "silk"
+          ]
+        },
+        "decorativeMaterials": [
           "garnets",
           "sapphires",
           "diamonds"
-        ],
-        "decoration": "cloth"
+        ]
       },
       {
-        "template": "Gold anklet hung with {}",
-        "materials": [
+        "template": "{} anklet hung with a {} stone",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "silver",
+            "electrum"
+          ]
+        },
+        "decorativeMaterials": [
           "pearls",
           "rubies",
           "pink diamonds"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
         "template": "{} music box that plays a courtly dance",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} globe with silver continents",
-        "materials": [
-          "Blue glass",
-          "Lapis lazuli",
-          "Sapphire-inlaid gold"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "glass": [
+            "Blue glass"
+          ],
+          "stone": [
+            "Lapis lazuli"
+          ],
+          "metal": [
+            "Sapphire-inlaid gold"
+          ]
+        }
       },
       {
         "template": "{} diadem with a single emerald drop",
-        "materials": [
-          "Silver",
-          "Electrum",
-          "Gold"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Electrum",
+            "Gold"
+          ]
+        }
       },
       {
         "template": "{} tapestry showing the founding of seven cities",
-        "materials": [
-          "Wool",
-          "Silk",
-          "Cloth of gold"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Wool",
+            "Silk",
+            "Cloth of gold"
+          ]
+        }
       },
       {
         "template": "{} throne carved with a procession of lions",
-        "materials": [
-          "Oak",
-          "Ebony",
-          "Ivory-inlaid ebony"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Oak",
+            "Ebony",
+            "Ivory-inlaid ebony"
+          ]
+        }
       },
       {
         "template": "{} statue of a winged herald",
-        "materials": [
-          "Marble",
-          "Gilded bronze",
-          "Jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Marble",
+            "Jade"
+          ],
+          "metal": [
+            "Gilded bronze"
+          ]
+        }
       },
       {
         "template": "Gnomish mechanical automaton depicting a complex scene in {}",
-        "materials": [
-          "brass",
-          "silver",
-          "gold"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "brass"
+          ]
+        }
       },
       {
-        "template": "Dwarven ceremonial axe with elaborate {} and gold inlay",
-        "materials": [
-          "copper",
+        "template": "Dwarven ceremonial axe with a {} head, elaborate {} and gold inlay",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "steel",
+            "iron",
+            "bronze"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
+          "gold",
           "platinum"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
-        "template": "Elven mirror framed in intricately carved {}",
-        "materials": [
-          "bronze",
-          "silver",
-          "gold"
-        ],
-        "decoration": "metal"
+        "template": "Elven {} mirror framed in intricately carved {}",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "glass": [
+            "glass",
+            "crystal glass",
+            "stained glass"
+          ]
+        },
+        "decorativeMaterials": [
+          "ebony",
+          "rosewood",
+          "ivory"
+        ]
       },
       {
         "template": "Human royal seal of solid {} set with a large amethyst",
-        "materials": [
-          "silver",
-          "gold",
-          "platinum"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "platinum"
+          ]
+        }
       },
       {
         "template": "Halfling heirloom jewellery box of {} with gold fittings",
-        "materials": [
-          "walnut",
-          "exotic hardwood",
-          "ebony"
-        ],
-        "decoration": "case"
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "walnut",
+            "exotic hardwood",
+            "ebony"
+          ]
+        }
       },
       {
-        "template": "Half-orcish ceremonial armour decorated with {}",
-        "materials": [
+        "template": "Half-orcish ceremonial {} armour decorated with {}",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "steel",
+            "iron",
+            "bronze"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
           "gold",
           "platinum"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
         "template": "Masterwork painting on {} by a renowned artist",
-        "materials": [
-          "linen",
-          "oak",
-          "ivory"
-        ],
         "decoration": "painting",
-        "craftsmanship": "Masterwork"
+        "craftsmanship": "Masterwork",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen"
+          ],
+          "wood": [
+            "oak"
+          ],
+          "bone-horn": [
+            "ivory"
+          ]
+        }
       },
       {
         "template": "Ancient {} statuette of an unknown deity",
-        "materials": [
-          "silver",
-          "gold",
-          "platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "platinum"
+          ]
+        }
       },
       {
         "template": "Elaborate ancient mechanical device of {} whose function remains uncertain",
-        "materials": [
-          "bronze",
-          "electrum",
-          "gold"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "electrum",
+            "gold",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "{} festival canopy embroidered with birds of paradise",
-        "materials": [
-          "Velvet",
-          "Silk",
-          "Cloth of gold"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Velvet",
+            "Silk",
+            "Cloth of gold"
+          ]
+        }
       },
       {
         "template": "{} relief map of a subterranean city",
-        "materials": [
-          "Slate",
-          "Marble",
-          "Jade"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Slate",
+            "Marble",
+            "Jade"
+          ]
+        }
       },
       {
         "template": "{} urn bearing an emperor's last poem",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       }
     ],
     "91–95": [
       {
-        "template": "Gold circlet set with four {}",
-        "materials": [
-          "topazes",
-          "aquamarines",
-          "emeralds"
-        ],
-        "decoration": "jewel"
+        "template": "{} circlet set with four {}",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "silver",
+            "electrum"
+          ]
+        },
+        "decorativeMaterials": [
+          "topaz",
+          "aquamarine",
+          "sapphire"
+        ]
       },
       {
         "template": "Necklace of small {} pearls",
-        "materials": [
-          "white",
-          "pink",
-          "black"
-        ],
-        "decoration": "beads"
+        "decoration": "beads",
+        "primaryMaterialsByCategory": {
+          "gemstone": [
+            "white",
+            "pink",
+            "black"
+          ]
+        }
       },
       {
         "template": "{} coronation robe with a pearl hem",
-        "materials": [
-          "Velvet",
-          "Silk",
-          "Cloth of gold"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Velvet",
+            "Silk",
+            "Cloth of gold"
+          ]
+        }
       },
       {
         "template": "{} miniature of a ship with spun gold rigging",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} chess set depicting two rival courts",
-        "materials": [
-          "Ebony and boxwood",
-          "Jade and ivory",
-          "Gold and silver"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Ebony and boxwood"
+          ],
+          "bone-horn": [
+            "Jade and ivory"
+          ],
+          "metal": [
+            "Gold and silver"
+          ]
+        }
       },
       {
         "template": "{} sceptre capped with a carved sapphire",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} floor mosaic of a coiled sea dragon",
-        "materials": [
-          "Coloured stone",
-          "Lapis lazuli and marble",
-          "Gold and jade"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Coloured stone",
+            "Lapis lazuli and marble"
+          ],
+          "metal": [
+            "Gold and jade"
+          ]
+        }
       },
       {
         "template": "{} bowl carved from a single stone",
-        "materials": [
-          "Alabaster",
-          "Jade",
-          "Rock crystal with gold inclusions"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Alabaster",
+            "Jade"
+          ],
+          "metal": [
+            "Rock crystal with gold inclusions"
+          ]
+        }
       },
       {
         "template": "Dwarven ancestral crown of {} and black iron set with rubies",
-        "materials": [
-          "silver",
-          "gold",
-          "platinum"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "platinum"
+          ]
+        }
       },
       {
-        "template": "Elven ceremonial gown of exceptionally fine silk woven with {} thread",
-        "materials": [
+        "template": "{} ceremonial gown woven with {} thread",
+        "decoration": "cloth",
+        "craftsmanship": "Exceptional",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "silk",
+            "velvet",
+            "wool"
+          ]
+        },
+        "decorativeMaterials": [
           "copper",
           "silver",
           "gold"
-        ],
-        "decoration": "cloth",
-        "craftsmanship": "Exceptional"
+        ]
       },
       {
-        "template": "Human royal portrait painted on ivory in an elaborate {} frame",
-        "materials": [
+        "template": "Human royal portrait painted on {} in an elaborate {} frame",
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen",
+            "silk",
+            "canvas"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
           "gold",
           "platinum"
-        ],
-        "decoration": "painting"
+        ]
       },
       {
         "template": "Halfling heirloom jewellery box of {} with elaborate marquetry and gold fittings",
-        "materials": [
-          "walnut",
-          "rosewood",
-          "ebony"
-        ],
-        "decoration": "case"
+        "decoration": "case",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "walnut",
+            "rosewood",
+            "ebony"
+          ]
+        }
       },
       {
         "template": "Gnomish precision astronomical instrument of {} and silver",
-        "materials": [
-          "brass",
-          "gold",
-          "platinum"
-        ],
         "decoration": "mechanical",
-        "craftsmanship": "Fine"
+        "craftsmanship": "Fine",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "platinum",
+            "brass"
+          ]
+        }
       },
       {
         "template": "Half-orcish royal war standard of {} with elaborate gold embroidery",
-        "materials": [
-          "velvet",
-          "silk",
-          "cloth of gold"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "velvet",
+            "silk",
+            "cloth of gold"
+          ]
+        }
       },
       {
         "template": "Masterwork sculpture in polished {}",
-        "materials": [
-          "limestone",
-          "marble",
-          "jade"
-        ],
         "decoration": "carving",
-        "craftsmanship": "Masterwork"
+        "craftsmanship": "Masterwork",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "limestone",
+            "marble",
+            "jade"
+          ]
+        }
       },
       {
         "template": "{} and emerald ceremonial sceptre",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "Ancient platinum and {} figurine of unknown origin",
-        "materials": [
-          "silver",
-          "gold",
-          "rose gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "rose gold"
+          ]
+        }
       },
       {
         "template": "Ancient {} vessel bearing inscriptions in an unidentified language",
-        "materials": [
-          "bronze",
-          "silver",
-          "gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "bronze"
+          ]
+        }
       },
       {
         "template": "Encyclopaedia of extinct birds on {}",
-        "materials": [
-          "paper",
-          "parchment",
-          "vellum"
-        ],
-        "decoration": "book"
+        "decoration": "book",
+        "primaryMaterialsByCategory": {
+          "paper": [
+            "paper",
+            "parchment",
+            "vellum"
+          ]
+        }
       },
       {
         "template": "{} rose window showing a solar eclipse",
-        "materials": [
-          "Coloured glass",
-          "Stained glass",
-          "Enamelled glass"
-        ],
-        "decoration": "glass"
+        "decoration": "glass",
+        "primaryMaterialsByCategory": {
+          "glass": [
+            "Coloured glass",
+            "Stained glass",
+            "Enamelled glass"
+          ]
+        }
       }
     ],
     "96–99": [
       {
-        "template": "Gold crown set with {}",
-        "materials": [
+        "template": "{} crown set with {}",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "silver",
+            "electrum"
+          ]
+        },
+        "decorativeMaterials": [
           "garnets",
           "rubies",
           "diamonds"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
-        "template": "Electrum ring set with a {}",
-        "materials": [
+        "template": "{} ring set with a {}",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "electrum",
+            "gold",
+            "silver"
+          ]
+        },
+        "decorativeMaterials": [
           "black pearl",
           "star sapphire",
           "blue diamond"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
         "template": "{} harp with a soundboard painted by a royal master",
-        "materials": [
-          "Rosewood",
-          "Ebony",
-          "Gold-inlaid ebony"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "Rosewood",
+            "Ebony",
+            "Gold-inlaid ebony"
+          ]
+        }
       },
       {
         "template": "{} wedding veil sewn with hundreds of seed pearls",
-        "materials": [
-          "Lace",
-          "Silk gauze",
-          "Gold-thread lace"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Lace",
+            "Silk gauze",
+            "Gold-thread lace"
+          ]
+        }
       },
       {
         "template": "{} chariot model with turning wheels",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} statue of a many-handed oracle",
-        "materials": [
-          "Marble",
-          "Jade",
-          "Gold"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Marble",
+            "Jade"
+          ],
+          "metal": [
+            "Gold"
+          ]
+        }
       },
       {
         "template": "{} pendant holding a miniature painted on ivory",
-        "materials": [
-          "Gold",
-          "Ruby-set gold",
-          "Diamond-set platinum"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Gold",
+            "Ruby-set gold",
+            "Diamond-set platinum"
+          ]
+        }
       },
       {
         "template": "{} incense clock in the shape of a pagoda",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Emerald-set gold"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Emerald-set gold"
+          ]
+        }
       },
       {
         "template": "Gnomish mechanical masterpiece depicting a miniature theatre in {}",
-        "materials": [
-          "silver",
-          "gold",
-          "platinum"
-        ],
         "decoration": "mechanical",
         "craftsmanship": "Masterpiece",
-        "opening": "A gnomish master built this miniature theatre in {}, complete with a cast of tiny articulated players."
+        "opening": "A gnomish master built this miniature theatre in {}, complete with a cast of tiny articulated players.",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "platinum"
+          ]
+        }
       },
       {
-        "template": "Dwarven ceremonial hammer with an intricately engraved steel head and {}-inlaid haft",
-        "materials": [
-          "silver",
-          "gold",
-          "platinum"
-        ],
-        "decoration": "metal"
+        "template": "Dwarven ceremonial hammer with an intricately engraved {} head and {}-inlaid haft",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "steel",
+            "iron",
+            "bronze"
+          ]
+        },
+        "decorativeMaterials": [
+          "ebony",
+          "rosewood",
+          "walnut"
+        ]
       },
       {
         "template": "Elven sculpture of a mythical creature carved from a single flawless {}",
-        "materials": [
-          "aquamarine",
-          "emerald",
-          "diamond"
-        ],
         "decoration": "carving",
-        "craftsmanship": "Exceptional"
+        "craftsmanship": "Exceptional",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "aquamarine"
+          ],
+          "gemstone": [
+            "emerald",
+            "diamond"
+          ]
+        }
       },
       {
         "template": "Half-orcish war trophy of {} and silver commemorating a legendary victory",
-        "materials": [
-          "bronze",
-          "gold",
-          "platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "platinum",
+            "bronze"
+          ]
+        }
       },
       {
-        "template": "Human imperial ceremonial armour with {} ornamentation",
-        "materials": [
+        "template": "Human imperial ceremonial {} armour with {} ornamentation",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "steel",
+            "iron",
+            "bronze"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
           "gold",
           "platinum"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
         "template": "Halfling ancestral portrait collection painted on {} by a celebrated artist",
-        "materials": [
-          "linen",
-          "oak",
-          "ivory"
-        ],
-        "decoration": "painting"
+        "decoration": "painting",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen"
+          ],
+          "wood": [
+            "oak"
+          ],
+          "bone-horn": [
+            "ivory"
+          ]
+        }
       },
       {
         "template": "Elaborate {} and platinum religious reliquary",
-        "materials": [
-          "silver",
-          "gold",
-          "rose gold"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "rose gold"
+          ]
+        }
       },
       {
         "template": "Exceptionally rare illuminated manuscript on {}",
-        "materials": [
-          "paper",
-          "parchment",
-          "vellum"
-        ],
-        "decoration": "book"
+        "decoration": "book",
+        "primaryMaterialsByCategory": {
+          "paper": [
+            "paper",
+            "parchment",
+            "vellum"
+          ]
+        }
       },
       {
         "template": "Ancient {} funerary mask with unfamiliar iconography",
-        "materials": [
-          "silver",
-          "gold",
-          "platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "platinum"
+          ]
+        }
       },
       {
-        "template": "Ancient object encrusted with {} whose original purpose is entirely unknown",
-        "materials": [
+        "template": "Ancient {} object encrusted with {} whose original purpose is entirely unknown",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "obsidian",
+            "marble",
+            "jade"
+          ],
+          "metal": [
+            "bronze",
+            "iron",
+            "silver"
+          ],
+          "wood": [
+            "ebony",
+            "oak",
+            "walnut"
+          ]
+        },
+        "decorativeMaterials": [
           "garnets",
           "sapphires",
           "diamonds"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
         "template": "{} pavilion embroidered with the entire royal succession",
-        "materials": [
-          "Velvet",
-          "Silk",
-          "Cloth of gold"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Velvet",
+            "Silk",
+            "Cloth of gold"
+          ]
+        }
       },
       {
         "template": "{} fountain modelled after the world tree",
-        "materials": [
-          "Marble",
-          "Silver",
-          "Gold"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Marble"
+          ],
+          "metal": [
+            "Silver",
+            "Gold"
+          ]
+        }
       }
     ],
     "100": [
       {
-        "template": "Gold ring bearing a single {}",
-        "materials": [
+        "template": "{} ring bearing a single {}",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "silver",
+            "platinum"
+          ]
+        },
+        "decorativeMaterials": [
           "star garnet",
           "ruby",
           "red diamond"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
-        "template": "Gold cup set with {}",
-        "materials": [
+        "template": "{} cup set with {}",
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "silver",
+            "electrum"
+          ]
+        },
+        "decorativeMaterials": [
           "aquamarines",
           "emeralds",
           "blue diamonds"
-        ],
-        "decoration": "metal"
+        ]
       },
       {
         "template": "{} funerary mask with eyes of black opal",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} orrery with planets carved from gemstones",
-        "materials": [
-          "Gilt silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "mechanical"
+        "decoration": "mechanical",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Gilt silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
         "template": "{} tapestry depicting the night sky in seed pearls",
-        "materials": [
-          "Silk",
-          "Cloth of gold",
-          "Platinum-thread silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Silk",
+            "Cloth of gold",
+            "Platinum-thread silk"
+          ]
+        }
       },
       {
         "template": "{} statue of an emperor astride a stag",
-        "materials": [
-          "Gilded bronze",
-          "Gold",
-          "Gem-set gold"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Gold",
+            "Gem-set gold",
+            "Gilded bronze"
+          ]
+        }
       },
       {
         "template": "{} casket containing a mosaic portrait in its lid",
-        "materials": [
-          "Jade",
-          "Gold",
-          "Diamond-set platinum"
-        ],
-        "decoration": "surface"
+        "decoration": "surface",
+        "primaryMaterialsByCategory": {
+          "stone": [
+            "Jade"
+          ],
+          "metal": [
+            "Gold",
+            "Diamond-set platinum"
+          ]
+        }
       },
       {
         "template": "{} crown shaped like a wreath of winter roses",
-        "materials": [
-          "Sapphire-set silver",
-          "Ruby-set gold",
-          "Diamond-set platinum"
-        ],
-        "decoration": "jewel"
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Sapphire-set silver",
+            "Ruby-set gold",
+            "Diamond-set platinum"
+          ]
+        }
       },
       {
         "template": "Ancient elven masterpiece: a {} diadem set with exceptional sapphires",
-        "materials": [
-          "electrum",
-          "silver",
-          "gold"
-        ],
         "decoration": "jewel",
-        "craftsmanship": "Masterpiece"
+        "craftsmanship": "Masterpiece",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "electrum",
+            "silver",
+            "gold"
+          ]
+        }
       },
       {
-        "template": "Dwarven royal ceremonial shield of exceptional craftsmanship decorated with {} and precious stones",
-        "materials": [
+        "template": "Dwarven royal ceremonial {} shield of exceptional craftsmanship decorated with {} and precious stones",
+        "decoration": "metal",
+        "craftsmanship": "Exceptional",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "oak",
+            "walnut",
+            "ebony"
+          ],
+          "metal": [
+            "steel",
+            "bronze",
+            "iron"
+          ]
+        },
+        "decorativeMaterials": [
           "silver",
           "gold",
           "platinum"
-        ],
-        "decoration": "metal",
-        "craftsmanship": "Exceptional"
+        ]
       },
       {
-        "template": "Human imperial crown of gold and platinum set with enormous {}",
-        "materials": [
-          "garnets",
+        "template": "Human imperial {} crown set with enormous {}",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "gold",
+            "platinum",
+            "electrum"
+          ]
+        },
+        "decorativeMaterials": [
+          "sapphires",
           "rubies",
           "diamonds"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
         "template": "Gnomish masterpiece: an elaborate mechanical orrery of {} and silver set with precious stones",
-        "materials": [
-          "electrum",
-          "gold",
-          "platinum"
-        ],
         "decoration": "mechanical",
-        "craftsmanship": "Masterpiece"
+        "craftsmanship": "Masterpiece",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "electrum",
+            "gold",
+            "platinum"
+          ]
+        }
       },
       {
         "template": "Halfling royal family treasure of exceptional craftsmanship: a {} cabinet of miniature portraits",
-        "materials": [
-          "rosewood",
-          "ebony",
-          "ivory"
-        ],
         "decoration": "case",
-        "craftsmanship": "Exceptional"
+        "craftsmanship": "Exceptional",
+        "primaryMaterialsByCategory": {
+          "wood": [
+            "rosewood",
+            "ebony"
+          ],
+          "bone-horn": [
+            "ivory"
+          ]
+        }
       },
       {
         "template": "Half-orcish ceremonial regalia of {} and precious stones",
-        "materials": [
-          "silver",
-          "gold",
-          "platinum"
-        ],
         "decoration": "jewel",
-        "plural": true
+        "plural": true,
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "silver",
+            "gold",
+            "platinum"
+          ]
+        }
       },
       {
         "template": "Renowned masterpiece painting on {} attributed to a legendary artist",
-        "materials": [
-          "linen",
-          "oak",
-          "ivory"
-        ],
         "decoration": "painting",
-        "craftsmanship": "Masterpiece"
+        "craftsmanship": "Masterpiece",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "linen"
+          ],
+          "wood": [
+            "oak"
+          ],
+          "bone-horn": [
+            "ivory"
+          ]
+        }
       },
       {
         "template": "{} reliquary containing a saint's remains",
-        "materials": [
-          "Silver",
-          "Gold",
-          "Platinum"
-        ],
-        "decoration": "metal"
+        "decoration": "metal",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "Silver",
+            "Gold",
+            "Platinum"
+          ]
+        }
       },
       {
-        "template": "Ancient crown of unknown origin made from an unfamiliar alloy set with unusually cut {}",
-        "materials": [
-          "opals",
+        "template": "Ancient crown of {} alloy set with unusually cut {}",
+        "decoration": "jewel",
+        "primaryMaterialsByCategory": {
+          "metal": [
+            "bronze",
+            "silver",
+            "gold"
+          ]
+        },
+        "decorativeMaterials": [
           "sapphires",
+          "rubies",
           "diamonds"
-        ],
-        "decoration": "jewel"
+        ]
       },
       {
         "template": "Ancient sculpture of an unknown humanoid civilisation carved from a single enormous {}",
-        "materials": [
-          "amethyst",
-          "emerald",
-          "diamond"
-        ],
-        "decoration": "carving"
+        "decoration": "carving",
+        "primaryMaterialsByCategory": {
+          "gemstone": [
+            "amethyst",
+            "emerald",
+            "diamond"
+          ]
+        }
       },
       {
         "template": "{} coronation train embroidered with the names of every sovereign",
-        "materials": [
-          "Silk",
-          "Cloth of gold",
-          "Platinum-thread silk"
-        ],
-        "decoration": "cloth"
+        "decoration": "cloth",
+        "primaryMaterialsByCategory": {
+          "fabric": [
+            "Silk",
+            "Cloth of gold",
+            "Platinum-thread silk"
+          ]
+        }
       },
       {
         "template": "Original treaty of the seven kingdoms on {} with the seals of all seven rulers",
-        "materials": [
-          "parchment",
-          "vellum",
-          "gilded vellum"
-        ],
-        "decoration": "book"
+        "decoration": "book",
+        "primaryMaterialsByCategory": {
+          "paper": [
+            "parchment",
+            "vellum",
+            "gilded vellum"
+          ]
+        }
       }
     ]
   },
