@@ -176,8 +176,40 @@ def trigger_skill_rule(lines, source):
                 failedNaturalOneLock=dict(unit='hour', amount=hours, source=source('SKILLS.txt', line=retry_line)))
 
 
+def _link_meld_ring(catalogue, spells, items, lines, source, ring_slots):
+    """Campaign adaptation: the treasure ring is not the earth command ring."""
+    spell_id = 'meld-into-stone'
+    spell, = (s for s in spells if s['id'] == spell_id)
+    row = catalogue['tablesById']['rings']['rowsById'][spell_id]
+    key = row['itemId'] = 'magic:rings:' + spell_id
+    anchor = source(spell['file'], line=lines(spell['file']).index(spell['name']) + 1)
+    policy = catalogue['activationTimingByMethodId']['command-word']['familyPoliciesById']['ring']
+    # Use the minimum cleric/druid CL for the adaptation, not the CL of the
+    # elemental command ring. The time scale comes from the spell itself.
+    caster_level = 5
+    timing = spell['timing']['duration']
+    cap = timing['perCasterLevel'] * caster_level
+    text = spell['longDescription']
+    for phrase, replacement in (
+            ('Meld into stone enables you', 'While wearing this ring, you can speak its command word'),
+            ('When the casting is complete', 'When you activate the ring'),
+            ('the spell fails and is wasted', 'the activation fails and is wasted'),
+            ("the spell's duration expires or the effect is dispelled", "the ring's effect expires or is dispelled")):
+        if phrase not in text:
+            raise ValueError(f'Meld into Stone spell text changed: {phrase}')
+        text = text.replace(phrase, replacement, 1)
+    items[key] = dict(id=key, name='Ring of ' + spell['name'], kind='magic-accessory',
+                      resolution='supported-workflow', allowedSlotIds=list(ring_slots), weightLb=0,
+                      source=anchor, casterLevel=caster_level,
+                      description=(f'You can activate this ring at will as a {policy["defaultAction"]} '
+                                   f'action. Each use lasts up to {cap} {timing["unit"]}s.\n\n' + text),
+                      timedPower=dict(spellId=spell_id, action=policy['defaultAction'], atWill=True,
+                                      unit=timing['unit'], maxDurationPerUse=cap, source=anchor))
+
+
 def link_named_items(catalogue, spells, items, lines, source, slug, ring_slots, effects):
-    """Compile sourced staff power lists and continuous skill rings."""
+    """Compile staff power lists and named rings."""
+    _link_meld_ring(catalogue, spells, items, lines, source, ring_slots)
     tables = catalogue['tablesById']
     prose = 'POTIONS RINGS AND RODS.txt'
     for skill in ('climb', 'jump', 'swim'):

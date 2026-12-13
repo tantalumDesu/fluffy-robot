@@ -165,10 +165,14 @@ class MagicItemUseTest(unittest.TestCase):
     def test_wondrous_market_tables_remain_reference_only(self):
         table = self.core['inventory']['wondrousItemTables']
         self.assertEqual(table['resolution'], 'reference-only')
-        self.assertEqual(len(table['rowsById']), 300)
+        # Market coverage includes the talisman of the sphere, which has no
+        # percentile slot. Shrouds come from the treasure table and prose.
+        self.assertEqual(len(table['rowsById']), 301)
+        self.assertIn('shrouds-of-disintegration', table['tiersById']['minor']['rowIds'])
+        self.assertIn('talisman-of-the-sphere', table['tiersById']['medium']['rowIds'])
         self.assertEqual(table['priceConflicts'], [])
-        for tier in table['tiersById'].values():
-            self.assertEqual(len(tier['rowIds']), 100)
+        for name, tier in table['tiersById'].items():
+            self.assertEqual(len(tier['rowIds']), 101 if name == 'medium' else 100)
             self.assertTrue(set(tier['rowIds']) <= table['rowsById'].keys())
         self.assertEqual(table['rowsById']['feather-token-anchor']['priceCp'], 5000)
 

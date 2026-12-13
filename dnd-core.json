@@ -280292,6 +280292,18 @@
           }
         }
       },
+      "magic:wondrous:shrouds-of-disintegration": {
+        "id": "magic:wondrous:shrouds-of-disintegration",
+        "name": "Shrouds of disintegration",
+        "kind": "magic-accessory",
+        "family": "wondrous",
+        "resolution": "reference-only",
+        "source": {
+          "file": "WONDROUS ITEMS.txt",
+          "line": 1111
+        },
+        "descriptionFamilyId": "shrouds-of-disintegration"
+      },
       "magic:cursed:sphere-of-annihilation": {
         "id": "magic:cursed:sphere-of-annihilation",
         "name": "Sphere of Annihilation",
@@ -281842,6 +281854,34 @@
           "source": {
             "file": "SCROLLS STAVES AND WANDS.txt",
             "line": 297
+          }
+        }
+      },
+      "magic:rings:meld-into-stone": {
+        "id": "magic:rings:meld-into-stone",
+        "name": "Ring of Meld into Stone",
+        "kind": "magic-accessory",
+        "resolution": "supported-workflow",
+        "allowedSlotIds": [
+          "ring-left",
+          "ring-right"
+        ],
+        "weightLb": 0,
+        "source": {
+          "file": "SPELLBOOK.txt",
+          "line": 9797
+        },
+        "casterLevel": 5,
+        "description": "You can activate this ring at will as a standard action. Each use lasts up to 50 minutes.\n\nWhile wearing this ring, you can speak its command word to meld your body and possessions into a single block of stone. The stone must be large enough to accommodate your body in all three dimensions. When you activate the ring, you and not more than 100 pounds of nonliving gear merge with the stone. If either condition is violated, the activation fails and is wasted.\n\nWhile in the stone, you remain in contact, however tenuous, with the face of the stone through which you melded. You remain aware of the passage of time and can cast spells on yourself while hiding in the stone. Nothing that goes on outside the stone can be seen, but you can still hear what happens around you. Minor physical damage to the stone does not harm you, but its partial destruction (to the extent that you no longer fit within it) expels you and deals you 5d6 points of damage. The stone's complete destruction expels you and slays you instantly unless you make a DC 18 Fortitude save.\n\nAny time before the duration expires, you can step out of the stone through the surface that you entered. If the ring's effect expires or is dispelled before you voluntarily exit the stone, you are violently expelled and take 5d6 points of damage.\n\nThe following spells harm you if cast upon the stone that you are occupying: Stone to flesh expels you and deals you 5d6 points of damage. Stone shape deals you 3d6 points of damage but does not expel you. Transmute rock to mud expels you and then slays you instantly unless you make a DC 18 Fortitude save, in which case you are merely expelled. Finally, passwall expels you without damage.",
+        "timedPower": {
+          "spellId": "meld-into-stone",
+          "action": "standard",
+          "atWill": true,
+          "unit": "minute",
+          "maxDurationPerUse": 50,
+          "source": {
+            "file": "SPELLBOOK.txt",
+            "line": 9797
           }
         }
       },
@@ -285154,6 +285194,27 @@
           "source": {
             "file": "SCROLLS STAVES AND WANDS TABLES.txt",
             "line": 925
+          },
+          "initialCharges": 50,
+          "chargeCost": 1
+        },
+        "weightLb": 0.0625
+      },
+      "magic:wands:daze-monster": {
+        "id": "magic:wands:daze-monster",
+        "name": "Daze Monster",
+        "kind": "magic-accessory",
+        "family": "wand",
+        "source": {
+          "file": "TREASURE TABLES.txt",
+          "line": 1797
+        },
+        "itemUse": {
+          "method": "spell-trigger",
+          "spellId": "daze-monster",
+          "source": {
+            "file": "TREASURE TABLES.txt",
+            "line": 1797
           },
           "initialCharges": 50,
           "chargeCost": 1
@@ -307123,6 +307184,16 @@
               "priceCp": 20000000,
               "priceText": "200,000 gp",
               "itemId": "magic:rings:spell-storing-major"
+            },
+            "meld-into-stone": {
+              "name": "Meld into Stone",
+              "priceText": "27,000 gp",
+              "priceCp": 2700000,
+              "source": {
+                "file": "TREASURE TABLES.txt",
+                "line": 852
+              },
+              "itemId": "magic:rings:meld-into-stone"
             }
           }
         },
@@ -309170,8 +309241,8 @@
                 "file": "SCROLLS STAVES AND WANDS TABLES.txt",
                 "line": 162
               },
-              "priceCp": 52500,
-              "priceText": "525 gp",
+              "priceCp": 37500,
+              "priceText": "375 gp",
               "spellLevel": 3,
               "spellId": "daylight",
               "itemId": "magic:arcane-scrolls:3:daylight"
@@ -311511,8 +311582,8 @@
                 "file": "SCROLLS STAVES AND WANDS TABLES.txt",
                 "line": 368
               },
-              "priceCp": 2377500,
-              "priceText": "23775 gp",
+              "priceCp": 377500,
+              "priceText": "3,775 gp",
               "spellLevel": 7,
               "spellId": "forcecage",
               "itemId": "magic:arcane-scrolls:7:forcecage"
@@ -314698,8 +314769,8 @@
                 "file": "SCROLLS STAVES AND WANDS TABLES.txt",
                 "line": 651
               },
-              "priceCp": 70000,
-              "priceText": "700 gp",
+              "priceCp": 170000,
+              "priceText": "1,700 gp",
               "spellLevel": 4,
               "spellId": "reincarnate",
               "itemId": "magic:divine-scrolls:4:reincarnate"
@@ -316563,8 +316634,12 @@
                 "file": "SCROLLS STAVES AND WANDS TABLES.txt",
                 "line": 822
               },
-              "priceCp": 1775000,
-              "priceText": "17,750 gp",
+              "priceCp": 2850000,
+              "priceText": "28,500 gp",
+              "priceSource": {
+                "file": "SCROLLS STAVES AND WANDS.txt",
+                "line": 161
+              },
               "itemId": "magic:staff-fire"
             },
             "swarming-insects": {
@@ -317686,6 +317761,17 @@
               ],
               "spellId": "stoneskin",
               "itemId": "magic:wands:stoneskin"
+            },
+            "daze-monster": {
+              "name": "Daze Monster",
+              "priceText": "4,500 gp",
+              "priceCp": 450000,
+              "source": {
+                "file": "TREASURE TABLES.txt",
+                "line": 1797
+              },
+              "spellId": "daze-monster",
+              "itemId": "magic:wands:daze-monster"
             }
           }
         }
@@ -318549,10 +318635,21 @@
         },
         "vestment-druid-s": {
           "name": "Vestment, druid's",
-          "priceCp": 375000,
-          "priceText": "3,750 gp",
+          "priceText": "10,000 gp",
+          "priceCp": 1000000,
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1212
+          },
           "sourcesByTier": {
-            "minor": {
+            "medium": {
+              "file": "TREASURE TABLES.txt",
+              "line": 1995
+            }
+          },
+          "supersededMarketRow": {
+            "priceText": "3,750 gp",
+            "source": {
               "file": "WONDROUS ITEM TABLES.txt",
               "line": 61
             }
@@ -319349,6 +319446,10 @@
               "line": 130
             }
           },
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1174
+          },
           "itemId": "magic:wondrous:strand-of-prayer-beads-lesser"
         },
         "bag-of-holding-type-iv": {
@@ -320129,6 +320230,10 @@
               "line": 195
             }
           },
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1174
+          },
           "itemId": "magic:wondrous:strand-of-prayer-beads"
         },
         "cloak-of-the-bat": {
@@ -320236,6 +320341,10 @@
               "file": "WONDROUS ITEM TABLES.txt",
               "line": 204
             }
+          },
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 852
           },
           "itemId": "magic:wondrous:manual-of-quickness-in-action-1"
         },
@@ -320777,6 +320886,10 @@
               "line": 252
             }
           },
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 852
+          },
           "itemId": "magic:wondrous:manual-of-quickness-in-action-2"
         },
         "tome-of-clear-thought-2": {
@@ -321053,6 +321166,10 @@
               "line": 275
             }
           },
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 852
+          },
           "itemId": "magic:wondrous:manual-of-quickness-in-action-3"
         },
         "tome-of-clear-thought-3": {
@@ -321136,6 +321253,10 @@
               "file": "WONDROUS ITEM TABLES.txt",
               "line": 282
             }
+          },
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1174
           },
           "itemId": "magic:wondrous:strand-of-prayer-beads-greater"
         },
@@ -321245,6 +321366,10 @@
               "line": 291
             }
           },
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 852
+          },
           "itemId": "magic:wondrous:manual-of-quickness-in-action-4"
         },
         "tome-of-clear-thought-4": {
@@ -321352,6 +321477,10 @@
               "file": "WONDROUS ITEM TABLES.txt",
               "line": 300
             }
+          },
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 852
           },
           "itemId": "magic:wondrous:manual-of-quickness-in-action-5"
         },
@@ -321474,6 +321603,22 @@
             }
           },
           "itemId": "magic:wondrous:mirror-of-life-trapping"
+        },
+        "shrouds-of-disintegration": {
+          "name": "Shrouds of disintegration",
+          "priceText": "6,600 gp",
+          "priceCp": 660000,
+          "priceSource": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1113
+          },
+          "sourcesByTier": {
+            "minor": {
+              "file": "TREASURE TABLES.txt",
+              "line": 1957
+            }
+          },
+          "itemId": "magic:wondrous:shrouds-of-disintegration"
         }
       },
       "tiersById": {
@@ -321539,7 +321684,6 @@
             "rope-of-climbing",
             "dust-of-disappearance",
             "lens-of-detection",
-            "vestment-druid-s",
             "figurine-of-wondrous-power-silver-raven",
             "amulet-of-health-2",
             "bracers-of-armor-2",
@@ -321582,7 +321726,8 @@
             "cloak-of-the-manta-ray",
             "bottle-of-air",
             "bag-of-holding-type-iii",
-            "periapt-of-health"
+            "periapt-of-health",
+            "shrouds-of-disintegration"
           ]
         },
         "medium": {
@@ -321690,7 +321835,8 @@
             "manual-of-quickness-in-action-1",
             "tome-of-clear-thought-1",
             "tome-of-leadership-and-influence-1",
-            "tome-of-understanding-1"
+            "tome-of-understanding-1",
+            "vestment-druid-s"
           ]
         },
         "major": {
@@ -322907,6 +323053,12 @@
           "source": {
             "file": "WONDROUS ITEMS.txt",
             "line": 878
+          }
+        },
+        "shrouds-of-disintegration": {
+          "source": {
+            "file": "WONDROUS ITEMS.txt",
+            "line": 1111
           }
         }
       },
@@ -326688,7 +326840,7 @@
           },
           "shortspear": {
             "name": "Shortspear",
-            "priceCp": 30200,
+            "priceCp": 30100,
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 31
@@ -327043,13 +327195,14 @@
             },
             "baseItemId": "weapon:halberd"
           },
-          "halfspear": {
-            "name": "Halfspear",
-            "priceCp": 30100,
+          "spear": {
+            "name": "Spear",
+            "priceCp": 30200,
             "source": {
               "file": "MAGICAL WEAPON TABLES.txt",
               "line": 78
-            }
+            },
+            "baseItemId": "weapon:spear"
           },
           "hammer-gnome-hooked": {
             "name": "Hammer, gnome hooked",
@@ -333146,6 +333299,17 @@
           },
           "note": "MAGIC ITEM CREATION.txt: for many items the market price equals the base price"
         },
+        "magic:rings:meld-into-stone": {
+          "itemId": "magic:rings:meld-into-stone",
+          "name": "Meld into Stone",
+          "marketPriceCp": 2700000,
+          "priceText": "27,000 gp",
+          "source": {
+            "file": "TREASURE TABLES.txt",
+            "line": 852
+          },
+          "note": "MAGIC ITEM CREATION.txt: for many items the market price equals the base price"
+        },
         "magic:rod-metamagic-enlarge-lesser": {
           "itemId": "magic:rod-metamagic-enlarge-lesser",
           "name": "Metamagic, Enlarge, lesser",
@@ -333556,8 +333720,8 @@
         "magic:staff-fire": {
           "itemId": "magic:staff-fire",
           "name": "Fire",
-          "marketPriceCp": 1775000,
-          "priceText": "17,750 gp",
+          "marketPriceCp": 2850000,
+          "priceText": "28,500 gp",
           "source": {
             "file": "SCROLLS STAVES AND WANDS TABLES.txt",
             "line": 822
@@ -334664,6 +334828,17 @@
           },
           "note": "MAGIC ITEM CREATION.txt: for many items the market price equals the base price"
         },
+        "magic:wands:daze-monster": {
+          "itemId": "magic:wands:daze-monster",
+          "name": "Daze Monster",
+          "marketPriceCp": 450000,
+          "priceText": "4,500 gp",
+          "source": {
+            "file": "TREASURE TABLES.txt",
+            "line": 1797
+          },
+          "note": "MAGIC ITEM CREATION.txt: for many items the market price equals the base price"
+        },
         "magic:wondrous:feather-token-anchor": {
           "itemId": "magic:wondrous:feather-token-anchor",
           "name": "Feather token, anchor",
@@ -335451,11 +335626,11 @@
         "magic:wondrous:vestment-druid-s": {
           "itemId": "magic:wondrous:vestment-druid-s",
           "name": "Vestment, druid's",
-          "marketPriceCp": 375000,
-          "priceText": "3,750 gp",
+          "marketPriceCp": 1000000,
+          "priceText": "10,000 gp",
           "source": {
-            "file": "WONDROUS ITEM TABLES.txt",
-            "line": 61
+            "file": "TREASURE TABLES.txt",
+            "line": 1995
           },
           "assumptionIds": [
             "market-price-used-as-base-price"
@@ -338858,6 +339033,20 @@
           "source": {
             "file": "WONDROUS ITEM TABLES.txt",
             "line": 310
+          },
+          "assumptionIds": [
+            "market-price-used-as-base-price"
+          ],
+          "note": "items with a value independent of their magically enhanced properties add their item cost to the market price — confirm the market-vs-base assumption at start (MAGIC ITEM CREATION.txt)"
+        },
+        "magic:wondrous:shrouds-of-disintegration": {
+          "itemId": "magic:wondrous:shrouds-of-disintegration",
+          "name": "Shrouds of disintegration",
+          "marketPriceCp": 660000,
+          "priceText": "6,600 gp",
+          "source": {
+            "file": "TREASURE TABLES.txt",
+            "line": 1957
           },
           "assumptionIds": [
             "market-price-used-as-base-price"
@@ -667707,6 +667896,12 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wondrous:mirror-of-life-trapping/mirrorProfile/reflectionChance"
       },
+      "inventory.itemsById/magic:wondrous:shrouds-of-disintegration": {
+        "title": "Shrouds of disintegration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wondrous:shrouds-of-disintegration",
+        "sourcePath": "/inventory/itemsById/magic:wondrous:shrouds-of-disintegration/source"
+      },
       "inventory.itemsById/magic:cursed:sphere-of-annihilation": {
         "title": "Sphere of Annihilation",
         "kind": "reference",
@@ -668556,6 +668751,19 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wand-light/itemUse",
         "sourcePath": "/inventory/itemsById/magic:wand-light/itemUse/source"
+      },
+      "inventory.itemsById/magic:rings:meld-into-stone": {
+        "title": "Ring of Meld into Stone",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:meld-into-stone",
+        "textPath": "/inventory/itemsById/magic:rings:meld-into-stone/description",
+        "sourcePath": "/inventory/itemsById/magic:rings:meld-into-stone/source"
+      },
+      "inventory.itemsById/magic:rings:meld-into-stone/timedPower": {
+        "title": "Timed power",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:rings:meld-into-stone/timedPower",
+        "sourcePath": "/inventory/itemsById/magic:rings:meld-into-stone/timedPower/source"
       },
       "inventory.itemsById/magic:ring-climbing": {
         "title": "Ring of Climbing",
@@ -670509,6 +670717,18 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:wands:stoneskin/itemUse",
         "sourcePath": "/inventory/itemsById/magic:wands:stoneskin/itemUse/source"
+      },
+      "inventory.itemsById/magic:wands:daze-monster": {
+        "title": "Daze Monster",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wands:daze-monster",
+        "sourcePath": "/inventory/itemsById/magic:wands:daze-monster/source"
+      },
+      "inventory.itemsById/magic:wands:daze-monster/itemUse": {
+        "title": "Item use",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/magic:wands:daze-monster/itemUse",
+        "sourcePath": "/inventory/itemsById/magic:wands:daze-monster/itemUse/source"
       },
       "inventory.itemsById/magic:arcane-scrolls:0:acid-splash": {
         "title": "acid splash",
@@ -683697,6 +683917,12 @@
         "corePath": "/inventory/magicAccessoryTables/tablesById/rings/rowsById/spell-storing-major",
         "sourcePath": "/inventory/magicAccessoryTables/tablesById/rings/rowsById/spell-storing-major/source"
       },
+      "inventory.magicAccessoryTables/tablesById/rings/rowsById/meld-into-stone": {
+        "title": "Meld into Stone",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/tablesById/rings/rowsById/meld-into-stone",
+        "sourcePath": "/inventory/magicAccessoryTables/tablesById/rings/rowsById/meld-into-stone/source"
+      },
       "inventory.magicAccessoryTables/tablesById/rods": {
         "title": "Rods",
         "kind": "reference",
@@ -688473,6 +688699,12 @@
         "corePath": "/inventory/magicAccessoryTables/tablesById/staffs/rowsById/fire",
         "sourcePath": "/inventory/magicAccessoryTables/tablesById/staffs/rowsById/fire/source"
       },
+      "inventory.magicAccessoryTables/tablesById/staffs/rowsById/fire/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/tablesById/staffs/rowsById/fire/priceSource",
+        "sourcePath": "/inventory/magicAccessoryTables/tablesById/staffs/rowsById/fire/priceSource/file"
+      },
       "inventory.magicAccessoryTables/tablesById/staffs/rowsById/swarming-insects": {
         "title": "Swarming insects",
         "kind": "reference",
@@ -689083,6 +689315,12 @@
         "kind": "reference",
         "corePath": "/inventory/magicAccessoryTables/tablesById/wands/rowsById/stoneskin",
         "sourcePath": "/inventory/magicAccessoryTables/tablesById/wands/rowsById/stoneskin/source"
+      },
+      "inventory.magicAccessoryTables/tablesById/wands/rowsById/daze-monster": {
+        "title": "Daze Monster",
+        "kind": "reference",
+        "corePath": "/inventory/magicAccessoryTables/tablesById/wands/rowsById/daze-monster",
+        "sourcePath": "/inventory/magicAccessoryTables/tablesById/wands/rowsById/daze-monster/source"
       },
       "inventory.magicAccessoryTables/activationTimingByMethodId": {
         "title": "Activation timing by method id",
@@ -690178,16 +690416,28 @@
         "kind": "reference",
         "corePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s"
       },
+      "inventory.wondrousItemTables/rowsById/vestment-druid-s/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s/priceSource/file"
+      },
       "inventory.wondrousItemTables/rowsById/vestment-druid-s/sourcesByTier": {
         "title": "Sources by tier",
         "kind": "reference",
         "corePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s/sourcesByTier"
       },
-      "inventory.wondrousItemTables/rowsById/vestment-druid-s/sourcesByTier/minor": {
-        "title": "Minor",
+      "inventory.wondrousItemTables/rowsById/vestment-druid-s/sourcesByTier/medium": {
+        "title": "Medium",
         "kind": "reference",
-        "corePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s/sourcesByTier/minor",
-        "sourcePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s/sourcesByTier/minor/file"
+        "corePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s/sourcesByTier/medium",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s/sourcesByTier/medium/file"
+      },
+      "inventory.wondrousItemTables/rowsById/vestment-druid-s/supersededMarketRow": {
+        "title": "Superseded market row",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s/supersededMarketRow",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/vestment-druid-s/supersededMarketRow/source"
       },
       "inventory.wondrousItemTables/rowsById/figurine-of-wondrous-power-silver-raven": {
         "title": "Figurine of wondrous power, silver raven",
@@ -691245,6 +691495,12 @@
         "corePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads-lesser/sourcesByTier/medium",
         "sourcePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads-lesser/sourcesByTier/medium/file"
       },
+      "inventory.wondrousItemTables/rowsById/strand-of-prayer-beads-lesser/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads-lesser/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads-lesser/priceSource/file"
+      },
       "inventory.wondrousItemTables/rowsById/bag-of-holding-type-iv": {
         "title": "Bag of holding type IV",
         "kind": "reference",
@@ -692285,6 +692541,12 @@
         "corePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads/sourcesByTier/medium",
         "sourcePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads/sourcesByTier/medium/file"
       },
+      "inventory.wondrousItemTables/rowsById/strand-of-prayer-beads/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads/priceSource/file"
+      },
       "inventory.wondrousItemTables/rowsById/cloak-of-the-bat": {
         "title": "Cloak of the bat",
         "kind": "reference",
@@ -692428,6 +692690,12 @@
         "kind": "reference",
         "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-1/sourcesByTier/medium",
         "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-1/sourcesByTier/medium/file"
+      },
+      "inventory.wondrousItemTables/rowsById/manual-of-quickness-in-action-1/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-1/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-1/priceSource/file"
       },
       "inventory.wondrousItemTables/rowsById/tome-of-clear-thought-1": {
         "title": "Tome of clear thought +1",
@@ -693149,6 +693417,12 @@
         "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-2/sourcesByTier/major",
         "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-2/sourcesByTier/major/file"
       },
+      "inventory.wondrousItemTables/rowsById/manual-of-quickness-in-action-2/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-2/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-2/priceSource/file"
+      },
       "inventory.wondrousItemTables/rowsById/tome-of-clear-thought-2": {
         "title": "Tome of clear thought +2",
         "kind": "reference",
@@ -693517,6 +693791,12 @@
         "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-3/sourcesByTier/major",
         "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-3/sourcesByTier/major/file"
       },
+      "inventory.wondrousItemTables/rowsById/manual-of-quickness-in-action-3/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-3/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-3/priceSource/file"
+      },
       "inventory.wondrousItemTables/rowsById/tome-of-clear-thought-3": {
         "title": "Tome of clear thought +3",
         "kind": "reference",
@@ -693628,6 +693908,12 @@
         "kind": "reference",
         "corePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads-greater/sourcesByTier/major",
         "sourcePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads-greater/sourcesByTier/major/file"
+      },
+      "inventory.wondrousItemTables/rowsById/strand-of-prayer-beads-greater/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads-greater/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/strand-of-prayer-beads-greater/priceSource/file"
       },
       "inventory.wondrousItemTables/rowsById/amulet-of-mighty-fists-4": {
         "title": "Amulet of mighty fists +4",
@@ -693773,6 +694059,12 @@
         "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-4/sourcesByTier/major",
         "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-4/sourcesByTier/major/file"
       },
+      "inventory.wondrousItemTables/rowsById/manual-of-quickness-in-action-4/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-4/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-4/priceSource/file"
+      },
       "inventory.wondrousItemTables/rowsById/tome-of-clear-thought-4": {
         "title": "Tome of clear thought +4",
         "kind": "reference",
@@ -693916,6 +694208,12 @@
         "kind": "reference",
         "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-5/sourcesByTier/major",
         "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-5/sourcesByTier/major/file"
+      },
+      "inventory.wondrousItemTables/rowsById/manual-of-quickness-in-action-5/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-5/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/manual-of-quickness-in-action-5/priceSource/file"
       },
       "inventory.wondrousItemTables/rowsById/tome-of-clear-thought-5": {
         "title": "Tome of clear thought +5",
@@ -694076,6 +694374,28 @@
         "kind": "reference",
         "corePath": "/inventory/wondrousItemTables/rowsById/mirror-of-life-trapping/sourcesByTier/major",
         "sourcePath": "/inventory/wondrousItemTables/rowsById/mirror-of-life-trapping/sourcesByTier/major/file"
+      },
+      "inventory.wondrousItemTables/rowsById/shrouds-of-disintegration": {
+        "title": "Shrouds of disintegration",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/shrouds-of-disintegration"
+      },
+      "inventory.wondrousItemTables/rowsById/shrouds-of-disintegration/priceSource": {
+        "title": "Price source",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/shrouds-of-disintegration/priceSource",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/shrouds-of-disintegration/priceSource/file"
+      },
+      "inventory.wondrousItemTables/rowsById/shrouds-of-disintegration/sourcesByTier": {
+        "title": "Sources by tier",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/shrouds-of-disintegration/sourcesByTier"
+      },
+      "inventory.wondrousItemTables/rowsById/shrouds-of-disintegration/sourcesByTier/minor": {
+        "title": "Minor",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/rowsById/shrouds-of-disintegration/sourcesByTier/minor",
+        "sourcePath": "/inventory/wondrousItemTables/rowsById/shrouds-of-disintegration/sourcesByTier/minor/file"
       },
       "inventory.wondrousItemTables/tiersById": {
         "title": "Tiers by id",
@@ -695208,6 +695528,12 @@
         "kind": "reference",
         "corePath": "/inventory/wondrousItemTables/descriptionFamiliesById/mirror-of-life-trapping",
         "sourcePath": "/inventory/wondrousItemTables/descriptionFamiliesById/mirror-of-life-trapping/source"
+      },
+      "inventory.wondrousItemTables/descriptionFamiliesById/shrouds-of-disintegration": {
+        "title": "Shrouds of disintegration",
+        "kind": "reference",
+        "corePath": "/inventory/wondrousItemTables/descriptionFamiliesById/shrouds-of-disintegration",
+        "sourcePath": "/inventory/wondrousItemTables/descriptionFamiliesById/shrouds-of-disintegration/source"
       },
       "inventory.specificCursedItemsById": {
         "title": "Inventory.specific cursed items by id",
@@ -697250,11 +697576,11 @@
         "corePath": "/inventory/magicItemCreation/pricing/masterworkByNameId/halberd",
         "sourcePath": "/inventory/magicItemCreation/pricing/masterworkByNameId/halberd/source"
       },
-      "inventory.magicItemCreation/pricing/masterworkByNameId/halfspear": {
-        "title": "Halfspear",
+      "inventory.magicItemCreation/pricing/masterworkByNameId/spear": {
+        "title": "Spear",
         "kind": "reference",
-        "corePath": "/inventory/magicItemCreation/pricing/masterworkByNameId/halfspear",
-        "sourcePath": "/inventory/magicItemCreation/pricing/masterworkByNameId/halfspear/source"
+        "corePath": "/inventory/magicItemCreation/pricing/masterworkByNameId/spear",
+        "sourcePath": "/inventory/magicItemCreation/pricing/masterworkByNameId/spear/source"
       },
       "inventory.magicItemCreation/pricing/masterworkByNameId/hammer-gnome-hooked": {
         "title": "Hammer, gnome hooked",
@@ -701305,6 +701631,12 @@
         "corePath": "/inventory/magicItemCreation/creationPricingById/magic:rings:spell-storing-major",
         "sourcePath": "/inventory/magicItemCreation/creationPricingById/magic:rings:spell-storing-major/source"
       },
+      "inventory.magicItemCreation/creationPricingById/magic:rings:meld-into-stone": {
+        "title": "Meld into Stone",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/creationPricingById/magic:rings:meld-into-stone",
+        "sourcePath": "/inventory/magicItemCreation/creationPricingById/magic:rings:meld-into-stone/source"
+      },
       "inventory.magicItemCreation/creationPricingById/magic:rod-metamagic-enlarge-lesser": {
         "title": "Metamagic, Enlarge, lesser",
         "kind": "reference",
@@ -702132,6 +702464,12 @@
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/creationPricingById/magic:wands:stoneskin",
         "sourcePath": "/inventory/magicItemCreation/creationPricingById/magic:wands:stoneskin/source"
+      },
+      "inventory.magicItemCreation/creationPricingById/magic:wands:daze-monster": {
+        "title": "Daze Monster",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/creationPricingById/magic:wands:daze-monster",
+        "sourcePath": "/inventory/magicItemCreation/creationPricingById/magic:wands:daze-monster/source"
       },
       "inventory.magicItemCreation/creationPricingById/magic:wondrous:feather-token-anchor": {
         "title": "Feather token, anchor",
@@ -703932,6 +704270,12 @@
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/creationPricingById/magic:wondrous:mirror-of-life-trapping",
         "sourcePath": "/inventory/magicItemCreation/creationPricingById/magic:wondrous:mirror-of-life-trapping/source"
+      },
+      "inventory.magicItemCreation/creationPricingById/magic:wondrous:shrouds-of-disintegration": {
+        "title": "Shrouds of disintegration",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/creationPricingById/magic:wondrous:shrouds-of-disintegration",
+        "sourcePath": "/inventory/magicItemCreation/creationPricingById/magic:wondrous:shrouds-of-disintegration/source"
       },
       "inventory.magicItemCreation/scrollCasterLevels": {
         "title": "Scroll caster levels",
@@ -746884,6 +747228,52 @@
         "corePath": "/sources/WONDROUS ITEMS.txt",
         "sourcePath": "/sources/WONDROUS ITEMS.txt/file"
       },
+      "treasure-preview": {
+        "title": "Treasure preview (DM)",
+        "kind": "projection",
+        "corePath": "/sources/TREASURE TABLES.txt",
+        "fields": [
+          {
+            "path": "/level",
+            "label": "Level"
+          },
+          {
+            "path": "/treasureValue/baseLevel",
+            "label": "Base level"
+          },
+          {
+            "path": "/treasureValue/additionalMajorItems",
+            "label": "Additional major items"
+          },
+          {
+            "path": "/goods/totalValueGp",
+            "label": "Total value gp"
+          },
+          {
+            "path": "/followUpRequired",
+            "label": "Follow up required"
+          }
+        ]
+      },
+      "treasure-good": {
+        "title": "Treasure appraisal (DM)",
+        "kind": "projection",
+        "corePath": "/sources/TREASURE TABLES.txt",
+        "fields": [
+          {
+            "path": "/name",
+            "label": "Name"
+          },
+          {
+            "path": "/description",
+            "label": "Description"
+          },
+          {
+            "path": "/valueGp",
+            "label": "Value gp"
+          }
+        ]
+      },
       "driven-work": {
         "title": "Command a puller to Work",
         "kind": "projection",
@@ -747244,6 +747634,10 @@
           {
             "path": "/recipientId",
             "label": "Recipient id"
+          },
+          {
+            "path": "/spellId",
+            "label": "Spell id"
           },
           {
             "path": "/expiry",

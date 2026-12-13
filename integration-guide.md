@@ -1349,6 +1349,12 @@ profiles (manta ray cloak's polymorph exception with water adaptation, mantle/sc
 resistance, winterlands and necklace adaptations); circlet blasts and the scarab's absorption stay
 caller-adjudicated via `blastProfile` and `scarabProfile`.
 
+The standalone Ring of Meld into Stone (`magic:rings:meld-into-stone`) uses
+`use_wondrous_timed_power` while worn in either ring slot. Its command word takes a standard action
+and can be used at will. The adaptation uses CL 5, giving 50 minutes per activation. The DM checks
+stone size and the 100 lb nonliving gear limit, and adjudicates exit, expulsion, damage and saves
+using the shared `meld-into-stone` effect. Timer expiry alone does not apply damage.
+
 ### DM loot and concealed item identities
 
 `tools.loot_visibility.grant_cursed_loot` adds a specific cursed catalogue item through ordinary
@@ -1507,6 +1513,24 @@ authority, and its receipts pass through verbatim with the operation and attempt
   the sale credits the seller's purse and moves the instances to the merchant in one state, recorded
   with each line's offer. Items with no sale basis (cursed loot included) refuse in the quote, per
   the custody rules.
+- `tools.treasure.generate_treasure(level, rng=...)` returns a DM-only preview. Render the
+  `treasure-preview` tooltip against that result, not a fresh roll. For each `goods.items` record,
+  use `description` for the individual find and render `treasure-good` with that record for the DM.
+  `baseValueGp` is the dice result; `averageGp` is the original bracket mean, not a quote. The final
+  `valueGp` already includes the `multiplier`: for gems this combines `sizeMultiplier` and
+  `qualityMultiplier`; for art it combines `materialMultiplier`, `embellishmentMultiplier`,
+  `craftsmanshipMultiplier` and `conditionMultiplier`. Each art trait has a corresponding `Roll`
+  field (e.g. `materialRoll`) unless fixed by the design, in which case the factor is 1 and no roll
+  is consumed. `detailRoll` remains an alias for the material roll on art. `baseName` is the plain
+  object, `name` includes its distinguishing traits and `description` narrates the visible evidence
+  for the appraisal. The DM tooltip displays the name, prose and final price, not the underlying
+  rolls or multipliers. Use `valueCp` and `goods.totalValueCp` for exact amounts. These are
+  appraisals, not merchant offers or confirmed awards. If `followUpRequired` is true, inspect
+  `items.items` for flagged results and their reasons. For a grouped item or scroll spell,
+  `itemChoices` lists the possible stock IDs, forms and spell IDs. No choice is a confirmed grant.
+  An absent or null price is unknown, not zero. Read the tier from each item for mixed results above
+  level 20. Confirm awards separately; do not pass raw rolls, catalogue IDs, or the DM tooltip to
+  players.
 - `adjust_purses(core, ledger, adjustments_cp, reason=...)` records confirmed treasure awards or
   expenses outside a purchase or sale: a mapping of party member to a nonzero whole-copper delta
   with the reason. The split is the DM's decision, recorded as made; negative deltas refuse when the

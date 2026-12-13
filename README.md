@@ -51,10 +51,16 @@ naming only what the repository has.
 
 `tools/treasure.py` generates the source table's three independent coin, goods, and item results for
 treasure levels 1–20; levels 21–30 use the 20th-level row plus the listed additional major-item
-rolls. It resolves nested mundane and magic-item tables, uses `dnd-core.json` to attach canonical
-item IDs and spell references, and preserves source-line citations. A source-table overlap at major
-scroll spell-level rolls 94–95 is explicitly flagged rather than silently adjudicated. The generator
-is a read-only preview: it does not add treasure to a campaign ledger or assign ownership.
+rolls. It resolves nested tables, matches IDs within the rolled catalogue and cites source lines.
+Each gem or art object has a descriptive name, prose describing its visible qualities and a separate
+appraised price. The generator selects from 120 gem entries and 240 art designs. Gems roll size and
+quality independently. Art appraisals use material, embellishment, craftsmanship and condition,
+respecting traits built into the design. See [goods appraisal](TREASURE-AUDIT.md#goods-appraisal)
+for probabilities and multipliers. Check `followUpRequired` on the preview and `followUpReason` on
+flagged items before awarding loot. The Ring of Meld into Stone resolves separately from the earth
+elemental command ring. Grouped spells and potion/oil forms expose `itemChoices` for the DM. Major
+scroll rolls 86–95 select 8th level and 96–100 select 9th level. This is a read-only DM preview; it
+does not add treasure to a ledger or assign ownership. See the [treasure audit](TREASURE-AUDIT.md).
 
 ```sh
 python -m tools.treasure 5 --seed 123  # Reproducible JSON preview; omit --seed for random rolls

@@ -280,6 +280,64 @@ def table(file, heading):
         yield i + 1, [cell.strip() for cell in text[i].split('\t')]
 
 
+def treasure_market_row(heading, name):
+    """Read a reviewed stock entry absent from the dedicated market tables."""
+    file = 'TREASURE TABLES.txt'
+    (line, cells), = ((n, cells) for n, cells in table(file, 'Table: ' + heading)
+                      if len(cells) >= 3 and cells[-2] == name)
+    return dict(name=name, priceText=cells[-1], priceCp=magic_price_coins(cells[-1]),
+                source=source(file, line=line))
+
+
+def prose_prices(file, heading):
+    """Read a single price or a labelled series, stopping before costs and weights."""
+    text = lines(file)
+    start, = (n for n, line in enumerate(text) if line.casefold().startswith(heading.casefold() + ':'))
+    for n in range(start + 1, len(text)):
+        if re.match(r'^[A-Z][^:.]{2,95}:', text[n]):
+            break
+        match = re.search(r'; Price ([^;.]+)', text[n])
+        if match:
+            prices = {variant: price for price, variant in
+                      re.findall(r'([\d,]+ gp)(?: \(([^)]+)\))?', match[1])}
+            return prices, source(file, line=n + 1)
+    raise ValueError(f'Missing price for {heading} in {file}')
+
+
+def reconcile_wondrous_prices(catalogue):
+    rows = catalogue['rowsById']
+    tiers = catalogue['tiersById']
+    file = 'WONDROUS ITEMS.txt'
+    # The vestment's prose and medium treasure row agree. Retain the conflicting
+    # minor market citation for review, not as a second purchasable definition.
+    for tier, name in [('minor', 'Shrouds of disintegration'), ('medium', "Vestment, druid's")]:
+        key = slug(name)
+        row = treasure_market_row(tier.title() + ' Wondrous Items', name)
+        prices, anchor = prose_prices(file, name)
+        if row['priceText'] != prices['']:
+            raise ValueError(f'Treasure and prose disagree for {name}')
+        row.update(priceSource=anchor, sourcesByTier={tier: row.pop('source')})
+        if key in rows:
+            old = rows[key]
+            row['supersededMarketRow'] = dict(priceText=old['priceText'], source=old['sourcesByTier']['minor'])
+            tiers['minor']['rowIds'].remove(key)
+        rows[key] = row
+        tiers[tier]['rowIds'].append(key)
+    prices, anchor = prose_prices(file, 'Manual of Quickness in Action')
+    for bonus in range(1, 6):
+        row = rows[f'manual-of-quickness-in-action-{bonus}']
+        if row['priceText'] != prices[f'+{bonus}']:
+            raise ValueError(f'Quickness manual price mismatch: +{bonus}')
+        row['priceSource'] = anchor
+    prices, anchor = prose_prices(file, 'Strand of Prayer Beads')
+    for variant in ('lesser', 'standard', 'greater'):
+        suffix = '' if variant == 'standard' else '-' + variant
+        row = rows['strand-of-prayer-beads' + suffix]
+        if row['priceText'] != prices[variant]:
+            raise ValueError(f'Prayer bead price mismatch: {variant}')
+        row['priceSource'] = anchor
+
+
 def yes_no(value):
     if value not in ('yes', 'no'):
         raise ValueError(f'Expected yes/no, got {value!r}')
@@ -2749,6 +2807,7 @@ def build(old):
     annotate_divine_focus_items(items, groups['magic']['componentRules'])
     equipment_slots = equipment_rules(items, lines, source)
     wondrous_tables = wondrous_catalog(lines, source, slug, magic_price_coins)
+    reconcile_wondrous_prices(wondrous_tables)
     link_wondrous(wondrous_tables, items, lines, source, slug)
     link_wondrous_powers(items, lines, source)
     link_summon_items(items, lines, source)
@@ -2779,6 +2838,17 @@ def build(old):
     link_artifacts(items, artifact_records, source)
 
     accessory_tables = magic_accessory_tables(lines, source, slug, magic_price_coins)
+    stock = accessory_tables['tablesById']
+    meld = treasure_market_row('Rings', 'Meld into Stone')
+    stock['rings']['rowsById'][slug(meld['name'])] = meld
+    # Wand descriptions defer to the spell; use the normal spell-stock linker.
+    daze = treasure_market_row('Wands', 'Daze Monster')
+    stock['wands']['rowsById'].setdefault(slug(daze['name']), daze)
+    prices, anchor = prose_prices('SCROLLS STAVES AND WANDS.txt', 'Fire')
+    fire = stock['staffs']['rowsById']['fire']
+    if prices[''] != fire['priceText']:
+        raise ValueError('Staff of fire price mismatch')
+    fire['priceSource'] = anchor
     accessory_tables["activationTimingByMethodId"] = activation_timing_catalog(lines, source)
     accessory_tables["spellTriggerSkillRule"] = trigger_skill_rule(lines, source)
     accessory_tables["creationChargesByFamilyId"] = creation_charges(lines, source)

@@ -76,7 +76,7 @@ class CreationRulesTest(unittest.TestCase):
         pricing = MIC['creationPricingById']
         self.assertEqual(pricing['magic:rings:feather-falling']['marketPriceCp'], 220000)
         self.assertEqual(pricing['magic:wands:burning-hands']['marketPriceCp'], 75000)
-        self.assertEqual(pricing['magic:staff-fire']['marketPriceCp'], 1775000)
+        self.assertEqual(pricing['magic:staff-fire']['marketPriceCp'], 2850000)
         self.assertEqual(pricing['magic:wondrous:universal-solvent']['marketPriceCp'], 5000)
         for item_id, row in pricing.items():
             self.assertIn(item_id, CORE['inventory']['itemsById'], item_id)
@@ -145,8 +145,8 @@ class QuoteTest(unittest.TestCase):
 
     def test_the_table_quotes_and_the_partial_day(self):
         quote = quote_creation(CORE, feat_id='craft-staff', item_id='magic:staff-fire')
-        self.assertEqual((quote['basePriceCp'], quote['xp']), (1775000, 710))
-        self.assertEqual((quote['workDays'], quote['finalDayHours']), (18, 6.0))
+        self.assertEqual((quote['basePriceCp'], quote['xp']), (2850000, 1140))
+        self.assertEqual((quote['workDays'], quote['finalDayHours']), (29, 4.0))
         self.assertEqual(quote['reasonIds'], ['partial-final-day'])
         quote = quote_creation(CORE, feat_id='forge-ring',
                                item_id='magic:rings:feather-falling')
@@ -260,8 +260,8 @@ class JobLifecycleTest(unittest.TestCase):
                                    creator=creator('craft-staff', caster_level=12),
                                    item_id='magic:staff-fire', creator_xp=1000000, creator_character_level=20,
                                    partial_final_day_confirmed=True)
-        self.assertEqual(state['balancesCp']['creator'], 2000000 - 887500)
-        state = work_on_job(CORE, state, now=clock(86400), days=18)
+        self.assertEqual(state['balancesCp']['creator'], 2000000 - 1425000)
+        state = work_on_job(CORE, state, now=clock(86400), days=29)
         state, key = complete_creation_job(CORE, state, 'creator', now=clock(90000))
         instance = state['itemsByInstanceId'][key]
         self.assertEqual(instance['itemId'], 'magic:staff-fire')

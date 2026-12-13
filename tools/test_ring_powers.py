@@ -2,14 +2,15 @@
 
 The family baseline ("a command word ... or it works continually") types two
 ways: at-will command rings ride the timed-power transaction with no daily
-cap, and continual powers ride itemGrants. All thirty-five rings type (the
+cap, and continual powers ride itemGrants. All thirty-six rings type (the
 2026-12-05 slice of twelve, the remainder batch, the three spell-storing
 rings on the shared store/expend machine, and the four elemental-command
-rings on the activation machine). Canon: POTIONS RINGS AND RODS.txt.
+rings on the activation machine, and the standalone Meld into Stone ring). Canon: POTIONS RINGS AND RODS.txt.
 """
 import unittest
 
 from tools.core_cache import load_core
+from tools.tooltip_catalog import tooltip
 from tools.derived_stats import derive_sheet
 from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import add_item, equip_item, new_inventory
@@ -21,14 +22,11 @@ ITEMS = CORE['inventory']['itemsById']
 TYPED = ('chameleon-power', 'water-walking', 'energy-resistance-minor',
          'energy-resistance-major', 'energy-resistance-greater',
          'freedom-of-movement', 'mind-shielding', 'animal-friendship',
-         'blinking', 'invisibility', 'telekinesis', 'spell-turning')
-# The 23 that stay reference-only (the `magic:rings:*` prefix; the 11 typed
-# skill/protection rings live under `magic:ring-*`).
-STAYS = ()
+         'blinking', 'invisibility', 'telekinesis', 'spell-turning', 'meld-into-stone')
 
 
 class RingTypingTest(unittest.TestCase):
-    """Twelve rings type; twenty-three stay reference-only."""
+    """Check the named ring families and their activation profiles."""
 
     def test_the_typed_set(self):
         for slug in TYPED:
@@ -48,9 +46,9 @@ class RingTypingTest(unittest.TestCase):
 
     def test_counts(self):
         rings = [iid for iid in ITEMS if iid.startswith('magic:rings:')]
-        self.assertEqual(len(rings), 35)
+        self.assertEqual(len(rings), 36)
         self.assertEqual(sum(1 for iid in rings
-                             if ITEMS[iid]['resolution'] == 'supported-workflow'), 35)
+                             if ITEMS[iid]['resolution'] == 'supported-workflow'), 36)
 
 
 class ContinualGrantTest(unittest.TestCase):
@@ -111,6 +109,23 @@ class AtWillCommandRingTest(unittest.TestCase):
         encounter, _ = start_next_turn(new_encounter([actor]))
         return encounter
 
+    def test_meld_ring_shares_the_spell_effect_and_wearer_timer(self):
+        state, key = self.ring('meld-into-stone')
+        _, _, effect, receipt = use_wondrous_timed_power(
+            CORE, state, self.turn(), 'hero', key, attempt_id='meld', duration=50,
+            day_id=1, confirmed_action='standard')
+        self.assertEqual((receipt['spellId'], receipt['unit']), ('meld-into-stone', 'minute'))
+        self.assertEqual(effect['recipientId'], 'hero')
+        rows = active_wondrous_effects(CORE, [effect], 'hero', {'gameSeconds': 0})
+        self.assertEqual(rows[0][0], CORE['effects']['spellEffectsBySpellId']['meld-into-stone'][0])
+        self.assertFalse(active_wondrous_effects(CORE, [effect], 'hero', {'gameSeconds': 3000}))
+        tip = tooltip(CORE, 'inventory.itemsById/magic:rings:meld-into-stone')
+        self.assertEqual(tip['source']['file'], 'SPELLBOOK.txt')
+        for phrase in ('command word', '50 minutes', '100 pounds', 'DC 18', 'passwall'):
+            self.assertIn(phrase, tip['text'])
+        self.assertIn({'label': 'Spell id', 'value': 'meld-into-stone'},
+                      tooltip(CORE, 'wondrous-item-use', effect)['rows'])
+
     def test_blinking_activates_at_will(self):
         state, key = self.ring('blinking')
         enc = self.turn()
@@ -130,7 +145,7 @@ class AtWillCommandRingTest(unittest.TestCase):
     def test_the_duration_cap_is_the_spell_cap_at_the_ring_cl(self):
         for slug, over in (('blinking', 8), ('invisibility', 4),
                            ('telekinesis', 10), ('animal-friendship', 4),
-                           ('chameleon-power', 31)):
+                           ('chameleon-power', 31), ('meld-into-stone', 51)):
             state, key = self.ring(slug)
             with self.assertRaisesRegex(ValueError, 'at most'):
                 use_wondrous_timed_power(CORE, state, self.turn(), 'hero', key,

@@ -2914,3 +2914,59 @@ baked -10 with the caller supplying the penalized result), the DM's mandatory re
 ruling log with the before/after attitudes, and the caller's npc_attitudes mapping updated in place
 on success. The receipt carries the resulting attitude's behavior text. Suite 2574 OK. All
 --checks 0.
+
+## 2026-12-13 — Treasure table reconciliation
+
+The owner delegated the major scroll boundary. The 6th–9th level bands now cover 20, 15, 10 and 5
+percent respectively, with 9th starting at 96. The owner confirmed 28,500 gp for the staff of fire
+and 9,600/25,800/95,800 gp for lesser/standard/greater prayer beads. The vestment's prose and medium
+treasure row agree on 10,000 gp. See the [treasure audit](TREASURE-AUDIT.md) for the catalogue links
+and remaining DM decisions.
+
+## 2026-12-13 — Ring of Meld into Stone
+
+The owner directed that the standalone 27,000 gp ring use the spell's prose adapted to its wearer.
+The adaptation uses an at-will command word and CL 5 (50 minutes per use). The ring shares the
+spell's adjudication profile, not the Earth elemental command ring's powers or activation gate.
+
+## 2026-12-13 — Scroll market prices
+
+The DM confirmed the standard Scroll of Reincarnate at 1,700 gp (700 base plus 1,000 for oils) and
+Scroll of Forcecage at 3,775 gp (2,275 base plus 1,500 for ruby dust). The dedicated market rows now
+match the treasure table. The seven [price audit](MAGIC-ITEM-PRICE-AUDIT.md) excerpts confirm the
+recorded values without changing the underlying arithmetic checks.
+
+The DM confirmed 375 gp for the standard scroll of Daylight (spell level 3, caster level 5). The
+arcane row now agrees with the divine row and both treasure tables.
+
+## 2026-12-13 — Reconcile mundane treasure market prices
+
+Set masterwork thieves' tools to 100 gp and the everburning torch to 110 gp in random treasure.
+Aligned the common shortspear (301 gp) and uncommon spear (302 gp) with their base costs plus
+masterwork in both weapon tables, replacing the unmatched Halfspear label. The
+[price audit](OTHER-PRICE-AUDIT.md) records the original values and the unchanged resale policy.
+
+## 2026-12-13 — Individual treasure goods and appraisals
+
+Expanded all six gem and twelve art brackets for the generator. Each find has its own name, quality
+or compatible material, and exact copper appraisal. The additional draws preserve the original base
+dice and expected values. Added the DM appraisal tooltip and tests for every entry, percentile, and
+mixed-quality hoards. See [goods appraisal](TREASURE-AUDIT.md#goods-appraisal).
+
+## 2026-12-13 — Independent gem size and quality
+
+Split gem appraisal into two independent percentile rolls. The DM tooltip shows both factors and the
+combined price multiplier. All 15 size and quality combinations are possible per gem; art still uses
+a single material roll specific to the selected design.
+
+## 2026-12-13 — Expand art finds and appraisals
+
+Expanded the generator from 96 to 240 designs across the same 12 brackets. Added design-specific
+embellishments, craftsmanship and condition to material valuation, with single rounding to copper.
+The DM preview reports each factor, and intrinsic traits such as a named masterpiece are not rolled
+or charged twice. See [art appraisal](TREASURE-AUDIT.md#art-appraisal).
+
+## 2026-12-13 — Describe appraised goods in prose
+
+Gem and art names now include the traits behind their prices. The narration and DM tooltip show no
+appraisal arithmetic. Preserved the plain `baseName`, numeric appraisal data and roll sequence.

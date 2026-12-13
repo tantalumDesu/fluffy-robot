@@ -958,7 +958,6 @@ def link_summon_items(items, lines, source):
         return dict(kind='figurine', **spec)
 
     creatures = set()
-    from .core_cache import load_core  # noqa: F401  (companions read via core passed in? keep local)
     # Creature validation happens at animate time; profiles carry ids verbatim.
 
     W = _WEEK_SECONDS = 604800

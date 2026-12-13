@@ -159,7 +159,7 @@ arcane sight	375 gp
 blink	375 gp
 clairaudience/clairvoyance	375 gp
 cure serious wounds	525 gp
-daylight	525 gp
+daylight	375 gp
 deep slumber	375 gp
 dispel magic	375 gp
 displacement	375 gp
@@ -365,7 +365,7 @@ delayed blast fireball	2,275 gp
 instant summons	3,275 gp	
 ethereal jaunt	2,275 gp	
 finger of death	2,275 gp	
-forcecage	23775 gp	
+forcecage	3,775 gp	
 hold person, mass	2,275 gp	
 insanity	2,275 gp	
 invisibility, mass	2,275 gp	
@@ -648,7 +648,7 @@ magic weapon, greater	700 gp
 nondetection	750 gp	
 planar ally, lesser	1,200 gp	
 poison	700 gp	
-reincarnate	700 gp	
+reincarnate	1,700 gp	
 repel vermin	700 gp	
 restoration	800 gp	
 rusting grasp	700 gp	
@@ -819,7 +819,7 @@ true resurrection	28,825 gp
 Table: STAFFS		
 Staff	Market Price
 Charming	16,500 gp
-Fire	17,750 gp
+Fire	28,500 gp
 Swarming insects	24,750 gp
 Healing	27,750 gp
 Size alteration	29,000 gp
