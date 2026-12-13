@@ -1,4 +1,10 @@
-# Project audit — 2026-12-07
+# Project audit snapshot — 2026-12-07
+
+> Historical point-in-time audit. This report is not refreshed for the current branch; consult
+> [README.md](README.md) for current capabilities and ranked work,
+> [pending-rules.md](pending-rules.md) for decisions still open, and
+> [CANON-AUDIT.md](CANON-AUDIT.md) for current source-backed boundaries. The original audit findings
+> below are retained as a dated record.
 
 A full-project audit on the owner's request, performed before any further features ("I want to make
 sure everything so far is secure before incrementing more features"). Every verification gate ran
