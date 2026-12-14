@@ -1019,7 +1019,10 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
     spell('glitterdust', [dict(
         operation='condition-delivery', applicationMode='adjudicate',
         saveType='will', saveMode='negates',
-        outcomes=dict(failed=dict(conditionId='blinded', durationRoundsDice='1d4')))],
+        # SPELLBOOK.txt, Glitterdust: "blinded ... for the duration of the spell"
+        # with Duration: 1 round/level (drift audit D3 extension: the stray 1d4
+        # contradicted the canon block).
+        outcomes=dict(failed=dict(conditionId='blinded', durationRoundsPerCasterLevel=1)))],
         duration=False)
     spell('scare', [dict(
         operation='condition-delivery', applicationMode='adjudicate',
@@ -2930,7 +2933,9 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
         duration={'unit': 'round', 'perCasterLevel': 1})
     spell('sympathetic-vibration', [dict(
         operation='damage-delivery', applicationMode='adjudicate',
-        damage=dict(energy='sonic', dice='2d6', dicePerRound=True),
+        # SPELLBOOK.txt, Sympathetic Vibration: "the vibration deals 2d10 points of
+        # damage per round" (drift audit D3 extension: 2d6 was a payload error).
+        damage=dict(energy='sonic', dice='2d10', dicePerRound=True),
         target='one freestanding structure',
         hardnessHasNoEffect=True,
         creaturesIncludingConstructsUnaffected=True,

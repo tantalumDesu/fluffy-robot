@@ -186450,7 +186450,7 @@
           "outcomes": {
             "failed": {
               "conditionId": "blinded",
-              "durationRoundsDice": "1d4"
+              "durationRoundsPerCasterLevel": 1
             }
           },
           "id": "glitterdust:1",
@@ -196672,7 +196672,7 @@
           "applicationMode": "adjudicate",
           "damage": {
             "energy": "sonic",
-            "dice": "2d6",
+            "dice": "2d10",
             "dicePerRound": true
           },
           "target": "recipient",

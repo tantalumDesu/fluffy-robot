@@ -3023,3 +3023,13 @@ enforcement and bridged to their audited prose; size categories, metamagic slot 
 caps, spell-recovery profiles, synergies, animal training and vital statistics each gained a
 re-derivation loop. The one residual gap — `spellEffectsBySpellId` payload numbers — is recorded in
 the audit. This entry and the docs refresh land in the same change set as the guards.
+
+## 2026-12-13 — Spell-effect payload freeze
+
+Closed the drift audit's last surface: every numeric `spellEffectsBySpellId` payload leaf (1,740
+values) is now pinned with coverage enforcement in `tools/test_spell_effect_payloads.py`, and every
+typed dice string is bridged to its spell's own `SPELLBOOK.txt` block through the new `spell_blocks`
+reader. The pre-landing sweep found and fixed two genuine payload errors against canon: sympathetic
+vibration dealt `2d6` per round where the text says 2d10, and glitterdust's blinding carried a stray
+1d4-round duration where the block says the spell's duration (1 round/level). See the
+[drift audit](DRIFT-AUDIT.md).
