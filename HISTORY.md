@@ -3082,7 +3082,7 @@ XP 30 was an obvious transcription error for 60 (unique digit repair against its
 market) and is corrected; six printed price/cost pairs without an obvious typo repair are pinned for
 owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUDIT.md.
 
-## 2026-12-14 — Core-first treasure tables and the runtime corpus boundary
+## 2026-12-14 — Core-first treasure tables and the runtime corpus boundary (24b76f5)
 
 - [core-first-design.md](core-first-design.md) records the direction: `dnd-core.json` is the single
   runtime information source and the `*.txt` corpus is build-time intake and archival record only.
