@@ -363,12 +363,16 @@ and the extended epic tests.
 
 ## Honest gaps (flagged, never invented)
 
-- **Lock, superior (150 gp)** — no such stock item exists (the catalogue has very
-  simple/average/good/amazing). Flagged `unresolved-catalogue-item`; the source item and price are
-  still reported. Canon intake is the DM's work.
-- **Darkwood Shield (257 gp)** — the source cell does not say which shield base; five stock shields
-  match the name and the price matches none. Flagged rather than guessed.
-- **Bolts, repeating crossbow (50)** — no stock repeating-crossbow bolt bundle exists. Flagged.
+Three names previously listed as gaps are now resolved by canon-bridged aliases in `_stock_lookup`
+(`_STOCK_NAME_ALIASES`), and both source sweeps assert zero unresolved names: **Lock, superior (150
+gp)** resolves to the catalogue's `Lock (Amazing)`, the 150 gp tier of the very
+simple/average/good/amazing lock ladder (MUNDANE ITEMS); **Darkwood Shield (257 gp)** resolves to
+the heavy wooden shield as a darkwood variant — the canon Darkwood Shield (MAGICAL ARMOR), and 257
+gp = 7 gp + 150 gp masterwork + 10 lb x 10 gp darkwood (TREASURE TABLES); **Bolts, repeating
+crossbow (50)** resolve as a bundle-size variant of the stock crossbow bolts — the same bolts in
+5-bolt cases (WEAPONS: "Bolts come in a wooden case that holds 10 bolts (or 5, for a repeating
+crossbow)").
+
 - **Crossbow, repeating, masterwork** — the source category does not say heavy or light; reported as
   `itemChoices` [repeating heavy, repeating light] with a `choose-stock-variant` follow-up (potion
   convention).

@@ -92,10 +92,10 @@ user value; each task should retain the project's source-backed, fail-closed bou
 
 The former item and feat coverage milestones are delivered; remaining reference-only item records
 have deliberate boundaries, documented in [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md). Dynamic sheet
-explanations remain a smaller quality-of-life opportunity, not a top-five project milestone. One
-bounded maintenance task remains from the drift audit — freezing the `spellEffectsBySpellId` payload
-numbers, the single family still held by behaviour tests alone ([drift audit](DRIFT-AUDIT.md)) — and
-it is likewise not a top-five milestone.
+explanations remain a smaller quality-of-life opportunity, not a top-five project milestone. The
+drift audit's freeze map is complete — condition and spell-effect payloads included
+([drift audit](DRIFT-AUDIT.md)); every numeric and string payload family is now pinned or re-derived
+against canon.
 
 **The DM has the final say.** Automatically apply only confirmed numeric effects on the recipient's
 sheet. Effects beyond the recipient or without a sheet-number change keep their source text for

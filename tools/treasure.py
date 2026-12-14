@@ -86,6 +86,30 @@ def _paren_count(name):
     return int(match.group(1)) if match else None
 
 
+# Canon bridges for treasure names the staged matcher cannot reach on its own.
+# Keys are normalized source names; values are the stock-side names they resolve to.
+_STOCK_NAME_ALIASES = {
+    # TREASURE TABLES 'Lock, superior (150 gp)' is the top lock tier; the gear table
+    # names that tier 'Lock (Amazing)' at the same 150 gp (MUNDANE ITEMS.txt).
+    'locksuperior': 'Lock (Amazing)',
+    # The Darkwood section's bare 'Shield (257 gp)' is the canon Darkwood Shield, a
+    # heavy wooden shield of darkwood (MAGICAL ARMOR.txt); 257 gp = 7 gp shield +
+    # 150 gp masterwork + 10 lb x 10 gp darkwood (TREASURE TABLES.txt). The rewritten
+    # name keeps both the darkwood qualifier and the heavy-wooden stock key.
+    'darkwoodshield': 'Darkwood Shield, heavy wooden',
+    # Repeating-crossbow bolts are crossbow bolts packed in 5-bolt cases
+    # (WEAPONS.txt: "Bolts come in a wooden case that holds 10 bolts (or 5, for a
+    # repeating crossbow)"), so the (50) bundle is a bundle-size variant of the
+    # stock bolts.
+    'boltsrepeatingcrossbow': 'Bolts, crossbow',
+    'boltsrepeatingcrossbow50': 'Bolts, crossbow (50)',
+}
+
+
+def _stock_name_alias(normal):
+    return _normalize_name(_STOCK_NAME_ALIASES.get(normal, normal))
+
+
 def _stock_lookup(name, kinds, price_gp=None):
     """Resolve a mundane treasure name against stock catalogue items; fail closed.
 
@@ -96,17 +120,18 @@ def _stock_lookup(name, kinds, price_gp=None):
     """
     pool = {k: v for k, v in _core()['inventory']['itemsById'].items()
             if v.get('kind') in kinds}
+    name = _STOCK_NAME_ALIASES.get(_normalize_name(str(name)), name)
     cleaned = re.sub(r'(?<=\D)\d+$', '', str(name)).strip()  # Drop source footnote digits.
     bare = re.sub(r'\s*\([^)]*\)', ' ', cleaned).strip()
     keys = []
     for label in (cleaned, bare):
         normal = _normalize_name(label)
-        keys.append((normal, None))
+        keys.append((_stock_name_alias(normal), None))
         for qualifier in ('masterwork', 'darkwood'):
             if normal.startswith(qualifier) and len(normal) > len(qualifier):
-                keys.append((normal[len(qualifier):], qualifier))
+                keys.append((_stock_name_alias(normal[len(qualifier):]), qualifier))
             if normal.endswith(qualifier) and len(normal) > len(qualifier):
-                keys.append((normal[:-len(qualifier)], qualifier))
+                keys.append((_stock_name_alias(normal[:-len(qualifier)]), qualifier))
     key_count = _paren_count(cleaned)
     qualifier_words = {qualifier for _, qualifier in keys if qualifier}
 

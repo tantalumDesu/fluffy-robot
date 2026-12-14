@@ -280,6 +280,7 @@ class BlastHighlightsTest(unittest.TestCase):
 
     def test_sympathetic_vibration(self):
         row = EFFECTS['sympathetic-vibration'][0]
+        self.assertEqual(row['damage'], dict(energy='sonic', dice='2d10', dicePerRound=True))
         self.assertTrue(row['hardnessHasNoEffect'])
         self.assertTrue(row['creaturesIncludingConstructsUnaffected'])
         self.assertTrue(row['unattendedObjectGetsNoSave'])
