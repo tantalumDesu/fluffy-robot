@@ -3057,7 +3057,7 @@ that deviate from the arithmetic (10 hp, 9 flat-footed, 8 grapple, 3 touch, 1 in
 verbatim and registered in pending-rules for source confirmation. New guards:
 `tools/test_monster_arithmetic.py`, `tools/test_bestiary_bridges.py`; see BESTIARY-AUDIT.md.
 
-## 2026-12-14 — Abilities audit: class features, racial traits, creature special abilities
+## 2026-12-14 — Abilities audit: class features, racial traits, creature special abilities (50949a8)
 
 Re-derived the ability layer: all 31 non-epic class tables from their rate vocabulary (BAB full/¾/½,
 saves good/poor), the attack-list split (base/NPC print iteratives, prestige/epic print singletons,
