@@ -34,8 +34,11 @@ def unlinked_definitions():
 
 
 def relink(definitions, text_override=None):
-    text = text_override if text_override is not None else \
-        open('WONDROUS ITEMS.txt', encoding='utf-8').read().splitlines()
+    if text_override is not None:
+        text = text_override
+    else:
+        with open('WONDROUS ITEMS.txt', encoding='utf-8') as handle:
+            text = handle.read().splitlines()
     link_strand_profiles(definitions, lambda file: text,
                          lambda file, **anchor: {'file': file, **anchor})
 
@@ -91,7 +94,8 @@ class StrandLinkingTest(unittest.TestCase):
                  'bead of wind walking \u201346,800 gp.')
         for needle in cases:
             with self.assertRaises(ValueError, msg=needle[:44]):
-                text = open('WONDROUS ITEMS.txt', encoding='utf-8').read().splitlines()
+                with open('WONDROUS ITEMS.txt', encoding='utf-8') as handle:
+                    text = handle.read().splitlines()
                 text = [row.replace(needle, 'the wording changed entirely') for row in text]
                 relink(unlinked_definitions(), text)
 

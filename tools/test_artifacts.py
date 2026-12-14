@@ -12,7 +12,8 @@ SOURCE_FILE = 'INTELLIGENT & ARTIFACTS.txt'
 
 
 def source_lines():
-    return open(SOURCE_FILE, encoding='utf-8').read().splitlines()
+    with open(SOURCE_FILE, encoding='utf-8') as handle:
+        return handle.read().splitlines()
 
 
 class ArtifactCatalogTest(unittest.TestCase):

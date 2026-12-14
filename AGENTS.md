@@ -11,8 +11,12 @@ in the same change. This applies across all rule areas, not just creature and ve
   resolver.
 - Keep display separate from resolution: rendering must not mutate state, roll, spend actions, or
   turn unknown information into a negative answer.
-- Regenerate with `python tools/organize_core.py`, then run its `--check`, both core/source audits,
-  and `python -m unittest discover -s tools`.
+- Regenerate with `python tools/organize_core.py`, then run its `--check`. Run the full local
+  verification set before handing off (canonical list in README "Refresh and verify"):
+  `python tools/format_canon.py --check`, `python tools/audit_core.py`,
+  `python tools/source_audit.py`, `python tools/audit_docs.py`,
+  `python tools/normalize_templates.py --check`, `python tools/untyped_entries.py --check`, and
+  `python -m unittest discover -s tools`.
 
 See [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the format.
 

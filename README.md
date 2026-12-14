@@ -108,11 +108,19 @@ From the repository root, with Python 3.9 or later (local verification only; no 
 ```sh
 python tools/organize_core.py                    # Refresh generated data
 python tools/organize_core.py --check            # Check that it is up to date
+python tools/format_canon.py --check             # Check canonical TXT formatting
 python tools/audit_core.py                       # Check structure and references
 python tools/source_audit.py                     # Compare retained text against TXT sources
 python tools/audit_docs.py                       # Check the docs name only what exists
 python tools/normalize_templates.py --check     # Verify embedded template records in dnd-core.json
+python tools/untyped_entries.py --check          # Check the generated untyped-entries list
 python -m unittest discover -s tools -t .       # Run the tests
+```
+
+Or run the non-mutating check/test pass as one command:
+
+```sh
+python tools/verify.py
 ```
 
 ### Documentation formatting
@@ -145,7 +153,8 @@ Regenerate and verify the core after editing the canon, as described above.
 
 The generator refreshes source-backed catalogs, descriptions, and source anchors. Some class, spell,
 and skill fields still come from the existing JSON; the generator does not rebuild every record from
-scratch.
+scratch. `--check` therefore proves generator stability against the current JSON, not that every
+field is freshly derived from canon text.
 
 ## When changing generated core data
 

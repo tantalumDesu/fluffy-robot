@@ -1,4 +1,8 @@
-"""Migrate v1 or refresh source-backed catalogs in v2 (Python standard library)."""
+"""Migrate v1 or refresh source-backed catalogs in v2 (Python standard library).
+
+This is a refresh/migration pass over existing grouped JSON, not a full rebuild
+from canon text; some fields intentionally survive from the prior core.
+"""
 import argparse
 from decimal import Decimal
 from fractions import Fraction

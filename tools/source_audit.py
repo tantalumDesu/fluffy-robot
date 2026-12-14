@@ -92,5 +92,15 @@ def audit_source(core):
     return {'compared': dict(counts), 'findings': dict(findings)}
 
 
+def findings_exit_code(report):
+    return 1 if any(report.get('findings', {}).values()) else 0
+
+
+def main():
+    report = audit_source(load_core())
+    print(json.dumps(report, indent=2))
+    return findings_exit_code(report)
+
+
 if __name__ == '__main__':
-    print(json.dumps(audit_source(load_core()), indent=2))
+    raise SystemExit(main())
