@@ -75,6 +75,17 @@ class RaceTraitMechanicsBridgeTest(unittest.TestCase):
                     deviations[key] = value
         self.assertEqual(deviations, RACE_TEXT_COEFFICIENT_PINS)
 
+    def test_trait_mechanics_stat_ids_appear_in_the_trait_text(self):
+        for race in RACES:
+            for trait in race.get('traits') or []:
+                text = (trait.get('text') or '').lower()
+                for path, value in leaves(trait.get('mechanics') or []):
+                    if not path.endswith('statId') or not isinstance(value, str):
+                        continue
+                    noun = value.split(':', 1)[-1].replace('-', ' ')
+                    self.assertTrue(noun in text or noun.replace(' ', '-') in text,
+                                    f"{trait.get('id')}:{path} = {value}")
+
     def test_own_equals_effective_without_inheritance(self):
         for race in RACES:
             if race.get('inherits'):

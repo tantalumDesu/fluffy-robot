@@ -3056,3 +3056,16 @@ block, the doc's own companion tiering, and the HD math prove the stronger one).
 that deviate from the arithmetic (10 hp, 9 flat-footed, 8 grapple, 3 touch, 1 initiative) are pinned
 verbatim and registered in pending-rules for source confirmation. New guards:
 `tools/test_monster_arithmetic.py`, `tools/test_bestiary_bridges.py`; see BESTIARY-AUDIT.md.
+
+## 2026-12-14 — Abilities audit: class features, racial traits, creature special abilities
+
+Re-derived the ability layer: all 31 non-epic class tables from their rate vocabulary (BAB full/¾/½,
+saves good/poor), the attack-list split (base/NPC print iteratives, prestige/epic print singletons,
+matching the canon tables verbatim), the 21 breath-weapon DCs (10 + ½ HD + Con + documented racial
+terms), and the 30 spell-DC formula bases ("N + spell level" = 10 + the named caster ability's
+modifier). Bridged all 1,405 creature abilities to their own text (kinds, spell-like names, DCs,
+caster levels, spells-known lists) and every race trait statId and class effect number to its
+description. No transcription slips: the deviations are printed figures (sample half-dragon DC 14,
+nessian warhound DC 13) and source wordings (fire mephit "racial adjustment"), recorded in
+pending-rules. New guards: tools/test_class_progression.py, tools/test_creature_abilities.py, plus
+the racial statId bridge; see ABILITIES-AUDIT.md.
