@@ -12,7 +12,9 @@ from tools.treasure import (_appraise_art, _appraise_good, _core, _goods_catalog
                             _pick, _scroll_item, _spell_table, _stock_lookup, _table, _tables,
                             generate_treasure, treasure_value)
 from tools.magic_item_prices import price_to_cp
-from tools.treasure_tables import read_above_twentieth, read_spell_tables
+from tools.treasure_tables import average_results, read_above_twentieth, read_spell_tables
+from tools.treasure_resolution import (core_queries, match_core_item,
+                                       match_stock, normalize_name, stock_queries)
 from tools.treasure_materials import (CATEGORY_LABELS, EXOTIC_MATERIALS, MATERIALS,
                                       expected_material_percent, material_categories,
                                       material_options, material_value_percent, weighted_material)
@@ -84,7 +86,7 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertGreater(dense_material, light_material)
 
     def test_dagger_rolls_primary_category_material_and_decoration_separately(self):
-        entry = _goods_catalogue()['Art Objects']['61–70'][2]
+        entry = _goods_catalogue()['artDesignsByBand']['61–70'][2]
         self.assertEqual(set(entry['primaryMaterialsByCategory']), {'metal', 'glass', 'stone'})
         # Weighted rolls select within cumulative weight ranges: electrum 1-4, silver 5-8 and
         # gold 9-11 in metal; glass 1-6 in glass; jade 1-3 in stone. Effective factors are the
@@ -196,8 +198,8 @@ class TreasureGeneratorTests(unittest.TestCase):
     def test_every_goods_entry_and_material_choice_in_its_source_bracket(self):
         gem_rolls = list(product([1, 11, 31, 76, 96], [1, 26, 76]))
         goods_catalogue = _goods_catalogue()
-        for table, kind, details in (('Gems', 'gem', gem_rolls),):
-            groups = goods_catalogue[table]
+        for key, table, kind, details in (('gemNamesByBand', 'Gems', 'gem', gem_rolls),):
+            groups = goods_catalogue[key]
             self.assertEqual(set(groups), {r['cells'][0] for r in _table(table, self.tables)['rows']})
             for bracket, entries in groups.items():
                 self.assertEqual(len(entries), 20)
@@ -210,7 +212,7 @@ class TreasureGeneratorTests(unittest.TestCase):
                         self.assertGreater(weight, 0)
                         self.assertEqual(basis['status'], 'estimated')
 
-        art_groups = goods_catalogue['Art Objects']
+        art_groups = goods_catalogue['artDesignsByBand']
         self.assertEqual(set(art_groups), {r['cells'][0] for r in _table('Art Objects', self.tables)['rows']})
         seen = set()
         for bracket, entries in art_groups.items():
@@ -257,7 +259,7 @@ class TreasureGeneratorTests(unittest.TestCase):
                         self.assertNotIn(';', item['description'])
                         self.assertNotIn(item['description'], seen)
                         seen.add(item['description'])
-                        profile = goods_catalogue['Embellishments'][entry['decoration']]
+                        profile = goods_catalogue['embellishmentsById'][entry['decoration']]
                         self.assertEqual(item['embellishment'], profile['options'][0]['name'])
                         for field in ('craftsmanship', 'condition'):
                             if field in entry:
@@ -315,7 +317,7 @@ class TreasureGeneratorTests(unittest.TestCase):
         # Weighted rolls: linen 1-6, wool 7-12, silk 13-17, phase spider silk 18. The effective
         # multiplier is the raw percent over the design's expected raw percent, so prices stay
         # paced to the bracket while silk still appraises above linen.
-        entry = _goods_catalogue()['Art Objects']['26–40'][0]
+        entry = _goods_catalogue()['artDesignsByBand']['26–40'][0]
         expected = expected_material_percent(entry['primaryMaterialsByCategory'])
         self.assertEqual(expected, Fraction(1805, 18))
         materials = [('linen', 1, 90), ('wool', 7, 90), ('silk', 13, 115),
@@ -417,7 +419,7 @@ class TreasureGeneratorTests(unittest.TestCase):
                 material_options(bad)
 
     def test_material_registry_covers_every_catalogue_material(self):
-        for designs in _goods_catalogue()['Art Objects'].values():
+        for designs in _goods_catalogue()['artDesignsByBand'].values():
             for entry in designs:
                 for category, choices in entry['primaryMaterialsByCategory'].items():
                     for name, weight in material_options(choices):
@@ -432,7 +434,7 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertEqual(EXOTIC_MATERIALS & set(MATERIALS), set(EXOTIC_MATERIALS))
 
     def test_design_material_distributions_are_mean_preserving(self):
-        for designs in _goods_catalogue()['Art Objects'].values():
+        for designs in _goods_catalogue()['artDesignsByBand'].values():
             for entry in designs:
                 by_category = entry['primaryMaterialsByCategory']
                 expected = expected_material_percent(by_category)
@@ -449,7 +451,7 @@ class TreasureGeneratorTests(unittest.TestCase):
 
     def test_exotic_materials_are_rare_rulebook_options(self):
         seen = set()
-        for designs in _goods_catalogue()['Art Objects'].values():
+        for designs in _goods_catalogue()['artDesignsByBand'].values():
             for entry in designs:
                 by_category = entry['primaryMaterialsByCategory']
                 wants = []
@@ -479,7 +481,7 @@ class TreasureGeneratorTests(unittest.TestCase):
             r'|spelljammer|planescape|birthright|dragonshard[s]?|siberys|drow|forgotten realms'
             r'|dark sun)\b', re.I)
         texts = list(MATERIALS) + list(EXOTIC_MATERIALS)
-        for designs in _goods_catalogue()['Art Objects'].values():
+        for designs in _goods_catalogue()['artDesignsByBand'].values():
             for entry in designs:
                 texts += [str(value) for value in entry.values() if isinstance(value, str)]
                 texts += [name for choices in entry['primaryMaterialsByCategory'].values()
@@ -690,8 +692,104 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertEqual(typed['source']['file'], 'TREASURE TABLES.txt')
         lines = SOURCE.read_text(encoding='utf-8').splitlines()
         self.assertEqual(typed['tables'], block_tables(lines))
-        self.assertEqual(typed['spellTablesByKey'], read_spell_tables(lines))
         self.assertEqual(typed['aboveTwentiethLevelByLevel'], read_above_twentieth(lines))
+        canon_spells = read_spell_tables(lines)
+        self.assertEqual(set(typed['spellTablesByKey']), set(canon_spells))
+        for key, canon in canon_spells.items():
+            typed_rows = typed['spellTablesByKey'][key]
+            self.assertEqual(typed_rows['name'], canon['name'])
+            self.assertEqual(typed_rows['headers'], canon['headers'])
+            self.assertEqual([(r['cells'], r['line']) for r in typed_rows['rows']],
+                             [(r['cells'], r['line']) for r in canon['rows']])
+
+    def test_baked_average_results_match_the_canon_rows(self):
+        typed = _core()['treasure']
+        block = next(t for t in typed['tables'] if t['name'] == 'Average Treasure Results')
+        self.assertEqual(typed['averageResultsByLabelId'],
+                         average_results(block))
+        major = typed['averageResultsByLabelId'][normalize_name('Major magic item')]
+        self.assertEqual(major['averageGp'], 40000)
+
+    def test_baked_catalogue_matches_equal_the_reference_matcher(self):
+        core = _core()
+        typed = core['treasure']
+        inventory = core['inventory']
+        items = inventory['itemsById']
+        wondrous = inventory['wondrousItemTables']['rowsById']
+        accessory = inventory['magicAccessoryTables']['tablesById']
+        queries = core_queries(typed['tables'])
+        self.assertEqual(set(typed['coreItemMatchesByQueryId']), set(queries))
+        for query_id, hint in queries.items():
+            found = match_core_item(hint['name'], category=hint['category'], tier=hint['tier'],
+                                    items=items, wondrous_rows=wondrous,
+                                    accessory_tables=accessory)
+            expected = ({'outcome': 'match', 'rowId': found[0]} if found
+                        else {'outcome': 'no-match'})
+            self.assertEqual(typed['coreItemMatchesByQueryId'][query_id], expected, query_id)
+
+    def test_baked_stock_matches_equal_the_reference_matcher(self):
+        core = _core()
+        typed = core['treasure']
+        items = core['inventory']['itemsById']
+        queries = stock_queries(typed['tables'])
+        self.assertEqual(set(typed['stockMatchesByQueryId']), set(queries))
+        for query_id, hint in queries.items():
+            field, item_id, detail = match_stock(hint['name'], set(hint['kinds']),
+                                                 hint['priceGp'], items=items)
+            if field == 'itemChoices':
+                expected = {'outcome': 'choices', 'choices': detail}
+            elif field:
+                expected = {'outcome': 'match', 'field': field, 'itemId': item_id}
+            else:
+                expected = {'outcome': 'no-match'}
+            self.assertEqual(typed['stockMatchesByQueryId'][query_id], expected, query_id)
+
+    def test_typed_goods_catalogue_matches_the_intake_sidecar(self):
+        from tools.treasure_tables import goods_catalogue
+        typed = _core()['treasure']['goodsCatalogue']
+        intake = goods_catalogue()
+        self.assertEqual(typed['source']['file'], 'tools/treasure_goods.json')
+        self.assertEqual(set(typed['gemNamesByBand']), set(intake['Gems']))
+        for band, names in intake['Gems'].items():
+            self.assertEqual(typed['gemNamesByBand'][band], names)
+        self.assertEqual(set(typed['embellishmentsById']), set(intake['Embellishments']))
+        for key, profile in intake['Embellishments'].items():
+            self.assertEqual(typed['embellishmentsById'][key], profile)
+        self.assertEqual(set(typed['artDesignsByBand']), set(intake['Art Objects']))
+        calibrated = 0
+        for band, entries in intake['Art Objects'].items():
+            typed_entries = typed['artDesignsByBand'][band]
+            self.assertEqual(len(typed_entries), len(entries))
+            for typed_entry, entry in zip(typed_entries, entries):
+                if 'primaryMaterialsByCategory' in entry:
+                    value = expected_material_percent(entry['primaryMaterialsByCategory'])
+                    self.assertEqual(typed_entry.get('materialCalibration'),
+                                     {'numerator': value.numerator, 'denominator': value.denominator})
+                    stripped = {k: v for k, v in typed_entry.items()
+                                if k != 'materialCalibration'}
+                    self.assertEqual(stripped, entry)
+                    calibrated += 1
+                else:
+                    self.assertEqual(typed_entry, entry)
+        self.assertGreater(calibrated, 200)
+
+    def test_baked_spell_rows_carry_item_ids_and_prices(self):
+        core = _core()
+        typed = core['treasure']['spellTablesByKey']
+        stock = core['inventory']['magicAccessoryTables']['tablesById']
+        priced_rows = 0
+        for key, table in typed.items():
+            spell_type, level = key.split('-')
+            canonical = {(row.get('spellLevel'), normalize_name(row['name'])): row
+                         for row in stock[f'{spell_type}-scrolls']['rowsById'].values()}
+            for row in table['rows']:
+                entry = canonical.get((int(level), normalize_name(row['cells'][1])))
+                if entry is not None and entry.get('priceCp') is not None:
+                    self.assertEqual(row.get('priceCp'), entry['priceCp'], row['line'])
+                    priced_rows += 1
+                else:
+                    self.assertNotIn('priceCp', row, row['line'])
+        self.assertGreater(priced_rows, 500)
 
     def test_treasure_value_reports_base_and_expected_major_item_value(self):
         value = treasure_value(30, self.tables)

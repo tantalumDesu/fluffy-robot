@@ -47,6 +47,32 @@ Weapon Special Abilities_ appears twice). The generator keeps the same block sha
 every generated result still cites its source cell; the cell-to-price bridge tests keep the typed
 tables in step with the canon (`tools/test_treasure.py`).
 
+## Baked derivations (2026-12-14, second pass)
+
+Deterministic runtime derivations are now computed once at build and typed into the core; the
+generator reads results, never re-derives:
+
+- `treasure.coreItemMatchesByQueryId` / `treasure.stockMatchesByQueryId` — the catalogue match for
+  every roll-table row name, resolved at build by the reference matcher
+  (`tools/treasure_resolution.py`) and re-pinned by the bridge tests. A rolled name without a baked
+  entry raises instead of re-matching prose at roll time.
+- `treasure.spellTablesByKey` rows carry their `itemId`/`itemChoices`/`priceCp` joins to the scroll
+  stock; the runtime name-matching is gone.
+- `treasure.averageResultsByLabelId` — the 'Average Treasure Results' constants
+  (`majorItemAverageGp` no longer re-parses a table per call).
+- `treasure.goodsCatalogue` — the generator's gem names, art designs, and embellishment profiles,
+  typed from the intake sidecar `tools/treasure_goods.json` (which remains the authoring record,
+  like the corpus); each art design carries its build-time material calibration. The runtime reads
+  the core, not the sidecar.
+- `treasure.goodsMaterialCalibrationByTemplateId` — the mean-preserving material divisor per art
+  design (caller-supplied designs still compute their own; the bridge pins every catalogue design).
+
+Two canon restatements moved out of code into typed mechanics entries:
+`mechanics.scrollActivationRules` (the scroll check rules and the seven mishap outcomes, from
+`SCROLLS STAVES AND WANDS.txt` and `SKILLS.txt`, consumed by `tools/scroll_inscriptions.py`) and
+`mechanics.objectHitPointsByTypeId` (Table: Common Armor, Weapon, and Shield Hardness and Hit Points
+from `SPECIAL ATTACKS.txt`, consumed by `tools/combat_maneuvers.py`).
+
 Benefits this locks in:
 
 - **One dataset** — roll tables, item rows, and price ladders share one build, so agreement is
@@ -65,7 +91,8 @@ Benefits this locks in:
 - `treasure.py` opens only `dnd-core.json` at runtime;
 - runtime code does not import the build-time canon readers (`treasure_tables`, `canon_tables`,
   `organize_core`);
-- the treasure helpers (`treasure_weights`, `treasure_materials`) open no files at all.
+- the treasure helpers (`treasure_weights`, `treasure_materials`, `treasure_resolution`) open no
+  files at all.
 
 Reference-only entries (UNTYPED-ENTRIES.md) remain the documented boundary: nothing consults them at
 runtime, and they type in when a feature needs them.

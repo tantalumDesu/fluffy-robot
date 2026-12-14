@@ -16,16 +16,10 @@ with reasonIds instead of guessing.
 
 MEDIUM_ORDER = 4
 
-# Table: Common Armor, Weapon, and Shield Hardness and Hit Points
-# (SPECIAL ATTACKS.txt). hp is the Medium value; scale by item size.
-OBJECT_HP = {
-    'light-blade': (10, 2), 'one-handed-blade': (10, 5), 'two-handed-blade': (10, 10),
-    'light-metal-hafted': (10, 10), 'one-handed-metal-hafted': (10, 20),
-    'light-hafted': (5, 2), 'one-handed-hafted': (5, 5), 'two-handed-hafted': (5, 10),
-    'projectile': (5, 5), 'armor': (None, None), 'buckler': (10, 5),
-    'light-wooden-shield': (5, 7), 'light-steel-shield': (10, 10),
-    'heavy-wooden-shield': (5, 15), 'heavy-steel-shield': (10, 20), 'tower-shield': (5, 20),
-}
+# Hardness and hit points come from the typed
+# mechanics.objectHitPointsByTypeId entry (Table: Common Armor, Weapon, and
+# Shield Hardness and Hit Points, SPECIAL ATTACKS.txt; tools/organize_core.py).
+# hp is the Medium value; scale by item size.
 
 
 def _size_categories(core):
@@ -420,14 +414,14 @@ def resolve_overrun(core, *, attacker, defender, attacker_roll=None, defender_ro
     return receipt
 
 
-def _object_hp(size_categories, item_class, item_size_id):
-    hardness, hp = OBJECT_HP[item_class]
+def _object_hp(core, item_class, item_size_id):
+    entry = core['mechanics']['objectHitPointsByTypeId'][item_class]
     if item_class == 'armor':
         raise ValueError('Armor hit points come from its material; you cannot sunder '
                          'armor worn by another character')
-    steps = size_categories[item_size_id]['order'] - MEDIUM_ORDER
-    scaled = hp * (2 ** steps)
-    return hardness, scaled
+    steps = core['mechanics']['sizeCategoriesById'][item_size_id]['order'] - MEDIUM_ORDER
+    scaled = entry['hitPoints'] * (2 ** steps)
+    return entry['hardness'], scaled
 
 
 def resolve_sunder(core, *, attacker, defender, attacker_roll=None, defender_roll=None,
@@ -449,7 +443,7 @@ def resolve_sunder(core, *, attacker, defender, attacker_roll=None, defender_rol
         if carried_object_ac is None or carried_object_attack_total is None \
                 or carried_object_damage is None:
             return _needs_review(['carried-object-attack-undetermined'])
-        hardness, hp = _object_hp(_size_categories(core), item_class, item_size_id)
+        hardness, hp = _object_hp(core, item_class, item_size_id)
         receipt = _receipt(outcome='hit' if carried_object_attack_total >= carried_object_ac
                            else 'miss', notes=['Attacking a carried or worn object '
                                                'provokes an attack of opportunity'])
@@ -480,7 +474,7 @@ def resolve_sunder(core, *, attacker, defender, attacker_roll=None, defender_rol
     if receipt['attackerTotal'] > receipt['defenderTotal']:
         if damage is None:
             return _review(receipt, ['damage-undetermined'])
-        hardness, hp = _object_hp(_size_categories(core), item_class, item_size_id)
+        hardness, hp = _object_hp(core, item_class, item_size_id)
         receipt['outcome'] = 'struck'
         receipt['objectHardness'] = hardness
         receipt['objectHitPoints'] = hp

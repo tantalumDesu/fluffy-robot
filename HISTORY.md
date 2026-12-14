@@ -3096,3 +3096,28 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   and `tools/test_core_first_boundary.py` (runtime reads only the core, no build-time imports,
   helpers stay pure). The 53 reference-only entries stay the documented supporting boundary
   (UNTYPED-ENTRIES.md).
+
+## 2026-12-14 — Baked derivations and typed mechanics tables (e2a75e9)
+
+- Deterministic runtime derivations move into fixed core entries. The build resolves every
+  roll-table row name once through the reference matcher (new tools/treasure_resolution.py) into
+  `treasure.coreItemMatchesByQueryId` and `treasure.stockMatchesByQueryId`; the generator reads the
+  baked outcome and raises on a missing entry instead of re-matching prose at roll time. Spell
+  subtable rows carry their scroll-stock `itemId`/`itemChoices`/`priceCp` joins, the 'Average
+  Treasure Results' constants are typed (`treasure.averageResultsByLabelId`), and each art design's
+  mean-preserving material divisor is baked (`treasure.goodsMaterialCalibrationByTemplateId`).
+  Bridge tests pin every baked entry to the reference matcher and the canon rows.
+- Two canon restatements leave the code: the scroll check rules and seven mishap outcomes become
+  `mechanics.scrollActivationRules` (SCROLLS STAVES AND WANDS.txt, SKILLS.txt; consumed by
+  tools/scroll_inscriptions.py) and the hardness/hit-points table becomes
+  `mechanics.objectHitPointsByTypeId` (SPECIAL ATTACKS.txt; consumed by tools/combat_maneuvers.py).
+  See core-first-design.md and DRIFT-AUDIT.md.
+
+## 2026-12-14 — Goods catalogue into the core (4628a14)
+
+- The generator's goods data (gem names, 240 art designs, embellishment profiles) becomes the typed
+  `treasure.goodsCatalogue` entry; `tools/treasure_goods.json` remains the intake and authoring
+  record, typed at build by `tools/treasure_tables.py`, and every art design carries its
+  mean-preserving material calibration inline. `tools/treasure.py` reads the core instead of the
+  sidecar; `test_typed_goods_catalogue_matches_the_intake_sidecar` bridges core, intake, and the
+  re-derived calibrations (DRIFT-AUDIT.md, core-first-design.md).

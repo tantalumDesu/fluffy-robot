@@ -23,27 +23,18 @@ from .item_custody import add_item
 from .magic_item_use import _in_hand, encounter_clock
 from .effect_state import apply_spell
 
-SCROLL_MISHAPS = (
-    dict(mishapId='uncontrolled-magical-energy',
-         text='A surge of uncontrolled magical energy deals 1d6 points of damage per spell level to the scroll user.'),
-    dict(mishapId='spell-strikes-user-or-ally',
-         text='Spell strikes the scroll user or an ally instead of the intended target, or a random target nearby if the scroll user was the intended recipient.'),
-    dict(mishapId='random-location-within-range',
-         text='Spell takes effect at some random location within spell range.'),
-    dict(mishapId='contrary-effect-on-target',
-         text='Spell\'s effect on the target is contrary to the spell\'s normal effect.'),
-    dict(mishapId='minor-bizarre-effect',
-         text='The scroll user suffers some minor but bizarre effect related to the spell in some way. Most such effects should last only as long as the original spell\'s duration, or 2d10 minutes for instantaneous spells.'),
-    dict(mishapId='innocuous-items-appear',
-         text='Some innocuous item or items appear in the spell\'s area.'),
-    dict(mishapId='spell-has-delayed-effect',
-         text='Spell has delayed effect. Sometime within the next 1d12 hours, the spell activates. If the scroll user was the intended recipient, the spell takes effect normally. If the user was not the intended recipient, the spell goes off in the general direction of the original recipient or target, up to the spell\'s maximum range, if the target has moved away.'),
-)
+# Activation DCs and the seven mishap outcomes live in the typed
+# mechanics.scrollActivationRules entry (SCROLLS STAVES AND WANDS.txt and
+# SKILLS.txt, transcribed at build by tools/organize_core.py).
 
-SCROLL_UMD_BASE_DC = 20  # SKILLS.txt: "Use a scroll — 20 + caster level"
-ABILITY_EMULATION_OFFSET = 15  # SKILLS.txt: effective ability score = result − 15
-UMD_FAIL_LOCK = dict(unit='hour', amount=24)  # SKILLS.txt: natural 1 + failure locks the item for 24 hours
-WIS_MISHAP_DC = 5  # SCROLLS STAVES AND WANDS.txt: DC 5 Wisdom check
+
+def scroll_mishaps(core):
+    """The transcribed scroll mishap table as ordered (mishapId, text) records."""
+    return list(core['mechanics']['scrollActivationRules']['mishapsById'].values())
+
+
+def _rules(core):
+    return core['mechanics']['scrollActivationRules']
 
 
 def _scroll_definition(core, item_id):
@@ -156,12 +147,12 @@ def scroll_entry_plan(core, inventory, actor_id, instance_id, *, entry_index, ta
                 method='spell-completion', itemInstanceId=instance_id, entryIndex=entry_index,
                 effectiveCasterId=actor_id, targetId=target_id, action=action,
                 provokes=provokes,
-                defensiveActivationDc=15 + spell_level,
+                defensiveActivationDc=_rules(core)['defensiveActivationDcBase'] + spell_level,
                 arcaneSpellFailureApplies=power['tradition'] in policy.get('arcaneSpellFailureTraditionIds', ()),
                 casterLevelCheckDc=cl_check, umdRequired=not real_access,
                 abilityEmulationRequired=not ability_ok,
-                umdListDc=SCROLL_UMD_BASE_DC + caster_level,
-                abilityEmulationOffset=ABILITY_EMULATION_OFFSET,
+                umdListDc=_rules(core)['useMagicDevice']['useScrollBaseDc'] + caster_level,
+                abilityEmulationOffset=_rules(core)['useMagicDevice']['abilityEmulationOffset'],
                 qualifierText=power.get('qualifierText'),
                 sharedEffect=(spell['id'] in core['effects']['spellEffectsBySpellId']
                               and power.get('resolution') != 'confirmed-only'),
@@ -176,7 +167,8 @@ def _umd_failed(core, inventory, encounter, plan, now, attempt_id, actor_id, ins
     receipt = dict(**plan, status=status, attemptId=attempt_id, actorId=actor_id,
                    consumed=False, mishap=None, mishapDelayHours=None, umdCheck=check)
     if locked:
-        lock_until = now['gameSeconds'] + seconds(UMD_FAIL_LOCK['unit'], UMD_FAIL_LOCK['amount'])
+        lock = _rules(core)['useMagicDevice']['naturalOneLockout']
+        lock_until = now['gameSeconds'] + seconds(lock['unit'], lock['amount'])
         updated['itemsByInstanceId'][instance_id]['state'].setdefault(
             'umdLockoutUntilByActorId', {})[actor_id] = lock_until
         receipt['umdCheck']['lockedUntilGameSeconds'] = lock_until
@@ -255,10 +247,10 @@ def use_scroll_inscription(core, inventory, encounter, actor_id, instance_id, *,
             die_w, total_w = wis_check if wis_check is not None else (None, None)
             if type(die_w) is not int or not 1 <= die_w <= 20 or type(total_w) is not int:
                 raise ValueError('A failed check forces a DC 5 Wisdom check to avoid a mishap')
-            if total_w < WIS_MISHAP_DC:
+            if total_w < _rules(core)['mishapAvoidance']['dc']:
                 status = 'mishap'
                 mishap_id = (mishap or {}).get('mishapId')
-                if mishap_id not in {m['mishapId'] for m in SCROLL_MISHAPS}:
+                if mishap_id not in _rules(core)['mishapsById']:
                     raise ValueError('Confirm the mishap outcome from the transcribed table')
                 if mishap_id == 'spell-has-delayed-effect' and (
                         type(mishap_delay_hours) is not int or not 1 <= mishap_delay_hours <= 12):
@@ -294,7 +286,8 @@ def use_scroll_inscription(core, inventory, encounter, actor_id, instance_id, *,
                                 naturalOneFails=True,
                                 source=dict(file='SCROLLS STAVES AND WANDS.txt', line=29))
                    if plan['casterLevelCheckDc'] is not None and cl_check is not None else None,
-                   wisCheck=dict(die=wis_check[0], total=wis_check[1], dc=WIS_MISHAP_DC)
+                   wisCheck=dict(die=wis_check[0], total=wis_check[1],
+                                 dc=_rules(core)['mishapAvoidance']['dc'])
                    if plan['casterLevelCheckDc'] is not None and wis_check is not None else None)
     updated.setdefault('resolvedItemUses', {})[attempt_id] = deepcopy(receipt)
     return updated, spent, effects, receipt

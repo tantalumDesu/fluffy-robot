@@ -222,7 +222,9 @@ distinction between reference, display, and resolution.
 - [Magic item creation design](magic-item-creation-design.md) — recipe composition, eligibility,
   pricing, and crafting lifecycle.
 - [Core-first design](core-first-design.md) — `dnd-core.json` as the single runtime source: the
-  corpus stays intake and archival record, and the typed `treasure` roll tables close the last
-  runtime canon read.
+  corpus stays intake and archival record; the typed `treasure` roll tables close the last runtime
+  canon read, baked catalogue matches replace roll-time name matching, the goods catalogue reads the
+  core (its sidecar stays the intake), and the scroll-activation and object-hit-point rules move out
+  of code into typed mechanics entries.
 - [Magic accessory and activation plan](magic-item-activation-design.md) — rings, potions, scrolls,
   wands, staffs, and rods.
