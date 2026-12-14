@@ -25,6 +25,7 @@ def norm(text):
 
 
 LEVEL_CELL = re.compile(r'^(\d+)(?:st|nd|rd|th)\t')
+SLOT_CELL = re.compile(r'^(—|-|(\d+))(?:\+(\d+))?$')
 
 
 class ClassProgressionLadderRederivationTest(unittest.TestCase):
@@ -33,15 +34,29 @@ class ClassProgressionLadderRederivationTest(unittest.TestCase):
     @staticmethod
     def parse_table(rows, start):
         headers = [h.strip() for h in rows[start + 1].split('\t')]
-        data, started = [], False
+        data, subheader, started = [], None, False
         for line in rows[start + 2:]:
             if not LEVEL_CELL.match(line):
                 if started:
                     break
-                continue  # sub-header rows (spell-level columns) precede the data
+                subheader = line  # sub-header rows (spell-level columns) precede the data
+                continue
             started = True
             data.append(line.split('\t'))
-        return headers, data
+        return headers, data, subheader
+
+    @staticmethod
+    def spell_columns(headers, subheader):
+        """Column indexes and spell levels of a 'Spells per Day' column group."""
+        if subheader is None or not any(h.startswith('Spells per Day') for h in headers):
+            return []
+        start = next(i for i, h in enumerate(headers) if h.startswith('Spells per Day'))
+        columns = []
+        for index, label in enumerate(subheader.split('\t')[start:], start):
+            match = re.fullmatch(r'(\d+)(?:st|nd|rd|th)?', label.strip())
+            if match:
+                columns.append((index, int(match.group(1))))
+        return columns
 
     @staticmethod
     def find_table(rows, candidates):
@@ -55,7 +70,7 @@ class ClassProgressionLadderRederivationTest(unittest.TestCase):
     def rederive_epic_bonuses(self):
         rows = source_lines('EPIC SAVE AND ATTACK BONUSES.txt')
         start = next(i for i, r in enumerate(rows) if r.startswith('Table: Epic Save'))
-        headers, data = self.parse_table(rows, start - 1)
+        headers, data, _ = self.parse_table(rows, start - 1)
         result = {}
         for cells in data:
             level = int(re.match(r'(\d+)', cells[0]).group(1))
@@ -65,6 +80,7 @@ class ClassProgressionLadderRederivationTest(unittest.TestCase):
     def test_every_class_ladder_matches_its_txt_table(self):
         epic_bonuses = self.rederive_epic_bonuses()
         checked_rows = 0
+        checked_grids = 0
         for record in CORE['progression']['classes']:
             rows = source_lines(record['file'])
             name = record['name']
@@ -75,11 +91,19 @@ class ClassProgressionLadderRederivationTest(unittest.TestCase):
                 candidates = [f'the {name}', f'{name}']
             start = self.find_table(rows, candidates)
             self.assertIsNotNone(start, f"{record['id']}: no class table in {record['file']}")
-            headers, data = self.parse_table(rows, start)
+            headers, data, subheader = self.parse_table(rows, start)
             col = {h: i for i, h in enumerate(headers)}
             level_col = 0  # every class table opens with a level column
             self.assertEqual(len(data), len(record['progression']),
                              f"{record['id']}: {len(record['progression'])} stored rows, {len(data)} in TXT")
+            spell_cols = self.spell_columns(headers, subheader)
+            typed_grids = any('spellsPerDay' in row for row in record['progression'])
+            self.assertEqual(bool(spell_cols), typed_grids, f"{record['id']}: spell grid presence")
+            if spell_cols:
+                low = record['spellcasting']['minSpellLevel']
+                self.assertEqual([level for _, level in spell_cols],
+                                 list(range(low, low + len(spell_cols))), record['id'])
+                checked_grids += 1
             for cells, stored in zip(data, record['progression']):
                 level = int(re.match(r'(\d+)', cells[level_col]).group(1))
                 label = f"{record['id']} level {level}"
@@ -98,6 +122,23 @@ class ClassProgressionLadderRederivationTest(unittest.TestCase):
                 got = norm(', '.join(s['text'] for s in stored.get('special') or ()))
                 want = norm(cells[col['Special']].strip()) if 'Special' in col else ''
                 self.assertEqual(got, '' if want in ('-',) else want, label)
+                if spell_cols:
+                    want_slots, want_domain = [], []
+                    for index, level in spell_cols:
+                        cell = cells[index].strip() if index < len(cells) else ''
+                        match = SLOT_CELL.fullmatch(cell)
+                        self.assertIsNotNone(match, f'{label}: slot cell {cell!r} at level {level}')
+                        # '—' is an unavailable slot level; 'N+M' adds M domain
+                        # slots alongside N regular slots (the cleric column).
+                        want_slots.append(None if match.group(1) in ('—', '-') else int(match.group(1)))
+                        want_domain.append(int(match.group(3) or 0))
+                    self.assertEqual(stored['spellsPerDay'], want_slots, f'{label} spells per day')
+                    if any(want_domain):
+                        self.assertIn('domainSpellsPerDay', stored, label)
+                    if 'domainSpellsPerDay' in stored:
+                        self.assertEqual(stored['domainSpellsPerDay'], want_domain, f'{label} domain slots')
+                else:
+                    self.assertNotIn('spellsPerDay', stored, label)
             hit_line = next(line for line in rows if line.lower().startswith('hit die:'))
             self.assertEqual(record['hitDie'], int(re.search(r'd(\d+)', hit_line).group(1)), record['id'])
             skill_line = next(line for line in rows if line.lower().startswith('skill points at each'))
@@ -110,6 +151,7 @@ class ClassProgressionLadderRederivationTest(unittest.TestCase):
             want_multiplier = 4 if record.get('type') in ('base', 'npc') else None
             self.assertEqual(record['skillPoints'].get('firstLevelMultiplier'), want_multiplier, record['id'])
         self.assertGreaterEqual(checked_rows, 575)  # 31 non-epic ladders + 11 epic ladders
+        self.assertEqual(checked_grids, 11)  # every spells-per-day grid frozen (DRIFT-AUDIT D5)
 
 
 class DiseaseAndPoisonTableRederivationTest(unittest.TestCase):
@@ -335,3 +377,280 @@ class DispelAlignmentTranscriptionFixTest(unittest.TestCase):
             self.assertIn(f'a touched {tag} creature', record['target']['raw'], name)
             self.assertIn(f'or {tag} spell on a touched creature', record['target']['raw'], name)
             self.assertIn(f'attacks by {tag} creatures', record['shortDescription'], name)
+
+
+METAMAGIC_OPERATIONS = {
+    'empower-spell': 'empower',
+    'enlarge-spell': 'double-range',
+    'extend-spell': 'double-duration',
+    'heighten-spell': 'raise-effective-level',
+    'improved-metamagic': 'reduce-fixed-slot-increase',
+    'maximize-spell': 'maximize',
+    'quicken-spell': 'quicken',
+    'silent-spell': 'remove-verbal',
+    'still-spell': 'remove-somatic',
+    'widen-spell': 'double-area',
+}
+
+
+class MetamagicSlotIncreaseRederivationTest(unittest.TestCase):
+    """Metamagic slot costs re-parsed from each feat's benefit prose (DRIFT-AUDIT D6).
+
+    The anchors land on the feat title lines; the cost sentence follows within the
+    feat's block, which ends at the next all-caps title.
+    """
+
+    WORD_LEVELS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5}
+    PHRASE = re.compile(r'uses up a spell slot (\w+) levels? higher')
+    LOWER_PHRASE = re.compile(r'spell slot you must use to cast a metamagic spell is one level lower')
+    TITLE = re.compile(r"^[A-Z][A-Z' ,\-\[\]]*$")
+
+    @classmethod
+    def benefit_text(cls, source):
+        lines = source_lines(source['file'])
+        start = source['line'] - 1
+        end = start + 1
+        while end < len(lines) and end - start <= 10:
+            if cls.TITLE.match(lines[end]):
+                break
+            end += 1
+        return ' '.join(lines[start:end])
+
+    def test_slot_increases_match_feat_prose(self):
+        records = CORE['magic']['metamagicByFeatId']
+        self.assertEqual(set(records), set(METAMAGIC_OPERATIONS))
+        for feat, record in records.items():
+            text = self.benefit_text(record['source'])
+            match = self.PHRASE.search(text)
+            if 'slotIncrease' not in record:
+                # Improved Metamagic lowers other feats' increases instead.
+                self.assertIsNone(match, feat)
+                self.assertTrue(self.LOWER_PHRASE.search(text), feat)
+            elif record['slotIncrease'] is None:
+                # Heighten Spell prices by the level it raises the spell to.
+                self.assertIsNone(match, feat)
+            else:
+                self.assertIsNotNone(match, feat)
+                self.assertEqual(record['slotIncrease'], self.WORD_LEVELS[match.group(1)], feat)
+            self.assertEqual(record['operation'], METAMAGIC_OPERATIONS[feat], feat)
+
+
+class EpicSlotCapRederivationTest(unittest.TestCase):
+    """Base-slot caps re-parsed from each epic class's Spells line (DRIFT-AUDIT D6)."""
+
+    CAP_PHRASE = re.compile(r'does not increase after (\d+)(?:st|nd|rd|th) level')
+
+    def test_epic_base_slot_caps_match_their_source_lines(self):
+        caps = CORE['magic']['dailySlotRules']['epicBaseSlotCapsByClassId']
+        self.assertEqual(len(caps), 7)
+        for class_id, record in caps.items():
+            line = source_lines(record['source']['file'])[record['source']['line'] - 1]
+            match = self.CAP_PHRASE.search(line)
+            self.assertIsNotNone(match, class_id)
+            self.assertEqual(record['level'], int(match.group(1)), class_id)
+
+
+class SpellRecoveryProfileRederivationTest(unittest.TestCase):
+    """Spell recovery profiles re-parsed from the TIMING.txt table (DRIFT-AUDIT D6)."""
+
+    PROFILE_ROW_CLASSES = ('wizard', 'bard', 'sorcerer', 'cleric', 'druid', 'paladin', 'ranger')
+    # The prose profiles: assassins take the bard's row (TIMING.txt line 25);
+    # magewrights prepare as wizards (NPC MAGEWRIGHT.txt); adepts and blackguards
+    # are divine casters on the cleric row (TIMING.txt line 25 pins divine
+    # preparation to no fixed time; the class files anchor the records).
+    PROFILE_ALIASES = {'assassin': 'bard', 'magewright': 'wizard', 'adept': 'cleric', 'blackguard': 'cleric'}
+
+    def test_profiles_match_the_timing_table(self):
+        records = CORE['magic']['spellRecoveryByClassId']
+        rows = source_lines('TIMING.txt')
+        header = next(i for i, line in enumerate(rows) if line.startswith('Class\tRequired Rest Hours'))
+        table = {}
+        for line in rows[header + 1:]:
+            cells = line.split('\t')
+            if len(cells) != 4 or not cells[0]:
+                break
+            table[cells[0]] = (int(cells[1]), int(cells[2]), cells[3] == 'yes')
+        self.assertEqual(set(table), set(self.PROFILE_ROW_CLASSES))
+        for class_id, expected in table.items():
+            record = records[class_id]
+            self.assertEqual((record['restHours'], record['preparationMinutes'], record['scheduledDailyTime']),
+                             expected, class_id)
+        self.assertEqual(len(records), len(self.PROFILE_ROW_CLASSES) + len(self.PROFILE_ALIASES))
+        for alias, home in self.PROFILE_ALIASES.items():
+            record, profile = records[alias], records[home]
+            self.assertEqual((record['restHours'], record['preparationMinutes'], record['scheduledDailyTime']),
+                             (profile['restHours'], profile['preparationMinutes'], profile['scheduledDailyTime']),
+                             alias)
+        # The recent-use window is one shared constant, spelled out on TIMING.txt.
+        window_line = next(line for line in rows if 'preceding' in line and 'hours' in line)
+        window = int(re.search(r'preceding (\d+) hours', window_line).group(1))
+        for class_id, record in records.items():
+            self.assertEqual(record['recentUseHours'], window, class_id)
+
+
+class SizeCategoryRederivationTest(unittest.TestCase):
+    """Every size category re-parsed from its anchored RULES.txt row (DRIFT-AUDIT D4)."""
+
+    @staticmethod
+    def signed(cell):
+        text = cell.strip()
+        for dash in ('\u2212', '\u2013', '\u2014'):
+            text = text.replace(dash, '-')
+        return int(text.lstrip('+'))
+
+    def test_size_categories_match_the_rules_table(self):
+        rows = source_lines('RULES.txt')
+        sizes = CORE['mechanics']['sizeCategoriesById']
+        self.assertEqual(len(sizes), 9)
+        for order, (size_id, record) in enumerate(sorted(sizes.items(), key=lambda pair: pair[1]['order'])):
+            cells = rows[record['source']['line'] - 1].split('\t')
+            label = f"{size_id} (RULES.txt line {record['source']['line']})"
+            self.assertEqual(cells[0].strip().casefold(), size_id, label)
+            self.assertEqual(record['order'], order, label)
+            self.assertEqual(record['acAndAttack'], self.signed(cells[1]), label)
+            self.assertEqual(record['grapple'], self.signed(cells[2]), label)
+            self.assertEqual(record['hide'], self.signed(cells[3]), label)
+            self.assertEqual(record['spaceFt'], float(cells[4].strip().removesuffix(' ft.')), label)
+            self.assertEqual(record['reachFt'], float(cells[5].strip().removesuffix(' ft.')), label)
+            self.assertEqual(record['carryMultipliers']['biped'], cells[6].strip().lstrip('x'), label)
+            self.assertEqual(record['carryMultipliers']['quadruped'], cells[7].strip().lstrip('x'), label)
+
+
+class VitalStatisticsRederivationTest(unittest.TestCase):
+    """Race vital statistics re-parsed from their VITAL STATISTICS.txt rows (DRIFT-AUDIT D6)."""
+
+    STEP = re.compile(r'At (\w+ age), [\u2212\u2013-]?(\d+) to Str.*\+(\d+) to Int')
+    HEIGHT = re.compile(r"^([\w-]+), (male|female)\t(\d+)' (\d+)\"\t\+(\d+d\d+)\t([\d,]+) lb\.\tx \(?([\w.]+)\)? lb\.")
+
+    @staticmethod
+    def vital_statistics():
+        for group in CORE.values():
+            if isinstance(group, dict) and 'vitalStatisticsByRaceId' in group:
+                return group['vitalStatisticsByRaceId']
+        raise AssertionError('no vitalStatisticsByRaceId in core')
+
+    @staticmethod
+    def row(record):
+        return source_lines(record['source']['file'])[record['source']['line'] - 1].split('\t')
+
+    @staticmethod
+    def race_id(label):
+        return label.strip().lower().replace(', ', ':').replace(' ', '-')
+
+    def test_starting_ages_match_their_rows(self):
+        tables = self.vital_statistics()
+        self.assertEqual(len(tables['startingAgesByRaceId']), 7)
+        for race_id, record in tables['startingAgesByRaceId'].items():
+            cells = self.row(record)
+            self.assertEqual(self.race_id(cells[0]), race_id)
+            self.assertEqual(record['adulthoodYears'], int(cells[1].strip().removesuffix(' years')), race_id)
+            self.assertEqual(record['columnDiceByColumn'], [cell.strip() for cell in cells[2:5]], race_id)
+        # The column groups name the classes each age column serves.
+        header = source_lines('VITAL STATISTICS.txt')[10].split('\t')
+        self.assertEqual(tables['classColumns'],
+                         [[name.strip().lower() for name in header[3 + i].split(', ')] for i in range(3)])
+
+    def test_aging_tables_and_steps_match_their_rows(self):
+        tables = self.vital_statistics()
+        self.assertEqual(len(tables['agingByRaceId']), 7)
+        for race_id, record in tables['agingByRaceId'].items():
+            cells = self.row(record)
+            self.assertEqual(record['middleAgeYears'], int(cells[1].strip().removesuffix(' years')), race_id)
+            self.assertEqual(record['oldYears'], int(cells[2].strip().removesuffix(' years')), race_id)
+            self.assertEqual(record['venerableYears'], int(cells[3].strip().removesuffix(' years')), race_id)
+            self.assertEqual(record['maximumAgeDice'], cells[4].strip(), race_id)
+        for record in tables['agingSteps']:
+            line = source_lines(record['source']['file'])[record['source']['line'] - 1]
+            match = self.STEP.search(line)
+            self.assertIsNotNone(match, record['stage'])
+            self.assertEqual(match.group(1), record['stage'], record['stage'])
+            self.assertEqual((int(match.group(2)), int(match.group(3))),
+                             (record['physicalPenalty'], record['mentalBonus']), record['stage'])
+
+    def test_height_and_weight_rows_match(self):
+        tables = self.vital_statistics()
+        self.assertEqual(len(tables['heightAndWeightById']), 14)
+        for key, record in tables['heightAndWeightById'].items():
+            line = source_lines(record['source']['file'])[record['source']['line'] - 1]
+            match = self.HEIGHT.match(line)
+            self.assertIsNotNone(match, key)
+            self.assertEqual(f'{match.group(1).lower()}:{match.group(2)}', key)
+            self.assertEqual(record['baseHeightInches'], int(match.group(3)) * 12 + int(match.group(4)), key)
+            self.assertEqual(record['heightDice'], match.group(5), key)
+            self.assertEqual(record['baseWeightLb'], float(match.group(6).replace(',', '')), key)
+            # Small races scale weight by a flat 1 lb. (typed as the '0' marker).
+            scaled = match.group(7) if '(' in line.split('\t')[4] else '0'
+            self.assertEqual(record['weightMultiplier'], scaled, key)
+
+
+class SynergyBonusRederivationTest(unittest.TestCase):
+    """Synergy ranks and bonuses parsed from each record's own canon text (DRIFT-AUDIT D6).
+
+    The `text` field is the retained SKILLS.txt sentence `source_audit` compares to
+    the canon root, so parsing it re-derives from canon by proxy.
+    """
+
+    RANKS = re.compile(r'(?:If you have|With) (\d+)(?: or more)? ranks?')
+    BONUS = re.compile(r'\+(\d+) bonus')
+
+    def test_synergy_numbers_match_their_text(self):
+        synergies = CORE['skills']['synergies']
+        self.assertEqual(len(synergies), 29)
+        for record in synergies:
+            ranks = self.RANKS.search(record['text'])
+            bonus = self.BONUS.search(record['text'])
+            self.assertIsNotNone(ranks, record['id'])
+            self.assertIsNotNone(bonus, record['id'])
+            self.assertEqual(record['minRanks'], int(ranks.group(1)), record['id'])
+            self.assertEqual(record['bonus'], int(bonus.group(1)), record['id'])
+
+
+class HandleAnimalTrainingRederivationTest(unittest.TestCase):
+    """Trick and purpose costs re-parsed from their SKILLS.txt blocks (DRIFT-AUDIT D6)."""
+
+    TRICK_LINE = re.compile(r'^([\w ]+?) \(DC (\d+)\)')
+    TAKES_WEEKS = re.compile(r'takes (\w+) weeks')
+    KNOWS_TRICKS = re.compile(r'knows the tricks ([^.]+)\.')
+    WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6}
+    # 'attack-all' is a typed generalization of the Attack trick, not its own prose.
+    SYNTHETIC_TRICKS = {'attack-all': {'dc': 20, 'weeks': 1, 'slots': 2, 'replaces': 'attack'}}
+
+    def test_trick_costs_match_their_prose(self):
+        training = CORE['skills']['animalTraining']
+        self.assertEqual(training['skillId'], 'handle-animal')
+        tricks = training['tricksById']
+        self.assertEqual(len(tricks), 13)
+        for trick_id, record in tricks.items():
+            if trick_id in self.SYNTHETIC_TRICKS:
+                self.assertEqual({key: record[key] for key in self.SYNTHETIC_TRICKS[trick_id]},
+                                 self.SYNTHETIC_TRICKS[trick_id], trick_id)
+                self.assertEqual(record['source'], tricks[record['replaces']]['source'], trick_id)
+                continue
+            line = source_lines(record['source']['file'])[record['source']['line'] - 1]
+            match = self.TRICK_LINE.match(line)
+            self.assertIsNotNone(match, trick_id)
+            self.assertEqual(match.group(1).lower().replace(' ', '-'), trick_id, trick_id)
+            self.assertEqual(int(match.group(2)), record['dc'], trick_id)
+            # One week of work per trick ("Teach an Animal a Trick", SKILLS.txt).
+            self.assertEqual((record['weeks'], record['slots']), (1, 1), trick_id)
+
+    def test_purpose_costs_match_their_prose(self):
+        purposes = CORE['skills']['animalTraining']['purposesById']
+        self.assertEqual(len(purposes), 7)
+        for purpose_id, record in purposes.items():
+            line = source_lines(record['source']['file'])[record['source']['line'] - 1]
+            match = self.TRICK_LINE.match(line)
+            self.assertIsNotNone(match, purpose_id)
+            self.assertEqual(int(match.group(2)), record['dc'], purpose_id)
+            takes = self.TAKES_WEEKS.search(line)
+            self.assertIsNotNone(takes, purpose_id)
+            self.assertEqual(self.WORDS[takes.group(1)], record['weeks'], purpose_id)
+            knows = self.KNOWS_TRICKS.search(line)
+            self.assertIsNotNone(knows, purpose_id)
+            listed = [part.strip().replace(' ', '-')
+                      for part in re.split(r', and |, | and ', knows.group(1))]
+            self.assertEqual(listed, record['tricks'], purpose_id)
+        # The one upgrade path is Combat Riding's riding credit (SKILLS.txt).
+        combat = purposes['combat-riding']
+        self.assertEqual(combat['upgradeFromRiding'],
+                         {'weeks': 3, 'replacesLearnedTricks': True})

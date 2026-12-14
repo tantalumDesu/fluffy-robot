@@ -2979,3 +2979,47 @@ or charged twice. See [art appraisal](TREASURE-AUDIT.md#art-appraisal).
 
 Gem and art names now include the traits behind their prices. The narration and DM tooltip show no
 appraisal arithmetic. Preserved the plain `baseName`, numeric appraisal data and roll sequence.
+
+## 2026-12-13 — Local verification hardening
+
+`tools/verify.py` became the single non-mutating check/test aggregator. `source_audit` and
+`audit_docs` now exit nonzero on findings, each with an exit-contract test, and `audit_docs` covers
+all living root Markdown (`HISTORY.md` excluded). Closed leaked file handles in the wondrous deck
+guard and several tests, and brought `domainGrantedPower` under prose preservation. Commit
+`aed9639`.
+
+## 2026-12-13 — Per-design art material weighting
+
+Art appraisals weight materials per design: each design declares its primary-material category and
+the concrete material within it can move both the estimated weight and the appraisal value, with
+mean-preserving pricing across the design catalogue. This is the owner's chosen mechanical approach
+for object material. Commit `f22b334` (pull request #87).
+
+## 2026-12-13 — Treasure-hoard audit fixes
+
+Landed the non-material findings of the [treasure audit](TREASURE-AUDIT.md): duplicate and ambiguous
+table resolution now fails closed, the staged stock lookup resolves mundane names to canonical
+catalogue entries with honest follow-up flags, every price carries `priceCp` with a market display,
+and hoard values separate `baseValueGp` from additional major items at the canon 40,000 gp
+major-item average so EL 1–30 hoard means match DMG expectations. Exhaustive mundane and weapon
+name-resolution tests pin the surface. Commit `f9dd07b`.
+
+## 2026-12-13 — Mechanics wiring audit and F1–F6 consolidations
+
+The [mechanics audit](MECHANICS-AUDIT.md) surveyed how typed records wire canonical facts through
+machinery. Six consolidations landed: one canonical price parser (`price_to_cp`) with delegating
+call sites; shared canon-table readers in `tools/canon_tables.py`; typed brew-potion, scribe-scroll
+and craft-wand price coefficients; exhaustive treasure-versus-pricing cross-checks with four
+recorded ammunition stays; one shared `ability_modifier`; and the AGENTS name-normalization and
+price-routing notes. Commit `5a8752f`.
+
+## 2026-12-13 — Drift-proofing audit and freeze guards
+
+The [drift audit](DRIFT-AUDIT.md) mapped every typed record family to its verification and found
+three unfrozen value surfaces plus a sparsely pinned policy tail, all verified correct at audit
+time. Fifteen guards landed: gear prices, weapon/armor costs and weights, and every class
+spell-per-day grid are re-derived from canon; condition payloads are pinned with coverage
+enforcement and bridged to their audited prose; size categories, metamagic slot costs, epic slot
+caps, spell-recovery profiles, synergies, animal training and vital statistics each gained a
+re-derivation loop. The one residual gap — `spellEffectsBySpellId` payload numbers — is recorded in
+the audit. This entry and the docs refresh land in the same change set as the guards.

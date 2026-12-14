@@ -92,7 +92,10 @@ user value; each task should retain the project's source-backed, fail-closed bou
 
 The former item and feat coverage milestones are delivered; remaining reference-only item records
 have deliberate boundaries, documented in [`UNTYPED-ENTRIES.md`](UNTYPED-ENTRIES.md). Dynamic sheet
-explanations remain a smaller quality-of-life opportunity, not a top-five project milestone.
+explanations remain a smaller quality-of-life opportunity, not a top-five project milestone. One
+bounded maintenance task remains from the drift audit — freezing the `spellEffectsBySpellId` payload
+numbers, the single family still held by behaviour tests alone ([drift audit](DRIFT-AUDIT.md)) — and
+it is likewise not a top-five milestone.
 
 **The DM has the final say.** Automatically apply only confirmed numeric effects on the recipient's
 sheet. Effects beyond the recipient or without a sheet-number change keep their source text for
@@ -189,6 +192,12 @@ distinction between reference, display, and resolution.
   the registry of deliberately unimplemented rules.
 - [Item-system audit](ITEM-SYSTEM-AUDIT.md) — the whole-system verdict and the current gap
   dispositions.
+- [Treasure audit](TREASURE-AUDIT.md) — treasure generation assumptions, goods and art appraisals,
+  and the hoard audit findings with their landed fixes.
+- [Mechanics wiring audit](MECHANICS-AUDIT.md) — how typed records wire canonical facts through
+  machinery; findings F1–F6, all landed.
+- [Drift-proofing audit](DRIFT-AUDIT.md) — the freeze map: what re-derives from canon, what is
+  pinned, and the D1–D6 guards that keep every typed home honest.
 - [Work history](HISTORY.md) — the historical class of file: the append-only, dated, commit-anchored
   slice record that keeps the audits declarative.
 - [Integration pass plan](INTEGRATION-PASS.md) — the executed five-stage, all-machines composition
