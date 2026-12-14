@@ -3097,7 +3097,7 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   helpers stay pure). The 53 reference-only entries stay the documented supporting boundary
   (UNTYPED-ENTRIES.md).
 
-## 2026-12-14 — Baked derivations and typed mechanics tables
+## 2026-12-14 — Baked derivations and typed mechanics tables (e2a75e9)
 
 - Deterministic runtime derivations move into fixed core entries. The build resolves every
   roll-table row name once through the reference matcher (new tools/treasure_resolution.py) into
