@@ -3044,7 +3044,7 @@ Darkwood Shield (darkwood heavy wooden shield, price math confirmed), and
 to the remaining string surface: 8,584 spell-effect and 367 condition label, slug, and raw-stat
 values are coverage-pinned, so every typed payload value is now frozen, bridged to canon, or both.
 
-## 2026-12-14 — Bestiary audit: monsters, races, and creature templates
+## 2026-12-14 — Bestiary audit: monsters, races, and creature templates (f507f79)
 
 Re-derived every monster stat line from the combat arithmetic (initiative, grapple, armor-class
 components/touch/flat-footed, hit points), bridged all 540 race-trait numbers and 586 template
