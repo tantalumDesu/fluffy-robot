@@ -15,9 +15,13 @@ if __package__:
 else:
     from organize_core import PATH
 
-DOCS = ('README.md', 'integration-guide.md', 'magic-item-activation-design.md',
-        'magic-item-creation-design.md', 'item-custody-design.md', 'item-lifecycle.md',
-        'rule-dialogues.md', 'combat-composition-design.md', 'PROJECT-AUDIT.md')
+# Living docs only: HISTORY.md is the append-only commit log, not a living
+# reference whose function/file mentions must resolve to current code.
+HISTORY_DOC = 'HISTORY.md'
+
+
+def _default_docs(root):
+    return tuple(sorted(p.name for p in root.glob('*.md') if p.name != HISTORY_DOC))
 
 # Backticked call-looking spans that are prose, not helpers: Python builtins
 # used in signature illustrations, and anchored conceptual names.
@@ -55,7 +59,7 @@ def audit_docs(root=None, docs=None):
     defined = _defined_names(root)
     checked = {'callReferences': 0, 'fileReferences': 0, 'documentLinks': 0}
     findings = {'missingFunction': [], 'missingFile': []}
-    for doc in (DOCS if docs is None else docs):
+    for doc in (_default_docs(root) if docs is None else docs):
         path = root / doc
         if not path.exists():
             findings['missingFile'].append({'doc': doc, 'reference': doc})
@@ -80,5 +84,15 @@ def audit_docs(root=None, docs=None):
     return {'checked': checked, 'findings': findings}
 
 
+def findings_exit_code(report):
+    return 1 if any(report.get('findings', {}).values()) else 0
+
+
+def main():
+    report = audit_docs()
+    print(json.dumps(report, indent=2))
+    return findings_exit_code(report)
+
+
 if __name__ == '__main__':
-    print(json.dumps(audit_docs(), indent=2))
+    raise SystemExit(main())

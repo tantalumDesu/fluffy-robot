@@ -2770,8 +2770,10 @@ def link_wondrous_oddballs(items, lines, source):
         ('joker-owner-reversed', 'Joker', 'Two of staves',
          'Illusion of deck\'s owner (sex reversed)'),
     ]
+    with open(file, encoding='utf-8') as handle:
+        source_text = handle.read().replace('\r\n', '\n')
     for phrase in (f'{row[1]}\t{row[2]}\t{row[3]}' for row in table):
-        if phrase not in open(file, encoding='utf-8').read().replace('\r\n', '\n'):
+        if phrase not in source_text:
             raise ValueError(f'Deck table source changed: missing {phrase!r}')
     item['deckProfile'] = dict(
         cardsCount=34,

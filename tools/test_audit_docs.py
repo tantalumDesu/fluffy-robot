@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.audit_docs import audit_docs
+from tools.audit_docs import audit_docs, findings_exit_code
 
 
 class DocsAuditTest(unittest.TestCase):
@@ -15,6 +15,7 @@ class DocsAuditTest(unittest.TestCase):
         self.assertGreater(report['checked']['documentLinks'], 10)
         for category in ('missingFunction', 'missingFile'):
             self.assertEqual(report['findings'].get(category), [], category)
+        self.assertEqual(findings_exit_code(report), 0)
 
     def test_drift_is_actually_detected(self):
         # A synthetic repository: one real helper, one doc claiming a helper
@@ -34,6 +35,22 @@ class DocsAuditTest(unittest.TestCase):
                          ['ghost_helper'])
         self.assertEqual([f['reference'] for f in report['findings']['missingFile']],
                          ['NOWHERE.md'])
+        self.assertEqual(findings_exit_code(report), 1)
+
+    def test_findings_exit_code(self):
+        self.assertEqual(findings_exit_code({'findings': {'missingFunction': [], 'missingFile': []}}), 0)
+        self.assertEqual(findings_exit_code({'findings': {'missingFunction': [{'name': 'x'}], 'missingFile': []}}), 1)
+        self.assertEqual(findings_exit_code({'findings': {'missingFunction': [], 'missingFile': [{'reference': 'x'}]}}), 1)
+
+    def test_default_docs_cover_living_markdown(self):
+        from tools.audit_docs import _default_docs
+        from tools.organize_core import PATH
+        docs = _default_docs(PATH.parent)
+        self.assertIn('AGENTS.md', docs)
+        self.assertIn('template-design.md', docs)
+        self.assertIn('pending-rules.md', docs)
+        self.assertIn('UNTYPED-ENTRIES.md', docs)
+        self.assertNotIn('HISTORY.md', docs)
 
 
 if __name__ == '__main__':
