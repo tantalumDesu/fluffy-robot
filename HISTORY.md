@@ -3121,3 +3121,24 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   mean-preserving material calibration inline. `tools/treasure.py` reads the core instead of the
   sidecar; `test_typed_goods_catalogue_matches_the_intake_sidecar` bridges core, intake, and the
   re-derived calibrations (DRIFT-AUDIT.md, core-first-design.md).
+
+## 2026-12-14 — Experience awards and encounter levels (this feature)
+
+- The DMG experience-award and encounter tables (Experience Point Awards 2–6, Encounter Numbers 3–1,
+  Encounter Difficulty 3–2) are transcribed from two printings of the 3.5 DMG into
+  `EXPERIENCE AWARDS.txt` and `ENCOUNTER LEVELS.txt`, and the DM's own hand transcription was
+  compared cell by cell (2026-12-14): 288 of 290 cells identical, with the two disputed numeric
+  cells adjudicated to the printed values (525 and 25,200) and the Encounter Numbers caption
+  confirmed as Table 3–1. The prose was re-verified verbatim against the scans; any wording not in
+  the printings was replaced.
+- The tables and their procedures are typed into the core as `mechanics.experienceAwards` (six-step
+  procedure, 18 typed rows with awards by CR and unsupported markers, CR above 20 rule, modifying
+  awards, ad hoc, story/mission/roleplaying awards, trap and NPC CR rules, free-form variant) and
+  `mechanics.encounterLevels` (20 typed Encounter Numbers rows, doubling/mixed-pair/
+  group-as-single/fractional rules, What's Challenging, Encounter Difficulty mix with EL bands and
+  five descriptions). `tools/experience.py` reads only `dnd-core.json` (pure policy math in
+  `tools/experience_rules.py`) and exposes award division, encounter selection in both table
+  directions, mixed pairs, and difficulty mix; overlapping printed cells return every printed match.
+  `tools/test_experience.py` pins both grids and the printed worked examples; the core-first
+  boundary gained three pins. Open source questions (ogre CR 2 in the printed walkthrough, the
+  2003/premium NPC-CR table conflict, fractional-CR generalization) are flagged in pending-rules.md.

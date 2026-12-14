@@ -2020,6 +2020,26 @@ total or future import is correct.
   section prose riding the record), all read-only over the bake. Selection by CR, the encounter
   manager, and the difficulty tables queue behind the owner's remaining canon.
 
+## Experience awards and encounter levels
+
+`mechanics.experienceAwards` types the DMG experience-point rules (Table: Experience Point Awards
+for character levels 1–20, the six-step award procedure, party division, NPC and trap Challenge
+Ratings, ad hoc and story awards, and the free-form/faster-slower variants).
+`mechanics.encounterLevels` types the encounter side (Table: Encounter Numbers with its per-count CR
+options and Mixed Pair column, the doubling/group-as-single/fractional combination rules, What's
+Challenging, and the Encounter Difficulty mix from Table 3–2).
+
+`tools/experience.py` reads only the core: `award_for` (single-character base award, including
+fractional CRs and the CR-above-20 doubling note), `character_awards` (the printed procedure with
+one exact division and a half-up rounding of each share), `creature_count_options` /
+`encounter_levels_for_group` (Table 3–1 in both directions; overlapping printed cells return every
+match), `encounter_level_by_doubling`, `mixed_pair_for_el` / `el_for_mixed_pair`,
+`encounter_difficulty` (EL relative to party level), and `difficulty_mix` (the DM-facing
+percentages). Pure policy math lives in `tools/experience_rules.py`, which takes rows as arguments
+and performs no I/O. Unsupported table cells raise and are ad hoc by DM decision (p. 39); see
+[pending decisions](pending-rules.md#encounter-and-experience-award-questions) for the open source
+questions.
+
 ## DM scene rules
 
 The scene-facing tables run through dedicated machines, every number source-true from the bake; the

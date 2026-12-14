@@ -32,6 +32,23 @@ class RuntimeBoundaryTest(unittest.TestCase):
             self.assertNotRegex(text, r'\.read_text\(|[^.\w]open\(',
                                 f'{name} must stay pure')
 
+    def test_experience_reads_only_the_core_at_runtime(self):
+        text = (TOOLS / 'experience.py').read_text(encoding='utf-8')
+        reads = re.findall(r"[\w.]+\.read_text\(", text)
+        self.assertEqual(reads, ['CORE_FILE.read_text('],
+                         'runtime experience code may open only dnd-core.json')
+
+    def test_experience_does_not_import_build_time_canon_readers(self):
+        text = (TOOLS / 'experience.py').read_text(encoding='utf-8')
+        for module in ('organize_core', 'canon_tables', 'treasure_tables', 'experience_awards'):
+            self.assertNotRegex(text, rf'^\s*(from|import)\s+.*\b{module}\b',
+                                f'runtime code must not import build-time reader {module}')
+
+    def test_experience_helpers_open_no_files(self):
+        text = (TOOLS / 'experience_rules.py').read_text(encoding='utf-8')
+        self.assertNotRegex(text, r'\.read_text\(|[^.\w]open\(',
+                            'experience_rules must stay pure')
+
 
 if __name__ == '__main__':
     unittest.main()

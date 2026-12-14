@@ -1208,6 +1208,291 @@ def scroll_activation_catalog():
     }
 
 
+EXPERIENCE_ROW_LEVELS = (
+    ('1st\u20133rd', 1, 3), ('4th', 4, 4), ('5th', 5, 5), ('6th', 6, 6), ('7th', 7, 7),
+    ('8th', 8, 8), ('9th', 9, 9), ('10th', 10, 10), ('11th', 11, 11), ('12th', 12, 12),
+    ('13th', 13, 13), ('14th', 14, 14), ('15th', 15, 15), ('16th', 16, 16),
+    ('17th', 17, 17), ('18th', 18, 18), ('19th', 19, 19), ('20th', 20, 20),
+)
+
+
+def experience_awards_catalog():
+    """Experience awards: Table 2-6 grid, procedure, and the DMG's award rules.
+
+    EXPERIENCE AWARDS.txt (DMG pp. 36-41) is task-authorized agent intake
+    (2026-12-14), transcribed from two printings of the 3.5 DMG and flagged
+    for DM verification. Every row and cell is typed as printed; the printed
+    exception rows (1st-3rd, 4th, 5th) are never smoothed into the general
+    pattern, and unsupported cells stay unsupported.
+    """
+    rows = lines('EXPERIENCE AWARDS.txt')
+    file = 'EXPERIENCE AWARDS.txt'
+
+    def find_line(phrase, start=0):
+        return next(i for i, line in enumerate(rows[start:], start) if phrase in line)
+
+    def paragraph(phrase, start=0):
+        i = find_line(phrase, start)
+        return {'text': rows[i].strip(), 'source': source(file, line=i + 1)}
+
+    # -- the procedure (six steps, transcribed as numbered paragraphs) ------
+    proc_at = find_line('To determine the XP award for an encounter, follow these steps.')
+    procedure = []
+    for step in range(1, 7):
+        i = find_line('%d. ' % step, proc_at)
+        if not rows[i].startswith('%d. ' % step):
+            raise ValueError('Experience step %d is not a numbered paragraph' % step)
+        procedure.append({'step': step, 'text': rows[i].strip(),
+                          'source': source(file, line=i + 1)})
+    if [entry['step'] for entry in procedure] != list(range(1, 7)):
+        raise ValueError('The experience procedure must number its six steps')
+
+    # -- Table 2-6: Experience Point Awards (Single Monster) ---------------
+    heading = find_line('Table: Experience Point Awards (Single Monster)')
+    header = rows[heading + 1].split('\t')
+    if header[:1] != ['Character Level'] or header[1:] != ['CR %d' % cr for cr in range(1, 21)]:
+        raise ValueError('Unexpected Table 2-6 header: %r' % (header,))
+    table_rows = []
+    for label, min_level, max_level in EXPERIENCE_ROW_LEVELS:
+        i = find_line(label + '\t', heading + 2)
+        cells = rows[i].split('\t')
+        if cells[0] != label or len(cells) != 21:
+            raise ValueError('Malformed Table 2-6 row %r' % label)
+        awards, unsupported = {}, []
+        for cr, cell in enumerate(cells[1:], 1):
+            cell = cell.strip()
+            if cell in ('*', '**'):
+                unsupported.append(str(cr))
+            elif re.fullmatch(r'\d{1,3}(,\d{3})*', cell):
+                awards[str(cr)] = int(cell.replace(',', ''))
+            else:
+                raise ValueError('Unmapped Table 2-6 cell %r at row %r CR %d' % (cell, label, cr))
+        if not awards:
+            raise ValueError('Table 2-6 row %r has no supported cells' % label)
+        table_rows.append({'characterLevel': label, 'minLevel': min_level,
+                           'maxLevel': max_level, 'awardsByCr': awards,
+                           'unsupportedCrs': unsupported,
+                           'source': source(file, line=i + 1)})
+    # Printed anchors: the exception rows and the CR1 clamp are as printed.
+    anchors = {(1, 1): 300, (1, 4): 1350, (3, 1): 300, (4, 3): 800, (5, 2): 500,
+               (7, 1): 263, (13, 20): 46800, (20, 13): 500, (20, 20): 6000}
+    for (level, cr), expected in anchors.items():
+        row = next(r for r in table_rows if r['minLevel'] <= level <= r['maxLevel'])
+        if row['awardsByCr'].get(str(cr)) != expected:
+            raise ValueError('Table 2-6 anchor mismatch at level %d CR %d' % (level, cr))
+    if [len(r['unsupportedCrs']) for r in table_rows][:2] != [10, 9]:
+        raise ValueError('Table 2-6 unsupported cells moved')
+
+    notes = [paragraph('Bold numbers indicate'),
+             paragraph("* The table doesn't support XP for monsters"),
+             paragraph("** The table doesn't support awards for encounters")]
+    return {
+        'source': source(file, line=proc_at + 1),
+        'procedure': procedure,
+        'participantsRule': paragraph('Only characters who take part in an encounter'),
+        'summonsRule': paragraph('Do not award XP for creatures that enemies summon'),
+        'fractionRule': paragraph('Some monsters are fractions of a Challenge Rating'),
+        'workedExample': dict(
+            paragraph('Example: A party of five PCs'),
+            partyLevels=[3, 4, 4, 4, 5],
+            monsters=[{'count': 2, 'cr': '2'}, {'count': 1, 'cr': '3'}],
+            xpPerCharacterByLevel={'3': 420, '4': 400, '5': 350}),
+        'table': {
+            'name': 'Experience Point Awards (Single Monster)',
+            'rows': table_rows,
+            'crAbove20Rule': paragraph('For monsters with CRs higher than 20'),
+            'notes': notes,
+        },
+        'minMaxGuideline': paragraph('As a guideline, the minimum and maximum awards'),
+        'trapChallengeRatings': dict(
+            paragraphs=[paragraph('Traps vary considerably'),
+                        paragraph('Overcoming the challenge of a trap')],
+            damagePerCrStep='2d6', magicTrapBaseCr=1, maxCr=10,
+            neverEncounteredXp=0,
+            source=source(file, line=find_line('Challenge Ratings for Traps') + 1)),
+        'modifyingAwards': {
+            'source': source(file, line=find_line('Table: Modifying XP Awards') + 1),
+            'rows': modifying_award_rows(rows, file),
+            'elTwoOrLowerProportional': paragraph('Encounters of EL 2 or lower are the exception'),
+            'caveats': [paragraph('Experience points drive the game'),
+                        paragraph('Most encounters do not need modifying'),
+                        paragraph('Bad rolls or poor choices'),
+                        paragraph('Just because the PCs are worn down'),
+                        paragraph('You can, of course, increase or decrease XP')],
+        },
+        'adHoc': {'paragraphs': [paragraph('Sometimes the XP table doesn\'t quite cover'),
+                                 paragraph('An encounter so easy that it uses up none'),
+                                 paragraph('You might decide that an EL 2 encounter')]},
+        'storyAwards': {
+            'intro': paragraph('Sometimes you may want to estimate experience point awards'),
+            'noncombat': {'paragraphs': [paragraph('You could award experience points for solving a puzzle'),
+                                         paragraph('Challenge Ratings for noncombat encounters'),
+                                         paragraph('You might see such situations'),
+                                         paragraph('In the end, this kind of story award')],
+                          'maxCrRelativeToPartyLevel': 0},
+            'missionGoals': {
+                'paragraphs': [paragraph('Often an adventure has a mission or a goal'),
+                               paragraph('Such rewards should be fairly large'),
+                               paragraph('It\'s possible that in a single adventure'),
+                               paragraph('Some players will want to set up personal goals'),
+                               paragraph('Remember: A goal that\'s easy to accomplish')],
+                'bounds': paragraph('Such rewards should be fairly large')},
+            'roleplaying': {'paragraphs': [paragraph('A player who enjoys playing a role well'),
+                                           paragraph('XP awards for roleplaying are purely ad hoc')],
+                            'capPerCharacterLevelPerAdventure': 50},
+            'handling': [paragraph('You can handle story awards in one of two ways'),
+                         paragraph('The second way is to use standard awards'),
+                         paragraph('Don\'t simply add story awards to standard awards')],
+        },
+        'deathAndExperience': paragraph('If a character takes part in an encounter, even if she dies'),
+        'experiencePenalties': paragraph('Characters can lose experience points by casting certain spells'),
+        'designNote': dict(paragraph('The experience point award for encounters is based on the concept'),
+                           encountersPerLevel=13.33),
+        'variants': [
+            dict(id='free-form-experience', name='Free-Form Experience',
+                 paragraphs=[paragraph('Instead of calculating experience points'),
+                             paragraph('Alternatively, you could give out 300 XP times')]),
+            dict(id='faster-or-slower-experience', name='Faster or Slower Experience',
+                 paragraphs=[paragraph('You control the pace of character progress'),
+                             paragraph('When modifying awards in this way')]),
+        ],
+    }
+
+
+def modifying_award_rows(rows, file):
+    heading = next(i for i, line in enumerate(rows)
+                   if line == 'Table: Modifying XP Awards and Encounter Levels')
+    expected = [
+        ('Half as difficult', 'XP x 1/2', 'EL \u20132', -2),
+        ('Significantly less difficult', 'XP x 2/3', 'EL \u20131', -1),
+        ('Significantly more difficult', 'XP x 1-1/2', 'EL +1', 1),
+        ('Twice as difficult', 'XP x 2', 'EL +2', 2),
+    ]
+    out = []
+    for offset, (circumstance, xp_text, el_text, el_value) in enumerate(expected):
+        cells = rows[heading + 2 + offset].split('\t')
+        if cells != [circumstance, xp_text, el_text]:
+            raise ValueError('Unmapped modifying-award row: %r' % (cells,))
+        out.append({'circumstance': circumstance, 'xpAwardAdjustment': xp_text,
+                    'elAdjustment': el_text, 'elAdjustmentValue': el_value,
+                    'source': source(file, line=heading + 3 + offset)})
+    return out
+
+
+ENCOUNTER_COUNT_COLUMNS = ('1', '2', '3', '4', '5\u20136', '7\u20139', '10\u201312', 'mixedPair')
+
+DIFFICULTY_DESCRIPTION_IDS = (
+    ('Easy', 'easy'),
+    ('Easy if Handled Properly', 'easy-if-handled-properly'),
+    ('Challenging', 'challenging'),
+    ('Very Difficult', 'very-difficult'),
+    ('Overpowering', 'overpowering'),
+)
+
+
+def encounter_levels_catalog():
+    """Encounter levels: Table 3-1 combination rules, Table 3-2 difficulty.
+
+    ENCOUNTER LEVELS.txt (DMG pp. 48-50) is task-authorized agent intake,
+    transcribed from two printings of the 3.5 DMG and verified against the
+    DM's own hand transcription (2026-12-14). Cells are typed verbatim: CR
+    options per count column, the Mixed Pair column, and the '19+' cell at
+    EL 20. The printed ogre walkthrough carries its printed CR 2 (it predates
+    the Monster Manual erratum that raised the ogre to CR 3); pending-rules.md
+    records the flag.
+    """
+    rows = lines('ENCOUNTER LEVELS.txt')
+    file = 'ENCOUNTER LEVELS.txt'
+
+    def find_line(phrase, start=0):
+        return next(i for i, line in enumerate(rows[start:], start) if phrase in line)
+
+    def paragraph(phrase, start=0):
+        i = find_line(phrase, start)
+        return {'text': rows[i].strip(), 'source': source(file, line=i + 1)}
+
+    heading = find_line('Table: Encounter Numbers')
+    header = rows[heading + 1].split('\t')
+    if (header[0] != 'Encounter Level' or header[1] != 'Number of Creatures: 1'
+            or header[2:8] != list(ENCOUNTER_COUNT_COLUMNS[1:7]) or header[8] != 'Mixed Pair'):
+        raise ValueError('Unexpected Table 3-1 header: %r' % (header,))
+    table_rows = []
+    for el in range(1, 21):
+        cells = rows[heading + 1 + el].split('\t')
+        if cells[0] != str(el) or len(cells) != 9:
+            raise ValueError('Malformed Table 3-1 row %d' % el)
+        for cell in cells[1:]:
+            for option in cell.replace('+', ', ').split(', '):
+                if option and not re.fullmatch(r'\d{1,2}(\+)?|1/\d', option):
+                    raise ValueError('Unmapped Table 3-1 CR option %r' % option)
+        table_rows.append({
+            'encounterLevel': el,
+            'creaturesByCount': dict(zip(ENCOUNTER_COUNT_COLUMNS,
+                                        (cell.strip() for cell in cells[1:]))),
+            'source': source(file, line=heading + 2 + el)})
+    anchors = {(1, '2'): '1/2', (1, '7\u20139'): '1/8', (3, '4'): '1/2, 1',
+               (4, '1'): '3, 4, 5', (5, '5\u20136'): '1', (7, '1'): '6, 7, 8',
+               (12, '2'): '10', (20, '1'): '19+', (20, 'mixedPair'): '19+17'}
+    for (el, column), expected in anchors.items():
+        if table_rows[el - 1]['creaturesByCount'][column] != expected:
+            raise ValueError('Table 3-1 anchor mismatch at EL %d column %r' % (el, column))
+
+    difficulty_heading = find_line('Table: Encounter Difficulty')
+    table_labels = ('Easy', 'Easy if handled properly', 'Challenging',
+                    'Very difficult', 'Overpowering')
+    difficulty_ids = [difficulty_id for _, difficulty_id in DIFFICULTY_DESCRIPTION_IDS]
+    difficulty_rows = []
+    for offset, (label, difficulty_id) in enumerate(zip(table_labels, difficulty_ids)):
+        cells = rows[difficulty_heading + 2 + offset].split('\t')
+        if (cells[1] != label or not re.fullmatch(r'\d+%', cells[0])
+                or (cells[2] != 'Special (see below)' and not cells[2].startswith('EL'))):
+            raise ValueError('Unmapped difficulty row: %r' % (cells,))
+        difficulty_rows.append({'difficultyId': difficulty_id,
+                                'percentOfTotal': int(cells[0].rstrip('%')),
+                                'encounterDifficulty': cells[1],
+                                'elRelativeToPartyLevel': cells[2],
+                                'source': source(file, line=difficulty_heading + 3 + offset)})
+    # The four derivable EL bands; 'Special' (easy if handled properly) has
+    # no fixed EL and is a DM judgment call, so it gets no band.
+    bands = {'easy': [None, -1], 'challenging': [0, 0],
+             'very-difficult': [1, 4], 'overpowering': [5, None]}
+    descriptions = []
+    for label, difficulty_id in DIFFICULTY_DESCRIPTION_IDS:
+        descriptions.append(dict(id=difficulty_id, name=label,
+                                 **paragraph(label + ':')))
+    return {
+        'source': source(file, line=heading + 1),
+        'intro': [paragraph("A monster's Challenge Rating (CR) tells you")],
+        'multipleMonsters': {
+            'balanceProcedure': paragraph('To balance an encounter with a party'),
+            'example': paragraph('For example, suppose you want to send ogres'),
+            'reverseProcedure': paragraph('To determine the Encounter Level of a group')},
+        'combinationRules': {
+            'doublingProgression': dict(
+                paragraph("In general, if a creature's Challenge Rating is two lower"),
+                crDropPerDoubling=2, notForCrOneOrLower=True),
+            'mixedPair': dict(paragraph('Mixed Pair: When dealing with a creature'),
+                              crOffsetsFromEl=[1, 3]),
+            'groupAsSingle': paragraph('In general, you can treat a group of creatures'),
+            'fractional': paragraph("Some monsters' CRs are fractions"),
+            'dozenLimit': dict(paragraph('Encounters with more than a dozen creatures'),
+                               maxCount=12),
+        },
+        'table': {'name': 'Encounter Numbers', 'rows': table_rows},
+        'whatsChallenging': {'paragraphs': [
+            paragraph('So, what counts as a "challenge"?'),
+            paragraph('An encounter with an Encounter Level (EL) equal'),
+            paragraph('The party should be able to take on many more encounters')],
+            'resourceShare': 0.2, 'encountersPerRestAtPartyLevel': 4},
+        'difficulty': {
+            'rows': difficulty_rows,
+            'elBandsRelativeToPartyLevel': bands,
+            'descriptions': descriptions,
+            'source': source(file, line=difficulty_heading + 1),
+        },
+    }
+
+
 def correct_listen_dcs(catalog):
     """Re-derive each Listen DC row's modifier from the canon's own raw text.
 
@@ -2448,6 +2733,8 @@ def build(old):
     groups['mechanics']['objectHitPointsByTypeId'] = object_hp['byTypeId']
     groups['mechanics']['objectHitPointsSizeNote'] = object_hp['sizeNote']
     groups['mechanics']['scrollActivationRules'] = scroll_activation_catalog()
+    groups['mechanics']['experienceAwards'] = experience_awards_catalog()
+    groups['mechanics']['encounterLevels'] = encounter_levels_catalog()
     # Bonus spells for spell levels above 9th (epic slots granted by Improved
     # Spell Capacity) continue the same progression; the epic prose states the
     # extension explicitly, so the corpus rule carries it for its consumers.

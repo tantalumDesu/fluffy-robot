@@ -8,6 +8,33 @@ source-backed audit and manual boundaries are in [CANON-AUDIT.md](CANON-AUDIT.md
 
 ## Decisions requiring the DM or project owner
 
+### Encounter and experience award questions
+
+The DMG experience-award and encounter-level tables (Tables 2–6, 3–1, 3–2) are transcribed and
+verified, but a few printed conflicts and gaps need the DM's call:
+
+- **Ogre Challenge Rating in the printed walkthrough:** the Encounter Numbers example ("four CR 2
+  monsters make a good 6th-level encounter") predates the Monster Manual erratum that raised the
+  ogre's CR to 3 (the corpus core uses the errata'd CR 3). The example is transcribed verbatim as
+  printed; if the errata'd CR is used instead, the same lookup gives three CR 3 creatures at EL 6.
+- **NPC Challenge Ratings table, 2003 vs. premium printing:** the 2003 printing lists the ogre NPC
+  rows as CR 3/3/11 (warrior 1) and CR 3/4/12 (fighter 1) and says the class-less ogre "has a CR of
+  2"; the premium printing lists CR 4/4/12 and CR 4/5/13 and says "CR of 3" (consistent with the
+  errata'd ogre). The corpus uses the premium values. The two printings also word the
+  associated/nonassociated class rule differently (2003: "add the creature's base CR to its total
+  class levels"). Decide whether the 2003 variant is worth a documented alternative.
+- **Fractional Challenge Ratings beyond 1/2:** the printed text only says to calculate XP as if a CR
+  1/2 creature were CR 1, then divide by 2 (or pair them as CR 1). The engine generalizes the
+  division to any 1/n CR and to numerators above 1 (2/3, 3/4) as printed-consistent arithmetic; that
+  generalization is not printed in as many words.
+- **Encounter Difficulty table header:** the third column's header is not legible in the available
+  scans; its cells ("EL lower than party level", "Special (see below)", ...) make the content
+  unambiguous, and it is typed as `elRelativeToPartyLevel`.
+- **Ad hoc encounter example overlaps:** the printed Table 3–1 lists some groups at two ELs (four CR
+  1/2 creatures fit EL 2 and EL 3 cells); the ad hoc text ("four orcs EL 3, eight orcs EL 5") picks
+  the higher match without explaining why. The lookup returns every printed match and does not
+  smooth the overlap away.
+
 ### Mounts and unusual body plans
 
 - **Giant wasp:** its supplied land and fly speeds are known, but Intelligence and training details
