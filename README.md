@@ -201,6 +201,8 @@ distinction between reference, display, and resolution.
 - [Bestiary audit](BESTIARY-AUDIT.md) — monster stat-line arithmetic, player-race trait bridges, and
   creature-template parsing: two transcription slips corrected, the deviating published figures
   pinned.
+- [Abilities audit](ABILITIES-AUDIT.md) — class tables from their rate vocabulary, breath-weapon and
+  spell-DC derivations, and every creature special ability bridged to its own text.
 - [Work history](HISTORY.md) — the historical class of file: the append-only, dated, commit-anchored
   slice record that keeps the audits declarative.
 - [Integration pass plan](INTEGRATION-PASS.md) — the executed five-stage, all-machines composition

@@ -91,19 +91,26 @@ Some mephit pairs have identical stat lines in both Monster Manual and Improved 
 ooze/water and magma/steam match throughout; air/dust differ in fly speed (60 ft. versus 50 ft.).
 Ooze and water also share the printed acid arrow 1/hour and stinking cloud 1/day spell-like
 abilities (DC 15), while their breath weapons and fast-healing conditions differ. If the owner's
-printing differs, the exact source passage is needed; do not reconstruct missing text.
+printing differs, the exact source passage is needed; do not reconstruct missing text. Two further
+wordings are typed exactly as the copy reads: the fire mephit's breath basis says "includes a +1
+racial **adjustment**" where the other nine mephits say "bonus", and the earth mephit's spell-like
+entry omits the "save DC is Charisma-based" sentence its family formula ("save DC 12 + spell level")
+implies.
 
 ### Stat-line arithmetic anomalies
 
 Several stat lines print figures that disagree with the derived arithmetic while their typed records
 faithfully carry them; the full table with derivations is in [BESTIARY-AUDIT.md](BESTIARY-AUDIT.md).
-Source confirmation welcome; do not reconstruct. The groups: grapple lines above formula (choker's
-+4 racial is documented and "already included in the statistics block"; hamatula and black pudding
-match that +4 pattern; the nightshades +2, iron golem +1, and werewolf lord −2 do not); touch lines
-below the components (ghast 12, bat swarm 14, vargouille 11); flat-footed lines that keep the
-Dexterity bonus (nine entries, listed in the audit); hit-point parentheticals above or below the
-dice average (ten entries, including the gorgon's 85 hp against the corpus's own 84 for the same
-dice and the rat swarm's `4d8 (13 hp)`); and the mohrg's +9 initiative.
+Source confirmation welcome; do not reconstruct. The groups: breath-weapon save DCs above the
+Constitution formula (the sample half-dragon's `DC 14`, which fits a 1/2-racial-HD scope on a
+template creature, and the nessian warhound's `DC 13`, which contradicts its own Con 20 and 12 Hit
+Dice); grapple lines above formula (choker's +4 racial is documented and "already included in the
+statistics block"; hamatula and black pudding match that +4 pattern; the nightshades +2, iron golem
++1, and werewolf lord −2 do not); touch lines below the components (ghast 12, bat swarm 14,
+vargouille 11); flat-footed lines that keep the Dexterity bonus (nine entries, listed in the audit);
+hit-point parentheticals above or below the dice average (ten entries, including the gorgon's 85 hp
+against the corpus's own 84 for the same dice and the rat swarm's `4d8 (13 hp)`); and the mohrg's +9
+initiative.
 
 ### Source omissions — not invitations to infer
 
