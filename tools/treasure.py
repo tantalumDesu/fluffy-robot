@@ -20,11 +20,11 @@ from pathlib import Path
 
 if __package__:
     from .magic_item_prices import price_to_cp
-    from .treasure_resolution import (core_query_id, goods_template_id, normalize_name, range_cell,
+    from .treasure_resolution import (core_query_id, normalize_name, range_cell,
                                       row_dict, stock_query_id)
 else:
     from magic_item_prices import price_to_cp
-    from treasure_resolution import (core_query_id, goods_template_id, normalize_name, range_cell,
+    from treasure_resolution import (core_query_id, normalize_name, range_cell,
                                      row_dict, stock_query_id)
 
 from .treasure_materials import (CATEGORY_LABELS, expected_material_percent, material_categories,
@@ -194,8 +194,12 @@ def _dice_count(text, rng):
 
 @lru_cache(maxsize=1)
 def _goods_catalogue():
-    """Generator-only names and material variants, keyed by the source percentile bands."""
-    return json.loads(Path(__file__).with_name('treasure_goods.json').read_text(encoding='utf-8'))
+    """Generator-only names and material variants, keyed by the source percentile bands.
+
+    Typed at build from the intake sidecar tools/treasure_goods.json
+    (core-first-design.md); the runtime reads only dnd-core.json.
+    """
+    return _core()['treasure']['goodsCatalogue']
 
 
 # (Inclusive d100 ceiling, price percent, label or material index.) Each mean is 100%.
@@ -273,7 +277,7 @@ def _appraise_art(item, entry, rng):
     for field in ('weightMaterial', 'weightMaterialNote'):
         if field in entry:
             result[field] = entry[field]
-    profile = _goods_catalogue()['Embellishments'][entry['decoration']]
+    profile = _goods_catalogue()['embellishmentsById'][entry['decoration']]
     product = Fraction(1)
     for field, tiers in (('material', _ART_MATERIAL), ('embellishment', _ART_EMBELLISHMENT),
                          ('craftsmanship', _ART_CRAFT), ('condition', _ART_CONDITION)):
@@ -296,10 +300,9 @@ def _appraise_art(item, entry, rng):
                           materialRollTotal=material_total,
                           detailRoll=material_roll)
             percent = material_value_percent(detail, category_id)
-            # Catalogue designs are calibrated at build (tools/treasure_tables.py); a
-            # caller-supplied design computes its own mean-preserving divisor.
-            calibration = _core()['treasure']['goodsMaterialCalibrationByTemplateId'].get(
-                goods_template_id(entry['template']))
+            # Catalogue designs carry their build-time calibration (tools/treasure_tables.py);
+            # a caller-supplied design computes its own mean-preserving divisor.
+            calibration = entry.get('materialCalibration')
             if calibration:
                 expected = Fraction(calibration['numerator'], calibration['denominator'])
             else:
@@ -346,7 +349,7 @@ _GEM_PROSE = {
 
 def _appraise_good(item, rng):
     gem = item['kind'] == 'gem'
-    pool = _goods_catalogue()['Gems' if gem else 'Art Objects'][item['bracket']]
+    pool = _goods_catalogue()['gemNamesByBand' if gem else 'artDesignsByBand'][item['bracket']]
     entry_roll = _die(rng, len(pool))
     entry = pool[entry_roll - 1]
     if not gem:

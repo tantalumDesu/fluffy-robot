@@ -60,6 +60,10 @@ generator reads results, never re-derives:
   stock; the runtime name-matching is gone.
 - `treasure.averageResultsByLabelId` — the 'Average Treasure Results' constants
   (`majorItemAverageGp` no longer re-parses a table per call).
+- `treasure.goodsCatalogue` — the generator's gem names, art designs, and embellishment profiles,
+  typed from the intake sidecar `tools/treasure_goods.json` (which remains the authoring record,
+  like the corpus); each art design carries its build-time material calibration. The runtime reads
+  the core, not the sidecar.
 - `treasure.goodsMaterialCalibrationByTemplateId` — the mean-preserving material divisor per art
   design (caller-supplied designs still compute their own; the bridge pins every catalogue design).
 

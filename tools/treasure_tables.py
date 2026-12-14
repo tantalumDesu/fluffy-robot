@@ -141,23 +141,37 @@ def annotate_spell_rows(spell_tables, *, stock, items):
     return spell_tables
 
 
-def goods_material_calibrations(goods):
-    """The mean-preserving raw-material divisor, precomputed per art design."""
-    found = {}
-    for designs in goods['Art Objects'].values():
-        for entry in designs:
-            if 'primaryMaterialsByCategory' not in entry:
-                continue
-            key = goods_template_id(entry['template'])
-            if key in found:
-                raise ValueError(f'Duplicate art design template: {entry["template"]!r}')
-            expected = expected_material_percent(entry['primaryMaterialsByCategory'])
-            found[key] = {'numerator': expected.numerator, 'denominator': expected.denominator}
-    return found
-
-
 def goods_catalogue():
     return json.loads(Path(__file__).with_name('treasure_goods.json').read_text(encoding='utf-8'))
+
+
+def goods_section(goods, source):
+    """Type the generator's goods designs (intake: tools/treasure_goods.json).
+
+    Each art design with primary materials carries its precomputed mean-preserving
+    material calibration; caller-supplied designs compute their own.
+    """
+    designs_by_band, seen = {}, set()
+    for band, entries in goods['Art Objects'].items():
+        typed = []
+        for entry in entries:
+            record = json.loads(json.dumps(entry))  # Deep copy the intake record.
+            if 'primaryMaterialsByCategory' in entry:
+                key = goods_template_id(entry['template'])
+                if key in seen:
+                    raise ValueError(f'Duplicate art design template: {entry["template"]!r}')
+                seen.add(key)
+                expected = expected_material_percent(entry['primaryMaterialsByCategory'])
+                record['materialCalibration'] = {
+                    'numerator': expected.numerator, 'denominator': expected.denominator}
+            typed.append(record)
+        designs_by_band[band] = typed
+    return {
+        'source': source('tools/treasure_goods.json'),
+        'gemNamesByBand': {band: list(names) for band, names in goods['Gems'].items()},
+        'artDesignsByBand': designs_by_band,
+        'embellishmentsById': {key: value for key, value in goods['Embellishments'].items()},
+    }
 
 
 def bake_matches(blocks, *, items, wondrous_rows, accessory_tables):
@@ -206,5 +220,5 @@ def treasure_tables(lines, source, *, items=None, accessory_tables=None, wondrou
         section['coreItemMatchesByQueryId'] = core_matches
         section['stockMatchesByQueryId'] = stock_matches
     if goods is not None:
-        section['goodsMaterialCalibrationByTemplateId'] = goods_material_calibrations(goods)
+        section['goodsCatalogue'] = goods_section(goods, source)
     return section

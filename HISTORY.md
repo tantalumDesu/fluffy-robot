@@ -3112,3 +3112,12 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   tools/scroll_inscriptions.py) and the hardness/hit-points table becomes
   `mechanics.objectHitPointsByTypeId` (SPECIAL ATTACKS.txt; consumed by tools/combat_maneuvers.py).
   See core-first-design.md and DRIFT-AUDIT.md.
+
+## 2026-12-14 — Goods catalogue into the core
+
+- The generator's goods data (gem names, 240 art designs, embellishment profiles) becomes the typed
+  `treasure.goodsCatalogue` entry; `tools/treasure_goods.json` remains the intake and authoring
+  record, typed at build by `tools/treasure_tables.py`, and every art design carries its
+  mean-preserving material calibration inline. `tools/treasure.py` reads the core instead of the
+  sidecar; `test_typed_goods_catalogue_matches_the_intake_sidecar` bridges core, intake, and the
+  re-derived calibrations (DRIFT-AUDIT.md, core-first-design.md).
