@@ -1,6 +1,6 @@
 # D&D 3.5 rules core
 
-A source-backed D&D 3.5 rules core for this campaign. It provides a generated JSON catalogue, Python
+A source-backed D&D 3.5 rules core for campaign play. It provides a generated JSON catalogue, Python
 helpers for character sheets and encounter state, a DM-side campaign ledger with an enforced player
 boundary, and local regression tests. It is not a released app, a character sheet UI, or a complete
 combat engine.
@@ -8,6 +8,10 @@ combat engine.
 ## Capabilities and implementation
 
 - **Canon:** The TXT files preserve the rules and explicit campaign rulings.
+- **Campaign-agnostic scope:** Rules content, treasure and prose may borrow ideas from campaign
+  settings, but nothing with a firm campaign identity. Named settings, nations, deities,
+  organisations and setting-proprietary nouns (such as dragonshards) stay out; core-rulebook
+  concepts (the DMG special materials, core monsters) are the vocabulary.
 - **Shared data:** [`dnd-core.json`](dnd-core.json) contains definitions, typed mechanics, source
   references, and dynamic tooltip descriptors. A reference entry does not imply automatic
   resolution.

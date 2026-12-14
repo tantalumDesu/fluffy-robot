@@ -10,11 +10,13 @@ import argparse
 import json
 import random
 import re
+from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
-from .treasure_materials import (CATEGORY_LABELS, material_category, material_value_percent,
-                                 uniform_category, uniform_material)
+from .treasure_materials import (CATEGORY_LABELS, expected_material_percent, material_categories,
+                                 material_options, material_value_percent, uniform_category,
+                                 uniform_material, weighted_material)
 from .treasure_weights import estimate_good_weight
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -259,24 +261,30 @@ def _art_prose(entry, result, ornament, condition_text):
 
 
 def _appraise_art(item, entry, rng):
-    """Price the whole object once. Traits intrinsic to the design are in its base dice."""
+    """Price the whole object once. Traits intrinsic to the design are in its base dice.
+
+    Rolled material choices carry the mean-preserving material multiplier: the effective factor is
+    the rolled material's raw registry percent divided by the design's expected raw percent, so
+    every design's expected multiplier is exactly 1.
+    """
     result = dict(item)
     for field in ('weightMaterial', 'weightMaterialNote'):
         if field in entry:
             result[field] = entry[field]
     profile = _goods_catalogue()['Embellishments'][entry['decoration']]
-    product = 1
+    product = Fraction(1)
     for field, tiers in (('material', _ART_MATERIAL), ('embellishment', _ART_EMBELLISHMENT),
                          ('craftsmanship', _ART_CRAFT), ('condition', _ART_CONDITION)):
         if field in ('craftsmanship', 'condition') and field in entry:
-            detail, percent = entry[field], 100
+            detail, factor = entry[field], Fraction(100)
         elif field == 'material' and 'primaryMaterialsByCategory' in entry:
             by_category = entry['primaryMaterialsByCategory']
             category_id, category_roll, category_total = uniform_category(list(by_category), rng)
             if category_id not in CATEGORY_LABELS:
                 raise ValueError(f'Unknown primary material category: {category_id!r}')
-            detail, material_roll, material_total = uniform_material(by_category[category_id], rng)
-            if material_category(detail) != category_id:
+            options = material_options(by_category[category_id])
+            detail, material_roll, material_total = weighted_material(options, rng)
+            if category_id not in material_categories(detail):
                 raise ValueError(f'Material {detail!r} is not assigned to category {category_id!r}')
             result.update(materialCategoryId=category_id,
                           materialCategory=CATEGORY_LABELS[category_id],
@@ -286,6 +294,9 @@ def _appraise_art(item, entry, rng):
                           materialRollTotal=material_total,
                           detailRoll=material_roll)
             percent = material_value_percent(detail, category_id)
+            expected = expected_material_percent(by_category)
+            result.update(materialPercent=percent, materialCalibrationPercent=float(expected))
+            factor = Fraction(percent * 100, 1) / expected
             if 'decorativeMaterials' in entry:
                 decorative_material, decorative_roll, decorative_total = uniform_material(
                     entry['decorativeMaterials'], rng)
@@ -299,18 +310,20 @@ def _appraise_art(item, entry, rng):
             if field == 'material':
                 result['detailRoll'] = roll  # Original material roll field.
                 detail = entry['materials'][detail]
+                result.update(materialPercent=percent, materialCalibrationPercent=100.0)
             elif field == 'embellishment':
                 ornament = profile['options'][detail]
                 detail = ornament['name']
+            factor = Fraction(percent)
         result[field] = detail
-        result[field + 'Multiplier'] = percent / 100
-        product *= percent
+        result[field + 'Multiplier'] = float(factor) / 100
+        product *= factor
 
     result.update(_art_prose(entry, result, ornament, profile['condition']))
-    # Multiply all four integer percentages before rounding once to the nearest copper.
-    divisor = 100 ** 4
-    cp = (item['baseValueGp'] * 100 * product + divisor // 2) // divisor
-    return dict(result, multiplier=product / divisor, valueCp=cp, valueGp=cp / 100)
+    # Multiply all four percentages before rounding once to the nearest copper, half up.
+    value_cp = Fraction(item['baseValueGp']) * product / 100 ** 3
+    cp = (2 * value_cp.numerator + value_cp.denominator) // (2 * value_cp.denominator)
+    return dict(result, multiplier=float(product / 100 ** 4), valueCp=cp, valueGp=cp / 100)
 
 
 _GEM_PROSE = {

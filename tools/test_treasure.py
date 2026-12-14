@@ -1,13 +1,26 @@
 import random
+import re
 import unittest
+from fractions import Fraction
 from itertools import product
 from unittest.mock import patch
 
 from tools.tooltip_catalog import pointer, tooltip
 from tools.treasure import (_appraise_art, _appraise_good, _core, _goods_catalogue, _magic_item, _mundane_item,
                             _pick, _spell_table, _table, _tables, generate_treasure, treasure_value)
-from tools.treasure_materials import CATEGORY_LABELS, material_category, material_value_percent
+from tools.treasure_materials import (CATEGORY_LABELS, EXOTIC_MATERIALS, MATERIALS,
+                                      expected_material_percent, material_categories,
+                                      material_options, material_value_percent, weighted_material)
 from tools.treasure_weights import estimate_good_weight
+
+
+def _half_up_cp(base_gp, *percent_factors):
+    """Exact expected price in copper: multiply the percent factors, divide once, round half up."""
+    value = Fraction(base_gp)
+    for percent in percent_factors:
+        value *= Fraction(percent)
+    value /= Fraction(100) ** (len(percent_factors) - 1)
+    return (2 * value.numerator + value.denominator) // (2 * value.denominator)
 
 
 class SequenceRng:
@@ -66,14 +79,19 @@ class TreasureGeneratorTests(unittest.TestCase):
     def test_dagger_rolls_primary_category_material_and_decoration_separately(self):
         entry = _goods_catalogue()['Art Objects']['61–70'][2]
         self.assertEqual(set(entry['primaryMaterialsByCategory']), {'metal', 'glass', 'stone'})
+        # Weighted rolls select within cumulative weight ranges: electrum 1-4, silver 5-8 and
+        # gold 9-11 in metal; glass 1-6 in glass; jade 1-3 in stone. Effective factors are the
+        # raw registry percents calibrated by the design's pinned expected raw percent.
+        expected = expected_material_percent(entry['primaryMaterialsByCategory'])
+        self.assertEqual(expected, Fraction(961895, 7956))
         cases = [
-            (1, 1, 'electrum', 'garnet', 1.1, 1.3),
-            (1, 2, 'silver', 'star ruby', 0.758, 1.25),
-            (1, 3, 'gold', 'diamond', 1.396, 1.5),
-            (2, 1, 'glass', 'garnet', 0.18, 0.85),
-            (3, 1, 'jade', 'diamond', 0.232, 1.4),
+            (1, 1, 'electrum', 'garnet', 1.1, 130),
+            (1, 5, 'silver', 'star ruby', 0.758, 125),
+            (1, 9, 'gold', 'diamond', 1.396, 150),
+            (2, 1, 'glass', 'garnet', 0.18, 85),
+            (3, 1, 'jade', 'diamond', 0.232, 140),
         ]
-        for category_roll, material_roll, material, decoration, pounds, value_factor in cases:
+        for category_roll, material_roll, material, decoration, pounds, raw_percent in cases:
             with self.subTest(material=material):
                 dagger = _appraise_good(dict(kind='art', bracket='61–70', baseValueGp=700),
                                         SequenceRng([3, category_roll, material_roll,
@@ -83,7 +101,13 @@ class TreasureGeneratorTests(unittest.TestCase):
                 self.assertEqual(dagger['decorativeMaterial'], decoration)
                 self.assertIn(material, dagger['baseName'])
                 self.assertIn(decoration, dagger['baseName'])
-                self.assertEqual(dagger['materialMultiplier'], value_factor)
+                self.assertEqual(dagger['materialPercent'], raw_percent)
+                self.assertEqual(dagger['materialCalibrationPercent'], float(expected))
+                self.assertAlmostEqual(dagger['materialMultiplier'], raw_percent / float(expected),
+                                       places=12)
+                self.assertEqual(dagger['valueCp'],
+                                 _half_up_cp(700, Fraction(raw_percent * 100, 1) / expected,
+                                             100, 100, 100))
                 weight, basis = estimate_good_weight(dagger)
                 self.assertEqual(weight, pounds)
                 self.assertEqual(basis['material'], material)
@@ -189,13 +213,18 @@ class TreasureGeneratorTests(unittest.TestCase):
                 self.assertTrue(by_category, (bracket, index))
                 self.assertTrue(set(by_category) <= set(CATEGORY_LABELS))
                 self.assertEqual(entry['template'].count('{}'), 2 if entry.get('decorativeMaterials') else 1)
-                for category_index, (category, materials) in enumerate(by_category.items(), 1):
-                    self.assertTrue(materials)
-                    for material in materials:
-                        self.assertEqual(material_category(material), category,
-                                         (bracket, index, category, material))
-                    for material_index, material in enumerate(materials, 1):
-                        rolls = [index, category_index, material_index]
+                for category_index, (category, choices) in enumerate(by_category.items(), 1):
+                    options = material_options(choices)
+                    self.assertTrue(options, (bracket, index, category))
+                    for material, weight in options:
+                        self.assertIn(category, material_categories(material),
+                                      (bracket, index, category, material))
+                        self.assertGreaterEqual(weight, 1)
+                    running = 0
+                    for material, weight in options:
+                        material_roll = running + 1  # First roll inside this option's weight range.
+                        running += weight
+                        rolls = [index, category_index, material_roll]
                         if entry.get('decorativeMaterials'):
                             rolls.append(1)
                         rolls.append(1)  # First embellishment outcome.
@@ -252,7 +281,10 @@ class TreasureGeneratorTests(unittest.TestCase):
                 rolls = [1, 1, 50, 50, 50]
                 rolls[2 + axis] = roll
                 item = _appraise_art(art, entry, SequenceRng(rolls))
-                self.assertEqual(item['valueGp'], 100 * .90 * percent / 100)
+                # A single fixed material is intrinsic to the design and charges nothing, so the
+                # material multiplier is exactly 1 and the axis factor drives the price alone.
+                self.assertEqual(item['materialMultiplier'], 1)
+                self.assertEqual(item['valueGp'], 100 * percent / 100)
             self.assertEqual(sum(expected), 10000)
 
     def test_same_gem_independent_grades_and_fractional_prices(self):
@@ -273,21 +305,33 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertEqual(rows[2]['value'], 6)
 
     def test_art_material_prices_use_the_selected_concrete_material(self):
-        materials = [('linen', 90), ('wool', 90), ('silk', 115)]
-        for roll, (material, percent) in enumerate(materials, 1):
-            item = _appraise_good(dict(kind='art', bracket='26–40', baseValueGp=100),
-                                  SequenceRng([1, 1, roll, 50, 50, 50]))
-            self.assertEqual(item['baseName'], f'Large {material} tapestry of the midsummer hunt')
-            self.assertEqual(item['materialCategory'], 'fabric')
-            self.assertEqual(item['materialMultiplier'], percent / 100)
-            self.assertEqual(item['valueGp'], percent)
-            weight, basis = estimate_good_weight(item)
-            item.update(weightLb=weight, weightBasis=basis, weightSourceItemId=None)
-            rows = tooltip(_core(), 'treasure-good', item)['rows']
-            self.assertIn(material, item['description'])
-            self.assertIn({'label': 'Value gp', 'value': percent}, rows)
-            self.assertIn({'label': 'Material category', 'value': 'fabric'}, rows)
-            self.assertNotIn('Quality', [row['label'] for row in rows])
+        # Weighted rolls: linen 1-6, wool 7-12, silk 13-17, phase spider silk 18. The effective
+        # multiplier is the raw percent over the design's expected raw percent, so prices stay
+        # paced to the bracket while silk still appraises above linen.
+        entry = _goods_catalogue()['Art Objects']['26–40'][0]
+        expected = expected_material_percent(entry['primaryMaterialsByCategory'])
+        self.assertEqual(expected, Fraction(1805, 18))
+        materials = [('linen', 1, 90), ('wool', 7, 90), ('silk', 13, 115),
+                     ('phase spider silk', 18, 150)]
+        for material, roll, percent in materials:
+            with self.subTest(material=material):
+                item = _appraise_good(dict(kind='art', bracket='26–40', baseValueGp=100),
+                                      SequenceRng([1, 1, roll, 50, 50, 50]))
+                self.assertEqual(item['baseName'], f'Large {material} tapestry of the midsummer hunt')
+                self.assertEqual(item['materialCategory'], 'fabric')
+                self.assertEqual(item['materialPercent'], percent)
+                self.assertAlmostEqual(item['materialMultiplier'], percent / float(expected),
+                                       places=12)
+                self.assertEqual(item['valueCp'],
+                                 _half_up_cp(100, Fraction(percent * 100, 1) / expected,
+                                             100, 100, 100))
+                weight, basis = estimate_good_weight(item)
+                item.update(weightLb=weight, weightBasis=basis, weightSourceItemId=None)
+                rows = tooltip(_core(), 'treasure-good', item)['rows']
+                self.assertIn(material, item['description'])
+                self.assertIn({'label': 'Value gp', 'value': item['valueGp']}, rows)
+                self.assertIn({'label': 'Material category', 'value': 'fabric'}, rows)
+                self.assertNotIn('Quality', [row['label'] for row in rows])
 
     def test_art_axes_independent_percentiles_and_expected_prices(self):
         art = dict(kind='art', baseValueGp=100)
@@ -305,17 +349,21 @@ class TreasureGeneratorTests(unittest.TestCase):
                 axis = {'embellishment': 2, 'craftsmanship': 3, 'condition': 4}[field]
                 rolls[axis] = roll
                 result = _appraise_art(art, entry, SequenceRng(rolls))
-                self.assertEqual(result['valueGp'], 100 * .90 * percent / 100)
+                self.assertEqual(result['valueGp'], 100 * percent / 100)
             self.assertEqual(sum(expected), 10000)
 
-        # Material value is tied to the selected concrete material, not a generic d100 tier.
+        # Material value is tied to the selected concrete material, not a generic d100 tier. A
+        # design with one material choice prices at exactly its base: the trait is intrinsic.
         self.assertEqual(material_value_percent('black', 'gemstone'), 155)
-        for material, factor in (('linen', .90), ('silk', 1.15), ('gold', 1.50)):
+        for material, raw in (('linen', 90), ('silk', 115), ('gold', 150)):
             category = 'fabric' if material != 'gold' else 'metal'
             selected = dict(template='{} item', decoration='metal',
                             primaryMaterialsByCategory={category: [material]})
             item = _appraise_art(art, selected, SequenceRng([1, 1, 50, 50, 50]))
-            self.assertEqual(item['materialMultiplier'], factor)
+            self.assertEqual(item['materialPercent'], raw)
+            self.assertEqual(item['materialCalibrationPercent'], raw)
+            self.assertEqual(item['materialMultiplier'], 1)
+            self.assertEqual(item['valueGp'], 100)
 
     def test_art_rounds_only_after_all_factors_and_projects_the_result(self):
         item = _appraise_good(dict(kind='art', bracket='01–10', baseValueGp=1),
@@ -325,8 +373,8 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertEqual(item['embellishment'], 'Scored lines')
         self.assertEqual(item['craftsmanship'], 'Ordinary')
         self.assertEqual(item['condition'], 'Worn')
-        # 1 gp × .90 × .80 × .75 × .75 = 40.5 cp; round once, half up.
-        self.assertEqual(item['valueCp'], 41)
+        # 1 gp × (birch 90 / expected 106.5625) × .80 × .75 × .75 = 38.01 cp; round once, half up.
+        self.assertEqual(item['valueCp'], 38)
         weight, basis = estimate_good_weight(item)
         item.update(weightLb=weight, weightBasis=basis, weightSourceItemId=None)
         rows = tooltip(_core(), 'treasure-good', item)['rows']
@@ -334,6 +382,103 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertIn({'label': 'Description', 'value': item['description']}, rows)
         self.assertIn('rubbed the high points smooth', item['description'])
         self.assertNotIn('×', str(rows))
+
+    def test_art_price_rounds_half_up_on_an_exact_half_cent(self):
+        # Weights 2:1:2 make linen/wool/silk expect exactly 100 raw percent, so linen's effective
+        # factor is exactly .90: 1 gp × .90 × .80 × .75 × .75 = 40.5 cp; round once, half up.
+        art = dict(kind='art', baseValueGp=1)
+        entry = dict(template='{} textile', decoration='cloth',
+                     primaryMaterialsByCategory={'fabric': [
+                         {'name': 'linen', 'weight': 2}, {'name': 'wool', 'weight': 1},
+                         {'name': 'silk', 'weight': 2}]})
+        item = _appraise_art(art, entry, SequenceRng([1, 1, 9, 9, 6]))
+        self.assertEqual(item['material'], 'linen')
+        self.assertEqual(item['materialMultiplier'], .90)
+        self.assertEqual(item['valueCp'], 41)
+        self.assertEqual(item['valueGp'], .41)
+
+    def test_material_options_validate_weights_and_selection_range(self):
+        options = material_options([{'name': 'linen', 'weight': 2}, {'name': 'silk', 'weight': 1}])
+        self.assertEqual(options, [('linen', 2), ('silk', 1)])
+        self.assertEqual(material_options(['linen', 'silk']), [('linen', 1), ('silk', 1)])
+        self.assertEqual(weighted_material(options, SequenceRng([2])), ('linen', 2, 3))
+        self.assertEqual(weighted_material(options, SequenceRng([3])), ('silk', 3, 3))
+        for bad in ([], [{'name': 'linen', 'weight': 0}], [{'name': 'linen', 'weight': 1.5}],
+                    [{'name': 'linen', 'weight': 1}, {'name': 'Linen', 'weight': 2}],
+                    ['linen', 'linen'], [{'name': '', 'weight': 1}]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                material_options(bad)
+
+    def test_material_registry_covers_every_catalogue_material(self):
+        for designs in _goods_catalogue()['Art Objects'].values():
+            for entry in designs:
+                for category, choices in entry['primaryMaterialsByCategory'].items():
+                    for name, weight in material_options(choices):
+                        self.assertIn(category, material_categories(name), (name, category))
+                        self.assertEqual(material_value_percent(name, category),
+                                         material_value_percent(name))
+                        self.assertGreaterEqual(weight, 1)
+        for name, (category, percent) in MATERIALS.items():
+            self.assertIn(category, CATEGORY_LABELS, name)
+            self.assertIs(type(percent), int, name)
+            self.assertGreater(percent, 0, name)
+        self.assertEqual(EXOTIC_MATERIALS & set(MATERIALS), set(EXOTIC_MATERIALS))
+
+    def test_design_material_distributions_are_mean_preserving(self):
+        for designs in _goods_catalogue()['Art Objects'].values():
+            for entry in designs:
+                by_category = entry['primaryMaterialsByCategory']
+                expected = expected_material_percent(by_category)
+                self.assertGreater(expected, 0, entry['template'])
+                mean = Fraction(0)
+                for category, choices in by_category.items():
+                    options = material_options(choices)
+                    weight_sum = sum(weight for _, weight in options)
+                    subtotal = sum(Fraction(weight * material_value_percent(name, category))
+                                   / expected for name, weight in options)
+                    mean += subtotal / weight_sum
+                mean /= len(by_category)
+                self.assertEqual(mean, 1, entry['template'])
+
+    def test_exotic_materials_are_rare_rulebook_options(self):
+        seen = set()
+        for designs in _goods_catalogue()['Art Objects'].values():
+            for entry in designs:
+                by_category = entry['primaryMaterialsByCategory']
+                wants = []
+                if 'metal' in by_category:
+                    wants += ['mithral', 'adamantine']
+                if 'wood' in by_category:
+                    wants += ['darkwood']
+                if 'bone-horn' in by_category:
+                    wants += ['dragonbone', 'dragon ivory']
+                if 'leather' in by_category:
+                    wants += ['dragonhide']
+                if 'fabric' in by_category:
+                    wants += ['phase spider silk']
+                options = [option for choices in by_category.values()
+                           for option in material_options(choices)]
+                for want in wants:
+                    self.assertIn(want, [name.casefold() for name, _ in options], entry['template'])
+                for name, weight in options:
+                    if name.casefold() in {e.casefold() for e in EXOTIC_MATERIALS}:
+                        self.assertEqual(weight, 1, (entry['template'], name))
+                        seen.add(name.casefold())
+        self.assertEqual(seen, {e.casefold() for e in EXOTIC_MATERIALS})
+
+    def test_treasure_materials_stay_campaign_agnostic(self):
+        banned = re.compile(
+            r'\b(eberron|faer[nû]n|greyhawk|dragonlance|krynn|mystara|athas|ravenloft|barovia'
+            r'|spelljammer|planescape|birthright|dragonshard[s]?|siberys|drow|forgotten realms'
+            r'|dark sun)\b', re.I)
+        texts = list(MATERIALS) + list(EXOTIC_MATERIALS)
+        for designs in _goods_catalogue()['Art Objects'].values():
+            for entry in designs:
+                texts += [str(value) for value in entry.values() if isinstance(value, str)]
+                texts += [name for choices in entry['primaryMaterialsByCategory'].values()
+                          for name, _ in material_options(choices)]
+        for text in texts:
+            self.assertIsNone(banned.search(text), text)
 
     def test_design_traits_are_not_rerolled_or_charged_twice(self):
         art = dict(kind='art', bracket='100', baseValueGp=7000)

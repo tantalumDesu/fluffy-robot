@@ -66,23 +66,27 @@ extra rolls.
 ### Art appraisal
 
 The 12 art brackets retain their original ranges, dice and means. Each has 20 designs (240 total),
-including the campaign's cultural and ancient finds. The half-orcish belt appears in both of the
-first two brackets; the second version has a braided keeper. These are generator examples, not new
-canonical inventory items. An unknown script, maker or function remains unknown.
+including cultural and ancient finds. The half-orcish belt appears in both of the first two
+brackets; the second version has a braided keeper. These are generator examples, not new canonical
+inventory items. An unknown script, maker or function remains unknown.
 
 Every art design in `tools/treasure_goods.json` has a `primaryMaterialsByCategory` mapping (240
 mappings total); 47 designs also have independent `decorativeMaterials` pools. These are
 construction-appropriate primary-material possibilities, not a re-labelling of every named variant
 in the original prose. The generator first chooses uniformly among the categories assigned to that
-design, then uniformly chooses one of that category's concrete materials. Thus a design with one
-category always uses it, while a design with several categories gives each category equal chance
-regardless of how many concrete materials its pool contains. The rolled concrete primary material
-carries the modeled appraisal multiplier and effective density used by weight estimates. Category
-assignments and concrete-material value factors are engine assumptions, not canon statements; they
-are explicitly inspectable in `tools/treasure_goods.json` and `tools/treasure_materials.py`. Broad
-category factors range from 0.85 (glass) through 1.50 (gemstone), with concrete-material overrides
-for premium substances such as gold, diamond and ruby. This permits substantial individual appraisal
-variation and can create windfalls beyond the source bracket's base dice.
+design, then rolls one of that category's concrete materials by per-material weights. Weights
+express plausibility for that design: the documented `default_weight` policy in
+`tools/treasure_materials.py` makes common materials outroll premium ones, and the rules-derived
+exotic materials — mithral, adamantine, darkwood, dragonbone, dragon ivory, dragonhide, dragon scale
+and phase spider silk — are rare options on suitable designs. The catalogue is campaign agnostic: it
+borrows rules vocabulary (the DMG special materials, dragon craft, core monsters), not anything with
+a firm campaign identity. The rolled concrete primary material carries the modeled appraisal
+multiplier and effective density used by weight estimates. Category assignments, weights and
+concrete-material value factors are engine assumptions, not canon statements; they are explicitly
+inspectable in `tools/treasure_goods.json`, and every concrete material is registered with an
+explicit category and appraisal percent in `tools/treasure_materials.py` (so variant labels such as
+"diamond-set platinum" appraise above plain platinum instead of falling back to a keyword guess).
+Registry percents run from 0.80 (sun-dried clay) to 2.25 (mithral).
 
 Designs with a `decorativeMaterials` pool roll that detail independently of the primary material;
 for example, a dagger's blade/body and hilt treatment are distinct. This decorative roll describes
@@ -91,12 +95,12 @@ constrains embellishments: a tapestry gets an edging or border, not metal chasin
 decoration and embellishment are distinct appraisal axes; the specific decorative material does not
 overwrite the primary-material value or weight basis.
 
-| d100 roll | Meaning                                                                    | Result fields                                  |
-| --------- | -------------------------------------------------------------------------- | ---------------------------------------------- |
-| 1–N       | Choose category from this design's assigned categories                     | `materialCategoryId`, `materialCategoryRoll`   |
-| 1–M       | Choose concrete primary material in that category                          | `material`, `materialRoll`, `detailRoll`       |
-| 1–K       | If present, choose separate decorative material                            | `decorativeMaterial`, `decorativeMaterialRoll` |
-| 1–100     | Roll compatible embellishment, craftsmanship and condition where not fixed | corresponding trait and `Roll` fields          |
+| d100 roll | Meaning                                                                    | Result fields                                                 |
+| --------- | -------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| 1–N       | Choose category from this design's assigned categories                     | `materialCategoryId`, `materialCategoryRoll`                  |
+| 1–M       | Choose concrete primary material in that category by weight                | `material`, `materialRoll`, `materialRollTotal`, `detailRoll` |
+| 1–K       | If present, choose separate decorative material                            | `decorativeMaterial`, `decorativeMaterialRoll`                |
+| 1–100     | Roll compatible embellishment, craftsmanship and condition where not fixed | corresponding trait and `Roll` fields                         |
 
 | Craftsmanship d100 | Grade       | Factor | Condition d100 | State    | Factor |
 | ------------------ | ----------- | ------ | -------------- | -------- | ------ |
@@ -110,19 +114,24 @@ On category-based designs the detail order is category, concrete primary materia
 decorative material, embellishment, craftsmanship, then condition. Designs with fixed craftsmanship
 or condition use a factor of 1 and consume no roll for that axis. Legacy catalogue-compatible art
 entries without category mappings retain their original material percentile table. Appraisal factors
-are multiplied as integer percentages and the final price is rounded once to the nearest copper,
-half up. This is not a weight-based salvage calculation; no melt-value floor or resale discount is
-applied.
+are multiplied as exact percentages — the material factor as a calibrated fraction — and the final
+price is rounded once to the nearest copper, half up. This is not a weight-based salvage
+calculation; no melt-value floor or resale discount is applied.
 
-Material factors are model choices and do not preserve the old neutral-mean guarantee: individual
-appraisals, and potentially expected values for a design, can move outside its bracket's base-dice
-range. Embellishment, craftsmanship and condition keep their separate factors. `roll` identifies the
-source bracket; `entryRoll` selects the entry; `materialCategoryRoll` and `materialRoll` record the
-two primary-material draws; `detailRoll` aliases the concrete material roll on category-based art
-(and remains the legacy material percentile roll otherwise). `sizeRoll` applies only to gems. All
-detail draws occur after all base and equipment rolls, including extra major items. Starting a
-preview with the same seed preserves its base rolls and equipment; reusing one RNG across successive
-previews consumes additional draws.
+Material factors are model choices, and the calibration keeps the neutral-mean guarantee per design:
+the effective material multiplier is the raw registry percent divided by the design's expected raw
+percent (`expected_material_percent` in `tools/treasure_materials.py`), so every design's expected
+multiplier is exactly 1 and expected appraisals stay paced to the bracket's base dice. Individual
+appraisals can still move well outside the base-dice range. Embellishment, craftsmanship and
+condition keep their separate factors. `roll` identifies the source bracket; `entryRoll` selects the
+entry; `materialCategoryRoll` and `materialRoll` record the two primary-material draws
+(`materialRoll` runs over the category's total weight); `materialPercent`,
+`materialCalibrationPercent` and `materialMultiplier` expose the raw registry percent, the design's
+expected raw percent and the effective mean-preserving factor; `detailRoll` aliases the concrete
+material roll on category-based art (and remains the legacy material percentile roll otherwise).
+`sizeRoll` applies only to gems. All detail draws occur after all base and equipment rolls,
+including extra major items. Starting a preview with the same seed preserves its base rolls and
+equipment; reusing one RNG across successive previews consumes additional draws.
 
 ## Remediation status
 
