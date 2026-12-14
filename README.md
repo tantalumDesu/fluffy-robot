@@ -112,7 +112,8 @@ not mean every template is automatically applied to a character.
 
 ## Refresh and verify
 
-From the repository root, with Python 3.9 or later (local verification only; no GitHub Actions):
+From the repository root, with Python 3.9 or later (CI runs the same suite via
+[`.github/workflows/verify.yml`](.github/workflows/verify.yml) on every pull request):
 
 ```sh
 python tools/organize_core.py                    # Refresh generated data

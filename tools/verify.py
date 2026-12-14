@@ -1,7 +1,8 @@
-"""Run the documented local verification suite (no CI / no GitHub Actions).
+"""Run the documented verification suite (the one gate list for local and CI).
 
 This runs the Python checks listed in README "Refresh and verify" in order and
-stops on the first failure. It is a local convenience wrapper, not a CI workflow.
+stops on the first failure. The CI workflow (.github/workflows/verify.yml)
+runs this suite plus the documentation formatting check on every pull request.
 """
 from __future__ import annotations
 
