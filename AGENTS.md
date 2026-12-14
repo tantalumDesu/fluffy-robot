@@ -34,6 +34,10 @@ See [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the format.
   timing, effects, prices, equipment and creature facts. Keep creature templates in `dnd-core.json`
   under `companions.templateCatalogue`; an explicit reference to a template rule is not automatic
   template application.
+- Runtime code reads `dnd-core.json` only. The `*.txt` corpus is build-time intake and archival
+  record: builders such as `tools/treasure_tables.py` type it at build, tests bridge the core back
+  to corpus lines, and nothing consults the corpus at runtime (core-first-design.md,
+  `tools/test_core_first_boundary.py`).
 - Distinguish a source reference, a typed rule, an executable helper, and a confirmed campaign
   outcome. Keep preview read-only. Store timers, charges, usage, ownership and item identity in the
   owning campaign ledger.

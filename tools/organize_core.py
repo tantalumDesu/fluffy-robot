@@ -19,6 +19,7 @@ if __package__:
     from .magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers, link_rod_powers
     from .magic_item_prices import price_to_cp as magic_price_coins
     from .canon_tables import heading_rows
+    from .treasure_tables import treasure_tables as treasure_table_catalog
     from .casting_rules import casting_catalog, extend_recovery
     from .spell_components import annotate_divine_focus_items, component_profile, component_rules
     from .carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
@@ -79,6 +80,7 @@ else:
     from magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers, link_rod_powers
     from magic_item_prices import price_to_cp as magic_price_coins
     from canon_tables import heading_rows
+    from treasure_tables import treasure_tables as treasure_table_catalog
     from casting_rules import casting_catalog, extend_recovery
     from spell_components import annotate_divine_focus_items, component_profile, component_rules
     from carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
@@ -3106,7 +3108,9 @@ def build(old):
                                   summonCreaturesById=summon_creatures,
                                   improvedFamiliarOptionsById=improved_familiars,
                                   outsidersById=outsider_creatures)
-    result = dict(schemaVersion=2, meta=meta, **groups, feats={'byId': feat_records, 'categoriesById': feat_categories,
+    result = dict(schemaVersion=2, meta=meta, **groups,
+                treasure=treasure_table_catalog(lines('TREASURE TABLES.txt'), source),
+                feats={'byId': feat_records, 'categoriesById': feat_categories,
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
                              source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},

@@ -1,8 +1,12 @@
 """Read-only, source-backed random treasure generator.
 
-The treasure procedure and roll tables are read from ``TREASURE TABLES.txt`` at runtime; canonical
-item IDs and spell references are looked up in ``dnd-core.json``. The function generates a treasure
-result only: it does not grant items to a campaign ledger or decide which creatures own treasure.
+The treasure procedure and roll tables are read from the typed ``treasure``
+section of ``dnd-core.json`` at runtime; the canonical ``TREASURE TABLES.txt``
+corpus is build-time intake and archival reference only (see
+``core-first-design.md`` and ``tools/treasure_tables.py``). Canonical item IDs
+and spell references are looked up in the same core. The function generates a
+treasure result only: it does not grant items to a campaign ledger or decide
+which creatures own treasure.
 """
 from __future__ import annotations
 
@@ -15,10 +19,8 @@ from functools import lru_cache
 from pathlib import Path
 
 if __package__:
-    from .canon_tables import block_tables
     from .magic_item_prices import price_to_cp
 else:
-    from canon_tables import block_tables
     from magic_item_prices import price_to_cp
 
 from .treasure_materials import (CATEGORY_LABELS, expected_material_percent, material_categories,
@@ -27,8 +29,8 @@ from .treasure_materials import (CATEGORY_LABELS, expected_material_percent, mat
 from .treasure_weights import estimate_good_weight
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / 'TREASURE TABLES.txt'
 CORE_FILE = ROOT / 'dnd-core.json'
+CANON_FILE = 'TREASURE TABLES.txt'
 COIN_CP = {'cp': 1, 'sp': 10, 'gp': 100, 'pp': 1000}
 
 
@@ -182,9 +184,9 @@ def _stock_lookup(name, kinds, price_gp=None):
 
 
 @lru_cache(maxsize=2)
-def _tables(path=SOURCE):
-    """Extract tabular sections while preserving source row numbers and duplicate headings."""
-    return block_tables(path.read_text(encoding='utf-8').splitlines())
+def _tables():
+    """The typed roll tables from the core, preserving source row numbers and duplicate headings."""
+    return _core()['treasure']['tables']
 
 
 def _table(name, tables=None):
@@ -313,7 +315,7 @@ def _goods_bases(result, rng, tables):
         items.append({'kind': 'gem' if table_name == 'Gems' else 'art', 'roll': d100,
                       'bracket': data['d%'], 'baseValueGp': _roll_dice(data['Value'], rng),
                       'averageGp': data['Average'],
-                      'source': {'file': SOURCE.name, 'line': row['sourceLine']}})
+                      'source': {'file': CANON_FILE, 'line': row['sourceLine']}})
     return {'kind': kind.casefold(), 'items': items}
 
 
@@ -475,7 +477,7 @@ def _mundane_leaf(text, category, rolls, line, rng):
         unit_price = int(price_match[1].replace(',', '')) if price_match else None
     name = text.partition(' (')[0]
     result = {'kind': 'mundane', 'category': category, 'item': name, 'quantity': quantity,
-              'rolls': rolls, 'source': {'file': SOURCE.name, 'line': line},
+              'rolls': rolls, 'source': {'file': CANON_FILE, 'line': line},
               'followUpRequired': False}
     if unit_price is not None:
         result['marketPriceEachGp'] = unit_price
@@ -532,7 +534,7 @@ def _mundane_item(rng, tables):
         result = {'kind': 'mundane', 'category': label, 'item': f'{name}, masterwork',
                   'marketPrice': _price_display(price_cp) if price_cp is not None else price,
                   'sourcePriceText': price, 'rolls': detail_rolls,
-                  'source': {'file': SOURCE.name, 'line': row['sourceLine']},
+                  'source': {'file': CANON_FILE, 'line': row['sourceLine']},
                   'followUpRequired': False}
         if price_cp is not None:
             result['priceCp'] = price_cp
@@ -553,7 +555,7 @@ def _mundane_item(rng, tables):
         if row is None:
             raise ValueError('No mundane armor result for the rolled result')
         item = row['cells'][2]
-        source = {'file': SOURCE.name, 'line': row['line']}
+        source = {'file': CANON_FILE, 'line': row['line']}
         detail_rolls = [main_roll, size_roll, armor_roll]
         if item in {'Darkwood', 'Masterwork shield'}:
             shield_roll = _die(rng, 100)
@@ -620,31 +622,11 @@ def _stock_choices(row):
 
 def _spell_table(spell_type, level):
     """Read a spell-level d100 subtable and attach matching canonical core item IDs."""
-    school = 'Arcane' if spell_type == 'arcane' else 'Divine'
-    if level == 0:
-        level_label = '0'
-    elif 10 <= level % 100 <= 20:
-        level_label = f'{level}th'
-    else:
-        level_label = f'{level}{ {1: "st", 2: "nd", 3: "rd"}.get(level % 10, "th")}'
-    level_name = f'{level_label}-Level {school} Spells'
-    lines = SOURCE.read_text(encoding='utf-8').splitlines()
-    try:
-        start = next(i for i, line in enumerate(lines) if line.strip() == level_name) + 2
-    except StopIteration as exc:
-        raise ValueError(f'Missing source spell table: {level_name}') from exc
-    rows = []
-    for i in range(start, len(lines)):
-        line = lines[i]
-        if not line.strip() or re.fullmatch(r'\d+(?:st|nd|rd|th)?-Level (?:Arcane|Divine) Spells', line.strip()):
-            if rows:
-                break
-            continue
-        cells = [cell.strip() for cell in line.split('\t')]
-        bounds = _range(cells[0]) if cells else None
-        if not bounds or len(cells) < 2:
-            continue
-        rows.append({'cells': cells, 'line': i + 1})
+    key = f'{spell_type}-{level}'
+    typed = _core()['treasure']['spellTablesByKey'].get(key)
+    if typed is None:
+        raise ValueError(f'Missing source spell table: {key}')
+    rows = [dict(row) for row in typed['rows']]
     core_table = _core()['inventory']['magicAccessoryTables']['tablesById'][f'{spell_type}-scrolls']
     canonical = [row for row in core_table['rowsById'].values() if row.get('spellLevel') == level]
     for row in rows:
@@ -654,9 +636,7 @@ def _spell_table(spell_type, level):
             row['itemId'] = item.get('itemId')
             if item.get('itemIds'):
                 row['itemChoices'] = _stock_choices(item)
-    if not rows:
-        raise ValueError(f'No spell rows in source table: {level_name}')
-    return {'name': level_name, 'headers': ['d%', 'Spell', 'Market Price'], 'rows': rows}
+    return {'name': typed['name'], 'headers': list(typed['headers']), 'rows': rows}
 
 
 def _scroll_item(tier, rng, tables):
@@ -674,7 +654,7 @@ def _scroll_item(tier, rng, tables):
                 return {'tier': tier, 'category': 'Scrolls', 'scrollType': scroll_type,
                         'spellCount': spell_count, 'item': None, 'followUpRequired': True,
                         'followUpReason': 'overlapping-source-roll-ranges',
-                        'detail': str(exc), 'source': {'file': SOURCE.name}}
+                        'detail': str(exc), 'source': {'file': CANON_FILE}}
             raise
         level_rows.append(level_row)
         level_text = _row_dict(level_row)['Spell Level']
@@ -687,7 +667,7 @@ def _scroll_item(tier, rng, tables):
             raise ValueError(f'Spell roll {spell_roll} has {len(choices)} results in {spell_table["name"]}')
         row = choices[0]
         spells.append({'level': level, 'name': row['cells'][1], 'roll': spell_roll,
-                       'itemId': row.get('itemId'), 'source': {'file': SOURCE.name, 'line': row['line']}})
+                       'itemId': row.get('itemId'), 'source': {'file': CANON_FILE, 'line': row['line']}})
         if 'itemChoices' in row:
             spells[-1]['itemChoices'] = row['itemChoices']
     unresolved = any(not spell['itemId'] for spell in spells)
@@ -709,7 +689,7 @@ def _scroll_item(tier, rng, tables):
               'item': f'{scroll_type.title()} scroll ({spell_count} spell'
                       f'{"s" if spell_count != 1 else ""})', 'followUpRequired': unresolved,
               **({'followUpReason': 'unresolved-scroll-spell'} if unresolved else {}),
-              'source': {'file': SOURCE.name, 'line': level_rows[0]['sourceLine']}}
+              'source': {'file': CANON_FILE, 'line': level_rows[0]['sourceLine']}}
     if priced:
         result['priceCp'] = price_cp
         result['marketPrice'] = _price_display(price_cp)
@@ -908,7 +888,7 @@ def _magic_item(tier, rng, tables):
     if category_table is None:
         return {'tier': tier, 'categoryRoll': category_roll, 'category': category,
                 'followUpRequired': True,
-                'source': {'file': SOURCE.name, 'line': category_row['sourceLine']}}
+                'source': {'file': CANON_FILE, 'line': category_row['sourceLine']}}
     item_roll = _die(rng, 100)
     try:
         item_row = _pick(category_table, item_roll, tier_column, tables)
@@ -918,7 +898,7 @@ def _magic_item(tier, rng, tables):
         return {'tier': tier, 'categoryRoll': category_roll, 'category': category,
                 'itemRoll': item_roll, 'item': None, 'followUpRequired': True,
                 'followUpReason': 'overlapping-source-roll-ranges',
-                'detail': str(exc), 'source': {'file': SOURCE.name,
+                'detail': str(exc), 'source': {'file': CANON_FILE,
                                                'line': category_row['sourceLine']}}
     item_data = _row_dict(item_row)
     if normalized in {'armor and shields', 'weapons'}:
@@ -929,7 +909,7 @@ def _magic_item(tier, rng, tables):
                                          'priceCp', 'baseItemId', 'coreItemId', 'itemChoices')
                    if k in detail},
                 'tableResult': item_data,
-                'source': {'file': SOURCE.name, 'line': item_row['sourceLine']}}
+                'source': {'file': CANON_FILE, 'line': item_row['sourceLine']}}
     item_name = next(item_data[key] for key in ('Potion or Oil', 'Ring', 'Rod', 'Staff', 'Wand', 'Item')
                      if key in item_data)
     price = item_data['Market Price']
@@ -937,7 +917,7 @@ def _magic_item(tier, rng, tables):
     result = {'tier': tier, 'categoryRoll': category_roll, 'category': category,
               'itemRoll': item_roll, 'item': item_name, 'marketPrice': price or None,
               'tableResult': item_data, 'followUpRequired': requires_detail,
-              'source': {'file': SOURCE.name, 'line': item_row['sourceLine']}}
+              'source': {'file': CANON_FILE, 'line': item_row['sourceLine']}}
     # The last two wand names carry source note numbers, not spell levels.
     if normalized == 'wands':
         result['item'] = re.sub(r'(?<=\D)[12]$', '', item_name)
@@ -998,13 +978,10 @@ def treasure_value(level, tables=None):
     value_gp = int(row['cells'][1].replace(',', '').removesuffix(' gp'))
     extra_major = 0
     if level > 20:
-        for line in SOURCE.read_text(encoding='utf-8').splitlines():
-            cells = [cell.strip() for cell in line.split('\t')]
-            if len(cells) == 2 and cells[0] == _ordinal(level) and re.fullmatch(r'\+\d+', cells[1]):
-                extra_major = int(cells[1])
-                break
-        else:
+        counts = _core()['treasure']['aboveTwentiethLevelByLevel']
+        if _ordinal(level) not in counts:
             raise ValueError(f'No above-20 magic-item count for level {level}')
+        extra_major = counts[_ordinal(level)]
     major_average = _average_result(tables)['majorItemAverageGp']
     extra_value = extra_major * major_average
     return {'level': level, 'baseLevel': base, 'baseValueGp': value_gp,
@@ -1109,9 +1086,9 @@ def generate_treasure(level, *, rng=None):
                                         for good in goods.get('items', []))),
             'rolls': {'coins': coin_roll, 'goods': goods_roll, 'items': items_roll},
             'coins': coins, 'goods': goods, 'items': items,
-            'sources': [{'file': SOURCE.name, 'line': coin_line},
-                        {'file': SOURCE.name, 'line': goods_line},
-                        {'file': SOURCE.name, 'line': items_line}]}
+            'sources': [{'file': CANON_FILE, 'line': coin_line},
+                        {'file': CANON_FILE, 'line': goods_line},
+                        {'file': CANON_FILE, 'line': items_line}]}
 
 
 def main(argv=None):

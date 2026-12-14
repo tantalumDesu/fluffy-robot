@@ -1,6 +1,7 @@
 import random
 import re
 import unittest
+from pathlib import Path
 from fractions import Fraction
 from itertools import product
 from unittest.mock import patch
@@ -9,12 +10,15 @@ from tools.tooltip_catalog import pointer, tooltip
 from tools.canon_tables import block_tables, heading_rows
 from tools.treasure import (_appraise_art, _appraise_good, _core, _goods_catalogue, _magic_item, _mundane_item,
                             _pick, _scroll_item, _spell_table, _stock_lookup, _table, _tables,
-                            generate_treasure, treasure_value, SOURCE)
+                            generate_treasure, treasure_value)
 from tools.magic_item_prices import price_to_cp
+from tools.treasure_tables import read_above_twentieth, read_spell_tables
 from tools.treasure_materials import (CATEGORY_LABELS, EXOTIC_MATERIALS, MATERIALS,
                                       expected_material_percent, material_categories,
                                       material_options, material_value_percent, weighted_material)
 from tools.treasure_weights import estimate_good_weight
+
+SOURCE = Path(__file__).resolve().parent.parent / 'TREASURE TABLES.txt'
 
 
 def _half_up_cp(base_gp, *percent_factors):
@@ -679,9 +683,15 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertEqual(treasure_value(30)['additionalMajorItems'], 42)
 
     def test_padded_epic_cells_are_accepted(self):
-        with patch('tools.treasure.SOURCE') as source:
-            source.read_text.return_value = '21st \t +1 \n'
-            self.assertEqual(treasure_value(21, self.tables)['additionalMajorItems'], 1)
+        self.assertEqual(read_above_twentieth(['21st \t +1 \n']), {'21st': 1})
+
+    def test_typed_treasure_section_matches_the_canon_corpus(self):
+        typed = _core()['treasure']
+        self.assertEqual(typed['source']['file'], 'TREASURE TABLES.txt')
+        lines = SOURCE.read_text(encoding='utf-8').splitlines()
+        self.assertEqual(typed['tables'], block_tables(lines))
+        self.assertEqual(typed['spellTablesByKey'], read_spell_tables(lines))
+        self.assertEqual(typed['aboveTwentiethLevelByLevel'], read_above_twentieth(lines))
 
     def test_treasure_value_reports_base_and_expected_major_item_value(self):
         value = treasure_value(30, self.tables)

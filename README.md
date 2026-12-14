@@ -56,10 +56,12 @@ naming only what the repository has.
 `tools/treasure.py` generates the source table's three independent coin, goods, and item results for
 treasure levels 1–20; levels 21–30 use the 20th-level row plus the listed additional major-item
 rolls. It resolves nested tables, matches IDs within the rolled catalogue and cites source lines.
-Each gem or art object has a descriptive name, prose describing its visible qualities and a separate
-appraised price. The generator selects from 120 gem entries and 240 art designs. Gems roll size and
-quality independently. Art appraisals first choose a design-assigned primary-material category, then
-a concrete material within that category; selected material can affect both estimated weight and
+The roll tables are typed into `dnd-core.json` at build time
+([core-first design](core-first-design.md)); the generator reads the core only. Each gem or art
+object has a descriptive name, prose describing its visible qualities and a separate appraised
+price. The generator selects from 120 gem entries and 240 art designs. Gems roll size and quality
+independently. Art appraisals first choose a design-assigned primary-material category, then a
+concrete material within that category; selected material can affect both estimated weight and
 appraisal value. Decorative materials and embellishments are separate traits. Craftsmanship and
 condition respect traits built into the design. See
 [goods appraisal](TREASURE-AUDIT.md#goods-appraisal) for probabilities and multipliers. Check
@@ -203,6 +205,8 @@ distinction between reference, display, and resolution.
   pinned.
 - [Abilities audit](ABILITIES-AUDIT.md) — class tables from their rate vocabulary, breath-weapon and
   spell-DC derivations, and every creature special ability bridged to its own text.
+- [Magic item audit](MAGIC-ITEM-AUDIT.md) — hoard magic-item generation and the item-creation
+  mechanic: price ladders and policy re-derived, property prices bridged, printed conflicts pinned.
 - [Work history](HISTORY.md) — the historical class of file: the append-only, dated, commit-anchored
   slice record that keeps the audits declarative.
 - [Integration pass plan](INTEGRATION-PASS.md) — the executed five-stage, all-machines composition
@@ -217,5 +221,8 @@ distinction between reference, display, and resolution.
   containers, and absent mounts.
 - [Magic item creation design](magic-item-creation-design.md) — recipe composition, eligibility,
   pricing, and crafting lifecycle.
+- [Core-first design](core-first-design.md) — `dnd-core.json` as the single runtime source: the
+  corpus stays intake and archival record, and the typed `treasure` roll tables close the last
+  runtime canon read.
 - [Magic accessory and activation plan](magic-item-activation-design.md) — rings, potions, scrolls,
   wands, staffs, and rods.

@@ -1,6 +1,6 @@
 Item,Source arithmetic,Engine vs cost,Catalogue vs prose,Market gp,Catalogue gp,Prose cost gp,Prose cost XP,Model market gp,Market minus model gp,Quoted supplies gp,Quoted XP,Model,Prose file,Line,Catalogue key
 Absorbing Shield,balanced,not compared,matches,50170,50170,25170,2000,50170,0,,,Same physical cost in both totals; no extra XP,MAGICAL ARMOR.txt,247,absorbing-shield
-Assassin's Dagger,balanced,not compared,differs,18302,10302,9302,720,18302,0,,,Same physical cost in both totals; no extra XP,MAGICAL WEAPONS.txt,211,assassin-s-dagger
+Assassin's Dagger,balanced,not compared,matches,18302,18302,9302,720,18302,0,,,Same physical cost in both totals; no extra XP,MAGICAL WEAPONS.txt,211,assassin-s-dagger
 Banded Mail of Luck,balanced,not compared,matches,18900,18900,10150,700,18900,0,,,Same physical cost in both totals; no extra XP,MAGICAL ARMOR.txt,195,banded-mail-of-luck
 Breastplate of Command,mismatch,not compared,matches,25400,25400,10975,850,21600,3800,,,Same physical cost in both totals; no extra XP,MAGICAL ARMOR.txt,199,breastplate-of-command
 Caster's Shield,balanced,not compared,matches,3153,3153,1653,120,3153,0,,,Same physical cost in both totals; no extra XP,MAGICAL ARMOR.txt,255,caster-s-shield
@@ -14,7 +14,7 @@ Flesh Golem Manual,balanced,differs,matches,8000,8000,2050,944,8000,0,4000,320,X
 Frost Brand,mismatch,not compared,matches,54475,54475,27375.5,2179,54613.0,-138.0,,,Same physical cost in both totals; no extra XP,MAGICAL WEAPONS.txt,229,frost-brand
 Holy Avenger,balanced,not compared,matches,120630,120630,60630,4800,120630,0,,,Same physical cost in both totals; no extra XP,MAGICAL WEAPONS.txt,235,holy-avenger
 Iron Golem Manual,balanced,differs,matches,35000,35000,3500,5880,35000,0,17500,1400,XP supplied by book,WONDROUS ITEMS.txt,622,magic:wondrous:golem-manual-iron
-Javelin of Lightning,mismatch,not compared,matches,1500,1500,750,30,1125,375,,,Same physical cost in both totals; no extra XP,MAGICAL WEAPONS.txt,239,javelin-of-lightning
+Javelin of Lightning,balanced,not compared,matches,1500,1500,750,60,1500,0,,,Same physical cost in both totals; no extra XP,MAGICAL WEAPONS.txt,239,javelin-of-lightning
 Life-Drinker,balanced,not compared,matches,40320,40320,20320,1600,40320,0,,,Same physical cost in both totals; no extra XP,MAGICAL WEAPONS.txt,245,life-drinker
 Lion's Shield,balanced,not compared,matches,9170,9170,4670,360,9170,0,,,Same physical cost in both totals; no extra XP,MAGICAL ARMOR.txt,267,lion-s-shield
 Luck Blade (0 wishes),sub-XP,not compared,matches,22060,22060,11030,882,22055,5,,,Same physical cost in both totals; no extra XP,MAGICAL WEAPONS.txt,249,luck-blade-0-wishes

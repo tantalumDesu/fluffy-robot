@@ -163,7 +163,7 @@ Slaying arrow (greater)	4,057 gp
 Shatterspike	4,315 gp
 Dagger of venom	8,302 gp
 Trident of warning	10,115 gp
-Assassin's dagger	10,302 gp
+Assassin's dagger	18,302 gp
 Shifter's sorrow	12,780 gp
 Trident of fish command	18,650 gp
 Flame tongue	20,715 gp

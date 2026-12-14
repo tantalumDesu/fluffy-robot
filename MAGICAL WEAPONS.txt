@@ -236,7 +236,7 @@ Strong abjuration; CL 18th; Craft Magic Arms and Armor, holy aura, creator must 
 
 Javelin of Lightning: This javelin becomes a 5d6 lightning bolt when thrown (Reflex DC 14 half ). It is consumed in the attack.
 
-Faint evocation; CL 5th; Craft Magic Arms and Armor, lightning bolt; Price 1,500 gp; Cost 750 gp + 30 XP.
+Faint evocation; CL 5th; Craft Magic Arms and Armor, lightning bolt; Price 1,500 gp; Cost 750 gp + 60 XP.
 
 Life-Drinker: This +1 greataxe is favored by undead and constructs, who do not suffer its drawback. A life-drinker bestows two negative levels on its target whenever it deals damage, just as if its target had been struck by an undead creature. One day after being struck, subjects must make a DC 16 Fortitude save for each negative level or lose a character level.
 

@@ -122,3 +122,19 @@ initiative.
 
 These omissions stay as source gaps unless new canon or an explicit ruling is supplied. They are not
 silently filled from related creatures.
+
+## Magic item price questions
+
+Source confirmation welcome; do not reconstruct. The typed catalogue holds the printed figures
+verbatim and marks each conflict. The six open groups (full derivations in MAGIC-ITEM-AUDIT.md):
+
+- **Price/cost pairs whose own arithmetic does not balance** (market figure vs the figure the
+  printed cost implies, no obvious typo repair): Breastplate of Command 25,400 vs 21,600
+  (`MAGICAL ARMOR.txt:199`), Celestial Armor 22,400 vs 25,100 (`:203`), Frost Brand 54,475 vs 54,613
+  (`MAGICAL WEAPONS.txt:229`), Maul of the Titans 25,305 vs 18,305 (`WONDROUS ITEMS.txt:872`),
+  Screaming Bolt 267 vs 253.5 (`MAGICAL WEAPONS.txt:279`), and Spined Shield 5,580 vs 5,527.5
+  (`MAGICAL ARMOR.txt:275`).
+
+Resolved 2026-12-14 and removed from the open list: the assassin's dagger (owner ruled the prose's
+18,302 gp governs; the table cell is corrected) and the javelin of lightning's cost XP (30 was a
+transcription error for 60; corrected at source).
