@@ -3121,3 +3121,55 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   mean-preserving material calibration inline. `tools/treasure.py` reads the core instead of the
   sidecar; `test_typed_goods_catalogue_matches_the_intake_sidecar` bridges core, intake, and the
   re-derived calibrations (DRIFT-AUDIT.md, core-first-design.md).
+
+## 2026-12-14 — Experience awards and encounter levels (this feature)
+
+- The DMG experience-award and encounter tables (Experience Point Awards 2–6, Encounter Numbers 3–1,
+  Encounter Difficulty 3–2) are transcribed from two printings of the 3.5 DMG into
+  `EXPERIENCE AWARDS.txt` and `ENCOUNTER LEVELS.txt`, and the DM's own hand transcription was
+  compared cell by cell (2026-12-14): 288 of 290 cells identical, with the two disputed numeric
+  cells adjudicated to the printed values (525 and 25,200) and the Encounter Numbers caption
+  confirmed as Table 3–1. The prose was re-verified verbatim against the scans; any wording not in
+  the printings was replaced.
+- The tables and their procedures are typed into the core as `mechanics.experienceAwards` (six-step
+  procedure, 18 typed rows with awards by CR and unsupported markers, CR above 20 rule, modifying
+  awards, ad hoc, story/mission/roleplaying awards, trap and NPC CR rules, free-form variant) and
+  `mechanics.encounterLevels` (20 typed Encounter Numbers rows, doubling/mixed-pair/
+  group-as-single/fractional rules, What's Challenging, Encounter Difficulty mix with EL bands and
+  five descriptions). `tools/experience.py` reads only `dnd-core.json` (pure policy math in
+  `tools/experience_rules.py`) and exposes award division, encounter selection in both table
+  directions, mixed pairs, and difficulty mix; overlapping printed cells return every printed match.
+  `tools/test_experience.py` pins both grids and the printed worked examples; the core-first
+  boundary gained three pins. Open source questions (ogre CR 2 in the printed walkthrough, the
+  2003/premium NPC-CR table conflict, fractional-CR generalization) are flagged in pending-rules.md.
+
+## 2026-12-14 — Epic XP and encounter tables (this extension)
+
+- The Epic Level Handbook's epic award and encounter tables (Epic Experience Point Awards 3–9, Epic
+  Encounter Numbers 3–8, Running an Epic Game ch. 3) are transcribed from three scans
+  (task-authorized intake 2026-12-14; flagged for DM verification against the DM's copy) into
+  `EPIC EXPERIENCE AWARDS.txt` and `EPIC ENCOUNTERS.txt` with the surrounding prose verbatim,
+  including the `*`/`**` ad hoc notes and the printed formulas (300/400/200 × the party level at CR
+  = level/+1/−1, doubling per 2 CR up and halving per 2 CR down) and the "Don't Pull Your Punches"
+  sidebar.
+- The tables join the core as `mechanics.epicExperienceAwards` (20 typed rows 21st–40th × CR 14–40
+  with the half-up rounds (863/1,013/1,163/1,463) and the typed formula data) and
+  `mechanics.epicEncounterNumbers` (the 11 printed rows 21st–30th and 40th plus the printed "Any"
+  rule row of EL-relative cells, whose instantiation covers 31st–39th and above 40th as printed
+  rule, not derivation).
+- `tools/experience.py` spans both books through the same entry points: `award_for` reads the
+  printed cell at levels 1–40 and the printed formulas above the printed ranges (eight or more CRs
+  apart raises as ad hoc per the notes); `creature_count_options` / `encounter_levels_for_group` /
+  `mixed_pair_for_el` follow Table 3–1 at EL 20 and below and Table 3–8 above. One printed cell
+  deviates from its own formula (37th × CR 35 reads 5,500 where the formula gives 5,550; both scans
+  agree on the print) and is typed as printed, pinned in tests, and flagged in pending decisions for
+  the DM.
+
+## 2026-12-14 — epic award cell adjudicated to the formula
+
+- DM ruling on the one cell where the printed epic Table 3–9 breaks its own formula (37th × CR 35:
+  print 5,500, formula 37 × 150 = 5,550): go with the formula — source-book editing is not trusted
+  over its own printed math. The typed grid (EPIC EXPERIENCE AWARDS.txt, the test pins, and
+  `mechanics.epicExperienceAwards`) now carries 5,550, making the whole grid formula-consistent; the
+  printed 5,500 is recorded in pending-rules.md for provenance. Supersedes the deviation note in the
+  previous entry.

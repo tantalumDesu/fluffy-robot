@@ -51,10 +51,12 @@ See [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the format.
 - Canon intake is the DM's work: when a source page is supplied, remind the DM that they transcribe
   canon documents themselves rather than generating canon TXT files for them. Assist with
   verification, deduplication checks against existing files, and adjudication logging on request.
-- Verify locally only: do not add GitHub Actions. Also run
-  `python tools/normalize_templates.py --check` for embedded template records. Share parsed test
-  fixtures only when tests treat them as read-only; keep regressions that assert distinct behaviors
-  even if they share setup.
+- Verification runs both locally and in CI: `tools/verify.py` is the single gate list, and
+  `.github/workflows/verify.yml` runs it plus `npm run check:docs` on every pull request (added by
+  owner request 2026-12-14). Keep `verify.py` as the one command list rather than duplicating gates
+  in workflow YAML. Also run `python tools/normalize_templates.py --check` for embedded template
+  records. Share parsed test fixtures only when tests treat them as read-only; keep regressions that
+  assert distinct behaviors even if they share setup.
 
 ## Documentation style
 

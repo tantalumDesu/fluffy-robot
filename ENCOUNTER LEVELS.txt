@@ -1,0 +1,78 @@
+CHALLENGE RATINGS AND ENCOUNTER LEVELS
+
+A monster's Challenge Rating (CR) tells you the level of the party for which that monster is a good challenge. A monster of CR 5 is an appropriate challenge for a group of four 5th-level characters. If the characters are of higher level than the monster, they get fewer XP because the monster should be easier to defeat. Likewise, if the characters are of lower level than a monster's Challenge Rating, the PCs get a greater award. Parties with five or more members can often take on monsters with higher CRs, and parties of three or fewer are challenged by monsters with lower CRs. The game rules account for these facts by dividing the XP earned by the number of characters in the party (see Rewards, page 36).
+
+Multiple Monsters and Encounter Levels
+
+Obviously, if one monster has a given Challenge Rating, more than one monster represents a greater challenge than that. You can use Table 3–1: Encounter Numbers to determine the Encounter Level of a group of monsters, as well as to determine how many monsters equate to a given Encounter Level (useful in balancing an encounter with a PC party).
+
+To balance an encounter with a party, determine the party's level (the average of all the members' character levels). You want the party's level to match the level of the encounter, so find that number in the "Encounter Level" column. Then look across that line to find the CR of the kind of creature that you want to use in the encounter. Once you have found it, look at the top of that column to find the number of creatures that makes a balanced encounter for the party.
+
+For example, suppose you want to send ogres against a 6th-level party. The Monster Manual entry on ogres shows that they are CR 2. Looking at the "6" row in the "Encounter Level" column, you read across to the "2" entry and then check the top of that column to find that four CR 2 monsters make a good 6th-level encounter. To determine the Encounter Level of a group of monsters, reverse these steps (begin with the number of creatures, read down to find the CR for the creature, then look left to find the appropriate EL).
+
+In general, if a creature's Challenge Rating is two lower than a given Encounter Level, then two creatures of that kind equal an encounter of that Encounter Level. Thus, a pair of frost giants (CR 9 each) is an EL 11 encounter. The progression holds of doubling the number of creatures for each drop of two places in their individual CR, so that four CR 7 creatures (say, four hill giants) are an EL 11 encounter, as are eight CR 5 creatures (such as shadow mastiffs). This calculation does not work, however, with creatures whose CR is 1 or lower, so be sure to use Table 3–1: Encounter Numbers for such encounters.
+
+Mixed Pair: When dealing with a creature whose Challenge Rating is only one lower than the intended EL, you can raise the EL by one by adding a second creature whose CR is three less than the desired EL. For example, a DM wants to set up an encounter with an aboleth (CR 7) for an 8th-level party. Two aboleths would be EL 9, and she wants an encounter of EL 8, so she decides to give the aboleth a companion or pet to raise the encounter to EL 8. Checking Table 3–1: Encounter Numbers, she finds that the entry for 8th-level encounters in the "Mixed Pair" column is "7+5." This means that a CR 7 monster and a CR 5 monster together are an EL 8 encounter.
+
+In general, you can treat a group of creatures as a single creature whose CR equals the group's EL. For example, instead of having the PCs encounter one CR 4 creature (say, a brown bear), you could substitute two CR 2 creatures (a pair of black bears), whose EL together is 4. However, creatures whose CR is far below the party's level often provide no challenge at all, so don't substitute hordes of low-CR creatures for a single high-CR creature.
+
+Some monsters' CRs are fractions. For instance, a single orc (CR 1/2) is not a good challenge even for a 1st-level party. This means that you should either calculate XP as if the orc were CR 1, then divide by 2, or treat each pair of orcs encountered as a CR 1 monster.
+
+Encounters with more than a dozen creatures are difficult to judge. If you need thirteen or more creatures to provide enough XP for a standard encounter, then those individual monsters are probably so weak that they don't make for a good encounter. That's why Table 3–1 doesn't have an entry larger than twelve for "Number of Creatures."
+
+Table: Encounter Numbers
+Encounter Level	Number of Creatures: 1	2	3	4	5–6	7–9	10–12	Mixed Pair
+1	1, 2	1/2	1/3	1/4	1/6	1/8	1/8	1/2+1/3
+2	2, 3	1	1/2, 1	1/2	1/3	1/4	1/6	1+1/2
+3	3, 4	1, 2	1	1/2, 1	1/2	1/3	1/4	2+1
+4	3, 4, 5	2	1, 2	1	1/2, 1	1/2	1/3	3+1
+5	4, 5, 6	3	2	1, 2	1	1/2	1/2	4+2
+6	5, 6, 7	4	3	2	1, 2	1	1/2	5+3
+7	6, 7, 8	5	4	3	2	1	1/2	6+4
+8	7, 8, 9	6	5	4	3	2	1	7+5
+9	8, 9, 10	7	6	5	4	3	2	8+6
+10	9, 10, 11	8	7	6	5	4	3	9+7
+11	10, 11, 12	9	8	7	6	5	4	10+8
+12	11, 12, 13	10	9	8	7	6	5	11+9
+13	12, 13, 14	11	10	9	8	7	6	12+10
+14	13, 14, 15	12	11	10	9	8	7	13+11
+15	14, 15, 16	13	12	11	10	9	8	14+12
+16	15, 16, 17	14	13	12	11	10	9	15+13
+17	16, 17, 18	15	14	13	12	11	10	16+14
+18	17, 18, 19	16	15	14	13	12	11	17+15
+19	18, 19, 20	17	16	15	14	13	12	18+16
+20	19+	18	17	16	15	14	13	19+17
+
+What's Challenging?
+
+So, what counts as a "challenge"? Since a game session probably includes many encounters, you don't want to make every encounter one that taxes the PCs to their limits. They would have to stop the adventure and rest for an extensive period after every fight, and that slows down the game.
+
+An encounter with an Encounter Level (EL) equal to the PCs' level is one that should expend about 20% of their resources—hit points, spells, magic item uses, and so on. This means, on average, that after about four encounters of the party's level the PCs need to rest, heal, and regain spells. A fifth encounter would probably wipe them out.
+
+The party should be able to take on many more encounters lower than their level but fewer encounters with ELs higher than their level. As a general rule, if the EL is two lower than the party's level, the PCs should be able to take on twice as many encounters before having to stop and rest. Two levels lower than that, and the number of encounters they can cope with doubles again, and so on. By contrast, an encounter of even one or two levels higher than the party level might tax the PCs to their limit, although with luck they might be able to take on two such encounters before needing to recover. Remember that when the EL is higher than the party level, the chance for PC fatality rises dramatically.
+
+DIFFICULTY
+
+Sometimes, the PCs encounter something that's a pushover for them. At other times, an encounter is too difficult, and they have to run away. A well-constructed adventure has a variety of encounters at several different levels of difficulty. Table 3–2: Encounter Difficulty shows (in percentage terms) how many encounters of a certain difficulty an adventure should have.
+
+Table: Encounter Difficulty
+% of Total	Encounter Description	EL
+10%	Easy	EL lower than party level
+20%	Easy if handled properly	Special (see below)
+50%	Challenging	EL equals that of party
+15%	Very difficult	EL 1–4 higher than party level
+5%	Overpowering	EL 5+ higher than party level
+
+Easy: The PCs win handily with little threat to themselves. The Encounter Level for the encounter is lower than the party level. The group should be able to handle an almost limitless number of these encounters.
+
+Easy if Handled Properly: There's a trick to this kind of encounter—a trick the PCs must discover to have a good chance of victory. Find and eliminate the evil cleric with greater invisibility first so she stops bolstering the undead, and everything else about the encounter becomes much easier. If not handled properly, this kind of encounter becomes challenging or even very difficult.
+
+Challenging: Most encounters seriously threaten at least one member of the group in some way. These are challenging encounters, about equal in Encounter Level to the party level. The average adventuring group should be able to handle four challenging encounters before they run low on spells, hit points, and other resources. If an encounter doesn't cost the PCs some significant portion of their resources, it's not challenging.
+
+Very Difficult: One PC might very well die. The Encounter Level is higher than the party level. This sort of encounter may be more dangerous than an overpowering one, because it's not immediately obvious to the players that the PCs should flee.
+
+Overpowering: The PCs should run. If they don't, they will almost certainly lose. The Encounter Level is five or more levels higher than the party level.
+
+Tougher Monsters
+
+A really big basilisk with more hit points and a higher attack bonus than a normal basilisk is a greater challenge. If you use the rules found in the Monster Manual for increasing the Hit Dice of monsters, you should also increase the experience point (XP) award for the monster appropriately. See Advanced Monster Challenge Rating, page 293 of the Monster Manual. If a monster has levels in PC or NPC classes, see Monsters and Class Levels, page 290 of the Monster Manual, for how to determine its CR.

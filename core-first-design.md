@@ -71,7 +71,15 @@ Two canon restatements moved out of code into typed mechanics entries:
 `mechanics.scrollActivationRules` (the scroll check rules and the seven mishap outcomes, from
 `SCROLLS STAVES AND WANDS.txt` and `SKILLS.txt`, consumed by `tools/scroll_inscriptions.py`) and
 `mechanics.objectHitPointsByTypeId` (Table: Common Armor, Weapon, and Shield Hardness and Hit Points
-from `SPECIAL ATTACKS.txt`, consumed by `tools/combat_maneuvers.py`).
+from `SPECIAL ATTACKS.txt`, consumed by `tools/combat_maneuvers.py`). The experience-award and
+encounter-level tables joined them the same way: `mechanics.experienceAwards` (Table: Experience
+Point Awards, the six-step award procedure, NPC/trap/ad hoc/story awards, and the typed variants)
+and `mechanics.encounterLevels` (Table: Encounter Numbers, the combination rules, What's
+Challenging, and the Encounter Difficulty mix), both consumed by `tools/experience.py` with the pure
+policy math in `tools/experience_rules.py`. The epic ELH tables (agent transcription pending DM
+verification) joined them the same way: `mechanics.epicExperienceAwards` (Table 3–9 rows 21st–40th
+plus the printed formulas and notes) and `mechanics.epicEncounterNumbers` (Table 3–8 printed rows
+plus the printed "Any" rule row that generates every unprinted level).
 
 Benefits this locks in:
 

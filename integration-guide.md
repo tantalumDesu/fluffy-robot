@@ -2020,6 +2020,41 @@ total or future import is correct.
   section prose riding the record), all read-only over the bake. Selection by CR, the encounter
   manager, and the difficulty tables queue behind the owner's remaining canon.
 
+## Experience awards and encounter levels
+
+`mechanics.experienceAwards` types the DMG experience-point rules (Table: Experience Point Awards
+for character levels 1–20, the six-step award procedure, party division, NPC and trap Challenge
+Ratings, ad hoc and story awards, and the free-form/faster-slower variants).
+`mechanics.encounterLevels` types the encounter side (Table: Encounter Numbers with its per-count CR
+options and Mixed Pair column, the doubling/group-as-single/fractional combination rules, What's
+Challenging, and the Encounter Difficulty mix from Table 3–2).
+
+`tools/experience.py` reads only the core: `award_for` (single-character base award, including
+fractional CRs and the CR-above-20 doubling note), `character_awards` (the printed procedure with
+one exact division and a half-up rounding of each share), `creature_count_options` /
+`encounter_levels_for_group` (Table 3–1 in both directions; overlapping printed cells return every
+match), `encounter_level_by_doubling`, `mixed_pair_for_el` / `el_for_mixed_pair`,
+`encounter_difficulty` (EL relative to party level), and `difficulty_mix` (the DM-facing
+percentages). Pure policy math lives in `tools/experience_rules.py`, which takes rows as arguments
+and performs no I/O. Unsupported table cells raise and are ad hoc by DM decision (p. 39); see
+[pending decisions](pending-rules.md#encounter-and-experience-award-questions) for the open source
+questions.
+
+**Epic levels (ELH ch. 3, agent transcription pending DM verification).**
+`mechanics.epicExperienceAwards` types Table 3–9 (party levels 21st–40th × CR 14–40, same `*`/`**`
+policy, the half-up rounds printed) and the printed formulas above the printed ranges (300/400/200 ×
+the party level at CR = level/+1/−1, doubling per 2 CR up and halving per 2 CR down).
+`mechanics.epicEncounterNumbers` types Table 3–8 (printed rows 21st–30th and 40th plus the printed
+"Any" rule row of EL-relative cells; the "Pair" column duplicates "Two" as printed). The same entry
+points span both books: `award_for` reads the printed cell at levels 1–40 and the printed formulas
+above (eight or more CRs apart raises as ad hoc, per both tables' notes), and
+`creature_count_options` / `encounter_levels_for_group` / `mixed_pair_for_el` follow Table 3–1 at EL
+20 and below and Table 3–8 above — levels without a printed row (31st–39th, above 40th) instantiate
+the printed "Any" row (`experience_rules.instantiate_epic_row`). The printed table itself breaks its
+formula at one cell (37th × CR 35 prints 5,500 against 37 × 150 = 5,550); the DM adjudicated the
+formula value (2026-12-14), so the typed grid is formula-consistent and the print is recorded in
+[pending decisions](pending-rules.md#epic-encounter-and-experience-award-questions-elh-tables-38-39).
+
 ## DM scene rules
 
 The scene-facing tables run through dedicated machines, every number source-true from the bake; the

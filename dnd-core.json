@@ -231755,6 +231755,2823 @@
         ]
       }
     },
+    "experienceAwards": {
+      "source": {
+        "file": "EXPERIENCE AWARDS.txt",
+        "line": 25
+      },
+      "procedure": [
+        {
+          "step": 1,
+          "text": "1. Determine each character's level. Don't forget to account for ECL (see Monsters as Races, page 172) if any of the characters are of a powerful race.",
+          "source": {
+            "file": "EXPERIENCE AWARDS.txt",
+            "line": 27
+          }
+        },
+        {
+          "step": 2,
+          "text": "2. For each monster defeated, determine that single monster's Challenge Rating.",
+          "source": {
+            "file": "EXPERIENCE AWARDS.txt",
+            "line": 29
+          }
+        },
+        {
+          "step": 3,
+          "text": "3. Use Table 2–6: Experience Point Awards (Single Monster) to cross-reference one character's level with the Challenge Rating for each defeated monster to find the base XP award.",
+          "source": {
+            "file": "EXPERIENCE AWARDS.txt",
+            "line": 31
+          }
+        },
+        {
+          "step": 4,
+          "text": "4. Divide the base XP award by the number of characters in the party. This is the amount of XP that one character receives for helping defeat that monster.",
+          "source": {
+            "file": "EXPERIENCE AWARDS.txt",
+            "line": 33
+          }
+        },
+        {
+          "step": 5,
+          "text": "5. Add up all the XP awards for all the monsters the character helped defeat.",
+          "source": {
+            "file": "EXPERIENCE AWARDS.txt",
+            "line": 35
+          }
+        },
+        {
+          "step": 6,
+          "text": "6. Repeat the process for each character.",
+          "source": {
+            "file": "EXPERIENCE AWARDS.txt",
+            "line": 37
+          }
+        }
+      ],
+      "participantsRule": {
+        "text": "Only characters who take part in an encounter should gain the commensurate awards. Characters who died before the encounter took place, or did not participate for some other reason, earn nothing, even if they are raised or healed later on.",
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 23
+        }
+      },
+      "summonsRule": {
+        "text": "Do not award XP for creatures that enemies summon or otherwise add to their forces with magic powers. An enemy's ability to summon or add these creatures is part of the enemy's CR already. (You don't give PCs more XP if a drow cleric casts unholy blight on them, so don't give them more XP if she casts summon monster IV instead.)",
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 39
+        }
+      },
+      "fractionRule": {
+        "text": "Some monsters are fractions of a Challenge Rating. For instance, a single orc is not a good challenge for even a 1st-level party, although two might be. You could think of an orc as approximately CR 1/2. For these cases, calculate XP as if the creature were CR 1, then divide the result by 2.",
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 45
+        }
+      },
+      "workedExample": {
+        "text": "Example: A party of five PCs defeats two CR 2 monsters and a CR 3 monster. The party consists of a 3rd-level character, three 4th-level characters, and a 5th-level character. The 3rd-level character earns 600 XP for each CR 2 monster and 900 XP for the CR 3 monster. That's 2,100 XP, and dividing by 5 (the number of characters in the party) yields an experience award of 420 XP. The 4th-level characters each earn 400 XP [(600 + 600 + 800) / 5] and the 5th-level character earns 350 XP [(500 + 500 + 750) / 5].",
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 41
+        },
+        "partyLevels": [
+          3,
+          4,
+          4,
+          4,
+          5
+        ],
+        "monsters": [
+          {
+            "count": 2,
+            "cr": "2"
+          },
+          {
+            "count": 1,
+            "cr": "3"
+          }
+        ],
+        "xpPerCharacterByLevel": {
+          "3": 420,
+          "4": 400,
+          "5": 350
+        }
+      },
+      "table": {
+        "name": "Experience Point Awards (Single Monster)",
+        "rows": [
+          {
+            "characterLevel": "1st–3rd",
+            "minLevel": 1,
+            "maxLevel": 3,
+            "awardsByCr": {
+              "1": 300,
+              "2": 600,
+              "3": 900,
+              "4": 1350,
+              "5": 1800,
+              "6": 2700,
+              "7": 3600,
+              "8": 5400,
+              "9": 7200,
+              "10": 10800
+            },
+            "unsupportedCrs": [
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 80
+            }
+          },
+          {
+            "characterLevel": "4th",
+            "minLevel": 4,
+            "maxLevel": 4,
+            "awardsByCr": {
+              "1": 300,
+              "2": 600,
+              "3": 800,
+              "4": 1200,
+              "5": 1600,
+              "6": 2400,
+              "7": 3200,
+              "8": 4800,
+              "9": 6400,
+              "10": 9600,
+              "11": 12800
+            },
+            "unsupportedCrs": [
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 81
+            }
+          },
+          {
+            "characterLevel": "5th",
+            "minLevel": 5,
+            "maxLevel": 5,
+            "awardsByCr": {
+              "1": 300,
+              "2": 500,
+              "3": 750,
+              "4": 1000,
+              "5": 1500,
+              "6": 2250,
+              "7": 3000,
+              "8": 4500,
+              "9": 6000,
+              "10": 9000,
+              "11": 12000,
+              "12": 18000
+            },
+            "unsupportedCrs": [
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 82
+            }
+          },
+          {
+            "characterLevel": "6th",
+            "minLevel": 6,
+            "maxLevel": 6,
+            "awardsByCr": {
+              "1": 300,
+              "2": 450,
+              "3": 600,
+              "4": 900,
+              "5": 1200,
+              "6": 1800,
+              "7": 2700,
+              "8": 3600,
+              "9": 5400,
+              "10": 7200,
+              "11": 10800,
+              "12": 14400,
+              "13": 21600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 83
+            }
+          },
+          {
+            "characterLevel": "7th",
+            "minLevel": 7,
+            "maxLevel": 7,
+            "awardsByCr": {
+              "1": 263,
+              "2": 350,
+              "3": 525,
+              "4": 700,
+              "5": 1050,
+              "6": 1400,
+              "7": 2100,
+              "8": 3150,
+              "9": 4200,
+              "10": 6300,
+              "11": 8400,
+              "12": 12600,
+              "13": 16800,
+              "14": 25200
+            },
+            "unsupportedCrs": [
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 84
+            }
+          },
+          {
+            "characterLevel": "8th",
+            "minLevel": 8,
+            "maxLevel": 8,
+            "awardsByCr": {
+              "1": 200,
+              "2": 300,
+              "3": 400,
+              "4": 600,
+              "5": 800,
+              "6": 1200,
+              "7": 1600,
+              "8": 2400,
+              "9": 3600,
+              "10": 4800,
+              "11": 7200,
+              "12": 9600,
+              "13": 14400,
+              "14": 19200,
+              "15": 28800
+            },
+            "unsupportedCrs": [
+              "16",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 85
+            }
+          },
+          {
+            "characterLevel": "9th",
+            "minLevel": 9,
+            "maxLevel": 9,
+            "awardsByCr": {
+              "2": 225,
+              "3": 338,
+              "4": 450,
+              "5": 675,
+              "6": 900,
+              "7": 1350,
+              "8": 1800,
+              "9": 2700,
+              "10": 4050,
+              "11": 5400,
+              "12": 8100,
+              "13": 10800,
+              "14": 16200,
+              "15": 21600,
+              "16": 32400
+            },
+            "unsupportedCrs": [
+              "1",
+              "17",
+              "18",
+              "19",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 86
+            }
+          },
+          {
+            "characterLevel": "10th",
+            "minLevel": 10,
+            "maxLevel": 10,
+            "awardsByCr": {
+              "3": 250,
+              "4": 375,
+              "5": 500,
+              "6": 750,
+              "7": 1000,
+              "8": 1500,
+              "9": 2000,
+              "10": 3000,
+              "11": 4500,
+              "12": 6000,
+              "13": 9000,
+              "14": 12000,
+              "15": 18000,
+              "16": 24000,
+              "17": 36000
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "18",
+              "19",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 87
+            }
+          },
+          {
+            "characterLevel": "11th",
+            "minLevel": 11,
+            "maxLevel": 11,
+            "awardsByCr": {
+              "4": 275,
+              "5": 413,
+              "6": 550,
+              "7": 825,
+              "8": 1100,
+              "9": 1650,
+              "10": 2200,
+              "11": 3300,
+              "12": 4950,
+              "13": 6600,
+              "14": 9900,
+              "15": 13200,
+              "16": 19800,
+              "17": 26400,
+              "18": 39600
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "19",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 88
+            }
+          },
+          {
+            "characterLevel": "12th",
+            "minLevel": 12,
+            "maxLevel": 12,
+            "awardsByCr": {
+              "5": 300,
+              "6": 450,
+              "7": 600,
+              "8": 900,
+              "9": 1200,
+              "10": 1800,
+              "11": 2400,
+              "12": 3600,
+              "13": 5400,
+              "14": 7200,
+              "15": 10800,
+              "16": 14400,
+              "17": 21600,
+              "18": 28800,
+              "19": 43200
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "20"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 89
+            }
+          },
+          {
+            "characterLevel": "13th",
+            "minLevel": 13,
+            "maxLevel": 13,
+            "awardsByCr": {
+              "6": 325,
+              "7": 488,
+              "8": 650,
+              "9": 975,
+              "10": 1300,
+              "11": 1950,
+              "12": 2600,
+              "13": 3900,
+              "14": 5850,
+              "15": 7800,
+              "16": 11700,
+              "17": 15600,
+              "18": 23400,
+              "19": 31200,
+              "20": 46800
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 90
+            }
+          },
+          {
+            "characterLevel": "14th",
+            "minLevel": 14,
+            "maxLevel": 14,
+            "awardsByCr": {
+              "7": 350,
+              "8": 525,
+              "9": 700,
+              "10": 1050,
+              "11": 1400,
+              "12": 2100,
+              "13": 2800,
+              "14": 4200,
+              "15": 6300,
+              "16": 8400,
+              "17": 12600,
+              "18": 16800,
+              "19": 25200,
+              "20": 33600
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 91
+            }
+          },
+          {
+            "characterLevel": "15th",
+            "minLevel": 15,
+            "maxLevel": 15,
+            "awardsByCr": {
+              "8": 375,
+              "9": 563,
+              "10": 750,
+              "11": 1125,
+              "12": 1500,
+              "13": 2250,
+              "14": 3000,
+              "15": 4500,
+              "16": 6750,
+              "17": 9000,
+              "18": 13500,
+              "19": 18000,
+              "20": 27000
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 92
+            }
+          },
+          {
+            "characterLevel": "16th",
+            "minLevel": 16,
+            "maxLevel": 16,
+            "awardsByCr": {
+              "9": 400,
+              "10": 600,
+              "11": 800,
+              "12": 1200,
+              "13": 1600,
+              "14": 2400,
+              "15": 3200,
+              "16": 4800,
+              "17": 7200,
+              "18": 9600,
+              "19": 14400,
+              "20": 19200
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 93
+            }
+          },
+          {
+            "characterLevel": "17th",
+            "minLevel": 17,
+            "maxLevel": 17,
+            "awardsByCr": {
+              "10": 425,
+              "11": 638,
+              "12": 850,
+              "13": 1275,
+              "14": 1700,
+              "15": 2550,
+              "16": 3400,
+              "17": 5100,
+              "18": 7650,
+              "19": 10200,
+              "20": 15300
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 94
+            }
+          },
+          {
+            "characterLevel": "18th",
+            "minLevel": 18,
+            "maxLevel": 18,
+            "awardsByCr": {
+              "11": 450,
+              "12": 675,
+              "13": 900,
+              "14": 1350,
+              "15": 1800,
+              "16": 2700,
+              "17": 3600,
+              "18": 5400,
+              "19": 8100,
+              "20": 10800
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 95
+            }
+          },
+          {
+            "characterLevel": "19th",
+            "minLevel": 19,
+            "maxLevel": 19,
+            "awardsByCr": {
+              "12": 475,
+              "13": 713,
+              "14": 950,
+              "15": 1425,
+              "16": 1900,
+              "17": 2850,
+              "18": 3800,
+              "19": 5700,
+              "20": 8550
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 96
+            }
+          },
+          {
+            "characterLevel": "20th",
+            "minLevel": 20,
+            "maxLevel": 20,
+            "awardsByCr": {
+              "13": 500,
+              "14": 750,
+              "15": 1000,
+              "16": 1500,
+              "17": 2000,
+              "18": 3000,
+              "19": 4000,
+              "20": 6000
+            },
+            "unsupportedCrs": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12"
+            ],
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 97
+            }
+          }
+        ],
+        "crAbove20Rule": {
+          "text": "For monsters with CRs higher than 20, double the reward for a CR two levels below the desired CR. Thus, a CR 21 reward equals double the CR 19 reward, CR 22 is double the CR 20 reward, CR 23 is double the CR 21 reward, and so on.",
+          "source": {
+            "file": "EXPERIENCE AWARDS.txt",
+            "line": 99
+          }
+        },
+        "notes": [
+          {
+            "text": "Bold numbers indicate the amount of XP that a standard encounter for a party of that level should provide.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 101
+            }
+          },
+          {
+            "text": "* The table doesn't support XP for monsters that individually are eight Challenge Ratings lower than the character's level, since an encounter with multiple weak creatures is hard to measure. See Assigning Ad Hoc XP Awards, page 39.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 103
+            }
+          },
+          {
+            "text": "** The table doesn't support awards for encounters eight or more Challenge Ratings higher than the character's level. If the party is taking on challenges that far above their level, something strange is going on, and the DM needs to think carefully about the awards rather than just taking them off a table. See Assigning Ad Hoc XP Awards, page 39.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 105
+            }
+          }
+        ]
+      },
+      "minMaxGuideline": {
+        "text": "An encounter so easy that it uses up none or almost none of the PCs' resources shouldn't result in any XP award at all, while a dangerous encounter that the PCs overcome handily through luck or excellent strategy is worth full XP. However, an encounter in which the PCs defeat something far above their own level (CRs higher than their level by eight or more) was probably the result of fantastic luck or a unique set of circumstances, and thus a full XP award may not be appropriate. You're going to have to make these decisions. As a guideline, the minimum and maximum awards given on Table 2–6: Experience Point Awards (Single Monster) for a group of a given level are the least and most XP you should award a group. Circumstances in your campaign may alter this, however.",
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 136
+        }
+      },
+      "trapChallengeRatings": {
+        "paragraphs": [
+          {
+            "text": "Traps vary considerably. Those presented in this book (see pages 70–74) have Challenge Ratings assigned to them. For traps you and your players create, as a rule of thumb, assign +1 CR for every 2d6 points of damage the trap deals. For magic traps, start at CR 1 and then assign +1 CR for every 2d6 points of damage the trap deals or +1 for every level of the spell the trap simulates. Traps generally shouldn't have a Challenge Rating greater than 10.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 74
+            }
+          },
+          {
+            "text": "Overcoming the challenge of a trap involves encountering the trap, either by disarming it, avoiding it, or simply surviving the damage it deals. A trap never discovered or never bypassed was not encountered (and hence provides no XP award).",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 76
+            }
+          }
+        ],
+        "damagePerCrStep": "2d6",
+        "magicTrapBaseCr": 1,
+        "maxCr": 10,
+        "neverEncounteredXp": 0,
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 72
+        }
+      },
+      "modifyingAwards": {
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 125
+        },
+        "rows": [
+          {
+            "circumstance": "Half as difficult",
+            "xpAwardAdjustment": "XP x 1/2",
+            "elAdjustment": "EL –2",
+            "elAdjustmentValue": -2,
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 127
+            }
+          },
+          {
+            "circumstance": "Significantly less difficult",
+            "xpAwardAdjustment": "XP x 2/3",
+            "elAdjustment": "EL –1",
+            "elAdjustmentValue": -1,
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 128
+            }
+          },
+          {
+            "circumstance": "Significantly more difficult",
+            "xpAwardAdjustment": "XP x 1-1/2",
+            "elAdjustment": "EL +1",
+            "elAdjustmentValue": 1,
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 129
+            }
+          },
+          {
+            "circumstance": "Twice as difficult",
+            "xpAwardAdjustment": "XP x 2",
+            "elAdjustment": "EL +2",
+            "elAdjustmentValue": 2,
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 130
+            }
+          }
+        ],
+        "elTwoOrLowerProportional": {
+          "text": "Encounters of EL 2 or lower are the exception. They increase and decrease in proportion to the change in XP. For example, an EL 1 encounter that's twice as difficult as normal is EL 2, not EL 3.",
+          "source": {
+            "file": "EXPERIENCE AWARDS.txt",
+            "line": 111
+          }
+        },
+        "caveats": [
+          {
+            "text": "Experience points drive the game. Don't be too stingy or too generous.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 117
+            }
+          },
+          {
+            "text": "Most encounters do not need modifying. Don't waste a lot of time worrying about the minutiae. Don't worry about modifying encounters until after you have played the game a while.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 119
+            }
+          },
+          {
+            "text": "Bad rolls or poor choices on the PCs' part should not modify ELs or XP awards. If the encounter is difficult because the players were unlucky or careless, they don't get more experience.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 121
+            }
+          },
+          {
+            "text": "Just because the PCs are worn down from prior encounters does not mean that later (more difficult) encounters should gain higher awards. Judge the difficulty of an encounter on its own merits.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 123
+            }
+          },
+          {
+            "text": "You can, of course, increase or decrease XP by smaller amounts, such as +10% or –10%, and just eyeball the EL.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 113
+            }
+          }
+        ]
+      },
+      "adHoc": {
+        "paragraphs": [
+          {
+            "text": "Sometimes the XP table doesn't quite cover a given situation. If two orcs are an EL 1 encounter, four orcs EL 3, eight orcs EL 5, and sixteen orcs EL 7 (maybe), are thirty-two orcs an EL 9 encounter? A party of 9th-level characters almost certainly can wipe them out with ease. By 9th level, a character's defenses are so good that a standard orc cannot hit him or her, and one or two spells cast by a character of that level could destroy all thirty-two orcs. At such a point, your judgment overrules whatever the XP table would say.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 134
+            }
+          },
+          {
+            "text": "An encounter so easy that it uses up none or almost none of the PCs' resources shouldn't result in any XP award at all, while a dangerous encounter that the PCs overcome handily through luck or excellent strategy is worth full XP. However, an encounter in which the PCs defeat something far above their own level (CRs higher than their level by eight or more) was probably the result of fantastic luck or a unique set of circumstances, and thus a full XP award may not be appropriate. You're going to have to make these decisions. As a guideline, the minimum and maximum awards given on Table 2–6: Experience Point Awards (Single Monster) for a group of a given level are the least and most XP you should award a group. Circumstances in your campaign may alter this, however.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 136
+            }
+          },
+          {
+            "text": "You might decide that an EL 2 encounter is worth at least a little to your 10th-level party since it caused them to waste some major spells, so you give them half the XP an EL 3 encounter would have earned them, or 125 XP. Or you might judge that a large quantity of CR 1 monsters is indeed an appropriate challenge for a 10th-level party because the group had lost all their equipment before the fight started.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 138
+            }
+          }
+        ]
+      },
+      "storyAwards": {
+        "intro": {
+          "text": "Sometimes you may want to estimate experience point awards for actions that normally don't result in an XP award under the standard system. These are called story awards, and they should only be used by an experienced DM.",
+          "source": {
+            "file": "EXPERIENCE AWARDS.txt",
+            "line": 152
+          }
+        },
+        "noncombat": {
+          "paragraphs": [
+            {
+              "text": "You could award experience points for solving a puzzle, learning a secret, convincing an NPC to help, or escaping from a powerful hag foe. Mysteries, puzzles, and roleplaying encounters (such as negotiations) can be assigned Challenge Ratings, but these sorts of awards require more ad hoc ruling on the DM's part.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 156
+              }
+            },
+            {
+              "text": "Challenge Ratings for noncombat encounters are even more of a variable than traps. A roleplaying encounter should only be considered a challenge at all if there's some risk involved and success or failure really matters. For example, the PCs encounter an NPC who knows the secret password to get into a magical prison that holds their companion. The PCs must get the information out of her—if they don't, their friend remains trapped forever. In another instance, the characters must cross a raging river by wading, swimming, or climbing across a rope. If they fail, they can't get to where the magic gem lies, and if they fail spectacularly, they are washed away down the river.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 158
+              }
+            },
+            {
+              "text": "You might see such situations as having a Challenge Rating equal to the level of the party. Simple puzzles and minor encounters should have a CR lower than the party's level, if they are worth an award at all. They should never have a CR higher than the party's level. As a rule, you probably don't want to hand out a lot of experience for these kinds of encounters unless you intentionally want to run a low-combat game.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 160
+              }
+            },
+            {
+              "text": "In the end, this kind of story award feels pretty much like a standard award. Don't ever feel obligated to give out XP for an encounter that you don't feel was much of a challenge. Remember that the key word in \"experience award\" is award. The PCs should have to do something impressive to get an award.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 162
+              }
+            }
+          ],
+          "maxCrRelativeToPartyLevel": 0
+        },
+        "missionGoals": {
+          "paragraphs": [
+            {
+              "text": "Often an adventure has a mission or a goal that pulls the PCs into the action. Should the PCs accomplish their goal, they may get a story award. No Challenge Ratings are involved here: The XP award is entirely up to you.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 166
+              }
+            },
+            {
+              "text": "Such rewards should be fairly large—large enough to seem significant when compared to the standard awards earned along the way toward achieving the mission goal. The mission award should be more than the XP for any single encounter on the mission, but not more than all standard awards for encounters for the mission put together (see Story Awards and Standard Awards, below).",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 168
+              }
+            },
+            {
+              "text": "Some DMs want the answer to be \"Of course they do.\" To accomplish this, you need to set up a system in which you can award XP for accomplishing goals and for actions and encounters that don't involve combat. It's possible that in a single adventure a party can have multiple goals. Sometimes the goals are all known at the outset: Unchain the gold dragon, destroy or imprison the two black dragons, and find the lost staff of healing. Sometimes the next goal is discovered when the first one is accomplished: Now that the illithid is dead, find the people who were under its mental control and bring them back to town.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 150
+              }
+            },
+            {
+              "text": "Some players will want to set up personal goals for their characters. Perhaps the PC paladin holds a grudge against the night hag from when they encountered her before. Although not critical to the adventure at hand, it becomes his personal goal to avenge the wrongs she committed by destroying her. Or, another character wants to find the magic item that will enable her to return to her home village and stop the plague. These are worthy goals, and the individual character who achieves them should get a special award. \"I want to get more powerful\" is not an individual goal, since that's what just about everyone wants to accomplish.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 172
+              }
+            },
+            {
+              "text": "Remember: A goal that's easy to accomplish is worth little or no award. Likewise, goals that merely reflect standard awards (such as \"Kill all the monsters in this cavern complex\") should be treated as standard awards.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 174
+              }
+            }
+          ],
+          "bounds": {
+            "text": "Such rewards should be fairly large—large enough to seem significant when compared to the standard awards earned along the way toward achieving the mission goal. The mission award should be more than the XP for any single encounter on the mission, but not more than all standard awards for encounters for the mission put together (see Story Awards and Standard Awards, below).",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 168
+            }
+          }
+        },
+        "roleplaying": {
+          "paragraphs": [
+            {
+              "text": "A player who enjoys playing a role well may sometimes make decisions that fit his or her character but don't necessarily lead to the most favorable outcome for that character. Good roleplayers might perform some deeds that seem particularly fitting for their characters. Someone playing a bard might compose a short poem about events in the campaign. A smart-aleck sorcerer might crack an in-game joke that sends the other players to the floor laughing. Another player might have his character fall in love with an NPC and then devote some portion of his time to playing out that love affair. Such roleplaying should be rewarded, since it enhances the game. (If it doesn't enhance the game, don't give an award.)",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 178
+              }
+            },
+            {
+              "text": "XP awards for roleplaying are purely ad hoc. That is, no system exists for assigning Challenge Ratings to bits of roleplaying. The awards should be just large enough for the player to notice them, probably no more than 50 XP per character level per adventure.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 180
+              }
+            }
+          ],
+          "capPerCharacterLevelPerAdventure": 50
+        },
+        "handling": [
+          {
+            "text": "You can handle story awards in one of two ways. The first is to make all awards story awards. Thus, killing monsters would earn no experience in and of itself—although it may allow characters to achieve what they need to do in order to earn a story award. If you follow this method, you should still pay attention to how many experience points the characters would be earning by defeating enemies, so that you can make sure the PCs' treasure totals are in line with what they should be earning.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 184
+            }
+          },
+          {
+            "text": "The second way is to use standard awards for defeating enemies but award only half the normal amount for doing so, making up the other half through story awards. This method has the virtue of keeping the treasure earned at about the same rate as XP earned.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 186
+            }
+          },
+          {
+            "text": "Don't simply add story awards to standard awards (even if you compensate by giving out more treasure as well) unless you want to speed up character progression.",
+            "source": {
+              "file": "EXPERIENCE AWARDS.txt",
+              "line": 188
+            }
+          }
+        ]
+      },
+      "deathAndExperience": {
+        "text": "If a character takes part in an encounter, even if she dies during the encounter, that character gets a share of the experience points. If a character dies and is raised, the awarded experience points are granted to her after she comes back from the dead (and after she loses the level from death, if appropriate).",
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 208
+        }
+      },
+      "experiencePenalties": {
+        "text": "Characters can lose experience points by casting certain spells or creating magic items. This allocation of personal power serves a specific game function: It limits and controls these activities, as well as making them interesting choices for players. In general, however, you shouldn't use experience in any other situation. While awards can be used to encourage behavior, penalties don't serve to discourage bad behavior. They usually only lead to arguments and anger. If a player behaves in a way you don't want him to behave, talk to him about it. If he continues, stop playing with him.",
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 204
+        }
+      },
+      "designNote": {
+        "text": "The experience point award for encounters is based on the concept that 13.33 encounters of an EL equal to the player characters' level allow them to gain a level.",
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 216
+        },
+        "encountersPerLevel": 13.33
+      },
+      "variants": [
+        {
+          "id": "free-form-experience",
+          "name": "Free-Form Experience",
+          "paragraphs": [
+            {
+              "text": "Instead of calculating experience points, just hand out about 75 XP times the average party level for each character in the party per balanced encounter. Hand out more for tough encounters: 100 XP per level per character, or even 150 XP. Award less for easy ones: 25 to 50 XP.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 142
+              }
+            },
+            {
+              "text": "Alternatively, you could give out 300 XP times the average party level for each character per session, modified slightly for tough or easy sessions. It's very simple to track how quickly characters gain levels using this system. The drawback is that it generalizes PC rewards, rather than granting them based on specific accomplishments. You risk players becoming dissatisfied by gaining the same reward every session.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 144
+              }
+            }
+          ]
+        },
+        {
+          "id": "faster-or-slower-experience",
+          "name": "Faster or Slower Experience",
+          "paragraphs": [
+            {
+              "text": "You control the pace of character progress, and the easiest way to do that is through experience point awards. Obviously, if you want the characters to progress faster, simply make every award 10%, 20%, or even 50% larger. If you want characters to progress more slowly, give awards that are some suitable fraction of the original award.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 198
+              }
+            },
+            {
+              "text": "When modifying awards in this way, keep track of the amount of change you impose on the PCs' progress. You need to balance this with the pace of treasure awarded. For example, if you increase the amount of experience earned by the characters by 20% across the board, treasure also needs to increase by 20%, or else the PCs end up poor and underequipped for their level.",
+              "source": {
+                "file": "EXPERIENCE AWARDS.txt",
+                "line": 200
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "encounterLevels": {
+      "source": {
+        "file": "ENCOUNTER LEVELS.txt",
+        "line": 23
+      },
+      "intro": [
+        {
+          "text": "A monster's Challenge Rating (CR) tells you the level of the party for which that monster is a good challenge. A monster of CR 5 is an appropriate challenge for a group of four 5th-level characters. If the characters are of higher level than the monster, they get fewer XP because the monster should be easier to defeat. Likewise, if the characters are of lower level than a monster's Challenge Rating, the PCs get a greater award. Parties with five or more members can often take on monsters with higher CRs, and parties of three or fewer are challenged by monsters with lower CRs. The game rules account for these facts by dividing the XP earned by the number of characters in the party (see Rewards, page 36).",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 3
+          }
+        }
+      ],
+      "multipleMonsters": {
+        "balanceProcedure": {
+          "text": "To balance an encounter with a party, determine the party's level (the average of all the members' character levels). You want the party's level to match the level of the encounter, so find that number in the \"Encounter Level\" column. Then look across that line to find the CR of the kind of creature that you want to use in the encounter. Once you have found it, look at the top of that column to find the number of creatures that makes a balanced encounter for the party.",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 9
+          }
+        },
+        "example": {
+          "text": "For example, suppose you want to send ogres against a 6th-level party. The Monster Manual entry on ogres shows that they are CR 2. Looking at the \"6\" row in the \"Encounter Level\" column, you read across to the \"2\" entry and then check the top of that column to find that four CR 2 monsters make a good 6th-level encounter. To determine the Encounter Level of a group of monsters, reverse these steps (begin with the number of creatures, read down to find the CR for the creature, then look left to find the appropriate EL).",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 11
+          }
+        },
+        "reverseProcedure": {
+          "text": "For example, suppose you want to send ogres against a 6th-level party. The Monster Manual entry on ogres shows that they are CR 2. Looking at the \"6\" row in the \"Encounter Level\" column, you read across to the \"2\" entry and then check the top of that column to find that four CR 2 monsters make a good 6th-level encounter. To determine the Encounter Level of a group of monsters, reverse these steps (begin with the number of creatures, read down to find the CR for the creature, then look left to find the appropriate EL).",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 11
+          }
+        }
+      },
+      "combinationRules": {
+        "doublingProgression": {
+          "text": "In general, if a creature's Challenge Rating is two lower than a given Encounter Level, then two creatures of that kind equal an encounter of that Encounter Level. Thus, a pair of frost giants (CR 9 each) is an EL 11 encounter. The progression holds of doubling the number of creatures for each drop of two places in their individual CR, so that four CR 7 creatures (say, four hill giants) are an EL 11 encounter, as are eight CR 5 creatures (such as shadow mastiffs). This calculation does not work, however, with creatures whose CR is 1 or lower, so be sure to use Table 3–1: Encounter Numbers for such encounters.",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 13
+          },
+          "crDropPerDoubling": 2,
+          "notForCrOneOrLower": true
+        },
+        "mixedPair": {
+          "text": "Mixed Pair: When dealing with a creature whose Challenge Rating is only one lower than the intended EL, you can raise the EL by one by adding a second creature whose CR is three less than the desired EL. For example, a DM wants to set up an encounter with an aboleth (CR 7) for an 8th-level party. Two aboleths would be EL 9, and she wants an encounter of EL 8, so she decides to give the aboleth a companion or pet to raise the encounter to EL 8. Checking Table 3–1: Encounter Numbers, she finds that the entry for 8th-level encounters in the \"Mixed Pair\" column is \"7+5.\" This means that a CR 7 monster and a CR 5 monster together are an EL 8 encounter.",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 15
+          },
+          "crOffsetsFromEl": [
+            1,
+            3
+          ]
+        },
+        "groupAsSingle": {
+          "text": "In general, you can treat a group of creatures as a single creature whose CR equals the group's EL. For example, instead of having the PCs encounter one CR 4 creature (say, a brown bear), you could substitute two CR 2 creatures (a pair of black bears), whose EL together is 4. However, creatures whose CR is far below the party's level often provide no challenge at all, so don't substitute hordes of low-CR creatures for a single high-CR creature.",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 17
+          }
+        },
+        "fractional": {
+          "text": "Some monsters' CRs are fractions. For instance, a single orc (CR 1/2) is not a good challenge even for a 1st-level party. This means that you should either calculate XP as if the orc were CR 1, then divide by 2, or treat each pair of orcs encountered as a CR 1 monster.",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 19
+          }
+        },
+        "dozenLimit": {
+          "text": "Encounters with more than a dozen creatures are difficult to judge. If you need thirteen or more creatures to provide enough XP for a standard encounter, then those individual monsters are probably so weak that they don't make for a good encounter. That's why Table 3–1 doesn't have an entry larger than twelve for \"Number of Creatures.\"",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 21
+          },
+          "maxCount": 12
+        }
+      },
+      "table": {
+        "name": "Encounter Numbers",
+        "rows": [
+          {
+            "encounterLevel": 1,
+            "creaturesByCount": {
+              "1": "1, 2",
+              "2": "1/2",
+              "3": "1/3",
+              "4": "1/4",
+              "5–6": "1/6",
+              "7–9": "1/8",
+              "10–12": "1/8",
+              "mixedPair": "1/2+1/3"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 25
+            }
+          },
+          {
+            "encounterLevel": 2,
+            "creaturesByCount": {
+              "1": "2, 3",
+              "2": "1",
+              "3": "1/2, 1",
+              "4": "1/2",
+              "5–6": "1/3",
+              "7–9": "1/4",
+              "10–12": "1/6",
+              "mixedPair": "1+1/2"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 26
+            }
+          },
+          {
+            "encounterLevel": 3,
+            "creaturesByCount": {
+              "1": "3, 4",
+              "2": "1, 2",
+              "3": "1",
+              "4": "1/2, 1",
+              "5–6": "1/2",
+              "7–9": "1/3",
+              "10–12": "1/4",
+              "mixedPair": "2+1"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 27
+            }
+          },
+          {
+            "encounterLevel": 4,
+            "creaturesByCount": {
+              "1": "3, 4, 5",
+              "2": "2",
+              "3": "1, 2",
+              "4": "1",
+              "5–6": "1/2, 1",
+              "7–9": "1/2",
+              "10–12": "1/3",
+              "mixedPair": "3+1"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 28
+            }
+          },
+          {
+            "encounterLevel": 5,
+            "creaturesByCount": {
+              "1": "4, 5, 6",
+              "2": "3",
+              "3": "2",
+              "4": "1, 2",
+              "5–6": "1",
+              "7–9": "1/2",
+              "10–12": "1/2",
+              "mixedPair": "4+2"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 29
+            }
+          },
+          {
+            "encounterLevel": 6,
+            "creaturesByCount": {
+              "1": "5, 6, 7",
+              "2": "4",
+              "3": "3",
+              "4": "2",
+              "5–6": "1, 2",
+              "7–9": "1",
+              "10–12": "1/2",
+              "mixedPair": "5+3"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 30
+            }
+          },
+          {
+            "encounterLevel": 7,
+            "creaturesByCount": {
+              "1": "6, 7, 8",
+              "2": "5",
+              "3": "4",
+              "4": "3",
+              "5–6": "2",
+              "7–9": "1",
+              "10–12": "1/2",
+              "mixedPair": "6+4"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 31
+            }
+          },
+          {
+            "encounterLevel": 8,
+            "creaturesByCount": {
+              "1": "7, 8, 9",
+              "2": "6",
+              "3": "5",
+              "4": "4",
+              "5–6": "3",
+              "7–9": "2",
+              "10–12": "1",
+              "mixedPair": "7+5"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 32
+            }
+          },
+          {
+            "encounterLevel": 9,
+            "creaturesByCount": {
+              "1": "8, 9, 10",
+              "2": "7",
+              "3": "6",
+              "4": "5",
+              "5–6": "4",
+              "7–9": "3",
+              "10–12": "2",
+              "mixedPair": "8+6"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 33
+            }
+          },
+          {
+            "encounterLevel": 10,
+            "creaturesByCount": {
+              "1": "9, 10, 11",
+              "2": "8",
+              "3": "7",
+              "4": "6",
+              "5–6": "5",
+              "7–9": "4",
+              "10–12": "3",
+              "mixedPair": "9+7"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 34
+            }
+          },
+          {
+            "encounterLevel": 11,
+            "creaturesByCount": {
+              "1": "10, 11, 12",
+              "2": "9",
+              "3": "8",
+              "4": "7",
+              "5–6": "6",
+              "7–9": "5",
+              "10–12": "4",
+              "mixedPair": "10+8"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 35
+            }
+          },
+          {
+            "encounterLevel": 12,
+            "creaturesByCount": {
+              "1": "11, 12, 13",
+              "2": "10",
+              "3": "9",
+              "4": "8",
+              "5–6": "7",
+              "7–9": "6",
+              "10–12": "5",
+              "mixedPair": "11+9"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 36
+            }
+          },
+          {
+            "encounterLevel": 13,
+            "creaturesByCount": {
+              "1": "12, 13, 14",
+              "2": "11",
+              "3": "10",
+              "4": "9",
+              "5–6": "8",
+              "7–9": "7",
+              "10–12": "6",
+              "mixedPair": "12+10"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 37
+            }
+          },
+          {
+            "encounterLevel": 14,
+            "creaturesByCount": {
+              "1": "13, 14, 15",
+              "2": "12",
+              "3": "11",
+              "4": "10",
+              "5–6": "9",
+              "7–9": "8",
+              "10–12": "7",
+              "mixedPair": "13+11"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 38
+            }
+          },
+          {
+            "encounterLevel": 15,
+            "creaturesByCount": {
+              "1": "14, 15, 16",
+              "2": "13",
+              "3": "12",
+              "4": "11",
+              "5–6": "10",
+              "7–9": "9",
+              "10–12": "8",
+              "mixedPair": "14+12"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 39
+            }
+          },
+          {
+            "encounterLevel": 16,
+            "creaturesByCount": {
+              "1": "15, 16, 17",
+              "2": "14",
+              "3": "13",
+              "4": "12",
+              "5–6": "11",
+              "7–9": "10",
+              "10–12": "9",
+              "mixedPair": "15+13"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 40
+            }
+          },
+          {
+            "encounterLevel": 17,
+            "creaturesByCount": {
+              "1": "16, 17, 18",
+              "2": "15",
+              "3": "14",
+              "4": "13",
+              "5–6": "12",
+              "7–9": "11",
+              "10–12": "10",
+              "mixedPair": "16+14"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 41
+            }
+          },
+          {
+            "encounterLevel": 18,
+            "creaturesByCount": {
+              "1": "17, 18, 19",
+              "2": "16",
+              "3": "15",
+              "4": "14",
+              "5–6": "13",
+              "7–9": "12",
+              "10–12": "11",
+              "mixedPair": "17+15"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 42
+            }
+          },
+          {
+            "encounterLevel": 19,
+            "creaturesByCount": {
+              "1": "18, 19, 20",
+              "2": "17",
+              "3": "16",
+              "4": "15",
+              "5–6": "14",
+              "7–9": "13",
+              "10–12": "12",
+              "mixedPair": "18+16"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 43
+            }
+          },
+          {
+            "encounterLevel": 20,
+            "creaturesByCount": {
+              "1": "19+",
+              "2": "18",
+              "3": "17",
+              "4": "16",
+              "5–6": "15",
+              "7–9": "14",
+              "10–12": "13",
+              "mixedPair": "19+17"
+            },
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 44
+            }
+          }
+        ]
+      },
+      "whatsChallenging": {
+        "paragraphs": [
+          {
+            "text": "So, what counts as a \"challenge\"? Since a game session probably includes many encounters, you don't want to make every encounter one that taxes the PCs to their limits. They would have to stop the adventure and rest for an extensive period after every fight, and that slows down the game.",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 48
+            }
+          },
+          {
+            "text": "An encounter with an Encounter Level (EL) equal to the PCs' level is one that should expend about 20% of their resources—hit points, spells, magic item uses, and so on. This means, on average, that after about four encounters of the party's level the PCs need to rest, heal, and regain spells. A fifth encounter would probably wipe them out.",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 50
+            }
+          },
+          {
+            "text": "The party should be able to take on many more encounters lower than their level but fewer encounters with ELs higher than their level. As a general rule, if the EL is two lower than the party's level, the PCs should be able to take on twice as many encounters before having to stop and rest. Two levels lower than that, and the number of encounters they can cope with doubles again, and so on. By contrast, an encounter of even one or two levels higher than the party level might tax the PCs to their limit, although with luck they might be able to take on two such encounters before needing to recover. Remember that when the EL is higher than the party level, the chance for PC fatality rises dramatically.",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 52
+            }
+          }
+        ],
+        "resourceShare": 0.2,
+        "encountersPerRestAtPartyLevel": 4
+      },
+      "difficulty": {
+        "rows": [
+          {
+            "difficultyId": "easy",
+            "percentOfTotal": 10,
+            "encounterDifficulty": "Easy",
+            "elRelativeToPartyLevel": "EL lower than party level",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 60
+            }
+          },
+          {
+            "difficultyId": "easy-if-handled-properly",
+            "percentOfTotal": 20,
+            "encounterDifficulty": "Easy if handled properly",
+            "elRelativeToPartyLevel": "Special (see below)",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 61
+            }
+          },
+          {
+            "difficultyId": "challenging",
+            "percentOfTotal": 50,
+            "encounterDifficulty": "Challenging",
+            "elRelativeToPartyLevel": "EL equals that of party",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 62
+            }
+          },
+          {
+            "difficultyId": "very-difficult",
+            "percentOfTotal": 15,
+            "encounterDifficulty": "Very difficult",
+            "elRelativeToPartyLevel": "EL 1–4 higher than party level",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 63
+            }
+          },
+          {
+            "difficultyId": "overpowering",
+            "percentOfTotal": 5,
+            "encounterDifficulty": "Overpowering",
+            "elRelativeToPartyLevel": "EL 5+ higher than party level",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 64
+            }
+          }
+        ],
+        "elBandsRelativeToPartyLevel": {
+          "easy": [
+            null,
+            -1
+          ],
+          "challenging": [
+            0,
+            0
+          ],
+          "very-difficult": [
+            1,
+            4
+          ],
+          "overpowering": [
+            5,
+            null
+          ]
+        },
+        "descriptions": [
+          {
+            "id": "easy",
+            "name": "Easy",
+            "text": "Easy: The PCs win handily with little threat to themselves. The Encounter Level for the encounter is lower than the party level. The group should be able to handle an almost limitless number of these encounters.",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 66
+            }
+          },
+          {
+            "id": "easy-if-handled-properly",
+            "name": "Easy if Handled Properly",
+            "text": "Easy if Handled Properly: There's a trick to this kind of encounter—a trick the PCs must discover to have a good chance of victory. Find and eliminate the evil cleric with greater invisibility first so she stops bolstering the undead, and everything else about the encounter becomes much easier. If not handled properly, this kind of encounter becomes challenging or even very difficult.",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 68
+            }
+          },
+          {
+            "id": "challenging",
+            "name": "Challenging",
+            "text": "Challenging: Most encounters seriously threaten at least one member of the group in some way. These are challenging encounters, about equal in Encounter Level to the party level. The average adventuring group should be able to handle four challenging encounters before they run low on spells, hit points, and other resources. If an encounter doesn't cost the PCs some significant portion of their resources, it's not challenging.",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 70
+            }
+          },
+          {
+            "id": "very-difficult",
+            "name": "Very Difficult",
+            "text": "Very Difficult: One PC might very well die. The Encounter Level is higher than the party level. This sort of encounter may be more dangerous than an overpowering one, because it's not immediately obvious to the players that the PCs should flee.",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 72
+            }
+          },
+          {
+            "id": "overpowering",
+            "name": "Overpowering",
+            "text": "Overpowering: The PCs should run. If they don't, they will almost certainly lose. The Encounter Level is five or more levels higher than the party level.",
+            "source": {
+              "file": "ENCOUNTER LEVELS.txt",
+              "line": 74
+            }
+          }
+        ],
+        "source": {
+          "file": "ENCOUNTER LEVELS.txt",
+          "line": 58
+        }
+      }
+    },
+    "epicExperienceAwards": {
+      "source": {
+        "file": "EPIC EXPERIENCE AWARDS.txt",
+        "line": 17
+      },
+      "scope": {
+        "text": "Table 3–9: Epic Experience Point Awards (Single Monster) shows the appropriate experience point awards for party levels (average level of the characters in the group) 21st to 40th, and for CR 14 to CR 40. For party levels and Challenge Ratings above these ranges, use the following formulas to determine the appropriate experience point award.",
+        "source": {
+          "file": "EPIC EXPERIENCE AWARDS.txt",
+          "line": 9
+        }
+      },
+      "table": {
+        "name": "Epic Experience Point Awards (Single Monster)",
+        "rows": [
+          {
+            "characterLevel": "21st",
+            "minLevel": 21,
+            "maxLevel": 21,
+            "awardsByCr": {
+              "14": 525,
+              "15": 788,
+              "16": 1050,
+              "17": 1575,
+              "18": 2100,
+              "19": 3150,
+              "20": 4200,
+              "21": 6300,
+              "22": 8400,
+              "23": 12600,
+              "24": 16800,
+              "25": 25200,
+              "26": 33600,
+              "27": 50400,
+              "28": 67200
+            },
+            "unsupportedCrs": [
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 19
+            }
+          },
+          {
+            "characterLevel": "22nd",
+            "minLevel": 22,
+            "maxLevel": 22,
+            "awardsByCr": {
+              "15": 550,
+              "16": 825,
+              "17": 1100,
+              "18": 1650,
+              "19": 2200,
+              "20": 3300,
+              "21": 4400,
+              "22": 6600,
+              "23": 8800,
+              "24": 13200,
+              "25": 17600,
+              "26": 26400,
+              "27": 35200,
+              "28": 52800,
+              "29": 70400
+            },
+            "unsupportedCrs": [
+              "14",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 20
+            }
+          },
+          {
+            "characterLevel": "23rd",
+            "minLevel": 23,
+            "maxLevel": 23,
+            "awardsByCr": {
+              "16": 575,
+              "17": 863,
+              "18": 1150,
+              "19": 1725,
+              "20": 2300,
+              "21": 3450,
+              "22": 4600,
+              "23": 6900,
+              "24": 9200,
+              "25": 13800,
+              "26": 18400,
+              "27": 27600,
+              "28": 36800,
+              "29": 55200,
+              "30": 73600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 21
+            }
+          },
+          {
+            "characterLevel": "24th",
+            "minLevel": 24,
+            "maxLevel": 24,
+            "awardsByCr": {
+              "17": 600,
+              "18": 900,
+              "19": 1200,
+              "20": 1800,
+              "21": 2400,
+              "22": 3600,
+              "23": 4800,
+              "24": 7200,
+              "25": 9600,
+              "26": 14400,
+              "27": 19200,
+              "28": 28800,
+              "29": 38400,
+              "30": 57600,
+              "31": 76800
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 22
+            }
+          },
+          {
+            "characterLevel": "25th",
+            "minLevel": 25,
+            "maxLevel": 25,
+            "awardsByCr": {
+              "18": 625,
+              "19": 938,
+              "20": 1250,
+              "21": 1875,
+              "22": 2500,
+              "23": 3750,
+              "24": 5000,
+              "25": 7500,
+              "26": 10000,
+              "27": 15000,
+              "28": 20000,
+              "29": 30000,
+              "30": 40000,
+              "31": 60000,
+              "32": 80000
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 23
+            }
+          },
+          {
+            "characterLevel": "26th",
+            "minLevel": 26,
+            "maxLevel": 26,
+            "awardsByCr": {
+              "19": 650,
+              "20": 975,
+              "21": 1300,
+              "22": 1950,
+              "23": 2600,
+              "24": 3900,
+              "25": 5200,
+              "26": 7800,
+              "27": 10400,
+              "28": 15600,
+              "29": 20800,
+              "30": 31200,
+              "31": 41600,
+              "32": 62400,
+              "33": 83200
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 24
+            }
+          },
+          {
+            "characterLevel": "27th",
+            "minLevel": 27,
+            "maxLevel": 27,
+            "awardsByCr": {
+              "20": 675,
+              "21": 1013,
+              "22": 1350,
+              "23": 2025,
+              "24": 2700,
+              "25": 4050,
+              "26": 5400,
+              "27": 8100,
+              "28": 10800,
+              "29": 16200,
+              "30": 21600,
+              "31": 32400,
+              "32": 43200,
+              "33": 64800,
+              "34": 86400
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 25
+            }
+          },
+          {
+            "characterLevel": "28th",
+            "minLevel": 28,
+            "maxLevel": 28,
+            "awardsByCr": {
+              "21": 700,
+              "22": 1050,
+              "23": 1400,
+              "24": 2100,
+              "25": 2800,
+              "26": 4200,
+              "27": 5600,
+              "28": 8400,
+              "29": 11200,
+              "30": 16800,
+              "31": 22400,
+              "32": 33600,
+              "33": 44800,
+              "34": 67200,
+              "35": 89600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 26
+            }
+          },
+          {
+            "characterLevel": "29th",
+            "minLevel": 29,
+            "maxLevel": 29,
+            "awardsByCr": {
+              "22": 725,
+              "23": 1088,
+              "24": 1450,
+              "25": 2175,
+              "26": 2900,
+              "27": 4350,
+              "28": 5800,
+              "29": 8700,
+              "30": 11600,
+              "31": 17400,
+              "32": 23200,
+              "33": 34800,
+              "34": 46400,
+              "35": 69600,
+              "36": 92800
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 27
+            }
+          },
+          {
+            "characterLevel": "30th",
+            "minLevel": 30,
+            "maxLevel": 30,
+            "awardsByCr": {
+              "23": 750,
+              "24": 1125,
+              "25": 1500,
+              "26": 2250,
+              "27": 3000,
+              "28": 4500,
+              "29": 6000,
+              "30": 9000,
+              "31": 12000,
+              "32": 18000,
+              "33": 24000,
+              "34": 36000,
+              "35": 48000,
+              "36": 72000,
+              "37": 96000
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 28
+            }
+          },
+          {
+            "characterLevel": "31st",
+            "minLevel": 31,
+            "maxLevel": 31,
+            "awardsByCr": {
+              "24": 775,
+              "25": 1163,
+              "26": 1550,
+              "27": 2325,
+              "28": 3100,
+              "29": 4650,
+              "30": 6200,
+              "31": 9300,
+              "32": 12400,
+              "33": 18600,
+              "34": 24800,
+              "35": 37200,
+              "36": 49600,
+              "37": 74400,
+              "38": 99200
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 29
+            }
+          },
+          {
+            "characterLevel": "32nd",
+            "minLevel": 32,
+            "maxLevel": 32,
+            "awardsByCr": {
+              "25": 800,
+              "26": 1200,
+              "27": 1600,
+              "28": 2400,
+              "29": 3200,
+              "30": 4800,
+              "31": 6400,
+              "32": 9600,
+              "33": 12800,
+              "34": 19200,
+              "35": 25600,
+              "36": 38400,
+              "37": 51200,
+              "38": 76800,
+              "39": 102400
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 30
+            }
+          },
+          {
+            "characterLevel": "33rd",
+            "minLevel": 33,
+            "maxLevel": 33,
+            "awardsByCr": {
+              "26": 825,
+              "27": 1238,
+              "28": 1650,
+              "29": 2475,
+              "30": 3300,
+              "31": 4950,
+              "32": 6600,
+              "33": 9900,
+              "34": 13200,
+              "35": 19800,
+              "36": 26400,
+              "37": 39600,
+              "38": 52800,
+              "39": 79200,
+              "40": 105600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 31
+            }
+          },
+          {
+            "characterLevel": "34th",
+            "minLevel": 34,
+            "maxLevel": 34,
+            "awardsByCr": {
+              "27": 850,
+              "28": 1275,
+              "29": 1700,
+              "30": 2550,
+              "31": 3400,
+              "32": 5100,
+              "33": 6800,
+              "34": 10200,
+              "35": 13600,
+              "36": 20400,
+              "37": 27200,
+              "38": 40800,
+              "39": 54400,
+              "40": 81600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 32
+            }
+          },
+          {
+            "characterLevel": "35th",
+            "minLevel": 35,
+            "maxLevel": 35,
+            "awardsByCr": {
+              "28": 875,
+              "29": 1313,
+              "30": 1750,
+              "31": 2625,
+              "32": 3500,
+              "33": 5250,
+              "34": 7000,
+              "35": 10500,
+              "36": 14000,
+              "37": 21000,
+              "38": 28000,
+              "39": 42000,
+              "40": 56000
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 33
+            }
+          },
+          {
+            "characterLevel": "36th",
+            "minLevel": 36,
+            "maxLevel": 36,
+            "awardsByCr": {
+              "29": 900,
+              "30": 1350,
+              "31": 1800,
+              "32": 2700,
+              "33": 3600,
+              "34": 5400,
+              "35": 7200,
+              "36": 10800,
+              "37": 14400,
+              "38": 21600,
+              "39": 28800,
+              "40": 43200
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 34
+            }
+          },
+          {
+            "characterLevel": "37th",
+            "minLevel": 37,
+            "maxLevel": 37,
+            "awardsByCr": {
+              "30": 925,
+              "31": 1388,
+              "32": 1850,
+              "33": 2775,
+              "34": 3700,
+              "35": 5550,
+              "36": 7400,
+              "37": 11100,
+              "38": 14800,
+              "39": 22200,
+              "40": 29600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 35
+            }
+          },
+          {
+            "characterLevel": "38th",
+            "minLevel": 38,
+            "maxLevel": 38,
+            "awardsByCr": {
+              "31": 950,
+              "32": 1425,
+              "33": 1900,
+              "34": 2850,
+              "35": 3800,
+              "36": 5700,
+              "37": 7600,
+              "38": 11400,
+              "39": 15200,
+              "40": 22800
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 36
+            }
+          },
+          {
+            "characterLevel": "39th",
+            "minLevel": 39,
+            "maxLevel": 39,
+            "awardsByCr": {
+              "32": 975,
+              "33": 1463,
+              "34": 1950,
+              "35": 2925,
+              "36": 3900,
+              "37": 5850,
+              "38": 7800,
+              "39": 11700,
+              "40": 15600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 37
+            }
+          },
+          {
+            "characterLevel": "40th",
+            "minLevel": 40,
+            "maxLevel": 40,
+            "awardsByCr": {
+              "33": 1000,
+              "34": 1500,
+              "35": 2000,
+              "36": 3000,
+              "37": 4000,
+              "38": 6000,
+              "39": 8000,
+              "40": 12000
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 38
+            }
+          }
+        ],
+        "notes": [
+          {
+            "text": "* The table doesn't support XP for monsters that individually are eight Challenge Ratings lower than the party level, since an encounter with multiple weak creatures is hard to measure. See Assigning Ad Hoc XP Awards in Chapter 7 of the DUNGEON MASTER's Guide.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 40
+            }
+          },
+          {
+            "text": "** The table doesn't support awards for encounters eight or more Challenge Ratings above the party's level. If the party is taking on challenges that far above their level, something strange is going on, and the DM needs to think carefully about the awards rather than just taking them off a table. See Assigning Ad Hoc XP Awards in Chapter 7 of the DUNGEON MASTER's Guide.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 42
+            }
+          }
+        ]
+      },
+      "formula": {
+        "awardIfCrEqualsLevel": 300,
+        "awardIfCrEqualsLevelPlusOne": 400,
+        "awardIfCrEqualsLevelMinusOne": 200,
+        "perTwoCrIncreaseMultiplier": 2,
+        "perTwoCrDecreaseMultiplier": 0.5,
+        "paragraphs": [
+          {
+            "text": "If the Challenge Rating is equal to the party level, the experience point award is 300 x the party level. If the Challenge Rating is equal to the party level + 1, the experience point award is 400 x the party level. If the Challenge Rating is equal to the party level –1, the experience point award is 200 x the party level.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 11
+            }
+          },
+          {
+            "text": "For every 2 points the Challenge Rating increases (such as from CR 42 to CR 44), multiply the experience point award by 2. Likewise, for every 2 points the Challenge Rating decreases (such as from CR 44 to CR 42), multiply the experience point award by 1/2.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 13
+            }
+          },
+          {
+            "text": "For example, a CR 42 monster is worth 12,600 XP (42 x 300) to a group of 42nd-level characters. The same monster would be worth 16,400 XP (41 x 400) to a group of 41st-level characters, but only 8,600 XP (43 x 200) to a group of 43rd-level characters. It would be worth 24,000 XP (40 x 300 x 2) to a group of 40th-level characters, but only 6,600 XP (44 x 300 x 1/2) to a group of 44th-level characters.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 15
+            }
+          }
+        ],
+        "source": {
+          "file": "EPIC EXPERIENCE AWARDS.txt",
+          "line": 11
+        }
+      }
+    },
+    "epicEncounterNumbers": {
+      "source": {
+        "file": "EPIC ENCOUNTERS.txt",
+        "line": 13
+      },
+      "prose": [
+        {
+          "text": "The nature of an encounter need not change dramatically with epic play. Regardless of the characters' levels, you can still tailor encounters for them—presenting challenges expressly designed for their capabilities—or you can confront them with status quo encounters to which they must adapt. In fact, the vast array of resources possessed by the average epic party can make an untailored encounter intriguing, because the characters must quickly assess the best method of meeting the challenge before them.",
+          "source": {
+            "file": "EPIC ENCOUNTERS.txt",
+            "line": 3
+          }
+        },
+        {
+          "text": "Just as in lower-level play, the Encounter Level of an encounter is determined using each opponent's Challenge Rating. Table 3–8: Epic Encounter Numbers allows you to quickly determine an appropriate mix of creatures for your party.",
+          "source": {
+            "file": "EPIC ENCOUNTERS.txt",
+            "line": 7
+          }
+        },
+        {
+          "text": "Just as the Challenge Rating system isn't always perfect at lower levels, in an epic game you must closely monitor the characters' capabilities to match encounters to their power level. Because it becomes increasingly more difficult to estimate an average party's capabilities at these levels, even the best-designed system can only serve as a guide to the DM. For instance, because of the spells known, equipment possessed, or feats selected by your epic characters, certain monster capabilities may be more or less dangerous to them. If the entire party is virtually immune to fire, for example, you know that fire-using creatures may pose little threat to the party. This doesn't mean you shouldn't use such creatures—it's not fair to punish the characters for the powers they've gained—but it does mean that if you want such creatures to pose a threat, you should present them in situations where they can take advantage of other abilities. For instance, even if a red dragon's fiery breath doesn't endanger the characters, its spellcasting, flight, and sheer destructive power can still pose quite a threat in the right environment.",
+          "source": {
+            "file": "EPIC ENCOUNTERS.txt",
+            "line": 9
+          }
+        },
+        {
+          "text": "As a last resort, you can also adjust the experience point reward for encounters that don't pose a threat. Don't overdo this, however, since it essentially means you are punishing the PCs (by reducing their experience point rewards) for good preparation.",
+          "source": {
+            "file": "EPIC ENCOUNTERS.txt",
+            "line": 11
+          }
+        }
+      ],
+      "table": {
+        "name": "Epic Encounter Numbers",
+        "rows": [
+          {
+            "partyLevel": 21,
+            "creaturesByCount": {
+              "1": "20, 21, 22",
+              "2": "19",
+              "3": "18",
+              "4": "17",
+              "5–6": "16",
+              "7–9": "15",
+              "10–12": "14",
+              "pair": "19",
+              "mixedPair": "20 + 18"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 15
+            },
+            "encounterLevel": 21
+          },
+          {
+            "partyLevel": 22,
+            "creaturesByCount": {
+              "1": "21, 22, 23",
+              "2": "20",
+              "3": "19",
+              "4": "18",
+              "5–6": "17",
+              "7–9": "16",
+              "10–12": "15",
+              "pair": "20",
+              "mixedPair": "21 + 19"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 16
+            },
+            "encounterLevel": 22
+          },
+          {
+            "partyLevel": 23,
+            "creaturesByCount": {
+              "1": "22, 23, 24",
+              "2": "21",
+              "3": "20",
+              "4": "19",
+              "5–6": "18",
+              "7–9": "17",
+              "10–12": "16",
+              "pair": "21",
+              "mixedPair": "22 + 20"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 17
+            },
+            "encounterLevel": 23
+          },
+          {
+            "partyLevel": 24,
+            "creaturesByCount": {
+              "1": "23, 24, 25",
+              "2": "22",
+              "3": "21",
+              "4": "20",
+              "5–6": "19",
+              "7–9": "18",
+              "10–12": "17",
+              "pair": "22",
+              "mixedPair": "23 + 21"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 18
+            },
+            "encounterLevel": 24
+          },
+          {
+            "partyLevel": 25,
+            "creaturesByCount": {
+              "1": "24, 25, 26",
+              "2": "23",
+              "3": "22",
+              "4": "21",
+              "5–6": "20",
+              "7–9": "19",
+              "10–12": "18",
+              "pair": "23",
+              "mixedPair": "24 + 22"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 19
+            },
+            "encounterLevel": 25
+          },
+          {
+            "partyLevel": 26,
+            "creaturesByCount": {
+              "1": "25, 26, 27",
+              "2": "24",
+              "3": "23",
+              "4": "22",
+              "5–6": "21",
+              "7–9": "20",
+              "10–12": "19",
+              "pair": "24",
+              "mixedPair": "25 + 23"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 20
+            },
+            "encounterLevel": 26
+          },
+          {
+            "partyLevel": 27,
+            "creaturesByCount": {
+              "1": "26, 27, 28",
+              "2": "25",
+              "3": "24",
+              "4": "23",
+              "5–6": "22",
+              "7–9": "21",
+              "10–12": "20",
+              "pair": "25",
+              "mixedPair": "26 + 24"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 21
+            },
+            "encounterLevel": 27
+          },
+          {
+            "partyLevel": 28,
+            "creaturesByCount": {
+              "1": "27, 28, 29",
+              "2": "26",
+              "3": "25",
+              "4": "24",
+              "5–6": "23",
+              "7–9": "22",
+              "10–12": "21",
+              "pair": "26",
+              "mixedPair": "27 + 25"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 22
+            },
+            "encounterLevel": 28
+          },
+          {
+            "partyLevel": 29,
+            "creaturesByCount": {
+              "1": "28, 29, 30",
+              "2": "27",
+              "3": "26",
+              "4": "25",
+              "5–6": "24",
+              "7–9": "23",
+              "10–12": "22",
+              "pair": "27",
+              "mixedPair": "28 + 26"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 23
+            },
+            "encounterLevel": 29
+          },
+          {
+            "partyLevel": 30,
+            "creaturesByCount": {
+              "1": "29, 30, 31",
+              "2": "28",
+              "3": "27",
+              "4": "26",
+              "5–6": "25",
+              "7–9": "24",
+              "10–12": "23",
+              "pair": "28",
+              "mixedPair": "29 + 27"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 24
+            },
+            "encounterLevel": 30
+          },
+          {
+            "partyLevel": 40,
+            "creaturesByCount": {
+              "1": "39, 40, 41",
+              "2": "38",
+              "3": "37",
+              "4": "36",
+              "5–6": "35",
+              "7–9": "34",
+              "10–12": "33",
+              "pair": "38",
+              "mixedPair": "39 + 37"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 25
+            },
+            "encounterLevel": 40
+          },
+          {
+            "partyLevel": "Any",
+            "creaturesByCount": {
+              "1": "EL–1, EL, EL+1",
+              "2": "EL–2",
+              "3": "EL–3",
+              "4": "EL–4",
+              "5–6": "EL–5",
+              "7–9": "EL–6",
+              "10–12": "EL–7",
+              "pair": "EL–2",
+              "mixedPair": "EL–1 + EL–3"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 26
+            }
+          }
+        ]
+      },
+      "dontPullYourPunches": {
+        "paragraphs": [
+          {
+            "text": "The best advice for any DM creating an epic adventure is this: Don't pull your punches. Don't be afraid to set up a series of encounters or obstacles that require multiple high-level spells, checks against tremendous DCs, or other grand accomplishments to bypass. If the characters have survived this long, they have resources available that should let them solve any problem you can imagine.",
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 30
+            }
+          },
+          {
+            "text": "The typical epic adventuring group has virtually any kind of mobility it needs, from flight to teleportation to planar travel. The PCs can learn any fact they need, whether through bardic knowledge, communing, or scrying. They can dispel any spell, resist any hazard, and if worst comes to worst, they can use wish or miracle to get what they need. Even death itself is only a 10-minute break in the action (thanks to true resurrection).",
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 32
+            }
+          },
+          {
+            "text": "And never discount the ability of characters to simply overcome an obstacle through sheer force. Any epic fighter worth his salt can survive at least a few rounds submerged in a pool of lava, and eventually the raging barbarian can batter down the adamantine door. Make your characters use all the options available to them. If nothing else, it lets them feel good that they were prepared for the adventure. And then whack 'em with the 25th-level vampiric minotaur fighter riding the half-fiendish great wyrm red dragon.",
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 34
+            }
+          }
+        ]
+      }
+    },
     "timing": {
       "secondsByUnit": {
         "round": 6,
@@ -578403,6 +581220,9 @@
     "ELEMENTALS.txt": {
       "file": "ELEMENTALS.txt"
     },
+    "ENCOUNTER LEVELS.txt": {
+      "file": "ENCOUNTER LEVELS.txt"
+    },
     "EPIC BARBARIAN.txt": {
       "file": "EPIC BARBARIAN.txt"
     },
@@ -578414,6 +581234,12 @@
     },
     "EPIC DRUID.txt": {
       "file": "EPIC DRUID.txt"
+    },
+    "EPIC ENCOUNTERS.txt": {
+      "file": "EPIC ENCOUNTERS.txt"
+    },
+    "EPIC EXPERIENCE AWARDS.txt": {
+      "file": "EPIC EXPERIENCE AWARDS.txt"
     },
     "EPIC FEATS.txt": {
       "file": "EPIC FEATS.txt"
@@ -578444,6 +581270,9 @@
     },
     "EXPERIENCE AND LEVELS.txt": {
       "file": "EXPERIENCE AND LEVELS.txt"
+    },
+    "EXPERIENCE AWARDS.txt": {
+      "file": "EXPERIENCE AWARDS.txt"
     },
     "FAMILIARS.txt": {
       "file": "FAMILIARS.txt"
@@ -682574,6 +685403,294 @@
         "kind": "reference",
         "corePath": "/mechanics/scrollActivationRules/useMagicDevice/naturalOneLockout"
       },
+      "mechanics.experienceAwards": {
+        "title": "Mechanics.experience awards",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards",
+        "sourcePath": "/mechanics/experienceAwards/source"
+      },
+      "mechanics.experienceAwards/participantsRule": {
+        "title": "Participants rule",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/participantsRule",
+        "textPath": "/mechanics/experienceAwards/participantsRule/text",
+        "sourcePath": "/mechanics/experienceAwards/participantsRule/source"
+      },
+      "mechanics.experienceAwards/summonsRule": {
+        "title": "Summons rule",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/summonsRule",
+        "textPath": "/mechanics/experienceAwards/summonsRule/text",
+        "sourcePath": "/mechanics/experienceAwards/summonsRule/source"
+      },
+      "mechanics.experienceAwards/fractionRule": {
+        "title": "Fraction rule",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/fractionRule",
+        "textPath": "/mechanics/experienceAwards/fractionRule/text",
+        "sourcePath": "/mechanics/experienceAwards/fractionRule/source"
+      },
+      "mechanics.experienceAwards/workedExample": {
+        "title": "Worked example",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/workedExample",
+        "textPath": "/mechanics/experienceAwards/workedExample/text",
+        "sourcePath": "/mechanics/experienceAwards/workedExample/source"
+      },
+      "mechanics.experienceAwards/workedExample/xpPerCharacterByLevel": {
+        "title": "Xp per character by level",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/workedExample/xpPerCharacterByLevel"
+      },
+      "mechanics.experienceAwards/minMaxGuideline": {
+        "title": "Min max guideline",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/minMaxGuideline",
+        "textPath": "/mechanics/experienceAwards/minMaxGuideline/text",
+        "sourcePath": "/mechanics/experienceAwards/minMaxGuideline/source"
+      },
+      "mechanics.experienceAwards/trapChallengeRatings": {
+        "title": "Trap challenge ratings",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/trapChallengeRatings",
+        "sourcePath": "/mechanics/experienceAwards/trapChallengeRatings/source"
+      },
+      "mechanics.experienceAwards/modifyingAwards": {
+        "title": "Modifying awards",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/modifyingAwards",
+        "sourcePath": "/mechanics/experienceAwards/modifyingAwards/source"
+      },
+      "mechanics.experienceAwards/modifyingAwards/elTwoOrLowerProportional": {
+        "title": "El two or lower proportional",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/modifyingAwards/elTwoOrLowerProportional",
+        "textPath": "/mechanics/experienceAwards/modifyingAwards/elTwoOrLowerProportional/text",
+        "sourcePath": "/mechanics/experienceAwards/modifyingAwards/elTwoOrLowerProportional/source"
+      },
+      "mechanics.experienceAwards/adHoc": {
+        "title": "Ad hoc",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/adHoc"
+      },
+      "mechanics.experienceAwards/storyAwards": {
+        "title": "Story awards",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/storyAwards"
+      },
+      "mechanics.experienceAwards/storyAwards/intro": {
+        "title": "Intro",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/storyAwards/intro",
+        "textPath": "/mechanics/experienceAwards/storyAwards/intro/text",
+        "sourcePath": "/mechanics/experienceAwards/storyAwards/intro/source"
+      },
+      "mechanics.experienceAwards/storyAwards/noncombat": {
+        "title": "Noncombat",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/storyAwards/noncombat"
+      },
+      "mechanics.experienceAwards/storyAwards/missionGoals": {
+        "title": "Mission goals",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/storyAwards/missionGoals"
+      },
+      "mechanics.experienceAwards/storyAwards/missionGoals/bounds": {
+        "title": "Bounds",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/storyAwards/missionGoals/bounds",
+        "textPath": "/mechanics/experienceAwards/storyAwards/missionGoals/bounds/text",
+        "sourcePath": "/mechanics/experienceAwards/storyAwards/missionGoals/bounds/source"
+      },
+      "mechanics.experienceAwards/storyAwards/roleplaying": {
+        "title": "Roleplaying",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/storyAwards/roleplaying"
+      },
+      "mechanics.experienceAwards/deathAndExperience": {
+        "title": "Death and experience",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/deathAndExperience",
+        "textPath": "/mechanics/experienceAwards/deathAndExperience/text",
+        "sourcePath": "/mechanics/experienceAwards/deathAndExperience/source"
+      },
+      "mechanics.experienceAwards/experiencePenalties": {
+        "title": "Experience penalties",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/experiencePenalties",
+        "textPath": "/mechanics/experienceAwards/experiencePenalties/text",
+        "sourcePath": "/mechanics/experienceAwards/experiencePenalties/source"
+      },
+      "mechanics.experienceAwards/designNote": {
+        "title": "Design note",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/designNote",
+        "textPath": "/mechanics/experienceAwards/designNote/text",
+        "sourcePath": "/mechanics/experienceAwards/designNote/source"
+      },
+      "mechanics.experienceAwards/variants/free-form-experience": {
+        "title": "Free-Form Experience",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/variants/0"
+      },
+      "mechanics.experienceAwards/variants/faster-or-slower-experience": {
+        "title": "Faster or Slower Experience",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/variants/1"
+      },
+      "mechanics.encounterLevels": {
+        "title": "Mechanics.encounter levels",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels",
+        "sourcePath": "/mechanics/encounterLevels/source"
+      },
+      "mechanics.encounterLevels/multipleMonsters": {
+        "title": "Multiple monsters",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/multipleMonsters"
+      },
+      "mechanics.encounterLevels/multipleMonsters/balanceProcedure": {
+        "title": "Balance procedure",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/multipleMonsters/balanceProcedure",
+        "textPath": "/mechanics/encounterLevels/multipleMonsters/balanceProcedure/text",
+        "sourcePath": "/mechanics/encounterLevels/multipleMonsters/balanceProcedure/source"
+      },
+      "mechanics.encounterLevels/multipleMonsters/example": {
+        "title": "Example",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/multipleMonsters/example",
+        "textPath": "/mechanics/encounterLevels/multipleMonsters/example/text",
+        "sourcePath": "/mechanics/encounterLevels/multipleMonsters/example/source"
+      },
+      "mechanics.encounterLevels/multipleMonsters/reverseProcedure": {
+        "title": "Reverse procedure",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/multipleMonsters/reverseProcedure",
+        "textPath": "/mechanics/encounterLevels/multipleMonsters/reverseProcedure/text",
+        "sourcePath": "/mechanics/encounterLevels/multipleMonsters/reverseProcedure/source"
+      },
+      "mechanics.encounterLevels/combinationRules": {
+        "title": "Combination rules",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/combinationRules"
+      },
+      "mechanics.encounterLevels/combinationRules/doublingProgression": {
+        "title": "Doubling progression",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/combinationRules/doublingProgression",
+        "textPath": "/mechanics/encounterLevels/combinationRules/doublingProgression/text",
+        "sourcePath": "/mechanics/encounterLevels/combinationRules/doublingProgression/source"
+      },
+      "mechanics.encounterLevels/combinationRules/mixedPair": {
+        "title": "Mixed pair",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/combinationRules/mixedPair",
+        "textPath": "/mechanics/encounterLevels/combinationRules/mixedPair/text",
+        "sourcePath": "/mechanics/encounterLevels/combinationRules/mixedPair/source"
+      },
+      "mechanics.encounterLevels/combinationRules/groupAsSingle": {
+        "title": "Group as single",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/combinationRules/groupAsSingle",
+        "textPath": "/mechanics/encounterLevels/combinationRules/groupAsSingle/text",
+        "sourcePath": "/mechanics/encounterLevels/combinationRules/groupAsSingle/source"
+      },
+      "mechanics.encounterLevels/combinationRules/fractional": {
+        "title": "Fractional",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/combinationRules/fractional",
+        "textPath": "/mechanics/encounterLevels/combinationRules/fractional/text",
+        "sourcePath": "/mechanics/encounterLevels/combinationRules/fractional/source"
+      },
+      "mechanics.encounterLevels/combinationRules/dozenLimit": {
+        "title": "Dozen limit",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/combinationRules/dozenLimit",
+        "textPath": "/mechanics/encounterLevels/combinationRules/dozenLimit/text",
+        "sourcePath": "/mechanics/encounterLevels/combinationRules/dozenLimit/source"
+      },
+      "mechanics.encounterLevels/whatsChallenging": {
+        "title": "Whats challenging",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/whatsChallenging"
+      },
+      "mechanics.encounterLevels/difficulty": {
+        "title": "Difficulty",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/difficulty",
+        "sourcePath": "/mechanics/encounterLevels/difficulty/source"
+      },
+      "mechanics.encounterLevels/difficulty/elBandsRelativeToPartyLevel": {
+        "title": "El bands relative to party level",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/difficulty/elBandsRelativeToPartyLevel"
+      },
+      "mechanics.encounterLevels/difficulty/descriptions/easy": {
+        "title": "Easy",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/difficulty/descriptions/0",
+        "textPath": "/mechanics/encounterLevels/difficulty/descriptions/0/text",
+        "sourcePath": "/mechanics/encounterLevels/difficulty/descriptions/0/source"
+      },
+      "mechanics.encounterLevels/difficulty/descriptions/easy-if-handled-properly": {
+        "title": "Easy if Handled Properly",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/difficulty/descriptions/1",
+        "textPath": "/mechanics/encounterLevels/difficulty/descriptions/1/text",
+        "sourcePath": "/mechanics/encounterLevels/difficulty/descriptions/1/source"
+      },
+      "mechanics.encounterLevels/difficulty/descriptions/challenging": {
+        "title": "Challenging",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/difficulty/descriptions/2",
+        "textPath": "/mechanics/encounterLevels/difficulty/descriptions/2/text",
+        "sourcePath": "/mechanics/encounterLevels/difficulty/descriptions/2/source"
+      },
+      "mechanics.encounterLevels/difficulty/descriptions/very-difficult": {
+        "title": "Very Difficult",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/difficulty/descriptions/3",
+        "textPath": "/mechanics/encounterLevels/difficulty/descriptions/3/text",
+        "sourcePath": "/mechanics/encounterLevels/difficulty/descriptions/3/source"
+      },
+      "mechanics.encounterLevels/difficulty/descriptions/overpowering": {
+        "title": "Overpowering",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/difficulty/descriptions/4",
+        "textPath": "/mechanics/encounterLevels/difficulty/descriptions/4/text",
+        "sourcePath": "/mechanics/encounterLevels/difficulty/descriptions/4/source"
+      },
+      "mechanics.epicExperienceAwards": {
+        "title": "Mechanics.epic experience awards",
+        "kind": "reference",
+        "corePath": "/mechanics/epicExperienceAwards",
+        "sourcePath": "/mechanics/epicExperienceAwards/source"
+      },
+      "mechanics.epicExperienceAwards/scope": {
+        "title": "Scope",
+        "kind": "reference",
+        "corePath": "/mechanics/epicExperienceAwards/scope",
+        "textPath": "/mechanics/epicExperienceAwards/scope/text",
+        "sourcePath": "/mechanics/epicExperienceAwards/scope/source"
+      },
+      "mechanics.epicExperienceAwards/formula": {
+        "title": "Formula",
+        "kind": "reference",
+        "corePath": "/mechanics/epicExperienceAwards/formula",
+        "sourcePath": "/mechanics/epicExperienceAwards/formula/source"
+      },
+      "mechanics.epicEncounterNumbers": {
+        "title": "Mechanics.epic encounter numbers",
+        "kind": "reference",
+        "corePath": "/mechanics/epicEncounterNumbers",
+        "sourcePath": "/mechanics/epicEncounterNumbers/source"
+      },
+      "mechanics.epicEncounterNumbers/dontPullYourPunches": {
+        "title": "Dont pull your punches",
+        "kind": "reference",
+        "corePath": "/mechanics/epicEncounterNumbers/dontPullYourPunches"
+      },
       "mechanics.timing": {
         "title": "Mechanics.timing",
         "kind": "reference",
@@ -777460,6 +780577,12 @@
         "corePath": "/sources/ELEMENTALS.txt",
         "sourcePath": "/sources/ELEMENTALS.txt/file"
       },
+      "canon/ENCOUNTER LEVELS.txt": {
+        "title": "ENCOUNTER LEVELS.txt",
+        "kind": "reference",
+        "corePath": "/sources/ENCOUNTER LEVELS.txt",
+        "sourcePath": "/sources/ENCOUNTER LEVELS.txt/file"
+      },
       "canon/EPIC BARBARIAN.txt": {
         "title": "EPIC BARBARIAN.txt",
         "kind": "reference",
@@ -777483,6 +780606,18 @@
         "kind": "reference",
         "corePath": "/sources/EPIC DRUID.txt",
         "sourcePath": "/sources/EPIC DRUID.txt/file"
+      },
+      "canon/EPIC ENCOUNTERS.txt": {
+        "title": "EPIC ENCOUNTERS.txt",
+        "kind": "reference",
+        "corePath": "/sources/EPIC ENCOUNTERS.txt",
+        "sourcePath": "/sources/EPIC ENCOUNTERS.txt/file"
+      },
+      "canon/EPIC EXPERIENCE AWARDS.txt": {
+        "title": "EPIC EXPERIENCE AWARDS.txt",
+        "kind": "reference",
+        "corePath": "/sources/EPIC EXPERIENCE AWARDS.txt",
+        "sourcePath": "/sources/EPIC EXPERIENCE AWARDS.txt/file"
       },
       "canon/EPIC FEATS.txt": {
         "title": "EPIC FEATS.txt",
@@ -777543,6 +780678,12 @@
         "kind": "reference",
         "corePath": "/sources/EXPERIENCE AND LEVELS.txt",
         "sourcePath": "/sources/EXPERIENCE AND LEVELS.txt/file"
+      },
+      "canon/EXPERIENCE AWARDS.txt": {
+        "title": "EXPERIENCE AWARDS.txt",
+        "kind": "reference",
+        "corePath": "/sources/EXPERIENCE AWARDS.txt",
+        "sourcePath": "/sources/EXPERIENCE AWARDS.txt/file"
       },
       "canon/FAMILIARS.txt": {
         "title": "FAMILIARS.txt",

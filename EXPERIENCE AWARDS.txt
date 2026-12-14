@@ -1,0 +1,222 @@
+REWARDS
+
+Mialee and Tordek stand within the treasure chamber, surveying the riches before them. To get there, they slew three trolls, bypassed several devious traps, and solved the riddle of the golden golem to stop it from crushing them. Now they are not only richer, but from their experiences they have grown in knowledge and power.
+
+Experience points are a measure of accomplishment. They represent training and learning by doing, and they illustrate the fact that, in fantasy, the more experienced a character is, the more power he or she possesses. Experience points allow a character to gain levels. Gaining levels heightens the fun and excitement.
+
+Experience points can be spent by spellcasters to power some of their most potent spells. Experience points also represent the personal puissance that a character must imbue an object with in order to create a magic item.
+
+In addition to experience, characters also earn treasure on their adventures. They find gold and other valuables that allow them to buy bigger and better equipment, and they find magic items that give them new and better abilities.
+
+Experience Awards
+
+When the party defeats monsters, you award the characters experience points (XP). The more dangerous the monsters, compared to the party's level, the more XP the characters earn. The PCs split the XP between themselves, and each character increases in level as his or her personal XP total increases.
+
+You need to calculate XP awards during the course of an adventure, whether it's one you wrote or one you purchased. You may wish to award experience points at the end of a session to enable players to advance their characters in level if they have enough experience points. Alternatively, you may wish to give out XP awards at the beginning of the game session following the one in which the characters earned it. This gives you time between sessions to use these rules and determine the experience award.
+
+As part of determining experience point awards, you need to break the game down into encounters and then break the encounters down into parts. If you're using monsters from the Monster Manual, some of the work has already been done for you. Each monster in that book has a Challenge Rating (CR) that, when compared to party level, translates directly into an XP award.
+
+A Challenge Rating is a measure of how easy or difficult a monster or trap is to overcome. Challenge Ratings are used in Chapter 3: Adventures to determine Encounter Levels (EL), which in turn indicate how difficult an encounter (often involving multiple monsters) is to overcome. A monster is usually overcome by defeating it in battle, a trap by being disarmed, and so forth.
+
+You must decide when a challenge has been overcome. Usually, this is simple to do. Did the PCs defeat the enemy in battle? Then they met the challenge and earned experience points. Other times, it can be trickier. Suppose the PCs sneak past the sleeping minotaur to get into the magical vault—did they overcome the minotaur encounter? If their goal was to get into the vault and the minotaur was just a guardian, then the answer is probably yes. It's up to you to make such judgments.
+
+Only characters who take part in an encounter should gain the commensurate awards. Characters who died before the encounter took place, or did not participate for some other reason, earn nothing, even if they are raised or healed later on.
+
+To determine the XP award for an encounter, follow these steps.
+
+1. Determine each character's level. Don't forget to account for ECL (see Monsters as Races, page 172) if any of the characters are of a powerful race.
+
+2. For each monster defeated, determine that single monster's Challenge Rating.
+
+3. Use Table 2–6: Experience Point Awards (Single Monster) to cross-reference one character's level with the Challenge Rating for each defeated monster to find the base XP award.
+
+4. Divide the base XP award by the number of characters in the party. This is the amount of XP that one character receives for helping defeat that monster.
+
+5. Add up all the XP awards for all the monsters the character helped defeat.
+
+6. Repeat the process for each character.
+
+Do not award XP for creatures that enemies summon or otherwise add to their forces with magic powers. An enemy's ability to summon or add these creatures is part of the enemy's CR already. (You don't give PCs more XP if a drow cleric casts unholy blight on them, so don't give them more XP if she casts summon monster IV instead.)
+
+Example: A party of five PCs defeats two CR 2 monsters and a CR 3 monster. The party consists of a 3rd-level character, three 4th-level characters, and a 5th-level character. The 3rd-level character earns 600 XP for each CR 2 monster and 900 XP for the CR 3 monster. That's 2,100 XP, and dividing by 5 (the number of characters in the party) yields an experience award of 420 XP. The 4th-level characters each earn 400 XP [(600 + 600 + 800) / 5] and the 5th-level character earns 350 XP [(500 + 500 + 750) / 5].
+
+Monsters Below CR 1
+
+Some monsters are fractions of a Challenge Rating. For instance, a single orc is not a good challenge for even a 1st-level party, although two might be. You could think of an orc as approximately CR 1/2. For these cases, calculate XP as if the creature were CR 1, then divide the result by 2.
+
+Challenge Ratings for NPCs
+
+An NPC with a PC class has a Challenge Rating equal to the NPC's level. Thus, an 8th-level sorcerer is an 8th-level encounter. As a rule of thumb, doubling the number of foes adds 2 to the Encounter Level. Therefore, two 8th-level fighters are an EL 10 encounter. A party of four NPC 8th-level characters is an EL 12 encounter.
+
+Some powerful creatures are more of a challenge than their level would suggest. A drow, for example, has spell resistance and other abilities, so her CR is equal to her level +1.
+
+Some creatures have monster levels in addition to their class levels, such as a centaur ranger. In this case, add the creature's base CR to one-half its total class levels (for nonassociated classes) to get its overall CR. For example, a centaur is CR 1 and ranger levels are considered associated levels for a centaur, so a centaur who's also a 7th-level ranger is CR 8. (Chapter 4: Advancing Monsters in the Monster Manual has information on determining whether class levels are associated or nonassociated.)
+
+Since NPC classes (see Chapter 5: Campaigns) are weaker than PC classes, levels in an NPC class contribute less to a creature's CR than levels in a PC class. For an NPC with an NPC class, determine her Challenge Rating as if she had a PC class with one less level. For a creature with monster levels in addition to NPC class levels, add the NPC levels –1 to the creature's base CR (always adding at least 1).
+
+For example, when adding associated class levels to some sample characters, the resulting CRs would be as given in the following table. Remember that warrior is an NPC class, and fighter is a PC class.
+
+Table: NPC Challenge Ratings with Class Levels
+Creature	Class Levels: 1	2	10
+Dwarf warrior	CR 1/2	CR 1	CR 9
+Dwarf fighter	CR 1	CR 2	CR 10
+Orc warrior	CR 1/2	CR 1	CR 9
+Orc fighter	CR 1	CR 2	CR 10
+Drow warrior	CR 1	CR 2	CR 10
+Drow fighter	CR 2	CR 3	CR 11
+Ogre warrior 1	CR 4	CR 4	CR 12
+Ogre fighter 1	CR 4	CR 5	CR 13
+
+1 The ogre with no class levels has a CR of 3. Ogres with class levels retain their original 4 HD, attack bonuses, and other aspects of their monster levels.
+
+Challenge Ratings for Traps
+
+Traps vary considerably. Those presented in this book (see pages 70–74) have Challenge Ratings assigned to them. For traps you and your players create, as a rule of thumb, assign +1 CR for every 2d6 points of damage the trap deals. For magic traps, start at CR 1 and then assign +1 CR for every 2d6 points of damage the trap deals or +1 for every level of the spell the trap simulates. Traps generally shouldn't have a Challenge Rating greater than 10.
+
+Overcoming the challenge of a trap involves encountering the trap, either by disarming it, avoiding it, or simply surviving the damage it deals. A trap never discovered or never bypassed was not encountered (and hence provides no XP award).
+
+Table: Experience Point Awards (Single Monster)
+Character Level	CR 1	CR 2	CR 3	CR 4	CR 5	CR 6	CR 7	CR 8	CR 9	CR 10	CR 11	CR 12	CR 13	CR 14	CR 15	CR 16	CR 17	CR 18	CR 19	CR 20
+1st–3rd	300	600	900	1,350	1,800	2,700	3,600	5,400	7,200	10,800	**	**	**	**	**	**	**	**	**	**
+4th	300	600	800	1,200	1,600	2,400	3,200	4,800	6,400	9,600	12,800	**	**	**	**	**	**	**	**	**
+5th	300	500	750	1,000	1,500	2,250	3,000	4,500	6,000	9,000	12,000	18,000	**	**	**	**	**	**	**	**
+6th	300	450	600	900	1,200	1,800	2,700	3,600	5,400	7,200	10,800	14,400	21,600	**	**	**	**	**	**	**
+7th	263	350	525	700	1,050	1,400	2,100	3,150	4,200	6,300	8,400	12,600	16,800	25,200	**	**	**	**	**	**
+8th	200	300	400	600	800	1,200	1,600	2,400	3,600	4,800	7,200	9,600	14,400	19,200	28,800	**	**	**	**	**
+9th	*	225	338	450	675	900	1,350	1,800	2,700	4,050	5,400	8,100	10,800	16,200	21,600	32,400	**	**	**	**
+10th	*	*	250	375	500	750	1,000	1,500	2,000	3,000	4,500	6,000	9,000	12,000	18,000	24,000	36,000	**	**	**
+11th	*	*	*	275	413	550	825	1,100	1,650	2,200	3,300	4,950	6,600	9,900	13,200	19,800	26,400	39,600	**	**
+12th	*	*	*	*	300	450	600	900	1,200	1,800	2,400	3,600	5,400	7,200	10,800	14,400	21,600	28,800	43,200	**
+13th	*	*	*	*	*	325	488	650	975	1,300	1,950	2,600	3,900	5,850	7,800	11,700	15,600	23,400	31,200	46,800
+14th	*	*	*	*	*	*	350	525	700	1,050	1,400	2,100	2,800	4,200	6,300	8,400	12,600	16,800	25,200	33,600
+15th	*	*	*	*	*	*	*	375	563	750	1,125	1,500	2,250	3,000	4,500	6,750	9,000	13,500	18,000	27,000
+16th	*	*	*	*	*	*	*	*	400	600	800	1,200	1,600	2,400	3,200	4,800	7,200	9,600	14,400	19,200
+17th	*	*	*	*	*	*	*	*	*	425	638	850	1,275	1,700	2,550	3,400	5,100	7,650	10,200	15,300
+18th	*	*	*	*	*	*	*	*	*	*	450	675	900	1,350	1,800	2,700	3,600	5,400	8,100	10,800
+19th	*	*	*	*	*	*	*	*	*	*	*	475	713	950	1,425	1,900	2,850	3,800	5,700	8,550
+20th	*	*	*	*	*	*	*	*	*	*	*	*	500	750	1,000	1,500	2,000	3,000	4,000	6,000
+
+For monsters with CRs higher than 20, double the reward for a CR two levels below the desired CR. Thus, a CR 21 reward equals double the CR 19 reward, CR 22 is double the CR 20 reward, CR 23 is double the CR 21 reward, and so on.
+
+Bold numbers indicate the amount of XP that a standard encounter for a party of that level should provide.
+
+* The table doesn't support XP for monsters that individually are eight Challenge Ratings lower than the character's level, since an encounter with multiple weak creatures is hard to measure. See Assigning Ad Hoc XP Awards, page 39.
+
+** The table doesn't support awards for encounters eight or more Challenge Ratings higher than the character's level. If the party is taking on challenges that far above their level, something strange is going on, and the DM needs to think carefully about the awards rather than just taking them off a table. See Assigning Ad Hoc XP Awards, page 39.
+
+Modifying XP Awards and Encounter Levels
+
+An orc warband that attacks the PCs by flying over them on primitive hang gliders and dropping large rocks is not the same encounter as one in which the orcs just charge in with spears. Sometimes, the circumstances give the characters' opponents a distinct advantage. Other times, the PCs have an advantage. Adjust the XP award and the EL depending on how greatly circumstances change the encounter's difficulty.
+
+Encounters of EL 2 or lower are the exception. They increase and decrease in proportion to the change in XP. For example, an EL 1 encounter that's twice as difficult as normal is EL 2, not EL 3.
+
+You can, of course, increase or decrease XP by smaller amounts, such as +10% or –10%, and just eyeball the EL.
+
+Modify all ELs and experience rewards as you see fit, but keep these points in mind.
+
+Experience points drive the game. Don't be too stingy or too generous.
+
+Most encounters do not need modifying. Don't waste a lot of time worrying about the minutiae. Don't worry about modifying encounters until after you have played the game a while.
+
+Bad rolls or poor choices on the PCs' part should not modify ELs or XP awards. If the encounter is difficult because the players were unlucky or careless, they don't get more experience.
+
+Just because the PCs are worn down from prior encounters does not mean that later (more difficult) encounters should gain higher awards. Judge the difficulty of an encounter on its own merits.
+
+Table: Modifying XP Awards and Encounter Levels
+Circumstance	XP Award Adjustment	EL Adjustment
+Half as difficult	XP x 1/2	EL –2
+Significantly less difficult	XP x 2/3	EL –1
+Significantly more difficult	XP x 1-1/2	EL +1
+Twice as difficult	XP x 2	EL +2
+
+Assigning Ad Hoc XP Awards
+
+Sometimes the XP table doesn't quite cover a given situation. If two orcs are an EL 1 encounter, four orcs EL 3, eight orcs EL 5, and sixteen orcs EL 7 (maybe), are thirty-two orcs an EL 9 encounter? A party of 9th-level characters almost certainly can wipe them out with ease. By 9th level, a character's defenses are so good that a standard orc cannot hit him or her, and one or two spells cast by a character of that level could destroy all thirty-two orcs. At such a point, your judgment overrules whatever the XP table would say.
+
+An encounter so easy that it uses up none or almost none of the PCs' resources shouldn't result in any XP award at all, while a dangerous encounter that the PCs overcome handily through luck or excellent strategy is worth full XP. However, an encounter in which the PCs defeat something far above their own level (CRs higher than their level by eight or more) was probably the result of fantastic luck or a unique set of circumstances, and thus a full XP award may not be appropriate. You're going to have to make these decisions. As a guideline, the minimum and maximum awards given on Table 2–6: Experience Point Awards (Single Monster) for a group of a given level are the least and most XP you should award a group. Circumstances in your campaign may alter this, however.
+
+You might decide that an EL 2 encounter is worth at least a little to your 10th-level party since it caused them to waste some major spells, so you give them half the XP an EL 3 encounter would have earned them, or 125 XP. Or you might judge that a large quantity of CR 1 monsters is indeed an appropriate challenge for a 10th-level party because the group had lost all their equipment before the fight started.
+
+Variant: Free-Form Experience
+
+Instead of calculating experience points, just hand out about 75 XP times the average party level for each character in the party per balanced encounter. Hand out more for tough encounters: 100 XP per level per character, or even 150 XP. Award less for easy ones: 25 to 50 XP.
+
+Alternatively, you could give out 300 XP times the average party level for each character per session, modified slightly for tough or easy sessions. It's very simple to track how quickly characters gain levels using this system. The drawback is that it generalizes PC rewards, rather than granting them based on specific accomplishments. You risk players becoming dissatisfied by gaining the same reward every session.
+
+STORY AWARDS
+
+The PCs have rescued the constable's son from the troll lair. They leave the lair and stop their current quest so they can return the young boy to his home and parents. Do they get experience points for this?
+
+Some DMs want the answer to be "Of course they do." To accomplish this, you need to set up a system in which you can award XP for accomplishing goals and for actions and encounters that don't involve combat. It's possible that in a single adventure a party can have multiple goals. Sometimes the goals are all known at the outset: Unchain the gold dragon, destroy or imprison the two black dragons, and find the lost staff of healing. Sometimes the next goal is discovered when the first one is accomplished: Now that the illithid is dead, find the people who were under its mental control and bring them back to town.
+
+Sometimes you may want to estimate experience point awards for actions that normally don't result in an XP award under the standard system. These are called story awards, and they should only be used by an experienced DM.
+
+CRs for Noncombat Encounters
+
+You could award experience points for solving a puzzle, learning a secret, convincing an NPC to help, or escaping from a powerful hag foe. Mysteries, puzzles, and roleplaying encounters (such as negotiations) can be assigned Challenge Ratings, but these sorts of awards require more ad hoc ruling on the DM's part.
+
+Challenge Ratings for noncombat encounters are even more of a variable than traps. A roleplaying encounter should only be considered a challenge at all if there's some risk involved and success or failure really matters. For example, the PCs encounter an NPC who knows the secret password to get into a magical prison that holds their companion. The PCs must get the information out of her—if they don't, their friend remains trapped forever. In another instance, the characters must cross a raging river by wading, swimming, or climbing across a rope. If they fail, they can't get to where the magic gem lies, and if they fail spectacularly, they are washed away down the river.
+
+You might see such situations as having a Challenge Rating equal to the level of the party. Simple puzzles and minor encounters should have a CR lower than the party's level, if they are worth an award at all. They should never have a CR higher than the party's level. As a rule, you probably don't want to hand out a lot of experience for these kinds of encounters unless you intentionally want to run a low-combat game.
+
+In the end, this kind of story award feels pretty much like a standard award. Don't ever feel obligated to give out XP for an encounter that you don't feel was much of a challenge. Remember that the key word in "experience award" is award. The PCs should have to do something impressive to get an award.
+
+Mission Goals
+
+Often an adventure has a mission or a goal that pulls the PCs into the action. Should the PCs accomplish their goal, they may get a story award. No Challenge Ratings are involved here: The XP award is entirely up to you.
+
+Such rewards should be fairly large—large enough to seem significant when compared to the standard awards earned along the way toward achieving the mission goal. The mission award should be more than the XP for any single encounter on the mission, but not more than all standard awards for encounters for the mission put together (see Story Awards and Standard Awards, below).
+
+It's possible that in a single adventure a party can have multiple goals. Sometimes the goals are all known at the outset: Unchain the gold dragon, destroy or imprison the two black dragons, and find the lost staff of healing. Sometimes the next goal is discovered when the first one is accomplished: Now that the illithid is dead, find the people who were under its mental control and bring them back to town.
+
+Some players will want to set up personal goals for their characters. Perhaps the PC paladin holds a grudge against the night hag from when they encountered her before. Although not critical to the adventure at hand, it becomes his personal goal to avenge the wrongs she committed by destroying her. Or, another character wants to find the magic item that will enable her to return to her home village and stop the plague. These are worthy goals, and the individual character who achieves them should get a special award. "I want to get more powerful" is not an individual goal, since that's what just about everyone wants to accomplish.
+
+Remember: A goal that's easy to accomplish is worth little or no award. Likewise, goals that merely reflect standard awards (such as "Kill all the monsters in this cavern complex") should be treated as standard awards.
+
+Roleplaying Awards
+
+A player who enjoys playing a role well may sometimes make decisions that fit his or her character but don't necessarily lead to the most favorable outcome for that character. Good roleplayers might perform some deeds that seem particularly fitting for their characters. Someone playing a bard might compose a short poem about events in the campaign. A smart-aleck sorcerer might crack an in-game joke that sends the other players to the floor laughing. Another player might have his character fall in love with an NPC and then devote some portion of his time to playing out that love affair. Such roleplaying should be rewarded, since it enhances the game. (If it doesn't enhance the game, don't give an award.)
+
+XP awards for roleplaying are purely ad hoc. That is, no system exists for assigning Challenge Ratings to bits of roleplaying. The awards should be just large enough for the player to notice them, probably no more than 50 XP per character level per adventure.
+
+Story Awards and Standard Awards
+
+You can handle story awards in one of two ways. The first is to make all awards story awards. Thus, killing monsters would earn no experience in and of itself—although it may allow characters to achieve what they need to do in order to earn a story award. If you follow this method, you should still pay attention to how many experience points the characters would be earning by defeating enemies, so that you can make sure the PCs' treasure totals are in line with what they should be earning.
+
+The second way is to use standard awards for defeating enemies but award only half the normal amount for doing so, making up the other half through story awards. This method has the virtue of keeping the treasure earned at about the same rate as XP earned.
+
+Don't simply add story awards to standard awards (even if you compensate by giving out more treasure as well) unless you want to speed up character progression.
+
+Modifying Challenge Ratings
+
+The other way to modify character progress is to modify the Challenge Ratings of monsters encountered. If you increase the CRs, you increase the experience awards and speed up advancement.
+
+Of course, whether or not you want to change character progress, you may decide to modify various Challenge Ratings. If you think that a certain monster is worth more (or less) than its Monster Manual rating, feel free to change it. Keep in mind, however, that just because the PCs in your campaign happen to all have bane weapons useful against aberrations, that doesn't necessarily make beholders a lesser challenge overall. It just means that your party is particularly well equipped to deal with their challenge.
+
+Variant: Faster or Slower Experience
+
+You control the pace of character progress, and the easiest way to do that is through experience point awards. Obviously, if you want the characters to progress faster, simply make every award 10%, 20%, or even 50% larger. If you want characters to progress more slowly, give awards that are some suitable fraction of the original award.
+
+When modifying awards in this way, keep track of the amount of change you impose on the PCs' progress. You need to balance this with the pace of treasure awarded. For example, if you increase the amount of experience earned by the characters by 20% across the board, treasure also needs to increase by 20%, or else the PCs end up poor and underequipped for their level.
+
+Experience Penalties
+
+Characters can lose experience points by casting certain spells or creating magic items. This allocation of personal power serves a specific game function: It limits and controls these activities, as well as making them interesting choices for players. In general, however, you shouldn't use experience in any other situation. While awards can be used to encourage behavior, penalties don't serve to discourage bad behavior. They usually only lead to arguments and anger. If a player behaves in a way you don't want him to behave, talk to him about it. If he continues, stop playing with him.
+
+Death and Experience Points
+
+If a character takes part in an encounter, even if she dies during the encounter, that character gets a share of the experience points. If a character dies and is raised, the awarded experience points are granted to her after she comes back from the dead (and after she loses the level from death, if appropriate).
+
+Treasure and Other Rewards
+
+Unless you're making up an adventure as you go, you assign treasure as you make up encounters. The rules for treasure and other rewards appear in Chapter 3: Adventures.
+
+Behind the Curtain: Experience Points
+
+The experience point award for encounters is based on the concept that 13.33 encounters of an EL equal to the player characters' level allow them to gain a level.
+
+Thirteen or fourteen encounters can seem to go by very quickly. This is particularly true at low levels, where most of the encounters that characters take part in are appropriate for their levels. At higher levels, the PCs face a varied range of Encounter Levels (more lower than higher, if they're to survive) and thus gain levels somewhat more slowly. Higher-level characters also tend to spend more and more time interacting with each other and with NPCs, which results in fewer XP over time.
+
+With this information in mind, you can roughly gauge how quickly the PCs in your game will advance. In fact, you can control it. You are in charge of what encounters happen and the circumstances in which they occur. You can predict at what level the characters will reach the dark temple and prepare accordingly. If it turns out that you predicted incorrectly, you can engineer encounters to allow them to reach the appropriate level or increase the difficulty of the temple encounters as needed.
+
+Published adventures always provide a guideline for which levels of characters are appropriate to play. Keep in mind that this information is based on character power as well as expected treasure. Table 5–1: Character Wealth by Level gives a guideline for about how much treasure a character of a certain level should possess. This guideline is based on the (slightly more than) thirteen-encounters-per-level formula and assumes average treasures were given out. If you use a published adventure but tend to be generous with experience points, you might find that the characters in your group don't have as much treasure as the scenario assumes. Likewise, if you're stingy with experience points, the characters will probably gain treasure faster than levels. Of course, if you're stingy or generous with both treasure and experience points, it might just all even out.
