@@ -3081,3 +3081,18 @@ cells. Price conflicts adjudicated with the owner: the assassin's dagger table c
 XP 30 was an obvious transcription error for 60 (unique digit repair against its twice-printed
 market) and is corrected; six printed price/cost pairs without an obvious typo repair are pinned for
 owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUDIT.md.
+
+## 2026-12-14 — Core-first treasure tables and the runtime corpus boundary
+
+- [core-first-design.md](core-first-design.md) records the direction: `dnd-core.json` is the single
+  runtime information source and the `*.txt` corpus is build-time intake and archival record only.
+  The survey found `tools/treasure.py` as the last gameplay code parsing canon at runtime,
+  re-reading `TREASURE TABLES.txt` every session.
+- The new `tools/treasure_tables.py` builder types the corpus into a `treasure` core section: 35
+  roll-table blocks (duplicate headings preserved), 20 spell d100 subtables keyed by type and level,
+  and the above-20th-level major-item counts, each row keeping its canon line anchor.
+  `tools/treasure.py` now reads that section and opens only `dnd-core.json`; its guarantees move to
+  `test_typed_treasure_section_matches_the_canon_corpus` (bridge), the existing cell-to-price pins,
+  and `tools/test_core_first_boundary.py` (runtime reads only the core, no build-time imports,
+  helpers stay pure). The 53 reference-only entries stay the documented supporting boundary
+  (UNTYPED-ENTRIES.md).
