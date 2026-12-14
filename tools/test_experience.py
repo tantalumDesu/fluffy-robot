@@ -321,7 +321,7 @@ EPIC_TABLE_3_9 = {
     34: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 850, 1275, 1700, 2550, 3400, 5100, 6800, 10200, 13600, 20400, 27200, 40800, 54400, 81600),
     35: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 875, 1313, 1750, 2625, 3500, 5250, 7000, 10500, 14000, 21000, 28000, 42000, 56000),
     36: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 900, 1350, 1800, 2700, 3600, 5400, 7200, 10800, 14400, 21600, 28800, 43200),
-    37: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 925, 1388, 1850, 2775, 3700, 5500, 7400, 11100, 14800, 22200, 29600),
+    37: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 925, 1388, 1850, 2775, 3700, 5550, 7400, 11100, 14800, 22200, 29600),
     38: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 950, 1425, 1900, 2850, 3800, 5700, 7600, 11400, 15200, 22800),
     39: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 975, 1463, 1950, 2925, 3900, 5850, 7800, 11700, 15600),
     40: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 1000, 1500, 2000, 3000, 4000, 6000, 8000, 12000),
@@ -347,7 +347,7 @@ EPIC_TABLE_3_8 = (
 class EpicAwardTablePins(unittest.TestCase):
     """ELH Table 3-9 (party levels 21st-40th x CR 14-40) and its formulas."""
 
-    def test_epic_table_3_9_matches_the_printed_grid(self):
+    def test_epic_table_3_9_matches_the_typed_grid(self):
         for level, cells in EPIC_TABLE_3_9.items():
             for cr, cell in zip(range(14, 41), cells):
                 if cell in ('*', '**'):
@@ -371,24 +371,20 @@ class EpicAwardTablePins(unittest.TestCase):
         self.assertEqual(experience.award_for(40, 42), 24000)   # 40 x 300 x 2
         self.assertEqual(experience.award_for(44, 42), 6600)    # 44 x 300 x 1/2
 
-    def test_formula_reproduces_the_printed_grid(self):
+    def test_formula_reproduces_the_grid(self):
         # Printed consistency: the formulas and the grid agree everywhere
-        # both cover (the grid is the formula precomputed, half up) except at
-        # one printed cell: 37th x CR 35 reads 5,500 where the formula gives
-        # 5,550 (both scans agree on the print; flagged in pending-rules.md
-        # for the DM to adjudicate, typed as printed until then).
+        # both cover (the grid is the formula precomputed, half up). The one
+        # cell where the printed table broke its own formula (37th x CR 35
+        # printed 5,500 against 37 x 150 = 5,550) is adjudicated to the
+        # formula (DM ruling 2026-12-14: source-book editing is not trusted
+        # over its own printed math), so the typed grid is formula-consistent
+        # throughout; the print is recorded in pending-rules.md.
         formula = experience.epic_experience_catalog()['formula']
-        printed_deviations = {(37, 35): 5500}
         for level, cells in EPIC_TABLE_3_9.items():
             for cr, cell in zip(range(14, 41), cells):
                 if cell in ('*', '**'):
                     continue
-                calculated = experience.rules.epic_award_formula(formula, level, cr)
-                if (level, cr) in printed_deviations:
-                    self.assertEqual(cell, printed_deviations[(level, cr)])
-                    self.assertNotEqual(calculated, cell)
-                else:
-                    self.assertEqual(calculated, cell)
+                self.assertEqual(experience.rules.epic_award_formula(formula, level, cr), cell)
 
     def test_eight_cr_spread_is_ad_hoc_everywhere(self):
         # '*' and '**' policy carries past the grid: the notes send eight or

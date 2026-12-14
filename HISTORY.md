@@ -3164,3 +3164,12 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   deviates from its own formula (37th × CR 35 reads 5,500 where the formula gives 5,550; both scans
   agree on the print) and is typed as printed, pinned in tests, and flagged in pending decisions for
   the DM.
+
+## 2026-12-14 — epic award cell adjudicated to the formula
+
+- DM ruling on the one cell where the printed epic Table 3–9 breaks its own formula (37th × CR 35:
+  print 5,500, formula 37 × 150 = 5,550): go with the formula — source-book editing is not trusted
+  over its own printed math. The typed grid (EPIC EXPERIENCE AWARDS.txt, the test pins, and
+  `mechanics.epicExperienceAwards`) now carries 5,550, making the whole grid formula-consistent; the
+  printed 5,500 is recorded in pending-rules.md for provenance. Supersedes the deviation note in the
+  previous entry.

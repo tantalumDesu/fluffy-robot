@@ -2050,9 +2050,10 @@ points span both books: `award_for` reads the printed cell at levels 1–40 and 
 above (eight or more CRs apart raises as ad hoc, per both tables' notes), and
 `creature_count_options` / `encounter_levels_for_group` / `mixed_pair_for_el` follow Table 3–1 at EL
 20 and below and Table 3–8 above — levels without a printed row (31st–39th, above 40th) instantiate
-the printed "Any" row (`experience_rules.instantiate_epic_row`). One printed cell deviates from its
-own formula (37th × CR 35: printed 5,500, formula 5,550) and is typed as printed with the deviation
-pinned in tests.
+the printed "Any" row (`experience_rules.instantiate_epic_row`). The printed table itself breaks its
+formula at one cell (37th × CR 35 prints 5,500 against 37 × 150 = 5,550); the DM adjudicated the
+formula value (2026-12-14), so the typed grid is formula-consistent and the print is recorded in
+[pending decisions](pending-rules.md#epic-encounter-and-experience-award-questions-elh-tables-38-39).
 
 ## DM scene rules
 

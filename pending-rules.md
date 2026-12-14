@@ -15,9 +15,11 @@ Awards), and the surrounding prose ("Running an Epic Game", ch. 3) are task-auth
 (2026-12-14), transcribed from three scans and flagged for DM verification against the DM's copy.
 Open questions:
 
-- **One deviant award cell:** the 37th-level row at CR 35 prints **5,500** where the printed formula
-  (37 × 150) gives 5,550. Both scans agree on the print. Typed as printed and pinned in tests;
-  adjudicate like the 525/25,200 DMG cells (keep the print or apply the formula).
+- **One deviant award cell (RESOLVED 2026-12-14):** the 37th-level row at CR 35 prints **5,500**
+  where the printed formula (37 × 150) gives 5,550; both scans agree on the print. DM ruling: go
+  with the formula — source-book editing is not trusted over its own printed math. The typed cell is
+  **5,550** and the whole typed grid is formula-consistent; the printed 5,500 is kept here for
+  provenance.
 - **Rows 31st–39th (and above 40th) have no printed table row:** the printed "Any" rule row (EL–1,
   EL, EL+1 | EL–2 | … | EL–1 + EL–3) generates them, and the runtime instantiates it as printed
   rule. Confirm that mechanical application is wanted for levels outside the printed rows.

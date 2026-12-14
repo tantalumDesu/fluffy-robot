@@ -1558,7 +1558,7 @@ def epic_experience_awards_catalog():
     # Printed anchors: the chain-B odd-delta cells and the half-up rounds.
     anchors = {(21, 14): 525, (21, 21): 6300, (21, 28): 67200, (23, 16): 575,
                (23, 17): 863, (25, 22): 2500, (27, 20): 675, (27, 21): 1013,
-               (30, 30): 9000, (33, 28): 1650, (37, 31): 1388, (40, 40): 12000}
+               (30, 30): 9000, (33, 28): 1650, (37, 31): 1388, (37, 35): 5550, (40, 40): 12000}
     for (level, cr), expected in anchors.items():
         row = next(r for r in table_rows if r['minLevel'] == level)
         if row['awardsByCr'].get(str(cr)) != expected:
