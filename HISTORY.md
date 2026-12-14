@@ -3113,7 +3113,7 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   `mechanics.objectHitPointsByTypeId` (SPECIAL ATTACKS.txt; consumed by tools/combat_maneuvers.py).
   See core-first-design.md and DRIFT-AUDIT.md.
 
-## 2026-12-14 — Goods catalogue into the core
+## 2026-12-14 — Goods catalogue into the core (4628a14)
 
 - The generator's goods data (gem names, 240 art designs, embellishment profiles) becomes the typed
   `treasure.goodsCatalogue` entry; `tools/treasure_goods.json` remains the intake and authoring
