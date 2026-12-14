@@ -2,6 +2,11 @@
 from fractions import Fraction
 import re
 
+try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
 if __package__:
     from .tactical_speed import reduced_speed
     from .improved_familiars import check_improved_familiar
@@ -204,7 +209,7 @@ def project_mount(core, definition, *, creature_sheet=None, rider_size_id, rider
     if armor_stats and sheet.get('armorClass'):
         current = sheet['armorClass']
         dex = sheet.get('abilityScores', definition['abilityScores']).get('dex')
-        dex_mod = (dex - 10) // 2 if dex is not None else 0
+        dex_mod = 0 if dex is None else ability_modifier(dex)
         dex_delta = min(dex_mod, armor_stats['maxDexBonus']) - dex_mod
         bonus = armor_stats['armorClassBonus']
         projected_ac = dict(normal=current['normal'] + bonus + dex_delta, touch=current['touch'] + dex_delta,

@@ -10,6 +10,11 @@ prose states. Canon: INTELLIGENT & ARTIFACTS.txt.
 import re
 from copy import deepcopy
 
+try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
 FILE = 'INTELLIGENT & ARTIFACTS.txt'
 
 CELL_CODES = {'Chaotic good': 'CG', 'Chaotic neutral': 'CN', 'Chaotic evil': 'CE',
@@ -519,7 +524,7 @@ def _instance(inventory, instance_id):
 
 
 def _ability_bonus(score):
-    return (score - 10) // 2
+    return ability_modifier(score)
 
 
 def bind_intelligence(core, inventory, instance_id, *, receipt, scores_by_ability,

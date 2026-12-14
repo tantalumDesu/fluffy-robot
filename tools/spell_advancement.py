@@ -1,6 +1,11 @@
 """Replay ordinary known-spell choices and effective prestige casting targets."""
 from collections import Counter
 
+try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
 from .epic_spell_feats import epic_known_levels
 from .spellcasting import slot_budget, spellcasting_levels
 
@@ -70,7 +75,7 @@ def record_casting_choices(core, actor, prior, history, choices, *, prior_scores
             old_highest = max((n for pool, n in old_budget if pool == 'regular'), default=-1)
             initial = not previous
             extra_cantrip = not initial and (highest > old_highest or current == 20)
-            required = max(0, (score - 10) // 2) + int(extra_cantrip) if initial or extra_cantrip else 0
+            required = max(0, ability_modifier(score)) + int(extra_cantrip) if initial or extra_cantrip else 0
             if (len(learned) != required or (extra_cantrip and not any(levels[k] == 0 for k in learned))
                     or any(levels[k] > highest for k in learned) or swap):
                 raise ValueError('Choose the required Magewright mastery spells, including the extra cantrip when due')

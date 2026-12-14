@@ -256,3 +256,134 @@ from tools.treasure import _magic_item, _mundane_item, _tables
 print(_magic_item('minor', SequenceRng([82, 1]), _tables()))
 print(_mundane_item(SequenceRng([18, 1, 91, 1]), _tables()))
 ```
+
+---
+
+# Treasure-hoard audit: non-material findings and fixes
+
+Scope: the material-appraisal findings (art objects appraised from object material) are out of scope
+here and ship as designed. Everything else in the treasure pipeline is supposed to be DMG-compliant
+against `TREASURE TABLES.txt`; this document records the five non-material findings and how
+`tools/treasure.py` now addresses each. Unit tests in `tools/test_treasure.py` pin every fix
+(`python3 -m unittest discover -s tools -t .`, 2,788 tests, plus `python3 tools/verify.py`).
+
+## 1. Duplicate source tables silently shadowed each other
+
+**Finding.** `_table(name)` returned the first table with a matching name and ignored any later
+duplicates. `TREASURE TABLES.txt` defines _Melee Weapon Special Abilities_ twice (lines ~529 and
+~601) as exact duplicates, and a conflicting redefinition would have been silently ignored in the
+same way.
+
+**Fix.** `_table` now finds all same-name definitions: identical duplicates (same headers and cells,
+ignoring line numbers) collapse to the first; differing duplicates raise `ValueError`. A same-name
+exact match always wins over a prefix match (e.g. 'Weapons' vs 'Melee Weapon Special Abilities'),
+and an ambiguous prefix match raises instead of guessing. Pinned by
+`test_table_duplicate_definitions_reject_conflicting_content` and the frozen row-coverage test that
+exercises the merged 46-row ability table.
+
+## 2. Mundane items were not linked to the catalogue
+
+**Finding.** `_mundane_item` and `_mundane_leaf` returned source display names only ('Lock, simple',
+'Shortspear, masterwork'). No `coreItemId`/`baseItemId`, so weights and tooltips could not attach,
+and source footnote digits leaked into names ('Quarterstaff2, masterwork' from 'Quarterstaff2'
+cells).
+
+**Fix.** A staged matcher, `_stock_lookup(name, kinds, price_gp)`, resolves every mundane name
+against `inventory.itemsById` in restricted kind pools (weapons/ammunition, armor/ shields, gear),
+failing closed:
+
+- footnote digits are stripped from names before display and matching;
+- alias stages try the full name, paren-stripped name, and masterwork/darkwood-qualified variants,
+  then unique token-subset and prefix fallbacks;
+- a known source price cross-checks the candidate whenever no qualifier and compatible bundle counts
+  make the prices comparable — a mismatch rejects the candidate;
+- a direct match sets `coreItemId`; a qualified or different-bundle variant sets `baseItemId`
+  (masterwork weapons point at the plain weapon's id, 50-bolt bundles at the stock pack, and so on);
+  a small ambiguous set sets `itemChoices` plus a `choose-stock-variant` follow-up, matching the
+  potion convention;
+- anything that cannot be resolved is flagged `unresolved-catalogue-item` rather than guessed.
+
+Footnote forms ('Axe, orc double2', 'Specific Shield3') are stripped for both weapon rows and
+specific-item tables. Pinned by `test_every_mundane_source_name_resolves_or_is_flagged`,
+`test_every_weapon_source_name_resolves_or_is_flagged`, and the seeded-3rd-level test that now
+asserts `armor:studded-leather`, `gear:lock-very-simple`, and `weapon:shortspear` resolve with
+weights attached.
+
+## 3. Price schema was incomplete and internal-only
+
+**Finding.** Weapons kept the raw source cell as `marketPrice` ('+302 gp 5 sp'); gear leaves carried
+gp prices only; scroll spell rows hid the catalogue `priceCp` behind their `itemId` lookup; specific
+armour/shields had no parseable price at all; and magic-item wrappers buried prices inside
+`details`, so `treasure_value` scraped display strings.
+
+**Fix.** Consistent fields across item kinds:
+
+- every priced entry carries `priceCp` (total copper) and a `marketPrice` display ('302 gp 5 sp');
+  weapons also keep the untouched cell as `sourcePriceText`;
+- mundane leaves gain `priceCp` (unit x quantity) and IDs; weapons and armour gain IDs per finding
+  2; specific armour/shields gain a parsed `priceCp` while keeping their raw `Market Price` (they
+  are deliberately unpriced custom items and receive no follow-up flag — see gaps below);
+- `_magic_item` wrappers hoist `priceCp` and `baseItemId`/`coreItemId`/`itemChoices` to the top
+  level alongside `item` (the wand precedent), so consumers never dereference `details` for money;
+- scrolls price from the canonical `magicAccessoryTables` rows (base + applicable components only,
+  e.g. _reincarnate_ at 170 gp = 70 gp base + 1,000 gp material): each spell row carries `priceCp`,
+  the scroll carries the sum as top-level `priceCp` and `marketPrice`, and single-spell scrolls
+  expose `coreItemId`. A scroll whose spells cannot be priced is flagged `unresolved-scroll-price`.
+
+Pinned by the spears test (both tables),
+`test_scrolls_expose_catalogue_prices_and_single_spell_core_item`,
+`test_mundane_treasure_uses_catalogue_market_prices`, and the existing scroll-spell id tests.
+
+## 4. Treasure expectation dropped the above-20 major items
+
+**Finding.** `treasure_value` returned the 20th-level table value (80,000 gp) unchanged for epic
+levels and reported the extra major-item count without valuing it, so expected hoard value sat far
+below the DMG curves (measured 0.68x at EL 1 and ~0.95x at EL 10-20).
+
+**Fix.** `treasure_value` now reports `baseValueGp` (the EL 1-20 row), the additional major-item
+count read from the canon cells (21st +1 ... 30th +42), and their expected value using the canon
+_Average Treasure Results_ row _Major magic item_ (40,000 gp):
+`valueGp = baseValueGp + additionalMajorItemsValueGp`, with `majorItemAverageGp` exposed. L21 =
+120,000 gp, L30 = 1,760,000 gp. Measured generated-hoard means now match expectation (300-sample
+ratios L1 1.02, L5 1.06, L10 0.99, L15 0.99, L20 1.00, L21 1.04, L30 1.06). Pinned by
+`test_treasure_value_reports_base_and_expected_major_item_value`.
+
+## 5. Epic merges mislabelled mixed hoards and hid follow-ups
+
+**Finding.** `generate_treasure` relabelled the item block `kind='magic'` and `tier='major'`
+whenever extra majors were merged — including blocks that held mundane items or minor/medium magic
+items — and the top-level `followUpRequired` looked only at items, never at appraised goods.
+
+**Fix.** The merge labels `kind='magic', tier='major'` only for a block that was empty (`none`) or
+already all-major; a mundane base becomes `mixed` and minor/medium bases lose the block-level `tier`
+(each item still carries its own); `extraMajorItems` reports the count. Top-level `followUpRequired`
+now aggregates over items _and_ goods (material appraisal can raise `unresolved-identity` and
+friends on art entries). Pinned by `test_epic_results_label_the_item_block_and_report_extra_count`
+and the extended epic tests.
+
+## Honest gaps (flagged, never invented)
+
+- **Lock, superior (150 gp)** — no such stock item exists (the catalogue has very
+  simple/average/good/amazing). Flagged `unresolved-catalogue-item`; the source item and price are
+  still reported. Canon intake is the DM's work.
+- **Darkwood Shield (257 gp)** — the source cell does not say which shield base; five stock shields
+  match the name and the price matches none. Flagged rather than guessed.
+- **Bolts, repeating crossbow (50)** — no stock repeating-crossbow bolt bundle exists. Flagged.
+- **Crossbow, repeating, masterwork** — the source category does not say heavy or light; reported as
+  `itemChoices` [repeating heavy, repeating light] with a `choose-stock-variant` follow-up (potion
+  convention).
+- **Specific armour/shields/weapons** — deliberately unpriced custom items in the canon tables; they
+  report the raw `Market Price` and a parsed `priceCp` when the cell is a plain number, but receive
+  no `unresolved-*` follow-up (they are complete game items; only the stock-catalogue link is
+  inherently absent).
+- **Bundle sizes** — source ammunition bundles (50) point at the stock packs (20/10/5) via
+  `baseItemId` while the name keeps the rolled count; quantities are not scaled onto catalogue
+  weights (each rolled entry carries the stock item's unit weight; multi-item quantities are
+  addressed by the item-weights integration work, not here).
+
+## Verification
+
+- `python3 -m unittest discover -s tools -t .` — 2,788 tests, OK.
+- `python3 tools/verify.py` — all verification checks passed.
+- Seeded hoard means vs `treasureValue.valueGp` at EL 1/5/10/15/20/21/30 — ratios 0.99-1.06 (was
+  0.68-0.97 before these fixes).

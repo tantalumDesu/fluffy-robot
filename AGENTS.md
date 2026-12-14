@@ -5,6 +5,10 @@ in the same change. This applies across all rule areas, not just creature and ve
 
 - Keep canonical facts in their owning source or rule record. Prefer parsing explicit source
   structures over duplicating constants in helpers or tooltips.
+- Name matching has three owned shapes: `source_text.normalized` (prose comparison),
+  `treasure._normalize_name` (alphanumeric catalogue keys), and `summon_creatures._normalize`
+  (footnote and scope markers). Reuse the one that fits instead of adding a fourth. Market-price
+  text parses through `magic_item_prices.price_to_cp` only.
 - Check that new rule records are discoverable in `ruleTooltips`. Where a helper already calculates
   a contextual result, add or update a projection binding in `tools/tooltip_catalog.py` and test it
   against actual helper output. Use a reference entry for prose or adjudication that has no reliable

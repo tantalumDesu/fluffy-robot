@@ -19,6 +19,7 @@ Campaign-variant tokens (`campaign_variants`) are registry-validated against
 silently disabled gate.
 """
 from tools import variant_kit
+from tools.ability_scores import ability_modifier
 _MAX_TRAITS = 2
 _MAX_FLAWS = 2
 
@@ -34,12 +35,8 @@ def _records(core, kind, ids):
     return records
 
 
-def _ability_modifier(score):
-    return (score - 10) // 2
-
-
 def _ability_modifier_total(ability_scores):
-    return sum(_ability_modifier(score) for score in ability_scores.values())
+    return sum(ability_modifier(score) for score in ability_scores.values())
 
 
 def traits_and_flaws_plan(core, *, trait_ids=(), flaw_ids=(), ability_scores=None,

@@ -1,11 +1,15 @@
 """Generated component facts and per-cast checks against confirmed actor state."""
 import re
 
-
 if __package__:
     from .condition_rules import condition_policies
+    from .magic_item_prices import PRICE_AMOUNT_PATTERN
 else:
     from condition_rules import condition_policies
+    from magic_item_prices import PRICE_AMOUNT_PATTERN
+
+_PRICE_AMOUNTS = re.compile(r'\b' + PRICE_AMOUNT_PATTERN + r'\b', re.I)
+
 
 def component_profile(spell):
     components = spell['components']
@@ -15,9 +19,9 @@ def component_profile(spell):
     if spell['id'] == 'binding':
         material.extend(p for p in text.split('\n\n') if p.startswith('In addition to the specially made props'))
     named = [p for p in material if re.match(r'(?:[\w /-]+ )?material components?\s*:', p, re.I)]
-    priced = [p for p in material if re.search(r'\b\d[\d,.]*\s*(?:gp|sp|cp)\b', p, re.I)]
-    amounts = {(amount.replace(',', ''), unit.lower()) for p in priced for amount, unit in
-               re.findall(r'\b(\d[\d,.]*)\s*(gp|sp|cp)\b', p, re.I)}
+    priced = [p for p in material if _PRICE_AMOUNTS.search(p)]
+    amounts = {(amount.replace(',', ''), unit.lower()) for p in priced
+               for amount, unit in _PRICE_AMOUNTS.findall(p)}
     return dict(codes=codes, divineAlternatives=re.findall(r'\b(M|F)\s*/\s*DF\b', components['raw']),
                 material=dict(kind='priced' if priced else 'unpriced',
                               requiresActualItem=bool(priced),

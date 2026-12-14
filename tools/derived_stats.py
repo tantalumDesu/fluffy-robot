@@ -2,6 +2,11 @@
 from functools import partial
 from fractions import Fraction
 
+try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
 from .reputation import reputation_plan
 from . import variant_kit
 from .tactical_speed import reduced_speed
@@ -402,7 +407,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             if abilities[ability] is not None:
                 abilities[ability] = score
     nonability = core['mechanics']['abilityScoreNonability']
-    ability_mod = {key: nonability['modifier'] if value is None else (value - 10) // 2
+    ability_mod = {key: nonability['modifier'] if value is None else ability_modifier(value)
                    for key, value in abilities.items()}
     limits = (None if abilities['str'] is None else
               dict(lightLb=0, mediumLb=0, heavyLb=0) if abilities['str'] == 0 else

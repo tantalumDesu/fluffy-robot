@@ -26,6 +26,11 @@ gating them is the audit's standing next step.
 import json
 import math
 import re
+
+try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
 import sys
 from pathlib import Path
 
@@ -462,7 +467,7 @@ def check_sheet_census(core):
         str_score = record['abilityScores']['str']
         grapple = record.get('grappleBonus')
         if grapple is not None and str_score is not None:
-            expected_grapple = (bab + (str_score - 10) // 2
+            expected_grapple = (bab + ability_modifier(str_score)
                                 + GRAPPLE_SIZE[record['sizeId']])
             if grapple != expected_grapple:
                 findings.append(('contradiction',

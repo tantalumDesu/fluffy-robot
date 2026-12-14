@@ -2,6 +2,7 @@
 from fractions import Fraction
 
 from .skill_rules import skill_definition
+from .ability_scores import ability_modifier
 
 
 def project_recorded_skills(core, sheet, source_scores, checks):
@@ -37,7 +38,7 @@ def project_recorded_skills(core, sheet, source_scores, checks):
         if definition.get('trainedOnly') and int(rank) < 1:
             out[key] = dict(sourceTotal=check['total'], total=None, reason='source-check-not-confirmed-as-trained')
             continue
-        ability_delta = (new_score - 10) // 2 - (old_score - 10) // 2
+        ability_delta = ability_modifier(new_score) - ability_modifier(old_score)
         rank_delta = int(rank + gained) - int(rank)
         out[key] = dict(sourceTotal=check['total'], sourceRanks=float(rank) if rank.denominator != 1 else int(rank),
                         addedRanks=float(gained) if gained.denominator != 1 else int(gained),

@@ -1,6 +1,11 @@
 """Source rows for accessory pricing and scroll-generation references."""
 import re
 
+if __package__:
+    from .magic_item_prices import split_price_footnote
+else:
+    from magic_item_prices import split_price_footnote
+
 FILES = ('POTIONS RINGS AND RODS TABLES.txt', 'SCROLLS STAVES AND WANDS TABLES.txt')
 TABLES = {
     'POTIONS AND OILS': 'potions-oils', 'RINGS': 'rings', 'RODS': 'rods',
@@ -45,7 +50,7 @@ def catalog(lines, source, slug, coins, *, files=FILES, table_ids=TABLES, option
             elif key == 'scroll-levels':
                 row.update(spellLevel=int(re.fullmatch(r'(\d+)(?:st|nd|rd|th)?', name)[1]), casterLevel=int(re.fullmatch(r'(\d+)(?:st|nd|rd|th)', value)[1]))
             else:
-                price, footnote = re.fullmatch(r'(.*(?:gp|sp|cp|pp))(\d*)', value).groups()
+                price, footnote = split_price_footnote(value)
                 row.update(priceCp=coins(price), priceText=value)
                 if footnote:
                     row['priceFootnoteMarker'] = footnote

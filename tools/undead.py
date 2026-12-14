@@ -17,6 +17,11 @@ UNDEAD.txt (the SRD skeleton and zombie).
 import re
 
 try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
+try:
     from . import statblock_fields
 except ImportError:  # bare-import fallback
     import statblock_fields
@@ -146,12 +151,13 @@ def _derived_record(figure, template_tables_line):
     dexterity = base['dexterity'] + (-2 if template == 'zombie' else 2)
     natural = 1 if size == 'small' else 2
     size_ac = 1 if size == 'small' else 0
-    total_ac = 10 + size_ac + natural + (dexterity - 10) // 2
-    touch_ac = 10 + size_ac + (dexterity - 10) // 2
-    flat_ac = total_ac - (dexterity - 10) // 2
+    dex_mod = ability_modifier(dexterity)
+    total_ac = 10 + size_ac + natural + dex_mod
+    touch_ac = 10 + size_ac + dex_mod
+    flat_ac = total_ac - dex_mod
     bab = hd // 2
-    str_bonus = (strength - 10) // 2
-    dex_bonus = (dexterity - 10) // 2
+    str_bonus = ability_modifier(strength)
+    dex_bonus = dex_mod
     if template == 'skeleton':
         claw_damage = {3: '1d3', 4: '1d4'}[base['size'] == 'Small' and 3 or 4]
         claw_bonus = bab + str_bonus

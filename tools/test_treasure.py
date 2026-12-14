@@ -6,8 +6,11 @@ from itertools import product
 from unittest.mock import patch
 
 from tools.tooltip_catalog import pointer, tooltip
+from tools.canon_tables import block_tables, heading_rows
 from tools.treasure import (_appraise_art, _appraise_good, _core, _goods_catalogue, _magic_item, _mundane_item,
-                            _pick, _spell_table, _table, _tables, generate_treasure, treasure_value)
+                            _pick, _scroll_item, _spell_table, _stock_lookup, _table, _tables,
+                            generate_treasure, treasure_value, SOURCE)
+from tools.magic_item_prices import price_to_cp
 from tools.treasure_materials import (CATEGORY_LABELS, EXOTIC_MATERIALS, MATERIALS,
                                       expected_material_percent, material_categories,
                                       material_options, material_value_percent, weighted_material)
@@ -537,19 +540,118 @@ class TreasureGeneratorTests(unittest.TestCase):
                 self.assertEqual(prices[key]['priceCp'], gp * 100)
                 item = _mundane_item(SequenceRng([51, group, roll]), self.tables)
                 self.assertEqual(item['item'], base['name'] + ', masterwork')
-                self.assertEqual(item['marketPrice'], f'+{gp} gp')
+                self.assertEqual(item['marketPrice'], f'{gp} gp')
+                self.assertEqual(item['sourcePriceText'], f'+{gp} gp')
+                self.assertEqual(item['priceCp'], gp * 100)
+                self.assertEqual(item['baseItemId'], base['id'])
+                self.assertFalse(item['followUpRequired'])
                 magic = _magic_item('minor', SequenceRng([5, 1, magic_group, roll]), self.tables)
                 self.assertEqual(magic['marketPrice'], f'{2000 + gp:,} gp')
 
+    # Cross-check: TREASURE TABLES.txt cost cells and the typed
+    # magicItemCreation.pricing rows price the same gear from two canon files.
+    # Both paths are source-backed; these tests pin their agreement. Rows whose
+    # two sources disagree are recorded stays, pinned below by value with both
+    # citations in TREASURE-AUDIT.md, never silently reconciled.
+    _MASTERWORK_NAME_ALIASES = {'flail': 'flail, light', 'shuriken (50)': 'shuriken'}
+    _MASTERWORK_PRICE_CONFLICTS = {
+        # TREASURE TABLES.txt Weapon Cost1 bundles price masterwork at +300 plus
+        # the 50-piece base cost; MAGICAL WEAPON TABLES.txt lists a flat 350 gp.
+        'arrows (50)': (30250, 35000),
+        'bolts, crossbow (50)': (30500, 35000),
+        'bullets, sling (50)': (30050, 35000),
+        # TREASURE TABLES.txt 'Shuriken (50)' +310 gp vs MAGICAL WEAPON TABLES.txt
+        # 'Shuriken' +301 gp.
+        'shuriken': (31000, 30100),
+    }
+
+    @staticmethod
+    def _footnote_free(name):
+        return re.sub(r'(?<=\D)\d+$', '', name).strip()
+
+    def test_weapon_cost_cells_agree_with_the_typed_masterwork_prices(self):
+        prices = _core()['inventory']['magicItemCreation']['pricing']['masterworkByNameId']
+        by_name = {self._footnote_free(entry['name']).casefold(): entry
+                   for entry in prices.values()}
+        checked = 0
+        for group in ('Common Melee Weapons', 'Uncommon Weapons', 'Common Ranged Weapons'):
+            rows = _table(group, self.tables)['rows']
+            index = 0
+            while index < len(rows):
+                cells = rows[index]['cells']
+                index += 1
+                if len(cells) < 3 or not re.match(r'^\d', cells[0] or ''):
+                    continue
+                name, cost = cells[1], cells[2]
+                if name.startswith('Ammunition'):
+                    while index < len(rows) and len(rows[index]['cells']) >= 4 \
+                            and not rows[index]['cells'][0]:
+                        name, cost = rows[index]['cells'][2], rows[index]['cells'][3]
+                        index += 1
+                        self._check_masterwork_price(name, cost, by_name)
+                        checked += 1
+                    continue
+                self._check_masterwork_price(name, cost, by_name)
+                checked += 1
+        self.assertEqual(checked, 74)
+
+    def _check_masterwork_price(self, name, cost, by_name):
+        key = self._footnote_free(name).casefold()
+        key = self._MASTERWORK_NAME_ALIASES.get(key, key)
+        cell_cp = price_to_cp(cost)
+        if key in self._MASTERWORK_PRICE_CONFLICTS:
+            entry = by_name[key]
+            self.assertEqual((cell_cp, entry['priceCp']),
+                             self._MASTERWORK_PRICE_CONFLICTS[key], name)
+            return
+        if key == 'bolts, repeating crossbow (50)':
+            self.assertNotIn(key, by_name)  # No typed repeating-crossbow bolt row.
+            return
+        self.assertIn(key, by_name, name)
+        self.assertEqual(by_name[key]['priceCp'], cell_cp, name)
+
+    def test_specific_item_market_cells_agree_with_the_typed_prices(self):
+        prices = _core()['inventory']['magicItemCreation']['pricing']['specificItemsById']
+        by_name = {self._footnote_free(entry['name']).casefold(): entry
+                   for entry in prices.values()}
+        checked = 0
+        for group in ('Specific Weapons', 'Specific Armors', 'Specific Shields'):
+            for row in _table(group, self.tables)['rows']:
+                cells = row['cells']
+                if len(cells) < 3:
+                    continue
+                name, price_cell = cells[-2], cells[-1]
+                entry = by_name[self._footnote_free(name).casefold()]
+                self.assertEqual(entry['marketPriceCp'], price_to_cp(price_cell),
+                                 f'{group}: {name}')
+                checked += 1
+        self.assertEqual(checked, 54)
+
+    def test_canon_table_readers_agree_on_shared_tables(self):
+        lines = SOURCE.read_text(encoding='utf-8').splitlines()
+        blocks = {table['name']: table for table in block_tables(lines)}
+        for tier in ('Minor', 'Medium', 'Major'):
+            name = f'{tier} Wondrous Items'
+            generic = list(heading_rows(lines, f'Table: {name}'))
+            block = [(row['line'], row['cells']) for row in blocks[name]['rows']]
+            self.assertEqual(generic, block, name)
+            self.assertTrue(block, name)
+
     def test_seeded_mundane_items_resolve_nested_weapon_and_gear_tables(self):
         result = generate_treasure(3, rng=random.Random(0))
-        self.assertEqual(result['items']['kind'], 'mundane')
         items = result['items']['items']
         self.assertEqual(items[0]['item'], 'Masterwork studded leather')
         self.assertEqual(items[0]['size'], 'Medium')
+        self.assertEqual(items[0]['baseItemId'], 'armor:studded-leather')
+        self.assertEqual(items[0]['priceCp'], 17500)
         self.assertEqual(items[1]['item'], 'Lock, simple')
         self.assertEqual(items[1]['totalMarketPriceGp'], 20)
+        self.assertEqual(items[1]['coreItemId'], 'gear:lock-very-simple')
+        self.assertEqual(items[1]['priceCp'], 2000)
         self.assertEqual(items[2]['item'], 'Shortspear, masterwork')
+        self.assertEqual(items[2]['baseItemId'], 'weapon:shortspear')
+        self.assertEqual(items[2]['priceCp'], 30100)
+        self.assertEqual(items[2]['marketPrice'], '301 gp')
         self.assertFalse(any(item['followUpRequired'] for item in items))
 
     def test_every_magic_category_roll_resolves_to_a_source_table(self):
@@ -580,6 +682,138 @@ class TreasureGeneratorTests(unittest.TestCase):
         with patch('tools.treasure.SOURCE') as source:
             source.read_text.return_value = '21st \t +1 \n'
             self.assertEqual(treasure_value(21, self.tables)['additionalMajorItems'], 1)
+
+    def test_treasure_value_reports_base_and_expected_major_item_value(self):
+        value = treasure_value(30, self.tables)
+        self.assertEqual(value['baseValueGp'], 80000)
+        self.assertEqual(value['majorItemAverageGp'], 40000)
+        self.assertEqual(value['additionalMajorItems'], 42)
+        self.assertEqual(value['additionalMajorItemsValueGp'], 42 * 40000)
+        self.assertEqual(value['valueGp'], 80000 + 42 * 40000)
+        self.assertEqual(treasure_value(21, self.tables)['valueGp'], 120000)
+        self.assertEqual(treasure_value(5, self.tables)['valueGp'], 1600)
+
+    def test_epic_results_label_the_item_block_and_report_extra_count(self):
+        result = generate_treasure(21, rng=SequenceRng([1, 1, 1, 76, 100]))
+        self.assertEqual(result['items']['kind'], 'magic')
+        self.assertEqual(result['items']['tier'], 'major')
+        self.assertEqual(result['items']['extraMajorItems'], 1)
+        self.assertEqual(result['treasureValue']['baseValueGp'], 80000)
+        self.assertEqual(result['treasureValue']['valueGp'], 120000)
+        self.assertFalse(result['followUpRequired'])
+
+    def test_goods_report_total_base_value(self):
+        seen = False
+        for seed in range(20):
+            goods = generate_treasure(3, rng=random.Random(seed))['goods']
+            if goods.get('items'):
+                seen = True
+                self.assertEqual(goods['totalBaseValueGp'],
+                                 sum(item['baseValueGp'] for item in goods['items']))
+                self.assertEqual(goods['totalValueCp'],
+                                 sum(item['valueCp'] for item in goods['items']))
+        self.assertTrue(seen)
+
+    def test_scrolls_expose_catalogue_prices_and_single_spell_core_item(self):
+        scroll = _scroll_item('minor', SequenceRng([1, 1, 1, 1]), self.tables)
+        self.assertEqual(scroll['spellCount'], 1)
+        self.assertEqual(scroll['priceCp'], scroll['spells'][0]['priceCp'])
+        self.assertTrue(scroll['priceCp'] > 0)
+        gp, sp = divmod(scroll['priceCp'], 100)
+        expected = f'{gp:,} gp' + (f' {sp} sp' if sp else '')
+        self.assertEqual(scroll['marketPrice'], expected)
+        self.assertEqual(scroll['coreItemId'], scroll['spells'][0]['itemId'])
+        self.assertFalse(scroll['followUpRequired'])
+
+    def test_table_duplicate_definitions_reject_conflicting_content(self):
+        first = {'name': 'Bogus', 'headers': ['d%'], 'rows': [{'cells': ['01–100'], 'line': 1}]}
+        same = {'name': 'Bogus', 'headers': ['d%'], 'rows': [{'cells': ['01–100'], 'line': 9}]}
+        conflict = {'name': 'Bogus', 'headers': ['d%'], 'rows': [{'cells': ['01–90'], 'line': 9}]}
+        self.assertEqual(_table('Bogus', [first, same]), first)
+        with self.assertRaises(ValueError):
+            _table('Bogus', [first, conflict])
+
+    def test_every_mundane_source_name_resolves_or_is_flagged(self):
+        rows = _table('Mundane Items', self.tables)['rows']
+        unresolved = []
+        choices = {}
+        category = None
+        for row in rows:
+            cells = row['cells']
+            text = cells[-1]
+            if text == 'Alchemical item':
+                category = 'alch'
+                continue
+            if text.startswith('Armor (roll'):
+                category = 'armor'
+                continue
+            if text in ('Weapons', 'Tools and gear'):
+                category = 'weapons' if text == 'Weapons' else 'gear'
+                continue
+            if text in ('Darkwood', 'Masterwork shield'):
+                category = 'darkwood' if text == 'Darkwood' else 'mwshield'
+                continue
+            price = (re.search(r', ([\d,]+) gp each\)', text)
+                     or re.search(r'\(([\d,]+) gp\)', text))
+            price_gp = int(price[1].replace(',', '')) if price else None
+            if category in ('darkwood', 'mwshield'):
+                prefix = 'Darkwood' if category == 'darkwood' else 'Masterwork'
+                name = f'{prefix} {text}'.partition(' (')[0]
+                kinds = {'armor', 'shield'}
+            elif category in ('alch', 'gear'):
+                name = text.partition(' (')[0]
+                kinds = {'gear'}
+            elif category == 'armor':
+                name = text.partition(' (')[0]
+                kinds = {'armor', 'shield'}
+            else:
+                continue
+            field, item_id, detail = _stock_lookup(name, kinds, price_gp)
+            if field is None:
+                unresolved.append(name)
+            elif field == 'itemChoices':
+                choices[name] = [choice['itemId'] for choice in detail]
+        self.assertEqual(sorted(unresolved),
+                         ['Darkwood Shield', 'Lock, superior'])
+        self.assertEqual(choices, {})
+
+    def test_every_weapon_source_name_resolves_or_is_flagged(self):
+        unresolved = []
+        choices = {}
+        for group in ('Common Melee Weapons', 'Uncommon Weapons', 'Common Ranged Weapons'):
+            rows = _table(group, self.tables)['rows']
+            index = 0
+            while index < len(rows):
+                cells = rows[index]['cells']
+                index += 1
+                if len(cells) < 3:
+                    continue
+                name = cells[1]
+                if name.startswith('Ammunition'):
+                    while index < len(rows) and len(rows[index]['cells']) >= 4 \
+                            and not rows[index]['cells'][0]:
+                        name = rows[index]['cells'][2]
+                        index += 1
+                        self._lookup_weapon(name, unresolved, choices)
+                    continue
+                if not re.match(r'^\d', cells[0] or ''):
+                    continue
+                self._lookup_weapon(name, unresolved, choices)
+        self.assertEqual(sorted(unresolved), ['Bolts, repeating crossbow (50)'])
+        self.assertEqual(choices,
+                         {'Crossbow, repeating': ['weapon:crossbow-repeating-heavy',
+                                                  'weapon:crossbow-repeating-light']})
+
+    def _lookup_weapon(self, name, unresolved, choices):
+        name = re.sub(r'(?<=\D)\d+$', '', name).strip()  # Source footnote digits.
+        field, item_id, detail = _stock_lookup(f'{name}, masterwork',
+                                               {'weapon', 'ammunition'}, None)
+        if field is None:
+            unresolved.append(name)
+        elif field == 'itemChoices':
+            choices[name] = [choice['itemId'] for choice in detail]
+        else:
+            self.assertIsNotNone(item_id)
 
     def test_epic_levels_add_major_items_even_without_base_items(self):
         for level, count in enumerate((1, 2, 4, 6, 9, 12, 17, 23, 31, 42), 21):

@@ -4,7 +4,6 @@ This is a refresh/migration pass over existing grouped JSON, not a full rebuild
 from canon text; some fields intentionally survive from the prior core.
 """
 import argparse
-from decimal import Decimal
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -18,7 +17,8 @@ if __package__:
     from .item_weapon_rules import catalog as item_weapon_catalog
     from .magic_item_catalog import catalog as magic_item_creation_catalog
     from .magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers, link_rod_powers
-    from .magic_item_prices import _coins as magic_price_coins
+    from .magic_item_prices import price_to_cp as magic_price_coins
+    from .canon_tables import heading_rows
     from .casting_rules import casting_catalog, extend_recovery
     from .spell_components import annotate_divine_focus_items, component_profile, component_rules
     from .carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
@@ -77,7 +77,8 @@ else:
     from item_weapon_rules import catalog as item_weapon_catalog
     from magic_item_catalog import catalog as magic_item_creation_catalog
     from magic_accessory_tables import catalog as magic_accessory_tables, link_definitions, link_named_items, link_spell_stock, link_metamagic_rods, link_reference_accessories, trigger_skill_rule, activation_timing_catalog, wondrous_catalog, creation_charges, link_ring_powers, link_rod_powers
-    from magic_item_prices import _coins as magic_price_coins
+    from magic_item_prices import price_to_cp as magic_price_coins
+    from canon_tables import heading_rows
     from casting_rules import casting_catalog, extend_recovery
     from spell_components import annotate_divine_focus_items, component_profile, component_rules
     from carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
@@ -256,13 +257,7 @@ def number(text, unit=''):
 
 
 def copper(text):
-    match = re.fullmatch(r'([+]?\d[\d,]*(?:\.\d+)?) (gp|sp|cp|pp)', text)
-    if match:
-        n, unit = match.groups()
-        value = Decimal(n.replace(',', '')) * {'gp': 100, 'sp': 10, 'cp': 1, 'pp': 1000}[unit]
-        if value == int(value):
-            return int(value)
-    return None
+    return magic_price_coins(text, strict=False)
 
 
 def index(rows):
@@ -276,12 +271,7 @@ def index(rows):
 
 
 def table(file, heading):
-    text = lines(file)
-    start = text.index(heading) + 2
-    for i in range(start, len(text)):
-        if not text[i].strip():
-            break
-        yield i + 1, [cell.strip() for cell in text[i].split('\t')]
+    yield from heading_rows(lines(file), heading)
 
 
 def treasure_market_row(heading, name):

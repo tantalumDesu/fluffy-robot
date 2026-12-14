@@ -114,10 +114,10 @@ def quote_creation(core, *, feat_id, item_id=None, spell_id=None, caster_level=N
             if level > 3:
                 raise ValueError(f'A potion carries a 3rd-level or lower spell '
                                  f'(the spell is {level}th)')
-            base_price_gp = level * caster_level * 50
+            base_price_gp = level * caster_level * rule['basePriceGpPerSpellLevelCasterLevel']
             item_id = _potion_item(core, spell_id)
         elif feat_id == 'scribe-scroll':
-            base_price_gp = level * caster_level * 25
+            base_price_gp = level * caster_level * rule['basePriceGpPerSpellLevelCasterLevel']
             item_id = _scroll_item(core, spell_id, level)
             profile = spell['componentProfile']
             if profile.get('material'):
@@ -131,7 +131,7 @@ def quote_creation(core, *, feat_id, item_id=None, spell_id=None, caster_level=N
             if level > 4:
                 raise ValueError(f'A wand carries a 4th-level or lower spell '
                                  f'(the spell is {level}th)')
-            base_price_gp = caster_level * level * 750
+            base_price_gp = caster_level * level * rule['basePriceGpPerSpellLevelCasterLevel']
             item_id = _wand_item(core, spell_id, level)
             charges = core['inventory']['magicAccessoryTables']['creationChargesByFamilyId'][
                 'wand']

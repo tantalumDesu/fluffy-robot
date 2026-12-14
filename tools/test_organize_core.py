@@ -3,6 +3,7 @@ import unittest
 
 from tools.character_advancement import apply_xp_award, character_level_grants, level_for_xp, minimum_xp
 from tools.core_cache import load_core
+from tools.magic_item_prices import price_to_cp
 from tools.organize_core import GROUPS, PATH, ROOT, build, lines
 
 
@@ -152,6 +153,48 @@ class CoreTest(unittest.TestCase):
                 self.assertEqual(item['weightLb'], float(row[3]), entry['name'])
         self.assertEqual(items['gear:backpack-empty']['weightLb'], 2)
         self.assertEqual(items['gear:fishhook']['weightLb'], 0.01)
+
+    def test_mundane_prices_match_source(self):
+        # Drift guard (DRIFT-AUDIT.md D1): the price column is denominated in gold
+        # pieces ("Price (GP)"), so a bare cell parses through the canonical price
+        # parser with its unit appended.
+        items = self.core['inventory']['itemsById']
+        text = (ROOT / 'MUNDANE ITEMS.txt').read_text(encoding='utf-8').splitlines()
+        gear = [item for item in items.values() if item['kind'] == 'gear']
+        for item in gear:
+            for entry in [item, *item.get('aliases', [])]:
+                row = text[entry['source']['line'] - 1].split('\t')
+                self.assertEqual(item['priceCp'], price_to_cp(row[2].strip() + ' gp'), entry['name'])
+
+    @staticmethod
+    def parse_weight_lb(cell):
+        cell = cell.removesuffix(' lb.').lstrip('+')
+        return 0.5 if cell == '1/2' else float(cell)
+
+    def test_weapon_armor_costs_and_weights_match_source(self):
+        # Drift guard (DRIFT-AUDIT.md D2): re-derive every anchored weapon/armor
+        # cost and weight from its WEAPONS.txt / ARMOR.txt row. Canon spells the
+        # priceless cases as 'special' (shields and spiked armor are priced as
+        # armor) and '—' (unarmed strike); those entries carry no price.
+        items = self.core['inventory']['itemsById']
+        sources = {name: (ROOT / name).read_text(encoding='utf-8').splitlines()
+                   for name in ('WEAPONS.txt', 'ARMOR.txt')}
+        checked = 0
+        for item in items.values():
+            for entry in [item, *item.get('aliases', [])]:
+                src = entry.get('source') or {}
+                if src.get('file') not in sources or 'line' not in src:
+                    continue
+                row = sources[src['file']][src['line'] - 1].split('\t')
+                cost = row[1].strip()
+                weight_cell = (row[6] if src['file'] == 'WEAPONS.txt' else row[8]).strip()
+                if cost in ('special', '—', '-'):
+                    self.assertIsNone(item['priceCp'], entry['name'])
+                else:
+                    self.assertEqual(item['priceCp'], price_to_cp(cost), f"{entry['name']} cost {cost!r}")
+                self.assertEqual(item['weightLb'], self.parse_weight_lb(weight_cell), entry['name'])
+                checked += 1
+        self.assertEqual(checked, 98)  # every anchored row; a silent gap is drift
 
     def test_pack_animal_sources_and_purchase_choices(self):
         pack = self.core['inventory']['packAnimalsById']

@@ -6,8 +6,10 @@ resistance, and the order of consumption for distinct pools.
 """
 
 if __package__:
+    from .ability_scores import ability_modifier
     from .game_time import SECONDS, expired, expiry_at
 else:
+    from ability_scores import ability_modifier
     from game_time import SECONDS, expired, expiry_at
 
 
@@ -202,7 +204,7 @@ def current_temporary_hp(instances, now):
 
 def constitution_hp_delta(old_score, new_score, hit_dice):
     """Apply to both current and maximum HP, never to temporary HP pools."""
-    return ((new_score - 10) // 2 - (old_score - 10) // 2) * hit_dice
+    return (ability_modifier(new_score) - ability_modifier(old_score)) * hit_dice
 
 
 def active_effects(instances, catalog, now):

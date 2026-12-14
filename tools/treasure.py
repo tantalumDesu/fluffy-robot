@@ -14,6 +14,13 @@ from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
+if __package__:
+    from .canon_tables import block_tables
+    from .magic_item_prices import price_to_cp
+else:
+    from canon_tables import block_tables
+    from magic_item_prices import price_to_cp
+
 from .treasure_materials import (CATEGORY_LABELS, expected_material_percent, material_categories,
                                  material_options, material_value_percent, uniform_category,
                                  uniform_material, weighted_material)
@@ -54,63 +61,121 @@ def _core_item(name, *, category=None, tier=None):
     return matches[0] if len(matches) == 1 else None
 
 
+_STOCK_KINDS = {'weapon', 'armor', 'shield', 'ammunition', 'gear'}
+
+
+def _price_text_cp(text):
+    """Parse a market-price cell like '+308 gp' or '2,302 gp 5 sp' into total copper."""
+    return price_to_cp(text, strict=False)
+
+
+def _price_display(cp):
+    gp, sp = divmod(cp, 100)
+    parts = [f'{gp:,} gp'] if gp else []
+    if sp:
+        parts.append(f'{sp} sp')
+    return ' '.join(parts) or '0 gp'
+
+
+def _name_tokens(name):
+    return frozenset(re.findall(r'[a-z0-9]+', name.casefold()))
+
+
+def _paren_count(name):
+    match = re.search(r'\((\d+)\)', name)  # Pure-digit parens are bundle counts ('Arrows (20)').
+    return int(match.group(1)) if match else None
+
+
+def _stock_lookup(name, kinds, price_gp=None):
+    """Resolve a mundane treasure name against stock catalogue items; fail closed.
+
+    Returns ``(field, item_id, item)`` where ``field`` is ``coreItemId`` (the same stock item),
+    ``baseItemId`` (a variant: masterwork, darkwood or a different bundle size), or
+    ``itemChoices`` (a unique small set of stock candidates the DM must pick from), or ``None``
+    when nothing resolves. A price mismatch rejects a candidate instead of guessing.
+    """
+    pool = {k: v for k, v in _core()['inventory']['itemsById'].items()
+            if v.get('kind') in kinds}
+    cleaned = re.sub(r'(?<=\D)\d+$', '', str(name)).strip()  # Drop source footnote digits.
+    bare = re.sub(r'\s*\([^)]*\)', ' ', cleaned).strip()
+    keys = []
+    for label in (cleaned, bare):
+        normal = _normalize_name(label)
+        keys.append((normal, None))
+        for qualifier in ('masterwork', 'darkwood'):
+            if normal.startswith(qualifier) and len(normal) > len(qualifier):
+                keys.append((normal[len(qualifier):], qualifier))
+            if normal.endswith(qualifier) and len(normal) > len(qualifier):
+                keys.append((normal[:-len(qualifier)], qualifier))
+    key_count = _paren_count(cleaned)
+    qualifier_words = {qualifier for _, qualifier in keys if qualifier}
+
+    def aliases(item):
+        full = _normalize_name(item['name'])
+        stripped = _normalize_name(re.sub(r'\s*\([^)]*\)', ' ', item['name']))
+        return {full, full.rstrip('s'), stripped, stripped.rstrip('s')}
+
+    def acceptable(item):
+        if qualifier_words or price_gp is None or key_count != _paren_count(item['name']):
+            return True
+        listed = item.get('priceCp')
+        return listed is None or listed == price_gp * 100
+
+    def field_for(item):
+        variant = any(word not in _normalize_name(item['name']) for word in qualifier_words)
+        variant = variant or key_count not in (None, _paren_count(item['name']))
+        return 'baseItemId' if variant else 'coreItemId'
+
+    for key, qualifier in keys:
+        found = [(item_id, item) for item_id, item in pool.items()
+                 if key in aliases(item) and acceptable(item)]
+        if len(found) == 1:
+            item_id, item = found[0]
+            return field_for(item), item_id, item
+    tokens = _name_tokens(bare) - {'masterwork', 'darkwood'}
+    subset = [(item_id, item) for item_id, item in pool.items()
+              if (tokens <= _name_tokens(item['name']) or _name_tokens(item['name']) <= tokens)
+              and acceptable(item)]
+    if len(subset) == 1:
+        item_id, item = subset[0]
+        return field_for(item), item_id, item
+    if 1 < len(subset) <= 4:
+        return 'itemChoices', None, [dict(itemId=item_id, name=item['name'])
+                                     for item_id, item in sorted(subset)]
+    if not subset:
+        key = _normalize_name(bare)
+        prefix = [(item_id, item) for item_id, item in pool.items()
+                  if (key.startswith(_normalize_name(item['name']))
+                      or _normalize_name(item['name']).startswith(key)) and acceptable(item)]
+        if len(prefix) == 1:
+            item_id, item = prefix[0]
+            return field_for(item), item_id, item
+        if 1 < len(prefix) <= 4:
+            return 'itemChoices', None, [dict(itemId=item_id, name=item['name'])
+                                         for item_id, item in sorted(prefix)]
+    return None, None, None
+
+
 @lru_cache(maxsize=2)
 def _tables(path=SOURCE):
     """Extract tabular sections while preserving source row numbers and duplicate headings."""
-    lines = path.read_text(encoding='utf-8').splitlines()
-    found = []
-    i = 0
-    while i < len(lines):
-        if not lines[i].startswith('Table: '):
-            i += 1
-            continue
-        heading = lines[i][7:]
-        inline = heading.split('\t')
-        name = inline[0].strip()
-        headers = [cell.strip() for cell in inline[1:]]
-        if len(inline) > 1:
-            for suffix in (' d%', ' Type', ' Medium'):
-                if name.endswith(suffix):
-                    name = name[:-len(suffix)].strip()
-                    headers.insert(0, suffix.strip())
-                    break
-        start = i + 1
-        if not any(headers):
-            while start < len(lines) and not lines[start].strip():
-                start += 1
-            headers = [cell.strip() for cell in lines[start].split('\t')] if start < len(lines) else []
-            start += 1
-        rows = []
-        j = start
-        while j < len(lines):
-            if lines[j].startswith('Table: '):
-                break
-            if lines[j].strip() and '\t' in lines[j]:
-                cells = [cell.strip() for cell in lines[j].split('\t')]
-                cells += [''] * max(0, len(headers) - len(cells))
-                rows.append({'cells': cells, 'line': j + 1})
-                j += 1
-                continue
-            if not lines[j].strip():
-                lookahead = j + 1
-                while lookahead < len(lines) and not lines[lookahead].strip():
-                    lookahead += 1
-                if lookahead < len(lines) and '\t' in lines[lookahead] and not lines[lookahead].startswith('Table: '):
-                    j = lookahead
-                    continue
-            break
-        found.append({'name': name, 'headers': headers, 'rows': rows, 'line': i + 1})
-        i = max(j, i + 1)
-    return found
+    return block_tables(path.read_text(encoding='utf-8').splitlines())
 
 
 def _table(name, tables=None):
     tables = _tables() if tables is None else tables
-    matches = [t for t in tables if t['name'].casefold() == name.casefold()
-               or t['name'].casefold().startswith(name.casefold() + ' ')]
+    exact = [t for t in tables if t['name'].casefold() == name.casefold()]
+    matches = exact or [t for t in tables
+                        if t['name'].casefold().startswith(name.casefold() + ' ')]
     if not matches:
         raise ValueError(f'Treasure source table not found: {name}')
-    return matches[0]
+    first = matches[0]
+    for other in matches[1:]:
+        if (other['headers'], [row['cells'] for row in other['rows']]) != \
+                (first['headers'], [row['cells'] for row in first['rows']]):
+            raise ValueError(f'Ambiguous source table {name!r}: '
+                             f'{len(matches)} differing tables match the name')
+    return first
 
 
 def _range(cell):
@@ -361,7 +426,8 @@ def _appraise_good(item, rng):
 def _appraise_goods(goods, rng):
     items = [_appraise_good(item, rng) for item in goods['items']]
     total = sum(item['valueCp'] for item in items)
-    return dict(goods, items=items, totalValueCp=total, totalValueGp=total / 100)
+    return dict(goods, items=items, totalBaseValueGp=sum(item['baseValueGp'] for item in items),
+                totalValueCp=total, totalValueGp=total / 100)
 
 
 _MUNDANE_SIMPLE_TABLES = {
@@ -389,6 +455,15 @@ def _mundane_leaf(text, category, rolls, line, rng):
     if unit_price is not None:
         result['marketPriceEachGp'] = unit_price
         result['totalMarketPriceGp'] = unit_price * quantity
+        result['priceCp'] = unit_price * quantity * 100
+    field, item_id, detail = _stock_lookup(name, {'gear'}, unit_price)
+    if field == 'itemChoices':
+        result.update(itemChoices=detail, followUpRequired=True,
+                      followUpReason='choose-stock-variant')
+    elif field:
+        result[field] = item_id
+    else:
+        result.update(followUpRequired=True, followUpReason='unresolved-catalogue-item')
     return result
 
 
@@ -427,9 +502,24 @@ def _mundane_item(rng, tables):
             name, price = nested['cells'][2], nested['cells'][3]
             row = {'sourceLine': nested['line']}
             detail_rolls.append(nested_roll)
-        return {'kind': 'mundane', 'category': label, 'item': f'{name}, masterwork',
-                'marketPrice': price, 'rolls': detail_rolls,
-                'source': {'file': SOURCE.name, 'line': row['sourceLine']}, 'followUpRequired': False}
+        name = re.sub(r'(?<=\D)\d+$', '', name).strip()  # Drop source footnote digits.
+        price_cp = _price_text_cp(price)
+        result = {'kind': 'mundane', 'category': label, 'item': f'{name}, masterwork',
+                  'marketPrice': _price_display(price_cp) if price_cp is not None else price,
+                  'sourcePriceText': price, 'rolls': detail_rolls,
+                  'source': {'file': SOURCE.name, 'line': row['sourceLine']},
+                  'followUpRequired': False}
+        if price_cp is not None:
+            result['priceCp'] = price_cp
+        field, item_id, detail = _stock_lookup(f'{name}, masterwork', {'weapon', 'ammunition'}, None)
+        if field == 'itemChoices':
+            result.update(itemChoices=detail, followUpRequired=True,
+                          followUpReason='choose-stock-variant')
+        elif field:
+            result[field] = item_id
+        else:
+            result.update(followUpRequired=True, followUpReason='unresolved-catalogue-item')
+        return result
     if label.startswith('Armor (roll d%:'):
         size_roll = _die(rng, 100)
         armor_roll = _die(rng, 100)
@@ -465,6 +555,16 @@ def _mundane_item(rng, tables):
                   'rolls': detail_rolls, 'source': source, 'followUpRequired': False}
         if price is not None:
             result['marketPriceGp'] = price
+            result['priceCp'] = price * 100
+            result['marketPrice'] = _price_display(price * 100)
+        field, item_id, detail = _stock_lookup(item_name, {'armor', 'shield'}, price)
+        if field == 'itemChoices':
+            result.update(itemChoices=detail, followUpRequired=True,
+                          followUpReason='choose-stock-variant')
+        elif field:
+            result[field] = item_id
+        else:
+            result.update(followUpRequired=True, followUpReason='unresolved-catalogue-item')
         return result
     subgroup_roll = _die(rng, 100)
     if label == 'Alchemical item':
@@ -566,13 +666,33 @@ def _scroll_item(tier, rng, tables):
         if 'itemChoices' in row:
             spells[-1]['itemChoices'] = row['itemChoices']
     unresolved = any(not spell['itemId'] for spell in spells)
-    return {'tier': tier, 'category': 'Scrolls', 'scrollType': scroll_type,
-            'scrollTypeRoll': scroll_type_roll, 'spellCount': spell_count,
-            'spellLevels': [_row_dict(row) for row in level_rows], 'spells': spells,
-            'item': f'{scroll_type.title()} scroll ({spell_count} spell'
-                    f'{"s" if spell_count != 1 else ""})', 'followUpRequired': unresolved,
-            **({'followUpReason': 'unresolved-scroll-spell'} if unresolved else {}),
-            'source': {'file': SOURCE.name, 'line': level_rows[0]['sourceLine']}}
+    core_rows = _core()['inventory']['magicAccessoryTables']['tablesById'][f'{scroll_type}-scrolls']['rowsById']
+    canonical = {(row.get('spellLevel'), _normalize_name(row['name'])): row
+                 for row in core_rows.values()}
+    price_cp = 0
+    priced = True
+    for spell in spells:
+        entry = canonical.get((spell['level'], _normalize_name(spell['name'])))
+        if entry is not None and entry.get('priceCp') is not None:
+            spell['priceCp'] = entry['priceCp']
+            price_cp += entry['priceCp']
+        else:
+            priced = False
+    result = {'tier': tier, 'category': 'Scrolls', 'scrollType': scroll_type,
+              'scrollTypeRoll': scroll_type_roll, 'spellCount': spell_count,
+              'spellLevels': [_row_dict(row) for row in level_rows], 'spells': spells,
+              'item': f'{scroll_type.title()} scroll ({spell_count} spell'
+                      f'{"s" if spell_count != 1 else ""})', 'followUpRequired': unresolved,
+              **({'followUpReason': 'unresolved-scroll-spell'} if unresolved else {}),
+              'source': {'file': SOURCE.name, 'line': level_rows[0]['sourceLine']}}
+    if priced:
+        result['priceCp'] = price_cp
+        result['marketPrice'] = _price_display(price_cp)
+        if spell_count == 1 and spells[0].get('itemId') and 'itemChoices' not in spells[0]:
+            result['coreItemId'] = spells[0]['itemId']
+    elif not unresolved:
+        result.update(followUpRequired=True, followUpReason='unresolved-scroll-price')
+    return result
 
 
 def _random_armor_or_shield(rng, tables, shield):
@@ -666,8 +786,12 @@ def _resolve_equipment(tier, data, rng, tables, *, weapon):
         roll = _die(rng, 100)
         row = _pick(kind + 's', roll, tier.title(), tables)
         specific = _row_dict(row)
-        return {'item': specific[kind], 'marketPrice': specific['Market Price'],
-                'rolls': [roll], 'sourceLine': row['sourceLine'], 'followUpRequired': False}
+        price_cp = _price_text_cp(specific['Market Price'])
+        result = {'item': specific[kind], 'marketPrice': specific['Market Price'],
+                  'rolls': [roll], 'sourceLine': row['sourceLine'], 'followUpRequired': False}
+        if price_cp is not None:
+            result['priceCp'] = price_cp
+        return result
 
     rolls = []
     if weapon:
@@ -714,6 +838,8 @@ def _resolve_equipment(tier, data, rng, tables, *, weapon):
     result = {'item': name, 'baseType': base, 'baseTypeCost': cost, 'marketPrice': price,
               'specialAbilities': abilities, 'rolls': rolls, 'sourceLine': line,
               'followUpRequired': price is None}
+    if price is not None and (price_cp := _price_text_cp(price)) is not None:
+        result['priceCp'] = price_cp
     if reason:
         result['followUpReason'] = reason
     if weapon:
@@ -774,7 +900,9 @@ def _magic_item(tier, rng, tables):
         detail = _resolve_equipment(tier, item_data, rng, tables, weapon=normalized == 'weapons')
         return {'tier': tier, 'categoryRoll': category_roll, 'category': category,
                 'itemRoll': item_roll, 'marketPrice': detail.get('marketPrice'), 'details': detail,
-                **{k: detail[k] for k in ('item', 'followUpRequired', 'followUpReason') if k in detail},
+                **{k: detail[k] for k in ('item', 'followUpRequired', 'followUpReason',
+                                         'priceCp', 'baseItemId', 'coreItemId', 'itemChoices')
+                   if k in detail},
                 'tableResult': item_data,
                 'source': {'file': SOURCE.name, 'line': item_row['sourceLine']}}
     item_name = next(item_data[key] for key in ('Potion or Oil', 'Ring', 'Rod', 'Staff', 'Wand', 'Item')
@@ -824,6 +952,15 @@ def _ordinal(level):
     return f'{level}{suffix}'
 
 
+def _average_result(tables):
+    """Parse the canon 'Average Treasure Results' table for expected-value constants."""
+    table = next(t for t in tables if t['name'] == 'Average Treasure Results')
+    parsed = {_normalize_name(row['cells'][0]): row['cells'][1] for row in table['rows']}
+    major = parsed.get(_normalize_name('Major magic item'), '0 gp')
+    match = re.search(r'([\d,]+) gp', major)
+    return {'majorItemAverageGp': int(match[1].replace(',', '')) if match else 0}
+
+
 def treasure_value(level, tables=None):
     if type(level) is not int or level < 1 or level > 30:
         raise ValueError('Treasure level must be an integer from 1 through 30')
@@ -843,8 +980,13 @@ def treasure_value(level, tables=None):
                 break
         else:
             raise ValueError(f'No above-20 magic-item count for level {level}')
-    return {'level': level, 'baseLevel': base, 'valueGp': value_gp,
-            'additionalMajorItems': extra_major}
+    major_average = _average_result(tables)['majorItemAverageGp']
+    extra_value = extra_major * major_average
+    return {'level': level, 'baseLevel': base, 'baseValueGp': value_gp,
+            'valueGp': value_gp + extra_value,
+            'additionalMajorItems': extra_major,
+            'additionalMajorItemsValueGp': extra_value,
+            'majorItemAverageGp': major_average}
 
 
 def _treasure_outcome(level, roll, roll_column, tables):
@@ -924,17 +1066,22 @@ def generate_treasure(level, *, rng=None):
     if value['additionalMajorItems']:
         items.setdefault('items', []).extend(_magic_item('major', rng, tables)
                                             for _ in range(value['additionalMajorItems']))
-        items['kind'] = 'magic'
-        if items.get('tier') == 'medium':
-            items.pop('tier')  # Mixed tiers: each item carries its own.
-        else:
+        if items['kind'] == 'none':
+            items['kind'] = 'magic'
             items['tier'] = 'major'
+        elif items['kind'] != 'magic':
+            items['kind'] = 'mixed'  # Mundane plus magic additions.
+            items.pop('tier', None)
+        elif items.get('tier') != 'major':
+            items.pop('tier', None)  # Mixed tiers: each item carries its own.
         items['extraMajorItems'] = value['additionalMajorItems']
     # Draw individual details last so they never shift the encounter's other rolls.
     goods = _appraise_goods(goods, rng)
     _attach_inventory_weights(items, goods)
     return {'level': level, 'treasureValue': value,
-            'followUpRequired': any(item['followUpRequired'] for item in items['items']),
+            'followUpRequired': (any(item.get('followUpRequired') for item in items['items'])
+                                 or any(good.get('followUpRequired')
+                                        for good in goods.get('items', []))),
             'rolls': {'coins': coin_roll, 'goods': goods_roll, 'items': items_roll},
             'coins': coins, 'goods': goods, 'items': items,
             'sources': [{'file': SOURCE.name, 'line': coin_line},
