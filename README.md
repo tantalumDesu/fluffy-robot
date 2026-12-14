@@ -203,6 +203,8 @@ distinction between reference, display, and resolution.
   pinned.
 - [Abilities audit](ABILITIES-AUDIT.md) — class tables from their rate vocabulary, breath-weapon and
   spell-DC derivations, and every creature special ability bridged to its own text.
+- [Magic item audit](MAGIC-ITEM-AUDIT.md) — hoard magic-item generation and the item-creation
+  mechanic: price ladders and policy re-derived, property prices bridged, printed conflicts pinned.
 - [Work history](HISTORY.md) — the historical class of file: the append-only, dated, commit-anchored
   slice record that keeps the audits declarative.
 - [Integration pass plan](INTEGRATION-PASS.md) — the executed five-stage, all-machines composition

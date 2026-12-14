@@ -3069,3 +3069,15 @@ description. No transcription slips: the deviations are printed figures (sample 
 nessian warhound DC 13) and source wordings (fire mephit "racial adjustment"), recorded in
 pending-rules. New guards: tools/test_class_progression.py, tools/test_creature_abilities.py, plus
 the racial statId bridge; see ABILITIES-AUDIT.md.
+
+## 2026-12-14 — Magic item audit: hoard generation and item creation
+
+Verified the hoard generator's magic-item path (source-backed tables, fail-closed ability pricing,
+named-item table prices) and the item-creation mechanic end to end: the crafting policy re-derives
+line by line against MAGIC ITEM CREATION.txt, the price ladders close exactly (weapons n²x2,000,
+armor n²x1,000 over all ten rungs), and all 85 property prices appear in their cited canon table
+cells. Price conflicts adjudicated with the owner: the assassin's dagger table cell was wrong
+(10,302 vs the prose's balanced 18,302) and is corrected at source; the javelin of lightning's cost
+XP 30 was an obvious transcription error for 60 (unique digit repair against its twice-printed
+market) and is corrected; six printed price/cost pairs without an obvious typo repair are pinned for
+owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUDIT.md.

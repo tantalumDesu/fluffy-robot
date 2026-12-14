@@ -672,7 +672,7 @@ Minor	Medium	Major	Specific Weapon	Market Price
 —	38–40	—	Shatterspike	4,315 gp
 —	41–46	—	Dagger of venom	8,302 gp
 —	47–51	—	Trident of warning	10,115 gp
-—	52–57	01–04	Assassin's dagger	10,302 gp
+—	52–57	01–04	Assassin's dagger	18,302 gp
 —	58–62	05–07	Shifter's sorrow	12,780 gp
 —	63–66	08–09	Trident of fish command	18,650 gp
 —	67–74	10–13	Flame tongue	20,715 gp

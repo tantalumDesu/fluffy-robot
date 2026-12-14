@@ -24,7 +24,9 @@ class MagicPriceAuditTest(unittest.TestCase):
     def test_separate_catalogue_check(self):
         row = self.rows["Assassin's Dagger"]
         self.assertEqual(row['Source arithmetic'], 'balanced')
-        self.assertEqual(row['Catalogue vs prose'], 'differs')
+        # Owner ruling 2026-12-14: the table cells were wrong (10,302) against
+        # the prose's balanced 18,302; both tables now read 18,302.
+        self.assertEqual(row['Catalogue vs prose'], 'matches')
         self.assertEqual(row['Engine vs cost'], 'not compared')
 
     def test_fractions_and_uncertain_component_costs(self):
