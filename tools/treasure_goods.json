@@ -140,9 +140,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gilt silver",
-            "Pewter"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gilt silver",
+              "weight": 4
+            },
+            {
+              "name": "Pewter",
+              "weight": 6
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -151,9 +168,26 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "antler",
-            "bone",
-            "ivory"
+            {
+              "name": "antler",
+              "weight": 6
+            },
+            {
+              "name": "bone",
+              "weight": 6
+            },
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -162,13 +196,34 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "boxwood"
+            {
+              "name": "boxwood",
+              "weight": 6
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "ivory"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ],
           "stone": [
-            "jade"
+            {
+              "name": "jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -178,9 +233,26 @@
         "craftsmanship": "Fine",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "rose gold",
-            "brass"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "rose gold",
+              "weight": 3
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -189,9 +261,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Bronze"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Bronze",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -200,9 +289,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen",
-            "silk",
-            "gold-thread silk"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "gold-thread silk",
+              "weight": 4
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -211,9 +313,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Enamelled silver",
-            "Copper"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Enamelled silver",
+              "weight": 4
+            },
+            {
+              "name": "Copper",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -222,11 +341,32 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "Horn"
+            {
+              "name": "Horn",
+              "weight": 6
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ],
           "gemstone": [
-            "Agate",
-            "Carnelian"
+            {
+              "name": "Agate",
+              "weight": 5
+            },
+            {
+              "name": "Carnelian",
+              "weight": 5
+            },
+            {
+              "name": "Dragon scale",
+              "weight": 1
+            }
           ]
         }
       },
@@ -236,9 +376,22 @@
         "opening": "Silver fittings cap the bowl and stem of this halfling pipe, carved from {}.",
         "primaryMaterialsByCategory": {
           "wood": [
-            "birch",
-            "briarwood",
-            "ebony"
+            {
+              "name": "birch",
+              "weight": 6
+            },
+            {
+              "name": "briarwood",
+              "weight": 5
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -247,9 +400,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "copper",
-            "brass"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -258,9 +428,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "copper",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -269,9 +456,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "copper",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -280,9 +484,22 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "maple",
-            "cherrywood",
-            "ebony"
+            {
+              "name": "maple",
+              "weight": 6
+            },
+            {
+              "name": "cherrywood",
+              "weight": 6
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -291,9 +508,22 @@
         "decoration": "leather",
         "primaryMaterialsByCategory": {
           "leather": [
-            "leather",
-            "tooled leather",
-            "dyed leather"
+            {
+              "name": "leather",
+              "weight": 6
+            },
+            {
+              "name": "tooled leather",
+              "weight": 6
+            },
+            {
+              "name": "dyed leather",
+              "weight": 6
+            },
+            {
+              "name": "dragonhide",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -307,9 +537,18 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "glass": [
-            "glass",
-            "crystal glass",
-            "stained glass"
+            {
+              "name": "glass",
+              "weight": 6
+            },
+            {
+              "name": "crystal glass",
+              "weight": 5
+            },
+            {
+              "name": "stained glass",
+              "weight": 6
+            }
           ]
         },
         "decorativeMaterials": [
@@ -324,11 +563,28 @@
         "plural": true,
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "Bone",
-            "Ivory"
+            {
+              "name": "Bone",
+              "weight": 6
+            },
+            {
+              "name": "Ivory",
+              "weight": 4
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ],
           "stone": [
-            "Jade"
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -337,9 +593,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "electrum",
-            "tin",
-            "copper"
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "tin",
+              "weight": 6
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -348,9 +621,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Linen",
-            "Wool",
-            "Silk"
+            {
+              "name": "Linen",
+              "weight": 6
+            },
+            {
+              "name": "Wool",
+              "weight": 6
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -359,11 +645,32 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "reed",
-            "boxwood"
+            {
+              "name": "reed",
+              "weight": 6
+            },
+            {
+              "name": "boxwood",
+              "weight": 6
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "bone"
+            {
+              "name": "bone",
+              "weight": 6
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -372,11 +679,28 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "Clay"
+            {
+              "name": "Clay",
+              "weight": 6
+            }
           ],
           "metal": [
-            "Silver",
-            "Bronze"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Bronze",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       }
@@ -388,9 +712,22 @@
         "plural": true,
         "primaryMaterialsByCategory": {
           "fabric": [
-            "dyed linen",
-            "cloth of gold",
-            "pearl-sewn cloth of gold"
+            {
+              "name": "dyed linen",
+              "weight": 6
+            },
+            {
+              "name": "cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "pearl-sewn cloth of gold",
+              "weight": 3
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -399,9 +736,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "velvet",
-            "silk",
-            "wool"
+            {
+              "name": "velvet",
+              "weight": 5
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "wool",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -415,9 +765,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "pewter",
-            "gold"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "pewter",
+              "weight": 6
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -431,9 +798,26 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold-backed silver",
-            "Polished bronze"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold-backed silver",
+              "weight": 3
+            },
+            {
+              "name": "Polished bronze",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -442,11 +826,36 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "Bone"
+            {
+              "name": "Bone",
+              "weight": 6
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ],
           "metal": [
-            "Silver",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -455,9 +864,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gilt silver",
-            "Brass"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gilt silver",
+              "weight": 4
+            },
+            {
+              "name": "Brass",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -466,9 +892,18 @@
         "decoration": "glass",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "Glazed clay",
-            "Porcelain",
-            "Gilded porcelain"
+            {
+              "name": "Glazed clay",
+              "weight": 6
+            },
+            {
+              "name": "Porcelain",
+              "weight": 5
+            },
+            {
+              "name": "Gilded porcelain",
+              "weight": 4
+            }
           ]
         }
       },
@@ -477,13 +912,34 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "ebony"
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "ivory"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ],
           "stone": [
-            "jade"
+            {
+              "name": "jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -492,9 +948,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -503,9 +976,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "copper",
-            "gilded copper"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "gilded copper",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -514,9 +1004,22 @@
         "decoration": "leather",
         "primaryMaterialsByCategory": {
           "leather": [
-            "leather",
-            "tooled leather",
-            "dyed leather"
+            {
+              "name": "leather",
+              "weight": 6
+            },
+            {
+              "name": "tooled leather",
+              "weight": 6
+            },
+            {
+              "name": "dyed leather",
+              "weight": 6
+            },
+            {
+              "name": "dragonhide",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -530,9 +1033,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "copper",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -541,9 +1061,22 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "walnut",
-            "ebony",
-            "rosewood"
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "rosewood",
+              "weight": 5
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -557,9 +1090,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "bronze",
-            "brass"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -569,9 +1119,22 @@
         "craftsmanship": "Fine",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen",
-            "silk",
-            "silk gauze"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "silk gauze",
+              "weight": 4
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -580,13 +1143,30 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "horn"
+            {
+              "name": "horn",
+              "weight": 6
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ],
           "gemstone": [
-            "amber"
+            {
+              "name": "amber",
+              "weight": 4
+            }
           ],
           "stone": [
-            "jade"
+            {
+              "name": "jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -595,9 +1175,18 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "sun-dried clay",
-            "fired clay",
-            "glazed clay"
+            {
+              "name": "sun-dried clay",
+              "weight": 6
+            },
+            {
+              "name": "fired clay",
+              "weight": 6
+            },
+            {
+              "name": "glazed clay",
+              "weight": 6
+            }
           ]
         }
       },
@@ -606,9 +1195,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gilt silver",
-            "Pewter"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gilt silver",
+              "weight": 4
+            },
+            {
+              "name": "Pewter",
+              "weight": 6
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -617,11 +1223,24 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ],
           "paper": [
-            "parchment",
-            "vellum"
+            {
+              "name": "parchment",
+              "weight": 6
+            },
+            {
+              "name": "vellum",
+              "weight": 6
+            }
           ]
         }
       },
@@ -631,9 +1250,26 @@
         "plural": true,
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Bronze"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Bronze",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       }
@@ -645,9 +1281,22 @@
         "craftsmanship": "Fine",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen",
-            "wool",
-            "silk"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "wool",
+              "weight": 6
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -656,9 +1305,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "brass",
-            "bronze",
-            "copper"
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -672,11 +1338,28 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Bronze"
+            {
+              "name": "Bronze",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ],
           "stone": [
-            "Alabaster",
-            "Jade"
+            {
+              "name": "Alabaster",
+              "weight": 5
+            },
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -685,11 +1368,32 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Carved oak"
+            {
+              "name": "Carved oak",
+              "weight": 6
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ],
           "metal": [
-            "Silver",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -698,9 +1402,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gilt silver",
-            "Brass"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gilt silver",
+              "weight": 4
+            },
+            {
+              "name": "Brass",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -709,11 +1430,20 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "Terracotta"
+            {
+              "name": "Terracotta",
+              "weight": 6
+            }
           ],
           "glass": [
-            "Coloured glass",
-            "Gold-backed glass"
+            {
+              "name": "Coloured glass",
+              "weight": 6
+            },
+            {
+              "name": "Gold-backed glass",
+              "weight": 5
+            }
           ]
         }
       },
@@ -722,9 +1452,22 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "maple",
-            "rosewood",
-            "ebony"
+            {
+              "name": "maple",
+              "weight": 6
+            },
+            {
+              "name": "rosewood",
+              "weight": 5
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -733,11 +1476,20 @@
         "decoration": "beads",
         "primaryMaterialsByCategory": {
           "gemstone": [
-            "Amber",
-            "Pearl"
+            {
+              "name": "Amber",
+              "weight": 4
+            },
+            {
+              "name": "Pearl",
+              "weight": 3
+            }
           ],
           "stone": [
-            "Jade"
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -746,9 +1498,22 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen",
-            "silk",
-            "canvas"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "canvas",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -762,9 +1527,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "copper",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -774,9 +1556,22 @@
         "opening": "A simple melody plays when the lid of this gnomish music box is lifted. The case is made of {}.",
         "primaryMaterialsByCategory": {
           "wood": [
-            "pine",
-            "walnut",
-            "rosewood"
+            {
+              "name": "pine",
+              "weight": 6
+            },
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "rosewood",
+              "weight": 5
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -785,9 +1580,22 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "maple",
-            "walnut",
-            "ebony"
+            {
+              "name": "maple",
+              "weight": 6
+            },
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -796,9 +1604,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "steel",
-            "iron",
-            "bronze"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -812,9 +1637,26 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "horn",
-            "bone",
-            "ivory"
+            {
+              "name": "horn",
+              "weight": 6
+            },
+            {
+              "name": "bone",
+              "weight": 6
+            },
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -823,9 +1665,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "ivory",
-            "bone",
-            "horn"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "bone",
+              "weight": 6
+            },
+            {
+              "name": "horn",
+              "weight": 6
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -839,9 +1698,18 @@
         "decoration": "glass",
         "primaryMaterialsByCategory": {
           "glass": [
-            "stained glass",
-            "blue glass",
-            "coloured glass"
+            {
+              "name": "stained glass",
+              "weight": 6
+            },
+            {
+              "name": "blue glass",
+              "weight": 6
+            },
+            {
+              "name": "coloured glass",
+              "weight": 6
+            }
           ]
         },
         "decorativeMaterials": [
@@ -855,9 +1723,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "copper",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -867,9 +1752,18 @@
         "craftsmanship": "Fine",
         "primaryMaterialsByCategory": {
           "stone": [
-            "limestone",
-            "soapstone",
-            "alabaster"
+            {
+              "name": "limestone",
+              "weight": 6
+            },
+            {
+              "name": "soapstone",
+              "weight": 6
+            },
+            {
+              "name": "alabaster",
+              "weight": 5
+            }
           ]
         }
       },
@@ -878,9 +1772,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Linen",
-            "Velvet",
-            "Silk"
+            {
+              "name": "Linen",
+              "weight": 6
+            },
+            {
+              "name": "Velvet",
+              "weight": 5
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -889,11 +1796,28 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "Stoneware",
-            "Porcelain"
+            {
+              "name": "Stoneware",
+              "weight": 6
+            },
+            {
+              "name": "Porcelain",
+              "weight": 5
+            }
           ],
           "metal": [
-            "Silver"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       }
@@ -904,9 +1828,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "electrum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -920,9 +1861,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "steel",
-            "iron",
-            "bronze"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -936,9 +1894,18 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Granite",
-            "Marble",
-            "Veined alabaster"
+            {
+              "name": "Granite",
+              "weight": 5
+            },
+            {
+              "name": "Marble",
+              "weight": 4
+            },
+            {
+              "name": "Veined alabaster",
+              "weight": 4
+            }
           ]
         }
       },
@@ -947,9 +1914,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Fine wool",
-            "Silk",
-            "Gold-thread silk"
+            {
+              "name": "Fine wool",
+              "weight": 6
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Gold-thread silk",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -958,11 +1938,32 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Boxwood"
+            {
+              "name": "Boxwood",
+              "weight": 6
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ],
           "metal": [
-            "Silver",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -971,9 +1972,22 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Walnut",
-            "Sandalwood",
-            "Ivory-inlaid ebony"
+            {
+              "name": "Walnut",
+              "weight": 6
+            },
+            {
+              "name": "Sandalwood",
+              "weight": 5
+            },
+            {
+              "name": "Ivory-inlaid ebony",
+              "weight": 4
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -982,11 +1996,28 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "Porcelain"
+            {
+              "name": "Porcelain",
+              "weight": 5
+            }
           ],
           "metal": [
-            "Silver",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -995,9 +2026,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Electrum",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Electrum",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1006,9 +2054,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gilt silver",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gilt silver",
+              "weight": 4
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1018,9 +2083,26 @@
         "craftsmanship": "Exceptional",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1029,9 +2111,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "electrum",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1040,9 +2139,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "brass"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1051,9 +2167,22 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen",
-            "silk",
-            "canvas"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "canvas",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1067,9 +2196,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "copper",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1078,9 +2224,22 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "maple",
-            "walnut",
-            "ebony"
+            {
+              "name": "maple",
+              "weight": 6
+            },
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1089,11 +2248,28 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "Bone",
-            "Ivory"
+            {
+              "name": "Bone",
+              "weight": 6
+            },
+            {
+              "name": "Ivory",
+              "weight": 4
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ],
           "stone": [
-            "Jade"
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -1102,9 +2278,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1113,9 +2306,18 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "limestone",
-            "marble",
-            "alabaster"
+            {
+              "name": "limestone",
+              "weight": 6
+            },
+            {
+              "name": "marble",
+              "weight": 4
+            },
+            {
+              "name": "alabaster",
+              "weight": 5
+            }
           ]
         }
       },
@@ -1124,9 +2326,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Wool",
-            "Velvet",
-            "Silk"
+            {
+              "name": "Wool",
+              "weight": 6
+            },
+            {
+              "name": "Velvet",
+              "weight": 5
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1135,13 +2350,42 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Oak"
+            {
+              "name": "Oak",
+              "weight": 6
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "Ivory"
+            {
+              "name": "Ivory",
+              "weight": 4
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ],
           "metal": [
-            "Silver"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       }
@@ -1152,9 +2396,22 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "maple",
-            "rosewood",
-            "ebony"
+            {
+              "name": "maple",
+              "weight": 6
+            },
+            {
+              "name": "rosewood",
+              "weight": 5
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1163,9 +2420,26 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Solid gold",
-            "Ruby-studded gold",
-            "Gilt bronze"
+            {
+              "name": "Solid gold",
+              "weight": 2
+            },
+            {
+              "name": "Ruby-studded gold",
+              "weight": 2
+            },
+            {
+              "name": "Gilt bronze",
+              "weight": 4
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1174,11 +2448,24 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Walnut",
-            "Ebony"
+            {
+              "name": "Walnut",
+              "weight": 6
+            },
+            {
+              "name": "Ebony",
+              "weight": 4
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ],
           "stone": [
-            "Jade"
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -1187,9 +2474,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1198,9 +2502,22 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Linen",
-            "Silk",
-            "Gold-leaf silk"
+            {
+              "name": "Linen",
+              "weight": 6
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Gold-leaf silk",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1209,9 +2526,18 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Granite",
-            "Marble",
-            "Alabaster"
+            {
+              "name": "Granite",
+              "weight": 5
+            },
+            {
+              "name": "Marble",
+              "weight": 4
+            },
+            {
+              "name": "Alabaster",
+              "weight": 5
+            }
           ]
         }
       },
@@ -1220,9 +2546,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Electrum",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Electrum",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1231,13 +2574,22 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "glass": [
-            "Cut glass"
+            {
+              "name": "Cut glass",
+              "weight": 6
+            }
           ],
           "stone": [
-            "Rock crystal"
+            {
+              "name": "Rock crystal",
+              "weight": 4
+            }
           ],
           "gemstone": [
-            "Amethyst"
+            {
+              "name": "Amethyst",
+              "weight": 4
+            }
           ]
         }
       },
@@ -1246,9 +2598,22 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "wood": [
-            "pine",
-            "oak",
-            "rosewood"
+            {
+              "name": "pine",
+              "weight": 6
+            },
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "rosewood",
+              "weight": 5
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1257,9 +2622,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "electrum",
-            "copper",
-            "brass"
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1268,9 +2650,22 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "ash",
-            "yew",
-            "ebony"
+            {
+              "name": "ash",
+              "weight": 6
+            },
+            {
+              "name": "yew",
+              "weight": 6
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1280,9 +2675,18 @@
         "craftsmanship": "Fine",
         "primaryMaterialsByCategory": {
           "paper": [
-            "paper",
-            "parchment",
-            "vellum"
+            {
+              "name": "paper",
+              "weight": 6
+            },
+            {
+              "name": "parchment",
+              "weight": 6
+            },
+            {
+              "name": "vellum",
+              "weight": 6
+            }
           ]
         }
       },
@@ -1292,9 +2696,26 @@
         "craftsmanship": "Fine",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "brass"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1303,9 +2724,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "wool",
-            "velvet",
-            "silk"
+            {
+              "name": "wool",
+              "weight": 6
+            },
+            {
+              "name": "velvet",
+              "weight": 5
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1314,9 +2748,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Gold",
-            "Platinum",
-            "Bronze"
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Bronze",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1325,9 +2776,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "ivory",
-            "bone",
-            "horn"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "bone",
+              "weight": 6
+            },
+            {
+              "name": "horn",
+              "weight": 6
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1341,9 +2809,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "electrum",
-            "gold"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1353,9 +2838,18 @@
         "condition": "Pristine",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "earthenware",
-            "ceramic",
-            "porcelain"
+            {
+              "name": "earthenware",
+              "weight": 6
+            },
+            {
+              "name": "ceramic",
+              "weight": 6
+            },
+            {
+              "name": "porcelain",
+              "weight": 5
+            }
           ]
         }
       },
@@ -1364,11 +2858,24 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Linen"
+            {
+              "name": "Linen",
+              "weight": 6
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ],
           "paper": [
-            "Parchment",
-            "Vellum"
+            {
+              "name": "Parchment",
+              "weight": 6
+            },
+            {
+              "name": "Vellum",
+              "weight": 6
+            }
           ]
         }
       },
@@ -1377,9 +2884,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Electrum",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Electrum",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       }
@@ -1390,9 +2914,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "silver",
-            "electrum"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1406,9 +2947,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "silver",
-            "electrum"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1422,19 +2980,54 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "electrum",
-            "silver",
-            "gold"
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ],
           "glass": [
-            "glass",
-            "coloured glass",
-            "crystal glass"
+            {
+              "name": "glass",
+              "weight": 6
+            },
+            {
+              "name": "coloured glass",
+              "weight": 6
+            },
+            {
+              "name": "crystal glass",
+              "weight": 5
+            }
           ],
           "stone": [
-            "jade",
-            "obsidian",
-            "lapis lazuli"
+            {
+              "name": "jade",
+              "weight": 3
+            },
+            {
+              "name": "obsidian",
+              "weight": 5
+            },
+            {
+              "name": "lapis lazuli",
+              "weight": 4
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1448,9 +3041,18 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Limestone",
-            "Marble",
-            "Jade"
+            {
+              "name": "Limestone",
+              "weight": 6
+            },
+            {
+              "name": "Marble",
+              "weight": 4
+            },
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -1459,9 +3061,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Velvet",
-            "Silk",
-            "Silver-thread silk"
+            {
+              "name": "Velvet",
+              "weight": 5
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Silver-thread silk",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1470,9 +3085,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Bronze"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Bronze",
+              "weight": 5
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1481,11 +3113,32 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Oak"
+            {
+              "name": "Oak",
+              "weight": 6
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "Ivory",
-            "Gold-leaf ivory"
+            {
+              "name": "Ivory",
+              "weight": 4
+            },
+            {
+              "name": "Gold-leaf ivory",
+              "weight": 3
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1494,9 +3147,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Electrum",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Electrum",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1505,9 +3175,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "copper",
-            "brass"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1516,9 +3203,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1528,9 +3232,22 @@
         "craftsmanship": "Masterwork",
         "primaryMaterialsByCategory": {
           "wood": [
-            "oak",
-            "walnut",
-            "ebony"
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1544,9 +3261,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "electrum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1560,9 +3294,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "brass"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1571,9 +3322,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "steel",
-            "iron",
-            "bronze"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1587,9 +3355,22 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "oak",
-            "walnut",
-            "ebony"
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1603,9 +3384,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "copper",
-            "bronze"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1614,9 +3412,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "electrum",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1625,11 +3440,32 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Pine",
-            "Walnut"
+            {
+              "name": "Pine",
+              "weight": 6
+            },
+            {
+              "name": "Walnut",
+              "weight": 6
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "Ivory"
+            {
+              "name": "Ivory",
+              "weight": 4
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1638,9 +3474,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Velvet",
-            "Silk",
-            "Cloth of gold"
+            {
+              "name": "Velvet",
+              "weight": 5
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1649,13 +3498,30 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "Porcelain"
+            {
+              "name": "Porcelain",
+              "weight": 5
+            }
           ],
           "stone": [
-            "Jade"
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ],
           "metal": [
-            "Silver"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       }
@@ -1666,12 +3532,32 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "leather": [
-            "leather",
-            "tooled leather"
+            {
+              "name": "leather",
+              "weight": 6
+            },
+            {
+              "name": "tooled leather",
+              "weight": 6
+            },
+            {
+              "name": "dragonhide",
+              "weight": 1
+            }
           ],
           "fabric": [
-            "velvet",
-            "silk"
+            {
+              "name": "velvet",
+              "weight": 5
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1685,9 +3571,18 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "gemstone": [
-            "opal",
-            "sapphire",
-            "ruby"
+            {
+              "name": "opal",
+              "weight": 3
+            },
+            {
+              "name": "sapphire",
+              "weight": 2
+            },
+            {
+              "name": "ruby",
+              "weight": 2
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1702,13 +3597,38 @@
         "craftsmanship": "Masterpiece",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ],
           "wood": [
-            "oak panel"
+            {
+              "name": "oak panel",
+              "weight": 6
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "ivory"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1717,9 +3637,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Velvet",
-            "Silk",
-            "Cloth of gold"
+            {
+              "name": "Velvet",
+              "weight": 5
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1728,9 +3661,18 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Marble",
-            "Alabaster",
-            "Jade"
+            {
+              "name": "Marble",
+              "weight": 4
+            },
+            {
+              "name": "Alabaster",
+              "weight": 5
+            },
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -1739,9 +3681,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1750,9 +3709,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Electrum",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Electrum",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1761,13 +3737,22 @@
         "decoration": "glass",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "Porcelain"
+            {
+              "name": "Porcelain",
+              "weight": 5
+            }
           ],
           "stone": [
-            "Rock crystal"
+            {
+              "name": "Rock crystal",
+              "weight": 4
+            }
           ],
           "gemstone": [
-            "Amethyst"
+            {
+              "name": "Amethyst",
+              "weight": 4
+            }
           ]
         }
       },
@@ -1776,9 +3761,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "wool",
-            "velvet",
-            "silk"
+            {
+              "name": "wool",
+              "weight": 6
+            },
+            {
+              "name": "velvet",
+              "weight": 5
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1787,9 +3785,18 @@
         "decoration": "glass",
         "primaryMaterialsByCategory": {
           "glass": [
-            "tinted glass",
-            "blown glass",
-            "crystal glass"
+            {
+              "name": "tinted glass",
+              "weight": 6
+            },
+            {
+              "name": "blown glass",
+              "weight": 6
+            },
+            {
+              "name": "crystal glass",
+              "weight": 5
+            }
           ]
         }
       },
@@ -1798,9 +3805,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "copper",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "copper",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1809,9 +3833,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "steel",
-            "iron",
-            "bronze"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1825,9 +3866,22 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "wood": [
-            "walnut",
-            "rosewood",
-            "ebony"
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "rosewood",
+              "weight": 5
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1836,9 +3890,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen",
-            "silk",
-            "cloth of gold"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1847,11 +3914,28 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "bone",
-            "ivory"
+            {
+              "name": "bone",
+              "weight": 6
+            },
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ],
           "stone": [
-            "jade"
+            {
+              "name": "jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -1860,9 +3944,18 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "slate",
-            "marble",
-            "alabaster"
+            {
+              "name": "slate",
+              "weight": 5
+            },
+            {
+              "name": "marble",
+              "weight": 4
+            },
+            {
+              "name": "alabaster",
+              "weight": 5
+            }
           ]
         }
       },
@@ -1871,9 +3964,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "platinum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1882,11 +3992,28 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "paper": [
-            "paper",
-            "vellum"
+            {
+              "name": "paper",
+              "weight": 6
+            },
+            {
+              "name": "vellum",
+              "weight": 6
+            }
           ],
           "bone-horn": [
-            "ivory"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1895,11 +4022,28 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "Porcelain"
+            {
+              "name": "Porcelain",
+              "weight": 5
+            }
           ],
           "metal": [
-            "Silver",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1908,9 +4052,22 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Walnut",
-            "Sandalwood",
-            "Ebony"
+            {
+              "name": "Walnut",
+              "weight": 6
+            },
+            {
+              "name": "Sandalwood",
+              "weight": 5
+            },
+            {
+              "name": "Ebony",
+              "weight": 4
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ]
         }
       }
@@ -1921,9 +4078,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "silk",
-            "velvet",
-            "wool"
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "velvet",
+              "weight": 5
+            },
+            {
+              "name": "wool",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1937,9 +4107,18 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "gemstone": [
-            "sapphire",
-            "ruby",
-            "emerald"
+            {
+              "name": "sapphire",
+              "weight": 2
+            },
+            {
+              "name": "ruby",
+              "weight": 2
+            },
+            {
+              "name": "emerald",
+              "weight": 2
+            }
           ]
         },
         "decorativeMaterials": [
@@ -1953,9 +4132,22 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Rosewood",
-            "Ebony",
-            "Gold-inlaid ebony"
+            {
+              "name": "Rosewood",
+              "weight": 5
+            },
+            {
+              "name": "Ebony",
+              "weight": 4
+            },
+            {
+              "name": "Gold-inlaid ebony",
+              "weight": 3
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1964,9 +4156,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1975,11 +4184,28 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Marble",
-            "Jade"
+            {
+              "name": "Marble",
+              "weight": 4
+            },
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ],
           "bone-horn": [
-            "Ivory"
+            {
+              "name": "Ivory",
+              "weight": 4
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1988,9 +4214,26 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Gem-set gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Gem-set gold",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -1999,11 +4242,20 @@
         "decoration": "beads",
         "primaryMaterialsByCategory": {
           "gemstone": [
-            "Coral",
-            "Emerald"
+            {
+              "name": "Coral",
+              "weight": 4
+            },
+            {
+              "name": "Emerald",
+              "weight": 2
+            }
           ],
           "stone": [
-            "Aquamarine"
+            {
+              "name": "Aquamarine",
+              "weight": 4
+            }
           ]
         }
       },
@@ -2012,11 +4264,28 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "Ox horn",
-            "Ivory"
+            {
+              "name": "Ox horn",
+              "weight": 6
+            },
+            {
+              "name": "Ivory",
+              "weight": 4
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ],
           "stone": [
-            "Rock crystal"
+            {
+              "name": "Rock crystal",
+              "weight": 4
+            }
           ]
         }
       },
@@ -2025,9 +4294,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2036,9 +4322,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "wool",
-            "silk",
-            "cloth of gold"
+            {
+              "name": "wool",
+              "weight": 6
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2048,11 +4347,28 @@
         "craftsmanship": "Exceptional",
         "primaryMaterialsByCategory": {
           "bone-horn": [
-            "bone",
-            "ivory"
+            {
+              "name": "bone",
+              "weight": 6
+            },
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ],
           "stone": [
-            "jade"
+            {
+              "name": "jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -2061,9 +4377,22 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "wood": [
-            "pine",
-            "oak",
-            "ebony"
+            {
+              "name": "pine",
+              "weight": 6
+            },
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2072,9 +4401,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "steel",
-            "iron",
-            "bronze"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2088,9 +4434,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "brass",
-            "bronze",
-            "steel"
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2105,13 +4468,38 @@
         "craftsmanship": "Exceptional",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ],
           "wood": [
-            "oak"
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "ivory"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2120,9 +4508,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "platinum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2131,11 +4536,20 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "soapstone",
-            "jade"
+            {
+              "name": "soapstone",
+              "weight": 6
+            },
+            {
+              "name": "jade",
+              "weight": 3
+            }
           ],
           "gemstone": [
-            "amethyst"
+            {
+              "name": "amethyst",
+              "weight": 4
+            }
           ]
         }
       },
@@ -2144,9 +4558,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2155,11 +4586,20 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "ceramic": [
-            "Porcelain"
+            {
+              "name": "Porcelain",
+              "weight": 5
+            }
           ],
           "stone": [
-            "Rock crystal",
-            "Jade"
+            {
+              "name": "Rock crystal",
+              "weight": 4
+            },
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -2168,9 +4608,18 @@
         "decoration": "book",
         "primaryMaterialsByCategory": {
           "paper": [
-            "paper",
-            "parchment",
-            "vellum"
+            {
+              "name": "paper",
+              "weight": 6
+            },
+            {
+              "name": "parchment",
+              "weight": 6
+            },
+            {
+              "name": "vellum",
+              "weight": 6
+            }
           ]
         }
       }
@@ -2181,12 +4630,32 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "leather": [
-            "leather",
-            "soft hide"
+            {
+              "name": "leather",
+              "weight": 6
+            },
+            {
+              "name": "soft hide",
+              "weight": 6
+            },
+            {
+              "name": "dragonhide",
+              "weight": 1
+            }
           ],
           "fabric": [
-            "velvet",
-            "silk"
+            {
+              "name": "velvet",
+              "weight": 5
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2200,9 +4669,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "silver",
-            "electrum"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2216,9 +4702,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2227,13 +4730,34 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "glass": [
-            "Blue glass"
+            {
+              "name": "Blue glass",
+              "weight": 6
+            }
           ],
           "stone": [
-            "Lapis lazuli"
+            {
+              "name": "Lapis lazuli",
+              "weight": 4
+            },
+            {
+              "name": "Dragon scale",
+              "weight": 1
+            }
           ],
           "metal": [
-            "Sapphire-inlaid gold"
+            {
+              "name": "Sapphire-inlaid gold",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2242,9 +4766,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Electrum",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Electrum",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2253,9 +4794,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Wool",
-            "Silk",
-            "Cloth of gold"
+            {
+              "name": "Wool",
+              "weight": 6
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2264,9 +4818,22 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Oak",
-            "Ebony",
-            "Ivory-inlaid ebony"
+            {
+              "name": "Oak",
+              "weight": 6
+            },
+            {
+              "name": "Ebony",
+              "weight": 4
+            },
+            {
+              "name": "Ivory-inlaid ebony",
+              "weight": 4
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2275,11 +4842,28 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Marble",
-            "Jade"
+            {
+              "name": "Marble",
+              "weight": 4
+            },
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ],
           "metal": [
-            "Gilded bronze"
+            {
+              "name": "Gilded bronze",
+              "weight": 4
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2288,9 +4872,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "brass"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2299,9 +4900,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "steel",
-            "iron",
-            "bronze"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2315,9 +4933,18 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "glass": [
-            "glass",
-            "crystal glass",
-            "stained glass"
+            {
+              "name": "glass",
+              "weight": 6
+            },
+            {
+              "name": "crystal glass",
+              "weight": 5
+            },
+            {
+              "name": "stained glass",
+              "weight": 6
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2331,9 +4958,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "platinum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2342,9 +4986,22 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "walnut",
-            "exotic hardwood",
-            "ebony"
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "exotic hardwood",
+              "weight": 4
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2353,9 +5010,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "steel",
-            "iron",
-            "bronze"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2370,13 +5044,38 @@
         "craftsmanship": "Masterwork",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ],
           "wood": [
-            "oak"
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "ivory"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2385,9 +5084,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "platinum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2396,9 +5112,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "electrum",
-            "gold",
-            "bronze"
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2407,9 +5140,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Velvet",
-            "Silk",
-            "Cloth of gold"
+            {
+              "name": "Velvet",
+              "weight": 5
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2418,9 +5164,18 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Slate",
-            "Marble",
-            "Jade"
+            {
+              "name": "Slate",
+              "weight": 5
+            },
+            {
+              "name": "Marble",
+              "weight": 4
+            },
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -2429,9 +5184,26 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       }
@@ -2442,9 +5214,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "silver",
-            "electrum"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2458,9 +5247,18 @@
         "decoration": "beads",
         "primaryMaterialsByCategory": {
           "gemstone": [
-            "white",
-            "pink",
-            "black"
+            {
+              "name": "white",
+              "weight": 3
+            },
+            {
+              "name": "pink",
+              "weight": 3
+            },
+            {
+              "name": "black",
+              "weight": 3
+            }
           ]
         }
       },
@@ -2469,9 +5267,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Velvet",
-            "Silk",
-            "Cloth of gold"
+            {
+              "name": "Velvet",
+              "weight": 5
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2480,9 +5291,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2491,13 +5319,42 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Ebony and boxwood"
+            {
+              "name": "Ebony and boxwood",
+              "weight": 5
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "Jade and ivory"
+            {
+              "name": "Jade and ivory",
+              "weight": 4
+            },
+            {
+              "name": "Dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "Dragon ivory",
+              "weight": 1
+            }
           ],
           "metal": [
-            "Gold and silver"
+            {
+              "name": "Gold and silver",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2506,9 +5363,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2517,11 +5391,32 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Coloured stone",
-            "Lapis lazuli and marble"
+            {
+              "name": "Coloured stone",
+              "weight": 5
+            },
+            {
+              "name": "Lapis lazuli and marble",
+              "weight": 4
+            },
+            {
+              "name": "Dragon scale",
+              "weight": 1
+            }
           ],
           "metal": [
-            "Gold and jade"
+            {
+              "name": "Gold and jade",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2530,11 +5425,28 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Alabaster",
-            "Jade"
+            {
+              "name": "Alabaster",
+              "weight": 5
+            },
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ],
           "metal": [
-            "Rock crystal with gold inclusions"
+            {
+              "name": "Rock crystal with gold inclusions",
+              "weight": 4
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2543,9 +5455,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "platinum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2555,9 +5484,22 @@
         "craftsmanship": "Exceptional",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "silk",
-            "velvet",
-            "wool"
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "velvet",
+              "weight": 5
+            },
+            {
+              "name": "wool",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2571,9 +5513,22 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen",
-            "silk",
-            "canvas"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "canvas",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2587,9 +5542,22 @@
         "decoration": "case",
         "primaryMaterialsByCategory": {
           "wood": [
-            "walnut",
-            "rosewood",
-            "ebony"
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "rosewood",
+              "weight": 5
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2599,9 +5567,26 @@
         "craftsmanship": "Fine",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "platinum",
-            "brass"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "brass",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2610,9 +5595,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "velvet",
-            "silk",
-            "cloth of gold"
+            {
+              "name": "velvet",
+              "weight": 5
+            },
+            {
+              "name": "silk",
+              "weight": 5
+            },
+            {
+              "name": "cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2622,9 +5620,18 @@
         "craftsmanship": "Masterwork",
         "primaryMaterialsByCategory": {
           "stone": [
-            "limestone",
-            "marble",
-            "jade"
+            {
+              "name": "limestone",
+              "weight": 6
+            },
+            {
+              "name": "marble",
+              "weight": 4
+            },
+            {
+              "name": "jade",
+              "weight": 3
+            }
           ]
         }
       },
@@ -2633,9 +5640,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2644,9 +5668,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "rose gold"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "rose gold",
+              "weight": 3
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2655,9 +5696,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "bronze"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2666,9 +5724,18 @@
         "decoration": "book",
         "primaryMaterialsByCategory": {
           "paper": [
-            "paper",
-            "parchment",
-            "vellum"
+            {
+              "name": "paper",
+              "weight": 6
+            },
+            {
+              "name": "parchment",
+              "weight": 6
+            },
+            {
+              "name": "vellum",
+              "weight": 6
+            }
           ]
         }
       },
@@ -2677,9 +5744,18 @@
         "decoration": "glass",
         "primaryMaterialsByCategory": {
           "glass": [
-            "Coloured glass",
-            "Stained glass",
-            "Enamelled glass"
+            {
+              "name": "Coloured glass",
+              "weight": 6
+            },
+            {
+              "name": "Stained glass",
+              "weight": 6
+            },
+            {
+              "name": "Enamelled glass",
+              "weight": 5
+            }
           ]
         }
       }
@@ -2690,9 +5766,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "silver",
-            "electrum"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2706,9 +5799,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "electrum",
-            "gold",
-            "silver"
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2722,9 +5832,22 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "wood": [
-            "Rosewood",
-            "Ebony",
-            "Gold-inlaid ebony"
+            {
+              "name": "Rosewood",
+              "weight": 5
+            },
+            {
+              "name": "Ebony",
+              "weight": 4
+            },
+            {
+              "name": "Gold-inlaid ebony",
+              "weight": 3
+            },
+            {
+              "name": "Darkwood",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2733,9 +5856,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Lace",
-            "Silk gauze",
-            "Gold-thread lace"
+            {
+              "name": "Lace",
+              "weight": 5
+            },
+            {
+              "name": "Silk gauze",
+              "weight": 4
+            },
+            {
+              "name": "Gold-thread lace",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2744,9 +5880,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2755,11 +5908,28 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Marble",
-            "Jade"
+            {
+              "name": "Marble",
+              "weight": 4
+            },
+            {
+              "name": "Jade",
+              "weight": 3
+            }
           ],
           "metal": [
-            "Gold"
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2768,9 +5938,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Gold",
-            "Ruby-set gold",
-            "Diamond-set platinum"
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Ruby-set gold",
+              "weight": 2
+            },
+            {
+              "name": "Diamond-set platinum",
+              "weight": 1
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2779,9 +5966,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Emerald-set gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Emerald-set gold",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2792,9 +5996,26 @@
         "opening": "A gnomish master built this miniature theatre in {}, complete with a cast of tiny articulated players.",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "platinum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2803,9 +6024,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "steel",
-            "iron",
-            "bronze"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2820,11 +6058,20 @@
         "craftsmanship": "Exceptional",
         "primaryMaterialsByCategory": {
           "stone": [
-            "aquamarine"
+            {
+              "name": "aquamarine",
+              "weight": 4
+            }
           ],
           "gemstone": [
-            "emerald",
-            "diamond"
+            {
+              "name": "emerald",
+              "weight": 2
+            },
+            {
+              "name": "diamond",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2833,9 +6080,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "platinum",
-            "bronze"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2844,9 +6108,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "steel",
-            "iron",
-            "bronze"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2860,13 +6141,38 @@
         "decoration": "painting",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ],
           "wood": [
-            "oak"
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "ivory"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2875,9 +6181,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "rose gold"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "rose gold",
+              "weight": 3
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2886,9 +6209,18 @@
         "decoration": "book",
         "primaryMaterialsByCategory": {
           "paper": [
-            "paper",
-            "parchment",
-            "vellum"
+            {
+              "name": "paper",
+              "weight": 6
+            },
+            {
+              "name": "parchment",
+              "weight": 6
+            },
+            {
+              "name": "vellum",
+              "weight": 6
+            }
           ]
         }
       },
@@ -2897,9 +6229,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "platinum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2908,19 +6257,58 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "stone": [
-            "obsidian",
-            "marble",
-            "jade"
+            {
+              "name": "obsidian",
+              "weight": 5
+            },
+            {
+              "name": "marble",
+              "weight": 4
+            },
+            {
+              "name": "jade",
+              "weight": 3
+            }
           ],
           "metal": [
-            "bronze",
-            "iron",
-            "silver"
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ],
           "wood": [
-            "ebony",
-            "oak",
-            "walnut"
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2934,9 +6322,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Velvet",
-            "Silk",
-            "Cloth of gold"
+            {
+              "name": "Velvet",
+              "weight": 5
+            },
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -2945,11 +6346,28 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Marble"
+            {
+              "name": "Marble",
+              "weight": 4
+            }
           ],
           "metal": [
-            "Silver",
-            "Gold"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       }
@@ -2960,9 +6378,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "silver",
-            "platinum"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2976,9 +6411,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "silver",
-            "electrum"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -2992,9 +6444,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3003,9 +6472,26 @@
         "decoration": "mechanical",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Gilt silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Gilt silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3014,9 +6500,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Silk",
-            "Cloth of gold",
-            "Platinum-thread silk"
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "Platinum-thread silk",
+              "weight": 3
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3025,9 +6524,26 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Gold",
-            "Gem-set gold",
-            "Gilded bronze"
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Gem-set gold",
+              "weight": 2
+            },
+            {
+              "name": "Gilded bronze",
+              "weight": 4
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3036,11 +6552,32 @@
         "decoration": "surface",
         "primaryMaterialsByCategory": {
           "stone": [
-            "Jade"
+            {
+              "name": "Jade",
+              "weight": 3
+            },
+            {
+              "name": "Dragon scale",
+              "weight": 1
+            }
           ],
           "metal": [
-            "Gold",
-            "Diamond-set platinum"
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Diamond-set platinum",
+              "weight": 1
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3049,9 +6586,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Sapphire-set silver",
-            "Ruby-set gold",
-            "Diamond-set platinum"
+            {
+              "name": "Sapphire-set silver",
+              "weight": 3
+            },
+            {
+              "name": "Ruby-set gold",
+              "weight": 2
+            },
+            {
+              "name": "Diamond-set platinum",
+              "weight": 1
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3061,9 +6615,26 @@
         "craftsmanship": "Masterpiece",
         "primaryMaterialsByCategory": {
           "metal": [
-            "electrum",
-            "silver",
-            "gold"
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3073,14 +6644,44 @@
         "craftsmanship": "Exceptional",
         "primaryMaterialsByCategory": {
           "wood": [
-            "oak",
-            "walnut",
-            "ebony"
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "walnut",
+              "weight": 6
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "metal": [
-            "steel",
-            "bronze",
-            "iron"
+            {
+              "name": "steel",
+              "weight": 5
+            },
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "iron",
+              "weight": 6
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -3094,9 +6695,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "gold",
-            "platinum",
-            "electrum"
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -3111,9 +6729,26 @@
         "craftsmanship": "Masterpiece",
         "primaryMaterialsByCategory": {
           "metal": [
-            "electrum",
-            "gold",
-            "platinum"
+            {
+              "name": "electrum",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3123,11 +6758,32 @@
         "craftsmanship": "Exceptional",
         "primaryMaterialsByCategory": {
           "wood": [
-            "rosewood",
-            "ebony"
+            {
+              "name": "rosewood",
+              "weight": 5
+            },
+            {
+              "name": "ebony",
+              "weight": 4
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "ivory"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3137,9 +6793,26 @@
         "plural": true,
         "primaryMaterialsByCategory": {
           "metal": [
-            "silver",
-            "gold",
-            "platinum"
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "platinum",
+              "weight": 2
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3149,13 +6822,38 @@
         "craftsmanship": "Masterpiece",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "linen"
+            {
+              "name": "linen",
+              "weight": 6
+            },
+            {
+              "name": "phase spider silk",
+              "weight": 1
+            }
           ],
           "wood": [
-            "oak"
+            {
+              "name": "oak",
+              "weight": 6
+            },
+            {
+              "name": "darkwood",
+              "weight": 1
+            }
           ],
           "bone-horn": [
-            "ivory"
+            {
+              "name": "ivory",
+              "weight": 4
+            },
+            {
+              "name": "dragonbone",
+              "weight": 1
+            },
+            {
+              "name": "dragon ivory",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3164,9 +6862,26 @@
         "decoration": "metal",
         "primaryMaterialsByCategory": {
           "metal": [
-            "Silver",
-            "Gold",
-            "Platinum"
+            {
+              "name": "Silver",
+              "weight": 4
+            },
+            {
+              "name": "Gold",
+              "weight": 3
+            },
+            {
+              "name": "Platinum",
+              "weight": 2
+            },
+            {
+              "name": "Mithral",
+              "weight": 1
+            },
+            {
+              "name": "Adamantine",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3175,9 +6890,26 @@
         "decoration": "jewel",
         "primaryMaterialsByCategory": {
           "metal": [
-            "bronze",
-            "silver",
-            "gold"
+            {
+              "name": "bronze",
+              "weight": 5
+            },
+            {
+              "name": "silver",
+              "weight": 4
+            },
+            {
+              "name": "gold",
+              "weight": 3
+            },
+            {
+              "name": "mithral",
+              "weight": 1
+            },
+            {
+              "name": "adamantine",
+              "weight": 1
+            }
           ]
         },
         "decorativeMaterials": [
@@ -3191,9 +6923,18 @@
         "decoration": "carving",
         "primaryMaterialsByCategory": {
           "gemstone": [
-            "amethyst",
-            "emerald",
-            "diamond"
+            {
+              "name": "amethyst",
+              "weight": 4
+            },
+            {
+              "name": "emerald",
+              "weight": 2
+            },
+            {
+              "name": "diamond",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3202,9 +6943,22 @@
         "decoration": "cloth",
         "primaryMaterialsByCategory": {
           "fabric": [
-            "Silk",
-            "Cloth of gold",
-            "Platinum-thread silk"
+            {
+              "name": "Silk",
+              "weight": 5
+            },
+            {
+              "name": "Cloth of gold",
+              "weight": 4
+            },
+            {
+              "name": "Platinum-thread silk",
+              "weight": 3
+            },
+            {
+              "name": "Phase spider silk",
+              "weight": 1
+            }
           ]
         }
       },
@@ -3213,9 +6967,18 @@
         "decoration": "book",
         "primaryMaterialsByCategory": {
           "paper": [
-            "parchment",
-            "vellum",
-            "gilded vellum"
+            {
+              "name": "parchment",
+              "weight": 6
+            },
+            {
+              "name": "vellum",
+              "weight": 6
+            },
+            {
+              "name": "gilded vellum",
+              "weight": 4
+            }
           ]
         }
       }

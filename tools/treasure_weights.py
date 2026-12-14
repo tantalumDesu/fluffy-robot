@@ -89,6 +89,12 @@ _MATERIAL_DENSITIES = {
     'clay': 0.075, 'terracotta': 0.075, 'stoneware': 0.086,
     'earthenware': 0.075, 'fired clay': 0.075, 'glazed clay': 0.075,
     'sun-dried clay': 0.060, 'coloured stone': 0.090,
+    # Rules-derived exotic materials (DMG special materials, dragon craft, core monsters).
+    # Mithral and darkwood are stated to weigh about half their mundane counterparts; the rest
+    # are plausible model densities for hard organic trophy materials.
+    'mithral': 0.142, 'adamantine': 0.380, 'darkwood': 0.013,
+    'dragonbone': 0.075, 'dragon ivory': 0.070, 'dragonhide': 0.045,
+    'dragon scale': 0.070, 'phase spider silk': 0.018,
 }
 
 # Solid-equivalent material volume estimates by object form, in cubic inches. The values are

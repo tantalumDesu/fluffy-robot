@@ -22,6 +22,10 @@ See [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the format.
 
 ## Project boundaries and verification
 
+- Keep the project campaign agnostic. Rules content, treasure, items and prose may borrow ideas from
+  campaign settings, but nothing with a firm campaign identity: no named settings, nations, deities,
+  organisations or setting-proprietary nouns (for example dragonshards). Prefer core-rulebook
+  concepts and neutral naming (for example the DMG special materials and core monsters).
 - Treat the TXT sources and explicit campaign rulings as canon. Reuse stable IDs for shared spell
   timing, effects, prices, equipment and creature facts. Keep creature templates in `dnd-core.json`
   under `companions.templateCatalogue`; an explicit reference to a template rule is not automatic
