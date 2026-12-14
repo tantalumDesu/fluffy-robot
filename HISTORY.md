@@ -3033,3 +3033,13 @@ reader. The pre-landing sweep found and fixed two genuine payload errors against
 vibration dealt `2d6` per round where the text says 2d10, and glitterdust's blinding carried a stray
 1d4-round duration where the block says the spell's duration (1 round/level). See the
 [drift audit](DRIFT-AUDIT.md).
+
+## 2026-12-13 — Stock-lookup closure and label-string freeze
+
+Closed the last `_stock_lookup` gaps with canon-bridged aliases: `Lock, superior` resolves to the
+150 gp `Lock (Amazing)` tier, the Darkwood section's `Shield (257 gp)` resolves to the canon
+Darkwood Shield (darkwood heavy wooden shield, price math confirmed), and
+`Bolts, repeating crossbow (50)` resolve as a bundle-size variant of the stock crossbow bolts
+(5-bolt cases). Both source sweeps now assert zero unresolved names. Extended the D3 payload freeze
+to the remaining string surface: 8,584 spell-effect and 367 condition label, slug, and raw-stat
+values are coverage-pinned, so every typed payload value is now frozen, bridged to canon, or both.

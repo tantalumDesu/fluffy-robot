@@ -773,8 +773,7 @@ class TreasureGeneratorTests(unittest.TestCase):
                 unresolved.append(name)
             elif field == 'itemChoices':
                 choices[name] = [choice['itemId'] for choice in detail]
-        self.assertEqual(sorted(unresolved),
-                         ['Darkwood Shield', 'Lock, superior'])
+        self.assertEqual(sorted(unresolved), [])
         self.assertEqual(choices, {})
 
     def test_every_weapon_source_name_resolves_or_is_flagged(self):
@@ -799,7 +798,7 @@ class TreasureGeneratorTests(unittest.TestCase):
                 if not re.match(r'^\d', cells[0] or ''):
                     continue
                 self._lookup_weapon(name, unresolved, choices)
-        self.assertEqual(sorted(unresolved), ['Bolts, repeating crossbow (50)'])
+        self.assertEqual(sorted(unresolved), [])
         self.assertEqual(choices,
                          {'Crossbow, repeating': ['weapon:crossbow-repeating-heavy',
                                                   'weapon:crossbow-repeating-light']})
