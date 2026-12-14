@@ -343910,7 +343910,7 @@
         "name": "Bear, Polar",
         "role": "animal-companion",
         "classification": "Large Animal — CR 4",
-        "hitDiceText": "6d8+24 (51 hp)",
+        "hitDiceText": "8d8+32 (68 hp)",
         "abilityScores": {
           "str": 27,
           "dex": 13,
@@ -343925,8 +343925,9 @@
           "line": 1902
         },
         "automation": "partial",
-        "statBlockText": "Bear, Polar\n\nLarge Animal — CR 4\n\nHit Dice\n    6d8+24 (51 hp)\nInitiative\n    +1\nSpeed\n    Land 40 ft\nArmor Class\n    15, touch 10, flat-footed 14\nBase Attack / Grapple\n    +4/+16\nAttack\n    Claw +11 melee (1d8+8)\nFull Attack\n    2 claws +11 melee (1d8+8) and bite +6 melee (2d6+4)\nSTR\n    27\nDEX\n    13\nCON\n    19\nINT\n    2\nWIS\n    12\nCHA\n    6\nFort / Ref / Will\n    +9 / +6 / +3\nMinimum Effective Druid Level\n    10\nCompanion Level Adjustment\n    –9\nChallenge Rating\n    4\nAlignment\n    Always Neutral\nOrganization\n    Solitary or pair\nTreasure\n    None\nEnvironment\n    Forests\nLevel Adjustment\n    —\n\nSpecial Abilities\nImproved Grab\nLow-Light Vision\nScent\n\nFeats\nEndurance\nRun\nTrack\n\nDescription\n\nThese massive carnivores weigh more than 1,800 pounds and stand nearly 10 feet tall when they rear up on their hind legs. They are bad-tempered and territorial.\n\nThese long, lean carnivores are slightly taller than brown bears.\n\nCombat\n\nPolar bears fight just as brown bears do.\n\nImproved Grab (Ex): To use this ability, a polar bear must hit with a claw attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If the attempt fails, the opponent cannot react to trip the bear.\n\nSkills: A polar bear has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.\n\nA polar bear's white coat bestows a +12 racial bonus on Hide checks in snowy areas.",
+        "statBlockText": "Bear, Polar\n\nLarge Animal — CR 4\n\nHit Dice\n    8d8+32 (68 hp)\nInitiative\n    +1\nSpeed\n    Land 40 ft, swim 30 ft\nArmor Class\n    15, touch 10, flat-footed 14\nBase Attack / Grapple\n    +6/+18\nAttack\n    Claw +13 melee (1d8+8)\nFull Attack\n    2 claws +13 melee (1d8+8) and bite +8 melee (2d6+4)\nSTR\n    27\nDEX\n    13\nCON\n    19\nINT\n    2\nWIS\n    12\nCHA\n    6\nFort / Ref / Will\n    +10 / +7 / +3\nMinimum Effective Druid Level\n    10\nCompanion Level Adjustment\n    –9\nChallenge Rating\n    4\nAlignment\n    Always Neutral\nOrganization\n    Solitary or pair\nTreasure\n    None\nEnvironment\n    Plains\nLevel Adjustment\n    —\n\nSpecial Abilities\nImproved Grab\nLow-Light Vision\nScent\n\nFeats\nEndurance\nRun\nTrack\n\nDescription\n\nThese massive carnivores weigh more than 1,800 pounds and stand nearly 10 feet tall when they rear up on their hind legs. They are bad-tempered and territorial.\n\nThese long, lean carnivores are slightly taller than brown bears.\n\nCombat\n\nPolar bears fight just as brown bears do.\n\nImproved Grab (Ex): To use this ability, a polar bear must hit with a claw attack. It can then attempt to start a grapple as a free action without provoking an attack of opportunity. If the attempt fails, the opponent cannot react to trip the bear.\n\nSkills: A polar bear has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. It can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.\n\nA polar bear's white coat bestows a +12 racial bonus on Hide checks in snowy areas.",
         "minimumEffectiveDruidLevel": 10,
+        "swimSpeedFt": 30,
         "sizeId": "large",
         "naturalWeapons": [
           {
@@ -343940,9 +343941,9 @@
               "piercing",
               "slashing"
             ],
-            "attackBonus": 11,
+            "attackBonus": 13,
             "attackMode": "melee",
-            "routineText": "2 claws +11 melee (1d8+8) and bite +6 melee (2d6+4)"
+            "routineText": "2 claws +13 melee (1d8+8) and bite +8 melee (2d6+4)"
           },
           {
             "kind": "natural-weapon",
@@ -343956,9 +343957,9 @@
               "piercing",
               "slashing"
             ],
-            "attackBonus": 6,
+            "attackBonus": 8,
             "attackMode": "melee",
-            "routineText": "2 claws +11 melee (1d8+8) and bite +6 melee (2d6+4)"
+            "routineText": "2 claws +13 melee (1d8+8) and bite +8 melee (2d6+4)"
           }
         ],
         "pounceNaturalWeapons": [],
@@ -546218,7 +546219,7 @@
         "id": "minotaur-zombie",
         "name": "Minotaur Zombie",
         "kind": "creature",
-        "statBlockText": "Minotaur Zombie\nLarge Undead\nHit Dice:\t12d8+3 (81 hp)\nInitiative:\t–1\nSpeed:\t30 ft. (6 squares; can't run)\nArmor Class:\t16 (–1 size, –1 Dex, +8 natural), touch 8, flat-footed 16\nBase Attack/Grapple:\t+6/+15\nAttack:\tGreataxe +10 melee (3d6+7/x3) or gore +10 melee (1d8+5) or slam +10 melee (1d8+5)\nFull Attack:\tGreataxe +10 melee (3d6+7/x3) or gore +10 melee (1d8+5) or slam +10 melee (1d8+5)\nSpace/Reach:\t10 ft./10 ft.\nSpecial Attacks:\t—\nSpecial Qualities:\tSingle actions only, damage reduction 5/slashing, darkvision 60 ft., undead traits\nSaves:\tFort +4, Ref +3, Will +8\nAbilities:\tStr 21, Dex 8, Con —, Int —, Wis 10, Cha 1\nSkills:\t—\nFeats:\tToughness B\nEnvironment:\tUnderground\nOrganization:\tAny\nChallenge Rating:\t4\nTreasure:\tNone\nAlignment:\tAlways neutral evil\nAdvancement:\tNone\nLevel Adjustment:\t—",
+        "statBlockText": "Minotaur Zombie\nLarge Undead\nHit Dice:\t12d12+3 (81 hp)\nInitiative:\t–1\nSpeed:\t30 ft. (6 squares; can't run)\nArmor Class:\t16 (–1 size, –1 Dex, +8 natural), touch 8, flat-footed 16\nBase Attack/Grapple:\t+6/+15\nAttack:\tGreataxe +10 melee (3d6+7/x3) or gore +10 melee (1d8+5) or slam +10 melee (1d8+5)\nFull Attack:\tGreataxe +10 melee (3d6+7/x3) or gore +10 melee (1d8+5) or slam +10 melee (1d8+5)\nSpace/Reach:\t10 ft./10 ft.\nSpecial Attacks:\t—\nSpecial Qualities:\tSingle actions only, damage reduction 5/slashing, darkvision 60 ft., undead traits\nSaves:\tFort +4, Ref +3, Will +8\nAbilities:\tStr 21, Dex 8, Con —, Int —, Wis 10, Cha 1\nSkills:\t—\nFeats:\tToughness B\nEnvironment:\tUnderground\nOrganization:\tAny\nChallenge Rating:\t4\nTreasure:\tNone\nAlignment:\tAlways neutral evil\nAdvancement:\tNone\nLevel Adjustment:\t—",
         "source": {
           "file": "MONSTER MANUAL TUVWXYZ.txt",
           "line": 1190
@@ -546227,7 +546228,7 @@
         "typeId": "undead",
         "subtypes": [],
         "classification": "Large Undead",
-        "hitDiceText": "12d8+3 (81 hp)",
+        "hitDiceText": "12d12+3 (81 hp)",
         "initiativeText": "–1",
         "speedText": "30 ft. (6 squares; can't run)",
         "armorClassText": "16 (–1 size, –1 Dex, +8 natural), touch 8, flat-footed 16",
@@ -546250,7 +546251,7 @@
         "levelAdjustmentText": "—",
         "hitDice": {
           "count": 12,
-          "sides": 8,
+          "sides": 12,
           "bonus": "+3",
           "hitPoints": 81,
           "fractional": null
@@ -546695,7 +546696,7 @@
         "id": "gray-render-zombie",
         "name": "Gray Render Zombie",
         "kind": "creature",
-        "statBlockText": "Gray Render Zombie\nLarge Undead\nHit Dice:\t20d8+3 (133 hp)\nInitiative:\t–1\nSpeed:\t30 ft. (6 squares; can't run)\nArmor Class:\t16 (–1 size, –1 Dex, +8 natural), touch 8, flat-footed 16\nBase Attack/Grapple:\t+10/+21\nAttack:\tBite +16 melee (2d6+7) or slam +16 melee (1d8+10)\nFull Attack:\tBite +16 melee (2d6+7) or slam +16 melee (1d8+10)\nSpace/Reach:\t10 ft./10 ft.\nSpecial Attacks:\t—\nSpecial Qualities:\tSingle actions only, damage reduction 5/slashing, darkvision 60 ft., undead traits\nSaves:\tFort +6, Ref +5, Will +12\nAbilities:\tStr 25, Dex 8, Con —, Int —, Wis 10, Cha 1\nSkills:\t—\nFeats:\tToughness B\nEnvironment:\tTemperate marshes\nOrganization:\tAny\nChallenge Rating:\t6\nTreasure:\tNone\nAlignment:\tAlways neutral evil\nAdvancement:\tNone\nLevel Adjustment:\t—",
+        "statBlockText": "Gray Render Zombie\nLarge Undead\nHit Dice:\t20d12+3 (133 hp)\nInitiative:\t–1\nSpeed:\t30 ft. (6 squares; can't run)\nArmor Class:\t16 (–1 size, –1 Dex, +8 natural), touch 8, flat-footed 16\nBase Attack/Grapple:\t+10/+21\nAttack:\tBite +16 melee (2d6+7) or slam +16 melee (1d8+10)\nFull Attack:\tBite +16 melee (2d6+7) or slam +16 melee (1d8+10)\nSpace/Reach:\t10 ft./10 ft.\nSpecial Attacks:\t—\nSpecial Qualities:\tSingle actions only, damage reduction 5/slashing, darkvision 60 ft., undead traits\nSaves:\tFort +6, Ref +5, Will +12\nAbilities:\tStr 25, Dex 8, Con —, Int —, Wis 10, Cha 1\nSkills:\t—\nFeats:\tToughness B\nEnvironment:\tTemperate marshes\nOrganization:\tAny\nChallenge Rating:\t6\nTreasure:\tNone\nAlignment:\tAlways neutral evil\nAdvancement:\tNone\nLevel Adjustment:\t—",
         "source": {
           "file": "MONSTER MANUAL TUVWXYZ.txt",
           "line": 1215
@@ -546704,7 +546705,7 @@
         "typeId": "undead",
         "subtypes": [],
         "classification": "Large Undead",
-        "hitDiceText": "20d8+3 (133 hp)",
+        "hitDiceText": "20d12+3 (133 hp)",
         "initiativeText": "–1",
         "speedText": "30 ft. (6 squares; can't run)",
         "armorClassText": "16 (–1 size, –1 Dex, +8 natural), touch 8, flat-footed 16",
@@ -546727,7 +546728,7 @@
         "levelAdjustmentText": "—",
         "hitDice": {
           "count": 20,
-          "sides": 8,
+          "sides": 12,
           "bonus": "+3",
           "hitPoints": 133,
           "fractional": null

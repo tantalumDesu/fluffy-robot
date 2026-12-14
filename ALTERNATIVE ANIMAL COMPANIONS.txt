@@ -1904,19 +1904,19 @@ Bear, Polar
 Large Animal — CR 4
 
 Hit Dice
-    6d8+24 (51 hp)
+    8d8+32 (68 hp)
 Initiative
     +1
 Speed
-    Land 40 ft
+    Land 40 ft, swim 30 ft
 Armor Class
     15, touch 10, flat-footed 14
 Base Attack / Grapple
-    +4/+16
+    +6/+18
 Attack
-    Claw +11 melee (1d8+8)
+    Claw +13 melee (1d8+8)
 Full Attack
-    2 claws +11 melee (1d8+8) and bite +6 melee (2d6+4)
+    2 claws +13 melee (1d8+8) and bite +8 melee (2d6+4)
 STR
     27
 DEX
@@ -1930,7 +1930,7 @@ WIS
 CHA
     6
 Fort / Ref / Will
-    +9 / +6 / +3
+    +10 / +7 / +3
 Minimum Effective Druid Level
     10
 Companion Level Adjustment
@@ -1944,7 +1944,7 @@ Organization
 Treasure
     None
 Environment
-    Forests
+    Plains
 Level Adjustment
     —
 

@@ -93,6 +93,18 @@ Ooze and water also share the printed acid arrow 1/hour and stinking cloud 1/day
 abilities (DC 15), while their breath weapons and fast-healing conditions differ. If the owner's
 printing differs, the exact source passage is needed; do not reconstruct missing text.
 
+### Stat-line arithmetic anomalies
+
+Several stat lines print figures that disagree with the derived arithmetic while their typed records
+faithfully carry them; the full table with derivations is in [BESTIARY-AUDIT.md](BESTIARY-AUDIT.md).
+Source confirmation welcome; do not reconstruct. The groups: grapple lines above formula (choker's
++4 racial is documented and "already included in the statistics block"; hamatula and black pudding
+match that +4 pattern; the nightshades +2, iron golem +1, and werewolf lord −2 do not); touch lines
+below the components (ghast 12, bat swarm 14, vargouille 11); flat-footed lines that keep the
+Dexterity bonus (nine entries, listed in the audit); hit-point parentheticals above or below the
+dice average (ten entries, including the gorgon's 85 hp against the corpus's own 84 for the same
+dice and the rat swarm's `4d8 (13 hp)`); and the mohrg's +9 initiative.
+
 ### Source omissions — not invitations to infer
 
 - Dragon skills and feats have purchase guidance only.

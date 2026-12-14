@@ -3043,3 +3043,16 @@ Darkwood Shield (darkwood heavy wooden shield, price math confirmed), and
 (5-bolt cases). Both source sweeps now assert zero unresolved names. Extended the D3 payload freeze
 to the remaining string surface: 8,584 spell-effect and 367 condition label, slug, and raw-stat
 values are coverage-pinned, so every typed payload value is now frozen, bridged to canon, or both.
+
+## 2026-12-14 — Bestiary audit: monsters, races, and creature templates
+
+Re-derived every monster stat line from the combat arithmetic (initiative, grapple, armor-class
+components/touch/flat-footed, hit points), bridged all 540 race-trait numbers and 586 template
+parsed numbers to their canon text, and compared the 103 cross-collection overlaps. Fixed two
+transcription slips with in-corpus proof: the zombie tables' `12d8+3`/`20d8+3` cells (the zombie
+template rule, the hp figures, and the sibling d12 columns all require d12), and the
+alternative-companion polar bear entry that carried the brown bear's block verbatim (its canonical
+block, the doc's own companion tiering, and the HD math prove the stronger one). Published figures
+that deviate from the arithmetic (10 hp, 9 flat-footed, 8 grapple, 3 touch, 1 initiative) are pinned
+verbatim and registered in pending-rules for source confirmation. New guards:
+`tools/test_monster_arithmetic.py`, `tools/test_bestiary_bridges.py`; see BESTIARY-AUDIT.md.
