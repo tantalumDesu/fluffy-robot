@@ -3070,7 +3070,7 @@ nessian warhound DC 13) and source wordings (fire mephit "racial adjustment"), r
 pending-rules. New guards: tools/test_class_progression.py, tools/test_creature_abilities.py, plus
 the racial statId bridge; see ABILITIES-AUDIT.md.
 
-## 2026-12-14 — Magic item audit: hoard generation and item creation
+## 2026-12-14 — Magic item audit: hoard generation and item creation (177fd5c)
 
 Verified the hoard generator's magic-item path (source-backed tables, fail-closed ability pricing,
 named-item table prices) and the item-creation mechanic end to end: the crafting policy re-derives
