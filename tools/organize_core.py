@@ -20,6 +20,7 @@ if __package__:
     from .magic_item_prices import price_to_cp as magic_price_coins
     from .canon_tables import heading_rows
     from .treasure_tables import treasure_tables as treasure_table_catalog
+    from .treasure_tables import goods_catalogue as treasure_goods_catalog
     from .casting_rules import casting_catalog, extend_recovery
     from .spell_components import annotate_divine_focus_items, component_profile, component_rules
     from .carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
@@ -81,6 +82,7 @@ else:
     from magic_item_prices import price_to_cp as magic_price_coins
     from canon_tables import heading_rows
     from treasure_tables import treasure_tables as treasure_table_catalog
+    from treasure_tables import goods_catalogue as treasure_goods_catalog
     from casting_rules import casting_catalog, extend_recovery
     from spell_components import annotate_divine_focus_items, component_profile, component_rules
     from carrying_capacity import LIMB_CLASS as CAPACITY_LIMB_CLASS, derived_capacity as derived_carrying_capacity
@@ -1103,6 +1105,107 @@ GAINED_LEVEL_CORRECTIONS = {
     ('dwarven-defender', 'ac-bonus'): (1, ('Prestige Class DWARVEN DEFENDER.txt',
                                            'AC Bonus (Ex): The dwarven defender receives a dodge bonus')),
 }
+
+
+OBJECT_HP_TYPE_IDS = {
+    'Light blade': 'light-blade', 'One-handed blade': 'one-handed-blade',
+    'Two-handed blade': 'two-handed-blade', 'Light metal-hafted weapon': 'light-metal-hafted',
+    'One-handed metal-hafted weapon': 'one-handed-metal-hafted',
+    'Light hafted weapon': 'light-hafted', 'One-handed hafted weapon': 'one-handed-hafted',
+    'Two-handed hafted weapon': 'two-handed-hafted', 'Projectile weapon': 'projectile',
+    'Armor': 'armor', 'Buckler': 'buckler', 'Light wooden shield': 'light-wooden-shield',
+    'Heavy wooden shield': 'heavy-wooden-shield', 'Light steel shield': 'light-steel-shield',
+    'Heavy steel shield': 'heavy-steel-shield', 'Tower shield': 'tower-shield',
+}
+
+
+def object_hit_points_catalog():
+    """Table: Common Armor, Weapon, and Shield Hardness and Hit Points (SPECIAL ATTACKS.txt)."""
+    rows = lines('SPECIAL ATTACKS.txt')
+    heading = next(i for i, line in enumerate(rows)
+                   if line.strip() == 'Table: Common Armor, Weapon, and Shield '
+                                      'Hardness and Hit Points')
+    found, note = {}, None
+    for i in range(heading + 1, len(rows)):
+        cells = [cell.strip() for cell in rows[i].split('\t')]
+        if not rows[i].strip():
+            continue
+        if rows[i].startswith('The hp value given is for Medium'):
+            note = (rows[i].strip(), i + 1)
+            break
+        if cells[0] == 'Weapon or Shield':
+            continue
+        if cells[0] not in OBJECT_HP_TYPE_IDS:
+            raise ValueError(f'Unmapped object type row: {cells[0]!r}')
+        if cells[0] in found:
+            raise ValueError(f'Duplicate object type row: {cells[0]!r}')
+        hardness = int(cells[1]) if re.fullmatch(r'\d+', cells[1]) else cells[1]
+        hp = int(cells[2]) if re.fullmatch(r'\d+', cells[2]) else cells[2]
+        found[cells[0]] = (hardness, hp, i + 1)
+    if set(found) != set(OBJECT_HP_TYPE_IDS) or note is None:
+        raise ValueError('The object hit-points table is incomplete')
+    by_type = {}
+    for label, (hardness, hp, line_no) in found.items():
+        entry = {'source': source('SPECIAL ATTACKS.txt', line=line_no)}
+        if isinstance(hardness, int):
+            entry.update(hardness=hardness, hitPoints=hp)
+        else:
+            entry.update(hardnessText=hardness, hitPointsText=hp)
+        by_type[OBJECT_HP_TYPE_IDS[label]] = entry
+    return {'byTypeId': by_type,
+            'sizeNote': {'text': note[0], 'source': source('SPECIAL ATTACKS.txt', line=note[1])}}
+
+
+SCROLL_MISHAP_IDS = (
+    'uncontrolled-magical-energy', 'spell-strikes-user-or-ally', 'random-location-within-range',
+    'contrary-effect-on-target', 'minor-bizarre-effect', 'innocuous-items-appear',
+    'spell-has-delayed-effect',
+)
+
+
+def scroll_activation_catalog():
+    """Scroll inscription activation and the mishap table (SCROLLS STAVES AND WANDS.txt, SKILLS.txt)."""
+    ssw = lines('SCROLLS STAVES AND WANDS.txt')
+    check_line = next(i for i, line in enumerate(ssw) if 'DC = scroll\'s caster level + 1' in line)
+    for phrase in ('A natural roll of 1 always fails', 'DC 5 Wisdom check',
+                   'she can automatically activate the spell without a check'):
+        if phrase not in ssw[check_line]:
+            raise ValueError(f'Missing scroll activation phrase: {phrase!r}')
+    heading = next(i for i, line in enumerate(ssw) if line.startswith('Scroll Mishaps:'))
+    paragraphs = []
+    for i in range(heading + 1, len(ssw)):
+        if not ssw[i].strip():
+            continue
+        if not ssw[i].startswith('    '):
+            break
+        paragraphs.append((ssw[i].strip(), i + 1))
+    if len(paragraphs) != len(SCROLL_MISHAP_IDS):
+        raise ValueError(f'Expected {len(SCROLL_MISHAP_IDS)} scroll mishaps, found {len(paragraphs)}')
+    skills = lines('SKILLS.txt')
+    umd_row = next(i for i, line in enumerate(skills) if line.startswith('Use a scroll\t'))
+    if '20 + caster level' not in skills[umd_row]:
+        raise ValueError('Missing the Use a scroll DC row')
+    emulate = next(i for i, line in enumerate(skills) if 'check result minus 15' in line)
+    lockout = next(i for i, line in enumerate(skills) if "for 24 hours." in line
+                   and 'natural 1' in line)
+    return {
+        'source': source('SCROLLS STAVES AND WANDS.txt', line=check_line + 1),
+        'defensiveActivationDcBase': 15,
+        'casterLevelCheckDcText': "scroll's caster level + 1",
+        'naturalOneAlwaysFails': True,
+        'mishapAvoidance': {'dc': 5, 'ability': 'Wisdom',
+                            'source': source('SCROLLS STAVES AND WANDS.txt', line=check_line + 1)},
+        'mishapsById': {
+            mishap_id: {'mishapId': mishap_id, 'text': text,
+                        'source': source('SCROLLS STAVES AND WANDS.txt', line=line_no)}
+            for mishap_id, (text, line_no) in zip(SCROLL_MISHAP_IDS, paragraphs)},
+        'useMagicDevice': {
+            'useScrollBaseDc': 20, 'abilityEmulationOffset': 15,
+            'naturalOneLockout': {'amount': 24, 'unit': 'hour'},
+            'sources': [source('SKILLS.txt', line=umd_row + 1),
+                        source('SKILLS.txt', line=emulate + 1),
+                        source('SKILLS.txt', line=lockout + 1)]},
+    }
 
 
 def correct_listen_dcs(catalog):
@@ -2341,6 +2444,10 @@ def build(old):
     meta['schemaNote'] = 'Schema version 2; see integration-guide.md for consumer paths and README.md for automation boundaries. Campaign state is separate.'
     groups['mechanics']['lookups'] = {key: value for key, value in lookups.items() if key != 'bonusSpellsTable'}
     groups['mechanics']['listenCheckDCs'] = correct_listen_dcs(groups['mechanics']['listenCheckDCs'])
+    object_hp = object_hit_points_catalog()
+    groups['mechanics']['objectHitPointsByTypeId'] = object_hp['byTypeId']
+    groups['mechanics']['objectHitPointsSizeNote'] = object_hp['sizeNote']
+    groups['mechanics']['scrollActivationRules'] = scroll_activation_catalog()
     # Bonus spells for spell levels above 9th (epic slots granted by Improved
     # Spell Capacity) continue the same progression; the epic prose states the
     # extension explicitly, so the corpus rule carries it for its consumers.
@@ -3109,7 +3216,10 @@ def build(old):
                                   improvedFamiliarOptionsById=improved_familiars,
                                   outsidersById=outsider_creatures)
     result = dict(schemaVersion=2, meta=meta, **groups,
-                treasure=treasure_table_catalog(lines('TREASURE TABLES.txt'), source),
+                treasure=treasure_table_catalog(lines('TREASURE TABLES.txt'), source,
+                                                items=items, wondrous_rows=wondrous_tables['rowsById'],
+                                                accessory_tables=accessory_tables['tablesById'],
+                                                goods=treasure_goods_catalog()),
                 feats={'byId': feat_records, 'categoriesById': feat_categories,
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',

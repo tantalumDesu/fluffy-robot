@@ -12,7 +12,9 @@ from tools.treasure import (_appraise_art, _appraise_good, _core, _goods_catalog
                             _pick, _scroll_item, _spell_table, _stock_lookup, _table, _tables,
                             generate_treasure, treasure_value)
 from tools.magic_item_prices import price_to_cp
-from tools.treasure_tables import read_above_twentieth, read_spell_tables
+from tools.treasure_tables import average_results, read_above_twentieth, read_spell_tables
+from tools.treasure_resolution import (core_queries, goods_template_id, match_core_item,
+                                       match_stock, normalize_name, stock_queries)
 from tools.treasure_materials import (CATEGORY_LABELS, EXOTIC_MATERIALS, MATERIALS,
                                       expected_material_percent, material_categories,
                                       material_options, material_value_percent, weighted_material)
@@ -690,8 +692,89 @@ class TreasureGeneratorTests(unittest.TestCase):
         self.assertEqual(typed['source']['file'], 'TREASURE TABLES.txt')
         lines = SOURCE.read_text(encoding='utf-8').splitlines()
         self.assertEqual(typed['tables'], block_tables(lines))
-        self.assertEqual(typed['spellTablesByKey'], read_spell_tables(lines))
         self.assertEqual(typed['aboveTwentiethLevelByLevel'], read_above_twentieth(lines))
+        canon_spells = read_spell_tables(lines)
+        self.assertEqual(set(typed['spellTablesByKey']), set(canon_spells))
+        for key, canon in canon_spells.items():
+            typed_rows = typed['spellTablesByKey'][key]
+            self.assertEqual(typed_rows['name'], canon['name'])
+            self.assertEqual(typed_rows['headers'], canon['headers'])
+            self.assertEqual([(r['cells'], r['line']) for r in typed_rows['rows']],
+                             [(r['cells'], r['line']) for r in canon['rows']])
+
+    def test_baked_average_results_match_the_canon_rows(self):
+        typed = _core()['treasure']
+        block = next(t for t in typed['tables'] if t['name'] == 'Average Treasure Results')
+        self.assertEqual(typed['averageResultsByLabelId'],
+                         average_results(block))
+        major = typed['averageResultsByLabelId'][normalize_name('Major magic item')]
+        self.assertEqual(major['averageGp'], 40000)
+
+    def test_baked_catalogue_matches_equal_the_reference_matcher(self):
+        core = _core()
+        typed = core['treasure']
+        inventory = core['inventory']
+        items = inventory['itemsById']
+        wondrous = inventory['wondrousItemTables']['rowsById']
+        accessory = inventory['magicAccessoryTables']['tablesById']
+        queries = core_queries(typed['tables'])
+        self.assertEqual(set(typed['coreItemMatchesByQueryId']), set(queries))
+        for query_id, hint in queries.items():
+            found = match_core_item(hint['name'], category=hint['category'], tier=hint['tier'],
+                                    items=items, wondrous_rows=wondrous,
+                                    accessory_tables=accessory)
+            expected = ({'outcome': 'match', 'rowId': found[0]} if found
+                        else {'outcome': 'no-match'})
+            self.assertEqual(typed['coreItemMatchesByQueryId'][query_id], expected, query_id)
+
+    def test_baked_stock_matches_equal_the_reference_matcher(self):
+        core = _core()
+        typed = core['treasure']
+        items = core['inventory']['itemsById']
+        queries = stock_queries(typed['tables'])
+        self.assertEqual(set(typed['stockMatchesByQueryId']), set(queries))
+        for query_id, hint in queries.items():
+            field, item_id, detail = match_stock(hint['name'], set(hint['kinds']),
+                                                 hint['priceGp'], items=items)
+            if field == 'itemChoices':
+                expected = {'outcome': 'choices', 'choices': detail}
+            elif field:
+                expected = {'outcome': 'match', 'field': field, 'itemId': item_id}
+            else:
+                expected = {'outcome': 'no-match'}
+            self.assertEqual(typed['stockMatchesByQueryId'][query_id], expected, query_id)
+
+    def test_baked_goods_calibrations_match_the_reference_divisor(self):
+        from tools.treasure_tables import goods_catalogue
+        typed = _core()['treasure']['goodsMaterialCalibrationByTemplateId']
+        goods = goods_catalogue()
+        expected = {}
+        for designs in goods['Art Objects'].values():
+            for entry in designs:
+                if 'primaryMaterialsByCategory' in entry:
+                    value = expected_material_percent(entry['primaryMaterialsByCategory'])
+                    expected[goods_template_id(entry['template'])] = {
+                        'numerator': value.numerator, 'denominator': value.denominator}
+        self.assertEqual(typed, expected)
+        self.assertTrue(typed)
+
+    def test_baked_spell_rows_carry_item_ids_and_prices(self):
+        core = _core()
+        typed = core['treasure']['spellTablesByKey']
+        stock = core['inventory']['magicAccessoryTables']['tablesById']
+        priced_rows = 0
+        for key, table in typed.items():
+            spell_type, level = key.split('-')
+            canonical = {(row.get('spellLevel'), normalize_name(row['name'])): row
+                         for row in stock[f'{spell_type}-scrolls']['rowsById'].values()}
+            for row in table['rows']:
+                entry = canonical.get((int(level), normalize_name(row['cells'][1])))
+                if entry is not None and entry.get('priceCp') is not None:
+                    self.assertEqual(row.get('priceCp'), entry['priceCp'], row['line'])
+                    priced_rows += 1
+                else:
+                    self.assertNotIn('priceCp', row, row['line'])
+        self.assertGreater(priced_rows, 500)
 
     def test_treasure_value_reports_base_and_expected_major_item_value(self):
         value = treasure_value(30, self.tables)

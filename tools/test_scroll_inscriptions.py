@@ -3,12 +3,13 @@ import unittest
 
 from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import equip_item, new_inventory
-from tools.scroll_inscriptions import (SCROLL_MISHAPS, SCROLL_UMD_BASE_DC, WIS_MISHAP_DC,
-                                       register_scroll, scroll_entry_plan, use_scroll_inscription)
+from tools.scroll_inscriptions import (register_scroll, scroll_entry_plan, scroll_mishaps,
+                                       use_scroll_inscription)
 from tools.core_cache import load_core
 from tools.organize_core import PATH
 
 CORE = load_core()
+SCROLL_SOURCE = PATH.parent / 'SCROLLS STAVES AND WANDS.txt'
 
 
 def turn(actor='hero'):
@@ -93,7 +94,7 @@ class MultiInscriptionScrollTest(unittest.TestCase):
             roll_die=lambda sides: 3, scroll_access=low, cl_check=(2, 2), wis_check=(9, 9),
             consume_on_failure=False, target_confirmed=True, caller_provokes=True)
         self.assertEqual(receipt['status'], 'caster-level-check-failed')
-        self.assertEqual(receipt['wisCheck']['dc'], WIS_MISHAP_DC)
+        self.assertEqual(receipt['wisCheck']['dc'], 5)  # SCROLLS STAVES AND WANDS.txt: DC 5 Wisdom.
         self.assertFalse(receipt['consumed'])
         self.assertIsNone(receipt['mishap'])
         # Failing the Wisdom check requires a confirmed table outcome.
@@ -125,11 +126,22 @@ class MultiInscriptionScrollTest(unittest.TestCase):
                                    consume_on_failure=False, target_confirmed=True, caller_provokes=True)
 
     def test_mishap_table_is_the_transcribed_seven(self):
-        self.assertEqual({m['mishapId'] for m in SCROLL_MISHAPS}, {
+        mishaps = scroll_mishaps(CORE)
+        self.assertEqual({m['mishapId'] for m in mishaps}, {
             'uncontrolled-magical-energy', 'spell-strikes-user-or-ally',
             'random-location-within-range', 'contrary-effect-on-target',
             'minor-bizarre-effect', 'innocuous-items-appear', 'spell-has-delayed-effect'})
-        for mishap in SCROLL_MISHAPS:
+        canon = SCROLL_SOURCE.read_text(encoding='utf-8').splitlines()
+        heading = next(i for i, line in enumerate(canon) if line.startswith('Scroll Mishaps:'))
+        paragraphs = []
+        for line in canon[heading + 1:]:
+            if not line.strip():
+                continue
+            if not line.startswith('    '):
+                break
+            paragraphs.append(line.strip())
+        self.assertEqual([m['text'] for m in mishaps], paragraphs)
+        for mishap in mishaps:
             self.assertTrue(mishap['text'])
 
     def test_umd_emulation_rolls_and_the_24_hour_lock(self):
@@ -142,7 +154,7 @@ class MultiInscriptionScrollTest(unittest.TestCase):
                                                     spellListId='sorcerer', abilityScore=14, casterLevel=3),
                                  game_seconds=0)
         self.assertTrue(plan['umdRequired'])
-        self.assertEqual(plan['umdListDc'], SCROLL_UMD_BASE_DC + 3)
+        self.assertEqual(plan['umdListDc'], 23)  # SKILLS.txt: Use a scroll DC 20 + caster level.
         self.assertFalse(plan['abilityEmulationRequired'])
         with self.assertRaisesRegex(ValueError, 'Use Magic Device list emulation'):
             use_scroll_inscription(self.core, state, enc, 'hero', key, attempt_id='u0',

@@ -7,15 +7,31 @@ opens a canon file (core-first-design.md). Blocks keep their canon headings and
 row lines so every generated result can cite its source cell, and duplicate
 headings are preserved as separate blocks (Melee Weapon Special Abilities
 appears twice).
+
+The build also bakes the deterministic runtime derivations into the section:
+catalogue matches for every roll-table row name (`coreItemMatchesByQueryId`,
+`stockMatchesByQueryId`), the scroll-stock item IDs on the spell subtables,
+the 'Average Treasure Results' constants, and the goods-material calibration
+per art design. `tools/treasure_resolution.py` holds the reference matcher the
+bake runs.
 """
 from __future__ import annotations
 
+import json
 import re
+from fractions import Fraction
+from pathlib import Path
 
 if __package__:
     from .canon_tables import block_tables
+    from .treasure_materials import expected_material_percent
+    from .treasure_resolution import (core_queries, goods_template_id, match_core_item, match_stock,
+                                      normalize_name, stock_queries)
 else:
     from canon_tables import block_tables
+    from treasure_materials import expected_material_percent
+    from treasure_resolution import (core_queries, goods_template_id, match_core_item, match_stock,
+                                     normalize_name, stock_queries)
 
 SPELL_HEADING = re.compile(r'^(\d+)(?:st|nd|rd|th)?-Level (Arcane|Divine) Spells$')
 ORDINAL = re.compile(r'^\d+(?:st|nd|rd|th)$')
@@ -81,7 +97,92 @@ def read_above_twentieth(lines):
     return found
 
 
-def treasure_tables(lines, source):
+def average_results(block):
+    """The 'Average Treasure Results' rows keyed by normalized label."""
+    found = {}
+    for row in block['rows']:
+        label = row['cells'][0]
+        value = row['cells'][1] if len(row['cells']) > 1 else ''
+        gp = re.search(r'([\d,]+) gp', value)
+        found[normalize_name(label)] = {
+            'label': label, 'valueText': value, 'line': row['line'],
+            'averageGp': int(gp[1].replace(',', '')) if gp else None}
+    if not found:
+        raise ValueError('No average-result rows in source')
+    return found
+
+
+def stock_choices(row, items):
+    """Preserve the actual spell and stock form of each alternative for the DM."""
+    return [{'itemId': key, 'form': items[key]['family'], 'spellId': items[key]['itemUse']['spellId']}
+            for key in row['itemIds']]
+
+
+def annotate_spell_rows(spell_tables, *, stock, items):
+    """Attach matching canonical core item IDs and prices to each spell subtable row."""
+    for key, typed in spell_tables.items():
+        spell_type, level = key.split('-')
+        core_table = stock[f'{spell_type}-scrolls']
+        canonical = [row for row in core_table['rowsById'].values()
+                     if row.get('spellLevel') == int(level)]
+        priced = {}
+        for entry in core_table['rowsById'].values():
+            priced[(entry.get('spellLevel'), normalize_name(entry['name']))] = entry
+        for row in typed['rows']:
+            item = next((item for item in canonical
+                         if normalize_name(item['name']) == normalize_name(row['cells'][1])), None)
+            if item:
+                row['itemId'] = item.get('itemId')
+                if item.get('itemIds'):
+                    row['itemChoices'] = stock_choices(item, items)
+            entry = priced.get((int(level), normalize_name(row['cells'][1])))
+            if entry is not None and entry.get('priceCp') is not None:
+                row['priceCp'] = entry['priceCp']
+    return spell_tables
+
+
+def goods_material_calibrations(goods):
+    """The mean-preserving raw-material divisor, precomputed per art design."""
+    found = {}
+    for designs in goods['Art Objects'].values():
+        for entry in designs:
+            if 'primaryMaterialsByCategory' not in entry:
+                continue
+            key = goods_template_id(entry['template'])
+            if key in found:
+                raise ValueError(f'Duplicate art design template: {entry["template"]!r}')
+            expected = expected_material_percent(entry['primaryMaterialsByCategory'])
+            found[key] = {'numerator': expected.numerator, 'denominator': expected.denominator}
+    return found
+
+
+def goods_catalogue():
+    return json.loads(Path(__file__).with_name('treasure_goods.json').read_text(encoding='utf-8'))
+
+
+def bake_matches(blocks, *, items, wondrous_rows, accessory_tables):
+    """Resolve every roll-table row name once, at build time."""
+    core_matches, stock_matches = {}, {}
+    for query_id, hint in core_queries(blocks).items():
+        found = match_core_item(hint['name'], category=hint['category'], tier=hint['tier'],
+                               items=items, wondrous_rows=wondrous_rows,
+                               accessory_tables=accessory_tables)
+        core_matches[query_id] = ({'outcome': 'match', 'rowId': found[0]} if found
+                                  else {'outcome': 'no-match'})
+    for query_id, hint in stock_queries(blocks).items():
+        field, item_id, detail = match_stock(hint['name'], set(hint['kinds']), hint['priceGp'],
+                                             items=items)
+        if field == 'itemChoices':
+            stock_matches[query_id] = {'outcome': 'choices', 'choices': detail}
+        elif field:
+            stock_matches[query_id] = {'outcome': 'match', 'field': field, 'itemId': item_id}
+        else:
+            stock_matches[query_id] = {'outcome': 'no-match'}
+    return core_matches, stock_matches
+
+
+def treasure_tables(lines, source, *, items=None, accessory_tables=None, wondrous_rows=None,
+                    goods=None):
     """Build the typed `treasure` section from the canon corpus."""
     tables = read_tables(lines)
     if not tables:
@@ -89,10 +190,21 @@ def treasure_tables(lines, source):
     for block in tables:
         if not block['rows']:
             raise ValueError(f"Empty treasure table: {block['name']}")
-    spell_tables = read_spell_tables(lines)
-    return {
+    spell_tables = annotate_spell_rows(read_spell_tables(lines),
+                                       stock=accessory_tables, items=items)
+    by_name = {block['name']: block for block in tables}
+    section = {
         'source': source('TREASURE TABLES.txt', line=1),
         'tables': tables,
         'spellTablesByKey': spell_tables,
         'aboveTwentiethLevelByLevel': read_above_twentieth(lines),
+        'averageResultsByLabelId': average_results(by_name['Average Treasure Results']),
     }
+    if items is not None:
+        core_matches, stock_matches = bake_matches(
+            tables, items=items, wondrous_rows=wondrous_rows, accessory_tables=accessory_tables)
+        section['coreItemMatchesByQueryId'] = core_matches
+        section['stockMatchesByQueryId'] = stock_matches
+    if goods is not None:
+        section['goodsMaterialCalibrationByTemplateId'] = goods_material_calibrations(goods)
+    return section

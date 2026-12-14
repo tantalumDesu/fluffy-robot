@@ -3096,3 +3096,19 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   and `tools/test_core_first_boundary.py` (runtime reads only the core, no build-time imports,
   helpers stay pure). The 53 reference-only entries stay the documented supporting boundary
   (UNTYPED-ENTRIES.md).
+
+## 2026-12-14 — Baked derivations and typed mechanics tables
+
+- Deterministic runtime derivations move into fixed core entries. The build resolves every
+  roll-table row name once through the reference matcher (new tools/treasure_resolution.py) into
+  `treasure.coreItemMatchesByQueryId` and `treasure.stockMatchesByQueryId`; the generator reads the
+  baked outcome and raises on a missing entry instead of re-matching prose at roll time. Spell
+  subtable rows carry their scroll-stock `itemId`/`itemChoices`/`priceCp` joins, the 'Average
+  Treasure Results' constants are typed (`treasure.averageResultsByLabelId`), and each art design's
+  mean-preserving material divisor is baked (`treasure.goodsMaterialCalibrationByTemplateId`).
+  Bridge tests pin every baked entry to the reference matcher and the canon rows.
+- Two canon restatements leave the code: the scroll check rules and seven mishap outcomes become
+  `mechanics.scrollActivationRules` (SCROLLS STAVES AND WANDS.txt, SKILLS.txt; consumed by
+  tools/scroll_inscriptions.py) and the hardness/hit-points table becomes
+  `mechanics.objectHitPointsByTypeId` (SPECIAL ATTACKS.txt; consumed by tools/combat_maneuvers.py).
+  See core-first-design.md and DRIFT-AUDIT.md.

@@ -20,8 +20,12 @@ from pathlib import Path
 
 if __package__:
     from .magic_item_prices import price_to_cp
+    from .treasure_resolution import (core_query_id, goods_template_id, normalize_name, range_cell,
+                                      row_dict, stock_query_id)
 else:
     from magic_item_prices import price_to_cp
+    from treasure_resolution import (core_query_id, goods_template_id, normalize_name, range_cell,
+                                     row_dict, stock_query_id)
 
 from .treasure_materials import (CATEGORY_LABELS, expected_material_percent, material_categories,
                                  material_options, material_value_percent, uniform_category,
@@ -40,32 +44,6 @@ def _core():
     return json.loads(CORE_FILE.read_text(encoding='utf-8'))
 
 
-def _normalize_name(value):
-    return re.sub(r'[^a-z0-9]+', '', value.casefold())
-
-
-def _core_item(name, *, category=None, tier=None):
-    """Match only within the rolled catalogue; never substitute a same-named spell."""
-    inventory = _core()['inventory']
-    if category == 'wondrous items':
-        # The prose and market table both use 'in action'; preserve the rolled bonus.
-        name = re.sub(r'^Manual of quickness of action (?=\+[1-5]$)',
-                      'Manual of quickness in action ', name)
-        rows = (r for r in inventory['wondrousItemTables']['rowsById'].values()
-                if tier in r['sourcesByTier'])
-    elif category:
-        key = 'potions-oils' if category == 'potions' else category
-        rows = inventory['magicAccessoryTables']['tablesById'][key]['rowsById'].values()
-    else:
-        rows = (r for r in inventory['itemsById'].values() if r.get('kind') in {'weapon', 'armor', 'shield'})
-    key = _normalize_name(name)
-    matches = [r for r in rows if _normalize_name(r['name']) == key]
-    return matches[0] if len(matches) == 1 else None
-
-
-_STOCK_KINDS = {'weapon', 'armor', 'shield', 'ammunition', 'gear'}
-
-
 def _price_text_cp(text):
     """Parse a market-price cell like '+308 gp' or '2,302 gp 5 sp' into total copper."""
     return price_to_cp(text, strict=False)
@@ -79,108 +57,49 @@ def _price_display(cp):
     return ' '.join(parts) or '0 gp'
 
 
-def _name_tokens(name):
-    return frozenset(re.findall(r'[a-z0-9]+', name.casefold()))
+def _core_item(name, *, category=None, tier=None):
+    """Baked catalogue match for a rolled name; never substitute a same-named spell.
 
-
-def _paren_count(name):
-    match = re.search(r'\((\d+)\)', name)  # Pure-digit parens are bundle counts ('Arrows (20)').
-    return int(match.group(1)) if match else None
-
-
-# Canon bridges for treasure names the staged matcher cannot reach on its own.
-# Keys are normalized source names; values are the stock-side names they resolve to.
-_STOCK_NAME_ALIASES = {
-    # TREASURE TABLES 'Lock, superior (150 gp)' is the top lock tier; the gear table
-    # names that tier 'Lock (Amazing)' at the same 150 gp (MUNDANE ITEMS.txt).
-    'locksuperior': 'Lock (Amazing)',
-    # The Darkwood section's bare 'Shield (257 gp)' is the canon Darkwood Shield, a
-    # heavy wooden shield of darkwood (MAGICAL ARMOR.txt); 257 gp = 7 gp shield +
-    # 150 gp masterwork + 10 lb x 10 gp darkwood (TREASURE TABLES.txt). The rewritten
-    # name keeps both the darkwood qualifier and the heavy-wooden stock key.
-    'darkwoodshield': 'Darkwood Shield, heavy wooden',
-    # Repeating-crossbow bolts are crossbow bolts packed in 5-bolt cases
-    # (WEAPONS.txt: "Bolts come in a wooden case that holds 10 bolts (or 5, for a
-    # repeating crossbow)"), so the (50) bundle is a bundle-size variant of the
-    # stock bolts.
-    'boltsrepeatingcrossbow': 'Bolts, crossbow',
-    'boltsrepeatingcrossbow50': 'Bolts, crossbow (50)',
-}
-
-
-def _stock_name_alias(normal):
-    return _normalize_name(_STOCK_NAME_ALIASES.get(normal, normal))
+    The build resolves every roll-table row name once (tools/treasure_tables.py
+    over the reference matcher in tools/treasure_resolution.py) and stores the
+    match in ``treasure.coreItemMatchesByQueryId``; a query without a baked
+    entry is a bug, not a name to re-derive at roll time.
+    """
+    query_id = core_query_id(name, category, tier)
+    record = _core()['treasure']['coreItemMatchesByQueryId'].get(query_id)
+    if record is None:
+        raise ValueError(f'No baked catalogue match for rolled name: {name!r}')
+    if record['outcome'] != 'match':
+        return None
+    inventory = _core()['inventory']
+    row_id = record['rowId']
+    if category == 'wondrous items':
+        return inventory['wondrousItemTables']['rowsById'][row_id]
+    if category:
+        key = 'potions-oils' if category == 'potions' else category
+        return inventory['magicAccessoryTables']['tablesById'][key]['rowsById'][row_id]
+    return inventory['itemsById'][row_id]
 
 
 def _stock_lookup(name, kinds, price_gp=None):
-    """Resolve a mundane treasure name against stock catalogue items; fail closed.
+    """Baked stock-catalogue resolution for a mundane treasure name; fail closed.
 
     Returns ``(field, item_id, item)`` where ``field`` is ``coreItemId`` (the same stock item),
     ``baseItemId`` (a variant: masterwork, darkwood or a different bundle size), or
     ``itemChoices`` (a unique small set of stock candidates the DM must pick from), or ``None``
-    when nothing resolves. A price mismatch rejects a candidate instead of guessing.
+    when nothing resolves. The build stamps each outcome into
+    ``treasure.stockMatchesByQueryId``; a price mismatch rejects a candidate at build time.
     """
-    pool = {k: v for k, v in _core()['inventory']['itemsById'].items()
-            if v.get('kind') in kinds}
-    name = _STOCK_NAME_ALIASES.get(_normalize_name(str(name)), name)
-    cleaned = re.sub(r'(?<=\D)\d+$', '', str(name)).strip()  # Drop source footnote digits.
-    bare = re.sub(r'\s*\([^)]*\)', ' ', cleaned).strip()
-    keys = []
-    for label in (cleaned, bare):
-        normal = _normalize_name(label)
-        keys.append((_stock_name_alias(normal), None))
-        for qualifier in ('masterwork', 'darkwood'):
-            if normal.startswith(qualifier) and len(normal) > len(qualifier):
-                keys.append((_stock_name_alias(normal[len(qualifier):]), qualifier))
-            if normal.endswith(qualifier) and len(normal) > len(qualifier):
-                keys.append((_stock_name_alias(normal[:-len(qualifier)]), qualifier))
-    key_count = _paren_count(cleaned)
-    qualifier_words = {qualifier for _, qualifier in keys if qualifier}
+    query_id = stock_query_id(name, kinds, price_gp)
+    record = _core()['treasure']['stockMatchesByQueryId'].get(query_id)
+    if record is None:
+        raise ValueError(f'No baked stock match for treasure name: {name!r}')
+    if record['outcome'] == 'choices':
+        return 'itemChoices', None, record['choices']
+    if record['outcome'] != 'match':
+        return None, None, None
+    return record['field'], record['itemId'], _core()['inventory']['itemsById'][record['itemId']]
 
-    def aliases(item):
-        full = _normalize_name(item['name'])
-        stripped = _normalize_name(re.sub(r'\s*\([^)]*\)', ' ', item['name']))
-        return {full, full.rstrip('s'), stripped, stripped.rstrip('s')}
-
-    def acceptable(item):
-        if qualifier_words or price_gp is None or key_count != _paren_count(item['name']):
-            return True
-        listed = item.get('priceCp')
-        return listed is None or listed == price_gp * 100
-
-    def field_for(item):
-        variant = any(word not in _normalize_name(item['name']) for word in qualifier_words)
-        variant = variant or key_count not in (None, _paren_count(item['name']))
-        return 'baseItemId' if variant else 'coreItemId'
-
-    for key, qualifier in keys:
-        found = [(item_id, item) for item_id, item in pool.items()
-                 if key in aliases(item) and acceptable(item)]
-        if len(found) == 1:
-            item_id, item = found[0]
-            return field_for(item), item_id, item
-    tokens = _name_tokens(bare) - {'masterwork', 'darkwood'}
-    subset = [(item_id, item) for item_id, item in pool.items()
-              if (tokens <= _name_tokens(item['name']) or _name_tokens(item['name']) <= tokens)
-              and acceptable(item)]
-    if len(subset) == 1:
-        item_id, item = subset[0]
-        return field_for(item), item_id, item
-    if 1 < len(subset) <= 4:
-        return 'itemChoices', None, [dict(itemId=item_id, name=item['name'])
-                                     for item_id, item in sorted(subset)]
-    if not subset:
-        key = _normalize_name(bare)
-        prefix = [(item_id, item) for item_id, item in pool.items()
-                  if (key.startswith(_normalize_name(item['name']))
-                      or _normalize_name(item['name']).startswith(key)) and acceptable(item)]
-        if len(prefix) == 1:
-            item_id, item = prefix[0]
-            return field_for(item), item_id, item
-        if 1 < len(prefix) <= 4:
-            return 'itemChoices', None, [dict(itemId=item_id, name=item['name'])
-                                         for item_id, item in sorted(prefix)]
-    return None, None, None
 
 
 @lru_cache(maxsize=2)
@@ -206,15 +125,7 @@ def _table(name, tables=None):
 
 
 def _range(cell):
-    cell = cell.strip()
-    if not cell or cell in {'—', '-'}:
-        return None
-    match = re.fullmatch(r'(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?', cell)
-    if not match:
-        return None
-    first = int(match.group(1))
-    last = int(match.group(2) or first)
-    return first, last
+    return range_cell(cell)
 
 
 def _pick(table_name, roll, column=0, tables=None):
@@ -242,8 +153,7 @@ def _pick(table_name, roll, column=0, tables=None):
 
 
 def _row_dict(row):
-    return {header: row['cells'][i] if i < len(row['cells']) else ''
-            for i, header in enumerate(row['headers'])}
+    return row_dict(row['headers'], row['cells'])
 
 
 def _die(rng, sides):
@@ -386,7 +296,14 @@ def _appraise_art(item, entry, rng):
                           materialRollTotal=material_total,
                           detailRoll=material_roll)
             percent = material_value_percent(detail, category_id)
-            expected = expected_material_percent(by_category)
+            # Catalogue designs are calibrated at build (tools/treasure_tables.py); a
+            # caller-supplied design computes its own mean-preserving divisor.
+            calibration = _core()['treasure']['goodsMaterialCalibrationByTemplateId'].get(
+                goods_template_id(entry['template']))
+            if calibration:
+                expected = Fraction(calibration['numerator'], calibration['denominator'])
+            else:
+                expected = expected_material_percent(by_category)
             result.update(materialPercent=percent, materialCalibrationPercent=float(expected))
             factor = Fraction(percent * 100, 1) / expected
             if 'decorativeMaterials' in entry:
@@ -621,22 +538,13 @@ def _stock_choices(row):
 
 
 def _spell_table(spell_type, level):
-    """Read a spell-level d100 subtable and attach matching canonical core item IDs."""
+    """Read a spell-level d100 subtable with its baked canonical core item IDs and prices."""
     key = f'{spell_type}-{level}'
     typed = _core()['treasure']['spellTablesByKey'].get(key)
     if typed is None:
         raise ValueError(f'Missing source spell table: {key}')
-    rows = [dict(row) for row in typed['rows']]
-    core_table = _core()['inventory']['magicAccessoryTables']['tablesById'][f'{spell_type}-scrolls']
-    canonical = [row for row in core_table['rowsById'].values() if row.get('spellLevel') == level]
-    for row in rows:
-        item = next((item for item in canonical
-                     if _normalize_name(item['name']) == _normalize_name(row['cells'][1])), None)
-        if item:
-            row['itemId'] = item.get('itemId')
-            if item.get('itemIds'):
-                row['itemChoices'] = _stock_choices(item)
-    return {'name': typed['name'], 'headers': list(typed['headers']), 'rows': rows}
+    return {'name': typed['name'], 'headers': list(typed['headers']),
+            'rows': [dict(row) for row in typed['rows']]}
 
 
 def _scroll_item(tier, rng, tables):
@@ -668,21 +576,13 @@ def _scroll_item(tier, rng, tables):
         row = choices[0]
         spells.append({'level': level, 'name': row['cells'][1], 'roll': spell_roll,
                        'itemId': row.get('itemId'), 'source': {'file': CANON_FILE, 'line': row['line']}})
+        if row.get('priceCp') is not None:
+            spells[-1]['priceCp'] = row['priceCp']
         if 'itemChoices' in row:
             spells[-1]['itemChoices'] = row['itemChoices']
     unresolved = any(not spell['itemId'] for spell in spells)
-    core_rows = _core()['inventory']['magicAccessoryTables']['tablesById'][f'{scroll_type}-scrolls']['rowsById']
-    canonical = {(row.get('spellLevel'), _normalize_name(row['name'])): row
-                 for row in core_rows.values()}
-    price_cp = 0
-    priced = True
-    for spell in spells:
-        entry = canonical.get((spell['level'], _normalize_name(spell['name'])))
-        if entry is not None and entry.get('priceCp') is not None:
-            spell['priceCp'] = entry['priceCp']
-            price_cp += entry['priceCp']
-        else:
-            priced = False
+    price_cp = sum(spell.get('priceCp', 0) for spell in spells)
+    priced = all('priceCp' in spell for spell in spells)
     result = {'tier': tier, 'category': 'Scrolls', 'scrollType': scroll_type,
               'scrollTypeRoll': scroll_type_roll, 'spellCount': spell_count,
               'spellLevels': [_row_dict(row) for row in level_rows], 'spells': spells,
@@ -957,13 +857,10 @@ def _ordinal(level):
     return f'{level}{suffix}'
 
 
-def _average_result(tables):
-    """Parse the canon 'Average Treasure Results' table for expected-value constants."""
-    table = next(t for t in tables if t['name'] == 'Average Treasure Results')
-    parsed = {_normalize_name(row['cells'][0]): row['cells'][1] for row in table['rows']}
-    major = parsed.get(_normalize_name('Major magic item'), '0 gp')
-    match = re.search(r'([\d,]+) gp', major)
-    return {'majorItemAverageGp': int(match[1].replace(',', '')) if match else 0}
+def _average_result(tables=None):
+    """Expected-value constants from the typed 'Average Treasure Results' rows."""
+    entry = _core()['treasure']['averageResultsByLabelId'][normalize_name('Major magic item')]
+    return {'majorItemAverageGp': entry['averageGp'] or 0}
 
 
 def treasure_value(level, tables=None):

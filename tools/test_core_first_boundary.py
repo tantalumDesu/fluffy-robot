@@ -27,7 +27,7 @@ class RuntimeBoundaryTest(unittest.TestCase):
                                 f'runtime code must not import build-time reader {module}')
 
     def test_treasure_helpers_open_no_files(self):
-        for name in ('treasure_weights', 'treasure_materials'):
+        for name in ('treasure_weights', 'treasure_materials', 'treasure_resolution'):
             text = (TOOLS / f'{name}.py').read_text(encoding='utf-8')
             self.assertNotRegex(text, r'\.read_text\(|[^.\w]open\(',
                                 f'{name} must stay pure')
