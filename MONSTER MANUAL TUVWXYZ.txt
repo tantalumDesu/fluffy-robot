@@ -1265,7 +1265,7 @@ Level Adjustment:	—	—	—
 
 	Bugbear Zombie	Ogre Zombie	Minotaur Zombie
 	Medium Undead	Large Undead	Large Undead
-Hit Dice:	6d12+3 (42 hp)	8d12+3 (55 hp)	12d8+3 (81 hp)
+Hit Dice:	6d12+3 (42 hp)	8d12+3 (55 hp)	12d12+3 (81 hp)
 Initiative:	+0	–2	–1
 Speed:	30 ft. (6 squares; can't run)	40 ft. (8 squares; can't run)	30 ft. (6 squares; can't run)
 Armor Class:	16 (+5 natural, +1 light wooden shield), touch 10, flat-footed 16	15 (–1 size, –2 Dex, +8 natural), touch 7, flat-footed 15	16 (–1 size, –1 Dex, +8 natural), touch 8, flat-footed 16
@@ -1290,7 +1290,7 @@ Level Adjustment:	—	—	—
 
 	Wyvern Zombie	Gray Render Zombie
 	Large Undead	Large Undead
-Hit Dice:	14d12+3 (94 hp)	20d8+3 (133 hp)
+Hit Dice:	14d12+3 (94 hp)	20d12+3 (133 hp)
 Initiative:	+0	–1
 Speed:	20 ft. (4 squares; can't run), fly 60 ft. (poor)	30 ft. (6 squares; can't run)
 Armor Class:	20 (–2 size, +12 natural), touch 8, flat-footed 20	16 (–1 size, –1 Dex, +8 natural), touch 8, flat-footed 16

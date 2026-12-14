@@ -198,6 +198,9 @@ distinction between reference, display, and resolution.
   machinery; findings F1–F6, all landed.
 - [Drift-proofing audit](DRIFT-AUDIT.md) — the freeze map: what re-derives from canon, what is
   pinned, and the D1–D6 guards that keep every typed home honest.
+- [Bestiary audit](BESTIARY-AUDIT.md) — monster stat-line arithmetic, player-race trait bridges, and
+  creature-template parsing: two transcription slips corrected, the deviating published figures
+  pinned.
 - [Work history](HISTORY.md) — the historical class of file: the append-only, dated, commit-anchored
   slice record that keeps the audits declarative.
 - [Integration pass plan](INTEGRATION-PASS.md) — the executed five-stage, all-machines composition
