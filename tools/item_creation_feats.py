@@ -75,6 +75,12 @@ _PREREQUISITE_CL = {'brew-potion': 3, 'scribe-scroll': 1, 'craft-wand': 5,
                     'craft-rod': 9, 'craft-staff': 12, 'forge-ring': 12,
                     'craft-wondrous-item': 3, 'craft-magic-arms-and-armor': 5}
 
+# The one home of the formula feats' base-price coefficients (gp per spell level
+# per caster level); the prose strings and item_creation_jobs' arithmetic both
+# render from these numbers.
+FORMULA_GP_PER_SPELL_LEVEL_CASTER_LEVEL = {
+    'brew-potion': 50, 'scribe-scroll': 25, 'craft-wand': 750}
+
 
 def link_item_creation_feats(feat_records, lines, source, accessory_tables, wondrous_tables, items):
     """Pin each creation feat's prose, flip it typed, and build its rule record."""
@@ -92,14 +98,15 @@ def link_item_creation_feats(feat_records, lines, source, accessory_tables, wond
                    if key == 'craft-magic-arms-and-armor' else MACHINE_JOBS)
         record['machine'] = machine
         record['automation'] = 'partial'
+        coefficient = FORMULA_GP_PER_SPELL_LEVEL_CASTER_LEVEL.get(key)
+        factors = 'casterLevel x spellLevel' if key == 'craft-wand' else 'spellLevel x casterLevel'
         rules[key] = dict(
             id=key, machine=machine,
             prerequisiteCasterLevel=_PREREQUISITE_CL[key],
-            priceMode=('formula' if key in ('brew-potion', 'scribe-scroll', 'craft-wand')
+            priceMode=('formula' if coefficient is not None
                        else 'table' if key != 'craft-magic-arms-and-armor' else 'recipe'),
-            basePriceFormula={'brew-potion': 'spellLevel x casterLevel x 50 gp',
-                              'scribe-scroll': 'spellLevel x casterLevel x 25 gp',
-                              'craft-wand': 'casterLevel x spellLevel x 750 gp'}.get(key),
+            basePriceFormula=(f'{factors} x {coefficient} gp' if coefficient is not None else None),
+            basePriceGpPerSpellLevelCasterLevel=coefficient,
             source=record['source'])
     pricing = creation_pricing_catalog(accessory_tables, wondrous_tables, items)
     scrolls = scroll_caster_levels(accessory_tables)

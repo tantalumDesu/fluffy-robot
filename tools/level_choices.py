@@ -2,6 +2,11 @@
 from copy import deepcopy
 from fractions import Fraction
 
+try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
 from .drain_history import (discard_permanent_losses, effective_xp, forget_level_inscriptions,
                             materialize_active_levels, projected_history, reconcile_character_spell_ledgers,
                             restore_suppressed_suffix)
@@ -140,7 +145,7 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
         raise ValueError('Domains are recorded only with the first cleric level')
     scores = result['abilityScores']
     prior_scores = dict(scores)
-    old_con = (scores['con'] - 10) // 2
+    old_con = ability_modifier(scores['con'])
     increases = choices['abilityIncreases']
     if (any(key not in scores or scores[key] is None or type(n) is not int or n != 1 for key, n in increases.items())
             or sum(increases.values()) != entry['abilityScoreIncrease']):
@@ -150,7 +155,7 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
     roll = choices['hitDieRoll']
     if type(roll) is not int or not 1 <= roll <= cls['hitDie'] or level == 1 and roll != cls['hitDie']:
         raise ValueError('Invalid Hit Die result; use the maximum at first character level')
-    con = (scores['con'] - 10) // 2
+    con = ability_modifier(scores['con'])
     hp_gain = max(1, roll + con) + (level - 1) * (con - old_con)
     ranks = result.setdefault('skillRanks', {})
     ranks_gained = choices['skillRanks']
@@ -166,7 +171,7 @@ def record_level_choices(core, character, race_id, *, class_id=None, xp_award=0,
         raise ValueError('Expert may choose at most ten distinct class skills')
     for skill in expert_skills:
         skill_definition(core, skill)
-    budget = max(1, cls['skillPoints']['base'] + (scores['int'] - 10) // 2)
+    budget = max(1, cls['skillPoints']['base'] + ability_modifier(scores['int']))
     if level == 1:
         budget *= cls['skillPoints']['firstLevelMultiplier']
     budget += sum(grant['firstLevel' if level == 1 else 'perLevel'] for grant in race.get('bonusSkillPoints') or ())

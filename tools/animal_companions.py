@@ -3,6 +3,11 @@ from copy import deepcopy
 from math import isfinite
 
 try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
+try:
     from .alignment import class_alignment_status
 except ImportError:  # direct (non-package) imports in sandboxed test runs
     from alignment import class_alignment_status
@@ -228,7 +233,7 @@ def bonus_hd_advancement(core, rule, base_hd, bonus_hd, intelligence, records, *
     mindless = intelligence is None
     skill_type = progression['byTypeId'][rule['skillProgressionTypeId']]
     budget = 0 if mindless else max(progression['minimumSkillPointsPerHd'],
-                                     skill_type['baseSkillPointsPerHd'] + (intelligence - 10) // 2)
+                                     skill_type['baseSkillPointsPerHd'] + ability_modifier(intelligence))
     feat_interval = progression['featIntervalHd']
     active = []
     unresolved = []

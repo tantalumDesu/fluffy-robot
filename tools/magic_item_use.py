@@ -2,6 +2,7 @@
 from copy import deepcopy
 
 from .effect_state import apply_spell
+from .ability_scores import ability_modifier
 from .encounter_membership import custody_blockers
 from .game_time import encounter_clock, seconds, spend_action
 from .item_custody import add_item, equipment_for
@@ -106,7 +107,8 @@ def preview_trigger(core, inventory, actor_id, instance_id, *, spell_list_ids=()
             and type(actor_level) is int and actor_level >= 0
         if track_ok:
             caster_level = max(caster_level, actor_level)
-            save_dc = 10 + power.get('spellLevelOverride', level) + (ability - 10) // 2 + focus_bonus(core, spell, feat_choices)
+            save_dc = 10 + power.get('spellLevelOverride', level) + ability_modifier(ability) \
+                + focus_bonus(core, spell, feat_choices)
         else:
             # UMD path: a confirmed casting track is no longer demanded; the
             # wielder's own caster level and ability are welcome facts but the

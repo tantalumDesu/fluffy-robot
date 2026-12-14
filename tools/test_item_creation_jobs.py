@@ -67,6 +67,10 @@ class CreationRulesTest(unittest.TestCase):
                          'spellLevel x casterLevel x 25 gp')
         self.assertEqual(feats['craft-wand']['basePriceFormula'],
                          'casterLevel x spellLevel x 750 gp')
+        for key, gp in (('brew-potion', 50), ('scribe-scroll', 25), ('craft-wand', 750)):
+            with self.subTest(key=key):
+                self.assertEqual(feats[key]['basePriceGpPerSpellLevelCasterLevel'], gp)
+                self.assertIn(f'{gp} gp', feats[key]['basePriceFormula'])
         self.assertEqual([feats[key]['prerequisiteCasterLevel'] for key in
                           ('scribe-scroll', 'brew-potion', 'craft-wand', 'craft-rod',
                            'craft-magic-arms-and-armor', 'craft-staff', 'forge-ring')],

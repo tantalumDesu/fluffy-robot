@@ -32,6 +32,11 @@ import math
 import re
 
 try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
+try:
     from . import statblock_fields
     from . import natural_weapons
 except ImportError:  # bare-import fallback
@@ -553,7 +558,7 @@ def _apply_dragon_size_table(text, creatures):
         record['spaceReachText'] = cells[1]
         record['spaceReach'] = dict(spaceFeet=space, reachFeet=reach, note=note,
                                     derived='dragon-size-table')
-        strength_bonus = (record['abilityScores']['str'] - 10) // 2
+        strength_bonus = ability_modifier(record['abilityScores']['str'])
         attacks = []
         for column, dice in zip(columns[2:], cells[2:]):
             if dice in _DASH_NONE:

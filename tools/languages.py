@@ -20,8 +20,10 @@ keys. Everything else is derived from typed records, never cached.
 """
 
 if __package__:
+    from .ability_scores import ability_modifier
     from .skill_rules import slug
 else:
+    from ability_scores import ability_modifier
     from skill_rules import slug
 
 
@@ -64,7 +66,7 @@ def class_languages(core, class_levels):
 
 def starting_bonus_languages(score):
     """Bonus language slots from the starting Intelligence bonus."""
-    return max(0, (score - 10) // 2)
+    return max(0, ability_modifier(score))
 
 
 def check_bonus_language_selection(core, race_id, score, names):

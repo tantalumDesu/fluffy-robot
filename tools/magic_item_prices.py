@@ -1,13 +1,41 @@
-"""Source-backed pricing tables for magic arms and armor."""
+"""Source-backed pricing tables for magic arms and armor, and shared price-text parsing."""
 import re
+from decimal import Decimal
+
+COIN_UNIT_CP = {'pp': 1000, 'gp': 100, 'sp': 10, 'cp': 1}
+# The one price-text vocabulary: amounts with optional decimals, bare unit words.
+PRICE_AMOUNT_PATTERN = r'(\d[\d,]*(?:\.\d+)?)\s*(pp|gp|sp|cp)'
+_PRICE_TEXT = re.compile(
+    r'\d[\d,]*(?:\.\d+)? (?:pp|gp|sp|cp)(?: \d[\d,]*(?:\.\d+)? (?:pp|gp|sp|cp))*')
+_PRICE_AMOUNTS = re.compile(PRICE_AMOUNT_PATTERN)
+
+
+def price_to_cp(text, *, strict=True):
+    """Parse market-price text ('+302 gp 5 sp', '2 pp', '12.5 gp') into whole copper.
+
+    Strict mode raises on text that is not a price; otherwise None is returned, as
+    is a price whose copper total is fractional.
+    """
+    cleaned = str(text).strip().lstrip('+')
+    if not _PRICE_TEXT.fullmatch(cleaned):
+        if strict:
+            raise ValueError(f'Invalid magic item price: {text}')
+        return None
+    total = sum(Decimal(amount.replace(',', '')) * COIN_UNIT_CP[unit]
+                for amount, unit in _PRICE_AMOUNTS.findall(cleaned))
+    return int(total) if total == int(total) else None
 
 
 def _coins(text):
-    text = text.strip().lstrip('+')
-    if not re.fullmatch(r'\d[\d,]* (?:pp|gp|sp|cp)(?: \d[\d,]* (?:pp|gp|sp|cp))*', text):
-        raise ValueError(f'Invalid magic item price: {text}')
-    return sum(int(amount.replace(',', '')) * {'pp': 1000, 'gp': 100, 'sp': 10, 'cp': 1}[unit]
-               for amount, unit in re.findall(r'([\d,]+) (pp|gp|sp|cp)', text))
+    return price_to_cp(text)
+
+
+def split_price_footnote(value):
+    """Split a market cell's trailing footnote digit from its price ('1,500 gp2')."""
+    match = re.fullmatch(r'(.*(?:gp|sp|cp|pp))(\d*)', value)
+    if not match:
+        raise ValueError(f'Invalid magic item price cell: {value}')
+    return match.groups()
 
 
 def price_catalog(lines, source, slug, items, effects, caps):

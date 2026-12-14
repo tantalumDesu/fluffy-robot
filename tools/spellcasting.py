@@ -2,6 +2,11 @@
 import re
 from copy import deepcopy
 
+try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
 if __package__:
     from .casting_rules import casting_profile
     from .spell_components import check_components, effective_codes, resolve_component_cast
@@ -137,7 +142,7 @@ def slot_budget(core, class_id, spellcasting_level, ability_score, *, extra_slot
     if row is None:
         raise ValueError('No slot progression row for this effective spellcasting level')
     result = {}
-    mod = (ability_score - 10) // 2
+    mod = ability_modifier(ability_score)
     bonus_by_level = bonus_spell_ladder(core, mod)
     for pool, field in (('regular', 'spellsPerDay'), ('domain', 'domainSpellsPerDay')):
         for level, base in enumerate(row.get(field, ()), casting['minSpellLevel']):
@@ -359,7 +364,7 @@ def plan_cast(core, class_id, spell_id, ability_score, *, owned_feats=(), metama
                 pool='specialist' if specialist_slot else 'domain' if domain_spell_levels is not None else 'regular',
                 mode='conversion' if conversion else 'spontaneous' if spontaneous else 'prepared',
                 baseSpellLevel=base, effectiveSpellLevel=effective, requiredSlotLevel=effective + increase,
-                saveDc=10 + effective + (ability_score - 10) // 2 + focus, spellFocusSaveDcBonus=focus, spellResistanceCheckBonus=penetration, castingTime=time, timing=timing,
+                saveDc=10 + effective + ability_modifier(ability_score) + focus, spellFocusSaveDcBonus=focus, spellResistanceCheckBonus=penetration, castingTime=time, timing=timing,
                 metamagic=list(feats), slotMetamagic=list(slot_feats),
                 **({'metamagicRod': dict(metamagic_rod)} if metamagic_rod is not None else {}),
                 components=components, transforms=transforms,

@@ -3,6 +3,11 @@ import re
 
 from fractions import Fraction
 
+try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
 
 def _signed(text):
     """A printed signed number; the canon's minus sign is the en dash."""
@@ -41,7 +46,7 @@ def stat_block(text):
 
 
 def ability_mod(score):
-    return (score - 10) // 2 if score is not None else 0
+    return 0 if score is None else ability_modifier(score)
 
 
 def project_paladin_mount(core, history, link, base, sheet, *, after_level_loss=False, source_attack_feats=(), source_feats_ambiguous=False):

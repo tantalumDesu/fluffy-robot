@@ -14,6 +14,13 @@ from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
+if __package__:
+    from .canon_tables import block_tables
+    from .magic_item_prices import price_to_cp
+else:
+    from canon_tables import block_tables
+    from magic_item_prices import price_to_cp
+
 from .treasure_materials import (CATEGORY_LABELS, expected_material_percent, material_categories,
                                  material_options, material_value_percent, uniform_category,
                                  uniform_material, weighted_material)
@@ -59,10 +66,7 @@ _STOCK_KINDS = {'weapon', 'armor', 'shield', 'ammunition', 'gear'}
 
 def _price_text_cp(text):
     """Parse a market-price cell like '+308 gp' or '2,302 gp 5 sp' into total copper."""
-    match = re.fullmatch(r'\+?([\d,]+) gp(?: (\d+) sp)?', str(text).strip())
-    if not match:
-        return None
-    return int(match.group(1).replace(',', '')) * 100 + int(match.group(2) or 0) * 10
+    return price_to_cp(text, strict=False)
 
 
 def _price_display(cp):
@@ -155,51 +159,7 @@ def _stock_lookup(name, kinds, price_gp=None):
 @lru_cache(maxsize=2)
 def _tables(path=SOURCE):
     """Extract tabular sections while preserving source row numbers and duplicate headings."""
-    lines = path.read_text(encoding='utf-8').splitlines()
-    found = []
-    i = 0
-    while i < len(lines):
-        if not lines[i].startswith('Table: '):
-            i += 1
-            continue
-        heading = lines[i][7:]
-        inline = heading.split('\t')
-        name = inline[0].strip()
-        headers = [cell.strip() for cell in inline[1:]]
-        if len(inline) > 1:
-            for suffix in (' d%', ' Type', ' Medium'):
-                if name.endswith(suffix):
-                    name = name[:-len(suffix)].strip()
-                    headers.insert(0, suffix.strip())
-                    break
-        start = i + 1
-        if not any(headers):
-            while start < len(lines) and not lines[start].strip():
-                start += 1
-            headers = [cell.strip() for cell in lines[start].split('\t')] if start < len(lines) else []
-            start += 1
-        rows = []
-        j = start
-        while j < len(lines):
-            if lines[j].startswith('Table: '):
-                break
-            if lines[j].strip() and '\t' in lines[j]:
-                cells = [cell.strip() for cell in lines[j].split('\t')]
-                cells += [''] * max(0, len(headers) - len(cells))
-                rows.append({'cells': cells, 'line': j + 1})
-                j += 1
-                continue
-            if not lines[j].strip():
-                lookahead = j + 1
-                while lookahead < len(lines) and not lines[lookahead].strip():
-                    lookahead += 1
-                if lookahead < len(lines) and '\t' in lines[lookahead] and not lines[lookahead].startswith('Table: '):
-                    j = lookahead
-                    continue
-            break
-        found.append({'name': name, 'headers': headers, 'rows': rows, 'line': i + 1})
-        i = max(j, i + 1)
-    return found
+    return block_tables(path.read_text(encoding='utf-8').splitlines())
 
 
 def _table(name, tables=None):

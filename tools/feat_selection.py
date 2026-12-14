@@ -2,9 +2,11 @@
 import re
 
 if __package__:
+    from .ability_scores import ability_modifier
     from .feat_grants import weapon_proficiency_grants
     from .weapon_focus import special_choices, weapon_focus_choices
 else:
+    from ability_scores import ability_modifier
     from feat_grants import weapon_proficiency_grants
     from weapon_focus import special_choices, weapon_focus_choices
 
@@ -462,7 +464,8 @@ def check_feat_selection(feats, feat_id, snapshot, *, choices=None, monk_bonus_s
         valid = isinstance(selected, (list, tuple)) and all(isinstance(key, str) for key in selected)
         check(valid and len(set(selected)) == len(selected) and bool(selected), 'Choose distinct spells for Spell Mastery')
         if valid:
-            check(None if score is None else len(selected) == max(0, (score - 10) // 2), 'Choose spells equal to Intelligence modifier')
+            check(None if score is None else len(selected) == max(0, ability_modifier(score)),
+                  'Choose spells equal to Intelligence modifier')
             check(None if known is None else set(selected) <= set(known), 'Spell Mastery requires known Wizard spells')
     clause_failed, clause_review = evaluate_requirements(feats, feat_id, snapshot, choices=choices,
                                                          monk_bonus_slot=monk_bonus_slot, policy=policy)

@@ -6,9 +6,11 @@ from itertools import product
 from unittest.mock import patch
 
 from tools.tooltip_catalog import pointer, tooltip
+from tools.canon_tables import block_tables, heading_rows
 from tools.treasure import (_appraise_art, _appraise_good, _core, _goods_catalogue, _magic_item, _mundane_item,
                             _pick, _scroll_item, _spell_table, _stock_lookup, _table, _tables,
-                            generate_treasure, treasure_value)
+                            generate_treasure, treasure_value, SOURCE)
+from tools.magic_item_prices import price_to_cp
 from tools.treasure_materials import (CATEGORY_LABELS, EXOTIC_MATERIALS, MATERIALS,
                                       expected_material_percent, material_categories,
                                       material_options, material_value_percent, weighted_material)
@@ -546,9 +548,97 @@ class TreasureGeneratorTests(unittest.TestCase):
                 magic = _magic_item('minor', SequenceRng([5, 1, magic_group, roll]), self.tables)
                 self.assertEqual(magic['marketPrice'], f'{2000 + gp:,} gp')
 
+    # Cross-check: TREASURE TABLES.txt cost cells and the typed
+    # magicItemCreation.pricing rows price the same gear from two canon files.
+    # Both paths are source-backed; these tests pin their agreement. Rows whose
+    # two sources disagree are recorded stays, pinned below by value with both
+    # citations in TREASURE-AUDIT.md, never silently reconciled.
+    _MASTERWORK_NAME_ALIASES = {'flail': 'flail, light', 'shuriken (50)': 'shuriken'}
+    _MASTERWORK_PRICE_CONFLICTS = {
+        # TREASURE TABLES.txt Weapon Cost1 bundles price masterwork at +300 plus
+        # the 50-piece base cost; MAGICAL WEAPON TABLES.txt lists a flat 350 gp.
+        'arrows (50)': (30250, 35000),
+        'bolts, crossbow (50)': (30500, 35000),
+        'bullets, sling (50)': (30050, 35000),
+        # TREASURE TABLES.txt 'Shuriken (50)' +310 gp vs MAGICAL WEAPON TABLES.txt
+        # 'Shuriken' +301 gp.
+        'shuriken': (31000, 30100),
+    }
+
+    @staticmethod
+    def _footnote_free(name):
+        return re.sub(r'(?<=\D)\d+$', '', name).strip()
+
+    def test_weapon_cost_cells_agree_with_the_typed_masterwork_prices(self):
+        prices = _core()['inventory']['magicItemCreation']['pricing']['masterworkByNameId']
+        by_name = {self._footnote_free(entry['name']).casefold(): entry
+                   for entry in prices.values()}
+        checked = 0
+        for group in ('Common Melee Weapons', 'Uncommon Weapons', 'Common Ranged Weapons'):
+            rows = _table(group, self.tables)['rows']
+            index = 0
+            while index < len(rows):
+                cells = rows[index]['cells']
+                index += 1
+                if len(cells) < 3 or not re.match(r'^\d', cells[0] or ''):
+                    continue
+                name, cost = cells[1], cells[2]
+                if name.startswith('Ammunition'):
+                    while index < len(rows) and len(rows[index]['cells']) >= 4 \
+                            and not rows[index]['cells'][0]:
+                        name, cost = rows[index]['cells'][2], rows[index]['cells'][3]
+                        index += 1
+                        self._check_masterwork_price(name, cost, by_name)
+                        checked += 1
+                    continue
+                self._check_masterwork_price(name, cost, by_name)
+                checked += 1
+        self.assertEqual(checked, 74)
+
+    def _check_masterwork_price(self, name, cost, by_name):
+        key = self._footnote_free(name).casefold()
+        key = self._MASTERWORK_NAME_ALIASES.get(key, key)
+        cell_cp = price_to_cp(cost)
+        if key in self._MASTERWORK_PRICE_CONFLICTS:
+            entry = by_name[key]
+            self.assertEqual((cell_cp, entry['priceCp']),
+                             self._MASTERWORK_PRICE_CONFLICTS[key], name)
+            return
+        if key == 'bolts, repeating crossbow (50)':
+            self.assertNotIn(key, by_name)  # No typed repeating-crossbow bolt row.
+            return
+        self.assertIn(key, by_name, name)
+        self.assertEqual(by_name[key]['priceCp'], cell_cp, name)
+
+    def test_specific_item_market_cells_agree_with_the_typed_prices(self):
+        prices = _core()['inventory']['magicItemCreation']['pricing']['specificItemsById']
+        by_name = {self._footnote_free(entry['name']).casefold(): entry
+                   for entry in prices.values()}
+        checked = 0
+        for group in ('Specific Weapons', 'Specific Armors', 'Specific Shields'):
+            for row in _table(group, self.tables)['rows']:
+                cells = row['cells']
+                if len(cells) < 3:
+                    continue
+                name, price_cell = cells[-2], cells[-1]
+                entry = by_name[self._footnote_free(name).casefold()]
+                self.assertEqual(entry['marketPriceCp'], price_to_cp(price_cell),
+                                 f'{group}: {name}')
+                checked += 1
+        self.assertEqual(checked, 54)
+
+    def test_canon_table_readers_agree_on_shared_tables(self):
+        lines = SOURCE.read_text(encoding='utf-8').splitlines()
+        blocks = {table['name']: table for table in block_tables(lines)}
+        for tier in ('Minor', 'Medium', 'Major'):
+            name = f'{tier} Wondrous Items'
+            generic = list(heading_rows(lines, f'Table: {name}'))
+            block = [(row['line'], row['cells']) for row in blocks[name]['rows']]
+            self.assertEqual(generic, block, name)
+            self.assertTrue(block, name)
+
     def test_seeded_mundane_items_resolve_nested_weapon_and_gear_tables(self):
         result = generate_treasure(3, rng=random.Random(0))
-        self.assertEqual(result['items']['kind'], 'mundane')
         items = result['items']['items']
         self.assertEqual(items[0]['item'], 'Masterwork studded leather')
         self.assertEqual(items[0]['size'], 'Medium')

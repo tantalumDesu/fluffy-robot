@@ -332709,6 +332709,7 @@
           "prerequisiteCasterLevel": 3,
           "priceMode": "formula",
           "basePriceFormula": "spellLevel x casterLevel x 50 gp",
+          "basePriceGpPerSpellLevelCasterLevel": 50,
           "source": {
             "file": "FEATS.txt",
             "line": 62
@@ -332720,6 +332721,7 @@
           "prerequisiteCasterLevel": 1,
           "priceMode": "formula",
           "basePriceFormula": "spellLevel x casterLevel x 25 gp",
+          "basePriceGpPerSpellLevelCasterLevel": 25,
           "source": {
             "file": "FEATS.txt",
             "line": 713
@@ -332731,6 +332733,7 @@
           "prerequisiteCasterLevel": 5,
           "priceMode": "formula",
           "basePriceFormula": "casterLevel x spellLevel x 750 gp",
+          "basePriceGpPerSpellLevelCasterLevel": 750,
           "source": {
             "file": "FEATS.txt",
             "line": 126
@@ -332742,6 +332745,7 @@
           "prerequisiteCasterLevel": 9,
           "priceMode": "table",
           "basePriceFormula": null,
+          "basePriceGpPerSpellLevelCasterLevel": null,
           "source": {
             "file": "FEATS.txt",
             "line": 112
@@ -332753,6 +332757,7 @@
           "prerequisiteCasterLevel": 12,
           "priceMode": "table",
           "basePriceFormula": null,
+          "basePriceGpPerSpellLevelCasterLevel": null,
           "source": {
             "file": "FEATS.txt",
             "line": 119
@@ -332764,6 +332769,7 @@
           "prerequisiteCasterLevel": 12,
           "priceMode": "table",
           "basePriceFormula": null,
+          "basePriceGpPerSpellLevelCasterLevel": null,
           "source": {
             "file": "FEATS.txt",
             "line": 232
@@ -332775,6 +332781,7 @@
           "prerequisiteCasterLevel": 3,
           "priceMode": "table",
           "basePriceFormula": null,
+          "basePriceGpPerSpellLevelCasterLevel": null,
           "source": {
             "file": "FEATS.txt",
             "line": 133
@@ -332786,6 +332793,7 @@
           "prerequisiteCasterLevel": 5,
           "priceMode": "recipe",
           "basePriceFormula": null,
+          "basePriceGpPerSpellLevelCasterLevel": null,
           "source": {
             "file": "FEATS.txt",
             "line": 103

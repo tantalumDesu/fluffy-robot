@@ -1,6 +1,11 @@
 """Skill identifiers, class-skill matching and synergy projections."""
 import re
 
+try:
+    from .ability_scores import ability_modifier
+except ImportError:  # bare-import fallback
+    from ability_scores import ability_modifier
+
 # Existing catalog entries whose text does not occur in the checked-in canon.
 UNVERIFIED_SYNERGIES = frozenset(('perform-to-appraise', 'perform-to-concentration',
     'diplomacy-to-rally-checks', 'intimidate-to-rally-checks',
@@ -186,7 +191,7 @@ def familiar_skills(core, familiar_scores, master_ranks, familiar_ranks, misc_bo
             continue
         ability = (skill.get('keyAbility') or '').lower()
         score = familiar_scores.get(ability)
-        modifier = None if score is None else (score - 10) // 2
+        modifier = None if score is None else ability_modifier(score)
         trained = not skill.get('trainedOnly') or int(effective) >= 1 or key.startswith('knowledge:')
         misc = (misc_bonuses or {}).get(key)
         total = None if modifier is None or misc is None or not trained else int(effective) + modifier + misc
