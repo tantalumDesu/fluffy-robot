@@ -76,7 +76,10 @@ encounter-level tables joined them the same way: `mechanics.experienceAwards` (T
 Point Awards, the six-step award procedure, NPC/trap/ad hoc/story awards, and the typed variants)
 and `mechanics.encounterLevels` (Table: Encounter Numbers, the combination rules, What's
 Challenging, and the Encounter Difficulty mix), both consumed by `tools/experience.py` with the pure
-policy math in `tools/experience_rules.py`.
+policy math in `tools/experience_rules.py`. The epic ELH tables (agent transcription pending DM
+verification) joined them the same way: `mechanics.epicExperienceAwards` (Table 3–9 rows 21st–40th
+plus the printed formulas and notes) and `mechanics.epicEncounterNumbers` (Table 3–8 printed rows
+plus the printed "Any" rule row that generates every unprinted level).
 
 Benefits this locks in:
 

@@ -2040,6 +2040,20 @@ and performs no I/O. Unsupported table cells raise and are ad hoc by DM decision
 [pending decisions](pending-rules.md#encounter-and-experience-award-questions) for the open source
 questions.
 
+**Epic levels (ELH ch. 3, agent transcription pending DM verification).**
+`mechanics.epicExperienceAwards` types Table 3–9 (party levels 21st–40th × CR 14–40, same `*`/`**`
+policy, the half-up rounds printed) and the printed formulas above the printed ranges (300/400/200 ×
+the party level at CR = level/+1/−1, doubling per 2 CR up and halving per 2 CR down).
+`mechanics.epicEncounterNumbers` types Table 3–8 (printed rows 21st–30th and 40th plus the printed
+"Any" rule row of EL-relative cells; the "Pair" column duplicates "Two" as printed). The same entry
+points span both books: `award_for` reads the printed cell at levels 1–40 and the printed formulas
+above (eight or more CRs apart raises as ad hoc, per both tables' notes), and
+`creature_count_options` / `encounter_levels_for_group` / `mixed_pair_for_el` follow Table 3–1 at EL
+20 and below and Table 3–8 above — levels without a printed row (31st–39th, above 40th) instantiate
+the printed "Any" row (`experience_rules.instantiate_epic_row`). One printed cell deviates from its
+own formula (37th × CR 35: printed 5,500, formula 5,550) and is typed as printed with the deviation
+pinned in tests.
+
 ## DM scene rules
 
 The scene-facing tables run through dedicated machines, every number source-true from the bake; the

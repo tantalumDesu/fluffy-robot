@@ -8,6 +8,26 @@ source-backed audit and manual boundaries are in [CANON-AUDIT.md](CANON-AUDIT.md
 
 ## Decisions requiring the DM or project owner
 
+### Epic encounter and experience award questions (ELH Tables 3–8, 3–9)
+
+The Epic Level Handbook's Table 3–8 (Epic Encounter Numbers), Table 3–9 (Epic Experience Point
+Awards), and the surrounding prose ("Running an Epic Game", ch. 3) are task-authorized agent intake
+(2026-12-14), transcribed from three scans and flagged for DM verification against the DM's copy.
+Open questions:
+
+- **One deviant award cell:** the 37th-level row at CR 35 prints **5,500** where the printed formula
+  (37 × 150) gives 5,550. Both scans agree on the print. Typed as printed and pinned in tests;
+  adjudicate like the 525/25,200 DMG cells (keep the print or apply the formula).
+- **Rows 31st–39th (and above 40th) have no printed table row:** the printed "Any" rule row (EL–1,
+  EL, EL+1 | EL–2 | … | EL–1 + EL–3) generates them, and the runtime instantiates it as printed
+  rule. Confirm that mechanical application is wanted for levels outside the printed rows.
+- **The "Pair" column duplicates "Two" in every printed row** (20/21/22-style pairs all resolve to
+  the same EL as two creatures). Typed as printed; both keys are available.
+- **The row key prints "Party Level"** where the DMG table's is "EL"; the runtime treats party level
+  and EL as the same measure here, following the printed prose.
+- **One OCR wording variance** between scans ("The nature of an encounter need not change" vs "The
+  nature of the encounter…"); typed "of an encounter" (2 of 3 scans).
+
 ### Encounter and experience award questions
 
 The DMG experience-award and encounter-level tables (Tables 2–6, 3–1, 3–2) are transcribed and

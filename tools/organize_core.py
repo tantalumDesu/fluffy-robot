@@ -1493,6 +1493,169 @@ def encounter_levels_catalog():
     }
 
 
+EPIC_EXPERIENCE_ROW_LEVELS = [
+    ('21st', 21), ('22nd', 22), ('23rd', 23), ('24th', 24), ('25th', 25),
+    ('26th', 26), ('27th', 27), ('28th', 28), ('29th', 29), ('30th', 30),
+    ('31st', 31), ('32nd', 32), ('33rd', 33), ('34th', 34), ('35th', 35),
+    ('36th', 36), ('37th', 37), ('38th', 38), ('39th', 39), ('40th', 40),
+]
+
+EPIC_ENCOUNTER_COLUMNS = ['1', '2', '3', '4', '5\u20136', '7\u20139', '10\u201312',
+                          'pair', 'mixedPair']
+EPIC_ENCOUNTER_HEADER = ['One', 'Two', 'Three', 'Four', 'Five or Six',
+                         'Seven to Nine', 'Ten to Twelve', 'Pair', 'Mixed Pair']
+
+
+def epic_experience_awards_catalog():
+    """Epic experience awards: ELH Table 3-9 grid, notes, and printed formulas.
+
+    EPIC EXPERIENCE AWARDS.txt (Epic Level Handbook ch. 3, 'Running an Epic
+    Game', pp. 120-121) is task-authorized agent intake (2026-12-14),
+    transcribed from three scans of the Epic Level Handbook and pending DM
+    verification against the DM's copy. The printed grid covers party levels
+    21st-40th at CR 14-40 with the same '*'/'**' policy as the DMG table;
+    every cell is typed as printed. The printed formulas (300/400/200 x the
+    party level at CR = level/+1/-1, doubling per 2 CR up and halving per 2
+    CR down) cover party levels and CRs above the grid and are typed as
+    data, never re-derived.
+    """
+    rows = lines('EPIC EXPERIENCE AWARDS.txt')
+    file = 'EPIC EXPERIENCE AWARDS.txt'
+
+    def find_line(phrase, start=0):
+        return next(i for i, line in enumerate(rows[start:], start) if phrase in line)
+
+    def paragraph(phrase, start=0):
+        i = find_line(phrase, start)
+        return {'text': rows[i].strip(), 'source': source(file, line=i + 1)}
+
+    heading = find_line('Table: Epic Experience Point Awards (Single Monster)')
+    header = rows[heading + 1].split('\t')
+    if header[:1] != ['Character Level'] or header[1:] != ['CR %d' % cr for cr in range(14, 41)]:
+        raise ValueError('Unexpected epic award header: %r' % (header,))
+    table_rows = []
+    for label, level in EPIC_EXPERIENCE_ROW_LEVELS:
+        i = find_line(label + '\t', heading + 2)
+        cells = rows[i].split('\t')
+        if cells[0] != label or len(cells) != 28:
+            raise ValueError('Malformed epic award row %r' % label)
+        awards, unsupported = {}, []
+        for cr, cell in enumerate(cells[1:], 14):
+            cell = cell.strip()
+            if cell in ('*', '**'):
+                unsupported.append(str(cr))
+            elif re.fullmatch(r'\d{1,3}(,\d{3})*', cell):
+                awards[str(cr)] = int(cell.replace(',', ''))
+            else:
+                raise ValueError('Unmapped epic award cell %r at row %r CR %d'
+                                 % (cell, label, cr))
+        if not awards:
+            raise ValueError('Epic award row %r has no supported cells' % label)
+        table_rows.append({'characterLevel': label, 'minLevel': level,
+                           'maxLevel': level, 'awardsByCr': awards,
+                           'unsupportedCrs': unsupported,
+                           'source': source(file, line=i + 1)})
+    # Printed anchors: the chain-B odd-delta cells and the half-up rounds.
+    anchors = {(21, 14): 525, (21, 21): 6300, (21, 28): 67200, (23, 16): 575,
+               (23, 17): 863, (25, 22): 2500, (27, 20): 675, (27, 21): 1013,
+               (30, 30): 9000, (33, 28): 1650, (37, 31): 1388, (40, 40): 12000}
+    for (level, cr), expected in anchors.items():
+        row = next(r for r in table_rows if r['minLevel'] == level)
+        if row['awardsByCr'].get(str(cr)) != expected:
+            raise ValueError('Epic award anchor mismatch at level %d CR %d' % (level, cr))
+    if len(table_rows[0]['unsupportedCrs']) != 12 or len(table_rows[-1]['unsupportedCrs']) != 19:
+        raise ValueError('Epic award unsupported cells moved')
+    return {
+        'source': source(file, line=heading + 1),
+        'scope': paragraph('shows the appropriate experience point awards'),
+        'table': {
+            'name': 'Epic Experience Point Awards (Single Monster)',
+            'rows': table_rows,
+            'notes': [paragraph("* The table doesn't support XP for monsters"),
+                      paragraph("** The table doesn't support awards for encounters")],
+        },
+        'formula': {
+            'awardIfCrEqualsLevel': 300,
+            'awardIfCrEqualsLevelPlusOne': 400,
+            'awardIfCrEqualsLevelMinusOne': 200,
+            'perTwoCrIncreaseMultiplier': 2,
+            'perTwoCrDecreaseMultiplier': 0.5,
+            'paragraphs': [paragraph('If the Challenge Rating is equal to the party level'),
+                           paragraph('For every 2 points the Challenge Rating increases'),
+                           paragraph('For example, a CR 42 monster')],
+            'source': source(file, line=find_line('If the Challenge Rating is equal') + 1),
+        },
+    }
+
+
+def epic_encounter_numbers_catalog():
+    """Epic encounters: ELH Table 3-8 grid and the printed 'Any' rule row.
+
+    EPIC ENCOUNTERS.txt (Epic Level Handbook ch. 3, pp. 119-120) is the same
+    task-authorized intake as the epic award table, cross-verified against
+    three scans. The printed rows are 21st-30th and 40th plus an 'Any' row
+    whose EL-relative cells generate every other party level; rows 31st-39th
+    are therefore not reprinted and are instantiated from that printed row at
+    runtime (printed rule, not derivation). The 'Pair' column duplicates
+    'Two' exactly as printed.
+    """
+    rows = lines('EPIC ENCOUNTERS.txt')
+    file = 'EPIC ENCOUNTERS.txt'
+
+    def find_line(phrase, start=0):
+        return next(i for i, line in enumerate(rows[start:], start) if phrase in line)
+
+    def paragraph(phrase, start=0):
+        i = find_line(phrase, start)
+        return {'text': rows[i].strip(), 'source': source(file, line=i + 1)}
+
+    heading = find_line('Table: Epic Encounter Numbers')
+    header = rows[heading + 1].split('\t')
+    if header != ['Party Level'] + EPIC_ENCOUNTER_HEADER:
+        raise ValueError('Unexpected Table 3-8 header: %r' % (header,))
+    labels = ['21st', '22nd', '23rd', '24th', '25th', '26th', '27th', '28th',
+              '29th', '30th', '40th', 'Any']
+    cr_token = re.compile(r'\d{1,2}(, \d{1,2})*( \+ \d{1,2})?')
+    el_token = re.compile(r'EL([\u2013+-]\d+)?(, EL([\u2013+-]\d+)?)*( \+ EL([\u2013+-]\d+)?)?')
+    table_rows = []
+    for offset, label in enumerate(labels):
+        i = find_line(label + '\t', heading + 2)
+        cells = rows[i].split('\t')
+        if cells[0] != label or len(cells) != 10:
+            raise ValueError('Malformed Table 3-8 row %r' % label)
+        is_any = label == 'Any'
+        for cell in cells[1:]:
+            if not (el_token.fullmatch(cell) if is_any else cr_token.fullmatch(cell)):
+                raise ValueError('Unmapped Table 3-8 cell %r at row %r' % (cell, label))
+        row = {'partyLevel': 'Any' if is_any else int(label.rstrip('stndrdth')),
+               'creaturesByCount': dict(zip(EPIC_ENCOUNTER_COLUMNS,
+                                            (c.strip() for c in cells[1:]))),
+               'source': source(file, line=i + 1)}
+        if not is_any:
+            row['encounterLevel'] = row['partyLevel']
+        table_rows.append(row)
+    anchors = {(0, '1'): '20, 21, 22', (0, 'mixedPair'): '20 + 18',
+               (4, 'pair'): '23', (9, '10\u201312'): '23', (10, 'mixedPair'): '39 + 37'}
+    for (index, column), expected in anchors.items():
+        if table_rows[index]['creaturesByCount'][column] != expected:
+            raise ValueError('Table 3-8 anchor mismatch at row %d column %r' % (index, column))
+    any_row = table_rows[-1]
+    if any_row['creaturesByCount']['1'] != 'EL\u20131, EL, EL+1' or any_row['creaturesByCount']['5\u20136'] != 'EL\u20135':
+        raise ValueError('The printed Any row moved')
+    return {
+        'source': source(file, line=heading + 1),
+        'prose': [paragraph('The nature of an encounter need not change'),
+                  paragraph('Just as in lower-level play'),
+                  paragraph('Just as the Challenge Rating system isn\'t always perfect'),
+                  paragraph('As a last resort, you can also adjust')],
+        'table': {'name': 'Epic Encounter Numbers', 'rows': table_rows},
+        'dontPullYourPunches': {
+            'paragraphs': [paragraph('The best advice for any DM creating an epic adventure'),
+                           paragraph('The typical epic adventuring group'),
+                           paragraph('And never discount the ability of characters')]},
+    }
+
+
 def correct_listen_dcs(catalog):
     """Re-derive each Listen DC row's modifier from the canon's own raw text.
 
@@ -2735,6 +2898,8 @@ def build(old):
     groups['mechanics']['scrollActivationRules'] = scroll_activation_catalog()
     groups['mechanics']['experienceAwards'] = experience_awards_catalog()
     groups['mechanics']['encounterLevels'] = encounter_levels_catalog()
+    groups['mechanics']['epicExperienceAwards'] = epic_experience_awards_catalog()
+    groups['mechanics']['epicEncounterNumbers'] = epic_encounter_numbers_catalog()
     # Bonus spells for spell levels above 9th (epic slots granted by Improved
     # Spell Capacity) continue the same progression; the epic prose states the
     # extension explicitly, so the corpus rule carries it for its consumers.

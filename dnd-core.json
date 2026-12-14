@@ -233411,6 +233411,1167 @@
         }
       }
     },
+    "epicExperienceAwards": {
+      "source": {
+        "file": "EPIC EXPERIENCE AWARDS.txt",
+        "line": 17
+      },
+      "scope": {
+        "text": "Table 3–9: Epic Experience Point Awards (Single Monster) shows the appropriate experience point awards for party levels (average level of the characters in the group) 21st to 40th, and for CR 14 to CR 40. For party levels and Challenge Ratings above these ranges, use the following formulas to determine the appropriate experience point award.",
+        "source": {
+          "file": "EPIC EXPERIENCE AWARDS.txt",
+          "line": 9
+        }
+      },
+      "table": {
+        "name": "Epic Experience Point Awards (Single Monster)",
+        "rows": [
+          {
+            "characterLevel": "21st",
+            "minLevel": 21,
+            "maxLevel": 21,
+            "awardsByCr": {
+              "14": 525,
+              "15": 788,
+              "16": 1050,
+              "17": 1575,
+              "18": 2100,
+              "19": 3150,
+              "20": 4200,
+              "21": 6300,
+              "22": 8400,
+              "23": 12600,
+              "24": 16800,
+              "25": 25200,
+              "26": 33600,
+              "27": 50400,
+              "28": 67200
+            },
+            "unsupportedCrs": [
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 19
+            }
+          },
+          {
+            "characterLevel": "22nd",
+            "minLevel": 22,
+            "maxLevel": 22,
+            "awardsByCr": {
+              "15": 550,
+              "16": 825,
+              "17": 1100,
+              "18": 1650,
+              "19": 2200,
+              "20": 3300,
+              "21": 4400,
+              "22": 6600,
+              "23": 8800,
+              "24": 13200,
+              "25": 17600,
+              "26": 26400,
+              "27": 35200,
+              "28": 52800,
+              "29": 70400
+            },
+            "unsupportedCrs": [
+              "14",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 20
+            }
+          },
+          {
+            "characterLevel": "23rd",
+            "minLevel": 23,
+            "maxLevel": 23,
+            "awardsByCr": {
+              "16": 575,
+              "17": 863,
+              "18": 1150,
+              "19": 1725,
+              "20": 2300,
+              "21": 3450,
+              "22": 4600,
+              "23": 6900,
+              "24": 9200,
+              "25": 13800,
+              "26": 18400,
+              "27": 27600,
+              "28": 36800,
+              "29": 55200,
+              "30": 73600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 21
+            }
+          },
+          {
+            "characterLevel": "24th",
+            "minLevel": 24,
+            "maxLevel": 24,
+            "awardsByCr": {
+              "17": 600,
+              "18": 900,
+              "19": 1200,
+              "20": 1800,
+              "21": 2400,
+              "22": 3600,
+              "23": 4800,
+              "24": 7200,
+              "25": 9600,
+              "26": 14400,
+              "27": 19200,
+              "28": 28800,
+              "29": 38400,
+              "30": 57600,
+              "31": 76800
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 22
+            }
+          },
+          {
+            "characterLevel": "25th",
+            "minLevel": 25,
+            "maxLevel": 25,
+            "awardsByCr": {
+              "18": 625,
+              "19": 938,
+              "20": 1250,
+              "21": 1875,
+              "22": 2500,
+              "23": 3750,
+              "24": 5000,
+              "25": 7500,
+              "26": 10000,
+              "27": 15000,
+              "28": 20000,
+              "29": 30000,
+              "30": 40000,
+              "31": 60000,
+              "32": 80000
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 23
+            }
+          },
+          {
+            "characterLevel": "26th",
+            "minLevel": 26,
+            "maxLevel": 26,
+            "awardsByCr": {
+              "19": 650,
+              "20": 975,
+              "21": 1300,
+              "22": 1950,
+              "23": 2600,
+              "24": 3900,
+              "25": 5200,
+              "26": 7800,
+              "27": 10400,
+              "28": 15600,
+              "29": 20800,
+              "30": 31200,
+              "31": 41600,
+              "32": 62400,
+              "33": 83200
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 24
+            }
+          },
+          {
+            "characterLevel": "27th",
+            "minLevel": 27,
+            "maxLevel": 27,
+            "awardsByCr": {
+              "20": 675,
+              "21": 1013,
+              "22": 1350,
+              "23": 2025,
+              "24": 2700,
+              "25": 4050,
+              "26": 5400,
+              "27": 8100,
+              "28": 10800,
+              "29": 16200,
+              "30": 21600,
+              "31": 32400,
+              "32": 43200,
+              "33": 64800,
+              "34": 86400
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 25
+            }
+          },
+          {
+            "characterLevel": "28th",
+            "minLevel": 28,
+            "maxLevel": 28,
+            "awardsByCr": {
+              "21": 700,
+              "22": 1050,
+              "23": 1400,
+              "24": 2100,
+              "25": 2800,
+              "26": 4200,
+              "27": 5600,
+              "28": 8400,
+              "29": 11200,
+              "30": 16800,
+              "31": 22400,
+              "32": 33600,
+              "33": 44800,
+              "34": 67200,
+              "35": 89600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 26
+            }
+          },
+          {
+            "characterLevel": "29th",
+            "minLevel": 29,
+            "maxLevel": 29,
+            "awardsByCr": {
+              "22": 725,
+              "23": 1088,
+              "24": 1450,
+              "25": 2175,
+              "26": 2900,
+              "27": 4350,
+              "28": 5800,
+              "29": 8700,
+              "30": 11600,
+              "31": 17400,
+              "32": 23200,
+              "33": 34800,
+              "34": 46400,
+              "35": 69600,
+              "36": 92800
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "37",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 27
+            }
+          },
+          {
+            "characterLevel": "30th",
+            "minLevel": 30,
+            "maxLevel": 30,
+            "awardsByCr": {
+              "23": 750,
+              "24": 1125,
+              "25": 1500,
+              "26": 2250,
+              "27": 3000,
+              "28": 4500,
+              "29": 6000,
+              "30": 9000,
+              "31": 12000,
+              "32": 18000,
+              "33": 24000,
+              "34": 36000,
+              "35": 48000,
+              "36": 72000,
+              "37": 96000
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "38",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 28
+            }
+          },
+          {
+            "characterLevel": "31st",
+            "minLevel": 31,
+            "maxLevel": 31,
+            "awardsByCr": {
+              "24": 775,
+              "25": 1163,
+              "26": 1550,
+              "27": 2325,
+              "28": 3100,
+              "29": 4650,
+              "30": 6200,
+              "31": 9300,
+              "32": 12400,
+              "33": 18600,
+              "34": 24800,
+              "35": 37200,
+              "36": 49600,
+              "37": 74400,
+              "38": 99200
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "39",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 29
+            }
+          },
+          {
+            "characterLevel": "32nd",
+            "minLevel": 32,
+            "maxLevel": 32,
+            "awardsByCr": {
+              "25": 800,
+              "26": 1200,
+              "27": 1600,
+              "28": 2400,
+              "29": 3200,
+              "30": 4800,
+              "31": 6400,
+              "32": 9600,
+              "33": 12800,
+              "34": 19200,
+              "35": 25600,
+              "36": 38400,
+              "37": 51200,
+              "38": 76800,
+              "39": 102400
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "40"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 30
+            }
+          },
+          {
+            "characterLevel": "33rd",
+            "minLevel": 33,
+            "maxLevel": 33,
+            "awardsByCr": {
+              "26": 825,
+              "27": 1238,
+              "28": 1650,
+              "29": 2475,
+              "30": 3300,
+              "31": 4950,
+              "32": 6600,
+              "33": 9900,
+              "34": 13200,
+              "35": 19800,
+              "36": 26400,
+              "37": 39600,
+              "38": 52800,
+              "39": 79200,
+              "40": 105600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 31
+            }
+          },
+          {
+            "characterLevel": "34th",
+            "minLevel": 34,
+            "maxLevel": 34,
+            "awardsByCr": {
+              "27": 850,
+              "28": 1275,
+              "29": 1700,
+              "30": 2550,
+              "31": 3400,
+              "32": 5100,
+              "33": 6800,
+              "34": 10200,
+              "35": 13600,
+              "36": 20400,
+              "37": 27200,
+              "38": 40800,
+              "39": 54400,
+              "40": 81600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 32
+            }
+          },
+          {
+            "characterLevel": "35th",
+            "minLevel": 35,
+            "maxLevel": 35,
+            "awardsByCr": {
+              "28": 875,
+              "29": 1313,
+              "30": 1750,
+              "31": 2625,
+              "32": 3500,
+              "33": 5250,
+              "34": 7000,
+              "35": 10500,
+              "36": 14000,
+              "37": 21000,
+              "38": 28000,
+              "39": 42000,
+              "40": 56000
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 33
+            }
+          },
+          {
+            "characterLevel": "36th",
+            "minLevel": 36,
+            "maxLevel": 36,
+            "awardsByCr": {
+              "29": 900,
+              "30": 1350,
+              "31": 1800,
+              "32": 2700,
+              "33": 3600,
+              "34": 5400,
+              "35": 7200,
+              "36": 10800,
+              "37": 14400,
+              "38": 21600,
+              "39": 28800,
+              "40": 43200
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 34
+            }
+          },
+          {
+            "characterLevel": "37th",
+            "minLevel": 37,
+            "maxLevel": 37,
+            "awardsByCr": {
+              "30": 925,
+              "31": 1388,
+              "32": 1850,
+              "33": 2775,
+              "34": 3700,
+              "35": 5500,
+              "36": 7400,
+              "37": 11100,
+              "38": 14800,
+              "39": 22200,
+              "40": 29600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 35
+            }
+          },
+          {
+            "characterLevel": "38th",
+            "minLevel": 38,
+            "maxLevel": 38,
+            "awardsByCr": {
+              "31": 950,
+              "32": 1425,
+              "33": 1900,
+              "34": 2850,
+              "35": 3800,
+              "36": 5700,
+              "37": 7600,
+              "38": 11400,
+              "39": 15200,
+              "40": 22800
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 36
+            }
+          },
+          {
+            "characterLevel": "39th",
+            "minLevel": 39,
+            "maxLevel": 39,
+            "awardsByCr": {
+              "32": 975,
+              "33": 1463,
+              "34": 1950,
+              "35": 2925,
+              "36": 3900,
+              "37": 5850,
+              "38": 7800,
+              "39": 11700,
+              "40": 15600
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 37
+            }
+          },
+          {
+            "characterLevel": "40th",
+            "minLevel": 40,
+            "maxLevel": 40,
+            "awardsByCr": {
+              "33": 1000,
+              "34": 1500,
+              "35": 2000,
+              "36": 3000,
+              "37": 4000,
+              "38": 6000,
+              "39": 8000,
+              "40": 12000
+            },
+            "unsupportedCrs": [
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32"
+            ],
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 38
+            }
+          }
+        ],
+        "notes": [
+          {
+            "text": "* The table doesn't support XP for monsters that individually are eight Challenge Ratings lower than the party level, since an encounter with multiple weak creatures is hard to measure. See Assigning Ad Hoc XP Awards in Chapter 7 of the DUNGEON MASTER's Guide.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 40
+            }
+          },
+          {
+            "text": "** The table doesn't support awards for encounters eight or more Challenge Ratings above the party's level. If the party is taking on challenges that far above their level, something strange is going on, and the DM needs to think carefully about the awards rather than just taking them off a table. See Assigning Ad Hoc XP Awards in Chapter 7 of the DUNGEON MASTER's Guide.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 42
+            }
+          }
+        ]
+      },
+      "formula": {
+        "awardIfCrEqualsLevel": 300,
+        "awardIfCrEqualsLevelPlusOne": 400,
+        "awardIfCrEqualsLevelMinusOne": 200,
+        "perTwoCrIncreaseMultiplier": 2,
+        "perTwoCrDecreaseMultiplier": 0.5,
+        "paragraphs": [
+          {
+            "text": "If the Challenge Rating is equal to the party level, the experience point award is 300 x the party level. If the Challenge Rating is equal to the party level + 1, the experience point award is 400 x the party level. If the Challenge Rating is equal to the party level –1, the experience point award is 200 x the party level.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 11
+            }
+          },
+          {
+            "text": "For every 2 points the Challenge Rating increases (such as from CR 42 to CR 44), multiply the experience point award by 2. Likewise, for every 2 points the Challenge Rating decreases (such as from CR 44 to CR 42), multiply the experience point award by 1/2.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 13
+            }
+          },
+          {
+            "text": "For example, a CR 42 monster is worth 12,600 XP (42 x 300) to a group of 42nd-level characters. The same monster would be worth 16,400 XP (41 x 400) to a group of 41st-level characters, but only 8,600 XP (43 x 200) to a group of 43rd-level characters. It would be worth 24,000 XP (40 x 300 x 2) to a group of 40th-level characters, but only 6,600 XP (44 x 300 x 1/2) to a group of 44th-level characters.",
+            "source": {
+              "file": "EPIC EXPERIENCE AWARDS.txt",
+              "line": 15
+            }
+          }
+        ],
+        "source": {
+          "file": "EPIC EXPERIENCE AWARDS.txt",
+          "line": 11
+        }
+      }
+    },
+    "epicEncounterNumbers": {
+      "source": {
+        "file": "EPIC ENCOUNTERS.txt",
+        "line": 13
+      },
+      "prose": [
+        {
+          "text": "The nature of an encounter need not change dramatically with epic play. Regardless of the characters' levels, you can still tailor encounters for them—presenting challenges expressly designed for their capabilities—or you can confront them with status quo encounters to which they must adapt. In fact, the vast array of resources possessed by the average epic party can make an untailored encounter intriguing, because the characters must quickly assess the best method of meeting the challenge before them.",
+          "source": {
+            "file": "EPIC ENCOUNTERS.txt",
+            "line": 3
+          }
+        },
+        {
+          "text": "Just as in lower-level play, the Encounter Level of an encounter is determined using each opponent's Challenge Rating. Table 3–8: Epic Encounter Numbers allows you to quickly determine an appropriate mix of creatures for your party.",
+          "source": {
+            "file": "EPIC ENCOUNTERS.txt",
+            "line": 7
+          }
+        },
+        {
+          "text": "Just as the Challenge Rating system isn't always perfect at lower levels, in an epic game you must closely monitor the characters' capabilities to match encounters to their power level. Because it becomes increasingly more difficult to estimate an average party's capabilities at these levels, even the best-designed system can only serve as a guide to the DM. For instance, because of the spells known, equipment possessed, or feats selected by your epic characters, certain monster capabilities may be more or less dangerous to them. If the entire party is virtually immune to fire, for example, you know that fire-using creatures may pose little threat to the party. This doesn't mean you shouldn't use such creatures—it's not fair to punish the characters for the powers they've gained—but it does mean that if you want such creatures to pose a threat, you should present them in situations where they can take advantage of other abilities. For instance, even if a red dragon's fiery breath doesn't endanger the characters, its spellcasting, flight, and sheer destructive power can still pose quite a threat in the right environment.",
+          "source": {
+            "file": "EPIC ENCOUNTERS.txt",
+            "line": 9
+          }
+        },
+        {
+          "text": "As a last resort, you can also adjust the experience point reward for encounters that don't pose a threat. Don't overdo this, however, since it essentially means you are punishing the PCs (by reducing their experience point rewards) for good preparation.",
+          "source": {
+            "file": "EPIC ENCOUNTERS.txt",
+            "line": 11
+          }
+        }
+      ],
+      "table": {
+        "name": "Epic Encounter Numbers",
+        "rows": [
+          {
+            "partyLevel": 21,
+            "creaturesByCount": {
+              "1": "20, 21, 22",
+              "2": "19",
+              "3": "18",
+              "4": "17",
+              "5–6": "16",
+              "7–9": "15",
+              "10–12": "14",
+              "pair": "19",
+              "mixedPair": "20 + 18"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 15
+            },
+            "encounterLevel": 21
+          },
+          {
+            "partyLevel": 22,
+            "creaturesByCount": {
+              "1": "21, 22, 23",
+              "2": "20",
+              "3": "19",
+              "4": "18",
+              "5–6": "17",
+              "7–9": "16",
+              "10–12": "15",
+              "pair": "20",
+              "mixedPair": "21 + 19"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 16
+            },
+            "encounterLevel": 22
+          },
+          {
+            "partyLevel": 23,
+            "creaturesByCount": {
+              "1": "22, 23, 24",
+              "2": "21",
+              "3": "20",
+              "4": "19",
+              "5–6": "18",
+              "7–9": "17",
+              "10–12": "16",
+              "pair": "21",
+              "mixedPair": "22 + 20"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 17
+            },
+            "encounterLevel": 23
+          },
+          {
+            "partyLevel": 24,
+            "creaturesByCount": {
+              "1": "23, 24, 25",
+              "2": "22",
+              "3": "21",
+              "4": "20",
+              "5–6": "19",
+              "7–9": "18",
+              "10–12": "17",
+              "pair": "22",
+              "mixedPair": "23 + 21"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 18
+            },
+            "encounterLevel": 24
+          },
+          {
+            "partyLevel": 25,
+            "creaturesByCount": {
+              "1": "24, 25, 26",
+              "2": "23",
+              "3": "22",
+              "4": "21",
+              "5–6": "20",
+              "7–9": "19",
+              "10–12": "18",
+              "pair": "23",
+              "mixedPair": "24 + 22"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 19
+            },
+            "encounterLevel": 25
+          },
+          {
+            "partyLevel": 26,
+            "creaturesByCount": {
+              "1": "25, 26, 27",
+              "2": "24",
+              "3": "23",
+              "4": "22",
+              "5–6": "21",
+              "7–9": "20",
+              "10–12": "19",
+              "pair": "24",
+              "mixedPair": "25 + 23"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 20
+            },
+            "encounterLevel": 26
+          },
+          {
+            "partyLevel": 27,
+            "creaturesByCount": {
+              "1": "26, 27, 28",
+              "2": "25",
+              "3": "24",
+              "4": "23",
+              "5–6": "22",
+              "7–9": "21",
+              "10–12": "20",
+              "pair": "25",
+              "mixedPair": "26 + 24"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 21
+            },
+            "encounterLevel": 27
+          },
+          {
+            "partyLevel": 28,
+            "creaturesByCount": {
+              "1": "27, 28, 29",
+              "2": "26",
+              "3": "25",
+              "4": "24",
+              "5–6": "23",
+              "7–9": "22",
+              "10–12": "21",
+              "pair": "26",
+              "mixedPair": "27 + 25"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 22
+            },
+            "encounterLevel": 28
+          },
+          {
+            "partyLevel": 29,
+            "creaturesByCount": {
+              "1": "28, 29, 30",
+              "2": "27",
+              "3": "26",
+              "4": "25",
+              "5–6": "24",
+              "7–9": "23",
+              "10–12": "22",
+              "pair": "27",
+              "mixedPair": "28 + 26"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 23
+            },
+            "encounterLevel": 29
+          },
+          {
+            "partyLevel": 30,
+            "creaturesByCount": {
+              "1": "29, 30, 31",
+              "2": "28",
+              "3": "27",
+              "4": "26",
+              "5–6": "25",
+              "7–9": "24",
+              "10–12": "23",
+              "pair": "28",
+              "mixedPair": "29 + 27"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 24
+            },
+            "encounterLevel": 30
+          },
+          {
+            "partyLevel": 40,
+            "creaturesByCount": {
+              "1": "39, 40, 41",
+              "2": "38",
+              "3": "37",
+              "4": "36",
+              "5–6": "35",
+              "7–9": "34",
+              "10–12": "33",
+              "pair": "38",
+              "mixedPair": "39 + 37"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 25
+            },
+            "encounterLevel": 40
+          },
+          {
+            "partyLevel": "Any",
+            "creaturesByCount": {
+              "1": "EL–1, EL, EL+1",
+              "2": "EL–2",
+              "3": "EL–3",
+              "4": "EL–4",
+              "5–6": "EL–5",
+              "7–9": "EL–6",
+              "10–12": "EL–7",
+              "pair": "EL–2",
+              "mixedPair": "EL–1 + EL–3"
+            },
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 26
+            }
+          }
+        ]
+      },
+      "dontPullYourPunches": {
+        "paragraphs": [
+          {
+            "text": "The best advice for any DM creating an epic adventure is this: Don't pull your punches. Don't be afraid to set up a series of encounters or obstacles that require multiple high-level spells, checks against tremendous DCs, or other grand accomplishments to bypass. If the characters have survived this long, they have resources available that should let them solve any problem you can imagine.",
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 30
+            }
+          },
+          {
+            "text": "The typical epic adventuring group has virtually any kind of mobility it needs, from flight to teleportation to planar travel. The PCs can learn any fact they need, whether through bardic knowledge, communing, or scrying. They can dispel any spell, resist any hazard, and if worst comes to worst, they can use wish or miracle to get what they need. Even death itself is only a 10-minute break in the action (thanks to true resurrection).",
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 32
+            }
+          },
+          {
+            "text": "And never discount the ability of characters to simply overcome an obstacle through sheer force. Any epic fighter worth his salt can survive at least a few rounds submerged in a pool of lava, and eventually the raging barbarian can batter down the adamantine door. Make your characters use all the options available to them. If nothing else, it lets them feel good that they were prepared for the adventure. And then whack 'em with the 25th-level vampiric minotaur fighter riding the half-fiendish great wyrm red dragon.",
+            "source": {
+              "file": "EPIC ENCOUNTERS.txt",
+              "line": 34
+            }
+          }
+        ]
+      }
+    },
     "timing": {
       "secondsByUnit": {
         "round": 6,
@@ -580074,6 +581235,12 @@
     "EPIC DRUID.txt": {
       "file": "EPIC DRUID.txt"
     },
+    "EPIC ENCOUNTERS.txt": {
+      "file": "EPIC ENCOUNTERS.txt"
+    },
+    "EPIC EXPERIENCE AWARDS.txt": {
+      "file": "EPIC EXPERIENCE AWARDS.txt"
+    },
     "EPIC FEATS.txt": {
       "file": "EPIC FEATS.txt"
     },
@@ -684494,6 +685661,36 @@
         "textPath": "/mechanics/encounterLevels/difficulty/descriptions/4/text",
         "sourcePath": "/mechanics/encounterLevels/difficulty/descriptions/4/source"
       },
+      "mechanics.epicExperienceAwards": {
+        "title": "Mechanics.epic experience awards",
+        "kind": "reference",
+        "corePath": "/mechanics/epicExperienceAwards",
+        "sourcePath": "/mechanics/epicExperienceAwards/source"
+      },
+      "mechanics.epicExperienceAwards/scope": {
+        "title": "Scope",
+        "kind": "reference",
+        "corePath": "/mechanics/epicExperienceAwards/scope",
+        "textPath": "/mechanics/epicExperienceAwards/scope/text",
+        "sourcePath": "/mechanics/epicExperienceAwards/scope/source"
+      },
+      "mechanics.epicExperienceAwards/formula": {
+        "title": "Formula",
+        "kind": "reference",
+        "corePath": "/mechanics/epicExperienceAwards/formula",
+        "sourcePath": "/mechanics/epicExperienceAwards/formula/source"
+      },
+      "mechanics.epicEncounterNumbers": {
+        "title": "Mechanics.epic encounter numbers",
+        "kind": "reference",
+        "corePath": "/mechanics/epicEncounterNumbers",
+        "sourcePath": "/mechanics/epicEncounterNumbers/source"
+      },
+      "mechanics.epicEncounterNumbers/dontPullYourPunches": {
+        "title": "Dont pull your punches",
+        "kind": "reference",
+        "corePath": "/mechanics/epicEncounterNumbers/dontPullYourPunches"
+      },
       "mechanics.timing": {
         "title": "Mechanics.timing",
         "kind": "reference",
@@ -779409,6 +780606,18 @@
         "kind": "reference",
         "corePath": "/sources/EPIC DRUID.txt",
         "sourcePath": "/sources/EPIC DRUID.txt/file"
+      },
+      "canon/EPIC ENCOUNTERS.txt": {
+        "title": "EPIC ENCOUNTERS.txt",
+        "kind": "reference",
+        "corePath": "/sources/EPIC ENCOUNTERS.txt",
+        "sourcePath": "/sources/EPIC ENCOUNTERS.txt/file"
+      },
+      "canon/EPIC EXPERIENCE AWARDS.txt": {
+        "title": "EPIC EXPERIENCE AWARDS.txt",
+        "kind": "reference",
+        "corePath": "/sources/EPIC EXPERIENCE AWARDS.txt",
+        "sourcePath": "/sources/EPIC EXPERIENCE AWARDS.txt/file"
       },
       "canon/EPIC FEATS.txt": {
         "title": "EPIC FEATS.txt",

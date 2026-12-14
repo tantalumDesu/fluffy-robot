@@ -3142,3 +3142,25 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   `tools/test_experience.py` pins both grids and the printed worked examples; the core-first
   boundary gained three pins. Open source questions (ogre CR 2 in the printed walkthrough, the
   2003/premium NPC-CR table conflict, fractional-CR generalization) are flagged in pending-rules.md.
+
+## 2026-12-14 — Epic XP and encounter tables (this extension)
+
+- The Epic Level Handbook's epic award and encounter tables (Epic Experience Point Awards 3–9, Epic
+  Encounter Numbers 3–8, Running an Epic Game ch. 3) are transcribed from three scans
+  (task-authorized intake 2026-12-14; flagged for DM verification against the DM's copy) into
+  `EPIC EXPERIENCE AWARDS.txt` and `EPIC ENCOUNTERS.txt` with the surrounding prose verbatim,
+  including the `*`/`**` ad hoc notes and the printed formulas (300/400/200 × the party level at CR
+  = level/+1/−1, doubling per 2 CR up and halving per 2 CR down) and the "Don't Pull Your Punches"
+  sidebar.
+- The tables join the core as `mechanics.epicExperienceAwards` (20 typed rows 21st–40th × CR 14–40
+  with the half-up rounds (863/1,013/1,163/1,463) and the typed formula data) and
+  `mechanics.epicEncounterNumbers` (the 11 printed rows 21st–30th and 40th plus the printed "Any"
+  rule row of EL-relative cells, whose instantiation covers 31st–39th and above 40th as printed
+  rule, not derivation).
+- `tools/experience.py` spans both books through the same entry points: `award_for` reads the
+  printed cell at levels 1–40 and the printed formulas above the printed ranges (eight or more CRs
+  apart raises as ad hoc per the notes); `creature_count_options` / `encounter_levels_for_group` /
+  `mixed_pair_for_el` follow Table 3–1 at EL 20 and below and Table 3–8 above. One printed cell
+  deviates from its own formula (37th × CR 35 reads 5,500 where the formula gives 5,550; both scans
+  agree on the print) and is typed as printed, pinned in tests, and flagged in pending decisions for
+  the DM.

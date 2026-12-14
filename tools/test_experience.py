@@ -299,3 +299,164 @@ class RuleDataPins(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+# --- Epic Level Handbook Tables 3-8 and 3-9 (EPIC ENCOUNTERS.txt / EPIC
+# EXPERIENCE AWARDS.txt; hand-copied pins pending DM verification 2026-12-14).
+
+EPIC_TABLE_3_9 = {
+    21: (525, 788, 1050, 1575, 2100, 3150, 4200, 6300, 8400, 12600, 16800, 25200, 33600, 50400, 67200, '**', '**', '**', '**', '**', '**', '**', '**', '**', '**', '**', '**'),
+    22: ('*', 550, 825, 1100, 1650, 2200, 3300, 4400, 6600, 8800, 13200, 17600, 26400, 35200, 52800, 70400, '**', '**', '**', '**', '**', '**', '**', '**', '**', '**', '**'),
+    23: ('*', '*', 575, 863, 1150, 1725, 2300, 3450, 4600, 6900, 9200, 13800, 18400, 27600, 36800, 55200, 73600, '**', '**', '**', '**', '**', '**', '**', '**', '**', '**'),
+    24: ('*', '*', '*', 600, 900, 1200, 1800, 2400, 3600, 4800, 7200, 9600, 14400, 19200, 28800, 38400, 57600, 76800, '**', '**', '**', '**', '**', '**', '**', '**', '**'),
+    25: ('*', '*', '*', '*', 625, 938, 1250, 1875, 2500, 3750, 5000, 7500, 10000, 15000, 20000, 30000, 40000, 60000, 80000, '**', '**', '**', '**', '**', '**', '**', '**'),
+    26: ('*', '*', '*', '*', '*', 650, 975, 1300, 1950, 2600, 3900, 5200, 7800, 10400, 15600, 20800, 31200, 41600, 62400, 83200, '**', '**', '**', '**', '**', '**', '**'),
+    27: ('*', '*', '*', '*', '*', '*', 675, 1013, 1350, 2025, 2700, 4050, 5400, 8100, 10800, 16200, 21600, 32400, 43200, 64800, 86400, '**', '**', '**', '**', '**', '**'),
+    28: ('*', '*', '*', '*', '*', '*', '*', 700, 1050, 1400, 2100, 2800, 4200, 5600, 8400, 11200, 16800, 22400, 33600, 44800, 67200, 89600, '**', '**', '**', '**', '**'),
+    29: ('*', '*', '*', '*', '*', '*', '*', '*', 725, 1088, 1450, 2175, 2900, 4350, 5800, 8700, 11600, 17400, 23200, 34800, 46400, 69600, 92800, '**', '**', '**', '**'),
+    30: ('*', '*', '*', '*', '*', '*', '*', '*', '*', 750, 1125, 1500, 2250, 3000, 4500, 6000, 9000, 12000, 18000, 24000, 36000, 48000, 72000, 96000, '**', '**', '**'),
+    31: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 775, 1163, 1550, 2325, 3100, 4650, 6200, 9300, 12400, 18600, 24800, 37200, 49600, 74400, 99200, '**', '**'),
+    32: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 800, 1200, 1600, 2400, 3200, 4800, 6400, 9600, 12800, 19200, 25600, 38400, 51200, 76800, 102400, '**'),
+    33: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 825, 1238, 1650, 2475, 3300, 4950, 6600, 9900, 13200, 19800, 26400, 39600, 52800, 79200, 105600),
+    34: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 850, 1275, 1700, 2550, 3400, 5100, 6800, 10200, 13600, 20400, 27200, 40800, 54400, 81600),
+    35: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 875, 1313, 1750, 2625, 3500, 5250, 7000, 10500, 14000, 21000, 28000, 42000, 56000),
+    36: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 900, 1350, 1800, 2700, 3600, 5400, 7200, 10800, 14400, 21600, 28800, 43200),
+    37: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 925, 1388, 1850, 2775, 3700, 5500, 7400, 11100, 14800, 22200, 29600),
+    38: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 950, 1425, 1900, 2850, 3800, 5700, 7600, 11400, 15200, 22800),
+    39: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 975, 1463, 1950, 2925, 3900, 5850, 7800, 11700, 15600),
+    40: ('*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', 1000, 1500, 2000, 3000, 4000, 6000, 8000, 12000),
+}
+
+EPIC_TABLE_3_8 = (
+    ('21st', '20, 21, 22', '19', '18', '17', '16', '15', '14', '19', '20 + 18'),
+    ('22nd', '21, 22, 23', '20', '19', '18', '17', '16', '15', '20', '21 + 19'),
+    ('23rd', '22, 23, 24', '21', '20', '19', '18', '17', '16', '21', '22 + 20'),
+    ('24th', '23, 24, 25', '22', '21', '20', '19', '18', '17', '22', '23 + 21'),
+    ('25th', '24, 25, 26', '23', '22', '21', '20', '19', '18', '23', '24 + 22'),
+    ('26th', '25, 26, 27', '24', '23', '22', '21', '20', '19', '24', '25 + 23'),
+    ('27th', '26, 27, 28', '25', '24', '23', '22', '21', '20', '25', '26 + 24'),
+    ('28th', '27, 28, 29', '26', '25', '24', '23', '22', '21', '26', '27 + 25'),
+    ('29th', '28, 29, 30', '27', '26', '25', '24', '23', '22', '27', '28 + 26'),
+    ('30th', '29, 30, 31', '28', '27', '26', '25', '24', '23', '28', '29 + 27'),
+    ('40th', '39, 40, 41', '38', '37', '36', '35', '34', '33', '38', '39 + 37'),
+    ('Any', 'EL\u20131, EL, EL+1', 'EL\u20132', 'EL\u20133', 'EL\u20134', 'EL\u20135',
+           'EL\u20136', 'EL\u20137', 'EL\u20132', 'EL\u20131 + EL\u20133'),
+)
+
+
+class EpicAwardTablePins(unittest.TestCase):
+    """ELH Table 3-9 (party levels 21st-40th x CR 14-40) and its formulas."""
+
+    def test_epic_table_3_9_matches_the_printed_grid(self):
+        for level, cells in EPIC_TABLE_3_9.items():
+            for cr, cell in zip(range(14, 41), cells):
+                if cell in ('*', '**'):
+                    with self.assertRaises(ValueError):
+                        experience.award_for(level, cr)
+                else:
+                    self.assertEqual(experience.award_for(level, cr), cell)
+
+    def test_half_up_rounding_cells_are_as_printed(self):
+        # The x37.5 column rounds half up exactly as the DMG grid does.
+        for level, cr, expected in ((23, 17, 863), (25, 19, 938), (27, 21, 1013),
+                                    (29, 23, 1088), (31, 25, 1163), (33, 27, 1238),
+                                    (37, 31, 1388), (39, 33, 1463)):
+            self.assertEqual(experience.award_for(level, cr), expected)
+
+    def test_printed_formula_examples(self):
+        # The four worked values printed with the formulas (ELH 121).
+        self.assertEqual(experience.award_for(42, 42), 12600)   # 42 x 300
+        self.assertEqual(experience.award_for(41, 42), 16400)   # 41 x 400
+        self.assertEqual(experience.award_for(43, 42), 8600)    # 43 x 200
+        self.assertEqual(experience.award_for(40, 42), 24000)   # 40 x 300 x 2
+        self.assertEqual(experience.award_for(44, 42), 6600)    # 44 x 300 x 1/2
+
+    def test_formula_reproduces_the_printed_grid(self):
+        # Printed consistency: the formulas and the grid agree everywhere
+        # both cover (the grid is the formula precomputed, half up) except at
+        # one printed cell: 37th x CR 35 reads 5,500 where the formula gives
+        # 5,550 (both scans agree on the print; flagged in pending-rules.md
+        # for the DM to adjudicate, typed as printed until then).
+        formula = experience.epic_experience_catalog()['formula']
+        printed_deviations = {(37, 35): 5500}
+        for level, cells in EPIC_TABLE_3_9.items():
+            for cr, cell in zip(range(14, 41), cells):
+                if cell in ('*', '**'):
+                    continue
+                calculated = experience.rules.epic_award_formula(formula, level, cr)
+                if (level, cr) in printed_deviations:
+                    self.assertEqual(cell, printed_deviations[(level, cr)])
+                    self.assertNotEqual(calculated, cell)
+                else:
+                    self.assertEqual(calculated, cell)
+
+    def test_eight_cr_spread_is_ad_hoc_everywhere(self):
+        # '*' and '**' policy carries past the grid: the notes send eight or
+        # more CRs below/above the party level to ad hoc awards.
+        self.assertRaises(ValueError, experience.award_for, 22, 14)
+        self.assertRaises(ValueError, experience.award_for, 21, 29)
+        self.assertRaises(ValueError, experience.award_for, 45, 53)
+        self.assertRaises(ValueError, experience.award_for, 50, 42)
+
+    def test_epic_party_division_six_step(self):
+        result = experience.experience_awards([(2, 30)], [30, 30])
+        self.assertEqual(result['partySize'], 2)
+        self.assertEqual([entry['xp'] for entry in result['perCharacter']], [9000, 9000])
+
+
+class EpicEncounterTablePins(unittest.TestCase):
+    """ELH Table 3-8 (printed rows 21st-30th and 40th, plus the 'Any' row)."""
+
+    def test_epic_table_3_8_is_typed_as_printed(self):
+        rows = experience.epic_encounter_numbers_catalog()['table']['rows']
+        self.assertEqual(len(rows), 12)
+        columns = ('1', '2', '3', '4', '5\u20136', '7\u20139', '10\u201312',
+                   'pair', 'mixedPair')
+        for row, printed in zip(rows, EPIC_TABLE_3_8):
+            self.assertEqual(row['creaturesByCount'],
+                             dict(zip(columns, printed[1:])))
+
+    def test_epic_selection_forward_lookup(self):
+        self.assertEqual(experience.creature_count_options(21, 20), [(1, 1)])
+        self.assertEqual(experience.creature_count_options(21, 22), [(1, 1)])
+        self.assertEqual(experience.creature_count_options(21, 19), [(2, 2)])
+        self.assertEqual(experience.creature_count_options(21, 18), [(3, 3)])
+        self.assertEqual(experience.creature_count_options(21, 14), [(10, 12)])
+        self.assertEqual(experience.creature_count_options(30, 25), [(5, 6)])
+        self.assertEqual(experience.creature_count_options(31, 25), [(7, 9)])
+        self.assertEqual(experience.creature_count_options(40, 33), [(10, 12)])
+        # Level 35 has no printed row: the printed 'Any' row decides.
+        self.assertEqual(experience.creature_count_options(35, 32), [(3, 3)])
+        self.assertEqual(experience.creature_count_options(45, 40), [(5, 6)])
+
+    def test_epic_group_reverse_lookup(self):
+        self.assertEqual(experience.encounter_levels_for_group(1, 25), [25])
+        self.assertEqual(experience.encounter_levels_for_group(2, 25), [27])
+        self.assertEqual(experience.encounter_levels_for_group(3, 25), [28])
+        self.assertEqual(experience.encounter_levels_for_group(4, 25), [29])
+        self.assertEqual(experience.encounter_levels_for_group(5, 25), [30])
+        self.assertEqual(experience.encounter_levels_for_group(6, 25), [30])
+        self.assertEqual(experience.encounter_levels_for_group(8, 25), [31])
+        self.assertEqual(experience.encounter_levels_for_group(12, 25), [32])
+        # Beyond the printed rows the 'Any' row still decides.
+        self.assertEqual(experience.encounter_levels_for_group(2, 45), [47])
+
+    def test_epic_mixed_pairs(self):
+        self.assertEqual(experience.mixed_pair_for_el(21), (20, 18))
+        self.assertEqual(experience.mixed_pair_for_el(40), (39, 37))
+        self.assertEqual(experience.mixed_pair_for_el(35), (34, 32))
+        self.assertEqual(experience.el_for_mixed_pair(20, 18), 21)
+        self.assertEqual(experience.el_for_mixed_pair(34, 32), 35)
+
+    def test_any_row_instantiation_is_the_printed_rule(self):
+        any_row = experience.epic_encounter_numbers_catalog()['table']['rows'][-1]
+        row = experience.rules.instantiate_epic_row(any_row, 35)
+        self.assertEqual(row['creaturesByCount']['1'], '34, 35, 36')
+        self.assertEqual(row['creaturesByCount']['7\u20139'], '29')
+        self.assertEqual(row['creaturesByCount']['mixedPair'], '34 + 32')
+
+    def test_dozen_cap_and_doubling_still_apply(self):
+        self.assertEqual(experience.encounter_levels_for_group(13, 30), [])
+        self.assertEqual(experience.encounter_level_by_doubling(2, 29), 31)
+        self.assertIsNone(experience.encounter_level_by_doubling(3, 29))
+
