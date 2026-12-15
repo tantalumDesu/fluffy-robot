@@ -3223,3 +3223,11 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   DM operations (`_require_ledger` on every one, full sweep pin), lax drop/storage attribution
   shapes, `drop_item` losing the actor hint on re-drop, and design-doc drift on leave-behind. The
   stale contents-confirmation question stays open with a recommended snapshot guard.
+
+## 2026-12-15 — leave-behind snapshot guard (owner approval)
+
+- Finding 8 of the item custody audit, resolved on owner approval: a leave-behind proposal now
+  snapshots the exact instance set it covers (`leaveBehindProposedInstanceIds`), and the DM's
+  confirmation refuses when the contents changed since the proposal
+  (`Contents changed since the request; have the player re-propose`). A set that merely shrank
+  confirms fine; a request that predates the guard fails closed to the re-propose path.

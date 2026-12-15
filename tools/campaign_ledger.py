@@ -548,6 +548,8 @@ def confirm_leave_behind(core, ledger, instance_id):
 
     The confirmation takes effect immediately: the confirmed instance set
     leaves tracked play and the confirmation is recorded in `leftBehind`.
+    Contents that changed since the proposal refuse the confirmation; the
+    player re-proposes over the new contents.
     """
     _require_ledger(ledger)
     updated = deepcopy(ledger)

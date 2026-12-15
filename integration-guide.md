@@ -1416,7 +1416,9 @@ authority, and its receipts pass through verbatim with the operation and attempt
 - `confirm_leave_behind` is the DM's confirmation of a player's leave-behind proposal (the player
   proposes through `item_custody.request_leave_behind`, which removes nothing; moving the item
   withdraws the request). The confirmed set leaves tracked play and the confirmation is recorded in
-  the ledger's `leftBehind` entries.
+  the ledger's `leftBehind` entries. Contents that changed since the proposal refuse the
+  confirmation (`Contents changed since the request`); the player re-proposes over the new contents,
+  and a set that merely shrank confirms fine.
 - `identify_item` adjudicates discovery per the corpus convention. Identify reveals a non-cursed
   item outright (no failure chance is stated for non-cursed items, so it is a DM confirmation, not a
   roll); a cursed item needs a rolled d% at or under the caster level — the 1%-per-caster-level

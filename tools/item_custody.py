@@ -276,7 +276,9 @@ def request_leave_behind(state, instance_id, *, confirm_contents=False):
     The request removes nothing: the instance stays tracked until the DM
     confirms it in the campaign ledger (owner ruling 2026-12-14: the player
     proposes, the DM confirms). Picking the item up or moving it withdraws
-    the request.
+    the request. The proposal snapshots the exact instance set it covers, so
+    a confirmation whose contents changed since refuses and the player
+    re-proposes over the new contents.
     """
     out = deepcopy(state)
     items = out['itemsByInstanceId']
@@ -286,6 +288,7 @@ def request_leave_behind(state, instance_id, *, confirm_contents=False):
     location = items[instance_id]['location']
     location['leaveBehindRequested'] = True
     location['leaveBehindContentsConfirmed'] = (confirm_contents is True)
+    location['leaveBehindProposedInstanceIds'] = sorted(removed)
     return out
 
 
@@ -299,13 +302,19 @@ def leave_behind(state, instance_id, *, confirm_contents=False):
     """Effective removal from tracked play: the DM confirming a pending request.
 
     Fail closed: without the player's recorded request (`request_leave_behind`)
-    nothing is removed.
+    nothing is removed, and a set that grew since the proposal refuses too
+    (`Contents changed since the request`) — the player re-proposes over the
+    new contents. A set that merely shrank confirms fine: nothing extra is
+    lost, and the record names what actually left.
     """
     out = deepcopy(state)
     items = out['itemsByInstanceId']
     removed = _leave_set(items, instance_id)
     if not items[instance_id]['location'].get('leaveBehindRequested'):
         raise ValueError('Leave behind takes effect only when the DM confirms a pending request')
+    proposed = set(items[instance_id]['location'].get('leaveBehindProposedInstanceIds') or ())
+    if removed - proposed:
+        raise ValueError('Contents changed since the request; have the player re-propose')
     if len(removed) > 1 and confirm_contents is not True:
         raise ValueError('Confirm leaving the container and its contents behind')
     _clear_equipment(out, removed)

@@ -89,6 +89,36 @@ class CustodyTest(unittest.TestCase):
                          dict(kind='world', dropped=True, locationId='camp',
                               droppedByActorId='hero'))
 
+    def test_leave_behind_refuses_contents_added_after_the_request(self):
+        core = self.core
+        inventory, bag = add_item(core, new_inventory(), 'gear:chest-empty',
+                                  dict(kind='world', locationId='camp', dropped=True),
+                                  owner_id='hero')
+        inventory, dagger = add_item(core, inventory, 'weapon:dagger',
+                                     dict(kind='container', containerInstanceId=bag),
+                                     owner_id='hero')
+        proposed = request_leave_behind(inventory, bag, confirm_contents=True)
+        inventory, club = add_item(core, proposed, 'weapon:club',
+                                   dict(kind='container', containerInstanceId=bag),
+                                   owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'Contents changed since the request'):
+            leave_behind(inventory, bag, confirm_contents=True)
+        # re-proposing over the grown contents restores the path
+        reissued = request_leave_behind(inventory, bag, confirm_contents=True)
+        self.assertEqual(leave_behind(reissued, bag, confirm_contents=True)['itemsByInstanceId'], {})
+        # contents taken out shrink the set below the proposal: nothing extra is lost
+        inventory, bag = add_item(core, new_inventory(), 'gear:chest-empty',
+                                  dict(kind='world', locationId='camp', dropped=True),
+                                  owner_id='hero')
+        inventory, dagger = add_item(core, inventory, 'weapon:dagger',
+                                     dict(kind='container', containerInstanceId=bag),
+                                     owner_id='hero')
+        proposed = request_leave_behind(inventory, bag, confirm_contents=True)
+        shrunk = move_item(core, proposed, dagger, dict(kind='carrier', actorId='hero'),
+                           access_confirmed=True)
+        self.assertEqual(set(leave_behind(shrunk, bag, confirm_contents=True)['itemsByInstanceId']),
+                         {dagger})
+
     def test_nested_load_mount_dismissal_recall_and_death(self):
         core = self.core
         history = replay_level_history(core, ['paladin'] * 5)

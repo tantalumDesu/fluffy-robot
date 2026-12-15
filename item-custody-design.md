@@ -45,7 +45,8 @@ reassigns custody of that instance. An explicit **Leave behind** request is a pl
 confirms in the campaign ledger (owner ruling 2026-12-14); the confirmation removes the instance
 from tracking, and there is no expiry timer. The request removes nothing on its own and any move
 withdraws it. If a dropped container has contents, expose them before requesting and confirming so
-nothing is silently lost.
+nothing is silently lost. A confirmation whose contents changed since the proposal refuses; the
+player re-proposes over the new contents.
 
 ## Verified lifecycle and current limits
 

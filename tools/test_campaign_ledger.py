@@ -510,6 +510,29 @@ class CampaignLedgerTest(unittest.TestCase):
         self.assertNotIn(key, confirmed['inventory']['itemsByInstanceId'])
         self.assertEqual([row['instanceId'] for row in confirmed['leftBehind']], [key])
 
+    def test_leave_behind_confirmation_refuses_contents_added_after_the_proposal(self):
+        from tools.campaign_ledger import confirm_leave_behind
+        from tools.item_custody import request_leave_behind
+        ledger = new_campaign_ledger()
+        ledger, bag = grant_item(CORE, ledger, 'gear:chest-empty',
+                                 dict(kind='world', locationId='road', dropped=True),
+                                 owner_id='hero')
+        ledger, dagger = grant_item(CORE, ledger, 'weapon:dagger',
+                                    dict(kind='container', containerInstanceId=bag),
+                                    owner_id='hero')
+        ledger['inventory'] = request_leave_behind(ledger['inventory'], bag,
+                                                   confirm_contents=True)
+        ledger, club = grant_item(CORE, ledger, 'weapon:club',
+                                  dict(kind='container', containerInstanceId=bag),
+                                  owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'Contents changed since the request'):
+            confirm_leave_behind(CORE, ledger, bag)
+        ledger['inventory'] = request_leave_behind(ledger['inventory'], bag,
+                                                   confirm_contents=True)
+        confirmed = confirm_leave_behind(CORE, ledger, bag)
+        self.assertEqual(sorted(confirmed['leftBehind'][-1]['removedInstanceIds']),
+                         sorted([bag, dagger, club]))
+
     def test_player_view_refuses_non_members_and_lists_the_party(self):
         ledger = new_campaign_ledger()
         ledger = self.member(ledger)

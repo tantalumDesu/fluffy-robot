@@ -10,7 +10,7 @@ against the built `dnd-core.json`; test pins cross-checked against doc claims. F
 classified **bug** (code contradicts its own documented invariants), **boundary** (the player/DM
 line), **consistency** (API behavior diverges from the codebase convention), **drift** (docs vs
 code), and **policy** (needs an owner ruling). Bugs and drift are fixed in this batch with pins; the
-policy question stays open.
+policy question was resolved the same day on owner approval (the snapshot guard, finding 8).
 
 ## Verdicts
 
@@ -23,7 +23,7 @@ policy question stays open.
 | 5   | Location attribution shapes were lax (stray `droppedByActorId` without `dropped`, non-string actors)                                                           | consistency | Fixed: validated against the matching flag and a nonempty ID      |
 | 6   | `drop_item` on an already-world item lost the actor hint (`store_item` preserved it)                                                                           | bug         | Fixed: `drop_item` mirrors `store_item`'s derivation              |
 | 7   | `item-custody-design.md` still said the leave-behind choice was sheet-only "with room to restrict it to the DM later"                                          | drift       | Fixed: propose/confirm ruling documented                          |
-| 8   | A container's contents can grow between the leave-behind request and the DM's confirmation; the recorded contents flag covers items the player never previewed | policy      | **Open** — recommendation below                                   |
+| 8   | A container's contents can grow between the leave-behind request and the DM's confirmation; the recorded contents flag covers items the player never previewed | policy      | Fixed on owner approval: the proposal snapshots its instance set  |
 | 9   | Hygiene: duplicated state lookup in `leave_behind`; dead `revealed = False` in `identify_item`'s save branch                                                   | drift       | Fixed                                                             |
 
 ## Findings in detail
@@ -69,19 +69,18 @@ policy question stays open.
    describes the player-proposes/DM-confirms flow (alongside `item-lifecycle.md` and
    `integration-guide.md`).
 
-## Open policy question (finding 8)
+## Finding 8 — resolved: the snapshot guard
 
 A leave-behind request records only whether the player confirmed "the container and its contents".
 If contents are **added after** the request, the DM's confirmation sweeps them out under the stale
 flag — the player never previewed them (the recorded `removedInstanceIds` keeps it auditable, and
-the flag-less cousin correctly fails closed when contents appear). Options:
-
-- **Snapshot guard (recommended):** record the requested instance set at request time; the
-  confirmation refuses when the current subtree contains anything outside it
-  (`Contents changed since the request; have the player re-propose`). Strictly fail-closed, one
-  small location field.
-- **Keep as is:** the DM confirms the current preview and the `leftBehind` record names every
-  removed instance; the DM's eye is the guard.
+the flag-less cousin correctly fails closed when contents appear). Resolved on owner approval
+(2026-12-15) with the snapshot guard: the proposal now records the exact instance set it covers
+(`leaveBehindProposedInstanceIds` on the location, wiped with the request flags by any move), and
+the confirmation refuses when the current subtree contains anything outside it
+(`Contents changed since the request; have the player re-propose`). A set that merely shrank
+confirms fine — nothing extra is lost, and the record names what actually left. A request that
+predates the guard fails closed to the same re-propose path.
 
 ## Verified invariants (probed, held)
 
