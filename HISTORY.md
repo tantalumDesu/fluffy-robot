@@ -3275,3 +3275,13 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   canon; no engine bugs found. Pins added: encounter pace budgets track the projected (load- and
   barding-reduced) speed exactly, the military saddle's +2/75% facts, and the heavy-barding flight
   and speed gates.
+
+## 2026-12-15 — Two-Weapon Fighting Table 8–10 confirmed by the DM's live transcription
+
+- The DM transcribed Table 8–10 from their copy: `Normal penalties –6/–10`,
+  `Off-hand weapon is light –4/–8`, `Two-Weapon Fighting feat –4/–4`,
+  `Off-hand weapon is light and Two-Weapon Fighting feat –2/–2` — cell-for-cell identical to the
+  typed penalties table and the engine's rows. Canon fixed to the DM's copy where it drifted: the
+  table designation `Table 8–10` and the column headers `Primary Hand` / `Off Hand` (previously
+  transcribed `Main hand` / `Off-hand`); `dnd-core.json` regenerated. The pending source question is
+  resolved (`pending-rules.md`); the table stands as printed.

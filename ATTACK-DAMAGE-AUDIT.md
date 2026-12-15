@@ -12,15 +12,15 @@ grapple line), `tools/equipment_slots.py` (`allocate_slots`, `grip_adjustment`,
 
 ## Verdicts
 
-| #   | Finding                                                                                                                                                                                                                                 | Class           | Resolution                                                             |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------------------------------------------------------------------- |
-| 1   | Attack bonus composition is exactly BAB + Strength (or Dex under Finesse/ranged) + size + weapon-fit penalty + nonproficiency + resolved effects, with grip and buckler parts itemized                                                  | verified        | No change                                                              |
-| 2   | The two-weapon routine mirrors the typed penalties table exactly in all four rows, with light/double off-hand detection, iterative steps, and ITWF/GTWF off-hand counts; the typed table itself diverges from mainstream 3.5 printings  | source question | Typed table stands (corpus convention); recorded in `pending-rules.md` |
-| 3   | Strength damage multipliers follow the canon: ×1/2 off-hand, ×1-1/2 two-handed, neither for light weapons two-handed nor the rapier, with whole-number rounding and a Strength _penalty_ applied in full                                | verified        | No change (pin added; rounding/penalty reading noted below)            |
-| 4   | Weapon fit shifts handedness per size step with the typed −2-per-step penalty, moves the damage dice along the typed progression, and refuses weapons two steps off                                                                     | verified        | No change (existing pins)                                              |
-| 5   | Weapon Finesse swaps Dex in only for light weapons, rapier, whip, and spiked chain of the wielder's size; damage stays Strength-based; a carried shield's check penalty still applies                                                   | verified        | No change                                                              |
-| 6   | Grapple uses BAB + Strength + the special grapple size column in place of the normal size modifier, with attack effects resolved once                                                                                                   | verified        | No change (pin added)                                                  |
-| 7   | Buckler, tower shield, and shield-bash interactions: the buckler's −1 applies only when attacking with that arm (AC is kept), the tower shield's typed −2 attack penalty is itemized, and shield nonproficiency feeds the check penalty | verified        | No change                                                              |
+| #   | Finding                                                                                                                                                                                                                                                                | Class    | Resolution                                                          |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------- |
+| 1   | Attack bonus composition is exactly BAB + Strength (or Dex under Finesse/ranged) + size + weapon-fit penalty + nonproficiency + resolved effects, with grip and buckler parts itemized                                                                                 | verified | No change                                                           |
+| 2   | The two-weapon routine mirrors the typed penalties table exactly in all four rows, with light/double off-hand detection, iterative steps, and ITWF/GTWF off-hand counts; the DM's live transcription of Table 8–10 (2026-12-15) confirms the typed table cell-for-cell | resolved | Typed table stands as printed; canon headers fixed to the DM's copy |
+| 3   | Strength damage multipliers follow the canon: ×1/2 off-hand, ×1-1/2 two-handed, neither for light weapons two-handed nor the rapier, with whole-number rounding and a Strength _penalty_ applied in full                                                               | verified | No change (pin added; rounding/penalty reading noted below)         |
+| 4   | Weapon fit shifts handedness per size step with the typed −2-per-step penalty, moves the damage dice along the typed progression, and refuses weapons two steps off                                                                                                    | verified | No change (existing pins)                                           |
+| 5   | Weapon Finesse swaps Dex in only for light weapons, rapier, whip, and spiked chain of the wielder's size; damage stays Strength-based; a carried shield's check penalty still applies                                                                                  | verified | No change                                                           |
+| 6   | Grapple uses BAB + Strength + the special grapple size column in place of the normal size modifier, with attack effects resolved once                                                                                                                                  | verified | No change (pin added)                                               |
+| 7   | Buckler, tower shield, and shield-bash interactions: the buckler's −1 applies only when attacking with that arm (AC is kept), the tower shield's typed −2 attack penalty is itemized, and shield nonproficiency feeds the check penalty                                | verified | No change                                                           |
 
 ## Findings in detail
 
@@ -38,10 +38,11 @@ grapple line), `tools/equipment_slots.py` (`allocate_slots`, `grip_adjustment`,
    flail) treat the off end as light (−4/−8 without the feat, −2/−2 with it) and require the
    caller's `double_weapon_instance_id`. Iterative main-hand steps run at −5 to BAB (BAB 6 → +7/+2;
    BAB 11 → +12/+7/+2) and ITWF/GTWF add the second/third off-hand step at the same −5 pace.
-   **Source question:** the typed table's base −6/−10 with feat −4/−4 is internally consistent (its
-   prose arithmetic checks out) but differs from mainstream 3.5 printings (base −4/−8, feat −2/−2);
-   the typed canon stands until the DM adjudicates (`pending-rules.md`, "Two-weapon fighting penalty
-   table").
+   **Resolved (2026-12-15):** the DM's live transcription of Table 8–10 confirms the typed table
+   cell-for-cell (–6/–10, –4/–8, –4/–4, –2/–2), and canon was fixed to the DM's copy where it
+   drifted (table designation "Table 8–10"; column headers "Primary Hand" / "Off Hand", previously
+   transcribed "Main hand" / "Off-hand"). The typed table stands as printed; the divergence from
+   mainstream 3.5 printings is the source books' own.
 
 3. **Strength damage.** `weapon_ability_damage` gives ×1/2 off-hand (Str 16 → +1), ×1-1/2 two-handed
    (+3 → +4, rounding down from 4.5), and full Strength for light weapons two-handed and the rapier
