@@ -3335,3 +3335,14 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   rest of the encounter, interrupts mid-turn and hands the turn back at end_turn), and the five-foot
   step follows the printed door example on the readying actor's own movement. Nine pins in
   test_game_time.DelayAndReadyTest; the ENCOUNTER-AUDIT.md boundary note is updated.
+
+## 2026-12-15 - epic progression audit: the 21-30 ladders verified
+
+- Last shortlist batch (`EPIC-PROGRESSION-AUDIT.md`): the epic save/attack table (21st-30th)
+  composes exactly as printed - "on top of their final 20th-level base bonuses" (a 25th-level
+  fighter attacks at +23 = the fighter-20 base + the level-25 epic bonus); no epic track below 21st;
+  level 31st+ fails closed at the printed class tables (named refusal, nothing invented); the grants
+  cadence continues the printed patterns (feats every third level at 21/24/27/30, abilities every
+  fourth at 24/28); the epic class ladders and bonus-feat cadences match their tables. Four pins in
+  test_level_history.EpicProgressionTest make the composition, the 30th-level boundary, the cadence,
+  and the multiclass "final 20th-level base" reading explicit.
