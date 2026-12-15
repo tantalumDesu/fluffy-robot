@@ -32,12 +32,18 @@ class FeatCategoryTest(unittest.TestCase):
 
     def test_fighter_bonus_flag_is_explicit_source_permission_not_combat_label(self):
         feats = self.core['feats']['byId']
+        legend = '\n'.join(self.core['feats']['nonepicFeatTable']['legend'])
         for feat in feats.values():
             eligible = 'fighter-bonus' in feat['categoryIds']
             self.assertEqual(eligible, 'fighterBonusEligibility' in feat)
             if eligible:
-                self.assertIn(feat['fighterBonusEligibility']['excerpt'], feat['text'])
-                self.assertIn('fighter bonus feats', feat['fighterBonusEligibility']['excerpt'])
+                excerpt = feat['fighterBonusEligibility']['excerpt']
+                # Permission evidence: feat prose, Table 1-37's `*` legend, or a
+                # printed [FIGHTER] heading tag — never an inference from combat.
+                self.assertTrue(excerpt in feat['text'] or excerpt in legend
+                                or (excerpt == 'Printed heading tag [FIGHTER].'
+                                    and 'FIGHTER' in feat.get('printedTags', [])), feat['id'])
+                self.assertIn('fighter', excerpt.lower())
         self.assertIn('combat', feats['martial-weapon-proficiency']['categoryIds'])
         self.assertNotIn('fighter-bonus', feats['martial-weapon-proficiency']['categoryIds'])
         self.assertNotIn('fighter-bonus', feats['armor-proficiency-heavy']['categoryIds'])

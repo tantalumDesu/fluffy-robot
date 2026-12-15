@@ -1,3 +1,21 @@
+Table: Nonepic Feats
+Feat Name	Prerequisite
+Eschew Materials (M)	Any other metamagic feat
+Greater Multiweapon Fighting*	Dex 19, three or more hands, Improved Multiweapon Fighting, Multiweapon Fighting, base attack bonus +15
+Greater Spell Focus	Spell Focus in the school selected
+Greater Spell Penetration	Spell Penetration
+Greater Two-Weapon Fighting	Improved Two-Weapon Fighting, Two-Weapon Fighting, base attack bonus +15
+Improved Counterspell	—
+Improved Multiattack	Three or more natural weapons, Multiattack
+Improved Flyby Attack	Fly speed, Flyby Attack, Dodge, Mobility
+Improved Multiweapon Fighting	Dex 15, three or more hands, Multiweapon Fighting, base attack bonus +9
+Manyshot	Dex 15, base attack bonus +6, Point Blank Shot, Rapid Shot
+Rapid Reload	Base attack bonus +2, proficiency with the crossbow used
+
+(M) – Metamagic feat.
+(W) – Wild feat.
+*This feat may be taken as one of a fighter's bonus (nonepic) feats.
+
 FEATS
 ACROBATIC [GENERAL]
 
@@ -248,6 +266,15 @@ Special: A fighter may select Great Cleave as one of his fighter bonus feats.
 GREAT FORTITUDE [GENERAL]
 
 Benefit: You get a +2 bonus on all Fortitude saving throws.
+GREATER MULTIWEAPON FIGHTING [GENERAL]
+
+A creature with three or more hands can fight with a weapon in each hand. The creature can make up to three attacks per round with each extra weapon.
+
+Prerequisites: Dex 19, three or more hands, Improved Multiweapon Fighting, Multiweapon Fighting, base attack bonus +15.
+
+Benefit: You may make up to three extra attacks with each extra weapon you wield, albeit at a –10 penalty.
+
+Special: This feat replaces the Greater Two-Weapon Fighting feat (originally presented in Masters of the Wild) for creatures with more than two arms (and functions identically to that feat if you have fewer than three arms).
 GREATER SPELL FOCUS [GENERAL]
 
 Choose a school of magic to which you already have applied the Spell Focus feat.
@@ -307,9 +334,9 @@ Benefit: When you perform a bull rush you do not provoke an attack of opportunit
 Special: A fighter may select Improved Bull Rush as one of his fighter bonus feats.
 IMPROVED COUNTERSPELL [GENERAL]
 
-Benefit: When counterspelling, you may use a spell of the same school that is one or more spell levels higher than the target spell.
+You understand the nuances of magic to such an extent that you can counter your opponent's spells with great efficiency.
 
-Normal: Without this feat, you may counter a spell only with the same spell or with a spell specifically designated as countering the target spell.
+Benefit: When counterspelling, instead of using the exact spell you are trying to counter, you may use a spell of the same school that is one or more levels higher than the target spell.
 IMPROVED CRITICAL [GENERAL]
 
 Choose one type of weapon.
@@ -374,6 +401,15 @@ Benefit: You can make a Bluff check to feint in combat as a move action.
 Normal: Feinting in combat is a standard action.
 
 Special: A fighter may select Improved Feint as one of his fighter bonus feats.
+IMPROVED FLYBY ATTACK [GENERAL]
+
+The creature can attack on the wing with increased mobility.
+
+Prerequisite: Fly speed, Flyby Attack, Dodge, Mobility.
+
+Benefit: When flying, the creature can take a move action (including a dive) and another standard action at any point during the move. If this standard action is an attack, the creature provokes no attacks of opportunity by moving through areas threatened by its target. The creature cannot take a second move action during a round when it makes a flyby attack.
+
+Normal: Without this feat, the creature takes a standard action either before or after its move. Even with the Flyby Attack feat, the creature provokes attacks of opportunity by moving through areas threatened by the target of its flyby attack.
 IMPROVED GRAPPLE [GENERAL]
 
 Prerequisites: Dex 13, Improved Unarmed Strike.
@@ -390,6 +426,27 @@ IMPROVED INITIATIVE [GENERAL]
 Benefit: You get a +4 bonus on initiative checks.
 
 Special: A fighter may select Improved Initiative as one of his fighter bonus feats.
+IMPROVED MULTIATTACK [GENERAL]
+
+The creature is particularly adept at using all its natural weapons at once.
+
+Prerequisite: Three or more natural weapons, Multiattack.
+
+Benefit: The creature's secondary attacks with natural weapons have no penalty. They still add only one-half the creature's Strength bonus, if any, to damage dealt.
+
+Normal: Without this feat, the creature's secondary natural attacks have a –5 penalty (or a –2 penalty if it has the Multiattack feat).
+
+IMPROVED MULTIWEAPON FIGHTING [GENERAL]
+
+A creature with three or more hands can fight with a weapon in each hand. The creature can make up to two attacks per round with each extra weapon.
+
+Prerequisites: Dex 15, three or more hands, Multiweapon Fighting, base attack bonus +9.
+
+Benefit: In addition to the single extra attack you get with each extra weapon from Multiweapon Fighting, you get a second attack with each extra weapon, albeit at a –5 penalty.
+
+Normal: With only Multiweapon Fighting, you can only get a single attack with each extra weapon.
+
+Special: This feat replaces the Improved Two-Weapon Fighting feat for creatures with more than two arms.
 IMPROVED NATURAL ATTACK [GENERAL]
 
 Prerequisites: Base attack bonus +4, natural weapon.
@@ -970,3 +1027,104 @@ WINGOVER [MONSTER]
 Prerequisite: Fly speed.
 
 Benefit: Once per round while airborne, turn up to 180 degrees in addition to the turns normally allowed, regardless of maneuverability. The creature cannot gain altitude during the round it executes a wingover, but can dive.
+
+ABILITY FOCUS [MONSTER]
+
+Choose one of the creature's special attacks. This attack becomes more potent than normal.
+
+Prerequisite: Special attack.
+
+Benefit: Add +2 to the DC for all saving throws against the special attack on which the creature focuses.
+
+Special: A creature can gain this feat multiple times. Its effects do not stack. Each time the creature takes the feat, it applies to a different special attack.
+
+AWESOME BLOW [MONSTER] [FIGHTER]
+
+The creature can choose to deliver blows that send its smaller opponents flying like bowling pins.
+
+Prerequisites: Str 25, Power Attack, Improved Bull Rush, size Large or larger.
+
+Benefit: As a standard action, the creature may choose to subtract 4 from its melee attack roll and deliver an awesome blow. If the creature hits a corporeal opponent smaller than itself with an awesome blow, its opponent must succeed on a Reflex save (DC = damage dealt) or be knocked flying 10 feet in a direction of the attacking creature's choice and fall prone. The attacking creature can only push the opponent in a straight line, and the opponent can't move closer to the attacking creature than the square it started in. If an obstacle prevents the completion of the opponent's move, the opponent and the obstacle each take 1d6 points of damage, and the opponent stops in the space adjacent to the obstacle.
+
+CRAFT CONSTRUCT [ITEM CREATION]
+
+The creature can create golems and other magic automatons that obey its orders.
+
+Prerequisites: Craft Magic Arms and Armor, Craft Wondrous Item.
+
+Benefit: A creature with this feat can create any construct whose prerequisites it meets. Enchanting a construct takes one day for each 1,000 gp in its market price. To enchant a construct, a spellcaster must spend 1/25 the item's price in XP and use up raw materials costing half of this price (see the Golem, Homunculus, and Shield Guardian monster entries for details). A creature with this feat can repair constructs that have taken damage. In one day of work, the creature can repair up to 20 points of damage by expending 50 gp per point of damage repaired. A newly created construct has average hit points for its Hit Dice.
+
+EMPOWER SPELL-LIKE ABILITY [MONSTER]
+
+The creature can use a spell-like ability with greater effect than normal.
+
+Prerequisite: Spell-like ability at caster level 6th or higher.
+
+Benefit: Choose one of the creature's spell-like abilities, subject to the restrictions below. The creature can use that ability as an empowered spell-like ability three times per day (or less, if the ability is normally usable only once or twice per day). When a creature uses an empowered spell-like ability, all variable, numeric effects of the spell-like ability are increased by one-half. An empowered spell-like ability does half again as much damage as normal, cures half again as many hit points, affects half again as many targets, and so on as appropriate. For example, a night hag's empowered magic missile deals 1-1/2 times normal damage (roll 1d4+1 and multiply the result by 1-1/2 for each missile). Saving throws and opposed rolls (such as the one made when a character casts dispel magic) are not affected. Spell-like abilities without random variables are not affected. The creature can only select a spell-like ability duplicating a spell with a level less than or equal to half its caster level (round down) –2. For a summary, see the table in the description of the Quicken Spell-Like Ability feat. For example, a creature that uses its spell-like abilities as a 13th-level caster can only empower spell-like abilities duplicating spells of 4th level or lower.
+
+Special: This feat can be taken multiple times. Each time it is taken, the creature can apply it to a different one of its spell-like abilites.
+
+HOVER [MONSTER]
+
+The creature can come to a halt in midair.
+
+Prerequisite: Fly speed.
+
+Benefit: When flying, the creature can halt its forward motion and hover in place as a move action. It can then fly in any direction, including straight down or straight up, at half speed, regardless of its maneuverability. If a creature begins its turn hovering, it can hover in place for the turn and take a full-round action. A hovering creature cannot make wing attacks, but it can attack with all other limbs and appendages it could use in a full attack. The creature can instead use a breath weapon or cast a spell instead of making physical attacks, if it could normally do so. If a creature of Large size or larger hovers within 20 feet of the ground in an area with lots of loose debris, the draft from its wings creates a hemispherical cloud with a radius of 60 feet. The winds so generated can snuff torches, small campfires, exposed lanterns, and other small, open flames of nonmagical origin. Clear vision within the cloud is limited to 10 feet. Creatures have concealment at 15 to 20 feet (20% miss chance). At 25 feet or more, creatures have total concealment (50% miss chance, and opponents cannot use sight to locate the creature). Those caught in the cloud must succeed on a Concentration check (DC 10 + 1/2 creature's HD) to cast a spell.
+
+Normal: Without this feat, a creature must keep moving while flying unless it has perfect maneuverability.
+
+IMPROVED NATURAL ARMOR [MONSTER]
+
+The creature's natural armor is thicker and harder than that of others of its kind.
+
+Prerequisites: Natural armor, Con 13.
+
+Benefit: The creature's natural armor bonus increases by 1.
+
+Special: A creature can gain this feat multiple times. Each time the creature takes the feat, its natural armor bonus increases by another point.
+
+MULTIWEAPON FIGHTING [MONSTER]
+
+A creature with three or more hands can fight with a weapon in each hand. The creature can make one extra attack each round with each extra weapon.
+
+Prerequisites: Dex 13, three or more hands.
+
+Benefit: Penalties for fighting with multiple weapons are reduced by 2 with the primary hand and reduced by 6 with off hands.
+
+Normal: A creature without this feat takes a –6 penalty on attacks made with its primary hand and a –10 penalty on attacks made with its off hands. (It has one primary hand, and all the others are off hands.) See Two-Weapon Fighting, page 160 of the Player's Handbook.
+
+Special: This feat replaces the Two-Weapon Fighting feat for creatures with more than two arms.
+
+QUICKEN SPELL-LIKE ABILITY [MONSTER]
+
+The creature can employ a spell-like ability with a moment's thought.
+
+Prerequisite: Spell-like ability at caster level 10th or higher.
+
+Benefit: Choose one of the creature's spell-like abilities, subject to the restrictions described below. The creature can use that ability as a quickened spell-like ability three times per day (or less, if the ability is normally usable only once or twice per day). Using a quickened spell-like ability is a free action that does not provoke an attack of opportunity. The creature can perform another action—including the use of another spell-like ability—in the same round that it uses a quickened spell-like ability. The creature may use only one quickened spell-like ability per round. The creature can only select a spell-like ability duplicating a spell with a level less than or equal to half its caster level (round down) –4. For a summary, see the table below. For example, a creature that uses its spell-like abilities as a 15th-level caster can only quicken spell-like abilities duplicating spells of 3rd level or lower. In addition, a spell-like ability that duplicates a spell with a casting time greater than 1 full round cannot be quickened.
+
+Normal: Normally the use of a spell-like ability requires a standard action and provokes an attack of opportunity unless noted otherwise.
+
+Special: This feat can be taken multiple times. Each time it is taken, the creature can apply it to a different one of its spell-like abilities.
+
+Table: Empower and Quicken Spell-Like Ability
+Spell Level	Caster Level to Empower	Caster Level to Quicken
+0	4th	8th
+1st	6th	10th
+2nd	8th	12th
+3rd	10th	14th
+4th	12th	16th
+5th	14th	18th
+6th	16th	20th
+7th	18th	—
+8th	20th	—
+9th	—	—
+
+SNATCH [MONSTER]
+
+The creature can grab opponents much smaller than itself and hold them in its mouth or claw.
+
+Prerequisite: Size Huge or larger.
+
+Benefits: The creature can choose to start a grapple when it hits with a claw or bite attack, as though it had the improved grab special attack. If the creature gets a hold on a creature three or more sizes smaller, it squeezes each round for automatic bite or claw damage. A snatched opponent held in the creature's mouth is not allowed a Reflex save against the creature's breath weapon, if it has one. The creature can drop a creature it has snatched as a free action or use a standard action to fling it aside. A flung creature travels 1d6x10 feet, and takes 1d6 points of damage per 10 feet traveled. If the creature flings a snatched opponent while flying, the opponent takes this amount or falling damage, whichever is greater.

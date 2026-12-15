@@ -463,12 +463,160 @@ def aerial_movement():
 def feats():
     for file in ('FEATS.txt', 'EPIC FEATS.txt'):
         text = lines(file)
-        headers = [(i, m) for i, line in enumerate(text) if (m := re.fullmatch(r"([A-Z][A-Z0-9 (),'\'/-]+)\s+\[([^\]]+)\]", line.strip()))]
+        headers = [(i, m) for i, line in enumerate(text) if (m := re.fullmatch(r"([A-Z][A-Z0-9 (),'\'/-]+)\s+((?:\[[^\]]+\]\s*)+)", line.strip()))]
         for j, (i, match) in enumerate(headers):
-            name, category = match.groups()
+            name, brackets = match.groups()
+            tags = re.findall(r'\[([^\]]+)\]', brackets)
+            # Printed type first (WILD, METAMAGIC, ITEM CREATION, DIVINE); the
+            # [EPIC] marker is redundant with the file the block came from.
+            category = next((tag for tag in tags if tag != 'EPIC'), 'EPIC')
             end = headers[j + 1][0] if j + 1 < len(headers) else len(text)
             yield dict(id=slug(name), name=name.strip(), category=category, epic=file.startswith('EPIC'),
+                       printedTags=tags,
                        text='\n'.join(text[i + 1:end]).strip(), automation='reference', source=source(file, line=i + 1))
+
+
+def epic_feat_table(lines, source):
+    """Table 1-36 (EPIC FEATS.txt): printed epic feat rows in table order.
+
+    The name cells carry the printed type markers (W), (M), (D), (I); they are
+    split into a typeTag field, never dropped. Row order is the print order.
+    """
+    file = 'EPIC FEATS.txt'
+    rows, rows_by_id = [], {}
+    for line, cells in table(file, 'Table: Epic Feats'):
+        name, prerequisites = cells[0], cells[1]
+        match = re.match(r'^(.*?)\s*\(([WMID])\)$', name)
+        record = dict(name=re.sub(r'\s*\([WMID]\)$', '', name), prerequisites=prerequisites,
+                      featId=slug(re.sub(r'\s*\([WMID]\)$', '', name)),
+                      typeTag=match.group(2) if match else None,
+                      source=source(file, line=line))
+        rows.append(record)
+        rows_by_id[record['featId']] = record
+    return dict(source=source(file, heading='Table: Epic Feats'), rows=rows, rowsById=rows_by_id)
+
+
+def nonepic_feat_table(lines, source, feat_records):
+    """Table 1-37 (FEATS.txt): the printed nonepic feat rows in table order.
+
+    Name cells carry printed type markers ((M), (W)) and the fighter footnote
+    `*` ("may be taken as one of a fighter's bonus (nonepic) feats"); both are
+    typed fields, never dropped. Row order is the print order.
+    """
+    file = 'FEATS.txt'
+    by_name = {record['name'].casefold(): key for key, record in feat_records.items()}
+    text = lines(file)
+    table_line = text.index('Table: Nonepic Feats')
+    legend_start = next(i for i in range(table_line + 1, len(text)) if not text[i].strip())
+    legend = []
+    for line in text[legend_start + 1:]:
+        if not line.strip():
+            break
+        legend.append(line)
+    rows = []
+    for line, cells in table(file, 'Table: Nonepic Feats'):
+        name, prerequisite = cells[0], cells[1]
+        footnote = '*' if name.endswith('*') else ''
+        name = name.rstrip('*').rstrip()
+        match = re.match(r'^(.*?)\s*\(([MWID])\)$', name)
+        clean = re.sub(r'\s*\([MWID]\)$', '', name)
+        key = by_name.get(clean.casefold())
+        if key is None:
+            raise ValueError(f'Nonepic table names an unknown feat: {clean}')
+        rows.append(dict(name=clean, featId=key, prerequisite=prerequisite,
+                         typeTag=match.group(2) if match else None,
+                         footnoteMarked=bool(footnote),
+                         source=source(file, line=line)))
+    if not (len(rows) == 11 and sum(row['footnoteMarked'] for row in rows) == 1
+            and legend[-1].startswith('*This feat may be taken as one of a fighter')):
+        raise ValueError('Malformed Table: Nonepic Feats')
+    return dict(source=source(file, heading='Table: Nonepic Feats'), legend=legend, rows=rows)
+
+
+def spell_like_ability_caster_levels(lines, source):
+    """Table: Empower and Quicken Spell-Like Ability (FEATS.txt) typed.
+
+    One home for the shared caster-level caps both spell-like-ability feats
+    reference; '—' cells type as None (never available at that spell level).
+    """
+    file = 'FEATS.txt'
+    rows = []
+    for line, cells in table(file, 'Table: Empower and Quicken Spell-Like Ability'):
+        level, empower, quicken = cells
+
+        def caster(text):
+            return None if text == '—' else int(text[:-2])
+        rows.append(dict(spellLevel=level, spellLevelNumber=int(level.rstrip('stndrdth')),
+                         empowerCasterLevel=caster(empower), quickenCasterLevel=caster(quicken),
+                         source=source(file, line=line)))
+    if [row['spellLevelNumber'] for row in rows] != list(range(10)):
+        raise ValueError('Malformed Empower and Quicken Spell-Like Ability table')
+    return dict(source=source(file, heading='Table: Empower and Quicken Spell-Like Ability'),
+                unavailableMarker='—', rows=rows)
+
+
+def control_shape_skill(lines, source):
+    """SKILLS.txt's Control Shape (WIS) block typed as a skills record.
+
+    The label paragraphs and the two DC tables (including the full-moon
+    footnote) are re-derived from the canon prose each build, the same way the
+    feat pipeline re-derives FEATS.txt blocks.
+    """
+    file = 'SKILLS.txt'
+    text = lines(file)
+    heading_line = 'CONTROL SHAPE (WIS)'
+    try:
+        start = text.index(heading_line)
+    except ValueError:
+        raise ValueError('Control Shape missing from SKILLS.txt')
+    end = next(i for i in range(start + 1, len(text))
+               if re.fullmatch(r'[A-Z][A-Z /]+ \([^)]+\)\s*', text[i]))
+    paragraphs, current = [], []
+    for raw in text[start + 1:end]:
+        if not raw.strip():
+            if current:
+                paragraphs.append(current)
+                current = []
+            continue
+        current.append(raw)
+    if current:
+        paragraphs.append(current)
+    label_re = re.compile(r'^([A-Z][A-Za-z]*(?: \([^)]+\))?):\s+(.*)$')
+    parts, tables = [], []
+    for paragraph in paragraphs:
+        if paragraph[0].startswith('Table: '):
+            title = paragraph[0][len('Table: '):]
+            columns = paragraph[1].split('\t')
+            rows = [[int(cell) if cell.isdigit() else cell for cell in line.split('\t')]
+                    for line in paragraph[2:]]
+            tables.append(dict(title=title, columns=columns,
+                               columnTypes=['text', 'number'], rows=rows, footnotes=[]))
+            parts.append(dict(label=None, blocks=[dict(type='table', title=title)]))
+            continue
+        if paragraph[0].startswith('* '):
+            tables[-1]['footnotes'] = [paragraph[0][len('* '):]]
+            continue
+        match = label_re.match(paragraph[0])
+        label = match.group(1) if match else 'Description'
+        body = (match.group(2) if match else paragraph[0]) + \
+            ('\n' + '\n'.join(paragraph[1:]) if len(paragraph) > 1 else '')
+        parts.append(dict(label=label, blocks=[dict(type='text', text=body)]))
+    merged = []
+    for part in parts:
+        if part['label'] is None and merged:
+            merged[-1]['blocks'].extend(part['blocks'])
+        else:
+            if part['label'] is None:
+                part['label'] = 'Description'
+            merged.append(part)
+    labels = [part['label'] for part in merged]
+    if labels != ['Description', 'Check (Involuntary Change)', 'Check (Voluntary Change)',
+                  'Retry (Involuntary Change)', 'Retry (Voluntary Change)', 'Special']:
+        raise ValueError(f'Malformed Control Shape parts: {labels}')
+    return dict(id='control-shape', name='Control Shape', keyAbility='Wis',
+                trainedOnly=False, armorCheckPenalty=False,
+                file=file, heading=heading_line, specialties=[],
+                parts=merged, tables=tables)
 
 
 def _variant_sections(file, marker):
@@ -2965,6 +3113,13 @@ def build(old):
     # Reject catalog-only synergies absent from the checked-in rules source.
     groups['skills']['synergies'] = [row for row in groups['skills']['synergies']
                                    if row['id'] not in UNVERIFIED_SYNERGIES]
+    # Control Shape (monster/nonepic intake): typed from its SKILLS.txt block
+    # like every generated record, sorted in among the carried skill catalog.
+    control = control_shape_skill(lines, source)
+    carried_skills = [skill for skill in groups['skills']['skills'] if skill['id'] != control['id']]
+    if [skill['id'] for skill in carried_skills] != sorted(skill['id'] for skill in carried_skills):
+        raise ValueError('Carried skills list is not id-sorted')
+    groups['skills']['skills'] = sorted([*carried_skills, control], key=lambda skill: skill['id'])
     # The legacy skill reference embeds these same unsupported sentences too.
     for skill in groups['skills']['skills']:
         for part in skill['parts']:
@@ -3073,6 +3228,14 @@ def build(old):
         if record['id'] in feat_records:
             raise ValueError(f'Reputation feat collides with FEATS.txt: {record["id"]}')
         feat_records[record['id']] = record
+    # Table 1-37 (FEATS.txt) typed; the lone fighter footnote (`*`) grants the
+    # printed fighter-bonus permission before categorization stamps browse tags.
+    nonepic_table = nonepic_feat_table(lines, source, feat_records)
+    for row in nonepic_table['rows']:
+        if row['footnoteMarked']:
+            feat_records[row['featId']]['fighterBonusEligibility'] = dict(
+                eligible=True, source=row['source'],
+                excerpt="This feat may be taken as one of a fighter's bonus (nonepic) feats.")
     feat_categories = categorize_feats(feat_records)
     for feat in feat_records.values():
         if feat['epic']:
@@ -3093,6 +3256,12 @@ def build(old):
         'improved-spell-capacity': dict(slotsPerPick=1, aboveCurrentMaximum=1, grantsKnownSpells=False),
         'spell-knowledge': dict(spellsPerPick=2, anyArcaneList=True, grantsSlots=False,
                                 automaticInscriptionForWizardTrack=True, preferReceivingListLevel=True),
+        'epic-spellcasting': dict(
+            grantsSpellDevelopment=True,
+            slotsPerDay=dict(divisor=10, tracks=[
+                dict(tradition='arcane', knowledgeSkillId='knowledge:arcana'),
+                dict(tradition='divine', knowledgeSkillIds=['knowledge:religion', 'knowledge:nature'])]),
+            cumulativeAcrossQualifyingTracks=True),
     }
     epic_spells, epic_spell_rules = epic_spell_catalog(lines, source)
     groups['magic']['epicSpells'] = epic_spells
@@ -3693,6 +3862,9 @@ def build(old):
                                                 accessory_tables=accessory_tables['tablesById'],
                                                 goods=treasure_goods_catalog()),
                 feats={'byId': feat_records, 'categoriesById': feat_categories,
+                         'epicFeatTable': epic_feat_table(lines, source),
+                         'nonepicFeatTable': nonepic_table,
+                         'spellLikeAbilityCasterLevels': spell_like_ability_caster_levels(lines, source),
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
                              source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},

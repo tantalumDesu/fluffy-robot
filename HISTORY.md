@@ -8,6 +8,62 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — Monster/nonepic feats and Control Shape intake
+
+The sixth intake batch: the Monster Skills and Feats chapter and the nonepic-feats section arrived
+in chat — Control Shape (WIS) + nine monster feats + Table 1–37 (the nonepic feats table) + four
+nonepic prose additions, overlapping eleven feats already in `FEATS.txt`. Per the batch rulings the
+overlaps were adjudicated field-by-field: ten keep their canon text byte-for-byte and Improved
+Counterspell adopts the pasted print (the one canon text change), with "partial action" adapted to
+"standard action" ×2 in Improved Flyby Attack (`MONSTER-FEATS-AUDIT.md`).
+
+- `FEATS.txt` grows 270→283 blocks: 9 monster-chapter feats join the `[MONSTER]` section at the end
+  (Awesome Blow keeps its printed `[FIGHTER]` tag as `[MONSTER] [FIGHTER]`; Craft Construct keeps
+  `[ITEM CREATION]`), 4 nonepic additions join the alphabetical `[GENERAL]` list,
+  `Table: Nonepic Feats` (11 rows, `(M)` and `*` markers typed, 3-line legend) sits in the prologue,
+  and Improved Counterspell adopts the pasted wording.
+- `SKILLS.txt` gains the Control Shape (WIS) block (37 skills) with its Involuntary/Voluntary Change
+  DC tables and the full-moon footnote; the record types into `skills.skills` generated from the
+  block each build.
+- Typing: `feats.nonepicFeatTable` (the lone `*` fighter footnote stamps
+  greater-multiweapon-fighting's printed fighter-bonus permission) and
+  `feats.spellLikeAbilityCasterLevels` (the shared Empower/Quicken caps, `—` typed as never) join
+  `feats`; the prerequisite grammar gains fly speed, natural-attack counts, spell-like-ability
+  caster-level minimums, and size floors; Multiweapon Fighting and Greater Multiweapon Fighting
+  references resolve to typed feat clauses (Multidexterity/Speak Language/Sunder stay review). One
+  effect row per new feat; all 283 feats carry automation.
+- Pins: `tools/test_monster_feats.py` (intake counts, adjudication, placement, both tables, Control
+  Shape, prerequisite typing, selection); `test_epic_feats` count 270→283 and the unresolved-name
+  list drops to three; `test_feat_categories` accepts the three fighter-permission evidence surfaces
+  (prose, table legend, printed heading tag).
+
+## 2026-12-15 — Epic feats intake (ELH chapter 1)
+
+The fifth epic intake batch: the epic feats chapter arrived in chat — Table 1–36 (feat name +
+prerequisites) plus the prose description of every epic feat. Per the batch rulings the 13 feats
+already in `EPIC FEATS.txt` keep their canon text byte-identical (ELH print recorded as provenance
+with a full divergence ledger) and the 141 new feats adapt printed 3e vocabulary to the corpus's 3.5
+vocabulary with every substitution ledgered (`EPIC-FEATS-AUDIT.md`).
+
+- `EPIC FEATS.txt` rebuilt: 154 feat blocks (13 keeps byte-identical + 141 new), `Table: Epic Feats`
+  (154 rows, printed type markers preserved), strict alphabetical order; per-block word-stream diff
+  verbatim-modulo-ledger.
+- `feats.byId` 129 → 270; `feats.epicFeatTable` types Table 1–36 (`typeTag` census 11/3/3/6);
+  `magic.epicSpellFeatRules['epic-spellcasting']` = knowledge ranks ÷ 10 epic slots per day per
+  track, cumulative across qualifying tracks.
+- Prerequisite parsing replaced with a consuming grammar (`tools/feat_selection.py`): ~40 clause
+  kinds, uppercase `OR` alternatives (`anyOf`), zero `manual` clauses; printed feat references
+  without typed records (Speak Language, the multiweapon chain, Sunder) surface as `featReference`
+  needs-review clauses; `evaluate_requirements` runs per alternative group.
+- The 141 new feats carry typed effect rows (`tools/sheet_effects.py` epic section): flat bonuses as
+  sheet modifiers, shaped prose as adjudicate claims restating the printed Benefit; the automation
+  tail stays empty. Curated browse placement added for all 141 (`tools/feat_categories.py`).
+- Gaps closed: 31 of 33 Epic Fighter bonus feat list entries and the missing Epic Spellcasting feat
+  now type; epic class bonus feat lists (33/26/23) join 1:1.
+- Verification: `tools/test_epic_feats.py` (14 pins: counts, keep-canon byte pins, table↔prose
+  divergence pin (16), class list joins, track structure, reference policy, adaptation pins,
+  Legendary Tracker mini-table); 2,956 tests green at close.
+
 ## 2026-12-13 — pulled-vehicle commerce and custody
 
 - Enabled ordinary purchases and merchant sales for all 14 pulled vehicle catalogue entries.

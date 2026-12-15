@@ -17,10 +17,18 @@ CHOICES = {
                      'weapon-focus', 'weapon-specialization', 'overwhelming-critical'), 'weaponId'),
     'improved-natural-attack': 'naturalAttackId', 'skill-focus': 'skillId',
     'spell-focus': 'schoolId', 'greater-spell-focus': 'schoolId', 'familiar-spell': 'spellId',
+    'epic-weapon-focus': 'weaponId', 'epic-weapon-specialization': 'weaponId',
+    'devastating-critical': 'weaponId', 'improved-combat-reflexes': 'weaponId',
+    'improved-weapon-focus': 'weaponId', 'epic-skill-focus': 'skillId',
+    'ability-focus': 'specialAttackId',
+    'empower-spell-like-ability': 'spellLikeAbilityId', 'quicken-spell-like-ability': 'spellLikeAbilityId',
 }
 # These choices have constraints beyond simply supplying an ID.
 CHOICE_REVIEW = {'exotic-weapon-proficiency', 'martial-weapon-proficiency', 'improved-critical',
-                 'rapid-reload', 'improved-natural-attack', 'overwhelming-critical', 'familiar-spell'}
+                 'rapid-reload', 'improved-natural-attack', 'overwhelming-critical', 'familiar-spell',
+                 'epic-weapon-focus', 'epic-weapon-specialization', 'devastating-critical',
+                 'improved-combat-reflexes', 'improved-weapon-focus', 'epic-skill-focus',
+                 'ability-focus', 'empower-spell-like-ability', 'quicken-spell-like-ability'}
 # The opposed maneuver feats (SPECIAL ATTACKS.txt): the exact benefit prose each
 # stamp states. tools/combat_maneuvers.py consumes these attempt by attempt.
 MANEUVER_GRANTS = {
@@ -39,43 +47,244 @@ def _field(text, label):
     return match[1].strip() if match else ''
 
 
-def _clause(text, feat_names):
-    normalized = text.casefold()
-    for pattern, kind in (
-        (r'(str|dex|con|int|wis|cha) (\d+)', 'ability'),
-        (r'(base attack bonus) \+(\d+)', 'baseAttackBonus'),
-        (r'(caster|character|fighter|wizard) level (\d+)(?:st|nd|rd|th)?', 'level'),
-        (r'(ride|spellcraft|intimidate|perform \(any one\)) (\d+) ranks?', 'skillRanks'),
-        (r'(sneak attack) \+(\d+)d6', 'sneakAttackDice'),
-        (r'(rage) (\d+)/day', 'rageUsesPerDay'),
-    ):
-        if match := re.fullmatch(pattern, normalized):
-            return dict(kind=kind, key=match[1].replace(' (any one)', ''), minimum=int(match[2]))
-    if normalized == 'familiar':
-        return dict(kind='hasFamiliar')
-    if normalized in ('proficiency with selected weapon', 'proficient with weapon',
-                      'weapon proficiency (crossbow type chosen)'):
-        return dict(kind='weaponProficiency', choiceKey='weaponId')
-    for suffix in (' with selected weapon', ' (chosen weapon)'):
-        if normalized.endswith(suffix) and normalized[:-len(suffix)] in feat_names:
-            return dict(kind='feat', featId=feat_names[normalized[:-len(suffix)]], choiceKey='weaponId')
-    if normalized == 'spell focus (conjuration)':
-        return dict(kind='feat', featId='spell-focus', choiceKey='schoolId', choiceValue='conjuration')
-    if normalized in feat_names:
-        return dict(kind='feat', featId=feat_names[normalized])
-    known_features = {'ability to turn or rebuke creatures': 'turn-or-rebuke-creatures',
-                      'ability to turn or rebuke undead': 'turn-or-rebuke-undead',
-                      'wild shape ability': 'wild-shape', 'bardic music class feature': 'bardic-music',
-                      'smite ability (from class feature or domain granted power)': 'smite',
-                      'ability to wild shape into an elemental': 'elemental-wild-shape',
-                      'natural weapon': 'natural-weapon'}
-    if normalized in known_features:
-        return dict(kind='feature', key=known_features[normalized])
-    if normalized == 'five or more favored enemies':
-        return dict(kind='favoredEnemyCount', minimum=5)
-    if normalized == 'four metamagic feats':
-        return dict(kind='metamagicFeatCount', minimum=4)
-    return dict(kind='manual', text=text)
+# Prerequisite grammar: a consuming left-to-right matcher over each printed
+# Prerequisite(s) line. Every clause gets an explicit kind; nothing falls
+# through to a manual clause silently (fail-closed below).
+SKILL_KEY = {'escape artist': 'escape-artist', 'craft (alchemy)': 'craft:alchemy',
+             'knowledge (arcana)': 'knowledge:arcana', 'knowledge (nature)': 'knowledge:nature',
+             'knowledge (religion)': 'knowledge:religion'}
+SKILL_RANK_RE = (r'(spellcraft|perform(?: \(any one\))?|ride|intimidate|balance|climb|jump|hide|'
+                 r'tumble|concentration|search|spot|diplomacy|escape artist|survival|'
+                 r'craft \(alchemy\)|knowledge \((?:arcana|nature|religion)\)) (\d+) ranks?')
+# Printed feat names that no typed feat record covers (their sources are outside
+# this corpus's typed files); they parse as explicit unresolved references.
+UNRESOLVED_FEATS = {'multidexterity': 'Multidexterity',
+                    'speak language': 'Speak Language',
+                    'sunder': 'Sunder'}  # printed feat-like; SPECIAL ATTACKS.txt has it as a maneuver
+KNOWN_FEATURES = {
+    'ability to turn or rebuke creatures': 'turn-or-rebuke-creatures',
+    'ability to turn or rebuke undead': 'turn-or-rebuke-undead',
+    'ability to rebuke or command undead': 'rebuke-or-command-undead',
+    'ability to turn undead': 'turn-undead',
+    'ability to find traps as a rogue': 'find-traps-as-a-rogue',
+    'ability to cast inflict critical wounds': 'cast-inflict-critical-wounds',
+    'ability to cast dispel evil': 'cast-dispel-evil',
+    'ability to cast the spell to be made permanent': 'cast-selected-spell-permanent',
+    'ability to cast the spell to be made tenacious': 'cast-selected-spell-tenacious',
+    'wild shape ability': 'wild-shape', 'bardic music class feature': 'bardic-music',
+    'smite ability (from class feature or domain granted power)': 'smite',
+    'smite evil class feature': 'smite-evil', 'smite good class feature': 'smite-good',
+    'ability to wild shape into an elemental': 'elemental-wild-shape',
+    'natural weapon': 'natural-weapon', 'natural armor': 'natural-armor',
+    'special attack': 'special-attack',
+    'greater rage class feature': 'greater-rage',
+    'slippery mind class feature': 'slippery-mind',
+    'defensive roll class feature': 'defensive-roll',
+    'improved evasion': 'improved-evasion',
+    'opportunist class feature': 'opportunist',
+    'crippling strike class feature': 'crippling-strike',
+    'arrow of death class feature': 'arrow-of-death',
+    'death attack class feature': 'death-attack',
+    'darkvision': 'darkvision', 'low-light vision': 'low-light-vision',
+    'must have spell resistance from a feat, class feature, or other permanent effect':
+        'permanent-spell-resistance',
+    'must rule own kingdom and have a stronghold': 'rules-kingdom-and-stronghold',
+    'any good alignment': 'any-good-alignment', 'any evil alignment': 'any-evil-alignment',
+    'any lawful alignment': 'any-lawful-alignment', 'chaotic alignment': 'chaotic-alignment',
+    'access to domain of chaos, evil, good, or law': 'alignment-domain-access',
+    'alignment must match domain chosen': 'domain-alignment-match',
+    'ability to manifest powers of the normal maximum level in at least one psionic class':
+        'psionic-maximum-manifestation',
+    'three or more hands': 'three-or-more-hands',
+    'aura of courage class feature': 'aura-of-courage', 'aura of courage class ability': 'aura-of-courage',
+    'aura of despair class feature': 'aura-of-despair', 'aura of despair class ability': 'aura-of-despair',
+    'ability to wild shape into a huge animal': 'wild-shape-huge-animal',
+    'ability to wild shape into a diminutive creature': 'wild-shape-diminutive-creature',
+    'ability to wild shape into a gargantuan creature': 'wild-shape-gargantuan-creature',
+    'ability to cast the maximum normal spell level of at least one spellcasting class':
+        'casts-maximum-normal-spell-level',
+}
+# Feat-name suffixes that bind the referenced feat to a choice the feat itself selects.
+CHOICE_SUFFIXES = (
+    (' with selected weapon', dict(choiceKey='weaponId')),
+    (' (chosen weapon)', dict(choiceKey='weaponId')),
+    (' (weapon to be chosen)', dict(choiceKey='weaponId')),
+    (' (all in the weapon to be chosen)', dict(choiceKey='weaponId')),
+    (' in the weapon to be chosen', dict(choiceKey='weaponId')),
+    (' (unarmed strike)', dict(choiceKey='weaponId', choiceValue='unarmed-strike')),
+    (' (crossbow type to be selected)', dict(choiceKey='weaponId')),
+    (' (type of bow used)', dict(choiceKey='weaponId')),
+    (' (abjuration)', dict(choiceKey='schoolId', choiceValue='abjuration')),
+    (' (conjuration)', dict(choiceKey='schoolId', choiceValue='conjuration')),
+    (' (divination)', dict(choiceKey='schoolId', choiceValue='divination')),
+    (' (enchantment)', dict(choiceKey='schoolId', choiceValue='enchantment')),
+    (' (evocation)', dict(choiceKey='schoolId', choiceValue='evocation')),
+    (' (illusion)', dict(choiceKey='schoolId', choiceValue='illusion')),
+    (' (necromancy)', dict(choiceKey='schoolId', choiceValue='necromancy')),
+    (' (transmutation)', dict(choiceKey='schoolId', choiceValue='transmutation')),
+)
+
+
+def _feat_reference(name_key, suffix_opts, footnote):
+    clause = dict(kind='feat', featId=name_key, footnoteMarked=bool(footnote))
+    clause.update(suffix_opts)
+    return clause
+
+
+def parse_prerequisites(raw, feat_names):
+    """Consume a printed prerequisites string into typed clauses (never manual).
+
+    Alternatives printed with uppercase OR become prerequisites.anyOf groups;
+    everything else is an allOf list. Returns (all_of, any_of).
+    """
+    text = re.sub(r'\s+', ' ', raw.strip()).rstrip('.').strip()
+    alternatives = re.split(r'\s+OR\s+', text)
+    parsed_groups = [parse_prerequisite_group(alt, feat_names) for alt in alternatives]
+    if len(parsed_groups) == 1:
+        return parsed_groups[0], []
+    return [], parsed_groups
+
+
+def parse_prerequisite_group(text, feat_names):
+    clauses, rest = [], text.strip()
+    while rest:
+        rest = re.sub(r'^[,;.]\s*', '', rest)
+        if not rest:
+            break
+        clause, consumed = _match_clause(rest, feat_names)
+        if clause is None:
+            raise ValueError(f'Unparsed prerequisite clause: {rest!r}')
+        if isinstance(clause, list):
+            clauses.extend(clause)
+        else:
+            clauses.append(clause)
+        rest = rest[consumed:].lstrip()
+    return clauses
+
+
+def _match_clause(rest, feat_names):
+    lowered = rest.casefold()
+
+    m = re.match(r'greater spell focus\*? and spell focus in the school selected', rest, re.I)
+    if m:
+        return [dict(kind='feat', featId='greater-spell-focus', choiceKey='schoolId'),
+                dict(kind='feat', featId='spell-focus', choiceKey='schoolId')], m.end()
+    m = re.match(r'(five or more favored enemies)(?: \(as (?:the )?ranger class feature\))?', rest, re.I)
+    if m:
+        return dict(kind='favoredEnemyCount', minimum=5), m.end()
+    m = re.match(r'four metamagic feats', rest, re.I)
+    if m:
+        return dict(kind='metamagicFeatCount', minimum=4), m.end()
+    m = re.match(r'item creation feat to be selected', rest, re.I)
+    if m:
+        return dict(kind='itemCreationFeatChoice', choiceKey='itemCreationFeatId'), m.end()
+    m = re.match(r'(\d+) ranks in the skill selected', rest, re.I)
+    if m:
+        return dict(kind='skillChoiceRanks', choiceKey='skillId', minimum=int(m.group(1))), m.end()
+    m = re.match(r'speak language \(five languages\)', rest, re.I)
+    if m:
+        return dict(kind='featReference', name='Speak Language', minimum=5), m.end()
+    m = re.match(r'(wild shape) (\d+)/day', rest, re.I)
+    if m:
+        return [dict(kind='feature', key='wild-shape'),
+                dict(kind='featureUsesPerDay', key='wild-shape', minimum=int(m.group(2)))], m.end()
+    m = re.match(r'(defensive stance) (\d+)/day(?: class feature)?', rest, re.I)
+    if m:
+        return [dict(kind='feature', key='defensive-stance'),
+                dict(kind='featureUsesPerDay', key='defensive-stance', minimum=int(m.group(2)))], m.end()
+    m = re.match(r'(rage) (\d+)/day', rest, re.I)
+    if m:
+        return dict(kind='rageUsesPerDay', key='rage', minimum=int(m.group(2))), m.end()
+    m = re.match(r'(str|dex|con|int|wis|cha) (\d+)', rest, re.I)
+    if m:
+        return dict(kind='ability', key=m.group(1).lower(), minimum=int(m.group(2))), m.end()
+    m = re.match(r'base attack bonus \+(\d+)', lowered)
+    if m:
+        return dict(kind='baseAttackBonus', minimum=int(m.group(1))), len(m.group(0))
+    m = re.match(r'(caster|character|fighter|wizard) level (\d+)(?:st|nd|rd|th)?', lowered)
+    if m:
+        return dict(kind='level', key=m.group(1), minimum=int(m.group(2))), len(m.group(0))
+    m = re.match(SKILL_RANK_RE, lowered)
+    if m:
+        key = SKILL_KEY.get(m.group(1), m.group(1).replace(' (any one)', ''))
+        return dict(kind='skillRanks', key=key, minimum=int(m.group(2))), len(m.group(0))
+    m = re.match(r'sneak attack \+(\d+)d6', lowered)
+    if m:
+        return dict(kind='sneakAttackDice', minimum=int(m.group(1))), len(m.group(0))
+    m = re.match(r'ki strike \+(\d+)', lowered)
+    if m:
+        return dict(kind='feature', key=f'ki-strike-{m.group(1)}'), len(m.group(0))
+    m = re.match(r'leadership score (\d+)', lowered)
+    if m:
+        return dict(kind='leadershipScore', minimum=int(m.group(1))), len(m.group(0))
+    m = re.match(r'ability to cast (\d+)(?:st|nd|rd|th)-level (arcane|divine|arcane or divine) spells?', rest, re.I)
+    if m:
+        tradition = {'arcane': 'arcane', 'divine': 'divine', 'arcane or divine': 'any'}[m.group(2).lower()]
+        return dict(kind='castSpellLevel', tradition=tradition, minimum=int(m.group(1))), m.end()
+    m = re.match(r'ability to cast at least one (\d+)(?:st|nd|rd|th)-level spell of the school(?: to be chosen)?',
+                 rest, re.I)
+    if m:
+        return dict(kind='castSpellLevelInSchool', choiceKey='schoolId', minimum=int(m.group(1))), m.end()
+    m = re.match(r'ability to cast spells? of the (?:normal )?maximum (?:normal )?spell level (?:in|of) '
+                 r'at least one spellcasting class', rest, re.I)
+    if m:
+        return dict(kind='feature', key='casts-maximum-normal-spell-level'), m.end()
+    def boundary(s):
+        return s == '' or s[0] in ',;.)' or s.startswith('. ')
+    if lowered == 'familiar':
+        return dict(kind='hasFamiliar'), len(rest)
+    for phrase in ('weapon proficiency (crossbow type chosen)', 'proficiency with selected weapon',
+                   'proficient with weapon'):
+        if lowered.startswith(phrase) and boundary(lowered[len(phrase):]):
+            return dict(kind='weaponProficiency', choiceKey='weaponId'), len(phrase)
+    probe, lead = (lowered[4:], 4) if lowered.startswith('the ') else (lowered, 0)
+    for phrase in sorted(KNOWN_FEATURES, key=len, reverse=True):
+        if probe.startswith(phrase) and boundary(probe[len(phrase):]):
+            return dict(kind='feature', key=KNOWN_FEATURES[phrase]), lead + len(phrase)
+    # feat references: longest name first, optional footnote star and choice suffix
+    m = re.match(r'fly speed', lowered)
+    if m and boundary(lowered[m.end():]):
+        return dict(kind='flySpeed'), m.end()
+    m = re.match(r'three or more natural (?:attacks|weapons)', lowered)
+    if m and boundary(lowered[m.end():]):
+        return dict(kind='naturalAttackCount', minimum=3), m.end()
+    m = re.match(r'spell-like ability at caster level (\d+)(?:st|nd|rd|th) or higher', lowered)
+    if m and boundary(lowered[m.end():]):
+        return dict(kind='spellLikeAbilityCasterLevel', minimum=int(m.group(1))), m.end()
+    m = re.match(r'size (tiny|small|medium|large|huge|gargantuan|colossal) or larger', lowered)
+    if m and boundary(lowered[m.end():]):
+        return dict(kind='sizeAtLeast', size=m.group(1).title()), m.end()
+    for name in sorted(feat_names, key=len, reverse=True):
+        if not lowered.startswith(name):
+            continue
+        n = len(name)
+        after = rest[n:]
+        footnote = '*' if after.startswith('*') else ''
+        after = after[len(footnote):]
+        for suffix, opts in CHOICE_SUFFIXES:
+            if after.lower().startswith(suffix) and boundary(after[len(suffix):]):
+                return _feat_reference(feat_names[name], opts, footnote), n + len(footnote) + len(suffix)
+        if footnote or not (after[:1].isalnum() or after[:1] == '-'):
+            if boundary(after):
+                return _feat_reference(feat_names[name], {}, footnote), n + len(footnote)
+    for name in sorted(UNRESOLVED_FEATS, key=len, reverse=True):
+        if not lowered.startswith(name):
+            continue
+        n = len(name)
+        after = rest[n:]
+        footnote = '*' if after.startswith('*') else ''
+        after = after[len(footnote):]
+        for suffix, opts in CHOICE_SUFFIXES:
+            if after.lower().startswith(suffix) and boundary(after[len(suffix):]):
+                return dict(kind='featReference', name=UNRESOLVED_FEATS[name], footnoteMarked=bool(footnote),
+                            choiceSuffix=suffix.strip()), n + len(footnote) + len(suffix)
+        if boundary(after):
+            return dict(kind='featReference', name=UNRESOLVED_FEATS[name], footnoteMarked=bool(footnote)), \
+                n + len(footnote)
+    m = re.match(r'(multidexterity)(\*)?', rest, re.I)
+    if m:
+        return dict(kind='featReference', name=UNRESOLVED_FEATS[m.group(1).casefold()]), m.end()
+    return None, 0
 
 
 def encode_feats(feats, maximum_casting_rows):
@@ -87,7 +296,17 @@ def encode_feats(feats, maximum_casting_rows):
     for key, record in feats.items():
         text = record['text']
         raw = _field(text, r'Prerequisites?')
-        requirements = [_clause(clause.strip(), names) for clause in raw.rstrip('.').split(',') if clause.strip()]
+        overridden = key in ('exotic-weapon-proficiency', 'improved-spell-capacity', 'spell-knowledge',
+                             'flyby-attack', 'wingover', 'multiattack', 'improved-natural-attack',
+                             'improved-familiar', 'greater-spell-focus')
+        alternatives = []
+        if overridden:
+            requirements = []  # every overridden key replaces this wholesale below
+        else:
+            try:
+                requirements, alternatives = parse_prerequisites(raw, names)
+            except ValueError as exc:
+                raise ValueError(f'{record["name"]}: {exc}') from exc
         if key == 'exotic-weapon-proficiency':
             requirements = [dict(kind='baseAttackBonus', minimum=1),
                             dict(kind='ability', key='str', minimum=13,
@@ -132,6 +351,8 @@ def encode_feats(feats, maximum_casting_rows):
                                         prohibitedComponentCodes=['XP'], dailyUsesPerTake=1)
         record['benefitText'] = _field(text, r'Benefits?')
         record['prerequisites'] = {'text': raw, 'allOf': requirements}
+        if alternatives:
+            record['prerequisites']['anyOf'] = alternatives
         record['selection'] = dict(repeatable=bool(repeat_evidence), maxTakes=None if repeat_evidence else 1,
                                    stacksWithSelf=stack if not repeat_evidence or stack or distinct else None,
                                    distinctChoice=distinct, choiceKey=CHOICES.get(key), evidence=repeat_evidence,
@@ -264,111 +485,159 @@ def evaluate_requirements(feats, feat_id, snapshot, *, choices=None, monk_bonus_
     # baseline and effective scores must supply baselineAbilityScores.
     policy = policy or {'explicitBaselineField': 'baselineAbilityScores', 'legacyBaselineField': 'abilityScores'}
     baseline_scores = snapshot.get(policy['explicitBaselineField'], snapshot.get(policy['legacyBaselineField'], {})) or {}
-    failed, review = [], []
-
-    def check(value, label):
-        if value is None:
-            review.append(label)
-        elif not value:
-            failed.append(label)
-
     owns = _owned_lookup(snapshot.get('feats'))
     choice_value = (choices or {}).get(feats[feat_id]['selection']['choiceKey']) \
         if feats[feat_id]['selection']['choiceKey'] else None
-    requirements = list(feats[feat_id]['prerequisites']['allOf'])
+    monk_failed, monk_review = [], []
+    base = list(feats[feat_id]['prerequisites']['allOf'])
     if monk_bonus_slot is not None:
         allowed = {1: {'improved-grapple', 'stunning-fist'}, 2: {'combat-reflexes', 'deflect-arrows'},
                    6: {'improved-disarm', 'improved-trip'}}
         level = snapshot.get('classLevels', {}).get('monk')
         if feat_id not in allowed.get(monk_bonus_slot, ()):
-            check(False, 'Feat is not offered in this Monk bonus slot')
+            monk_failed.append('Feat is not offered in this Monk bonus slot')
         elif level is None:
-            check(None, 'Verify Monk level for the bonus slot')
+            monk_review.append('Verify Monk level for the bonus slot')
         elif level != monk_bonus_slot:
-            check(False, 'Monk bonus slot does not match the selection-time class level')
+            monk_failed.append('Monk bonus slot does not match the selection-time class level')
         else:
-            requirements = []
-    for req in requirements:
-        kind, key = req['kind'], req.get('key')
-        if kind == 'flySpeed':
-            speed = snapshot.get('flySpeedFt', (snapshot.get('flight') or {}).get('speedFt'))
-            check(None if speed is None else speed > 0, 'Requires a fly speed')
-            continue
-        if kind == 'naturalAttackCount':
-            count = snapshot.get('naturalAttackCount')
-            check(None if count is None else count >= req['minimum'], 'Requires three or more natural attacks')
-            continue
-        if kind == 'naturalWeapon':
-            ids = snapshot.get('naturalAttackIds')
-            check(None if ids is None else choice_value in ids, 'Possess the chosen natural weapon type')
-            continue
-        if kind == 'arcaneCastingClass':
-            track = choices.get('castingClassId')
-            levels = snapshot.get('classLevels', snapshot.get('spellcastingLevels'))
-            check(None if track is None or levels is None else
-                  track in req['classIds'] and levels.get(track, 0) >= req['minimum'],
-                  'At least one level in the chosen arcane casting class')
-            continue
-        if kind == 'maximumNormalSpellcasting':
-            levels = snapshot.get('spellcastingLevels')
-            scores = baseline_scores
-            selected_class = choices.get('castingClassId')
-            outcomes = []
-            for option in req['anyOf']:
-                class_id = option['classId']
-                if selected_class is not None and class_id != selected_class:
-                    continue
-                level = levels.get(class_id, 0) if levels is not None else None
-                score = scores.get(option['ability'])
-                if ((level is not None and level < option['minimumSpellcastingLevel']) or
-                        (score is not None and score < option['minimumAbilityScore'])):
-                    outcomes.append(False)
-                elif level is None or score is None:
-                    outcomes.append(None)
-                else:
-                    outcomes.append(True)
-            check(True if True in outcomes else None if None in outcomes else False,
-                  'Ability to cast the maximum normal spell level for a qualifying class')
-            continue
-        if kind == 'familiarAcquisitionAbility':
-            value = snapshot.get('hasFamiliarAcquisitionAbility')
-            check(value if type(value) is bool else None, 'Ability to acquire a familiar')
-            continue
-        if kind == 'hasFamiliar':
-            value = snapshot.get('hasFamiliar')
-            check(value if type(value) is bool else None, 'Has a familiar')
-            continue
-        if kind == 'manual':
-            check(None, req['text'])
-            continue
-        if req.get('whenWeaponIds') and choices.get('weaponId') not in req['whenWeaponIds']:
-            continue
-        if kind == 'feat':
-            matching = req.get('choiceKey')
-            value = req.get('choiceValue', choices.get(matching))
-            check(owns(req['featId'], matching, value) if not matching or value else None, req['featId'])
-            continue
-        if kind in ('weaponProficiency', 'feature'):
-            values = snapshot.get('weaponProficiencies' if kind == 'weaponProficiency' else 'features')
-            expected = choices.get('weaponId') if kind == 'weaponProficiency' else key
-            check(None if values is None or expected is None else expected in values, kind + ': ' + str(expected))
-            continue
-        if kind == 'ability':
-            value = baseline_scores.get(key)
-        elif kind == 'skillRanks':
-            ranks = snapshot.get('skillRanks')
-            value = (None if ranks is None else max([ranks.get(key, 0),
-                     *(amount for name, amount in ranks.items() if name.startswith(key + ':'))]))
-        elif kind == 'level':
-            value = (snapshot.get(key + 'Level') if key in ('caster', 'character') else
-                     snapshot.get('classLevels', {}).get(key))
-        elif kind == 'metamagicFeatCount' and owns is not None:
-            value = len({entry['featId'] for entry in snapshot['feats'] if entry['featId'] in feats
-                         and feats[entry['featId']]['category'].casefold() == 'metamagic'})
-        else:
-            value = snapshot.get(kind)
-        check(None if value is None else value >= req['minimum'], f'{key or kind} ≥ {req["minimum"]}')
-    return failed, review
+            base = []
+
+    def run_group(reqs):
+        failed, review = [], []
+
+        def check(value, label):
+            if value is None:
+                review.append(label)
+            elif not value:
+                failed.append(label)
+
+        for req in reqs:
+
+            kind, key = req['kind'], req.get('key')
+            if kind == 'flySpeed':
+                speed = snapshot.get('flySpeedFt', (snapshot.get('flight') or {}).get('speedFt'))
+                check(None if speed is None else speed > 0, 'Requires a fly speed')
+                continue
+            if kind == 'naturalAttackCount':
+                count = snapshot.get('naturalAttackCount')
+                check(None if count is None else count >= req['minimum'], 'Requires three or more natural attacks')
+                continue
+            if kind == 'naturalWeapon':
+                ids = snapshot.get('naturalAttackIds')
+                check(None if ids is None else choice_value in ids, 'Possess the chosen natural weapon type')
+                continue
+            if kind == 'arcaneCastingClass':
+                track = choices.get('castingClassId')
+                levels = snapshot.get('classLevels', snapshot.get('spellcastingLevels'))
+                check(None if track is None or levels is None else
+                      track in req['classIds'] and levels.get(track, 0) >= req['minimum'],
+                      'At least one level in the chosen arcane casting class')
+                continue
+            if kind == 'maximumNormalSpellcasting':
+                levels = snapshot.get('spellcastingLevels')
+                scores = baseline_scores
+                selected_class = choices.get('castingClassId')
+                outcomes = []
+                for option in req['anyOf']:
+                    class_id = option['classId']
+                    if selected_class is not None and class_id != selected_class:
+                        continue
+                    level = levels.get(class_id, 0) if levels is not None else None
+                    score = scores.get(option['ability'])
+                    if ((level is not None and level < option['minimumSpellcastingLevel']) or
+                            (score is not None and score < option['minimumAbilityScore'])):
+                        outcomes.append(False)
+                    elif level is None or score is None:
+                        outcomes.append(None)
+                    else:
+                        outcomes.append(True)
+                check(True if True in outcomes else None if None in outcomes else False,
+                      'Ability to cast the maximum normal spell level for a qualifying class')
+                continue
+            if kind == 'familiarAcquisitionAbility':
+                value = snapshot.get('hasFamiliarAcquisitionAbility')
+                check(value if type(value) is bool else None, 'Ability to acquire a familiar')
+                continue
+            if kind == 'hasFamiliar':
+                value = snapshot.get('hasFamiliar')
+                check(value if type(value) is bool else None, 'Has a familiar')
+                continue
+            if kind == 'featReference':
+                # Printed feat with no typed record in this corpus (source outside
+                # the typed files): surface for review, never silently pass.
+                label = req['name'] + (f" x{req['minimum']}" if req.get('minimum') else '')
+                check(None, label)
+                continue
+            if kind == 'skillChoiceRanks':
+                skill = choices.get(req['choiceKey'])
+                ranks = snapshot.get('skillRanks')
+                amount = (None if ranks is None or skill is None else ranks.get(skill))
+                check(None if amount is None else amount >= req['minimum'],
+                      f"{req['minimum']} ranks in the chosen skill")
+                continue
+            if kind == 'itemCreationFeatChoice':
+                picked = choices.get(req['choiceKey'])
+                check(None if picked is None else owns(picked, None, None),
+                      'Any item creation feat (chosen)')
+                continue
+            if kind == 'featureUsesPerDay':
+                value = (snapshot.get('featureUsesPerDay') or {}).get(key)
+                check(None if value is None else value >= req['minimum'], f'{key} {req["minimum"]}/day')
+                continue
+            if kind == 'leadershipScore':
+                value = snapshot.get('leadershipScore')
+                check(None if value is None else value >= req['minimum'], f'Leadership score ≥ {req["minimum"]}')
+                continue
+            if kind == 'castSpellLevel':
+                levels = snapshot.get('spellcastingLevels')
+                best = (None if levels is None else max((int(v) for v in levels.values()), default=None))
+                check(None if best is None else best >= req['minimum'],
+                      f'Cast {req["minimum"]}th-level {req["tradition"]} spells')
+                continue
+            if kind == 'castSpellLevelInSchool':
+                school = choices.get(req['choiceKey'])
+                by_school = snapshot.get('castSpellLevelInSchool')
+                amount = None if by_school is None or school is None else by_school.get(school)
+                check(None if amount is None else amount >= req['minimum'],
+                      f'Cast {req["minimum"]}th-level spells of the chosen school')
+                continue
+            if kind == 'manual':
+                check(None, req['text'])
+                continue
+            if req.get('whenWeaponIds') and choices.get('weaponId') not in req['whenWeaponIds']:
+                continue
+            if kind == 'feat':
+                matching = req.get('choiceKey')
+                value = req.get('choiceValue', choices.get(matching))
+                check(owns(req['featId'], matching, value) if not matching or value else None, req['featId'])
+                continue
+            if kind in ('weaponProficiency', 'feature'):
+                values = snapshot.get('weaponProficiencies' if kind == 'weaponProficiency' else 'features')
+                expected = choices.get('weaponId') if kind == 'weaponProficiency' else key
+                check(None if values is None or expected is None else expected in values, kind + ': ' + str(expected))
+                continue
+            if kind == 'ability':
+                value = baseline_scores.get(key)
+            elif kind == 'skillRanks':
+                ranks = snapshot.get('skillRanks')
+                value = (None if ranks is None else max([ranks.get(key, 0),
+                         *(amount for name, amount in ranks.items() if name.startswith(key + ':'))]))
+            elif kind == 'level':
+                value = (snapshot.get(key + 'Level') if key in ('caster', 'character') else
+                         snapshot.get('classLevels', {}).get(key))
+            elif kind == 'metamagicFeatCount' and owns is not None:
+                value = len({entry['featId'] for entry in snapshot['feats'] if entry['featId'] in feats
+                             and feats[entry['featId']]['category'].casefold() == 'metamagic'})
+            else:
+                value = snapshot.get(kind)
+            check(None if value is None else value >= req['minimum'], f'{key or kind} ≥ {req["minimum"]}')
+        return failed, review
+
+    alternatives = [list(group) for group in feats[feat_id]['prerequisites'].get('anyOf', [])] or [[]]
+    outcomes = [run_group(base + alt) for alt in alternatives]
+    failed, review = min(outcomes, key=lambda pair: (len(pair[0]), len(pair[1])))
+    return monk_failed + failed, monk_review + review
 
 
 def audit_owned_feats(feats, owned, snapshot, *, policy=None):
