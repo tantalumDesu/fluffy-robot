@@ -58,6 +58,67 @@ class CustodyTest(unittest.TestCase):
         self.assertEqual(leave_behind_requests(moved), [])
         self.assertIn('weapon:club', core['inventory']['itemsById'])
 
+    def test_unknown_instances_and_attribution_shapes_fail_closed(self):
+        core = self.core
+        state = new_inventory()
+        for operation in (lambda s: move_item(core, s, 'ghost', dict(kind='world'),
+                                              access_confirmed=True),
+                          lambda s: leave_behind(s, 'ghost'),
+                          lambda s: request_leave_behind(s, 'ghost'),
+                          lambda s: preview_leave_behind(core, s, 'ghost'),
+                          lambda s: replace_item_definition(core, s, 'ghost', 'weapon:club',
+                                                            access_confirmed=True),
+                          lambda s: equip_item(core, s, 'hero', 'ghost', hand='primary'),
+                          lambda s: quote_sale(core, s, 'hero', ['ghost'])):
+            with self.assertRaisesRegex(ValueError, 'Unknown item instance'):
+                operation(state)
+        inventory, key = add_item(core, state, 'weapon:dagger',
+                                  dict(kind='carrier', actorId='hero'), owner_id='hero')
+        for destination in (dict(kind='world', droppedByActorId='hero'),
+                            dict(kind='world', dropped=True, droppedByActorId=''),
+                            dict(kind='world', stored=True, droppedByActorId='hero')):
+            with self.assertRaisesRegex(ValueError, 'attribution'):
+                move_item(core, inventory, key, destination, access_confirmed=True)
+        # dropping a stored item keeps who set it aside
+        stored = store_item(core, inventory, key, 'camp', access_confirmed=True)
+        self.assertEqual(stored['itemsByInstanceId'][key]['location'],
+                         dict(kind='world', stored=True, locationId='camp',
+                              storedByActorId='hero'))
+        dropped = drop_item(core, stored, key, 'camp', access_confirmed=True)
+        self.assertEqual(dropped['itemsByInstanceId'][key]['location'],
+                         dict(kind='world', dropped=True, locationId='camp',
+                              droppedByActorId='hero'))
+
+    def test_leave_behind_refuses_contents_added_after_the_request(self):
+        core = self.core
+        inventory, bag = add_item(core, new_inventory(), 'gear:chest-empty',
+                                  dict(kind='world', locationId='camp', dropped=True),
+                                  owner_id='hero')
+        inventory, dagger = add_item(core, inventory, 'weapon:dagger',
+                                     dict(kind='container', containerInstanceId=bag),
+                                     owner_id='hero')
+        proposed = request_leave_behind(inventory, bag, confirm_contents=True)
+        inventory, club = add_item(core, proposed, 'weapon:club',
+                                   dict(kind='container', containerInstanceId=bag),
+                                   owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'Contents changed since the request'):
+            leave_behind(inventory, bag, confirm_contents=True)
+        # re-proposing over the grown contents restores the path
+        reissued = request_leave_behind(inventory, bag, confirm_contents=True)
+        self.assertEqual(leave_behind(reissued, bag, confirm_contents=True)['itemsByInstanceId'], {})
+        # contents taken out shrink the set below the proposal: nothing extra is lost
+        inventory, bag = add_item(core, new_inventory(), 'gear:chest-empty',
+                                  dict(kind='world', locationId='camp', dropped=True),
+                                  owner_id='hero')
+        inventory, dagger = add_item(core, inventory, 'weapon:dagger',
+                                     dict(kind='container', containerInstanceId=bag),
+                                     owner_id='hero')
+        proposed = request_leave_behind(inventory, bag, confirm_contents=True)
+        shrunk = move_item(core, proposed, dagger, dict(kind='carrier', actorId='hero'),
+                           access_confirmed=True)
+        self.assertEqual(set(leave_behind(shrunk, bag, confirm_contents=True)['itemsByInstanceId']),
+                         {dagger})
+
     def test_nested_load_mount_dismissal_recall_and_death(self):
         core = self.core
         history = replay_level_history(core, ['paladin'] * 5)

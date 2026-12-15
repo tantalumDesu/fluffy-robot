@@ -1405,9 +1405,10 @@ authority, and its receipts pass through verbatim with the operation and attempt
   mints today, malformed records refuse, and older saves load only through a registered migration
   step per schema version. `save_campaign_json` / `load_campaign_json` are the file-format boundary.
   Saves are DM-side like the ledger itself — a player view refuses to save.
-- `add_party_member` / `remove_party_member` manage the roster. Leaving drops everything carried or
-  worn into generic tracked world custody; `drop_location` is an optional descriptive location.
-  Owned items in tracked storage stay owned — transfer them deliberately.
+- `add_party_member` / `remove_party_member` manage the roster. Leaving drops everything directly
+  carried or worn into generic tracked world custody (a moved container keeps its nested contents);
+  `drop_location` is an optional descriptive location. Owned items in tracked storage stay owned —
+  transfer them deliberately.
 - `grant_item` grants any catalogue item through ordinary custody. Specific cursed items conceal by
   default (`Unidentified item` unless an `apparent_name` is supplied); non-cursed items conceal only
   when the DM names them. Canon: SPECIFIC CURSED ITEMS.txt's introduction — detect magic yields a
@@ -1415,7 +1416,9 @@ authority, and its receipts pass through verbatim with the operation and attempt
 - `confirm_leave_behind` is the DM's confirmation of a player's leave-behind proposal (the player
   proposes through `item_custody.request_leave_behind`, which removes nothing; moving the item
   withdraws the request). The confirmed set leaves tracked play and the confirmation is recorded in
-  the ledger's `leftBehind` entries.
+  the ledger's `leftBehind` entries. Contents that changed since the proposal refuse the
+  confirmation (`Contents changed since the request`); the player re-proposes over the new contents,
+  and a set that merely shrank confirms fine.
 - `identify_item` adjudicates discovery per the corpus convention. Identify reveals a non-cursed
   item outright (no failure chance is stated for non-cursed items, so it is a DM confirmation, not a
   roll); a cursed item needs a rolled d% at or under the caster level — the 1%-per-caster-level
@@ -1513,10 +1516,10 @@ authority, and its receipts pass through verbatim with the operation and attempt
 
 - `purchase_for(core, ledger, actor_id, quantities_by_item_id)` buys catalogue units through the
   ordinary purchase flow, funded from the buyer's purse in the shared custody ledger; each unit
-  lands in the buyer's carried custody as its own instance (quantities count catalogue units), and
-  the transaction is recorded with the granted instance IDs. Insufficient funds refuse exactly like
-  the standalone flow. `initial_generation` with `character_level` restricts to the
-  starting-equipment shortlist.
+  lands in the buyer's carried custody as its own instance (quantities count catalogue units; a
+  purchased pulled vehicle is held in world custody, like the standalone flow), and the transaction
+  is recorded with the granted instance IDs. Insufficient funds refuse exactly like the standalone
+  flow. `initial_generation` with `character_level` restricts to the starting-equipment shortlist.
 - `sell_to(core, ledger, seller_id, merchant_id, instance_ids)` runs the standard merchant offer:
   the sale credits the seller's purse and moves the instances to the merchant in one state, recorded
   with each line's offer. Items with no sale basis (cursed loot included) refuse in the quote, per

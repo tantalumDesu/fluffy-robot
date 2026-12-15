@@ -16,7 +16,8 @@ D&D 3.5 RAW. There is no automatic deletion.
   private.
 - **Dropped items:** Keep the item instance visible on the character sheet as **Dropped**. It is no
   longer equipped or part of the character's carried load. It remains tracked until picked up or
-  explicitly left behind; there is no automatic expiry or proximity timer.
+  left behind through the DM-confirmed request below; there is no automatic expiry or proximity
+  timer.
 - **Stored items:** Deliberate storage stays tracked at a world location, outside carried load.
   Reachable stored and dropped containers can receive or release gear, within their stated content
   limits (STARTING EQUIPMENT.txt). Purse coinage is not stored in containers.
@@ -24,7 +25,8 @@ D&D 3.5 RAW. There is no automatic deletion.
   2026-12-14: the player proposes, the DM confirms). The proposal marks the instance as a pending
   request and removes nothing; it takes effect when the DM confirms it in the campaign ledger,
   removing the instance from tracked play, not its shared catalogue definition. Picking the item up
-  or moving it withdraws the request.
+  or moving it withdraws the request. If the container's contents change after the proposal, the
+  DM's confirmation refuses and the player re-proposes over the new contents.
 
 ## Closest RAW analogues
 

@@ -15,6 +15,8 @@ def new_inventory(*, balances_cp=None):
 
 
 def _root(items, instance_id):
+    if instance_id not in items:
+        raise ValueError('Unknown item instance')
     seen = set()
     while True:
         if instance_id in seen:
@@ -42,6 +44,13 @@ def _definition_id(core, item):
 
 def _is_vehicle(core, item_id):
     return 'pulledVehicle' in core['inventory']['itemsById'][item_id]
+
+
+def purchase_location_for(core, item_id, buyer_id):
+    """Where a purchased unit lands: carried, or world-held for a pulled vehicle."""
+    if _is_vehicle(core, item_id):
+        return dict(kind='world', stored=True, storedByActorId=buyer_id)
+    return dict(kind='carrier', actorId=buyer_id)
 
 
 def _weight_lb(core, item_id, item=None):
@@ -117,6 +126,11 @@ def _location(core, items, location):
         raise ValueError('Only a world item can be dropped or stored')
     if location.get('dropped') and location.get('stored'):
         raise ValueError('An item cannot be both dropped and stored')
+    for flag, hint in (('dropped', 'droppedByActorId'), ('stored', 'storedByActorId')):
+        attribution = location.get(hint)
+        if attribution is not None and (not location.get(flag)
+                                        or not isinstance(attribution, str) or not attribution):
+            raise ValueError('Drop and storage attribution needs its flag and a nonempty actor ID')
     return {key: value for key, value in location.items() if key in ('kind', field, 'dropped', 'droppedByActorId', 'stored', 'storedByActorId')}
 
 
@@ -171,11 +185,9 @@ def buy_items(core, state, buyer_id, quantities_by_item_id, **context):
     created = []
     for line in receipt['lines']:
         for _ in range(line['quantity']):
-            if _is_vehicle(core, line['itemId']):
-                location = dict(kind='world', stored=True, storedByActorId=buyer_id)
-            else:
-                location = dict(kind='carrier', actorId=buyer_id)
-            out, key = add_item(core, out, line['itemId'], location, owner_id=buyer_id)
+            out, key = add_item(core, out, line['itemId'],
+                                purchase_location_for(core, line['itemId'], buyer_id),
+                                owner_id=buyer_id)
             created.append(key)
     out['balancesCp'][buyer_id] = receipt['remainingCp']
     return out, dict(receipt, instanceIds=created)
@@ -218,8 +230,9 @@ def drop_item(core, state, instance_id, location_id=None, **access):
     destination = dict(kind='world', dropped=True)
     if location_id is not None:
         destination['locationId'] = location_id
-    if root['kind'] == 'carrier':
-        destination['droppedByActorId'] = root['actorId']
+    actor = root.get('actorId') or root.get('droppedByActorId') or root.get('storedByActorId')
+    if actor is not None:
+        destination['droppedByActorId'] = actor
     return move_item(core, state, instance_id, destination, **access)
 
 
@@ -236,6 +249,8 @@ def store_item(core, state, instance_id, location_id=None, **access):
 
 
 def _leave_set(items, instance_id):
+    if instance_id not in items:
+        raise ValueError('Unknown item instance')
     location = items[instance_id]['location']
     if location['kind'] != 'world' or not (location.get('dropped') or location.get('stored')):
         raise ValueError('Only a dropped or stored world item can be left behind')
@@ -261,7 +276,9 @@ def request_leave_behind(state, instance_id, *, confirm_contents=False):
     The request removes nothing: the instance stays tracked until the DM
     confirms it in the campaign ledger (owner ruling 2026-12-14: the player
     proposes, the DM confirms). Picking the item up or moving it withdraws
-    the request.
+    the request. The proposal snapshots the exact instance set it covers, so
+    a confirmation whose contents changed since refuses and the player
+    re-proposes over the new contents.
     """
     out = deepcopy(state)
     items = out['itemsByInstanceId']
@@ -271,6 +288,7 @@ def request_leave_behind(state, instance_id, *, confirm_contents=False):
     location = items[instance_id]['location']
     location['leaveBehindRequested'] = True
     location['leaveBehindContentsConfirmed'] = (confirm_contents is True)
+    location['leaveBehindProposedInstanceIds'] = sorted(removed)
     return out
 
 
@@ -284,14 +302,19 @@ def leave_behind(state, instance_id, *, confirm_contents=False):
     """Effective removal from tracked play: the DM confirming a pending request.
 
     Fail closed: without the player's recorded request (`request_leave_behind`)
-    nothing is removed.
+    nothing is removed, and a set that grew since the proposal refuses too
+    (`Contents changed since the request`) — the player re-proposes over the
+    new contents. A set that merely shrank confirms fine: nothing extra is
+    lost, and the record names what actually left.
     """
     out = deepcopy(state)
     items = out['itemsByInstanceId']
+    removed = _leave_set(items, instance_id)
     if not items[instance_id]['location'].get('leaveBehindRequested'):
         raise ValueError('Leave behind takes effect only when the DM confirms a pending request')
-    items = out['itemsByInstanceId']
-    removed = _leave_set(items, instance_id)
+    proposed = set(items[instance_id]['location'].get('leaveBehindProposedInstanceIds') or ())
+    if removed - proposed:
+        raise ValueError('Contents changed since the request; have the player re-propose')
     if len(removed) > 1 and confirm_contents is not True:
         raise ValueError('Confirm leaving the container and its contents behind')
     _clear_equipment(out, removed)
@@ -306,6 +329,8 @@ def replace_item_definition(core, state, instance_id, new_item_id, *, access_con
     core = effective_item_core(core, state)
     if access_confirmed is not True or new_item_id not in core['inventory']['itemsById']:
         raise ValueError('Confirm the replacement catalogue definition and access')
+    if instance_id not in state['itemsByInstanceId']:
+        raise ValueError('Unknown item instance')
     if _is_vehicle(core, new_item_id) and state['itemsByInstanceId'][instance_id]['location']['kind'] != 'world':
         raise ValueError('A pulled vehicle is held at a world location, never carried or nested')
     out = deepcopy(state)
@@ -329,6 +354,8 @@ def equip_item(core, state, actor_id, instance_id, *, unavailable_actor_ids=(), 
     core = effective_item_core(core, state)
     if actor_id in _unavailable(state, unavailable_actor_ids):
         raise ValueError('Item carrier is unavailable')
+    if instance_id not in state['itemsByInstanceId']:
+        raise ValueError('Unknown item instance')
     item = state['itemsByInstanceId'][instance_id]
     if item['location'] != dict(kind='carrier', actorId=actor_id):
         raise ValueError('Only directly carried items can be equipped')
@@ -468,6 +495,8 @@ def quote_sale(core, state, seller_id, instance_ids):
     rule = inventory['tradeRules']['sale']
     lines = []
     for key in ids:
+        if key not in items:
+            raise ValueError('Unknown item instance')
         item = items[key]
         if item['currentOwnerId'] != seller_id:
             raise ValueError('Only the current owner can sell an item')
