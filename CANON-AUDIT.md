@@ -147,7 +147,7 @@ exception or policy change requires a new decision.
   paragraphs against their source files. It does not verify every numeric rule or parser against
   every source.
 - **Typed spell and feat effects:** The current structural audit reports 0 of 611 spells and 0 of
-  129 feats without typed effects or selection metadata. This is registry coverage, not proof that
+  270 feats without typed effects or selection metadata. This is registry coverage, not proof that
   every mechanic is automated: some effects are caller-adjudicated, reference-only, or represented
   in casting plans, item profiles, and actor-state helpers. Source comparison and behavioral tests
   remain necessary; numeric completeness alone does not authorize applying an effect. The audit

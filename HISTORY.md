@@ -8,6 +8,33 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — Epic feats intake (ELH chapter 1)
+
+The fifth epic intake batch: the epic feats chapter arrived in chat — Table 1–36 (feat name +
+prerequisites) plus the prose description of every epic feat. Per the batch rulings the 13 feats
+already in `EPIC FEATS.txt` keep their canon text byte-identical (ELH print recorded as provenance
+with a full divergence ledger) and the 141 new feats adapt printed 3e vocabulary to the corpus's 3.5
+vocabulary with every substitution ledgered (`EPIC-FEATS-AUDIT.md`).
+
+- `EPIC FEATS.txt` rebuilt: 154 feat blocks (13 keeps byte-identical + 141 new), `Table: Epic Feats`
+  (154 rows, printed type markers preserved), strict alphabetical order; per-block word-stream diff
+  verbatim-modulo-ledger.
+- `feats.byId` 129 → 270; `feats.epicFeatTable` types Table 1–36 (`typeTag` census 11/3/3/6);
+  `magic.epicSpellFeatRules['epic-spellcasting']` = knowledge ranks ÷ 10 epic slots per day per
+  track, cumulative across qualifying tracks.
+- Prerequisite parsing replaced with a consuming grammar (`tools/feat_selection.py`): ~40 clause
+  kinds, uppercase `OR` alternatives (`anyOf`), zero `manual` clauses; printed feat references
+  without typed records (Speak Language, the multiweapon chain, Sunder) surface as `featReference`
+  needs-review clauses; `evaluate_requirements` runs per alternative group.
+- The 141 new feats carry typed effect rows (`tools/sheet_effects.py` epic section): flat bonuses as
+  sheet modifiers, shaped prose as adjudicate claims restating the printed Benefit; the automation
+  tail stays empty. Curated browse placement added for all 141 (`tools/feat_categories.py`).
+- Gaps closed: 31 of 33 Epic Fighter bonus feat list entries and the missing Epic Spellcasting feat
+  now type; epic class bonus feat lists (33/26/23) join 1:1.
+- Verification: `tools/test_epic_feats.py` (14 pins: counts, keep-canon byte pins, table↔prose
+  divergence pin (16), class list joins, track structure, reference policy, adaptation pins,
+  Legendary Tracker mini-table); 2,956 tests green at close.
+
 ## 2026-12-13 — pulled-vehicle commerce and custody
 
 - Enabled ordinary purchases and merchant sales for all 14 pulled vehicle catalogue entries.

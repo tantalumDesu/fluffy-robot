@@ -10775,6 +10775,299 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
     feat('renown', modifier('reputation-bonus', 3))
 
 
+    # ---------------------------------------------------------------- Epic feats
+    # EPIC FEATS.txt (ELH chapter 1): one typed claim per new epic feat, each
+    # number taken from the feat's own printed Benefit. Flat bonuses ride
+    # modifier rows (recipient-sheet); shaped prose rides adjudicate rows whose
+    # fields restate the printed facts and nothing more. The thirteen
+    # earlier-typed epic feats keep their machines in tools/feat_machines.py.
+    def epic(key, *effects):
+        feat(key, *effects)
+
+    # Ability scores: Great X raises the score by 1 point each.
+    for key, stat in [('great-strength', 'ability:str'), ('great-dexterity', 'ability:dex'),
+                      ('great-constitution', 'ability:con'), ('great-intelligence', 'ability:int'),
+                      ('great-wisdom', 'ability:wis'), ('great-charisma', 'ability:cha')]:
+        epic(key, modifier(stat, 1, stacking='sum'))  # Special: effects stack on repeat takes
+    epic('armor-skin', modifier('natural-armor', 2, 'natural-armor',
+                                doesNotStackWith='magic items or nonpermanent magical effects'))
+    epic('epic-fortitude', modifier('save:fort', 4, 'resistance'))
+    epic('epic-reflexes', modifier('save:ref', 4, 'resistance'))
+    epic('epic-will', modifier('save:will', 4, 'resistance'))
+    epic('epic-toughness', modifier('max-hp', 20, stacking='sum'))
+    epic('epic-prowess', modifier('attack', 1))
+    epic('epic-weapon-focus', modifier('attack', 2, requires={'weaponId': '$weaponId'}))
+    epic('epic-weapon-specialization', modifier('weapon-damage', 4, requires={'weaponId': '$weaponId'},
+                                                rangedLimitationFt=30))
+    epic('epic-skill-focus', modifier('skill', 10, requires={'skillId': '$skillId'}))
+    epic('epic-speed', modifier('speed', 30, 'enhancement',
+                                doesNotStackWith='magic items or nonpermanent magical effects'))
+    epic('superior-initiative', modifier('initiative', 8, overlaps='improved-initiative'))
+    epic('epic-endurance', dict(operation='modifier', statId='prolonged-physical-action-check',
+                                amount=10, scope='running, swimming, holding your breath, and so on'))
+    epic('epic-spell-focus', modifier('spell-save-dc', 6, requires={'schoolId': '$schoolId'},
+                                      overlaps=['spell-focus', 'greater-spell-focus']))
+    epic('epic-spell-penetration', modifier('spell-resistance-check', 6,
+                                            overlaps=['spell-penetration', 'greater-spell-penetration']))
+    epic('epic-reputation', *(modifier('skill:' + skill_by_name[name], 4)
+                              for name in ('bluff', 'diplomacy', 'gather information',
+                                           'intimidate', 'perform')))
+    epic('legendary-wrestler', modifier('grapple-check', 10))
+    epic('improved-death-attack', modifier('death-attack-dc', 2, stacking='sum'))
+    epic('improved-arrow-of-death', modifier('arrow-of-death-dc', 2, stacking='sum'))
+    epic('improved-ki-strike', dict(operation='natural-weapon-enhancement', amount=1,
+                                    appliesTo='unarmed-strike', effectiveEnhancement=True))
+    epic('improved-spell-resistance', dict(operation='spell-resistance', amount=2,
+                                           appliesAs='increase to existing spell resistance',
+                                           doesNotStackWith='magic items or nonpermanent magical effects'))
+    epic('improved-darkvision', dict(operation='senses', sense='darkvision', range='doubled',
+                                     doesNotStackWith='magic items or nonpermanent magical effects'))
+    epic('improved-low-light-vision', dict(operation='senses', sense='low-light vision', range='doubled',
+                                          doesNotStackWith='magic items or nonpermanent magical effects'))
+    epic('damage-reduction', dict(operation='damage-reduction', amount=3, bypass=None,
+                                  stacksWith=['permanent magical effects', 'class features', 'this feat itself'],
+                                  doesNotStackWith='magic items or nonpermanent magical effects'))
+    epic('fast-healing', dict(operation='fast-healing', amount=3, increaseExisting=3,
+                              doesNotStackWith='magic items or nonpermanent magical effects'))
+    epic('energy-resistance', dict(operation='energy-resistance', amount=10, increaseExisting=10,
+                                   energyTypes=['acid', 'cold', 'electricity', 'fire', 'sonic'],
+                                   choiceFields=['energyType'],
+                                   doesNotStackWith='magic items or nonpermanent magical effects'))
+    epic('self-concealment', dict(operation='miss-chance', percent=10, equivalent='one-quarter concealment',
+                                  lostWhen='you would lose your Dexterity bonus to AC'))
+    epic('blinding-speed', dict(operation='haste', usesPerDay=5, roundsPerUse=1, needNotBeConsecutive=True,
+                                activation='free action'))
+    epic('dexterous-fortitude', dict(operation='save-substitution', fromSave='fort', toSave='ref',
+                                     oncePerRound=True, evasionNotApplicable=True))
+    epic('dexterous-will', dict(operation='save-substitution', fromSave='will', toSave='ref',
+                                oncePerRound=True, evasionNotApplicable=True))
+    epic('epic-dodge', dict(operation='avoid-all-damage', oncePerRound=True,
+                            requires={'dodgedOpponent': '$opponentId'}))
+    epic('combat-archery', dict(operation='no-attack-of-opportunity', attackKind='firing a bow',
+                                whenThreatened=True))
+    epic('improved-combat-casting', dict(operation='no-attack-of-opportunity', attackKind='casting spells',
+                                         whenThreatened=True))
+    epic('improved-combat-reflexes', dict(operation='opportunity-attacks', maximumPerRound=None,
+                                          stillOnePerAttackerPerRound=True,
+                                          requires={'weaponId': '$weaponId'}))
+    epic('dire-charge', dict(operation='full-attack-on-charge', firstRoundOfCombat=True,
+                             includesSurpriseRound=True))
+    epic('distant-shot', dict(operation='range-penalty-removal', withinLineOfSight=True))
+    epic('exceptional-deflection', dict(operation='deflect-ranged-attack',
+                                        includesRangedTouchSpells=True, spellLevelAddedToDeflectDc=True))
+    epic('infinite-deflection', dict(operation='deflect-arrows', deflectsPerRound=None))
+    epic('reflect-arrows', dict(operation='reflect-deflected-attack',
+                                attackRoll='base ranged attack bonus'))
+    epic('improved-whirlwind-attack', dict(operation='melee-attack-each-threatened', fullRoundAction=True,
+                                           fullBaseAttackBonus=True))
+    epic('storm-of-throws', dict(operation='throw-light-weapon-each-opponent', fullRoundAction=True,
+                                 radiusFt=30, fullBaseAttackBonus=True, weaponsNeedNotMatch=True))
+    epic('swarm-of-arrows', dict(operation='fire-arrow-each-opponent', fullRoundAction=True,
+                                 radiusFt=30, fullBaseAttackBonus=True))
+    epic('instant-reload', dict(operation='crossbow-reload', attackRate='full normal attack rate',
+                                provokes=False, requires={'weaponId': '$weaponId'}))
+    epic('improved-manyshot', dict(operation='manyshot', arrowCap='limited only by base attack bonus',
+                                   arrowFormula='two arrows, plus one arrow for every 5 points of base attack bonus above +6',
+                                   precisionDamageAppliesOnce=True, onlyOneArrowCritical=True))
+    epic('penetrate-damage-reduction', dict(operation='enhancement-for-damage-reduction',
+                                            additionalEffectiveBonus=2))
+    epic('devastating-critical', dict(operation='save-or-die', on='confirmed critical hit',
+                                      save='fortitude', saveDcFormula='DC 10 + 1/2 your character level + your Strength modifier',
+                                      excludesCriticalImmune=True,
+                                      requires={'weaponId': '$weaponId', 'confirmedCritical': True}))
+    epic('death-of-enemies', dict(operation='save-or-die', on='confirmed critical hit against a favored enemy',
+                                  save='fortitude',
+                                  saveDcFormula='DC 10 + 1/2 your ranger class level + your Wisdom modifier'))
+    epic('bane-of-enemies', dict(operation='alignment-or-type-bane', target='favored enemies',
+                                 enhancementBonusIncrease=2, damageDice='2d6',
+                                 doesNotStackWith='similar abilities'))
+    epic('holy-strike', dict(operation='alignment-or-type-bane', target='creatures of evil alignment',
+                             damageDice='2d6', weaponConsidered='blessed', doesNotStackWith='similar abilities'))
+    epic('unholy-strike', dict(operation='alignment-or-type-bane', target='creatures of good alignment',
+                               damageDice='2d6', doesNotStackWith='similar abilities'))
+    epic('righteous-strike', dict(operation='alignment-or-type-bane', target='creatures of chaotic alignment',
+                                  damageDice='2d6', weapon='unarmed strike', doesNotStackWith='similar abilities'))
+    epic('chaotic-rage', dict(operation='alignment-or-type-bane', target='creatures of lawful alignment',
+                              damageDice='2d6', whileRaging=True, doesNotStackWith='similar abilities'))
+    epic('thundering-rage', dict(operation='weapon-quality', quality='thundering', whileRaging=True,
+                                 deafnessSaveDcFormula='DC 10 + 1/2 your level', doesNotStackWith='similar abilities'))
+    epic('keen-strike', dict(operation='weapon-quality', quality='keen', weapon='unarmed strike',
+                             damageType='slashing', threatRange='19-20', doesNotStackWith='similar abilities'))
+    epic('vorpal-strike', dict(operation='weapon-quality', quality='vorpal', weapon='unarmed strike',
+                               damageType='slashing', doesNotStackWith='similar abilities'))
+    epic('spectral-strike', dict(operation='damage-incorporeal', attacksDealDamageNormally=True))
+    epic('sneak-attack-of-opportunity', dict(operation='sneak-attack', appliesTo='any attack of opportunity'))
+    epic('uncanny-accuracy', dict(operation='ignore-cover-and-concealment',
+                                  coverIgnoredUpTo='nine-tenths cover', concealmentIgnoredUpTo='nine-tenths concealment',
+                                  totalCoverOrConcealmentStillApplies=True))
+    epic('lingering-damage', dict(operation='delayed-damage', trigger='sneak attack damage',
+                                  repeatsOn="the target's next turn", amount='your sneak attack bonus damage'))
+    epic('two-weapon-rend', dict(operation='rend', trigger='hit with a weapon in each hand in the same round',
+                                 damage='base damage of the smaller weapon plus 1 1/2 times your Strength modifier',
+                                 oncePerRound=True))
+    epic('multiweapon-rend', dict(operation='rend', trigger='hit with two or more weapons wielded in different hands in the same round',
+                                  damage='base damage of the smallest weapon that hit plus 1 1/2 times your Strength modifier',
+                                  oncePerRound=True))
+    epic('perfect-two-weapon-fighting', dict(operation='off-hand-attack-count', offHandEqualsPrimary=True,
+                                             sameBaseAttackBonus=True))
+    epic('perfect-multiweapon-fighting', dict(operation='off-hand-attack-count', eachExtraWeaponEqualsPrimary=True,
+                                              sameBaseAttackBonus=True))
+    epic('trap-sense', dict(operation='passive-search', trigger='pass within 5 feet of a trap',
+                            check='Search', asIfActivelyLooking=True))
+    epic('shattering-strike', dict(operation='break-object-with-sudden-force', check='Concentration',
+                                   replacesStrengthCheck=True, fullRoundAction=True, provokes=True,
+                                   cannotEscapeBonds=True))
+    epic('ruinous-rage', dict(operation='object-attacks', whileRaging=True, ignoresObjectHardness=True,
+                              strengthCheckToBreakObjectDoubled=True))
+    epic('mobile-defense', dict(operation='defensive-stance-mobility', fiveFootAdjustmentPerRound=1,
+                                keepsStanceBenefits=True))
+    epic('bulwark-of-defense', dict(operation='defensive-stance-bonuses', strengthBonus=4, constitutionBonus=6,
+                                    saveResistanceBonus=4, acDodgeBonus=6, replaces='normal defensive stance bonuses'))
+    epic('mighty-rage', dict(operation='rage-bonuses', strengthBonus=8, constitutionBonus=8,
+                             willMoraleBonus=4, replaces='normal rage bonuses'))
+    epic('incite-rage', dict(operation='incite-rage', rangeFt=60, strengthBonus=4, constitutionBonus=4,
+                             willMoraleBonus=2, acPenalty=-2,
+                             allyDuration='3 + their Constitution modifier rounds', fatigueAtEnd=True))
+    epic('improved-aura-of-courage', dict(operation='aura', aura='aura of courage',
+                                          moraleSaveBonusVsFear=8))
+    epic('improved-aura-of-despair', dict(operation='aura', aura='aura of despair',
+                                          moraleSavePenalty=-4))
+    epic('widen-aura-of-courage', dict(operation='aura-range', aura='aura of courage', radiusFt=100))
+    epic('widen-aura-of-despair', dict(operation='aura-range', aura='aura of despair', radiusFt=100))
+    epic('additional-magic-item-space', dict(operation='extra-magic-item-slot',
+                                             choiceFields=['itemTypeId'], simultaneousItemsWornPlus=1))
+    epic('augmented-alchemy', dict(operation='alchemical-item-enhancement', craftDcIncrease=20,
+                                   priceMultiplier=5, damageDoubled=True, durationDoubled=True,
+                                   areaDimensionsDoubled=True))
+    epic('efficient-item-creation', dict(operation='item-creation-time',
+                                         craftingTime="one day per 10,000 gp of the item's market price",
+                                         minimumDays=1, choiceFields=['itemCreationFeatId']))
+    epic('craft-epic-magic-arms-and-armor', dict(operation='epic-item-creation', itemType='magic arms and armor',
+                                                 exceedsNormalLimits=True))
+    epic('craft-epic-rod', dict(operation='epic-item-creation', itemType='rod', exceedsNormalLimits=True))
+    epic('craft-epic-staff', dict(operation='epic-item-creation', itemType='staff', exceedsNormalLimits=True))
+    epic('craft-epic-wondrous-item', dict(operation='epic-item-creation', itemType='wondrous item',
+                                          exceedsNormalLimits=True))
+    epic('forge-epic-ring', dict(operation='epic-item-creation', itemType='ring', exceedsNormalLimits=True))
+    epic('scribe-epic-scroll', dict(operation='epic-item-creation', itemType='scroll', exceedsNormalLimits=True,
+                                    cannotScribeEpicSpells=True))
+    epic('master-staff', dict(operation='charge-emulation', item='staff',
+                              slotCost='a spell slot equal to or higher than the spell stored in the staff',
+                              slotMustBeUnused=True, functionMustMatchASpecificSpell=True))
+    epic('master-wand', dict(operation='charge-emulation', item='wand',
+                             slotCost='a spell slot equal to or higher than the spell stored in the wand',
+                             slotMustBeUnused=True))
+    epic('automatic-quicken-spell', dict(operation='free-metamagic', metamagic='quicken',
+                                         maximumSpellLevel=3, noHigherSlot=True, normalQuickenLimitsApply=True))
+    epic('automatic-silent-spell', dict(operation='free-metamagic', metamagic='silent',
+                                        maximumSpellLevel=3, noHigherSlot=True))
+    epic('automatic-still-spell', dict(operation='free-metamagic', metamagic='still',
+                                       maximumSpellLevel=3, noHigherSlot=True))
+    epic('enhance-spell', dict(operation='damage-cap-increase', dicePerCasterLevelIncrease=10,
+                               dicePerHalfLevelIncrease=5, slotCostLevels=4))
+    epic('intensify-spell', dict(operation='intensify-spell', maximizeThenDouble=True, slotCostLevels=7,
+                                 cannotCombineWith=['Empower Spell', 'Maximize Spell']))
+    epic('improved-heighten-spell', dict(operation='heighten-spell', maximumLevel=None))
+    epic('multispell', dict(operation='quicken-spells-per-round', additionalQuickenedSpells=1))
+    epic('improved-alignment-based-casting', dict(operation='caster-level-bonus', amount=3,
+                                                  requires={'alignmentDescriptor': '$alignment'}))
+    epic('ignore-material-components', dict(operation='ignore-material-components',
+                                            doesNotAffect=['focus', 'divine focus']))
+    epic('epic-spellcasting', dict(operation='epic-spellcasting',
+                                   slotsPerDay='ranks in Knowledge (arcana) for arcane spells, or Knowledge (religion) or Knowledge (nature) for divine spells, divided by 10',
+                                   cumulativeAcrossQualifyingTracks=True))
+    epic('spontaneous-spell', dict(operation='spontaneous-conversion', converts="any prepared spell of the selected spell's level",
+                                   into='the selected spell', like='a cleric converts spells into cure spells',
+                                   choiceFields=['spellId']))
+    epic('spontaneous-domain-access', dict(operation='spontaneous-conversion',
+                                           converts='any prepared cleric spell except a domain spell',
+                                           into='a domain spell of the same level in the selected domain',
+                                           like='a cleric converts spells into cure spells',
+                                           choiceFields=['domainId']))
+    epic('permanent-emanation', dict(operation='permanent-emanation', choiceFields=['spellId'],
+                                     dismissOrRestart='free action', dispelSuppressesRounds='2d4'))
+    epic('tenacious-magic', dict(operation='suppress-not-dispel', choiceFields=['spellId'],
+                                 suppressedRounds='1d4', durationNotCountedWhileSuppressed=True))
+    epic('spell-stowaway', dict(operation='spell-stowaway', choiceFields=['spellId'], rangeFt=300,
+                                requiresDirectLineOfEffect=True, effectAtOriginalCastersLevel=True))
+    epic('spell-opportunity', dict(operation='touch-spell-attack-of-opportunity',
+                                   provokesAsIfCastNormally=True))
+    epic('spellcasting-harrier', dict(operation='concentration-penalty', on='casting defensively',
+                                      penalty='1/2 your level', target='spellcasters you threaten in melee'))
+    epic('improved-manifestation', dict(operation='metapsionic-power-point-limit', increase=2,
+                                        powerPointsGained=19, keyAbilityMustCover='total power point cost minus 2'))
+    epic('beast-companion', dict(operation='companion-scope', adds='beasts to animal friendship and companions',
+                                 combinedHdLimit='not more than twice your caster level'))
+    epic('beast-wild-shape', dict(operation='wild-shape-form', creatureType='beast',
+                                  sizeLimitation='same as your limitation on animal size',
+                                  gainsExtrordinaryAbilities=True))
+    epic('plant-wild-shape', dict(operation='wild-shape-form', creatureType='plant',
+                                  sizeLimitation='same as your limitation on animal size'))
+    epic('vermin-wild-shape', dict(operation='wild-shape-form', creatureType='vermin',
+                                   sizeLimitation='same as your limitation on animal size'))
+    epic('dragon-wild-shape', dict(operation='wild-shape-form', creatureType='dragon',
+                                   sizeLimitation='same as your limitation on animal size',
+                                   gainsAllExtraordinaryAndSupernaturalAbilities=True))
+    epic('magical-beast-wild-shape', dict(operation='wild-shape-form', creatureType='magical beast',
+                                          sizeLimitation='same as your limitation on animal size',
+                                          gainsAllSupernaturalAbilities=True))
+    epic('diminutive-wild-shape', dict(operation='wild-shape-form', creatureType='animal', size='Diminutive'))
+    epic('fine-wild-shape', dict(operation='wild-shape-form', creatureType='animal', size='Fine'))
+    epic('gargantuan-wild-shape', dict(operation='wild-shape-form', creatureType='animal', size='Gargantuan'))
+    epic('colossal-wild-shape', dict(operation='wild-shape-form', creatureType='animal', size='Colossal'))
+    epic('undead-mastery', dict(operation='command-undead', hdLimit='ten times your level'))
+    epic('zone-of-animation', dict(operation='animate-undead', via='a rebuke or command undead attempt',
+                                   hdAnimated='equal to the number of undead that would be commanded by your result',
+                                   obeysCommandLimit=True, freshCorpses='zombies', olderCorpses='skeletons'))
+    epic('negative-energy-burst', dict(operation='rebuke-burst', area='60-foot burst', affects='living creatures',
+                                       negativeLevelsIfRebuked=1, negativeLevelsIfCommanded=2,
+                                       removeLevelsSaveDcFormula='DC 10 + 1/2 your effective turning level + your Charisma modifier'))
+    epic('positive-energy-aura', dict(operation='turn-aura', radiusFt=15, noTurningAttemptCost=True,
+                                      automaticTurnHdLimit='your effective cleric level minus 10',
+                                      automaticDestroyHdLimit='your effective cleric level minus 20',
+                                      totalCoverBlocks=True))
+    epic('bonus-domain', dict(operation='bonus-domain', choiceFields=['domainId'],
+                              grantsSpellsAndPowers=True))
+    epic('deafening-song', dict(operation='bardic-music', effect='deafen all enemies', area='30-foot spread',
+                                save='fortitude', saveDcFormula='DC 10 + 1/2 your class level + your Charisma modifier',
+                                maximumRounds=10, countsAsSongUse=True, mayExcludeAllies=True))
+    epic('hindering-song', dict(operation='bardic-music', effect='hinder enemy spellcasters', area='30-foot spread',
+                                concentrationPenalty='half your level', concentrationAsIf='casting defensively',
+                                maximumRounds=10, countsAsSongUse=True, mayExcludeAllies=True))
+    epic('epic-inspiration', dict(operation='bardic-music', effect='all inspiration bonuses doubled'))
+    epic('group-inspiration', dict(operation='bardic-music',
+                                   effect='allies affected by inspire competence or inspire greatness doubled'))
+    epic('inspire-excellence', dict(operation='bardic-music', effect='+4 competence bonus to one chosen ability score',
+                                    requires='1 full round of hearing', lasts='while singing and 5 rounds after',
+                                    countsAsSongUse=True, mindAffecting=True))
+    epic('ranged-inspiration', dict(operation='bardic-music', effect='ranges of bardic music abilities doubled'))
+    epic('rapid-inspiration', dict(operation='bardic-music', effect='inspiration abilities usable as a standard action'))
+    epic('reactive-countersong', dict(operation='bardic-music', effect='countersong usable at any time as a reaction',
+                                      otherBardicMusicMustStop=True))
+    epic('music-of-the-gods', dict(operation='bardic-music', affectsImmuneToMindAffecting=True,
+                                   immuneCreaturesWillSaveBonus=10))
+    epic('epic-leadership', dict(operation='epic-leadership', table='Table 1–33: Epic Leadership'))
+    epic('legendary-commander', dict(operation='follower-count', multiplier=10, doesNotAffectCohorts=True))
+    epic('extended-life-span', dict(operation='age-categories',
+                                    add="one-half the maximum result of your race's maximum age modifier",
+                                    to=['middle age', 'old', 'venerable'],
+                                    cannotLowerCurrentAgeCategory=True))
+    epic('perfect-health', dict(operation='immunity', immuneTo='all nonmagical diseases',
+                                poisonsImmuneUpToFortitudeDc=25))
+    epic('polyglot', dict(operation='languages', speakAll=True, readAndWriteAllIfLiterate=True,
+                          excludes=['magical script']))
+    epic('legendary-tracker', dict(operation='track-surfaces',
+                                   surfaces={'water': 60, 'underwater': 80, 'air': 120}))
+    epic('legendary-climber', dict(operation='skill-usage', skill='Climb',
+                                   ignoresPenaltiesFor=['accelerated climbing', 'rapid climbing']))
+    epic('legendary-leaper', dict(operation='skill-usage', skill='Jump',
+                                  distanceNotRestrictedByHeight=True))
+    epic('legendary-rider', dict(operation='skill-usage', skill='Ride',
+                                 noReductionOnUnfamiliarMount=True, barebackPenalty=False,
+                                 controlInCombatCheckNeverRequired=True))
+
+
+
     # The traits-and-flaws variant (TRAITS.txt / FLAWS.txt, the owner's optional
     # 1st-level feature). Flat numeric benefits and drawbacks ride the same
     # modifier rows the feats do; context-gated numbers ride conditional-bonus

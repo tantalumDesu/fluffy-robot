@@ -25,6 +25,566 @@ adept	divine	wis	17	15
 magewright	arcane	int	16	20
 magewright	arcane	int	17	15
 
+Table: Epic Feats
+Feat Name	Prerequisites
+Additional Magic Item Space	—
+Armor Skin	—
+Augmented Alchemy	Int 21, Craft (alchemy) 24 ranks
+Automatic Quicken Spell	Quicken Spell, Spellcraft 30 ranks, ability to cast 9th-level arcane or divine spells
+Automatic Silent Spell	Silent Spell, Spellcraft 24 ranks, ability to cast 9th-level arcane or divine spells
+Automatic Still Spell	Still Spell, Spellcraft 27 ranks, ability to cast 9th-level arcane or divine spells
+Bane of Enemies	Survival 24 ranks, five or more favored enemies (as the ranger class feature)
+Death of Enemies	Bane of Enemies, Survival 30 ranks
+Beast Companion (W)	Beast Wild Shape, Knowledge (nature) 24 ranks, wild shape 6/day
+Beast Wild Shape (W)	Knowledge (nature) 24 ranks, wild shape 6/day
+Dragon Wild Shape (W)	Wis 30, Beast Wild Shape, Knowledge (nature) 30 ranks, wild shape 6/day
+Magical Beast Wild Shape (W)	Wis 25, Beast Wild Shape, Knowledge (nature) 27 ranks, wild shape 6/day
+Plant Wild Shape (W)	Beast Wild Shape, Knowledge (nature) 24 ranks, wild shape 6/day
+Vermin Wild Shape (W)	Beast Wild Shape, Knowledge (nature) 24 ranks, wild shape 6/day
+Blinding Speed	Dex 25
+Bonus Domain	Wis 21, ability to cast 9th-level divine spells
+Bulwark of Defense	Con 25, defensive stance 3/day
+Chaotic Rage	Rage 5/day, chaotic alignment
+Combat Archery	Dodge, Mobility, Point Blank Shot
+Craft Epic Magic Arms and Armor (I)	Craft Magic Arms and Armor, Knowledge (arcana) 28 ranks, Spellcraft 28 ranks
+Craft Epic Rod (I)	Craft Rod, Knowledge (arcana) 32 ranks, Spellcraft 32 ranks
+Craft Epic Staff (I)	Craft Staff, Knowledge (arcana) 35 ranks, Spellcraft 35 ranks
+Craft Epic Wondrous Item (I)	Craft Wondrous Item, Knowledge (arcana) 26 ranks, Spellcraft 26 ranks
+Damage Reduction	Con 21
+Deafening Song	Perform 24 ranks, bardic music class feature
+Hindering Song	Deafening Song, Perform 27 ranks, bardic music class feature
+Dexterous Fortitude	Dex 25, slippery mind class feature
+Dexterous Will	Dex 25, slippery mind class feature
+Diminutive Wild Shape (W)	Ability to wild shape into a Huge animal
+Fine Wild Shape (W)	Ability to wild shape into a Diminutive creature
+Dire Charge	Improved Initiative
+Distant Shot	Dex 25, Far Shot, Point Blank Shot, Spot 20 ranks
+Efficient Item Creation	Item creation feat to be selected, Knowledge (arcana) 24 ranks, Spellcraft 24 ranks
+Energy Resistance	—
+Enhance Spell (M)	Maximize Spell
+Epic Dodge	Dex 25, Dodge, Tumble 30 ranks, improved evasion, defensive roll class feature
+Epic Endurance	Con 25, Endurance
+Epic Fortitude	—
+Epic Inspiration	Cha 25, Perform 30 ranks, bardic music class feature
+Epic Leadership	Cha 25, Leadership, Leadership score 25
+Legendary Commander	Cha 25, Epic Leadership, Leadership, Diplomacy 30 ranks, must rule own kingdom and have a stronghold
+Epic Prowess	—
+Epic Reflexes	—
+Epic Reputation	—
+Epic Skill Focus	20 ranks in the skill selected
+Epic Speed	Dex 21, Run
+Epic Spell Focus	Greater Spell Focus* and Spell Focus in the school selected, ability to cast at least one 9th-level spell of the school
+Epic Spell Penetration	Greater Spell Penetration-, Spell Penetration
+Epic Spellcasting	Spellcraft 24 ranks, Knowledge (arcana) 24 ranks, and ability to cast 9th-level arcane spells OR Spellcraft 24 ranks, Knowledge (religion) 24 ranks, and ability to cast 9th-level divine spells OR Spellcraft 24 ranks, Knowledge (nature), and ability to cast 9th-level divine spells
+Epic Toughness	—
+Epic Weapon Focus	Weapon Focus in the weapon to be chosen
+Epic Weapon Specialization	Epic Weapon Focus, Weapon Focus, Weapon Specialization (all in the weapon to be chosen)
+Epic Will	—
+Exceptional Deflection	Dex 21, Wis 19, Deflect Arrows, Improved Unarmed Strike
+Extended Life Span	—
+Familiar Spell	Int 25 (if your spellcasting is controlled by Intelligence) OR Cha 25 (if your spellcasting is controlled by Charisma)
+Fast Healing	Con 25
+Forge Epic Ring (I)	Forge Ring, Knowledge (arcana) 35 ranks, Spellcraft 35 ranks
+Gargantuan Wild Shape (W)	Ability to wild shape into a Huge animal
+Colossal Wild Shape (W)	Ability to wild shape into a Gargantuan creature
+Great Charisma	—
+Great Constitution	—
+Great Dexterity	—
+Great Intelligence	—
+Great Smiting	Cha 25, smite ability (from class feature or domain granted power)
+Great Strength	—
+Great Wisdom	—
+Group Inspiration	Perform 30 ranks, bardic music class feature
+Holy Strike	Smite evil class feature, any good alignment
+Ignore Material Components	Eschew Materials*, Spellcraft 25 ranks, ability to cast 9th-level arcane or divine spells
+Improved Alignment-Based Casting	Access to domain of Chaos, Evil, Good, or Law; alignment must match domain chosen, ability to cast 9th-level divine spells
+Improved Arrow of Death	Dex 19, Wis 19, Point Blank Shot, Precise Shot, arrow of death class feature
+Improved Aura of Courage	Cha 25, aura of courage class feature
+Improved Aura of Despair	Cha 25, aura of despair class feature
+Improved Combat Casting	Combat Casting, Concentration 25 ranks
+Improved Combat Reflexes	Dex 21, Combat Reflexes
+Improved Darkvision	Darkvision
+Improved Death Attack	Death attack class feature, sneak attack +5d6
+Improved Elemental Wild Shape (W)	Wis 25, ability to wild shape into an elemental
+Improved Favored Enemy	Five or more favored enemies
+Improved Heighten Spell (M)	Heighten Spell, Spellcraft 20 ranks
+Improved Ki Strike	Wis 21, Ki strike +3
+Improved Low-Light Vision	Low-light vision
+Improved Manifestation	Ability to manifest powers of the normal maximum level in at least one psionic class
+Improved Metamagic	Four metamagic feats, Spellcraft 30 ranks
+Improved Manyshot	Dex 19, base attack bonus +21, Manyshot*, Point Blank Shot, Rapid Shot
+Improved Sneak Attack	Sneak attack +8d6
+Improved Spell Capacity	Ability to cast spells of the normal maximum spell level in at least one spellcasting class
+Improved Spell Resistance	Must have spell resistance from a feat, class feature, or other permanent effect
+Improved Stunning Fist	Dex 19, Wis 19, Improved Unarmed Strike, Stunning Fist
+Improved Whirlwind Attack	Int 13, Dex 23, Dodge, Combat Expertise, Mobility, Spring Attack, Whirlwind Attack
+Incite Rage	Cha 25, greater rage class feature
+Infinite Deflection	Dex 25, Combat Reflexes, Deflect Arrows, Improved Unarmed Strike
+Inspire Excellence	Perform 30 ranks, bardic music class feature
+Instant Reload	Quick Draw, Rapid Reload*, Weapon Focus (crossbow type to be selected)
+Intensify Spell (M)	Empower Spell, Maximize Spell, Spellcraft 30 ranks, ability to cast 9th-level arcane or divine spells
+Keen Strike	Str 23, Wis 23, Improved Critical (unarmed strike), ki strike +3
+Vorpal Strike	Str 25, Wis 25, Improved Critical (unarmed strike), Improved Unarmed Strike, Keen Strike, Stunning Fist, ki strike +3
+Lasting Inspiration	Perform 25 ranks, bardic music class feature
+Legendary Climber	Dex 21, Balance 12 ranks, Climb 24 ranks
+Legendary Leaper	Jump 24 ranks
+Legendary Rider	Ride 24 ranks
+Legendary Tracker	Wis 25, Track, Knowledge (nature) 30 ranks, Survival 30 ranks
+Legendary Wrestler	Str 21, Dex 21, Improved Unarmed Strike, Escape Artist 15 ranks
+Lingering Damage	Sneak attack +8d6, crippling strike class feature
+Master Staff	Craft Staff, Spellcraft 15 ranks
+Master Wand	Craft Wand, Spellcraft 15 ranks
+Mighty Rage	Str 21, Con 21, greater rage class feature
+Mobile Defense	Dex 15, Dodge, Mobility, Spring Attack, defensive stance 5/day class feature
+Multispell	Quicken Spell, ability to cast 9th-level arcane or divine spells
+Multiweapon Rend	Dex 15, base attack bonus +9 three or more hands, Multidexterity, Multiweapon Fighting
+Music of the Gods	Cha 25, Perform 30 ranks, bardic music class feature
+Negative Energy Burst (D)	Cha 25, ability to rebuke or command undead, ability to cast inflict critical wounds, any evil alignment
+Overwhelming Critical	Str 23, Cleave, Great Cleave, Improved Critical (weapon to be chosen), Power Attack, Weapon Focus (weapon to be chosen)
+Devastating Critical	Str 25, Cleave, Great Cleave, Improved Critical (weapon to be chosen), Overwhelming Critical (weapon to be chosen), Power Attack, Weapon Focus (weapon to be chosen)
+Penetrate Damage Reduction	—
+Perfect Health	Con 25, Great Fortitude
+Perfect Multiweapon Fighting	Dex 25, three or more hands, Greater Multiweapon Fighting*, Multidexterity, Multiweapon Fighting
+Perfect Two-Weapon Fighting	Dex 25, Greater Two-Weapon Fighting*, Improved Two-Weapon Fighting, Two-Weapon Fighting
+Permanent Emanation	Spellcraft 25 ranks, ability to cast the spell to be made permanent
+Planar Turning	Wis 25, Cha 25, ability to turn or rebuke undead
+Polyglot	Int 25, Speak Language (five languages)
+Positive Energy Aura	Cha 25, ability to turn undead, ability to cast dispel evil
+Ranged Inspiration	Perform 25 ranks, bardic music class feature
+Rapid Inspiration	Perform 30 ranks, bardic music class feature
+Reactive Countersong	Combat Reflexes, Perform 30 ranks, bardic music class feature
+Reflect Arrows	Dex 25, Deflect Arrows, Improved Unarmed Strike
+Righteous Strike	Wis 19, Improved Unarmed Strike, Stunning Fist, any lawful alignment
+Ruinous Rage	Str 25, Power Attack, Sunder, rage 5/day
+Scribe Epic Scroll (I)	Scribe Scroll, Knowledge (arcana) 24 ranks, Spellcraft 24 ranks
+Self-Concealment	Dex 30, Hide 30 ranks, Tumble 30 ranks, improved evasion
+Shattering Strike	Epic Weapon Focus (unarmed strike), Weapon Focus (unarmed strike), Concentration 25 ranks, ki strike +3
+Sneak Attack of Opportunity	Sneak attack +8d6, opportunist class feature
+Spectral Strike	Wis 19, ability to turn or rebuke undead
+Spell Knowledge	Ability to cast the maximum spell level of an arcane spell-casting class
+Spell Opportunity	Combat Casting, Combat Reflexes, Quicken Spell, Spellcraft 25 ranks
+Spell Stowaway	Spellcraft 24 ranks, caster level 12th
+Spellcasting Harrier	Combat Reflexes
+Spontaneous Domain Access	Wis 25, Spellcraft 30 ranks, ability to cast 9th-level divine spells
+Spontaneous Spell	Spellcraft 25 ranks, ability to cast the maximum normal spell level of at least one spellcasting class
+Storm of Throws	Dex 23, Point Blank Shot, Quick Draw, Rapid Shot
+Superior Initiative	Improved Initiative
+Swarm of Arrows	Dex 23, Point Blank Shot, Rapid Shot, Weapon Focus (type of bow used)
+Tenacious Magic	Spellcraft 15 ranks, ability to cast the spell to be made tenacious
+Terrifying Rage	Intimidate 25 ranks, rage 5/day
+Thundering Rage	Str 25, rage 5/day
+Trap Sense	Search 25 ranks, Spot 25 ranks, ability to find traps as a rogue
+Two-Weapon Rend	Dex 15, base attack bonus +9, Improved Two-weapon Fighting, Two-Weapon Fighting
+Uncanny Accuracy	Dex 21, Point Blank Shot, Precise Shot, Spot 20 ranks
+Undead Mastery (D)	Cha 21, ability to rebuke or command undead
+Zone of Animation (D)	Cha 25, Undead Mastery, ability to rebuke or command undead
+Unholy Strike	Smite good class feature, any evil alignment
+Widen Aura of Courage	Cha 25, aura of courage class feature
+Widen Aura of Despair	Cha 25, aura of despair class feature
+
+(D) = Divine feat.
+(I) = Item creation feat.
+(M) = Metamagic feat.
+(W) = Wild feat.
+*New nonepic feat described below.
+
+ADDITIONAL MAGIC ITEM SPACE [EPIC]
+
+You can wear more magic items.
+
+Benefit: Choose one type of magic item that has a limit on the number you can simultaneously wear and gain its benefit, such as ring or belt. You can now wear one more magic item of this type and also gain its benefit.
+
+Normal: Without this feat, a character is limited to one headband, hat, or helmet; one pair of eye lenses or goggles; one cloak, cape, or mantle; one amulet, brooch, medallion, necklace, periapt, or scarab; one suit of armor; one robe; one vest, vestment, or shirt; one pair of bracers or bracelets; one pair of gloves or gauntlets; two rings; one belt; and one pair of boots.
+
+Special: You can gain this feat multiple times. Each time you take the feat, it applies to a new type of wearable magic item.
+ARMOR SKIN [EPIC]
+
+Your skin becomes like armor.
+
+Benefit: You gain a +2 natural armor bonus to Armor Class, or your existing natural armor bonus increases by 2. This feat does not stack with any natural armor bonus granted by magic items or nonpermanent magical effects.
+
+Special: A character can gain this feat multiple times Its effects stack.
+AUGMENTED ALCHEMY [EPIC]
+
+You can create alchemical items and substances that are much more powerful than normal.
+
+Prerequisites: Int 21, Craft (alchemy) 24 ranks.
+
+Benefit: Whenever creating an alchemical item or substance, you can choose to make it more powerful than normal by adding +20 to the DC required to create it and multiplying its price by 5. If the item or substance deals damage, double the damage dealt. If the item or substance doesn't deal damage, double the duration of [ its effect. If the item or substance doesn't deal damage and doesn't have a specific listed duration (or has an instantaneous duration), double all dimensions of its area. If the item or substance doesn't fit any of these categories, then it cannot be affected by this feat. See the Craft (alchemy) skill description earlier in this chapter for more information.
+AUTOMATIC QUICKEN SPELL [EPIC]
+
+You can cast any of your lesser spells with a moment's thought.
+
+Prerequisites: Quicken Spell, Spellcraft 30 ranks, ability to cast 9th-level arcane or divine spells.
+
+Benefit: You may cast all 0-, 1st-, 2nd-, and 3rd-level spells as quickened spells without using higher-level spell slots. The normal limit to the number of quickened spells you may cast per round applies. Spells with a casting time of more than 1 full round can't be quickened.
+
+Special: You can gain this feat multiple times. Each time you take the feat, the spells of your next three lowest spell levels can now be quickened with no adjustment to their spell slots. Thus, a wizard who took this feat twice could quicken his 0- through 6th-level spells with no adjustment to their spell slots. This feat doesn't increase the casting time for those spells that normally become full-round actions when cast in metamagic form (including bard spells, sorcerer spells, and spontaneously cast spells, such as a good cleric's cure spells).
+AUTOMATIC SILENT SPELL [EPIC]
+
+You can cast any of your lesser spells silently.
+
+Prerequisites: Silent Spell, Spellcraft 24 ranks, ability to cast 9th-level arcane or divine spells.
+
+Benefit: You may cast all 0-, 1st-, 2nd-, and 3rd-level spells as silent spells without using higher-level spell slots.
+
+Special: You can gain this feat multiple times. Each time you take the feat, the spells of your next three lowest spell levels can now be silenced with no adjustment to their spell slots. Thus, a wizard who took this feat twice could cast his 0- through 6th-level spells as silent spells with no adjustment to their spell slots. This feat doesn't increase the casting time for those spells that normally become full-round actions when cast in metamagic form (including sorcerer spells and spontaneously cast spells, such as a good cleric's cure spells). However, since bard spells can't be enhanced with the Silent Spell feat, they can't be affected by this feat either.
+AUTOMATIC STILL SPELL [EPIC]
+
+You can cast any of your lesser spells without gestures.
+
+Prerequisites: Still Spell, Spellcraft 27 ranks, ability to cast 9th-level arcane or divine spells.
+
+Benefit: You may cast all 0-, 1st-, 2nd-, and 3rd-level spells as stilled spells without using higher-level spell slots.
+
+Special: You can gain this feat multiple times. Each time you take the feat, the spells of your next three lowest spell levels can now be stilled with no adjustment to their spell slots. Thus, a wizard who took this feat twice could still his 0- through 6th-level spells with no adjustment to their spell slots. This feat doesn't increase the casting time for those spells that normally become full-round actions when cast in metamagic form (including bard spells, sorcerer spells, and spontaneously cast spells, such as a good cleric's cure spells).
+BANE OF ENEMIES [EPIC]
+
+Your attacks deal great damage to your favored enemies.
+
+Prerequisites: Survival 24 ranks, five or more favored enemies (as the ranger class feature).
+
+Benefit: Any weapon you wield against one of your favored enemies is treated as a bane weapon for that creature type (thus, its enhancement bonus is increased by +2 and it deals +2d6 points of damage). This ability doesn't stack with similar abilities (for instance, if the weapon is already a bane weapon).
+BEAST COMPANION [WILD] [EPIC]
+
+You can befriend a beast.
+
+Prerequisites: Beast Wild Shape, Knowledge (nature) 24 ranks, wild shape 6/day.
+
+Benefit: As the druid's animal companion ability, except that when you use animal friendship, the spell also applies to beasts. Despite the greater intelligence of beasts, companion beasts will not submit to tasks (or perform "tricks") that animals cannot accomplish. At most, you can have beast and animal companions whose combined HD are not more than twice your caster level.
+BEAST WILD SHAPE [WILD] [EPIC]
+
+You can wild shape into beast form.
+
+Prerequisites: Knowledge (nature) 24 ranks, wild shape 6/day.
+
+Benefit: You can use your normal wild shape ability to take the form of a beast. The size limitation is the same as your limitation on animal size. You gain any extraordinary abilities of the beast whose form you take.
+BLINDING SPEED [EPIC]
+
+You can trigger short bursts of great speed.
+
+Prerequisite: Dex 25.
+
+Benefit: You can act as if hasted for 5 rounds each day. The duration of the effect need not be consecutive rounds. Activating this power is a free action.
+
+Special: You can gain this feat multiple times. Each time you take the feat, it grants an additional 5 rounds of haste per day.
+BONUS DOMAIN [EPIC]
+
+You have access to one additional domain of spells.
+
+Prerequisites: Wis 21, ability to cast 9th-level divine spells.
+
+Benefit: Choose an additional domain from your deity's domain list. You now have access to that domain's spells and granted powers as normal for your domain spells.
+
+Special: You can gain this feat multiple times. Each time you take the feat, it applies to a different domain.
+BULWARK OF DEFENSE [EPIC]
+
+Prerequisites: Con 25, defensive stance 3/day.
+
+Benefit: Your defensive stance bonuses increase to +4 Strength, +6 Constitution, +4 resistance bonus on all saves, and +6 dodge bonus to AC.
+CHAOTIC RAGE [EPIC]
+
+Your rage is particularly damaging to lawful creatures.
+
+Prerequisites: Rage 5/day, chaotic alignment.
+
+Benefit: Any weapon you wield while in a rage is treated as a chaotic weapon (it deals +2d6 points of damage against creatures of lawful alignment). This ability does not stack with similar abilities (for instance, if the weapon is already a chaotic weapon).
+COLOSSAL WILD SHAPE [WILD] [EPIC]
+
+You can wild shape into animals of Colossal size.
+
+Prerequisite: The ability to wild shape into a Gargantuan creature.
+
+Benefit: You can use your wild shape to take the shape of a Colossal animal.
+
+Normal: Without this feat, you cannot wild shape into an animal of greater than Huge size.
+COMBAT ARCHERY [EPIC]
+
+You can fire a bow in melee safely.
+
+Prerequisites: Dodge, Mobility, Point Blank Shot.
+
+Benefit: You do not incur any attacks of opportunity for firing a bow when threatened.
+
+Normal: Without this feat, you incur an attack of opportunity from all opponents who threaten you when- ever you use a bow.
+CRAFT EPIC MAGIC ARMS AND ARMOR [ITEM CREATION] [EPIC]
+
+You can craft magic arms and armor of epic power.
+
+Prerequisites: Craft Magic Arms and Armor, Knowledge (arcana) 28 ranks, Spellcraft 28 ranks.
+
+Benefit: You can craft magic arms and armor which exceed the normal limits for such items (as stated in the DUNGEON MASTER's Guide). For instance, you could craft a magic sword with an enhancement bonus of greater than +5, with a total effective enhancement bonus greater than +10, or that required prerequisite spells of higher than 9th level. See Chapter 4: Epic Magic Items for examples of epic magic arms and armor.
+CRAFT EPIC ROD [ITEM CREATION] [EPIC]
+
+You can craft magic rods of epic power.
+
+Prerequisites: Craft Rod, Knowledge (arcana) 32 ranks, Spellcraft 32 ranks.
+
+Benefit: You can craft magic rods that exceed the normal limits for such items (as stated in this book and in the DUNGEON MASTER's Guide). For instance, you could craft a rod with an enhancement bonus greater than +5 or a rod with prerequisite spells of higher than 9th level. See Chapter 4: Epic Magic Items for examples of epic rods.
+CRAFT EPIC STAFF [ITEM CREATION] [EPIC]
+
+You can craft magic staffs of epic power.
+
+Prerequisites: Craft Staff, Knowledge (arcana) 35 ranks, Spellcraft 35 ranks.
+
+Benefit: You can craft staffs that exceed the normal limits for such items (as stated in this book and in the DUNGEON MASTER's Guide). For instance, you could craft a staff that cast spells greater than 9th level, or a staff with an enhancement bonus greater than +5. See Chapter 4: Epic Magic Items for examples of epic staffs.
+CRAFT EPIC WONDROUS ITEM [ITEM CREATION] [EPIC]
+
+You can craft wondrous items of epic power.
+
+Prerequisites: Craft Wondrous Item, Knowledge (arcana) 26 ranks, Spellcraft 26 ranks.
+
+Benefit: You can craft wondrous items that exceed the normal limits for such items (as stated in this book and in the DUNGEON MASTER's Guide). For instance, you could craft a cloak of Charisma with an enhancement bonus greater than +6 or an item that required prerequisite spells higher than 9th level. See Chapter 4: Epic Magic Items for examples of epic wondrous items.
+DAMAGE REDUCTION [EPIC]
+
+You can shrug off some damage from attacks.
+
+Prerequisite: Con 21.
+
+Benefit: You gain damage reduction 3/–. This does not stack with damage reduction granted by magic items or nonpermanent magical effects, but it does stack with any damage reduction granted by permanent magical effects, class features, or this feat itself.
+
+Special: A character can gain this feat multiple times. Each time you gain the feat, your damage reduction increases by 3.
+DEAFENING SONG [EPIC]
+
+Your bardic music deafens those nearby.
+
+Prerequisites: Perform 24 ranks, bardic music class feature.
+
+Benefit: You can use song or poetics to temporarily deafen all enemies within a 30-foot spread from you. A successful Fortitude save (DC 10 + 1/2 your class level + your Charisma modifier) negates the effect. The deafening effect lasts for as long as you continue the deafening song. You can choose to exclude any characters from this effect (usually your allies). You may sing, play, or recite a deafening song while taking other mundane actions, but not magical ones (see the bard's inspire courage ability for more details). You may keep up the deafening song for a maximum of 10 rounds. Using the deafening song counts as one of your uses of song or poetics for the day.
+DEATH OF ENEMIES [EPIC]
+
+You can instantly slay your favored enemies with a single strike.
+
+Prerequisites: Bane of Enemies, Survival 30 ranks, five or more favored enemies (as ranger class feature).
+
+Benefit: Any time you score a critical hit against one of your favored enemies, it must make a Fortitude save (DC 10 + 1/2 your ranger class level + your Wisdom modifier) or die instantly.
+
+Special: Creatures immune to critical hits can't be affected by this feat.
+DEVASTATING CRITICAL [EPIC]
+
+Choose one type of melee weapon, such as longsword or greataxe. With that weapon, you are capable of killing any creature with a single strike.
+
+Prerequisites: Str 25, Cleave, Great Cleave, Improved Critical (weapon to be chosen), Overwhelming Critical (weapon to be chosen), Power Attack, Weapon Focus (weapon to be chosen).
+
+Benefit: When using the weapon you have selected, whenever you score a critical hit the target must make a Fortitude save (DC 10 + 1/2 your character level + your Strength modifier) or die instantly. (Creatures immune to critical hits can't be affected by this feat.)
+
+Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different type of weapon.
+DEXTEROUS FORTITUDE [EPIC]
+
+You are able to resist physical attacks with exceptional agility.
+
+Prerequisites: Dex 25, slippery mind class feature.
+
+Benefit: Once per round, when targeted by an effect that requires a Fortitude saving throw, you may make a Reflex save instead to avoid the effect (evasion is not applicable).
+DEXTEROUS WILL [EPIC]
+
+You are able to resist compelling effects with exceptional agility.
+
+Prerequisites: Dex 25, slippery mind class feature.
+
+Benefit: Once per round, when targeted by an effect that requires a Will saving throw, you may make a Reflex save instead to avoid the effect (evasion is not applicable).
+DIMINUTIVE WILD SHAPE [WILD] [EPIC]
+
+You can wild shape into animals of Diminutive size.
+
+Prerequisite: Ability to wild shape into a Huge animal.
+
+Benefit: You can use your wild shape to take the shape of a Diminutive animal.
+
+Normal: Without this feat, you cannot wild shape into an animal of smaller than Tiny size.
+DIRE CHARGE [EPIC]
+
+You can make a full attack as part of a charge.
+
+Prerequisite: Improved Initiative.
+
+Benefit: If you charge a foe during the first round of combat (or the surprise round, if you are allowed to act in it), you can make a full attack against the opponent you charge.
+
+Normal: Without this feat, you may only make a single attack as part of a charge.
+DISTANT SHOT [EPIC]
+
+You can target anything you can see with a ranged weapon.
+
+Prerequisites: Dex 25, Far Shot, Point Blank Shot, Spot 20 ranks.
+
+Benefit: You may throw or fire a ranged weapon at any target within line of sight, with no penalty for range.
+DRAGON WILD SHAPE [WILD] [EPIC]
+
+You can take the form of a dragon.
+
+Prerequisites: Wis 30, Beast Wild Shape, Knowledge (nature) 30 ranks, wild shape 6/day.
+
+Benefit: You may use wild shape to change into a dragon (black, blue, green, red, white, brass, bronze, copper, gold, or silver). The size limitation is the same as your limitation on animal size. You gain all extraordinary and supernatural abilities of the dragon whose form you take.
+EFFICIENT ITEM CREATION [EPIC]
+
+Select an item creation feat. You can create magic items using that feat much more quickly than normal.
+
+Prerequisites: Item creation feat to be selected, Knowledge (arcana) 24 ranks, Spellcraft 24 ranks.
+
+Benefit: Select an item creation feat. Creating a magic item using that feat requires one day per 10,000 gp of the item's market price, with a minimum of one day.
+
+Normal: Without this feat, creating a magic item requires one day for each 1,000 gp of the item's market price.
+
+Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different item creation feat.
+ENERGY RESISTANCE [EPIC]
+
+You can resist the effects of a chosen type of energy.
+
+Benefit: Choose a type of energy (acid, cold, electricity, fire, or sonic). You gain resistance 10 to that type of energy, or your existing resistance to that type of energy increases by 10. This feat does not stack with energy resistance granted by magic items or nonpermanent magical effects.
+
+Special: A character can gain this feat multiple times, if the same type of energy is chosen, the effects stack.
+ENHANCE SPELL [METAMAGIC] [EPIC]
+
+You can increase the power limit of your damage-dealing spells.
+
+Prerequisite: Maximize Spell.
+
+Benefit: The damage cap for your spells increases by 10 dice (for spells that deal a number of dice of damage equal to your caster level, such as fireball) or by 5 dice (for spells that deal a number of dice of damage equal to half your level, such as searing light). An enhanced spell uses up a spell slot four levels higher than the spell's actual level. For example, an enhanced fireball has a damage cap of 20d6 (rather than 10d6). An enhanced searing light has a damage cap of 10d8 (rather than 5d8). This feat has no effect on spells that don't specifically deal a number of dice of damage equal to your level or half your level, even if the spell's effect is largely dictated by your level. Thus, it has no effect on magic missile (even though your level indicates how many missiles you fire), Melf's acid arrow (even though your level indicates how many rounds the acid deals damage), or produce flame (even though you add your level to the base 1d4 damage dealt).
+
+Normal: Without this feat, use the damage dice caps indicated in the spell's description.
+
+Special: You may gain this feat multiple times. Each time you select this feat, the damage cap increases by 10 dice or 5 dice, as appropriate to the spell, and the enhanced spell takes up a spell slot an additional four levels higher (thus, a twice-enhanced fireball would be an 11th-level spell).
+EPIC DODGE [EPIC]
+
+You are able to evade attacks with exceptional agility.
+
+Prerequisites: Dex 25, Dodge, Tumble 30 ranks, improved evasion, defensive roll class feature.
+
+Benefit: Once per round, when struck by an attack from an opponent you have designated as the object of your dodge, you may automatically avoid all damage from the attack.
+EPIC ENDURANCE [EPIC]
+
+You are capable of legendary feats of stamina.
+
+Prerequisites: Con 25, Endurance.
+
+Benefit: Whenever you make a check for performing a physical action that extends over a period of time (running, swimming, holding your breath, and so on), you get a +10 bonus on the check.
+EPIC FORTITUDE [EPIC]
+
+You have tremendously high fortitude.
+
+Benefit: You gain a +4 bonus on all Fortitude saving throws.
+EPIC INSPIRATION [EPIC]
+
+Your bardic music provides greater inspiration than normally possible.
+
+Prerequisites: Cha 25, Perform 30 ranks, bardic music class feature.
+
+Benefit: All bonuses granted by your bardic music inspiration abilities are doubled. For example, your inspire courage ability now grants a +4 morale bonus on saving throws against charm and fear effects and a +2 morale bonus on attack and damage rolls; your inspire competence now grants a +4 competence bonus on skill checks; and your inspire greatness ability now grants +4d10 Hit Dice, a +4 competence bonus on attacks, and a +2 competence bonus on Fortitude saves.
+
+Special: A character can gain this feat multiple times. Its effects stack. Remember that two doublings equals a tripling, and so forth.
+EPIC LEADERSHIP [EPIC]
+
+You attract more powerful cohorts and followers than normally possible.
+
+Prerequisites: Cha 25, Leadership, Leadership score 25.
+
+Benefit: You attract a cohort and followers as shown on Table 1–33: Epic Leadership.
+
+Normal: Without this feat, you must use Table 2–25: Leadership in the DUNGEON MASTER's Guide to determine your cohort and followers.
+EPIC PROWESS [EPIC]
+
+You gain great skill in combat.
+
+Benefit: Gain a +1 bonus on all attacks.
+
+Special: A character can gain this feat multiple times. Its effects stack.
+EPIC REFLEXES [EPIC]
+
+You have tremendously fast reflexes.
+
+Benefit: You gain a +4 bonus on all Reflex saving throw.
+EPIC REPUTATION [EPIC]
+
+Your reputation provides great bonuses on interactions with others.
+
+Benefit: You gain a +4 bonus on Bluff, Diplomacy, Gather Information, Intimidate, and Perform checks.
+EPIC SKILL FOCUS [EPIC]
+
+Choose a skill, such as Move Silently. You have a legendary knack with that skill.
+
+Prerequisite: 20 ranks in the skill selected.
+
+Benefit: You gain a +10 bonus on all skill checks with that skill.
+
+Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different skill.
+EPIC SPEED [EPIC]
+
+You can move much more quickly than a normal person
+
+Prerequisites: Dex 21, Run.
+
+Benefit: Your speed increases by 30 feet. This benefit does not stack with increased speed granted by magic items or nonpermanent magical effects.
+
+Special: This feat only functions when you are wearing medium armor, light armor, or no armor.
+EPIC SPELL FOCUS [EPIC]
+
+Choose a school of magic, such as Illusion. Your spells of that school are far more potent than normal.
+
+Prerequisites: Greater Spell Focus* and Spell Focus in the school selected, ability to cast at least one 9th-level spell of the school to be chosen.
+
+Benefit: Add +6 to the Difficulty Class for all saving throws against spells from the school of magic you select to focus on. This overlaps (does not stack with) the bonuses from Spell Focus and Greater Spell Focus.
+
+Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different school of magic. *This feat is presented in the Nonepic Feats section at the end of this chapter.
+EPIC SPELL PENETRATION [EPIC]
+
+Your spells are tremendously potent, breaking through spell resistance with ease.
+
+Prerequisites: Greater Spell Penetration*, Spell Penetration.
+
+Benefit: You get a +6 bonus on caster level checks to beat a creature's spell resistance. This overlaps (does not Stack with) the bonuses from Spell Penetration and Greater Spell Penetration. *This feat is presented in the Nonepic Feats section at the end of this chapter.
+EPIC SPELLCASTING [EPIC]
+
+You can create and cast spells that transcend the most powerful existing spells.
+
+Prerequisite: Spellcraft 24 ranks, Knowledge (arcana) 24 ranks, ability to cast 9th-level arcane spells. OR Spellcraft 24 ranks, Knowledge (religion) 24 ranks, ability to cast 9th-level divine spells. OR Spellcraft 24 ranks, Knowledge (nature) 24 ranks, ability to cast 9th-level divine spells.
+
+Benefit: You may develop and cast epic spells, as detailed in Chapter 2: Epic Spells. If you are an arcane spellcaster, you may cast a number of epic spells per day equal to your ranks in Knowledge (arcana) divided by 10. If you are a divine spellcaster, you may cast a number of epic spells per day equal to your ranks in Knowledge (religion) or Knowledge (nature) divided by 10.
+
+Special: If you meet more than one set of prerequisites, the limit on the number of spells you may cast per day is cumulative. For example, if you are a wizard/cleric, you may cast a number of arcane epic spells per day equal to your number of ranks in Knowledge (arcana), divided by ten, and a number of divine epic spells per day equal to your number of ranks in Knowledge (religion) or Knowledge (nature), divided by ten.
+EPIC TOUGHNESS [EPIC]
+
+You are preternaturally tough.
+
+Benefit: You gain +20 hit points.
+
+Special: A character can gain this feat multiple times. Its effects stack.
+EPIC WEAPON FOCUS [EPIC]
+
+Choose one type of weapon, such as greataxe. You are especially good at using this weapon.
+
+Prerequisite: Weapon Focus in the weapon to be chosen.
+
+Benefit: Add a +2 bonus to all attack rolls you make using the selected weapon.
+
+Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different type of weapon.
+EPIC WEAPON SPECIALIZATION [EPIC]
+
+Choose one type of weapon, such as greataxe. You deal extraordinary damage wielding this weapon.
+
+Prerequisites: Epic Weapon Focus, Weapon Focus, Weapon Specialization (all in the weapon to be chosen).
+
+Benefit: Add +4 to all damage you deal using the selected weapon. If the weapon is a ranged weapon, the damage bonus only applies if the target is within 30 feet.
+
+Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different type of weapon.
+EPIC WILL [EPIC]
+
+You have tremendously strong willpower.
+
+Benefit: You gain a +4 bonus on all Will saving throws.
+EXCEPTIONAL DEFLECTION [EPIC]
+
+You can deflect any type of ranged attack.
+
+Prerequisites: Dex 21, Wis 19, Deflect Arrows, Improved Unarmed Strike.
+
+Benefit: You can deflect any ranged attacks (including spells that require ranged touch attacks) as if they were arrows. If deflecting a spell, add the spell level to the DC to deflect the attack.
+EXTENDED LIFE SPAN [EPIC]
+
+You are exceptionally long-lived.
+
+Benefit: Add one-half the maximum result of your race's maximum age modifier to your normal middle age, old, and venerable age categories. For example, a human who took this feat would reach middle age at 58 years (rather than 38), old age at 73 years (instead of 53), and venerable age at 90 years (instead of 70). Calculate the character's maximum age using the new vener- able number. This feat can't lower your current age category (for instance, if you're already middle age but the feat pushes the middle age category to above your current age, you don't revert to adulthood).
+
+Special: You can gain this feat multiple times. Its effects stack.
 FAMILIAR SPELL [EPIC]
 
 Prerequisite: Int 25, familiar.
@@ -32,6 +592,68 @@ Prerequisite: Int 25, familiar.
 Benefit: Choose one spell you know of 8th level or lower, such as chain lightning or circle of death. Your familiar can now cast this spell once per day as a spell-like ability as a caster of a level equal to your caster level. You cannot bestow a spell upon your familiar if the spell normally has a material component cost of more than 1 gp, or any XP cost. Unpriced material components are considered negligible.
 
 Special: You can gain this feat multiple times. Each time you take the feat, you can give your familiar a new spell-like ability, or another daily use of the same spell-like ability.
+FAST HEALING [EPIC]
+
+You heal your wounds very quickly.
+
+Prerequisite: Con 25.
+
+Benefit: You gain fast healing 3, or your existing fast healing increases by 3. This feat does not stack with fast healing granted by magic items or nonpermanent magical effects.
+
+Special: This feat may be taken multiple times. Its effects stack.
+FINE WILD SHAPE [WILD] [EPIC]
+
+You can wild shape into animals of Fine size.
+
+Prerequisite: Ability to wild shape into a Diminutive creature.
+
+Benefit: You can use your wild shape to take the shape of a Fine animal.
+
+Normal: Without this feat, you cannot wild shape into an animal smaller than Tiny size.
+FORGE EPIC RING [ITEM CREATION] [EPIC]
+
+You can craft magic rings of epic power.
+
+Prerequisites: Forge Ring, Knowledge (arcana) 35 ranks, Spellcraft 35 ranks.
+
+Benefit: You can forge magic rings that exceed the normal limits for such items (as stated in this book and in the DUNGEON MASTER's Guide). For instance, you could craft a ring of protection that granted a deflection bonus of greater than +5 or an item that required prerequisite spells of higher than 9th level. See Chapter 4: Epic Magic Items for examples of epic rings.
+GARGANTUAN WILD SHAPE [WILD] [EPIC]
+
+You can wild shape into animals of Gargantuan size.
+
+Prerequisite: Ability to wild shape into a Huge animal.
+
+Benefit: You can use your wild shape to take the shape of a Gargantuan animal.
+
+Normal: Without this feat, you cannot wild shape into an animal greater than Huge size.
+GREAT CHARISMA [EPIC]
+
+Your powers of persuasion and leadership are greater than normal.
+
+Benefit: Your Charisma increases by 1 point.
+
+Special: You can gain this feat multiple times. Its effects stack.
+GREAT CONSTITUTION [EPIC]
+
+Your health and endurance are greater than normal.
+
+Benefit: Your Constitution increases by 1 point.
+
+Special: You can gain this feat multiple times. Its effects stack.
+GREAT DEXTERITY [EPIC]
+
+Your agility and coordination are greater than normal
+
+Benefit: Your Dexterity increases by 1 point.
+
+Special: You can gain this feat multiple times. Its effects stack.
+GREAT INTELLIGENCE [EPIC]
+
+Your powers of reason and learning are greater than normal.
+
+Benefit: Your Intelligence increases by 1 point.
+
+Special: You can gain this feat multiple times. Its effects stack.
 GREAT SMITING [EPIC]
 
 Prerequisites: Cha 25, smite ability (from class feature or domain granted power).
@@ -39,6 +661,108 @@ Prerequisites: Cha 25, smite ability (from class feature or domain granted power
 Benefit: Whenever you make a successful smite attack, add twice the appropriate level to damage (rather than just your level).
 
 Special: You may select this feat multiple times. Its effects stack. (Remember that two doublings equals a tripling, and so forth.)
+GREAT STRENGTH [EPIC]
+
+Your muscle and physical power are greater than normal.
+
+Benefit: Your Strength increases by 1 point.
+
+Special: You can gain this feat multiple times. Its effects stack.
+GREAT WISDOM [EPIC]
+
+Your willpower and insight are greater than normal.
+
+Benefit: Your Wisdom increases by 1 point.
+
+Special: You can gain this feat multiple times. Its effects stack.
+GROUP INSPIRATION [EPIC]
+
+You can inspire competence or greatness in more than one ally simultaneously.
+
+Prerequisite: Perform 30 ranks, bardic music class feature.
+
+Benefit: The number of allies you can affect with your inspire competence or inspire greatness bardic music ability doubles. When inspiring competence in multiple allies, you can choose different skills to inspire for different allies.
+
+Special: A character can gain this feat multiple times. Its effects stack. Remember that two doublings equals a tripling, and so forth.
+HINDERING SONG [EPIC]
+
+Your bardic music interferes with opposing spellcasters.
+
+Prerequisite: Deafening Song, Perform 27 ranks, bardic music class feature.
+
+Benefit: You can use song or poetics to hinder enemy spellcasters within a 30-foot spread from you. To successfully cast a spell within this area, a spellcaster must make a Concentration check as if she were casting defensively, and all such checks have a penalty equal to half your level. You can choose to exclude any characters from this effect (usually your allies). You may sing, play, or recite a hindering song while taking other mundane actions, but not magical ones (see the bard's inspire courage ability for more details). You may keep up the hindering song for a maximum of 10 rounds. Using the hindering song counts as one of your uses of song or poetics for the day.
+HOLY STRIKE [EPIC]
+
+Your attacks deal great damage to evil creatures.
+
+Prerequisites: Smite evil class feature, any good alignment.
+
+Benefit: Any weapon you wield is treated as a holy weapon (it deals +2d6 points of damage against creatures of evil alignment). This ability doesn't stack with similar abilities (for instance, if the weapon is already a holy weapon). In addition, the weapon is considered blessed, which means it has special effects on certain creatures.
+IGNORE MATERIAL COMPONENTS [EPIC]
+
+You need not use any material components in casting your spells.
+
+Prerequisites: Eschew Materials*, Spellcraft 25 ranks, ability to cast 9th-level arcane or divine spells.
+
+Benefit: You may cast your spells without any material components. This feat does not affect the need for a focus or divine focus. *This feat is presented in the Nonepic Feats section at the end of this chapter.
+IMPROVED ALIGNMENT-BASED CASTING [EPIC]
+
+Your spells of a particular alignment are more powerful than normal.
+
+Prerequisites: Access to domain of Chaos, Evil, Good, or Law, alignment must match domain chosen, ability to cast 9th-level divine spells.
+
+Benefit: Select an alignment-based domain (Chaos, Evil, Good, or Law) to which you have access. You cast spells with that alignment descriptor at +3 caster level.
+
+Special: This benefit overrides (does not stack with) the granted powers of the Chaos, Evil, Good, and Law domains. You may select this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different alignment-based domain to which you have access.
+IMPROVED ARROW OF DEATH [EPIC]
+
+Prerequisites: Dex 19, Wis 19, Point Blank Shot, Precise Shot, arrow of death class feature.
+
+Benefit: Add +2 to the DC of your arrows of death. This feat may be taken multiple times. Its effects stack.
+IMPROVED AURA OF COURAGE [EPIC]
+
+Your aura of courage is stronger than normal.
+
+Prerequisite: Cha 25, aura of courage class ability.
+
+Benefit: Your aura of courage grants a +8 morale bonus on saving throws against fear effects.
+IMPROVED AURA OF DESPAIR [EPIC]
+
+Your aura of despair is wider than normal.
+
+Prerequisite: Cha 25, aura of despair class ability.
+
+Benefit: Your aura of despair causes a –4 morale penalty on all saving throws.
+IMPROVED COMBAT CASTING [EPIC]
+
+You can cast spells while threatened without fear of being attacked.
+
+Prerequisites: Combat Casting, Concentration 25 ranks.
+
+Benefit: You don't incur attacks of opportunity for casting spells when threatened.
+IMPROVED COMBAT REFLEXES [EPIC]
+
+You can respond to any number of opponents who let their defenses down.
+
+Prerequisites: Dex 21, Combat Reflexes.
+
+Benefit: There is no limit to the number of attacks of opportunity you can make in one round. (You still can't make more than one attack of opportunity against a single person in a round.)
+IMPROVED DARKVISION [EPIC]
+
+Your ability to see in the dark is greater than normal.
+
+Prerequisite: Darkvision.
+
+Benefit: The range of your darkvision doubles. This feat does not stack with darkvision granted by magic items or nonpermanent magical effects.
+
+Special: This feat may be taken multiple times. Its effects stack. Remember that two doublings equals a tripling, and so on.
+IMPROVED DEATH ATTACK [EPIC]
+
+Prerequisites: Death attack class feature, sneak attack +5d6.
+
+Benefit: Add +2 to the DC of your death attack.
+
+Special: This feat may be taken multiple times. Its effects stack.
 IMPROVED ELEMENTAL WILD SHAPE [EPIC]
 
 Prerequisites: Wis 25, ability to wild shape into an elemental.
@@ -53,6 +777,55 @@ Prerequisite: Five or more favored enemies.
 Benefit: Add +1 to the bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and damage rolls against all your favored enemies.
 
 Special: This feat may be taken multiple times. Its effects stack.
+IMPROVED HEIGHTEN SPELL [METAMAGIC] [EPIC]
+
+You can cast a spell at any level above its own.
+
+Prerequisites: Heighten Spell, Spellcraft 20 ranks.
+
+Benefit: As Heighten Spell, but there is no limit to the level to which you can heighten the spell.
+
+Normal: Without this feat, a spell can only be heightened to a maximum of 9th level.
+IMPROVED KI STRIKE [EPIC]
+
+You can strike opponents with great damage reduction.
+
+Prerequisites: Wis 21, Ki strike +3.
+
+Benefit: Add +1 to the effective enhancement bonus of your unarmed attacks.
+
+Special: You can gain this feat multiple times. Its effects stack.
+IMPROVED LOW-LIGHT VISION [EPIC]
+
+The range of your low-light vision is greater than normal.
+
+Prerequisite: Low-light vision.
+
+Benefit: The range of your low-light vision doubles. This feat does not stack with low-light vision granted by magic items or nonpermanent magical effects.
+
+Special: This feat may be taken multiple times. Its effects stack. Remember that two doublings equals a tripling, and so on.
+IMPROVED MANIFESTATION [EPIC]
+
+You can manifest psionic powers more powerful than the normal limits of manifestation.
+
+Prerequisite: Ability to manifest powers of the normal maximum level in at least one psionic class.
+
+Benefit: When you select this feat, your metapsionic power point cost limit is increased by +2. For example, if you select this feat at 21st level, you could use metapsionic feats in conjunction with other powers so that you could spend a total of 22 power points on any single power. However, in order to manifest the power, your key ability score must be equal to or higher than the total power point cost minus 2. You must use this feat as a member of the class in which you can already manifest powers of the normal maximum level. For instance, a 5th-level psychic warrior/22nd-level psion couldn't advance her power point cost limit in psychic warrior, because she can't manifest powers of the normal maximum level for a psychic warrior. But she could advance her power cost limit for her psion powers. Additionally, you gain 19 power point when first taking this feat.
+
+Normal: Without this feat, a power altered by meta- | psionic feats cannot cost more power points than the manifester's level minus 1 (minimum 1).
+
+Special: You can gain this feat multiple times. Each time this feat is gained, your power point cost limit is increased by an additional +2 and you gain a number of power points equal to you previous benefit + 2. The Psionics Handbook has information on creating and playing psionic characters.
+IMPROVED MANYSHOT [EPIC]
+
+You can fire even more arrows as a single attack against a nearby target.
+
+Prerequisites: Dex 19, base attack bonus +21, Manyshot*, Point Blank Shot, Rapid Shot.
+
+Benefits: As Manyshot, but the number of arrows you can fire is limited only by your base attack bonus (two arrows, plus one arrow for every 5 points of base attack bonus above +6).
+
+Special: Regardless of the number of arrows you fire, you only apply precision-based damage (such as sneak attack damage or the ranger's favored enemy bonus) once. If you score a critical hit, only one of the arrows deals critical damage (your choice); all others deal normal damage.
+
+Normal: With the Manyshot feat, you are limited to a maximum of four arrows fired (when your base attack bonus is +16 or higher). *This feat is presented in the Nonepic Feats section at the end of this chapter.
 IMPROVED METAMAGIC [EPIC]
 
 Prerequisites: Four metamagic feats, Spellcraft 30 ranks.
@@ -74,6 +847,15 @@ Prerequisite: Ability to cast spells of the normal maximum spell level in at lea
 Benefit: When you select this feat, you gain one spell slot per day of any level up to one level higher than the highest level spell you can already cast in a particular class. For example, if a 21st-level wizard selected this feat, she would gain one wizard spell slot of any level up to 10th. The character must have the requisite ability score (10 + spell level) in order to cast a spell stored in such a slot. If the character has a high enough ability modifier to gain one or more bonus spells for this spell level, she also gains those bonus spells for this spell level. This feat can't grant spellcasting ability to a class that doesn't have spellcasting ability. A character must use the spell slot in a class of which she can already cast the maximum normal spell level. (For instance, a 5th-level ranger/22nd-level sorcerer couldn't add a ranger spell slot, because she can't cast the maximum normal spell level for ranger. She must add the spell slot to her sorcerer spells.)
 
 Special: You can gain this feat multiple times.
+IMPROVED SPELL RESISTANCE [EPIC]
+
+Your innate resistance to magical effects increases.
+
+Prerequisite: Must have spell resistance from a feat, class feature, or other permanent effect.
+
+Benefit: Your spell resistance increases by +2.
+
+Special: You can gain this feat multiple times. Its effects stack.
 IMPROVED STUNNING FIST [EPIC]
 
 Prerequisites: Dex 19, Wis 19, Improved Unarmed Strike, Stunning Fist.
@@ -81,11 +863,199 @@ Prerequisites: Dex 19, Wis 19, Improved Unarmed Strike, Stunning Fist.
 Benefit: Add +2 to the DC of your Stunning Attack.
 
 Special: This feat may be taken multiple times. Its effects stack.
+IMPROVED WHIRLWIND ATTACK [EPIC]
+
+You become a blurry whirlwind of attacks, striking out at all enemies near your position.
+
+Prerequisites: Int 13, Dex 23, Dodge, Combat Expertise, Mobility, Spring Attack, Whirlwind Attack.
+
+Benefit: As a full-round action, you may make one melee attack at your full base attack bonus against each opponent that you threaten.
+
+Normal: When using only the Whirlwind Attack feat, you can only attack opponents within 5 feet of you (regardless of the extent of the area you threaten).
+INCITE RAGE [EPIC]
+
+Prerequisites: Cha 25, greater rage class feature.
+
+Benefit: When you enter a rage, you can incite a barbarian rage in any or all allies within 60 feet. (Any ally who doesn't wish to become enraged is unaffected.) The ally gains +4 to Strength, +4 to Constitution, and a +2 morale bonus on Will saves, but takes a –2 penalty to AC, for as long as you remain raging. The rage of affected allies lasts a number of rounds equal to 3 + their Constitution modifier, regardless of whether they remain within 60 feet of you. This is otherwise identical with normal barbarian rage (including the fatigue at its end).
+
+Special: This is a mind-affecting effect.
+INFINITE DEFLECTION [EPIC]
+
+You can deflect an infinite number of projectiles.
+
+Prerequisites: Dex 25, Combat Reflexes, Deflect Arrows, Improved Unarmed Strike.
+
+Benefit: You may perform any number of deflections each round. See the Deflect Arrows feat in the Player's Handbook.
+INSPIRE EXCELLENCE [EPIC]
+
+You can improve the abilities of your comrades through your performance.
+
+Prerequisite: Perform 30 ranks, bardic music class feature.
+
+Benefit: You can use song or poetics to grant a bonus to one ability score to your allies. To be affected, an ally must hear the bard sing for 1 full round. The effect lasts as long as the bard sings and for 5 rounds after the bard stops singing (or 5 rounds after the ally can no longer hear the bard). While singing, the bard can fight but cannot cast spells, activate magic items by spell completion (such as scrolls), or activate magic items by com- mand word (such as wands). Each ally to be inspired gains a +4 competence bonus to the same ability score, which you must choose before you begin inspiring. For instance, you could grant all allies a bonus to Strength, or all allies a bonus to Constitution, but you couldn't grant some allies a bonus to Strength and some a bonus to Constitution with the same performance. Inspire excellence is a supernatural, mind-affecting ability. Using this feat counts as one of your uses of song or poetics for the day.
+
+Special: This feat is treated as a bardic music inspiration ability for purposes of feats that affect such abilities.
+INSTANT RELOAD [EPIC]
+
+Choose one type of crossbow, such as heavy crossbow, You can fire that type of crossbow as fast as a bow.
+
+Prerequisite: Quick Draw, Rapid Reload*, Weapon Focus (crossbow type to be selected).
+
+Benefit: You may fire the selected type of crossbow at your full normal attack rate. Effectively, you can reload your crossbow as fast as an archer can reload a bow. Reloading your crossbow does not provoke attacks of opportunity.
+
+Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different type of crossbow. *This feat is presented in the Nonepic Feats section at the end of this chapter.
+INTENSIFY SPELL [METAMAGIC] [EPIC]
+
+You can cast spells with exceptionally great effect.
+
+Prerequisites: Empower Spell, Maximize Spell, Spellcraft 30 ranks, ability to cast 9th-level arcane or divine spells.
+
+Benefit: All variable, numeric effects of an intensified spell are maximized, then doubled. An intensified spell deals twice maximum damage, cures twice the maximum number of hit points, affects twice the maximum number of targets, and so forth, as appropriate. For example, an intensified horrid wilting spell would deal 16 points of damage per caster level (up to a maximum of 400 points of damage at 25th level). Saving throws and opposed rolls (such as the one you make when you cast dispel magic) are not affected. An intensified spell uses up a spell slot seven levels higher than the spell's actual level. You can't combine the effects of this feat with any other feat that affects the variable, numeric effects of a spell, such as Empower Spell or Maximize Spell.
+KEEN STRIKE [EPIC]
+
+Your unarmed strikes become as sharp as blades.
+
+Prerequisites: Str 23, Wis 23, Improved Critical (unarmed strike), ki strike +3.
+
+Benefit: Your unarmed strike is considered to be a slashing keen weapon (and thus threatens a critical hit on a 19–20). (At your option, any unarmed strike can do bludgeoning damage instead, but it loses the keen quality.) This ability doesn't stack with similar abilities (for instance, if some other effect has already granted your unarmed strikes the keen special ability).
 LASTING INSPIRATION [EPIC]
 
 Prerequisites: Perform (any one) 25 ranks, bardic music class feature.
 
 Benefit: The effects of your bardic music inspiration abilities last for ten times as long as normal after you stop singing. This has no effect on inspiration abilities that have no duration after you stop singing (such as inspire competence).
+LEGENDARY CLIMBER [EPIC]
+
+You can climb rapidly much more easily than a normal person.
+
+Prerequisites: Dex 21, Balance 12 ranks, Climb 24 ranks.
+
+Benefit: You can ignore any check penalties applied for accelerated climbing or rapid climbing.
+
+Normal: Without this feat, you take a –5 penalty on Climb checks when attempting to cover your full speed in climbing distance in a round, or a –20 penalty when attempting to cover twice your speed in climbing distance in a round.
+LEGENDARY COMMANDER [EPIC]
+
+You attract and lead great armies of followers through sheer force of personality.
+
+Prerequisites: Cha 25, Epic Leadership, Leadership, Diplomacy 30 ranks, must rule own kingdom and have a stronghold.
+
+Benefit: Multiply the number of followers of each level that you can lead by 10. Thus, a Leadership score of 25 would allow you to lead 1,350 1st-level followers, 130 2nd-level followers, and so forth. This has no effect on cohorts.
+LEGENDARY LEAPER [EPIC]
+
+You can jump much farther than normal for your size.
+
+Prerequisite: Jump 24 ranks.
+
+Benefit: The distance of your jumps is not restricted by your height.
+LEGENDARY RIDER [EPIC]
+
+You can ride any mount without penalty (even bareback) and can control any mount in combat.
+
+Prerequisite: Ride 24 ranks.
+
+Benefit: You suffer no reduction in rank when riding an unfamiliar mount. You don't take a penalty on Ride checks when riding a mount without a saddle (bareback). You never need to make a Ride check to control a mount in combat (and even controlling a mount not trained for combat doesn't require an action).
+
+Normal: Without this feat, your rank is reduced by 2 or 5 when riding a different mount from what you are familiar with, you take a –5 penalty on Ride checks without a saddle, and you must make a Ride check to control a mount in combat (and controlling a light horse, pony, or heavy horse in combat requires a move-equivalent action).
+LEGENDARY TRACKER [EPIC]
+
+You can track prey across or through the water, or even through the air.
+
+Prerequisites: Wis 25, Track, Knowledge (nature) 30 ranks, Survival 30 ranks.
+
+Benefit: You can track creatures across water, underwater, or through the air by the minute disturbances they make and traces of their passage. This adds the surfaces of water, underwater, and air to the list of surfaces found under the Track feat in the Player's Handbook:
+
+Surface
+DC
+Water
+60
+Underwater
+80
+Air
+120
+LEGENDARY WRESTLER [EPIC]
+
+You are exceptionally proficient at grappling.
+
+Prerequisite: Str 21, Dex 21, Improved Unarmed Strike, Escape Artist 15 ranks.
+
+Benefit: You gain a +10 bonus on all grapple checks.
+
+Special: A monk can qualify for this feat without having the Improved Unarmed Strike feat.
+LINGERING DAMAGE [EPIC]
+
+Your sneak attacks continue to deal damage even after you strike.
+
+Prerequisite: Sneak attack +8d6, crippling strike class feature.
+
+Benefit: Any time you deal damage with a sneak attack, that target takes damage equal to your sneak attack bonus damage on your next turn as well.
+MAGICAL BEAST WILD SHAPE [WILD] [EPIC]
+
+You can wild shape into magical beast form.
+
+Prerequisites: Wis 25, Beast Wild Shape, Knowledge (nature) 27 ranks, wild shape 6/day.
+
+Benefit: You can use your normal wild shape ability to take the form of a magical beast. The size limitation is the same as your limitation on animal size. You gain all supernatural abilities of the magical beast whose form you take.
+MASTER STAFF [EPIC]
+
+You can activate a staff without using a charge.
+
+Prerequisite: Craft Staff, Spellcraft 15 ranks.
+
+Benefit: When you activate a staff, you can substitute a spell slot instead of using a charge. The spell slot must be one you have not used for the day, though you may lose a prepared spell to emulate a wand charge (you may not lose prepared spells from your school of specialty, if any). The spell slot lost must be equal to or higher in level than the specific spell stored in the staff, including any level-increasing metamagic enhancements. You cannot emu- late a charge for a staff function that does not match a specific spell. For example, you might want to save the charges on your staff of power because you do not want to go to the trouble of crafting another when the charges run out, and also because it allows you more options—you can memorize more utilitarian spells, trusting to the offensive power of your staff if conflict arises. You can use this feat to lose a 3rd-level prepared slot in order to active lightning bolt from the staff, but you can't use this feat to emulate a charge used for doubling the staff's melee damage (because that power doesn't match a specific spell).
+MASTER WAND [EPIC]
+
+You can activate a wand without using a charge.
+
+Prerequisite: Craft Wand, Spellcraft 15 ranks.
+
+Benefit: When you activate a wand, you can substitute a spell slot instead of using a charge. The spell slot must be one you have not used for the day, though you may lose a prepared spell to emulate a wand charge (you may not lose prepared spells from your school of specialty, if any). The spell slot lost must be equal to or higher in level than the spell stored in the wand, including any level-increasing metamagic enhancements. For example, if lightning bolt is on your class list and you find a wand of lightning bolt with 3 charges, you can expend unused spell slots instead of charges, thus extending the life of the wand.
+MIGHTY RAGE [EPIC]
+
+Your rage becomes even more powerful than normal.
+
+Prerequisites: Str 21, Con 21, greater rage class feature.
+
+Benefit: When you rage, you gain a +8 bonus to Strength and Constitution and a +4 morale bonus on Will saves. (These bonuses replace the normal rage bonuses.)
+MOBILE DEFENSE [EPIC]
+
+You can adjust your position while maintaining a defensive stance.
+
+Prerequisites: Dex 15, Dodge, Mobility, Spring Attack, defensive stance 5/day class feature.
+
+Benefit: While in a defensive stance, you may take one 5-foot adjustment each round without losing the benefits the stance.
+
+Normal: Without this feat, you can't move while in a defensive stance.
+MULTISPELL [EPIC]
+
+You can cast an additional quickened spell in a round.
+
+Prerequisites: Quicken Spell, ability to cast 9th-level arcane or divine spells.
+
+Benefit: You may cast one additional quickened spell in a round.
+
+Special: You can gain this feat multiple times. Its effects stack.
+MULTIWEAPON REND [EPIC]
+
+You can rend opponents when fighting with more than two limbs.
+
+Prerequisites: Dex 15, base attack bonus +9, three or more hands, Multidexterity, Multiweapon Fighting.
+
+Benefit: If you hit an opponent with two or more weapons (wielded in different hands) in the same round, you may automatically rend the opponent. This rending deals additional damage equal to the base damage of the smallest weapon that hit plus 1 1/2 times your Strength modifier. You can only rend once per round, regardless of how many successful attacks you make. For example, if you wield three weapons simultaneously you hit with any two of the three weapons in the same round, you would automatically rend your opponent for the appropriate damage.
+
+Special: This feat replaces the Two-Weapon Rend feat for creatures with more than two arms.
+MUSIC OF THE GODS [EPIC]
+
+You can use your bardic music to influence creatures immune to mind-affecting effects.
+
+Prerequisites: Cha 25, Perform 30 ranks, bardic music class feature.
+
+Benefit: Your bardic music can affect even those normally immune to mind-affecting effects. However, such creatures gain a +10 bonus on their Will saves to resist such effects.
+NEGATIVE ENERGY BURST [DIVINE] [EPIC]
+
+You can use your rebuke/command undead ability to unleash a burst of negative energy.
+
+Prerequisites: Cha 25, ability to rebuke or command undead, ability to cast inflict critical wounds, any evil alignment.
+
+Benefit: You can use one rebuke or command undead attempt to unleash a wave of negative energy in a 60-foot-burst. Roll a normal rebuke (or command) check, except that the negative energy burst affects living creatures rather than undead. Any creature that would be rebuked by this result gains one negative level. Any creature that would be commanded by this check gains two negative levels. The Fortitude save DC to remove these levels one day later is equal to 10 + 1/2 your effective turning level + your Charisma modifier.
 OVERWHELMING CRITICAL [EPIC]
 
 Choose one type of melee weapon, such as longsword or greataxe.
@@ -95,11 +1065,162 @@ Prerequisites: Str 23, Cleave, Great Cleave, Improved Critical (chosen weapon), 
 Benefit: When using the weapon you have selected, you deal an extra 1d6 points of damage on a successful critical hit. If the weapon's critical multiplier is x3, add an extra 2d6 points of damage instead, and if the multiplier is x4, add an extra 3d6 points of damage instead. (Creatures immune to critical hits can't be affected by this feat.)
 
 Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of weapon.
+PENETRATE DAMAGE REDUCTION [EPIC]
+
+You can bypass a creature's damage reduction.
+
+Benefit: Your attacks are made as if with an additional +2 bonus to their standard enhancement bonus. For instance, when attacking a creature with damage reduction 35/+3, you would only need a +1 weapon to bypass the damage reduction.
+
+Special: This feat does not actually confer an enhancement bonus; it only emulates one for the purpose of pen- etrating an opponent's damage reduction. The bonus conferred by Penetrate Damage Reduction stacks with the bonus conferred by Ki Strike.
+PERFECT HEALTH [EPIC]
+
+You are immune to normal diseases and common poisons.
+
+Prerequisite: Con 25, Great Fortitude.
+
+Benefit: You are immune to all nonmagical diseases, as well as to all poisons whose Fortitude save DC is 25 or less.
+PERFECT MULTIWEAPON FIGHTING [EPIC]
+
+A creature with three or more hands can fight with a weapon in each hand. The creature is allowed its full number of attacks with each extra weapon.
+
+Prerequisite: Dex 25, three or more hands, Greater Multiweapon Fighting*, Multidexterity, Multiweapon Fighting.
+
+Benefit: You can make as many attacks with each extra weapon as with your primary weapon, using the same base attack bonus. For example, a four-armed creature with this feat and a base attack of +18/+13/+8/+3 could make four attacks per round with his primary weapon and four attacks per round with each extra weapon, using this base attack bonus. You still take the normal penalties for fighting with two weapons.
+
+Normal: A creature without this feat can make only one attack per round with each extra weapon (or two attacks per round with each weapon if it has Multiweapon Fighting, or three attacks per round with each extra weapon if it has Greater Multiweapon Fighting). Each attack after the first extra attack has a cumulative –5 penalty.
+
+Special: This feat replaces the Perfect Two-Weapon Fighting feat for creatures with more than two arms (and functions identically to that feat if you have fewer than three arms). *This feat is presented in the Nonepic Feats section at the end of this chapter.
+PERFECT TWO-WEAPON FIGHTING [EPIC]
+
+You can attack with your off-hand weapon as frequently as with your primary weapon.
+
+Prerequisites: Dex 25, Greater Two-Weapon Fighting*, Improved Two-Weapon Fighting, Two-Weapon Fighting.
+
+Benefit: You can make as many attacks with your off-hand weapon as with your primary weapon, using the same base attack bonus. For example, a character with this feat and a base attack bonus of +18/+13/+8/+3 could make four attacks per round with his primary weapon and four attacks per round with his off-hand weapon using this base attack bonus. You still take the normal penalties for fighting with two weapons.
+
+Normal: Without this feat, you can only get a single attack with an off-hand weapon (or two attacks with an off-hand weapon if you have Improved Two-Weapon Fighting, or three attacks with an off-hand weapon if you have Greater Two-Weapon Fighting).
+
+Special: A ranger can qualify for this feat even if he hasn't taken Two-Weapon Fighting, but can only use it when wearing light armor or no armor, *This feat is presented in the Nonepic Feats section at the end of this chapter.
+PERMANENT EMANATION [EPIC]
+
+One of your personal emanation spells becomes permanent.
+
+Prerequisites: Spellcraft 25 ranks, ability to cast the spell to be made permanent.
+
+Benefit: Designate any one of your spells whose area is an mention from you, such as detect magic. This spell effect is permanent (though you can dismiss or restart it as a free action). Effects that would normally dispel you spell instead suppress it for 2d4 rounds.
+
+Special: This feat may be taken multiple times. Each time, you select a different spell to become permanent
 PLANAR TURNING [EPIC]
 
 Prerequisites: Wis 25, Cha 25, ability to turn or rebuke undead.
 
 Benefit: You can turn or rebuke outsiders as if they were undead. An outsider has effective turn resistance equal to half its spell resistance (round down). If you can turn undead, you turn (or destroy) all evil outsiders and rebuke (or command) all nonevil outsiders. If you can rebuke undead, you rebuke (or command) all evil outsiders and turn (or destroy) all nonevil outsiders.
+PLANT WILD SHAPE [WILD] [EPIC]
+
+You can wild shape into plant form.
+
+Prerequisites: Beast Wild Shape, Knowledge (nature) 24 ranks, wild shape 6/day.
+
+Benefit: You can use your normal wild shape ability to take the form of a plant. The size limitation is the same as your limitation on animal size.
+POLYGLOT [EPIC]
+
+You can speak, read, and write all languages.
+
+Prerequisites: Int 25, Speak Language (five languages).
+
+Benefit: You can speak all languages. If you're literate, you can also read and write all languages (not including magical script).
+POSITIVE ENERGY AURA [EPIC]
+
+You automatically turn (or even destroy) lesser undead.
+
+Prerequisites: Cha 25, ability to turn undead, ability to cast dispel evil.
+
+Benefit: Every undead creature that comes within 15 feet of you is automatically affected as if you had turned it. This doesn't cost a turning attempt, and you don't have to roll turning damage (it automatically affects all undead in a 15-foot burst), but it only turns undead with Hit Dice equal to or less than your effective cleric level minus 10 (and automatically destroys undead with Hit Dice equal to or less than your effective cleric level minus 20). For example, a 22nd-level cleric would automatically turn any nearby wights or wraiths and would automatically destroy any Medium skeletons or zombies that came near him, but would have to turn nightshades and the like normally. Just as with normal turning, you can't affect undead that have total cover relative to you.
+RANGED INSPIRATION [EPIC]
+
+You can use your bardic music at a greater range than normal.
+
+Prerequisite: Bardic music class feature, Perform 25 ranks.
+
+Benefit: Double the range of any bardic music ability that has a range. For instance, you can use counter- song to protect creatures within 60 feet of you (rather than 30 feet); you can fascinate a creature up to 180 feet away; and you can inspire competence or greatness in an ally up to 60 feet away. (If the creature must hear the bard to be affected by the ability, that requirement doesn't change regardless of any extended range the bard's ability may have.)
+
+Special: A character can gain this feat multiple times. Its effects stack. Remember that two doublings equals a tripling, and so forth.
+RAPID INSPIRATION [EPIC]
+
+You can inspire your allies with bardic music more quickly than normal.
+
+Prerequisite: Perform 25 ranks, bardic music class feature.
+
+Benefit: You can use any of your bardic music inspiration abilities as a standard action. The inspiration takes effect immediately after you conclude the action.
+REACTIVE COUNTERSONG [EPIC]
+
+You can use countersong as a reaction to a sonic or language-dependent magical attack.
+
+Prerequisite: Combat Reflexes, Perform 30 ranks, bardic music class feature.
+
+Benefit: You can begin a countersong at any time, even when it isn't your turn (much like a wizard who has readied a counterspell action), though you don't have to ready an action to do so. Thus, you could use the countersong as a reaction to a sonic or language-dependent magical attack. You can't use Reactive Countersong at the same time you are using another bardic music ability (though you could stop the other bardic music ability to begin Reactive Countersong if so desired).
+
+Normal: Without this feat, you can only use countersong on your turn.
+REFLECT ARROWS [EPIC]
+
+You reflect ranged attacks back upon the attacker.
+
+Prerequisites: Dex 25, Deflect Arrows, Improved Unarmed Strike.
+
+Benefit: When you deflect an arrow or other ranged attack, the attack is reflected back upon the attacker at your base ranged attack bonus.
+RIGHTEOUS STRIKE [EPIC]
+
+Your unarmed strikes are particularly damaging to chaotic creatures.
+
+Prerequisites: Wis 19, Improved Unarmed Strike, Stunning Fist, any lawful alignment.
+
+Benefit: Your unarmed strike is treated as a lawful weapon (it deals +2d6 points of damage against creatures of chaotic alignment). This ability doesn't stack with similar abilities (for instance, if some other effect has granted the lawful ability to your unarmed strike).
+RUINOUS RAGE [EPIC]
+
+While in a rage, you can deal tremendous damage to objects.
+
+Prerequisites: Str 25, Power Attack, Sunder, rage 5/day.
+
+Benefit: While in a rage, you ignore the hardness of any object you strike. Also, double your Strength bonus for the purposes of any Strength check made to break an object with sudden force rather than by dealing normal damage (including bursting bindings, such as ropes or manacles).
+SCRIBE EPIC SCROLL [ITEM CREATION] [EPIC]
+
+You can scribe scrolls of epic power.
+
+Prerequisites: Scribe Scroll, Knowledge (arcana) 24 ranks, Spellcraft 24 ranks.
+
+Benefit: You can scribe scrolls that exceed the normal limits for such items (as stated in this book and in the DUNGEON MASTER's Guide). For instance, you could scribe a scroll with spells of greater than 9th level, or a scroll with a caster level greater than 20th. Even this feat does not allow you to scribe a scroll with an epic spell (see Chapter 2: Epic Spells). Such magic defies the power of the written word and thus cannot be scribed into scroll form. See Chapter 4: Epic Magic Items for examples of epic scrolls.
+SELF-CONCEALMENT [EPIC]
+
+When in combat, your form becomes blurry and indistinct, making it difficult to land a blow against you.
+
+Prerequisites: Dex 30, Hide 30 ranks, Tumble 30 ranks, improved evasion.
+
+Benefit: Attacks against you have a 10% miss chance (the equivalent of one-quarter concealment). You lose this benefit whenever you would lose your Dexterity bonus to AC.
+
+Special: This feat may be taken multiple times. Each time it is taken, the miss chance increases by 10% to a maximum of 50% after it has been taken five times.
+SHATTERING STRIKE [EPIC]
+
+You can shatter objects with your unarmed strike.
+
+Prerequisites: Epic Weapon Focus (unarmed strike), Weapon Focus (unarmed strike), Concentration 25 rank, ki strike +3.
+
+Benefit: When using an unarmed strike to attempt to break an object with sudden force (rather than by dealing normal damage), make a Concentration check rather than a Strength check. The break DC remains the same. Using Shattering Strike is a full-round action that incurs attacks of opportunity. You can't use Shattering Strike to escape bonds (unless you are so bound as to allow you to make an unarmed strike against your bindings, such as when you are bound by a length of chain).
+SNEAK ATTACK OF OPPORTUNITY [EPIC]
+
+Whenever your opponent lets his guard down, you can make a sneak attack.
+
+Prerequisites: Sneak attack +8d6, opportunist class feature.
+
+Benefit: Any attack of opportunity you make is considered a sneak attack.
+SPECTRAL STRIKE [EPIC]
+
+You can strike incorporeal creatures as if they were solid.
+
+Prerequisites: Wis 19, ability to turn or rebuke undead.
+
+Benefit: Your attacks deal damage normally against incorporeal creatures.
+
+Normal: Without this feat, even attacks that can damage an incorporeal creature have a 50% chance to deal no damage.
 SPELL KNOWLEDGE [EPIC]
 
 Prerequisite: At least one level in the chosen arcane spellcasting class and the ability to cast at least one spell in that class.
@@ -109,8 +1230,158 @@ Benefit: You learn two new arcane spells of any level up to the maximum level yo
 Table ruling: Choose any arcane spell. Use the receiving class list level when available; otherwise use the confirmed arcane source list level. Choose an eligible arcane casting class independently of the class gained at level-up. If Wizard is chosen, accessible spellbook space for both spells is a prerequisite and both spells are inscribed automatically. Other tracks do not require spellbook space. Wizard prohibited schools still apply.
 
 Special: You can gain this feat multiple times.
+SPELL OPPORTUNITY [EPIC]
+
+You can cast a touch spell as an attack of opportunity.
+
+Prerequisites: Combat Casting, Combat Reflexes, Quicken Spell, Spellcraft 25 ranks.
+
+Benefit: Whenever you are allowed an attack of opportunity, you may cast (and attack with) a touch spell as your attack of opportunity. This incurs attacks of opportunity just as if you had cast the spell normally.
+
+Normal: Without this feat, you can only make a melee attack as an attack of opportunity,
+SPELL STOWAWAY [EPIC]
+
+Choose a spell-like ability you possess or a spell you can cast. You gain the benefits of this magic whenever it is used near you.
+
+Prerequisites: Spellcraft 24 ranks, caster level 12th.
+
+Benefit: You are attuned to the magic you chose. If another spellcaster within 300 feet of you uses this magic, you also immediately gain the magic's effect as if it had been used on you by the same caster. You must have direct line of effect to the spellcaster in order to gain the benefit of the attuned magic (though you do not have to know the spellcaster is present, and you can be flat-footed). The magic's duration, effect, and other specifics are determined by its original caster's level.
+
+Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different spell or spell-like ability.
+SPELLCASTING HARRIER [EPIC]
+
+Spellcasters you threaten find it difficult to cast defensively.
+
+Prerequisite: Combat Reflexes.
+
+Benefit: Any spellcaster you threaten in melee takes a penalty on Concentration checks made to cast defensively equal to 1/2 your level.
+SPONTANEOUS DOMAIN ACCESS [EPIC]
+
+Select a domain of spells you have access to. You can spontaneously convert spells into spells of this domain.
+
+Prerequisites: Wis 25, Spellcraft 30 ranks, ability to cast 9th-level divine spells.
+
+Benefit: You may spontaneously convert any prepared cleric spell (except a domain spell) into a domain spell of the same level in the selected domain, just as a cleric channels energy to convert spells into cure spells.
+
+Special: You can gain this feat multiple times. Each time you take the feat, it applies to a different domain.
+SPONTANEOUS SPELL [EPIC]
+
+Select a spell you can cast. You can spontaneously convert spells of that spell's level into that spell.
+
+Prerequisite: Spellcraft 25 ranks, ability to cast the maximum normal spell level of at least one spellcasting class.
+
+Benefit: You may spontaneously convert any prepared spell of the selected spell's level into the selected spell, just as a cleric channels energy to convert spells into cure spells.
+
+Special: You can gain this feat multiple times. Each time you take the feat, it applies to a different spell.
+STORM OF THROWS [EPIC]
+
+You become a flurry of thrown weapons, targeting all nearby opponents.
+
+Prerequisite: Dex 23, Point Blank Shot, Quick Draw, Rapid Shot.
+
+Benefit: As a full-round action, you may throw a light weapon at your full base attack bonus at each opponent within 30 feet. All light weapons thrown need not be the same type; for instance, a human could throw a mix of daggers, darts, and throwing axes.
+SUPERIOR INITIATIVE [EPIC]
+
+You can react even more quickly than normal in a fight.
+
+Prerequisite: Improved Initiative.
+
+Benefit: You get a +8 bonus on initiative checks. This bonus overlaps (does not stack with) the bonus from Improved Initiative.
+SWARM OF ARROWS [EPIC]
+
+You can fire a veritable storm of arrows at nearby opponents.
+
+Prerequisites: Dex 23, Point Blank Shot, Rapid Shot, Weapon Focus (type of bow used).
+
+Benefit: As a full-round action, you may fire an arrow at your full base attack bonus at each opponent within 30 feet.
+TENACIOUS MAGIC [EPIC]
+
+Choose one of your spells or spell-like abilities. That magic cannot be dispelled, only suppressed.
+
+Prerequisites: Spellcraft 15 ranks.
+
+Benefit: Choose one spell you know or spell-like ability you possess, such as improved invisibility or stoneskin. Whenever the chosen form of magic would otherwise end due to a dispel effect, the magic is instead only suppressed for 1d4 rounds. The magic still ends when its duration expires, but the suppressed rounds do not count against its duration. You can dismiss your own spell or spell-like ability (if dismissible) or dispel your own tenacious magic normally.
+
+Special: You can gain this feat multiple times. Each time you take the feat, it applies to a different spell or spell-like ability.
 TERRIFYING RAGE [EPIC]
 
 Prerequisites: Intimidate 25 ranks, rage 5/day.
 
 Benefit: While you are raging, any enemy that views you must make a Will save opposed by your Intimidate check or become panicked (if it has HD less than your character level) or shaken (if it has HD equal to or up to twice your character level) for 4d6 rounds. An enemy with Hit Dice greater than twice your character level is not affected by this feat.
+THUNDERING RAGE [EPIC]
+
+Your rage attacks can cause thunderous roars that can deafen opponents.
+
+Prerequisites: Str 25, rage 5/day.
+
+Benefit: Any weapon you wield while in a rage is treated as a thundering weapon (see the DUNGEON MASTER's Guide). The DC of the Fortitude save to resist deafness is equal to 10 + 1/2 your level. This ability does not stack with similar abilities (for instance, if the weapon is already a thundering weapon).
+TRAP SENSE [EPIC]
+
+You can sense nearby traps even if not actively searching for them.
+
+Prerequisites: Search 25 ranks, Spot 25 ranks, ability to find traps as a rogue.
+
+Benefit: If you pass within 5 feet of a trap, you are entitled to a Search check to notice it as if you were actively looking for it.
+TWO-WEAPON REND [EPIC]
+
+You can rend opponents when fighting with two weapons.
+
+Prerequisites: Dex 15, base attack bonus +9, Improved Two-Weapon Fighting, Two-Weapon Fighting.
+
+Benefit: If you hit an opponent with a weapon in each hand in the same round, you may automatically rend the opponent. This deals additional damage equal to the base damage of the smaller weapon plus 1 1/2 times your Strength modifier. Base weapon damage includes an enhancement bonus on damage, if any. You can only rend once per round, regardless of how many successful attacks you make. For example, when wielding a longsword and a short sword simultaneously, if you hit with the longsword and the short sword in the same round, you would automatically rend your opponent for 1d6 plus 1 1/2 times your Strength modifier in points of damage.
+UNCANNY ACCURACY [EPIC]
+
+You can ignore anything less than total cover or total concealment when using ranged weapons.
+
+Prerequisites: Dex 21, Point Blank Shot, Precise Shot, Spot 20 ranks.
+
+Benefit: When throwing or shooting a ranged weapon, you can ignore any cover bonus to the target's AC (up to a maximum of nine-tenths cover) or any miss chance conferred by the target's concealment (up to a maximum of nine-tenths concealment). If the target has total concealment or total cover, the AC bonus or miss chance applies normally.
+UNDEAD MASTERY [DIVINE] [EPIC]
+
+You can command a greater number of undead than normal.
+
+Prerequisites: Cha 21, ability to rebuke or command undead.
+
+Benefit: You may command up to ten times your level in HD of undead.
+UNHOLY STRIKE [EPIC]
+
+Your attacks deal great damage to good creatures.
+
+Prerequisites: Smite good class feature, any evil alignment.
+
+Benefit: Any weapon you wield is treated as a unholy weapon (it deals +2d6 points of damage against creatures of good alignment). This ability doesn't stack with similar abilities (for instance, if the weapon is already an unholy weapon).
+VERMIN WILD SHAPE [WILD] [EPIC]
+
+You can wild shape into vermin form.
+
+Prerequisites: Beast Wild Shape, Knowledge (nature) 24 ranks, wild shape 6/day.
+
+Benefit: You can use your normal wild shape ability to take the form of a vermin. The size limitation is the same as your limitation on animal size.
+VORPAL STRIKE [EPIC]
+
+Your unarmed strikes can behead your opponents.
+
+Prerequisites: Str 25, Wis 25, Improved Critical (unarmed strike), Improved Unarmed Strike, Keen Strike, Stunning Fist, ki strike +3.
+
+Benefit: Your unarmed strike is considered to be a slashing vorpal weapon. (At your option, any unarmed strike can do bludgeoning damage instead, but it loses the vorpal quality.) This ability doesn't stack with similar abilities (for instance, if some other effect has already granted your unarmed strikes the vorpal quality).
+WIDEN AURA OF COURAGE [EPIC]
+
+Your aura of courage is wider than normal.
+
+Prerequisite: Cha 25, aura of courage class ability.
+
+Benefit: Your aura of courage extends to all allies within 100 feet of you.
+WIDEN AURA OF DESPAIR [EPIC]
+
+Your aura of despair is wider than normal.
+
+Prerequisite: Cha 25, aura of despair class ability.
+
+Benefit: Your aura of despair extends to all allies within 100 feet of you.
+ZONE OF ANIMATION [DIVINE] [EPIC]
+
+You can channel negative energy to animate undead.
+
+Prerequisite: Cha 25, Undead Mastery, ability to rebuke or command undead.
+
+Benefit: You can use a rebuke or command undead attempt to animate corpses within range of your rebuke or command attempt. You animate a total number of HD of undead equal to the number of undead that would be commanded by your result (though you can't animate more undead than there are available corpses within range). You can't animate more undead with any single attempt than the maximum number you can command (including any undead already under your command). These undead are automatically under your command, though your normal limit of commanded undead still applies. If the corpses are relatively fresh, the animated undead are zombies. Otherwise, they are skeletons.

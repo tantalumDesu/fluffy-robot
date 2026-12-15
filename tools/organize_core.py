@@ -463,12 +463,36 @@ def aerial_movement():
 def feats():
     for file in ('FEATS.txt', 'EPIC FEATS.txt'):
         text = lines(file)
-        headers = [(i, m) for i, line in enumerate(text) if (m := re.fullmatch(r"([A-Z][A-Z0-9 (),'\'/-]+)\s+\[([^\]]+)\]", line.strip()))]
+        headers = [(i, m) for i, line in enumerate(text) if (m := re.fullmatch(r"([A-Z][A-Z0-9 (),'\'/-]+)\s+((?:\[[^\]]+\]\s*)+)", line.strip()))]
         for j, (i, match) in enumerate(headers):
-            name, category = match.groups()
+            name, brackets = match.groups()
+            tags = re.findall(r'\[([^\]]+)\]', brackets)
+            # Printed type first (WILD, METAMAGIC, ITEM CREATION, DIVINE); the
+            # [EPIC] marker is redundant with the file the block came from.
+            category = next((tag for tag in tags if tag != 'EPIC'), 'EPIC')
             end = headers[j + 1][0] if j + 1 < len(headers) else len(text)
             yield dict(id=slug(name), name=name.strip(), category=category, epic=file.startswith('EPIC'),
                        text='\n'.join(text[i + 1:end]).strip(), automation='reference', source=source(file, line=i + 1))
+
+
+def epic_feat_table(lines, source):
+    """Table 1-36 (EPIC FEATS.txt): printed epic feat rows in table order.
+
+    The name cells carry the printed type markers (W), (M), (D), (I); they are
+    split into a typeTag field, never dropped. Row order is the print order.
+    """
+    file = 'EPIC FEATS.txt'
+    rows, rows_by_id = [], {}
+    for line, cells in table(file, 'Table: Epic Feats'):
+        name, prerequisites = cells[0], cells[1]
+        match = re.match(r'^(.*?)\s*\(([WMID])\)$', name)
+        record = dict(name=re.sub(r'\s*\([WMID]\)$', '', name), prerequisites=prerequisites,
+                      featId=slug(re.sub(r'\s*\([WMID]\)$', '', name)),
+                      typeTag=match.group(2) if match else None,
+                      source=source(file, line=line))
+        rows.append(record)
+        rows_by_id[record['featId']] = record
+    return dict(source=source(file, heading='Table: Epic Feats'), rows=rows, rowsById=rows_by_id)
 
 
 def _variant_sections(file, marker):
@@ -3093,6 +3117,12 @@ def build(old):
         'improved-spell-capacity': dict(slotsPerPick=1, aboveCurrentMaximum=1, grantsKnownSpells=False),
         'spell-knowledge': dict(spellsPerPick=2, anyArcaneList=True, grantsSlots=False,
                                 automaticInscriptionForWizardTrack=True, preferReceivingListLevel=True),
+        'epic-spellcasting': dict(
+            grantsSpellDevelopment=True,
+            slotsPerDay=dict(divisor=10, tracks=[
+                dict(tradition='arcane', knowledgeSkillId='knowledge:arcana'),
+                dict(tradition='divine', knowledgeSkillIds=['knowledge:religion', 'knowledge:nature'])]),
+            cumulativeAcrossQualifyingTracks=True),
     }
     epic_spells, epic_spell_rules = epic_spell_catalog(lines, source)
     groups['magic']['epicSpells'] = epic_spells
@@ -3693,6 +3723,7 @@ def build(old):
                                                 accessory_tables=accessory_tables['tablesById'],
                                                 goods=treasure_goods_catalog()),
                 feats={'byId': feat_records, 'categoriesById': feat_categories,
+                         'epicFeatTable': epic_feat_table(lines, source),
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
                              source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},
