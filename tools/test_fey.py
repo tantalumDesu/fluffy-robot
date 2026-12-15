@@ -76,7 +76,7 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual((grig['hitDice'], grig['hitDieSize'], grig['hitDiceFraction']), (1, 6, 0.5))
         self.assertEqual((grig['armorClass'], grig['challengeRating']), (18, 1))
         self.assertEqual(grig['spellResistance'], 17)
-        self.assertEqual(grig['damageReduction'], dict(amount=5, damageType='cold iron'))
+        self.assertEqual(grig['damageReduction'], dict(amount=5, damageType='cold iron', kind='supernatural'))
         self.assertEqual(grig['levelAdjustment'], '+3')
         self.assertEqual(grig['flySpeedFt'], 40)
 
@@ -93,7 +93,7 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual(pixie['challengeRatingText'], '4 (5 with irresistible dance)')
         self.assertEqual(pixie['levelAdjustment'], '+4 (+6 with irresistible dance)')
         self.assertEqual(pixie['spellResistance'], 15)
-        self.assertEqual(pixie['damageReduction'], dict(amount=10, damageType='cold iron'))
+        self.assertEqual(pixie['damageReduction'], dict(amount=10, damageType='cold iron', kind='supernatural'))
 
     def test_the_nymph_has_no_spell_resistance_as_transcribed(self):
         """The 3.5 SRD nymph block itself carries no SR line (the SQ line is
@@ -101,7 +101,7 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         wild empathy'); the typed value stays None."""
         nymph = FEY['nymph']
         self.assertIsNone(nymph['spellResistance'])
-        self.assertEqual(nymph['damageReduction'], dict(amount=10, damageType='cold iron'))
+        self.assertEqual(nymph['damageReduction'], dict(amount=10, damageType='cold iron', kind='supernatural'))
         self.assertEqual((nymph['fort'], nymph['ref'], nymph['will']), (7, 12, 12))
         self.assertIn('unearthly grace', nymph['specialQualityNames'])
 
@@ -110,7 +110,7 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual(satyr['challengeRatingText'], '2 (without pipes) or 4 (with pipes)')
         self.assertEqual(satyr['challengeRating'], 2)
         self.assertEqual(satyr['levelAdjustment'], '+2')
-        self.assertEqual(satyr['damageReduction'], dict(amount=5, damageType='cold iron'))
+        self.assertEqual(satyr['damageReduction'], dict(amount=5, damageType='cold iron', kind='supernatural'))
 
     def test_the_dryad_attack_alternatives(self):
         dryad = FEY['dryad']
@@ -126,7 +126,7 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual(leshay['initiative'], 21)
         self.assertEqual(leshay['spellResistance'], 42)
         self.assertEqual(leshay['damageReduction'],
-                         dict(amount=15, damageType='epic and cold iron'))
+                         dict(amount=15, damageType='epic and cold iron', kind='supernatural'))
         self.assertEqual(leshay['immunities'], ['poison', 'disease'])
         self.assertEqual(leshay['averageHitPoints'], 825)
 
@@ -136,7 +136,7 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual(hunter['initiativeText'], '+19 (+11 Dex, +8 Superior Initiative)')
         self.assertEqual(hunter['spellResistance'], 36)
         self.assertEqual(hunter['damageReduction'],
-                         dict(amount=10, damageType='epic and cold iron'))
+                         dict(amount=10, damageType='epic and cold iron', kind='supernatural'))
         self.assertEqual(hunter['immunities'], ['cold'])
         self.assertEqual(hunter['vulnerabilities'], ['fire'])
         self.assertEqual(hunter['averageHitPoints'], 759)
@@ -152,7 +152,7 @@ class ProseVerifiedPinsTest(unittest.TestCase):
                          dict(count=1, name='hoof', attackBonus=17, damageText='3d6+6'))
         self.assertEqual(steed['fullAttackText'], '2 hooves +17 (3d6+6) melee, bite +15 (5d8+3) melee')
         self.assertEqual(steed['spellResistance'], 20)
-        self.assertEqual(steed['damageReduction'], dict(amount=5, damageType='magic and cold iron'))
+        self.assertEqual(steed['damageReduction'], dict(amount=5, damageType='magic and cold iron', kind='supernatural'))
         self.assertEqual(steed['immunities'], ['cold'])
         self.assertEqual(steed['vulnerabilities'], ['fire'])
         self.assertEqual(steed['hitDiceText'], '12d10+36 (102 hp)')

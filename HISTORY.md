@@ -8,6 +8,29 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — errata application: the 14 divergent items reach the errata'd state
+
+Per the batch ruling ("apply all errata — everything ledgered in ERRATA-AUDIT.md"), the 5
+not-applied + 9 partial items were applied to canon: the DR guideline paragraph and type bullets
+land in `SPECIAL ABILITIES.txt` with the classification typed as `damageReduction.kind`
+(`extraordinary`/`supernatural`; types the guideline does not address stay unclassified) and
+recorded as `mechanics.rules.damage-reduction-type-classification`; `EPIC DRUID.txt` and
+`EPIC RANGER.txt` carry the errata'd companion paragraphs and `progression.animalCompanionEpic` is
+the typed ladder 18/3 (+2 HD, +2 natural armor, +1 Str/Dex, +1 trick); phasm and yuan-ti lose the
+second Change Shape sentence; `MAGICAL WEAPONS.txt` loses the hardness first sentence and
+`MAGICAL WEAPON TABLES.txt` gains the vorpal reroll clause; wild shape gains "(see the Monster
+Manual)" and "regain **lost** hit points"; Animal Shapes gains "in the Monster Manual"; the planetar
+gains Change Shape (Su) and loses polymorph; the girallon paragraph reads 2d4+9 (only
+`MONSTER MANUAL G.txt:741` was wrong — `ANIMALS.txt:415` was already right); the beholder's bite is
++7 (2d4) and the gauth's +3 (1d6–1) per the "+5 to its bite attacks" rule (the beholder line was
+`+2 (2d4)`, not `–2`); Changing Form's sentences 3–5 are deleted; and the mind flayer gains the
+"Telepathy (Su): …within 100 ft. that has a language." paragraph. `ERRATA-AUDIT.md` §7 records the
+per-item dispositions plus the two corrections to the audit's own claims (girallon, beholder). The
+13 not-held items stay out of scope; the four transcription anomalies stay held. Verification:
+generator builds clean, source/audit/tally green, the full suite (2,976 tests) passes with `kind`
+pins updated across the monster tests and the wild-shape guards moved to the errata'd sentence, and
+the docs gates are green.
+
 ## 2026-12-15 — errata audit: core sourcebook errata vs canon and dnd-core
 
 The full v.3.5 core-book errata (PHB/DMG/MM) arrived in chat (`Errata.txt`, 69 entries) and was

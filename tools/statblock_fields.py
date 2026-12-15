@@ -412,6 +412,29 @@ def special_quality_coverage(names, defenses):
     return result
 
 
+_DR_SUPERNATURAL_TYPES = {'silver', 'cold iron', 'magic', 'chaotic', 'lawful', 'holy', 'unholy'}
+_DR_EXTRAORDINARY_TYPES = {'slashing', 'piercing', 'bludgeoning', 'adamantine', '\u2013', '--'}
+
+
+def damage_reduction_kind(damage_type):
+    """Classify a damage-reduction type line as extraordinary or supernatural.
+
+    The Monster Manual errata of 2003-12-11 walks the type list: damage
+    reduction not overcome by a special material (bludgeoning, slashing,
+    piercing, or adamantite) is Extraordinary; damage reduction overcome
+    only by special materials or magic (silver, cold iron, magic, chaotic,
+    lawful, holy, unholy) is Supernatural. The errata does not address
+    alignments like good or evil, or epic; those stay unclassified (None)
+    rather than guessing.
+    """
+    parts = set(re.split(r'\s+and\s+|\s+or\s+', damage_type.lower().replace(' or ', ' and ')))
+    if parts & _DR_SUPERNATURAL_TYPES:
+        return 'supernatural'
+    if parts <= _DR_EXTRAORDINARY_TYPES:
+        return 'extraordinary'
+    return None
+
+
 def defenses(special_qualities_text):
     """The mechanically-actionable defenses typed out of a Special Qualities
     line: spell resistance, damage reduction, energy resistance, immunities,
@@ -434,8 +457,12 @@ def defenses(special_qualities_text):
         parsed['spellResistance'] = int(match.group(1))
     match = re.search(r'\b(?:damage reduction|dr) (\d+)/\s*([^,;]+?)(?=(?:,\s*\w)|(?:\s*;)|$)', text)
     if match:
+        damage_type = match.group(2).strip()
         parsed['damageReduction'] = dict(amount=int(match.group(1)),
-                                         damageType=match.group(2).strip())
+                                         damageType=damage_type)
+        kind = damage_reduction_kind(damage_type)
+        if kind:
+            parsed['damageReduction']['kind'] = kind
     # Split into segments so one clause's words cannot bleed into the next;
     # the corpus separates abilities with commas or semicolons.
     segments = [segment.strip() for segment in text.split(';') if segment.strip()]
