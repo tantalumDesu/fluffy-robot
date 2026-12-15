@@ -20,12 +20,15 @@ CHOICES = {
     'epic-weapon-focus': 'weaponId', 'epic-weapon-specialization': 'weaponId',
     'devastating-critical': 'weaponId', 'improved-combat-reflexes': 'weaponId',
     'improved-weapon-focus': 'weaponId', 'epic-skill-focus': 'skillId',
+    'ability-focus': 'specialAttackId',
+    'empower-spell-like-ability': 'spellLikeAbilityId', 'quicken-spell-like-ability': 'spellLikeAbilityId',
 }
 # These choices have constraints beyond simply supplying an ID.
 CHOICE_REVIEW = {'exotic-weapon-proficiency', 'martial-weapon-proficiency', 'improved-critical',
                  'rapid-reload', 'improved-natural-attack', 'overwhelming-critical', 'familiar-spell',
                  'epic-weapon-focus', 'epic-weapon-specialization', 'devastating-critical',
-                 'improved-combat-reflexes', 'improved-weapon-focus', 'epic-skill-focus'}
+                 'improved-combat-reflexes', 'improved-weapon-focus', 'epic-skill-focus',
+                 'ability-focus', 'empower-spell-like-ability', 'quicken-spell-like-ability'}
 # The opposed maneuver feats (SPECIAL ATTACKS.txt): the exact benefit prose each
 # stamp states. tools/combat_maneuvers.py consumes these attempt by attempt.
 MANEUVER_GRANTS = {
@@ -55,8 +58,7 @@ SKILL_RANK_RE = (r'(spellcraft|perform(?: \(any one\))?|ride|intimidate|balance|
                  r'craft \(alchemy\)|knowledge \((?:arcana|nature|religion)\)) (\d+) ranks?')
 # Printed feat names that no typed feat record covers (their sources are outside
 # this corpus's typed files); they parse as explicit unresolved references.
-UNRESOLVED_FEATS = {'multidexterity': 'Multidexterity', 'multiweapon fighting': 'Multiweapon Fighting',
-                    'greater multiweapon fighting': 'Greater Multiweapon Fighting',
+UNRESOLVED_FEATS = {'multidexterity': 'Multidexterity',
                     'speak language': 'Speak Language',
                     'sunder': 'Sunder'}  # printed feat-like; SPECIAL ATTACKS.txt has it as a maneuver
 KNOWN_FEATURES = {
@@ -73,7 +75,8 @@ KNOWN_FEATURES = {
     'smite ability (from class feature or domain granted power)': 'smite',
     'smite evil class feature': 'smite-evil', 'smite good class feature': 'smite-good',
     'ability to wild shape into an elemental': 'elemental-wild-shape',
-    'natural weapon': 'natural-weapon',
+    'natural weapon': 'natural-weapon', 'natural armor': 'natural-armor',
+    'special attack': 'special-attack',
     'greater rage class feature': 'greater-rage',
     'slippery mind class feature': 'slippery-mind',
     'defensive roll class feature': 'defensive-roll',
@@ -239,6 +242,18 @@ def _match_clause(rest, feat_names):
         if probe.startswith(phrase) and boundary(probe[len(phrase):]):
             return dict(kind='feature', key=KNOWN_FEATURES[phrase]), lead + len(phrase)
     # feat references: longest name first, optional footnote star and choice suffix
+    m = re.match(r'fly speed', lowered)
+    if m and boundary(lowered[m.end():]):
+        return dict(kind='flySpeed'), m.end()
+    m = re.match(r'three or more natural (?:attacks|weapons)', lowered)
+    if m and boundary(lowered[m.end():]):
+        return dict(kind='naturalAttackCount', minimum=3), m.end()
+    m = re.match(r'spell-like ability at caster level (\d+)(?:st|nd|rd|th) or higher', lowered)
+    if m and boundary(lowered[m.end():]):
+        return dict(kind='spellLikeAbilityCasterLevel', minimum=int(m.group(1))), m.end()
+    m = re.match(r'size (tiny|small|medium|large|huge|gargantuan|colossal) or larger', lowered)
+    if m and boundary(lowered[m.end():]):
+        return dict(kind='sizeAtLeast', size=m.group(1).title()), m.end()
     for name in sorted(feat_names, key=len, reverse=True):
         if not lowered.startswith(name):
             continue
@@ -266,7 +281,7 @@ def _match_clause(rest, feat_names):
         if boundary(after):
             return dict(kind='featReference', name=UNRESOLVED_FEATS[name], footnoteMarked=bool(footnote)), \
                 n + len(footnote)
-    m = re.match(r'(multidexterity|multiweapon fighting|greater multiweapon fighting)(\*)?', rest, re.I)
+    m = re.match(r'(multidexterity)(\*)?', rest, re.I)
     if m:
         return dict(kind='featReference', name=UNRESOLVED_FEATS[m.group(1).casefold()]), m.end()
     return None, 0

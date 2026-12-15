@@ -69,7 +69,7 @@ class IntakeCountsTest(unittest.TestCase):
     """The paste's 154 table rows are 154 prose blocks: 13 keeps and 141 new."""
 
     def test_counts_and_table_join(self):
-        self.assertEqual(len(FEATS), 270)
+        self.assertEqual(len(FEATS), 283)
         self.assertEqual(sum(1 for feat in FEATS.values() if feat.get('epic')), 154)
         self.assertEqual(len(TABLE['rows']), 154)
         self.assertEqual(set(TABLE['rowsById']), {key for key, feat in FEATS.items() if feat.get('epic')})
@@ -148,8 +148,7 @@ class PrintedReferenceTest(unittest.TestCase):
                 for clause in feat['prerequisites']['allOf']
                 if clause['kind'] == 'featReference'}
         self.assertEqual(sorted({name for name, _ in refs}),
-                         ['Greater Multiweapon Fighting', 'Multidexterity',
-                          'Multiweapon Fighting', 'Speak Language', 'Sunder'])
+                         ['Multidexterity', 'Speak Language', 'Sunder'])
         self.assertEqual(sorted({key for _, key in refs}),
                          ['multiweapon-rend', 'perfect-multiweapon-fighting', 'polyglot', 'ruinous-rage'])
 

@@ -11183,6 +11183,67 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
     flaw('vulnerable', modifier('ac', -1))
     flaw('weak-will', modifier('save:will', -3))
 
+    # Monster/nonepic intake (2026-12-15): the thirteen new canon feats, one
+    # row per printed benefit (each id carries exactly one row).
+    feat('ability-focus', dict(operation='ability-focus', saveDcBonus=2,
+                               appliesTo='all saving throws against the chosen special attack',
+                               choiceFields=['specialAttackId']))
+    feat('awesome-blow', dict(operation='awesome-blow', action='standard', attackRollPenalty=-4,
+                              saveType='Reflex', saveDc='damage dealt', knockbackFt=10, fallProne=True,
+                              straightLineOnly=True, opponentCannotEndCloser=True,
+                              obstacleAndOpponentDamageDie='1d6 each', stopAdjacentToObstacle=True,
+                              targetSmallerThanAttacker=True))
+    feat('craft-construct', dict(operation='construct-creation',
+                                 craftingTime='one day per 1,000 gp of market price',
+                                 xpCostFraction='1/25 of market price',
+                                 rawMaterialFraction='1/2 of market price',
+                                 repairHpPerDay=20, repairGpPerHp=50,
+                                 newConstructHp='average for Hit Dice'))
+    feat('empower-spell-like-ability', dict(
+        operation='metamagic-spell-like-ability', metamagic='empower', usesPerDay=3,
+        variableNumericEffectsIncrease='one-half', opposedRollsUnaffected=True,
+        noRandomVariablesUnaffected=True,
+        maximumSpellLevel='half caster level (round down) –2',
+        casterLevelTable='feats.spellLikeAbilityCasterLevels',
+        choiceFields=['spellLikeAbilityId'], spellLikeAbilityCasterLevelMinimum=6))
+    feat('hover', dict(operation='hover', hoverAsMoveAction=True, halfSpeedAnyDirection=True,
+                       fullRoundActionWhenHoveringFromTurnStart=True, wingAttacksForbidden=True,
+                       debrisCloudRadiusFt=60, debrisCloudMaxHeightFt=20,
+                       clearVisionFt=10, concealmentFromFt=15, concealmentMissChancePercent=20,
+                       totalConcealmentFromFt=25, totalConcealmentMissChancePercent=50,
+                       concentrationDc='10 + 1/2 creature HD'))
+    feat('improved-natural-armor', modifier('natural-armor', 1, 'natural-armor', 'sum'))
+    feat('multiweapon-fighting', dict(operation='multiweapon-fighting',
+                                      primaryHandPenaltyReduction=2, offHandPenaltyReduction=6,
+                                      normalPrimaryPenalty=-6, normalOffHandPenalty=-10,
+                                      replacesFeat='two-weapon-fighting', requires='three or more hands'))
+    feat('quicken-spell-like-ability', dict(
+        operation='metamagic-spell-like-ability', metamagic='quicken', action='free',
+        provokesNoAttackOfOpportunity=True, oncePerRound=True, usesPerDay=3,
+        maximumSpellLevel='half caster level (round down) –4',
+        casterLevelTable='feats.spellLikeAbilityCasterLevels',
+        castingTimeOverOneRoundForbidden=True,
+        choiceFields=['spellLikeAbilityId'], spellLikeAbilityCasterLevelMinimum=10))
+    feat('snatch', dict(operation='snatch', grappleOnHit=['claw', 'bite'], asImprovedGrab=True,
+                        squeezesForAutomaticDamage=True,
+                        threeOrMoreSizesSmallerRequired=True,
+                        heldInMouthDeniesReflexSaveVsBreath=True,
+                        dropAsFreeAction=True, flingAsStandardAction=True,
+                        flingDistance='1d6x10 feet', flingDamage='1d6 per 10 feet',
+                        flingWhileFlying='greater of fling damage or falling damage',
+                        prerequisite='size Huge or larger'))
+    feat('greater-multiweapon-fighting', dict(operation='multiweapon-attacks',
+                                              extraAttacksPerExtraWeapon=3, penalty=-10,
+                                              replacesFeat='greater-two-weapon-fighting'))
+    feat('improved-flyby-attack', dict(operation='flyby-attack',
+                                       movePlusStandardActionAtAnyPoint=True,
+                                       noProvokeFromTargetWhenMovingThrough=True,
+                                       secondMoveActionForbidden=True))
+    feat('improved-multiattack', dict(operation='multiattack', secondaryNaturalAttackPenalty=0,
+                                      strengthBonusToDamage='one-half'))
+    feat('improved-multiweapon-fighting', dict(operation='multiweapon-attacks',
+                                               baseExtraAttacks=1, extraAttacksPerExtraWeapon=2,
+                                               penalty=-5, replacesFeat='improved-two-weapon-fighting'))
     return spell_effects, feat_effects, trait_effects, flaw_effects
 
 

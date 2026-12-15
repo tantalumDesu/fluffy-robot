@@ -27,13 +27,19 @@ CURATED = {
         ride-by-attack shield-proficiency shot-on-the-run simple-weapon-proficiency snatch-arrows spirited-charge
         spring-attack stunning-fist tower-shield-proficiency trample two-weapon-defense two-weapon-fighting
         weapon-finesse weapon-focus weapon-specialization whirlwind-attack flyby-attack multiattack wingover
+        awesome-blow greater-multiweapon-fighting improved-flyby-attack improved-multiattack
+        improved-multiweapon-fighting multiweapon-fighting
         great-smiting improved-sneak-attack improved-stunning-fist overwhelming-critical terrifying-rage bane-of-enemies blinding-speed chaotic-rage combat-archery death-of-enemies devastating-critical dire-charge distant-shot epic-dodge epic-prowess epic-speed epic-weapon-focus epic-weapon-specialization holy-strike improved-arrow-of-death improved-combat-reflexes improved-death-attack improved-ki-strike improved-manyshot improved-whirlwind-attack instant-reload keen-strike legendary-wrestler lingering-damage mighty-rage mobile-defense multiweapon-rend penetrate-damage-reduction perfect-multiweapon-fighting perfect-two-weapon-fighting reflect-arrows righteous-strike ruinous-rage shattering-strike sneak-attack-of-opportunity storm-of-throws superior-initiative swarm-of-arrows thundering-rage two-weapon-rend uncanny-accuracy unholy-strike vorpal-strike great-strength great-dexterity spectral-strike'''.split(),
     'skill': '''run acrobatic agile alertness animal-affinity athletic combat-casting deceitful deft-hands diligent
         endurance investigator magical-aptitude negotiator nimble-fingers persuasive self-sufficient skill-focus
         stealthy track improved-favored-enemy lasting-inspiration terrifying-rage augmented-alchemy epic-skill-focus great-intelligence great-wisdom legendary-climber legendary-leaper legendary-rider legendary-tracker legendary-wrestler polyglot trap-sense'''.split(),
-    'creature': '''improved-natural-attack flyby-attack multiattack wingover improved-familiar familiar-spell
+    'creature': '''ability-focus awesome-blow empower-spell-like-ability greater-multiweapon-fighting hover
+        improved-flyby-attack improved-multiattack improved-multiweapon-fighting improved-natural-armor
+        multiweapon-fighting quicken-spell-like-ability snatch
+        improved-natural-attack flyby-attack multiattack wingover improved-familiar familiar-spell
         improved-elemental-wild-shape natural-spell augment-summoning beast-companion beast-wild-shape colossal-wild-shape diminutive-wild-shape dragon-wild-shape fine-wild-shape gargantuan-wild-shape improved-darkvision improved-low-light-vision magical-beast-wild-shape multiweapon-rend perfect-multiweapon-fighting plant-wild-shape vermin-wild-shape'''.split(),
-    'spellcasting': '''augment-summoning combat-casting eschew-materials greater-spell-focus greater-spell-penetration
+    'spellcasting': '''augment-summoning combat-casting craft-construct empower-spell-like-ability
+        quicken-spell-like-ability eschew-materials greater-spell-focus greater-spell-penetration
         improved-counterspell improved-familiar natural-spell spell-focus spell-mastery spell-penetration familiar-spell
         improved-metamagic improved-spell-capacity spell-knowledge automatic-quicken-spell automatic-silent-spell automatic-still-spell bonus-domain epic-spell-focus epic-spell-penetration epic-spellcasting ignore-material-components improved-alignment-based-casting improved-combat-casting improved-manifestation improved-spell-resistance multispell negative-energy-burst permanent-emanation positive-energy-aura spell-opportunity spell-stowaway spellcasting-harrier spontaneous-domain-access spontaneous-spell tenacious-magic undead-mastery zone-of-animation music-of-the-gods
         efficient-item-creation master-staff master-wand'''.split(),
@@ -63,9 +69,18 @@ def annotate(feats):
             tags.add('epic')
         # This is an explicit source permission, not an inference from combat.
         match = re.search(r'^.*?A fighter may select .+? as one of his fighter bonus feats\.', feat['text'], re.I | re.M)
+        heading_tag = any(tag.strip().casefold() == 'fighter' for tag in feat.get('printedTags', []))
         if match:
             tags.add('fighter-bonus')
             feat['fighterBonusEligibility'] = dict(eligible=True, source=feat['source'], excerpt=match[0].strip())
+        elif heading_tag:
+            tags.add('fighter-bonus')
+            feat['fighterBonusEligibility'] = dict(
+                eligible=True, source=feat['source'],
+                excerpt='Printed heading tag [FIGHTER].')
+        elif feat.get('fighterBonusEligibility', {}).get('eligible'):
+            # Pre-stamped printed permission (Table 1-37's `*` fighter footnote).
+            tags.add('fighter-bonus')
         else:
             feat.pop('fighterBonusEligibility', None)
         if not tags or tags == {'epic'}:

@@ -198,6 +198,34 @@ Special: You can use Concentration to cast a spell, use a spell-like ability, or
 
 A character with the Combat Casting feat gets a +4 bonus on Concentration checks made to cast a spell or use a spell-like ability while on the defensive or while grappling or pinned.
 
+CONTROL SHAPE (WIS)
+
+If you are a natural lycanthrope, this skill allows you to control the change. If you are an afflicted lycanthrope, this skill allows you to avoid changing.
+
+Check (Involuntary Change): You must make a Control Shape check to avoid changing to your animal form at the onset of the full moon (or any night of the full moon in an area with direct moonlight). If you fail the check, you change involuntarily. If you are an afflicted lycanthrope in animal form, you can attempt a Control Shape check once per day to return to your natural form. If you are in hybrid form, you can attempt to return to your natural form once per day per point of Constitution damage you have taken. If you are a natural lycanthrope in animal form, you can attempt a Control Shape check to return to humanoid form once per day. If you are in hybrid form, you can transform into animal form at any time.
+
+Table: Involuntary Change
+Involuntary Change	Control Shape DC
+Resist involuntary change	25
+
+Check (Voluntary Change): You can make a Control Shape check to voluntarily change to animal or hybrid form, even in the absence of the full moon. You can also make a Control Shape check to return to humanoid form, no matter what your current form is.
+
+Table: Voluntary Change
+Voluntary Change	Control Shape DC
+Return to humanoid (full moon*)	25
+Return to humanoid (not full moon)	20
+Assume hybrid form	15
+Voluntary to animal (full moon)	15
+Voluntary to animal (not full moon)	20
+
+* Full moon lasts three days every month. See Lycanthropy as an Affliction, page 178 of the Monster Manual.
+
+Retry (Involuntary Change): You must make the check once per night of the full moon. If you fail, you change and remain in animal form until you voluntarily change back. You can change back at will with a successful Control Shape check.
+
+Retry (Voluntary Change): You can attempt to change voluntarily as often as you like, but you must make a check each time you attempt to change.
+
+Special: If you are an afflicted lycanthrope, you can take a 20 on a Control Shape check to avoid changing involuntarily if you have at least 24 hours to prepare for the attempt. If you have at least 24 hours to prepare, you can take 20 on a check to return to your natural form, even if you have already attempted and failed the check that day. You do not need to make a check to maintain your current form or to avoid changing involuntarily if you are a natural lycanthrope.
+
 CRAFT (INT)
 
 You are trained in a craft, trade, or art, such as alchemy, armorsmithing, basketweaving, bookbinding, bowmaking, blacksmithing, calligraphy, carpentry, cobbling, gemcutting, leatherworking, locksmithing, painting, pottery, sculpting, shipmaking, stonemasonry, trapmaking, weaponsmithing, or weaving.
