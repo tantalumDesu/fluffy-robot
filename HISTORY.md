@@ -3346,3 +3346,21 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   fourth at 24/28); the epic class ladders and bonus-feat cadences match their tables. Four pins in
   test_level_history.EpicProgressionTest make the composition, the 30th-level boundary, the cadence,
   and the multiclass "final 20th-level base" reading explicit.
+
+## 2026-12-15 - epic spells: EPIC SPELL DESCRIPTIONS.txt typed, development arithmetic audited
+
+- Canon intake from the DM's `main` upload (`f618e7f`), normalized to the corpus convention (LF,
+  ASCII quotes, x for multiplication) and reflowed to one field per line for anchors: 16
+  print-artifact joins, 2 glued entry headers recovered (Soul Dominion, Soul Scry), 11 run-in label
+  blocks split, 14 descriptions cut from To Develop lines. The word stream is verbatim except one
+  print hyphenation ("For-" + "titude" -> "Fortitude").
+- All 46 epic spells typed into `magic.epicSpells` (new `tools/epic_spells.py`) with the printed
+  seeds-and-factors breakdown marker by marker, plus two anchored rules: the casting check (+5
+  arcane specialty / -15 prohibited school) and the development gate (resources + seed access;
+  life/heal seeds require 24+ ranks in Knowledge (religion) or (nature)).
+- Development arithmetic audited against the printed examples (gold = 9,000 x DC, days =
+  ceil(gold/50,000), XP = gold/25; composition: adds in printed order, xN multiplies the running
+  total). 42 of 46 breakdowns compose exactly; the 4-entry anomaly ledger (`EPIC-SPELLS-AUDIT.md`)
+  holds printed values verbatim - three printed burn markers ((-280 DC), (-50 DC), (-105 DC)) each
+  break both the composition and the 1 DC per 100 XP rate and the compensating reading restores
+  both. Nine pins in test_epic_spells.EpicSpellCatalogTest.
