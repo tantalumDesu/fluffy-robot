@@ -3213,3 +3213,13 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   move) and the DM confirms it in the campaign ledger (`campaign_ledger.confirm_leave_behind`,
   recorded in the ledger's `leftBehind` entries). The effective `leave_behind` fails closed without
   a pending request. The sheet view exposes pending requests; the ledger record stays DM-side.
+
+## 2026-12-15 — item custody audit: party-removal nesting, DM vehicle purchases, fail-closed DM surface
+
+- Focused audit of the inventory/item custody system (`ITEM-CUSTODY-AUDIT.md`): fixed party removal
+  unpacking nested contents (containers now keep them, the mount-death precedent), DM-layer
+  `purchase_for` refusing pulled vehicles (both layers share `purchase_location_for`), unknown
+  instances raising `KeyError` (now `Unknown item instance`), the player view being accepted by some
+  DM operations (`_require_ledger` on every one, full sweep pin), lax drop/storage attribution
+  shapes, `drop_item` losing the actor hint on re-drop, and design-doc drift on leave-behind. The
+  stale contents-confirmation question stays open with a recommended snapshot guard.

@@ -19,8 +19,8 @@ outcome; unattended objects never save).
 from copy import deepcopy
 
 from .item_custody import (add_item, adjust_purse, equipment_for, inventory_for, leave_behind,
-                           move_item, new_inventory, preview_leave_behind, purse_for,
-                           sell_items)
+                           move_item, new_inventory, preview_leave_behind, purchase_location_for,
+                           purse_for, sell_items)
 from .game_time import (advance_time, campaign_clock_view, close_campaign_encounter,
                         new_campaign_clock, open_campaign_encounter, campaign_next_turn)
 from .item_delayed import begin_delayed_use, complete_delayed_use, interrupt_delayed_use
@@ -75,6 +75,7 @@ def _entry(updated, payload):
 
 def add_party_member(ledger, actor_id, *, record=None):
     """Join the party; `record` carries whatever campaign facts the DM tracks."""
+    _require_ledger(ledger)
     if not isinstance(actor_id, str) or not actor_id.strip():
         raise ValueError('Supply the joining actor ID')
     if actor_id in ledger['party']:
@@ -85,17 +86,22 @@ def add_party_member(ledger, actor_id, *, record=None):
 
 
 def remove_party_member(core, ledger, actor_id, *, drop_location=None):
-    """Remove a party member, dropping carried/worn items into tracked world custody.
+    """Remove a party member, dropping their carried and worn gear into tracked world
+    custody (a moved container keeps its nested contents).
 
     A caller may include an optional descriptive world location, but the ledger
     does not require campaign geography. Owned items in tracked storage stay
     owned and must be transferred or taken by the leaving actor's own choice.
     """
+    _require_ledger(ledger)
     if actor_id not in ledger['party']:
         raise ValueError(f'{actor_id} is not in the party')
     updated = deepcopy(ledger)
     state = updated['inventory']
-    held = {key for key in inventory_for(core, state, actor_id)['carriedInstanceIds']}
+    # Only directly carried gear moves: a relocated container keeps its nested
+    # contents (the mount-death precedent), so no descendant record rewrites.
+    held = {key for key in inventory_for(core, state, actor_id)['carriedInstanceIds']
+            if state['itemsByInstanceId'][key]['location'] == dict(kind='carrier', actorId=actor_id)}
     worn = {entry['instanceId'] for entry in equipment_for(state, actor_id)}
     if held or worn:
         for key in sorted(worn):
@@ -152,6 +158,7 @@ def grant_item(core, ledger, item_id, location, *, owner_id=None, apparent_name=
     plain `Unidentified item`; a non-cursed item conceals only when the DM
     supplies an apparent name.
     """
+    _require_ledger(ledger)
     updated = deepcopy(ledger)
     state, key = add_item(core, updated['inventory'], item_id, location, owner_id=owner_id)
     updated['inventory'] = state
@@ -178,6 +185,7 @@ def identify_item(core, ledger, instance_id, *, spell_id, caster_level=None,
     the save outcome (`save_failed=True` means the object failed or was never
     attended). Every attempt is recorded, successful or not.
     """
+    _require_ledger(ledger)
     if spell_id not in IDENTIFY_SPELLS:
         raise ValueError(f'Spell must be one of {", ".join(IDENTIFY_SPELLS)}')
     if observer_id is not None and observer_id not in ledger['party']:
@@ -209,7 +217,6 @@ def identify_item(core, ledger, instance_id, *, spell_id, caster_level=None,
             else:
                 raise ValueError('Confirm the Will save outcome; unattended objects '
                                  'never save (pass save_failed=True)')
-            revealed = False
         else:
             revealed = True
     if revealed:
@@ -231,6 +238,7 @@ def share_identification(ledger, instance_id, *, observers=None):
     Pass `observers` (party members) to widen the observer set cumulatively,
     or omit it to make the knowledge public. Every share is recorded.
     """
+    _require_ledger(ledger)
     updated = deepcopy(ledger)
     item = updated['inventory']['itemsByInstanceId'].get(instance_id)
     if item is None or not item.get('lootPresentation'):
@@ -251,6 +259,7 @@ def share_identification(ledger, instance_id, *, observers=None):
 
 def award_xp(ledger, awards):
     """Record an experience award per party member; the caller applies advancement."""
+    _require_ledger(ledger)
     if not isinstance(awards, dict) or not awards:
         raise ValueError('Award XP as a mapping of actor ID to amount')
     for actor_id, amount in awards.items():
@@ -273,6 +282,7 @@ def purchase_for(core, ledger, actor_id, quantities_by_item_id, *, character_lev
     transaction is recorded with the granted instance IDs; refusing when the
     purse cannot cover it, exactly like the standalone flow.
     """
+    _require_ledger(ledger)
     if actor_id not in ledger['party']:
         raise ValueError(f'{actor_id} is not in the party')
     funds = purse_for(core, ledger['inventory'], actor_id)['balanceCp']
@@ -287,7 +297,8 @@ def purchase_for(core, ledger, actor_id, quantities_by_item_id, *, character_lev
         instance_ids = []
         for _ in range(line['quantity']):
             state, key = add_item(core, state, line['itemId'],
-                                  dict(kind='carrier', actorId=actor_id), owner_id=actor_id)
+                                  purchase_location_for(core, line['itemId'], actor_id),
+                                  owner_id=actor_id)
             instance_ids.append(key)
         lines.append(dict(line, instanceIds=instance_ids))
     updated['inventory'] = state
@@ -305,6 +316,7 @@ def sell_to(core, ledger, seller_id, merchant_id, instance_ids):
     each line's offer. Items with no sale basis (cursed loot included) refuse
     in the quote, per the custody rules.
     """
+    _require_ledger(ledger)
     if seller_id not in ledger['party']:
         raise ValueError(f'{seller_id} is not in the party')
     updated = deepcopy(ledger)
@@ -324,6 +336,7 @@ def adjust_purses(core, ledger, adjustments_cp, *, reason):
     party member to a nonzero whole-copper delta, with the reason. Negative
     deltas refuse when the purse cannot cover them, per adjust_purse.
     """
+    _require_ledger(ledger)
     if not isinstance(adjustments_cp, dict) or not adjustments_cp:
         raise ValueError('Adjust purses as a mapping of actor ID to copper delta')
     if not isinstance(reason, str) or not reason.strip():
@@ -420,6 +433,7 @@ def complete_delayed_activation(core, ledger, attempt_id, *, roll_die, outcome='
     caller's confirmed table outcome). The clock must already sit at or past
     the deadline.
     """
+    _require_ledger(ledger)
     updated = deepcopy(ledger)
     updated['inventory'], updated['clock'], effects, receipt = complete_delayed_use(
         core, updated['inventory'], updated['clock'], attempt_id=attempt_id,
@@ -432,6 +446,7 @@ def complete_delayed_activation(core, ledger, attempt_id, *, roll_die, outcome='
 
 def interrupt_delayed_activation(core, ledger, attempt_id, *, consume_on_failure):
     """Break a reserved activation; failure consumption is a confirmed ruling."""
+    _require_ledger(ledger)
     updated = deepcopy(ledger)
     updated['inventory'], updated['clock'], receipt = interrupt_delayed_use(
         core, updated['inventory'], updated['clock'], attempt_id=attempt_id,
@@ -452,6 +467,7 @@ def open_encounter(ledger, actor_order, **options):
     refuses to open initiative over unresolved deadlines).
     """
     _require_ledger(ledger)
+    _require_ledger(ledger)
     updated = deepcopy(ledger)
     updated['clock'], encounter = open_campaign_encounter(updated['clock'], actor_order, **options)
     updated['encounters'].append(_entry(updated, dict(
@@ -467,6 +483,7 @@ def advance_encounter_turn(ledger, encounter, **turn_context):
     and the engine's report. The turn only starts after any deadline falling
     at or before it resolves.
     """
+    _require_ledger(ledger)
     updated = deepcopy(ledger)
     updated['clock'], encounter, completed, report = campaign_next_turn(
         updated['clock'], encounter, **turn_context)
@@ -481,6 +498,7 @@ def close_encounter(ledger, encounter, *, end_seconds):
     round; nothing is skipped. Refuses while pending casts remain or a
     deadline falls before the end time.
     """
+    _require_ledger(ledger)
     updated = deepcopy(ledger)
     updated['clock'], report = close_campaign_encounter(updated['clock'], encounter,
                                                         end_seconds=end_seconds)

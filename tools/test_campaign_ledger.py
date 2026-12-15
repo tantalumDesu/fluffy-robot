@@ -2,9 +2,9 @@ import json
 import unittest
 
 from tools.campaign_ledger import (add_party_member, adjust_purses, advance_encounter_turn,
-                                   award_xp, begin_delayed_activation, campaign_day,
+                                   award_xp, begin_delayed_activation, bind_intelligence, campaign_day,
                                    close_encounter, grant_time, open_encounter,
-                                   campaign_xp_totals, complete_delayed_activation,
+                                   campaign_xp_totals, complete_delayed_activation, confirm_leave_behind,
                                    grant_item, identify_item, interrupt_delayed_activation,
                                    new_campaign_ledger, player_campaign_view, purchase_for,
                                    record_ruling, remove_party_member, sell_to,
@@ -129,6 +129,33 @@ class CampaignLedgerTest(unittest.TestCase):
         self.assertNotIn('locationId', left['inventory']['itemsByInstanceId'][key]['location'])
         with self.assertRaisesRegex(ValueError, 'not in the party'):
             remove_party_member(CORE, left, 'hero')
+
+    def test_leaving_a_party_member_keeps_containers_intact(self):
+        from tools.item_custody import inventory_for
+        ledger = self.member(new_campaign_ledger())
+        ledger, bag = grant_item(CORE, ledger, 'gear:backpack-empty',
+                                 dict(kind='carrier', actorId='hero'), owner_id='hero')
+        ledger, dagger = grant_item(CORE, ledger, 'weapon:dagger',
+                                    dict(kind='container', containerInstanceId=bag),
+                                    owner_id='hero')
+        left = remove_party_member(CORE, ledger, 'hero')
+        self.assertEqual(left['inventory']['itemsByInstanceId'][bag]['location'],
+                         dict(kind='world', dropped=True, droppedByActorId='hero'))
+        self.assertEqual(left['inventory']['itemsByInstanceId'][dagger]['location'],
+                         dict(kind='container', containerInstanceId=bag))
+        self.assertEqual(inventory_for(CORE, left['inventory'], 'hero')['droppedInstanceIds'],
+                         [bag, dagger])
+
+    def test_purchase_for_holds_purchased_vehicles_in_world_custody(self):
+        from tools.item_custody import inventory_for
+        ledger = self.member(new_campaign_ledger())
+        ledger = adjust_purses(CORE, ledger, {'hero': 2_000_000}, reason='A cart is bought')
+        ledger = purchase_for(CORE, ledger, 'hero', {'gear:cart': 1})
+        key, = ledger['purchases'][-1]['lines'][0]['instanceIds']
+        self.assertEqual(ledger['inventory']['itemsByInstanceId'][key]['location'],
+                         dict(kind='world', stored=True, storedByActorId='hero'))
+        self.assertEqual(inventory_for(CORE, ledger['inventory'], 'hero')['storedInstanceIds'],
+                         [key])
 
     def test_cursed_grants_conceal_and_the_view_hides_them(self):
         ledger = self.member(new_campaign_ledger())
@@ -438,9 +465,27 @@ class CampaignLedgerTest(unittest.TestCase):
         for operation in (lambda state: grant_time(state, 'hour', 1, reason='no'),
                           lambda state: set_campaign_day(state, 3, reason='no'),
                           lambda state: open_encounter(state, ['hero']),
+                          lambda state: advance_encounter_turn(state, {}),
+                          lambda state: close_encounter(state, {}, end_seconds=0),
                           lambda state: begin_delayed_activation(
                               CORE, state, 'hero', 'x', attempt_id='d', target_id='hero',
                               target_confirmed=True),
+                          lambda state: complete_delayed_activation(CORE, state, 'x', roll_die=10),
+                          lambda state: interrupt_delayed_activation(
+                              CORE, state, 'x', consume_on_failure=False),
+                          lambda state: add_party_member(state, 'intruder'),
+                          lambda state: remove_party_member(CORE, state, 'hero'),
+                          lambda state: grant_item(CORE, state, 'weapon:dagger',
+                                                   dict(kind='world'), owner_id='hero'),
+                          lambda state: identify_item(CORE, state, 'x', spell_id='identify'),
+                          lambda state: share_identification(state, 'x'),
+                          lambda state: award_xp(state, {'hero': 1}),
+                          lambda state: purchase_for(CORE, state, 'hero', {'weapon:dagger': 1}),
+                          lambda state: sell_to(CORE, state, 'hero', 'merchant', ['x']),
+                          lambda state: adjust_purses(CORE, state, {'hero': 1}, reason='no'),
+                          lambda state: confirm_leave_behind(CORE, state, 'x'),
+                          lambda state: bind_intelligence(CORE, state, 'x', receipt=None,
+                                                          scores_by_ability=None),
                           lambda state: record_ruling(state, 'no')):
             with self.assertRaisesRegex(ValueError, 'clock is DM-side'):
                 operation(view)

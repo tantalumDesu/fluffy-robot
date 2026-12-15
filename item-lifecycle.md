@@ -16,7 +16,8 @@ D&D 3.5 RAW. There is no automatic deletion.
   private.
 - **Dropped items:** Keep the item instance visible on the character sheet as **Dropped**. It is no
   longer equipped or part of the character's carried load. It remains tracked until picked up or
-  explicitly left behind; there is no automatic expiry or proximity timer.
+  left behind through the DM-confirmed request below; there is no automatic expiry or proximity
+  timer.
 - **Stored items:** Deliberate storage stays tracked at a world location, outside carried load.
   Reachable stored and dropped containers can receive or release gear, within their stated content
   limits (STARTING EQUIPMENT.txt). Purse coinage is not stored in containers.
