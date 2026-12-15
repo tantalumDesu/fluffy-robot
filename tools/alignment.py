@@ -104,7 +104,15 @@ def check_spell_alignment(core, class_id, spell, alignment_id, *, deity_alignmen
     if class_id not in ('cleric', 'druid'):
         return 'eligible'
     axes = core['mechanics']['alignmentAxesById']
-    descriptors = {tag.casefold() for tag in spell.get('descriptors', ())} & axes.keys()
+    # The printed spell descriptors are the keywords Lawful/Chaotic/Good/Evil;
+    # CLERIC.txt:93 calls them "the chaos, evil, good, and law descriptors in
+    # their spell descriptions". Bridge both keyword forms onto the alignment
+    # axis ids so the ban fires for Law/Chaos spells too (a bare casefold left
+    # 'Chaotic'/'Lawful' unmatched against 'chaos'/'law' and let them through).
+    descriptor_axis = {'law': 'law', 'lawful': 'law', 'chaos': 'chaos', 'chaotic': 'chaos',
+                       'good': 'good', 'evil': 'evil'}
+    descriptors = {descriptor_axis[tag.casefold()] for tag in spell.get('descriptors', ())
+                   if tag.casefold() in descriptor_axis}
     if not descriptors:
         return 'eligible'
     personal = alignment_tags(core, alignment_id) if alignment_id is not None else set()

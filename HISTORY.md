@@ -3307,3 +3307,14 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   Reflexes entry is updated to the DM's copy where it drifted (flavor line, the "When foes leave
   themselves open" clause, the Dex 15 worked example, and the one-per-opportunity sentence).
   Boundary recorded: Delay and Ready refuse by name — no initiative reordering is wired.
+
+## 2026-12-15 — deity and domains audit: opposed-alignment descriptors fixed
+
+- Probe-first check of the cleric deity/domain machinery (`DEITY-DOMAINS-AUDIT.md`): the 17 domain
+  alignment prerequisites (one step per axis, anchored to the printed lines), two-domain selection,
+  the DM-fiat deity prompt, cleric-vs-deity one-step and true-neutral rules, the regular-pool
+  spontaneous conversion (domain slots excluded), and the print-exact turning stacking (cleric +
+  paladin - 3 at paladin 4th) all match the canon. Fixed: the opposed-alignment spell ban silently
+  passed every Law/Chaos spell - the printed keywords `Lawful`/`Chaotic` never matched the
+  `law`/`chaos` axis ids - so an LG cleric could cast [Chaotic] spells. The keyword to axis bridge
+  now reaches all four descriptors (pins added).
