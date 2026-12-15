@@ -3247,3 +3247,13 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   composition, and same-type stacking all resolved correctly. Fixed: direct `equipment=` sheets now
   resolve catalogue `itemGrants` (a worn Belt of Giant Strength +4 used to leave Strength 14 with no
   flag), and a consumed instance (`state.consumed`) grants nothing.
+
+## 2026-12-15 — attack and damage pipeline audit: heavy TWF rows and grip pins
+
+- Focused check of the attack pipeline (`ATTACK-DAMAGE-AUDIT.md`): attack composition, the
+  two-weapon routine, Strength grip multipliers, weapon fit, Finesse, grapple, and the
+  buckler/tower/shield-bash interactions all match the typed canon; no engine bugs found. Added pins
+  for the heavy two-weapon rows and the double-weapon light off-hand, the melee Strength grip
+  multipliers (light/rapier exceptions, rounding, penalty reading), and the grapple size column.
+  Recorded the typed penalties table's divergence from mainstream 3.5 printings as an open DM source
+  question in `pending-rules.md` (typed table stands as printed until adjudicated).

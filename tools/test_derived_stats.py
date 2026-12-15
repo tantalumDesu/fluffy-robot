@@ -638,3 +638,48 @@ class DerivedSheetTest(unittest.TestCase):
         state['itemsByInstanceId'][key]['state']['consumed'] = True
         sheet = self.sheet(inventory_state=state, actor_id='hero')
         self.assertEqual(sheet['abilityScores']['str'], 14)
+
+    def test_two_weapon_heavy_off_hand_rows(self):
+        # The typed penalties table (COMBAT MODIFIERS.txt:42-46): the heavy
+        # off-hand rows and the double weapon's light off-hand treatment.
+        main = dict(instanceId='m', itemId='weapon:longsword', hand='primary', proficient=True)
+        heavy = dict(instanceId='o', itemId='weapon:longsword', hand='offhand', proficient=True)
+        routine = self.sheet(equipment=[main, heavy])['twoWeaponRoutine']
+        self.assertEqual((routine['mainHandPenalty'], routine['offHandPenalty']), (-6, -10))
+        routine = self.sheet(equipment=[main, heavy],
+                             feat_ids=['two-weapon-fighting'])['twoWeaponRoutine']
+        self.assertEqual((routine['mainHandPenalty'], routine['offHandPenalty']), (-4, -4))
+        staff = dict(instanceId='d', itemId='weapon:flail-dire', gripHands=['primary', 'offhand'],
+                     proficient=True)
+        routine = self.sheet(equipment=[staff], double_weapon_instance_id='d')['twoWeaponRoutine']
+        self.assertTrue(routine['doubleWeapon'])
+        self.assertEqual((routine['mainHandPenalty'], routine['offHandPenalty']), (-4, -8))
+
+    def test_melee_strength_grip_multipliers(self):
+        sword = dict(instanceId='w', itemId='weapon:longsword', proficient=True)
+        one = self.sheet(equipment=[dict(sword, gripHands=['primary'])])['attacks'][0]
+        two = self.sheet(equipment=[dict(sword, gripHands=['primary', 'offhand'])])['attacks'][0]
+        off = self.sheet(equipment=[dict(sword, hand='offhand')])['attacks'][0]
+        self.assertEqual((one['strengthDamageModifier'], two['strengthDamageModifier'],
+                          off['strengthDamageModifier']), (2, 3, 1))
+        light = dict(instanceId='w', itemId='weapon:sword-short', gripHands=['primary', 'offhand'],
+                     proficient=True)
+        rapier = dict(instanceId='w', itemId='weapon:rapier', gripHands=['primary', 'offhand'],
+                      proficient=True)
+        # Light weapons two-handed and the rapier never get the 1-1/2 Strength bonus.
+        self.assertEqual(self.sheet(equipment=[light])['attacks'][0]['strengthDamageModifier'], 2)
+        self.assertEqual(self.sheet(equipment=[rapier])['attacks'][0]['strengthDamageModifier'], 2)
+        # A Strength penalty applies in full: the halving and the 1-1/2 multiplier
+        # speak of the Strength bonus.
+        weak = dict(str=9, dex=16, con=12, int=10, wis=10, cha=10)
+        grip = derive_sheet(self.core, dict(characterLevel=3,
+                            classBaseCombat=dict(bab=3, fort=3, ref=1, will=1)), 'human', dict(weak),
+                            equipment=[dict(sword, gripHands=['primary', 'offhand'])])['attacks'][0]
+        self.assertEqual(grip['strengthDamageModifier'], -1)
+
+    def test_grapple_uses_the_special_size_column(self):
+        self.assertEqual(self.sheet()['grappleBonus'], 5)
+        self.assertEqual(self.sheet('halfling')['grappleBonus'], 1)
+        bull = (dict(id='bull', operation='modifier', statId='ability:str', amount=4,
+                     bonusType='enhancement'), {})
+        self.assertEqual(self.sheet(active_effects=[bull])['grappleBonus'], 7)
