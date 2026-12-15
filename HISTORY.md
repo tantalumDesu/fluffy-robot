@@ -3231,3 +3231,11 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   confirmation refuses when the contents changed since the proposal
   (`Contents changed since the request; have the player re-propose`). A set that merely shrank
   confirms fine; a request that predates the guard fails closed to the re-propose path.
+
+## 2026-12-15 — encumbrance audit: stacked check penalties, Strength 30+ capacity, run pace
+
+- Focused check of the load pipeline (`ENCUMBRANCE-AUDIT.md`): effective Strength from spells,
+  items, morale, penalties, and size changes already moved capacity correctly. Fixed: armor and load
+  check penalties now stack instead of taking the worse (`RULES.txt`'s stacking rule), Strength 30+
+  continues the printed capacity rows under Tremendous Strength instead of crashing the sheet, and
+  the sheet derives `runSpeedFt` (x4, heavy load x3, zero under no-run/overload).
