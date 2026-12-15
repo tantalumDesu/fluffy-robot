@@ -3205,3 +3205,11 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   is normalized or rewritten. This closes the item adjudication backlog opened alongside the
   magic-item audit (the assassin's dagger and javelin of lightning repairs were resolved earlier on
   2026-12-14).
+
+## 2026-12-14 — leave-behind becomes player proposal with DM confirmation
+
+- Owner ruling on the dropped-item leave-behind policy: the player proposes leaving an item behind
+  as a request (`item_custody.request_leave_behind`, which removes nothing and is withdrawn by any
+  move) and the DM confirms it in the campaign ledger (`campaign_ledger.confirm_leave_behind`,
+  recorded in the ledger's `leftBehind` entries). The effective `leave_behind` fails closed without
+  a pending request. The sheet view exposes pending requests; the ledger record stays DM-side.

@@ -1412,6 +1412,10 @@ authority, and its receipts pass through verbatim with the operation and attempt
   default (`Unidentified item` unless an `apparent_name` is supplied); non-cursed items conceal only
   when the DM names them. Canon: SPECIFIC CURSED ITEMS.txt's introduction — detect magic yields a
   misleading aura.
+- `confirm_leave_behind` is the DM's confirmation of a player's leave-behind proposal (the player
+  proposes through `item_custody.request_leave_behind`, which removes nothing; moving the item
+  withdraws the request). The confirmed set leaves tracked play and the confirmation is recorded in
+  the ledger's `leftBehind` entries.
 - `identify_item` adjudicates discovery per the corpus convention. Identify reveals a non-cursed
   item outright (no failure chance is stated for non-cursed items, so it is a DM confirmation, not a
   roll); a cursed item needs a rolled d% at or under the caster level — the 1%-per-caster-level

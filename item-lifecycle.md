@@ -20,9 +20,11 @@ D&D 3.5 RAW. There is no automatic deletion.
 - **Stored items:** Deliberate storage stays tracked at a world location, outside carried load.
   Reachable stored and dropped containers can receive or release gear, within their stated content
   limits (STARTING EQUIPMENT.txt). Purse coinage is not stored in containers.
-- **Leave behind:** For now, the player can choose **Leave behind** on the character sheet. This
-  removes the instance from tracked play, not its shared catalogue definition. The choice can become
-  DM-only later.
+- **Leave behind:** The player proposes with **Leave behind** on the character sheet (owner ruling
+  2026-12-14: the player proposes, the DM confirms). The proposal marks the instance as a pending
+  request and removes nothing; it takes effect when the DM confirms it in the campaign ledger,
+  removing the instance from tracked play, not its shared catalogue definition. Picking the item up
+  or moving it withdraws the request.
 
 ## Closest RAW analogues
 

@@ -423,7 +423,8 @@ class SessionMachinesCrossingTest(unittest.TestCase):
         entry_ids = sorted(record['entryId'] for group in
                            (ledger['timePassage'], ledger['encounters'], ledger['activations'],
                             ledger['identifications'], ledger['reveals'], ledger['purchases'],
-                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                            ledger['sales'], ledger['treasure'], ledger['rulings'],
+                            ledger['leftBehind'])
                            for record in group)
         self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
         view = player_campaign_view(CORE, ledger, 'hero')
@@ -454,7 +455,9 @@ class SessionCustodyClusterTest(unittest.TestCase):
         from tools.campaign_ledger import close_encounter, open_encounter
         from tools.item_checkout import check_in_item, check_out_item, overdue_loans
         from tools.item_containers import place_in_container, retrieve_from_container
-        from tools.item_custody import leave_behind, move_item, preview_leave_behind, store_item
+        from tools.campaign_ledger import confirm_leave_behind
+        from tools.item_custody import (leave_behind, move_item, preview_leave_behind,
+                                       request_leave_behind, store_item)
         from tools.item_summons import animate_summon_item
         from tools.sphere_annihilation import annihilate_item
 
@@ -504,8 +507,9 @@ class SessionCustodyClusterTest(unittest.TestCase):
         self.assertEqual(retrieval['action'], 'move')
 
         # The chest goes to camp, the rope goes into it, and leaving the
-        # chest behind takes its contents with it — previewed first, refused
-        # without confirmation, then confirmed.
+        # chest behind takes its contents with it — previewed first, the
+        # player proposes (refused without the contents confirmation), and
+        # the DM's ledger confirmation takes effect.
         ledger['inventory'] = store_item(CORE, ledger['inventory'], chest, 'camp',
                                          access_confirmed=True)
         # The mundane chest is custody machinery, not a typed container:
@@ -517,8 +521,12 @@ class SessionCustodyClusterTest(unittest.TestCase):
         self.assertTrue(preview['requiresContentsConfirmation'])
         self.assertEqual({row['instanceId'] for row in preview['items']}, {chest, rope})
         with self.assertRaisesRegex(ValueError, 'Confirm leaving'):
-            leave_behind(ledger['inventory'], chest)
-        ledger['inventory'] = leave_behind(ledger['inventory'], chest, confirm_contents=True)
+            request_leave_behind(ledger['inventory'], chest)
+        with self.assertRaisesRegex(ValueError, 'confirms'):
+            leave_behind(ledger['inventory'], chest, confirm_contents=True)
+        ledger['inventory'] = request_leave_behind(ledger['inventory'], chest,
+                                                  confirm_contents=True)
+        ledger = confirm_leave_behind(CORE, ledger, chest)
         self.assertNotIn(rope, ledger['inventory']['itemsByInstanceId'])
         self.assertNotIn(chest, ledger['inventory']['itemsByInstanceId'])
 
@@ -661,7 +669,8 @@ class SessionCustodyClusterTest(unittest.TestCase):
         entry_ids = sorted(record['entryId'] for group in
                            (ledger['timePassage'], ledger['encounters'], ledger['activations'],
                             ledger['identifications'], ledger['reveals'], ledger['purchases'],
-                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                            ledger['sales'], ledger['treasure'], ledger['rulings'],
+                            ledger['leftBehind'])
                            for record in group)
         self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
         view = player_campaign_view(CORE, ledger, 'hero')
@@ -919,7 +928,8 @@ class SessionCastingClusterTest(unittest.TestCase):
         entry_ids = sorted(record['entryId'] for group in
                            (ledger['timePassage'], ledger['encounters'], ledger['activations'],
                             ledger['identifications'], ledger['reveals'], ledger['purchases'],
-                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                            ledger['sales'], ledger['treasure'], ledger['rulings'],
+                            ledger['leftBehind'])
                            for record in group)
         self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
         view = player_campaign_view(CORE, ledger, 'hero')
@@ -1122,7 +1132,8 @@ class SessionHostileClusterTest(unittest.TestCase):
         entry_ids = sorted(record['entryId'] for group in
                            (ledger['timePassage'], ledger['encounters'], ledger['activations'],
                             ledger['identifications'], ledger['reveals'], ledger['purchases'],
-                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                            ledger['sales'], ledger['treasure'], ledger['rulings'],
+                            ledger['leftBehind'])
                            for record in group)
         self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
         view = player_campaign_view(CORE, ledger, 'hero')
@@ -1381,7 +1392,8 @@ class SessionComposedMachinesTest(unittest.TestCase):
         entry_ids = sorted(record['entryId'] for group in
                            (ledger['timePassage'], ledger['encounters'], ledger['activations'],
                             ledger['identifications'], ledger['reveals'], ledger['purchases'],
-                            ledger['sales'], ledger['treasure'], ledger['rulings'])
+                            ledger['sales'], ledger['treasure'], ledger['rulings'],
+                            ledger['leftBehind'])
                            for record in group)
         self.assertEqual(entry_ids, list(range(1, len(entry_ids) + 1)))
         view = player_campaign_view(CORE, ledger, 'hero')

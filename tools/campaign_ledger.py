@@ -18,8 +18,9 @@ outcome; unattended objects never save).
 """
 from copy import deepcopy
 
-from .item_custody import (add_item, adjust_purse, equipment_for, inventory_for, move_item,
-                           new_inventory, purse_for, sell_items)
+from .item_custody import (add_item, adjust_purse, equipment_for, inventory_for, leave_behind,
+                           move_item, new_inventory, preview_leave_behind, purse_for,
+                           sell_items)
 from .game_time import (advance_time, campaign_clock_view, close_campaign_encounter,
                         new_campaign_clock, open_campaign_encounter, campaign_next_turn)
 from .item_delayed import begin_delayed_use, complete_delayed_use, interrupt_delayed_use
@@ -44,7 +45,7 @@ def new_campaign_ledger(*, day_id=0, clock=None):
         clock = new_campaign_clock(game_seconds=day_id * 86400)
     return dict(clock=clock, party=[], inventory=new_inventory(), identifications=[],
                 reveals=[], xpLedger=[], purchases=[], sales=[], treasure=[],
-                activations=[], timePassage=[], encounters=[], rulings=[], nextEntryId=1)
+                activations=[], timePassage=[], encounters=[], rulings=[], leftBehind=[], nextEntryId=1)
 
 
 def campaign_day(ledger):
@@ -521,6 +522,28 @@ def bind_intelligence(core, ledger, instance_id, *, receipt, scores_by_ability,
         text=text)))
     return updated, dict(instanceId=instance_id, egoTotal=profile['ego']['total'],
                          profile=profile)
+
+
+def confirm_leave_behind(core, ledger, instance_id):
+    """DM layer: confirm a pending leave-behind request (owner ruling 2026-12-14:
+    the player proposes leaving an item behind, the DM confirms it here).
+
+    The confirmation takes effect immediately: the confirmed instance set
+    leaves tracked play and the confirmation is recorded in `leftBehind`.
+    """
+    _require_ledger(ledger)
+    updated = deepcopy(ledger)
+    location = updated['inventory']['itemsByInstanceId'].get(instance_id, {}).get('location', {})
+    if not location.get('leaveBehindRequested'):
+        raise ValueError('No pending leave-behind request for this item')
+    preview = preview_leave_behind(core, updated['inventory'], instance_id)
+    removed = [row['instanceId'] for row in preview['items']]
+    updated['inventory'] = leave_behind(
+        updated['inventory'], instance_id,
+        confirm_contents=location.get('leaveBehindContentsConfirmed') is True)
+    updated['leftBehind'].append(_entry(updated, dict(
+        instanceId=instance_id, removedInstanceIds=removed)))
+    return updated
 
 
 def record_ruling(ledger, text, *, context=None):

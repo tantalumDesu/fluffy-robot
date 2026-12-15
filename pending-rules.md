@@ -70,10 +70,10 @@ verified; all items below are resolved by DM rulings (2026-12-14) and recorded h
 
 ### Dropped items
 
-The current sheet lets the player choose to leave a dropped item behind; items otherwise remain
-marked **Dropped** until recovered or explicitly left. Automatic expiry and proximity grace were
-dropped from the design. The remaining policy question is whether the explicit leave-behind choice
-should be DM-only. See [item lifecycle](item-lifecycle.md).
+Items remain marked **Dropped** until recovered or explicitly left; automatic expiry and proximity
+grace were dropped from the design. The leave-behind policy is resolved (owner ruling 2026-12-14):
+the player proposes leaving an item behind as a request and the DM confirms it in the campaign
+ledger, at which point it takes effect. See [item lifecycle](item-lifecycle.md).
 
 ### Hireling and follower economy
 
