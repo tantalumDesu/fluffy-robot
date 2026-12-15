@@ -280,7 +280,7 @@ def round_use_claimed(encounter, actor_id, use_id):
 
 
 def record_opportunity_spend(encounter, actor_id, provoker_id, *, allowance, movement=False,
-                             flat_footed=False):
+                             flat_footed=False, allowed_while_flat_footed=False):
     """Spend one of the actor's attacks of opportunity against a provoking
     opponent, on the round ledger.
 
@@ -288,7 +288,10 @@ def record_opportunity_spend(encounter, actor_id, provoker_id, *, allowance, mov
     actor's per-round limit computed from `opportunity_attack_limit` with the
     actor's real effects, and `flat_footed`, the actor's state at the reaction
     moment. A flat-footed actor cannot make the attack (COMBAT INITIATIVE &
-    SURPRISE.txt, Flat-Footed). Only a roster member may spend — the roster is
+    SURPRISE.txt, Flat-Footed) — except with Combat Reflexes, the printed
+    exception ("With this feat, you may also make attacks of opportunity
+    while flat-footed", FEATS.txt; DM ruling 2026-12-15), which the caller
+    confirms with `allowed_while_flat_footed`. Only a roster member may spend — the roster is
     the membership. Moving out of more than one square threatened
     by the same opponent counts as one opportunity for that opponent (same
     file, Combat Reflexes and Additional Attacks of Opportunity): the second
@@ -303,7 +306,7 @@ def record_opportunity_spend(encounter, actor_id, provoker_id, *, allowance, mov
     state = deepcopy(encounter)
     entry = _round_entry(state, actor_id)
     spends = entry.setdefault('opportunityAttacks', [])
-    if flat_footed:
+    if flat_footed and not allowed_while_flat_footed:
         raise ValueError('A flat-footed character can\'t make attacks of opportunity')
     if movement and any(s['provokerId'] == provoker_id and s['movement'] for s in spends):
         raise ValueError('Moving out of more than one square threatened by the same opponent '
