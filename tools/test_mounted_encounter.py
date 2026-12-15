@@ -224,6 +224,24 @@ class MountedFeatMachinesTest(unittest.TestCase):
         self.assertEqual(gated['status'], 'needs-review')
         self.assertEqual(gated['reasonIds'], ['defender-avoid-or-block-undetermined'])
 
+    def test_movement_paces_track_the_projected_speed(self):
+        # The encounter pace budget is the projected mount speed, not the base
+        # one: a heavy-loaded warhorse runs at 35 ft. and x3.
+        base = self.core['companions']['creaturesById']['warhorse-heavy']
+        mount = dict(instanceId='mount', **project_mount(self.core, base, rider_size_id='medium',
+                                                        rider_weight_lb=400, rider_inventory_lb=500))
+        self.assertEqual((mount['loadBand'], mount['landSpeedFt'], mount['runMultiplier']),
+                         ('heavy', 35, 3))
+        moved = move_mounted(self.mount(mount, ride_total=25), 'rider', mount,
+                             distance_ft=70, pace='double-move', path_confirmed=True)
+        self.assertEqual(moved['mountMovementByInstanceId']['mount']['distanceFt'], 70)
+        ran = move_mounted(self.mount(mount, ride_total=25), 'rider', mount,
+                           distance_ft=105, pace='run', path_confirmed=True)
+        self.assertEqual(ran['mountMovementByInstanceId']['mount']['pace'], 'run')
+        with self.assertRaisesRegex(ValueError, 'allowance'):
+            move_mounted(self.mount(mount, ride_total=25), 'rider', mount,
+                         distance_ft=106, pace='run', path_confirmed=True)
+
     def test_the_five_mounted_feats_flip_onto_the_machines(self):
         feats = self.core['feats']['byId']
         self.assertIn('mounted_encounter.py negate_mount_hit',

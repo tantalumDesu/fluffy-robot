@@ -281,3 +281,21 @@ class MountedTest(unittest.TestCase):
             project_creature(core, {}, dict(instanceId='horse', definitionId=self.horse['id'], purchaseItemId='gear:pony'))
         with self.assertRaisesRegex(ValueError, 'Ordinary stock requires'):
             project_creature(core, {}, dict(instanceId='bat', definitionId=bat['id'], acquisition='ordinary'))
+
+    def test_military_saddle_and_barding_flight_gates(self):
+        core = self.core
+        horse = core['companions']['creaturesById'][self.horse['id']]
+        size = horse['sizeId']
+        saddled = project_mount(core, horse, rider_size_id='medium', rider_weight_lb=100,
+                                training=dict(purposeId='riding'),
+                                saddle={'itemId': 'gear:saddle-military',
+                                        'sizeId': horse['mountProfile'].get('saddleSizeId', size)})
+        self.assertEqual((saddled['ridePenalty'], saddled['stayMountedRideCircumstance'],
+                          saddled['unconsciousStayPercent'], saddled['status']), (0, 2, 75, 'ready'))
+        bare = project_mount(core, horse, rider_size_id='medium', rider_weight_lb=100)
+        self.assertEqual(bare['ridePenalty'], -5)
+        heavy = project_mount(core, horse, rider_size_id='medium', rider_weight_lb=100,
+                              barding_id=f'barding:{size}:full-plate')
+        self.assertTrue(heavy['flightBlocked'])
+        self.assertEqual(heavy['flightStatus'], 'blocked-by-barding' if heavy['flight'] else 'not-listed')
+        self.assertEqual(heavy['landSpeedFt'], 40)

@@ -4,7 +4,9 @@ The facade owns the apply/sweep/project cycle so callers keep one state record
 instead of re-implementing the effect-state to derived-stats glue. Inventory
 stays in its own ledger; pass it through on projection. Conditions live in the
 state, not in per-call options, so the caller cannot project a sheet that
-silently disagrees with the confirmed conditions.
+silently disagrees with the confirmed conditions. The ability-damage ledger
+(poison and disease machines write it here) lives in the state too and reduces
+the projected scores; the same agreement rule holds for it.
 """
 
 from .derived_stats import derive_sheet, sheet_inputs
@@ -15,12 +17,13 @@ _CLOCK_EXP_KINDS = ('initiative', 'elapsed')
 
 def new_state():
     """Empty confirmed state for one actor."""
-    return dict(spellInstances=[], conditionIds=[])
+    return dict(spellInstances=[], conditionIds=[], abilityDamage={})
 
 
 def copy_state(state):
     return dict(state, spellInstances=list(state['spellInstances']),
-                conditionIds=list(state['conditionIds']))
+                conditionIds=list(state['conditionIds']),
+                abilityDamage=dict(state.get('abilityDamage', {})))
 
 
 def _check_time_mode(instances, now):
@@ -89,7 +92,7 @@ def project_sheet(core, history, race_id, scores, state, *, now=None, inputs=Non
     Returns (sheet, swept state, expired spell ids). Conditions and active
     effects come from the state; passing them again per call fails closed.
     """
-    for taken in ('condition_ids', 'active_effects'):
+    for taken in ('condition_ids', 'active_effects', 'ability_damage'):
         if taken in options or taken in (inputs or {}):
             raise ValueError(f'{taken} live in the actor state, not in per-call options')
     swept, expired_ids = sweep_expired(state, now)
@@ -97,5 +100,6 @@ def project_sheet(core, history, race_id, scores, state, *, now=None, inputs=Non
     sheet = derive_sheet(core, history, race_id, scores,
                          inputs=sheet_inputs(active_effects=effects,
                                              condition_ids=swept['conditionIds'],
+                                             ability_damage=swept.get('abilityDamage') or {},
                                              **(inputs or {}), **options))
     return sheet, swept, expired_ids

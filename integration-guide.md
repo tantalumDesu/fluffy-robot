@@ -56,6 +56,13 @@ pools, and enforce feat prerequisites. Reapplying an already active spell requir
 choosing which casting to keep. Protection-from-alignment entries still automate only AC and saves,
 not mental control or summoned-creature contact.
 
+Ability damage is lost score points: pass `ability_damage` (per-ability points) to `derive_sheet` or
+keep the poison/disease ledger on the actor state and `project_sheet` applies it. The reduced score
+flows through Armor Class, saves, skills, checks, and carrying capacity like any other score.
+Effective scores never fall below 0 (the corpus's lowest states live there), while per-effect floors
+such as Ray of Enfeeblement's minimum 1 still clamp above that bound. Negative levels ride
+`negative_levels` and resolve through `summarize_negative_levels`.
+
 ## Character creation and leveling
 
 `progression.ruleIds` links to the generated progression entries in `mechanics.rules`. They use the
@@ -688,6 +695,20 @@ DC 15 Fortitude save: lose 200 XP per level in the relevant Wizard or Sorcerer c
 day. `companions.familiarLossByClassId` preserves the source rule, and `resolve_familiar_loss`
 calculates XP from the table's save total. The caller records the loss, updates XP, and enforces the
 replacement wait using the campaign calendar before setting `canAcquireFamiliar`.
+
+## Magic item grants on the sheet
+
+Catalogue `itemGrants` resolve in both sheet input modes: ledger-backed sheets (with
+`inventory_state` and `actor_id`) walk every carried instance, and direct `equipment=` sheets
+resolve the grants of the equipped entries. A `worn` grant needs the item in one of its
+`allowedSlotIds`; `possessed` grants work while carried (Cloak of Charisma's prose keys on
+possession). `requiresAssignment` facts on the equipment entry (like `iounOrbitConfirmed`) and
+`wearerGate` race or tradition gates filter the same way in both modes. A consumed instance
+(`state.consumed`, e.g. a delayed item that has fired) grants nothing. Wielded-weapon grants ride
+the attack lines; command-word properties start per `initiallyActive` and toggle through
+`command_weapon_property`, which spends the property's `commandAction`. Spell-granted equipment
+enhancements (Magic Vestment) compose with the item's own enhancement through highest-same-type
+resolution.
 
 ## Equipment slots and two-weapon fighting
 

@@ -37,8 +37,8 @@ If you wield a second weapon in your off hand, you can get one extra attack per 
 
     The Two-Weapon Fighting feat lessens the primary hand penalty by 2, and the off-hand penalty by 6.
 
-Table: Two-Weapon Fighting Penalties summarizes the interaction of all these factors.
-Circumstances	Main hand	Off-hand
+Table 8–10: Two-Weapon Fighting Penalties summarizes the interaction of all these factors.
+Circumstances	Primary Hand	Off Hand
 Normal penalties	–6	–10
 Off-hand weapon is light	–4	–8
 Two-Weapon Fighting feat	–4	–4

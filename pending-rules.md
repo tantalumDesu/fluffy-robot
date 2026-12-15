@@ -8,6 +8,21 @@ source-backed audit and manual boundaries are in [CANON-AUDIT.md](CANON-AUDIT.md
 
 ## Decisions requiring the DM or project owner
 
+### Two-weapon fighting penalty table (COMBAT MODIFIERS.txt:32–46) — RESOLVED 2026-12-15
+
+The attack-and-damage pipeline audit (2026-12-15, `ATTACK-DAMAGE-AUDIT.md`) verified that the engine
+mirrors the typed penalties table exactly, and that the typed prose and table are internally
+consistent (base −6/−10; light off-hand reduces each by 2; the Two-Weapon Fighting feat reduces the
+main hand by 2 and the off hand by 6). Mainstream D&D 3.5 printings instead give base −4/−8 (light
+off-hand −2/−6; feat −2/−2; feat + light −0/−0). **Resolved (2026-12-15): the DM's live
+transcription of Table 8–10 confirms the typed table cell-for-cell** — `Normal penalties –6/–10`,
+`Off-hand weapon is light –4/–8`, `Two-Weapon Fighting feat –4/–4`,
+`Off-hand weapon is light and Two-Weapon Fighting feat –2/–2`. Canon was fixed to the DM's copy
+where it drifted: the table designation is `Table 8–10` and the column headers read `Primary Hand` /
+`Off Hand` (they were transcribed as `Main hand` / `Off-hand`). The typed table stands as printed;
+the engine and the pinned rows in `test_derived_stats.test_two_weapon_heavy_off_hand_rows` remain
+correct as written.
+
 ### Epic encounter and experience award questions (ELH Tables 3–8, 3–9)
 
 The Epic Level Handbook's Table 3–8 (Epic Encounter Numbers), Table 3–9 (Epic Experience Point

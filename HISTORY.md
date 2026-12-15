@@ -3239,3 +3239,49 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   check penalties now stack instead of taking the worse (`RULES.txt`'s stacking rule), Strength 30+
   continues the printed capacity rows under Tremendous Strength instead of crashing the sheet, and
   the sheet derives `runSpeedFt` (x4, heavy load x3, zero under no-run/overload).
+
+## 2026-12-15 — item-effects bridge audit: direct-equipment grants, consumed instances
+
+- Focused check of the `effectsById` -> sheet plumbing (`ITEM-EFFECTS-AUDIT.md`): worn/possessed
+  scopes, assignment and wearer gates, paired wear, command-word toggles, spell/item enhancement
+  composition, and same-type stacking all resolved correctly. Fixed: direct `equipment=` sheets now
+  resolve catalogue `itemGrants` (a worn Belt of Giant Strength +4 used to leave Strength 14 with no
+  flag), and a consumed instance (`state.consumed`) grants nothing.
+
+## 2026-12-15 — attack and damage pipeline audit: heavy TWF rows and grip pins
+
+- Focused check of the attack pipeline (`ATTACK-DAMAGE-AUDIT.md`): attack composition, the
+  two-weapon routine, Strength grip multipliers, weapon fit, Finesse, grapple, and the
+  buckler/tower/shield-bash interactions all match the typed canon; no engine bugs found. Added pins
+  for the heavy two-weapon rows and the double-weapon light off-hand, the melee Strength grip
+  multipliers (light/rapier exceptions, rounding, penalty reading), and the grapple size column.
+  Recorded the typed penalties table's divergence from mainstream 3.5 printings as an open DM source
+  question in `pending-rules.md` (typed table stands as printed until adjudicated).
+
+## 2026-12-15 — conditions and ability damage audit: score floor, damage ledger bridge
+
+- Focused check of conditions and ability damage (`CONDITIONS-ABILITY-AUDIT.md`): score-vs-penalty
+  semantics, the fatigue and fear chains, and negative-level stacking all match the typed canon.
+  Fixed: effective ability scores now floor at 0 (a large penalty used to crash the sheet in
+  `carrying_limits`), and the poison/disease `abilityDamage` ledger now reaches the sheet
+  (`ability_damage` sheet input, actor-state bridge; a poisoned actor used to project unchanged
+  scores and saves). Pins added for the floor, the ledger bridge, negative-level penalties, and
+  condition forcing/supersession.
+
+## 2026-12-15 — mounted combat and pacing audit: encounter pace pins
+
+- Focused check of mounted combat and pacing (`MOUNTED-PACING-AUDIT.md`): mount projections, rider
+  load accounting, barding gates, Ride DCs, and the mounted attack contexts all match the typed
+  canon; no engine bugs found. Pins added: encounter pace budgets track the projected (load- and
+  barding-reduced) speed exactly, the military saddle's +2/75% facts, and the heavy-barding flight
+  and speed gates.
+
+## 2026-12-15 — Two-Weapon Fighting Table 8–10 confirmed by the DM's live transcription
+
+- The DM transcribed Table 8–10 from their copy: `Normal penalties –6/–10`,
+  `Off-hand weapon is light –4/–8`, `Two-Weapon Fighting feat –4/–4`,
+  `Off-hand weapon is light and Two-Weapon Fighting feat –2/–2` — cell-for-cell identical to the
+  typed penalties table and the engine's rows. Canon fixed to the DM's copy where it drifted: the
+  table designation `Table 8–10` and the column headers `Primary Hand` / `Off Hand` (previously
+  transcribed `Main hand` / `Off-hand`); `dnd-core.json` regenerated. The pending source question is
+  resolved (`pending-rules.md`); the table stands as printed.
