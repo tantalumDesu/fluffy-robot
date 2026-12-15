@@ -3285,3 +3285,12 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   table designation `Table 8–10` and the column headers `Primary Hand` / `Off Hand` (previously
   transcribed `Main hand` / `Off-hand`); `dnd-core.json` regenerated. The pending source question is
   resolved (`pending-rules.md`); the table stands as printed.
+
+## 2026-12-15 — item-creation process audit: potion brewing takes one day
+
+- Focused check of the creation process (`ITEM-CREATION-PROCESS-AUDIT.md`): cost/XP arithmetic, the
+  beginning-of-construction charges, the no-delevel rule, the one-job and waste rules, creator
+  gates, and the in-place completion swap all match `MAGIC ITEM CREATION.txt`. Fixed: `brew-potion`
+  quotes one work day (the canon's potion exception to one day per 1,000 gp — a 3,000 gp potion used
+  to schedule 3 days). Boundaries recorded: double-weapon head selection, upgrades, and
+  partial-final-day quotes all refuse with named reasons.
