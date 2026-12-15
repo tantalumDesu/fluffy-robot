@@ -3267,3 +3267,11 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   (`ability_damage` sheet input, actor-state bridge; a poisoned actor used to project unchanged
   scores and saves). Pins added for the floor, the ledger bridge, negative-level penalties, and
   condition forcing/supersession.
+
+## 2026-12-15 — mounted combat and pacing audit: encounter pace pins
+
+- Focused check of mounted combat and pacing (`MOUNTED-PACING-AUDIT.md`): mount projections, rider
+  load accounting, barding gates, Ride DCs, and the mounted attack contexts all match the typed
+  canon; no engine bugs found. Pins added: encounter pace budgets track the projected (load- and
+  barding-reduced) speed exactly, the military saddle's +2/75% facts, and the heavy-barding flight
+  and speed gates.
