@@ -70,10 +70,10 @@ verified; all items below are resolved by DM rulings (2026-12-14) and recorded h
 
 ### Dropped items
 
-The current sheet lets the player choose to leave a dropped item behind; items otherwise remain
-marked **Dropped** until recovered or explicitly left. Automatic expiry and proximity grace were
-dropped from the design. The remaining policy question is whether the explicit leave-behind choice
-should be DM-only. See [item lifecycle](item-lifecycle.md).
+Items remain marked **Dropped** until recovered or explicitly left; automatic expiry and proximity
+grace were dropped from the design. The leave-behind policy is resolved (owner ruling 2026-12-14):
+the player proposes leaving an item behind as a request and the DM confirms it in the campaign
+ledger, at which point it takes effect. See [item lifecycle](item-lifecycle.md).
 
 ### Hireling and follower economy
 
@@ -176,10 +176,12 @@ silently filled from related creatures.
 ## Magic item price questions
 
 Source confirmation welcome; do not reconstruct. The typed catalogue holds the printed figures
-verbatim and marks each conflict. The six open groups (full derivations in MAGIC-ITEM-AUDIT.md):
+verbatim and marks each conflict. All groups resolved (full derivations in MAGIC-ITEM-AUDIT.md):
 
-- **Price/cost pairs whose own arithmetic does not balance** (market figure vs the figure the
-  printed cost implies, no obvious typo repair): Breastplate of Command 25,400 vs 21,600
+- **Price/cost pairs whose own arithmetic does not balance (RESOLVED 2026-12-14):** owner ruling:
+  hold both verbatim — where the print is internally inconsistent and no repair is provable, the
+  printed market price governs market value, the printed cost pair stands as printed, and the
+  mismatch stays flagged. Pinned group: Breastplate of Command 25,400 vs 21,600
   (`MAGICAL ARMOR.txt:199`), Celestial Armor 22,400 vs 25,100 (`:203`), Frost Brand 54,475 vs 54,613
   (`MAGICAL WEAPONS.txt:229`), Maul of the Titans 25,305 vs 18,305 (`WONDROUS ITEMS.txt:872`),
   Screaming Bolt 267 vs 253.5 (`MAGICAL WEAPONS.txt:279`), and Spined Shield 5,580 vs 5,527.5

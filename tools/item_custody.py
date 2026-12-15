@@ -255,8 +255,41 @@ def preview_leave_behind(core, state, instance_id):
                        for key in (instance_id, *sorted(removed - {instance_id}))])
 
 
-def leave_behind(state, instance_id, *, confirm_contents=False):
+def request_leave_behind(state, instance_id, *, confirm_contents=False):
+    """Player proposal: mark a dropped/stored item to be left behind.
+
+    The request removes nothing: the instance stays tracked until the DM
+    confirms it in the campaign ledger (owner ruling 2026-12-14: the player
+    proposes, the DM confirms). Picking the item up or moving it withdraws
+    the request.
+    """
     out = deepcopy(state)
+    items = out['itemsByInstanceId']
+    removed = _leave_set(items, instance_id)
+    if len(removed) > 1 and confirm_contents is not True:
+        raise ValueError('Confirm leaving the container and its contents behind')
+    location = items[instance_id]['location']
+    location['leaveBehindRequested'] = True
+    location['leaveBehindContentsConfirmed'] = (confirm_contents is True)
+    return out
+
+
+def leave_behind_requests(state):
+    """Instance IDs with a pending leave-behind request (the DM's confirm queue)."""
+    return sorted(key for key, item in state['itemsByInstanceId'].items()
+                  if item['location'].get('leaveBehindRequested'))
+
+
+def leave_behind(state, instance_id, *, confirm_contents=False):
+    """Effective removal from tracked play: the DM confirming a pending request.
+
+    Fail closed: without the player's recorded request (`request_leave_behind`)
+    nothing is removed.
+    """
+    out = deepcopy(state)
+    items = out['itemsByInstanceId']
+    if not items[instance_id]['location'].get('leaveBehindRequested'):
+        raise ValueError('Leave behind takes effect only when the DM confirms a pending request')
     items = out['itemsByInstanceId']
     removed = _leave_set(items, instance_id)
     if len(removed) > 1 and confirm_contents is not True:
@@ -366,7 +399,10 @@ def inventory_for(core, state, actor_id, *, unavailable_actor_ids=()):
             for field in ('remainingCharges', 'consumed', 'metamagicRodUsage'):
                 if field in usage:
                     magic[key][field] = deepcopy(usage[field])
-    return dict(magicItemsByInstanceId=magic, carriedInstanceIds=carried, droppedInstanceIds=dropped, storedInstanceIds=stored, purse=purse_for(core, state, actor_id),
+    return dict(magicItemsByInstanceId=magic, carriedInstanceIds=carried, droppedInstanceIds=dropped, storedInstanceIds=stored,
+                leaveBehindRequestedInstanceIds=[k for k in (*dropped, *stored)
+                                                if state['itemsByInstanceId'][k]['location'].get('leaveBehindRequested')],
+                purse=purse_for(core, state, actor_id),
                 knownCarriedWeightLb=float(weight), carriedWeightLb=None if unknown or not available else float(weight),
                 unknownWeightInstanceIds=unknown, carrierAvailable=available,
                 equipment=equipment)

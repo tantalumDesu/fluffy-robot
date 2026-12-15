@@ -3195,3 +3195,21 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   ruling in the canon (typed as `fractionRuleExtension`); (4) overlapping Table 3-1 cells keep
   returning every printed match with the DM choosing - nothing smoothed. All items in
   pending-rules.md's encounter/experience sections are now resolved.
+
+## 2026-12-14 — item price adjudications (six pairs held verbatim)
+
+- Owner ruling on the six printed price/cost pairs whose own arithmetic does not balance and no typo
+  repair provable (Breastplate of Command, Celestial Armor, Frost Brand, Maul of the Titans,
+  Screaming Bolt, Spined Shield): hold both verbatim. The printed market price governs market value,
+  the printed cost pair stands as printed, and the mismatch class stays flagged and pinned; nothing
+  is normalized or rewritten. This closes the item adjudication backlog opened alongside the
+  magic-item audit (the assassin's dagger and javelin of lightning repairs were resolved earlier on
+  2026-12-14).
+
+## 2026-12-14 — leave-behind becomes player proposal with DM confirmation
+
+- Owner ruling on the dropped-item leave-behind policy: the player proposes leaving an item behind
+  as a request (`item_custody.request_leave_behind`, which removes nothing and is withdrawn by any
+  move) and the DM confirms it in the campaign ledger (`campaign_ledger.confirm_leave_behind`,
+  recorded in the ledger's `leftBehind` entries). The effective `leave_behind` fails closed without
+  a pending request. The sheet view exposes pending requests; the ledger record stays DM-side.

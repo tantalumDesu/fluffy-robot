@@ -426,7 +426,7 @@ class CampaignLedgerTest(unittest.TestCase):
         self.assertEqual(sorted(view.keys()), ['dayId', 'inventory', 'party', 'xp'])
         blob = json.dumps(view)
         for dm_private in ('gameSeconds', 'deadlinesById', 'clock', 'timePassage',
-                           'encounters', 'activations', 'identifications', 'rulings',
+                           'encounters', 'activations', 'identifications', 'rulings', 'leftBehind',
                            'purchases', 'sales', 'treasure', 'reveals'):
             self.assertNotIn(dm_private, blob)
         # Viewing never mutates DM state.
@@ -447,6 +447,23 @@ class CampaignLedgerTest(unittest.TestCase):
         # And the real ledger still works afterwards.
         ledger, view2 = grant_time(ledger, 'hour', 1, reason='Still DM-side')
         self.assertEqual(view2['elapsedSeconds'], 3600)
+
+    def test_leave_behind_is_a_player_proposal_the_dm_confirms(self):
+        from tools.campaign_ledger import confirm_leave_behind
+        from tools.item_custody import leave_behind, request_leave_behind
+        ledger = new_campaign_ledger()
+        ledger, key = grant_item(CORE, ledger, 'weapon:club',
+                                 dict(kind='world', locationId='road', dropped=True),
+                                 owner_id='hero')
+        with self.assertRaisesRegex(ValueError, 'pending leave-behind'):
+            confirm_leave_behind(CORE, ledger, key)
+        with self.assertRaisesRegex(ValueError, 'confirms'):
+            leave_behind(ledger['inventory'], key)
+        ledger['inventory'] = request_leave_behind(ledger['inventory'], key)
+        self.assertIn(key, ledger['inventory']['itemsByInstanceId'])
+        confirmed = confirm_leave_behind(CORE, ledger, key)
+        self.assertNotIn(key, confirmed['inventory']['itemsByInstanceId'])
+        self.assertEqual([row['instanceId'] for row in confirmed['leftBehind']], [key])
 
     def test_player_view_refuses_non_members_and_lists_the_party(self):
         ledger = new_campaign_ledger()

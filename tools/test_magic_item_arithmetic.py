@@ -39,8 +39,9 @@ CRAFTING_POLICY_PINS = {
 
 # Printed price/cost pairs whose own arithmetic does not balance and no single
 # obvious typo repairs (checked: digit substitution, transposition, insertion,
-# deletion); the source figures are held verbatim (MAGIC-ITEM-AUDIT.md,
-# pending-rules).
+# deletion); the source figures are held verbatim (owner ruling 2026-12-14:
+# hold both verbatim - printed price governs market, the printed pair stands
+# as printed, the mismatch stays flagged; MAGIC-ITEM-AUDIT.md, pending-rules).
 SOURCE_ARITHMETIC_PINS = {
     'Breastplate of Command': (25400, 10975.0, 850),
     'Celestial Armor': (22400, 12550.0, 1004),

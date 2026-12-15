@@ -2,7 +2,7 @@ import json
 import unittest
 
 from tools.derived_stats import derive_sheet
-from tools.item_custody import (preview_leave_behind, store_item, adjust_purse, purse_for, quote_sale, sell_items, add_item, buy_items, drop_item, equip_item, inventory_for, leave_behind,
+from tools.item_custody import (preview_leave_behind, request_leave_behind, leave_behind_requests, store_item, adjust_purse, purse_for, quote_sale, sell_items, add_item, buy_items, drop_item, equip_item, inventory_for, leave_behind,
                                 move_item, new_inventory, replace_item_definition, transfer_item,
                                 transition_mount_inventory, vehicle_cargo_weight_lb)
 from tools.vehicle_load import evaluate_vehicle_load
@@ -47,7 +47,15 @@ class CustodyTest(unittest.TestCase):
         self.assertEqual(state['itemsByInstanceId'][sword]['currentOwnerId'], 'B3')
         self.assertEqual(state['itemsByInstanceId'][sword]['itemId'], 'weapon:club')
         dropped = drop_item(core, state, sword, 'road', access_confirmed=True)
-        self.assertNotIn(sword, leave_behind(dropped, sword)['itemsByInstanceId'])
+        with self.assertRaisesRegex(ValueError, 'confirms'):
+            leave_behind(dropped, sword)
+        proposed = request_leave_behind(dropped, sword)
+        self.assertIn(sword, proposed['itemsByInstanceId'])
+        self.assertEqual(leave_behind_requests(proposed), [sword])
+        self.assertNotIn(sword, leave_behind(proposed, sword)['itemsByInstanceId'])
+        moved = move_item(core, proposed, sword, dict(kind='carrier', actorId='B3'),
+                          access_confirmed=True)
+        self.assertEqual(leave_behind_requests(moved), [])
         self.assertIn('weapon:club', core['inventory']['itemsById'])
 
     def test_nested_load_mount_dismissal_recall_and_death(self):
@@ -82,8 +90,11 @@ class CustodyTest(unittest.TestCase):
         self.assertEqual(outcome['droppedInstanceIds'], [bag])
         self.assertEqual(inventory_for(core, dropped, 'paladin')['droppedInstanceIds'], [bag, contents])
         with self.assertRaisesRegex(ValueError, 'contents'):
-            leave_behind(dropped, bag)
-        self.assertEqual(leave_behind(dropped, bag, confirm_contents=True)['itemsByInstanceId'], {})
+            request_leave_behind(dropped, bag)
+        proposed = request_leave_behind(dropped, bag, confirm_contents=True)
+        with self.assertRaisesRegex(ValueError, 'contents'):
+            leave_behind(proposed, bag)
+        self.assertEqual(leave_behind(proposed, bag, confirm_contents=True)['itemsByInstanceId'], {})
 
     def test_sale_credits_the_same_purse_purchases_use_and_preserves_the_item(self):
         core = self.core
@@ -159,8 +170,9 @@ class CustodyTest(unittest.TestCase):
                 self.assertTrue(preview['requiresContentsConfirmation'])
                 self.assertEqual([item['instanceId'] for item in preview['items']], [chest, dagger])
                 with self.assertRaisesRegex(ValueError, 'Confirm leaving'):
-                    leave_behind(cached, chest)
-                abandoned = leave_behind(cached, chest, confirm_contents=True)
+                    request_leave_behind(cached, chest)
+                proposed = request_leave_behind(cached, chest, confirm_contents=True)
+                abandoned = leave_behind(proposed, chest, confirm_contents=True)
                 self.assertEqual(set(abandoned['itemsByInstanceId']), {pack})
                 with self.assertRaisesRegex(ValueError, 'not a recognized container'):
                     move_item(core, abandoned, pack, target, access_confirmed=True)

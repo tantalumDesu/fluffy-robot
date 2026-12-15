@@ -64,13 +64,16 @@ marker remains honest.
   single-digit substitution, transposition, insertion, and deletion was checked, and only the XP 30
   → 60 repair balances. `MAGICAL WEAPONS.txt:239` now reads "Cost 750 gp + 60 XP".
 
-**Six printed price/cost pairs flagged for owner review.** No obvious typo repairs them (the full
-digit-edit scan finds no balance; where a numeric repair exists — the maul's 12,305 → 19,305 — the
-implied base price contradicts the item's own +3 construction). The figures are held verbatim and
-pinned: Breastplate of Command (25,400 market vs 21,600 implied; `MAGICAL ARMOR.txt:199`), Celestial
-Armor (22,400 vs 25,100; `:203`), Frost Brand (54,475 vs 54,613; `MAGICAL WEAPONS.txt:229`), Maul of
-the Titans (25,305 vs 18,305; `WONDROUS ITEMS.txt:872`), Screaming Bolt (267 vs 253.5;
-`MAGICAL WEAPONS.txt:279`), and Spined Shield (5,580 vs 5,527.5; `MAGICAL ARMOR.txt:275`).
+**Six printed price/cost pairs — resolved (owner ruling 2026-12-14): hold both verbatim.** No
+obvious typo repairs them (the full digit-edit scan finds no balance; where a numeric repair exists
+— the maul's 12,305 → 19,305 — the implied base price contradicts the item's own +3 construction).
+The owner ruled: where the print is internally inconsistent and no repair is provable, every printed
+figure stands verbatim — the printed market price governs market value, the printed cost pair stands
+as printed, and the mismatch class stays flagged. The pinned figures: Breastplate of Command (25,400
+market vs 21,600 implied; `MAGICAL ARMOR.txt:199`), Celestial Armor (22,400 vs 25,100; `:203`),
+Frost Brand (54,475 vs 54,613; `MAGICAL WEAPONS.txt:229`), Maul of the Titans (25,305 vs 18,305;
+`WONDROUS ITEMS.txt:872`), Screaming Bolt (267 vs 253.5; `MAGICAL WEAPONS.txt:279`), and Spined
+Shield (5,580 vs 5,527.5; `MAGICAL ARMOR.txt:275`).
 
 ## Limits
 
