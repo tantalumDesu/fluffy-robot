@@ -20,6 +20,7 @@ import math
 import re
 
 FILE = 'EPIC SPELL DESCRIPTIONS.txt'
+SEED_FILE = 'SEED DESCRIPTIONS.txt'
 
 SCHOOLS = ('Evocation', 'Abjuration', 'Conjuration', 'Necromancy',
            'Enchantment', 'Divination', 'Illusion', 'Transmutation')
@@ -48,6 +49,8 @@ INTRO_SPELLCRAFT = ('When casting an epic spell, you gain a +5 bonus on your '
 INTRO_DEVELOP = ('If you expend the resources, you develop the spell if you have access to '
                  'all the seeds. Spells containing the life or heal seed only available to '
                  'those with 24 or more ranks in Knowledge (religion) or Knowledge (nature).')
+SEED_INTRO = ('An additional line, Spellcraft DC, indicates the base DC of the Spellcraft '
+              'check required to cast an epic spell with this seed.')
 LIFE_HEAL_SEEDS = ('life', 'heal')
 
 
@@ -140,7 +143,7 @@ def _seed_items(segment):
         markers = SEED_MARKER_RE.findall(item)
         if not markers:
             raise ValueError(f'Seed without DC marker: {item!r}')
-        name = SEED_MARKER_RE.split(item, 1)[0].strip()
+        name = SEED_MARKER_RE.split(item, 1)[0].split('(', 1)[0].strip()
         values = [int(value.replace(',', '').replace('\u2013', '-')) for value in markers]
         seeds.append(dict(name=name, text=item, dc=values[0], extraMarkers=values[1:]))
     return seeds
@@ -341,3 +344,95 @@ def catalog(lines, source):
                            prose=INTRO_DEVELOP)),
     ]
     return spells, rules
+
+
+# --- SEED DESCRIPTIONS.txt -------------------------------------------------
+
+SEED_FIELD_RE = re.compile(r'^(Spellcraft DC|Components|Casting Time|Range|Area|Target or Effect|'
+                           r'Target|Effect|Duration|Saving Throw|Spell Resistance): (.*)$')
+SEED_KEY = {'Casting Time': 'castingTime', 'Range': 'range', 'Area': 'area', 'Target': 'target',
+            'Target or Effect': 'targetOrEffect', 'Effect': 'effect', 'Duration': 'duration',
+            'Saving Throw': 'savingThrow', 'Spell Resistance': 'spellResistance'}
+
+
+def seed_catalog(lines, source):
+    """Type every printed seed; returns (epicSeeds, rules)."""
+    text = lines(SEED_FILE)
+    entries = [index for index, line in enumerate(text) if line.startswith('SEED: ')]
+    intro_line = next(i for i, line in enumerate(text, 1) if SEED_INTRO in line)
+    seeds = []
+    for position, start in enumerate(entries):
+        end = entries[position + 1] if position + 1 < len(entries) else len(text)
+        title = text[start]
+        name = title[len('SEED: '):]
+        record = {
+            'id': _slug(name),
+            'name': name,
+            'title': title,
+            'schoolFull': text[start + 1],
+            'schools': _school_records(text[start + 1]),
+            'file': SEED_FILE,
+            'source': source(SEED_FILE, line=start + 1),
+        }
+        paragraphs, paragraph = [], []
+        for line in text[start + 2:end]:
+            field = SEED_FIELD_RE.match(line)
+            if field:
+                label, value = field.groups()
+                if label == 'Spellcraft DC':
+                    qualified = re.match(r'([\d,]+)( .+)?$', value)
+                    if not qualified:
+                        raise ValueError(f'Unparsed Spellcraft DC: {line!r}')
+                    record['spellcraftDc'] = _number(qualified.group(1))
+                    if qualified.group(2):
+                        record['spellcraftDcRaw'] = value
+                elif label == 'Components':
+                    codes = [] if value == 'None' else value.replace(',', ' ').split()
+                    record['components'] = {'raw': value, 'codes': codes,
+                                            'ritual': 'Ritual' in codes, 'xp': 'XP' in codes}
+                else:
+                    record[SEED_KEY[label]] = {'raw': value}
+                continue
+            if not line.strip():
+                if paragraph:
+                    paragraphs.append(' '.join(paragraph))
+                    paragraph = []
+                continue
+            paragraph.append(line)
+        if paragraph:
+            paragraphs.append(' '.join(paragraph))
+        record['longDescription'] = '\n'.join(paragraphs)
+        if 'spellcraftDc' not in record:
+            raise ValueError(f'Seed missing Spellcraft DC: {title!r}')
+        seeds.append(record)
+    rules = [dict(id='epic-seed-base-dc', name='Epic Seed Base DC', category='epic-magic',
+                  status='structured', source=source(SEED_FILE, line=intro_line),
+                  mechanic=dict(kind='epic-seed-base-dc',
+                                prose=SEED_INTRO,
+                                note='Each seed record carries its printed base DC; epic spell '
+                                     'To Develop markers cite it as "Seed: name (DC n)".'))]
+    return seeds, rules
+
+
+def seed_marker_deltas(spell_records, seed_records):
+    """Compare every printed seed marker against the seed's printed base DC.
+
+    Returns {spell_id: [(seed_name, marker_dc, base_dc, line_text), ...]} for
+    markers whose DC differs from the cited seed's base DC (empty entry dropped).
+    """
+    by_id = {seed['id']: seed for seed in seed_records}
+    deltas = {}
+    for spell in spell_records:
+        findings = []
+        for seed in spell['toDevelop']['seeds']:
+            record = by_id.get(_slug(seed['name']))
+            if record is None:
+                findings.append((seed['name'], seed['dc'], None, seed['text']))
+                continue
+            values = [seed['dc']]
+            for value in values:
+                if value != record['spellcraftDc']:
+                    findings.append((seed['name'], value, record['spellcraftDc'], seed['text']))
+        if findings:
+            deltas[spell['id']] = findings
+    return deltas

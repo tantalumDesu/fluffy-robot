@@ -72,6 +72,7 @@ if __package__:
     from .artifacts import catalog as artifact_catalog
     from .spellcasting import metamagic_catalog
     from .epic_spells import catalog as epic_spell_catalog
+    from .epic_spells import seed_catalog as epic_seed_catalog
     from .sheet_effects import BONUS_TYPES as bonus_types, catalogs
 else:
     from skill_rules import domain_skill_catalog, familiar_master_catalog, UNVERIFIED_SYNERGIES, UNVERIFIED_SYNERGY_TEXTS
@@ -135,6 +136,7 @@ else:
     from artifacts import catalog as artifact_catalog
     from spellcasting import metamagic_catalog
     from epic_spells import catalog as epic_spell_catalog
+    from epic_spells import seed_catalog as epic_seed_catalog
     from sheet_effects import BONUS_TYPES as bonus_types, catalogs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -3097,6 +3099,11 @@ def build(old):
     epic_rule_ids = {rule['id'] for rule in epic_spell_rules}
     groups['mechanics']['rules'] = [rule for rule in groups['mechanics']['rules']
                                     if rule['id'] not in epic_rule_ids] + epic_spell_rules
+    epic_seeds, epic_seed_rules = epic_seed_catalog(lines, source)
+    groups['magic']['epicSeeds'] = epic_seeds
+    seed_rule_ids = {rule['id'] for rule in epic_seed_rules}
+    groups['mechanics']['rules'] = [rule for rule in groups['mechanics']['rules']
+                                    if rule['id'] not in seed_rule_ids] + epic_seed_rules
     groups['magic']['metamagicByFeatId'] = metamagic_catalog(feat_records, lines, source)
     groups['mechanics']['timing'] = timing_catalog(source, lines)
     groups['mechanics']['timing'].update(timing_audit_catalog(lines, source, slug, classes, spells))

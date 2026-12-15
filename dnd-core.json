@@ -176729,7 +176729,7 @@
           "xp": 34920,
           "seeds": [
             {
-              "name": "foresee (to preview likely hellscape)",
+              "name": "foresee",
               "text": "foresee (to preview likely hellscape) (DC 17)",
               "dc": 17,
               "extraMarkers": []
@@ -176741,7 +176741,7 @@
               "extraMarkers": []
             },
             {
-              "name": "compel (to keep target in hell)",
+              "name": "compel",
               "text": "compel (to keep target in hell) (DC 19)",
               "dc": 19,
               "extraMarkers": []
@@ -176969,7 +176969,7 @@
           "xp": 114840,
           "seeds": [
             {
-              "name": "energy (emanate 2d6 cold in 10-ft. radius)",
+              "name": "energy",
               "text": "energy (emanate 2d6 cold in 10-ft. radius) (DC 19)",
               "dc": 19,
               "extraMarkers": []
@@ -177392,7 +177392,7 @@
               "extraMarkers": []
             },
             {
-              "name": "transport (to move disk into position 100 miles up)",
+              "name": "transport",
               "text": "transport (to move disk into position 100 miles up) (DC 27)",
               "dc": 27,
               "extraMarkers": []
@@ -177515,7 +177515,7 @@
           "xp": 28440,
           "seeds": [
             {
-              "name": "conjure (to make base substance)",
+              "name": "conjure",
               "text": "conjure (to make base substance) (DC 21)",
               "dc": 21,
               "extraMarkers": []
@@ -178553,7 +178553,7 @@
           "xp": 32400,
           "seeds": [
             {
-              "name": "energy (deals 10d6 each of acid, fire, electricity, sonic)",
+              "name": "energy",
               "text": "energy (deals 10d6 each of acid, fire, electricity, sonic) (DC 76)",
               "dc": 76,
               "extraMarkers": []
@@ -178666,7 +178666,7 @@
           "xp": 37080,
           "seeds": [
             {
-              "name": "ward (5 points against bludgeoning and piercing)",
+              "name": "ward",
               "text": "ward (5 points against bludgeoning and piercing) (DC 14)",
               "dc": 14,
               "extraMarkers": []
@@ -179402,7 +179402,7 @@
           "xp": 22320,
           "seeds": [
             {
-              "name": "foresee (to preview endpoint of teleportation)",
+              "name": "foresee",
               "text": "foresee (to preview endpoint of teleportation) (DC 17)",
               "dc": 17,
               "extraMarkers": []
@@ -179938,13 +179938,13 @@
           "xp": 18000,
           "seeds": [
             {
-              "name": "energy (fire)",
+              "name": "energy",
               "text": "energy (fire) (DC 19)",
               "dc": 19,
               "extraMarkers": []
             },
             {
-              "name": "energy (weather)",
+              "name": "energy",
               "text": "energy (weather) (DC 19)",
               "dc": 19,
               "extraMarkers": []
@@ -180877,7 +180877,7 @@
           "xp": 25560,
           "seeds": [
             {
-              "name": "transport (to move future you back in time 1 round)",
+              "name": "transport",
               "text": "transport (to move future you back in time 1 round) (DC 27)",
               "dc": 27,
               "extraMarkers": []
@@ -181277,6 +181277,1133 @@
         },
         "longDescription": "As verdigris, except creatures in the area take 40d6 points of damage (Reflex save for half), as do buildings, and the plant growth is permanent.",
         "developmentDc": 170
+      }
+    ],
+    "epicSeeds": [
+      {
+        "id": "afflict",
+        "name": "AFFLICT",
+        "title": "SEED: AFFLICT",
+        "schoolFull": "Enchantment (Compulsion) [Fear, Mind-Affecting]",
+        "schools": [
+          {
+            "name": "Enchantment",
+            "subschools": [
+              "Compulsion"
+            ],
+            "descriptors": [
+              "Fear",
+              "Mind-Affecting"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 5
+        },
+        "spellcraftDc": 14,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 action"
+        },
+        "range": {
+          "raw": "300 ft."
+        },
+        "target": {
+          "raw": "One living creature"
+        },
+        "duration": {
+          "raw": "20 minutes"
+        },
+        "savingThrow": {
+          "raw": "Will negates"
+        },
+        "spellResistance": {
+          "raw": "Yes"
+        },
+        "longDescription": "You afflict the target with a –2 morale penalty on attack rolls, checks, and saving throws. For each additional –1 penalty assessed on either the target's attack rolls, checks or saving throws, increase the Spellcraft DC by +2. You may also develop a spell with this seed that afflict the target with a –1 penalty on caster level checks, a –1 penalty to an ability score, a –1 penalty to spell resistance or a –1 penalty to some other aspect of the target that you and your DM agree on. For each additional –1 penalty assessed in one of the above categories, increase the Spellcraft DC by +4. You can afflict a character's ability scores to the point where they reach 0, except for Constitution where 1 is the minimum. If you apply a factor to increase the duration of this seed, ability score penalties instead become temporary ability damage. If you apply a factor to make the duration permanent, any ability score penalties become permanent ability drain. Finally, if you increase the Spellcraft DC by +2, you can afflict whichever one of the target's senses you select: sight, smell, hearing, taste, touch, or a special sense the target possesses. If the target fails its saving throw, the sense you select doesn't function for the spell's duration, with all attendant penalties that apply for losing the specified sense."
+      },
+      {
+        "id": "animate",
+        "name": "ANIMATE",
+        "title": "SEED: ANIMATE",
+        "schoolFull": "Transmutation",
+        "schools": [
+          {
+            "name": "Transmutation"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 17
+        },
+        "spellcraftDc": 25,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "300 ft."
+        },
+        "target": {
+          "raw": "Object or 20 cu. ft. of matter"
+        },
+        "duration": {
+          "raw": "20 rounds"
+        },
+        "savingThrow": {
+          "raw": "None"
+        },
+        "spellResistance": {
+          "raw": "No"
+        },
+        "longDescription": "You can imbue inanimate objects with mobility and a semblance of life (not actual life). The animated object attacks whomever or whatever you initially designate. The animated object can be of any nonmagical material wood, metal, stone, fabric, leather, ceramic, glass, and so forth. You can also animate part of a larger mass of raw matter, such as a volume of water in the ocean, part of a stony wall, or the earth itself, as long as the volume of material does not exceed 20 cubic feet. For each additional 10 cubic feet of matter animated, increase the Spellcraft DC by +1, up to 1,000 cubic feet. For each additional 100 cubic feet of matter animated after the first 1,000 cubic feet, increase the spellcraft DC by +1. Statistics for animated objects are found in the Monster Manual. For each additional Hit Die granted to an animated object of a given size, increase the Spellcraft DC by +2. To animate attended objects (objects carried or worn by another creature), increase the Spellcraft DC by +10."
+      },
+      {
+        "id": "animate-dead",
+        "name": "ANIMATE DEAD",
+        "title": "SEED: ANIMATE DEAD",
+        "schoolFull": "Necromancy [Evil]",
+        "schools": [
+          {
+            "name": "Necromancy",
+            "descriptors": [
+              "Evil"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 29
+        },
+        "spellcraftDc": 23,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Touch"
+        },
+        "target": {
+          "raw": "One or more corpses touched"
+        },
+        "duration": {
+          "raw": "Instantaneous"
+        },
+        "savingThrow": {
+          "raw": "None"
+        },
+        "spellResistance": {
+          "raw": "No"
+        },
+        "longDescription": "You can turn the bones or bodies of dead creatures into undead that follow your spoken commands. The undead can follow you, or they can remain in an area and attack any creature (or a specific type of creature) entering the place. The undead remain animated until they are destroyed. (A destroyed undead can't be animated again.) Intelligent undead can follow more sophisticated commands. The animate dead seed allows you to create 20 HD of undead. Statistics for undead of all types are found in the Monster Manual. For each additional HD of undead created, increase the Spellcraft DC by +1. The undead you create remain under your control indefinitely. You can naturally control 1 HD per caster level of undead creatures you've personally created, regardless of the method you used. If you exceed this number, newly created creatures fall under your control, and excess undead from previous castings become uncontrolled (you choose which creatures are released). If you are a cleric, any undead you command through your ability to command or rebuke undead do not count toward the limit. For each additional 2 HD of undead to be controlled, increase the Spellcraft DC by +1. Only undead in excess of 20 HD created with this seed can be controlled using this DC adjustment. If you want to both create and control more than 20 HD of undead, increase the Spellcraft DC by +3 per additional 2 HD of undead. Type of Undead: All types of undead can be created with the animate dead seed, although creating more powerful undead increases the Spellcraft DC of the epic spell, according to the table below. The DM must set the Spellcraft DC for undead not included on the table, using similar undead as a basis for comparison. Undead | Spellcraft DC modifier Skeleton –12 | Wraith –2 Zombie –12 | Mummy +0 Ghoul –10 | Spectre +2 Shadow –8 | Morhg +4 Ghast –6 | Vampire +6 Wight –4 | Ghost +8"
+      },
+      {
+        "id": "armor",
+        "name": "ARMOR",
+        "title": "SEED: ARMOR",
+        "schoolFull": "Conjuration (Creation) [Force]",
+        "schools": [
+          {
+            "name": "Conjuration",
+            "subschools": [
+              "Creation"
+            ],
+            "descriptors": [
+              "Force"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 48
+        },
+        "spellcraftDc": 14,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Touch"
+        },
+        "target": {
+          "raw": "Creature touched"
+        },
+        "duration": {
+          "raw": "24 hours (D)"
+        },
+        "savingThrow": {
+          "raw": "Will negates (harmless)"
+        },
+        "spellResistance": {
+          "raw": "Yes (harmless)"
+        },
+        "longDescription": "You grant a creature additional armor, providing a +4 bonus to Armor Class. The bonus is either an armor bonus or natural armora bonus, whichever you select. Unlike mundane armor, the armor seed provides an intangible protection that entails no armor check penalty, arcane spell failure chance, or speed reduction. Incorporeal creatures can't bypass the armor seed the way they can ignore normal armor. For each additional point of Armor Class bonus, increase the Spellcraft DC by +2. You can also grant a creature a +1 bonus to Armor Class using a different bonus type, such as deflection, divine, or insight. For each additional point of bonus to Armor Class of one of these types, increase the Spellcraft DC by +10."
+      },
+      {
+        "id": "banish",
+        "name": "BANISH",
+        "title": "SEED: BANISH",
+        "schoolFull": "Abjuration",
+        "schools": [
+          {
+            "name": "Abjuration"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 60
+        },
+        "spellcraftDc": 27,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "75 ft."
+        },
+        "target": {
+          "raw": "One or more extraplanar creatures, no two of which can be more than 30 ft. apart"
+        },
+        "duration": {
+          "raw": "Instantaneous"
+        },
+        "savingThrow": {
+          "raw": "Will negates"
+        },
+        "spellResistance": {
+          "raw": "Yes"
+        },
+        "longDescription": "You force extraplanar creatures out of your home plane. You can banish up to 14 HD of extraplanar creatures. For each additional 2 HD of extraplanar creatures you banish, increase the Spellcraft DC by +1. To specify a type or subtype of creature other than outsider to be banished, increase the Spellcraft DC by +20. For example, giants, humanoids (reptilians), and undead could all be banished in this way."
+      },
+      {
+        "id": "compel",
+        "name": "COMPEL",
+        "title": "SEED: COMPEL",
+        "schoolFull": "Enchantment (Compulsion) [Mind-Affecting]",
+        "schools": [
+          {
+            "name": "Enchantment",
+            "subschools": [
+              "Compulsion"
+            ],
+            "descriptors": [
+              "Mind-Affecting"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 72
+        },
+        "spellcraftDc": 19,
+        "components": {
+          "raw": "V, M",
+          "codes": [
+            "V",
+            "M"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "75 ft."
+        },
+        "target": {
+          "raw": "One living creature"
+        },
+        "duration": {
+          "raw": "20 hours or until completed"
+        },
+        "savingThrow": {
+          "raw": "Will negates"
+        },
+        "spellResistance": {
+          "raw": "Yes"
+        },
+        "longDescription": "You compel a target to follow a course of activity. At the basic level of effect, a spell using the compel seed must be worded in such a manner as to make the activity sound reasonable. Asking the creature to stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act automatically negates the effect (unless you increase the Spellcraft DC to avoid this limitation; see below). Urging a red dragon to stop attacking your party so that the dragon and the party could jointly loot a rich treasure elsewhere would be a reasonable use of the spell's power. If you wish to compel a creature to follow an outright unreasonable course of action (such as stab itself, throw itself onto a spear, immolate itself, or do some other obviously harmful act), increase the Spellcraft DC by +10. The compelled course of activity can continue for the entire duration, such as in the case of the red dragon mentioned above. If the compelled activity can be completed in a shorter time, the spell ends when the subject finishes what he was asked to do. You can instead specify conditions that will trigger a special activity during the duration. For example, you might compel a noble knight to give her warhorse to the first beggar she meets. If the condition is not met before the spell using this seed expires, the activity is not performed."
+      },
+      {
+        "id": "conceal",
+        "name": "CONCEAL",
+        "title": "SEED: CONCEAL",
+        "schoolFull": "Illusion (Glamer)",
+        "schools": [
+          {
+            "name": "Illusion",
+            "subschools": [
+              "Glamer"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 84
+        },
+        "spellcraftDc": 17,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Personal or touch"
+        },
+        "target": {
+          "raw": "You or a creature or object of up to 2,000 lb."
+        },
+        "duration": {
+          "raw": "200 minutes or until expended (D)"
+        },
+        "savingThrow": {
+          "raw": "None or Will negates (harmless, object)"
+        },
+        "spellResistance": {
+          "raw": "No or Yes (harmless, object)"
+        },
+        "longDescription": "You can conceal a creature or object touched from sight, even from darkvision. If the subject is a creature carrying gear, the gear vanishes too, rendering the creature invisible. A spell using the conceal seed ends if the subject attacks any creature. Actions directed at unattended objects do not break the spell, and causing harm indirectly is not an attack. To create invisibility that lasts regardless of the actions of the subject, increase the Spellcraft DC by +4. Alternatively, you can conceal the exact location of the subject so that it appears to be about 2 feet away from its true location; this increases the Spellcraft DC by +2. The subject benefits from a 50% miss chance as if it had total concealment. However, unlike actual total concealment, this displacement effect does not prevent enemies from targeting him normally. The conceal seed can also be used to block divination spells, spell-like effects, and epic spells developed using the reveal seed; this increases the Spellcraft DC by +6. In all cases where divination magic of any level, including epic level, is employed against the subject of a spell using the conceal seed for this purpose, an opposed caster level check determines which spell works."
+      },
+      {
+        "id": "conjure",
+        "name": "CONJURE",
+        "title": "SEED: CONJURE",
+        "schoolFull": "Conjuration (Creation)",
+        "schools": [
+          {
+            "name": "Conjuration",
+            "subschools": [
+              "Creation"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 96
+        },
+        "spellcraftDc": 21,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "0 ft."
+        },
+        "effect": {
+          "raw": "Unattended, nonmagical object of nonliving matter up to 20 cu. ft."
+        },
+        "duration": {
+          "raw": "8 hours"
+        },
+        "savingThrow": {
+          "raw": "None"
+        },
+        "spellResistance": {
+          "raw": "No"
+        },
+        "longDescription": "You create a nonmagical, unattended object of nonliving matter of up to 20 cubic feet in volume. You must succeed at an appropriate skill check to make a complex item, such as a Craft (bowmaking) check to make straight arrow shafts. You can create matter ranging in hardness and rarity from vegetable matter all the way up to mithral and even adamantine. Simple objects, such as linen clothes, a hemp rope, a wooden ladder, or raw vegetables, have a natural duration of 24 hours. For each additional cubic foot of matter created, increase the Spellcraft DC by +2. Attempting to use any created object as a material component or a resource during epic spell development causes the spell to fail and the object to disappear."
+      },
+      {
+        "id": "contact",
+        "name": "CONTACT",
+        "title": "SEED: CONTACT",
+        "schoolFull": "Divination",
+        "schools": [
+          {
+            "name": "Divination"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 108
+        },
+        "spellcraftDc": 23,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "See text"
+        },
+        "target": {
+          "raw": "One creature"
+        },
+        "duration": {
+          "raw": "200 minutes"
+        },
+        "savingThrow": {
+          "raw": "None"
+        },
+        "spellResistance": {
+          "raw": "No"
+        },
+        "longDescription": "You forge a telepathic bond with a particular creature with which you are familiar (or one that you can currently see directly or through magical means) and can converse back and forth. The subject recognizes you if it knows you. It can answer in like manner immediately, though it does not have to. You can forge a communal bond among more than two creatures. For each additional creature contacted, increase the Spellcraft DC by +1. The bond can be established only among willing subjects, which therefore receive no saving throw or spell resistance. For telepathic communication through the bond regardless of language, increase the Spellcraft DC by +4. No special influence is established as a result of the bond, only the power to communicate at a distance."
+      },
+      {
+        "id": "delude",
+        "name": "DELUDE",
+        "title": "SEED: DELUDE",
+        "schoolFull": "Illusion (Figment)",
+        "schools": [
+          {
+            "name": "Illusion",
+            "subschools": [
+              "Figment"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 120
+        },
+        "spellcraftDc": 14,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "12,000 ft."
+        },
+        "effect": {
+          "raw": "Visual figment that can extend for up to twenty 30-ft. cubes (S)"
+        },
+        "duration": {
+          "raw": "Concentration plus 20 hours"
+        },
+        "savingThrow": {
+          "raw": "Will disbelief (if interacted with)"
+        },
+        "spellResistance": {
+          "raw": "No"
+        },
+        "longDescription": "A spell developed with the delude seed creates the visual illusion of an object, creature, or force, as visualized by you. You can move the image within the limits of the size of the effect by concentrating (the image is otherwise stationary). The image disappears when struck by an opponent unless you cause the illusion to react appropriately. For an illusion that includes audible, olfactory, tactile, taste, and thermal aspects, increase the Spellcraft DC by +2 per extra aspect. Even realistic tactile and thermal illusions can't deal damage, however. For each additional image to be created, increase the Spellcraft DC by +1. For an illusion that follows a script determined by you, increase the Spellcraft DC by +9. The figment follows the script without your having to concentrate on it. The illusion can include intelligible speech if you wish. For an illusion that makes any area appear to be something other than it is (such as making a swamp appear as a grassland or a village), increase the Spellcraft DC by +4. Additional components, such as sounds, can be added as noted above. Concealing creatures requires additional spell development using this or other seeds."
+      },
+      {
+        "id": "destroy",
+        "name": "DESTROY",
+        "title": "SEED: DESTROY",
+        "schoolFull": "Transmutation",
+        "schools": [
+          {
+            "name": "Transmutation"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 132
+        },
+        "spellcraftDc": 29,
+        "components": {
+          "raw": "V S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "12,000 ft."
+        },
+        "target": {
+          "raw": "One creature, or up to a 10-foot cube of nonliving matter"
+        },
+        "duration": {
+          "raw": "Instantaneous"
+        },
+        "savingThrow": {
+          "raw": "Fortitude half"
+        },
+        "spellResistance": {
+          "raw": "Yes"
+        },
+        "longDescription": "You deal 20d6 points of damage to the target. The damage is of no particular type or energy—it is a purely destructive impulse. For each additional 1d6 points of damage dealt, increase the Spellcraft DC by +2. If the target is reduced to –10 hit points or less (or a construct, object, or undead is reduced to 0 hit points), it is utterly destroyed as if disintegrated, leaving behind only a trace of fine dust. Up to a 10-foot cube of nonliving matter is affected, so a spell using the destroy seed destroys only part of any very large object or structure targeted. The destroy seed affects even magical matter, energy fields, and force effects that are normally only affected by the disintegrate spell, such as Bigby's forceful hand, wall of force, globe of invulnerability, and antimagic field. Such effects are automatically destroyed. Epic spells using the ward seed may also be destroyed, though you must succeed at an opposed caster level check against the other spellcaster to bring down a ward spell."
+      },
+      {
+        "id": "dispel",
+        "name": "DISPEL",
+        "title": "SEED: DISPEL",
+        "schoolFull": "Abjuration",
+        "schools": [
+          {
+            "name": "Abjuration"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 144
+        },
+        "spellcraftDc": 19,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "300 ft."
+        },
+        "target": {
+          "raw": "One creature, object, or spell"
+        },
+        "duration": {
+          "raw": "Instantaneous"
+        },
+        "savingThrow": {
+          "raw": "None"
+        },
+        "spellResistance": {
+          "raw": "No"
+        },
+        "longDescription": "You can end ongoing spells that have been cast on a creature or object, temporarily suppress the magical abilities of a magic item, or end ongoing spells (or at least their effects) within an area. A dispelled spell ends as if its duration had expired. The dispel seed can defeat all spells, even those not normally subject to dispel magic. The dispel seed can dispel (but not counter) the ongoing effects of supernatural abilities as well as spells, and it affects spell-like effects just as it affects spells. One creature, object, or spell is the target of the dispel seed. You make a dispel check against the spell or against each ongoing spell currently in effect on the object or creature. A dispel check is 1d20 + 10 against a DC of 11 + the target spell's caster level. For each additional +1 on your dispel check, increase the Spellcraft DC by +1. If you target an object or creature that is the effect of an ongoing spell (such as a creature summoned by a summon monster spell), make a dispel check to end the spell that conjured the object or creature. If the object you target is a magic item, you make a dispel check against the item's caster level. If you succeed, all the item's magical properties are suppressed for 1d4 rounds, after which the item recovers on its own. A suppressed item becomes nonmagical for the duration of the effect. An interdimensional interface (such as a bag of holding) is temporarily closed. A magic item's physical properties are unchanged. Any creature, object, or spell is potentially subject to the dispel seed, even the spells of gods and the abilities of artifacts. You automatically succeed at your dispel check against any spell that you cast yourself."
+      },
+      {
+        "id": "energy",
+        "name": "ENERGY",
+        "title": "SEED: ENERGY",
+        "schoolFull": "Evocation [Acid, Fire, Electricity, Cold, or Sonic]",
+        "schools": [
+          {
+            "name": "Evocation",
+            "descriptors": [
+              "Acid",
+              "Fire",
+              "Electricity",
+              "Cold",
+              "or Sonic"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 156
+        },
+        "spellcraftDc": 19,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "300 ft. or touched creature or object of 2,000 lb. or less"
+        },
+        "area": {
+          "raw": "A bolt 5 ft. wide to 300 ft. long; or a 10-ft.-radius emanation; or a wall whose area is up to one 200-ft. square; or a sphere or hemisphere with a radius of up to 20 ft."
+        },
+        "duration": {
+          "raw": "Instantaneousous or 20 hours (see text)"
+        },
+        "savingThrow": {
+          "raw": "Reflex half"
+        },
+        "spellResistance": {
+          "raw": "Yes"
+        },
+        "longDescription": "You can work with whichever one of five energy types you choose: acid, cold, electricity, fire, or sonic. You can cast the energy forth as a bolt, imbue an object with the energy, or create a freestanding manifestation of the energy. If your spell developed using the energy seed releases a bolt, that bolt instantaneously deals 10d6 points of damage of the appropriate energy type, and all in the bolt's area must make a Reflex save for half damage. For each additional 1d6 points of damage dealt, increase the Spellcraft DC by +2. The bolt begins at your fingertips. If you wish to imbue another creature with the ability to use an energy bolt as a spelllike ability at its option or when a particular condition is met, increase the Spellcraft DC by +25. You can also cause a creature or object to emanate the specific energy type out to a radius of 10 feet for 20 hours The emanated energy deals 2d6 points of energy damage per round against unprotected creatures (the target creature is susceptible if not separately warded or otherwise resistant to the energy). For each additional 1d6 points of damage emanated, increase the Spellcraft DC by +2. You may also create a wall, half-circle, circle, dome, or sphere of the desired energy that emanates the energy for up to 20 hours. One side of the wall, selected by you, sends forth waves of energy, dealing 2d4 points of energy damage to creatures within 10 feet and 1d4 points of energy damage to those past 10 feet but within 20 feet. The wall deals this damage when it appears and in each round that a creature enters or remains in the area. In addition, the wall deals 2d6+20 points of energy damage to any creature passing through it. The wall deals double damage to undead creatures. For each additional 1d4 points of damage, increase the Spellcraft DC by +2."
+      },
+      {
+        "id": "foresee",
+        "name": "FORESEE",
+        "title": "SEED: FORESEE",
+        "schoolFull": "Divination",
+        "schools": [
+          {
+            "name": "Divination"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 168
+        },
+        "spellcraftDc": 17,
+        "components": {
+          "raw": "V S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Personal"
+        },
+        "target": {
+          "raw": "You"
+        },
+        "duration": {
+          "raw": "Instantaneous or concentration (see text)"
+        },
+        "longDescription": "You can foretell the immediate future, or gain information about specific questions. You are 90% likely to receive a meaningful reading of the future of the next 30 minutes. If successful, you know if a particular action will bring good results, bad results, or no result. For each additional 30 minutes into the future, multiply the Spellcraft DC by x2. For better results, you can pose up to ten specific questions (one per round while you concentrate) to unknown powers of other planes, but the base Spellcraft DC for such an attempt is 23. Your questions reverberate through planar interstices, seeking an answer from some willing entity. The answers return in a language you understand, but use only one-word replies: \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or some other one-word answer. Unlike 0- to 9th-level spells of similar type, all questions answered are 90% likely to be answered truthfully. However, a specific spell using the foresee seed can only be cast once every five weeks. The foresee seed is also useful for epic spells requiring specific information before functioning, such as spells using the reveal and transport seeds. You can also use the foresee seed to gain one basic piece of information about a living target: level, class, alignment, or some special ability (or one of an object's magical abilities, if any). For each additional piece of information revealed, increase the Spellcraft DC by +2."
+      },
+      {
+        "id": "fortify",
+        "name": "FORTIFY",
+        "title": "SEED: FORTIFY",
+        "schoolFull": "Transmutation",
+        "schools": [
+          {
+            "name": "Transmutation"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 178
+        },
+        "spellcraftDc": 17,
+        "spellcraftDcRaw": "17 (see text)",
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Touch"
+        },
+        "target": {
+          "raw": "Creature touched"
+        },
+        "duration": {
+          "raw": "20 hours; permanent for age adjustment (see sidebar)"
+        },
+        "savingThrow": {
+          "raw": "Will negates (harmless)"
+        },
+        "spellResistance": {
+          "raw": "Yes (harmless)"
+        },
+        "longDescription": "Spells using the fortify seed grant a +1 enhancement bonus to whichever one of the following you choose: • Any one ability score. • Any one kind of saving throw. • Spell resistance. • Natural armor. The fortify seed can also grant energy resistance 1 for one energy type or 1 temporary hit point. For each additional + 1 bonus, point of energy resistance, or hit point, increase the Spellcraft DC by +2. The fortify seed has a base Spellcraft DC of 23 if it grants a +1 bonus of a type other than enhancement (such as luck or insight). For each additional +1 bonus of a type other than enhancement, increase the Spellcraft DC by +6. If you apply a factor to make the duration permanent, the bonus must be an inherent bonus, and the maximum inherent bonus allowed is +5. The fortify seed has a base Spellcraft DC of 23 if it grants a creature a +1 bonus of a type other than enchantment. For each additional +1 bonus, increase the Spellcraft DC by +6. If you apply a factor to make the duration permanent, the bonus must be an inherent bonus, and the maximum inherent bonus allowed is +5. If a spell with the fortify seed grants an inanimate object an ability score it would not normally possess (such as Intelligence), the spell must also incorporate the life seed. Granting spell resistance to a creature that doesn't already have it is a special case; the base Spellcraft DC of 27 grants spell resistance 25, and each additional point of spell resistance increases the Spellcraft DC by +4 (each –1 to spell resistance reduces the Spellcraft DC by –2). The fortify seed can also grant damage reduction 1/+1. For each additional point of damage reduction, increase the Spellcraft DC by +1. For each additional point of required weapon enhancement above +1, increase the Spellcraft DC by +3. For example, damage reduction of 5/+3 would increase the Spellcraft DC by a total of +10."
+      },
+      {
+        "id": "heal",
+        "name": "HEAL",
+        "title": "SEED: HEAL",
+        "schoolFull": "Conjuration (Healing)",
+        "schools": [
+          {
+            "name": "Conjuration",
+            "subschools": [
+              "Healing"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 195
+        },
+        "spellcraftDc": 25,
+        "components": {
+          "raw": "V, S, DF",
+          "codes": [
+            "V",
+            "S",
+            "DF"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Touch"
+        },
+        "target": {
+          "raw": "Creature touched"
+        },
+        "duration": {
+          "raw": "Instantaneous"
+        },
+        "savingThrow": {
+          "raw": "Yes (harmless; see text)"
+        },
+        "spellResistance": {
+          "raw": "Yes (harmless)"
+        },
+        "longDescription": "Spells developed with the heal seed channel positive energy into a creature to wipe away disease and injury. Such a spell completely cures all diseases, blindness, deafness, hit point damage, and temporary ability damage. To restore permanently drained ability score points, increase the Spellcraft DC by +6. The heal seed neutralizes poisons in the subject's system so that no additional damage or effects are suffered. It offsets feeblemindedness and cures mental disorders caused by spells or injury to the brain. It dispels all magical effects penalizing the character's abilities, including effects caused by spells, even epic spells developed with the afflict seed. Only a single application of the spell is needed to simultaneously achieve all these effects. This seed does not restore levels or Constitution points lost due to death. To dispel all negative levels afflicting the target, increase the Spellcraft DC by +2. This reverses level drains by a force or creature. The drained levels are restored only if the creature lost the levels within the last 20 weeks. For each additional week since the levels were drained, increase the Spellcraft DC by +2. Against undead, the influx of positive energy causes the loss of all but 1d4 hit points if the undead fails a Fortitude saving throw. An epic caster with 24 ranks in Knowledge (arcana), Knowledge (nature), or Knowledge (religion) can cast a spell developed with a special version of the heal seed flushes negative energy into the subject, healing undead completely but causing the loss of all but 1d4 hit points in living creatures if they fail a Fortitude saving throw. Alternatively, a living target that fails its Fortitude saving throw could gain four negative levels for the next 8 hours. For each additional negative level bestowed, increase the Spellcraft DC by +4, and for each extra hour the negative levels persist, increase the Spellcraft DC by +2. If the subject has at least as many negative levels as Hit Dice, it dies. If the subject survives and the negative levels persist for 24 hours or longer, the subject must make another Fortitude saving throw, or the negative levels are converted to actual level loss."
+      },
+      {
+        "id": "life",
+        "name": "LIFE",
+        "title": "SEED: LIFE",
+        "schoolFull": "Conjuration (Healing)",
+        "schools": [
+          {
+            "name": "Conjuration",
+            "subschools": [
+              "Healing"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 207
+        },
+        "spellcraftDc": 27,
+        "components": {
+          "raw": "V, S, DF",
+          "codes": [
+            "V",
+            "S",
+            "DF"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Touch"
+        },
+        "target": {
+          "raw": "Dead creature touched"
+        },
+        "duration": {
+          "raw": "Instantaneous"
+        },
+        "savingThrow": {
+          "raw": "None (see text)"
+        },
+        "spellResistance": {
+          "raw": "Yes (harmless)"
+        },
+        "longDescription": "A spell developed with the life seed will restore life and complete vigor to any deceased creature. The condition of the remains is not a factor. So long as some small portion of the creature's body still exists, it can be returned to life, but the portion receiving the spell must have been part of the creature's body at the time of death. (The remains of a creature hit by a disintegrate spell count as small portion of its body.) The creature can have been dead for no longer than two hundred years. For each additional ten years, increase the Spellcraft DC by +1. The creature is immediately restored to full hit points, vigor, and health, with no loss of prepared spells. However, the subject loses one level (or 1 point of Constitution if the subject was 1st level). You cannot revive someone who has died of old age. An epic caster with 24 ranks in Knowledge (arcana), Knowledge (nature), or Knowledge (religion) can cast a spell developed with a special version of the life seed that gives actual life to normally inanimate objects. You can give inanimate plants and animals a soul, personality, and humanlike sentience. To succeed, you must make a Will save (DC 10 + the target's Hit Dice, or the Hit Dice a plant will have once it comes to life). The newly living object, intelligent animal, or sentient plant is friendly toward you. An object or plant has characteristics as if it were an animated object (see the Monster Manual), except that its Intelligence, Wisdom, and Charisma scores are all 3d6. Animated objects and plants gain the ability to move their limbs, projections, roots, carved legs and arms, or other appendages, and have senses similar to a human's. A newly intelligent animal gets 3d6 Intelligence, +1d3 Charisma, and +2 HD. Objects, animals, and plants speak one language that you know, plus one additional language that you know per point of Intelligence bonus (if any)."
+      },
+      {
+        "id": "reflect",
+        "name": "REFLECT",
+        "title": "SEED: REFLECT",
+        "schoolFull": "Abjuration",
+        "schools": [
+          {
+            "name": "Abjuration"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 219
+        },
+        "spellcraftDc": 27,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Personal"
+        },
+        "target": {
+          "raw": "You"
+        },
+        "duration": {
+          "raw": "Until expended or 12 hours"
+        },
+        "longDescription": "Attacks targeted against you rebound on the original attacker. Each use of the reflect seed in an epic spell is effective against one type of attack only: spells (and spell-like effects), ranged attacks, or melee attacks. To reflect an area spell, where you are not the target but are caught in the vicinity, increase the Spellcraft DC by +20. A single successful use of reflect expends its protection. Spells developed with the reflect seed against spells and spell-like effects return all spell effects of up to 1st level. For each additional level of spells to be reflected, increase the Spellcraft DC by +20. Epic spells are treated as 10th-level spells for this purpose. The desired effect is automatically reflected if the spell in question is 9th level or lower. An opposed caster level check is required when the reflect seed is used against another epic spell. If the enemy spellcaster gets his spell through by winning the caster level check, the epic spell using the reflect seed is not expended, just momentarily suppressed. If the reflect seed is used against a melee attack or ranged attack, five such attacks are automatically reflected back on the original attacker. For each additional attack reflected, increase the Spellcraft DC by +4. The reflected attack rebounds on the attacker using the same attack roll. Once the allotted attacks are reflected, the spell using the reflect seed is expended."
+      },
+      {
+        "id": "reveal",
+        "name": "REVEAL",
+        "title": "SEED: REVEAL",
+        "schoolFull": "Divination",
+        "schools": [
+          {
+            "name": "Divination"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 229
+        },
+        "spellcraftDc": 19,
+        "spellcraftDcRaw": "19 (see text)",
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "See text"
+        },
+        "effect": {
+          "raw": "Magical sensor"
+        },
+        "duration": {
+          "raw": "20 minutes (D)"
+        },
+        "savingThrow": {
+          "raw": "None"
+        },
+        "spellResistance": {
+          "raw": "No"
+        },
+        "longDescription": "You can see some distant location or hear the sounds at some distant location almost as if you were there. To both hear and see, increase the Spellcraft DC by +2. Distance is not a factor, but the locale must be known—a place familiar to you or an obvious one (such as behind a door, around a corner, or in a grove of trees). The spell creates an invisible sensor, similar to that created by a scrying spell, that can be dispelled. Lead sheeting or magical protection (such as antimagic field, mind blank, or nondetection) blocks the spell, and you sense that the spell is so blocked. If you prefer to create a mobile sensor (speed 30 feet) that you control, increase the Spellcraft DC by +2. To use the reveal seed to reach one specific different plane of existence, increase the Spellcraft DC by +8. To allow magically enhanced senses to work through a spell built with the reveal seed, increase the Spellcraft DC by +4. To cast any spell from the sensor whose range is touch or greater, increase the Spellcraft DC by +6; however, you must maintain line of effect to the sensor at all times. If your line of effect is obstructed, the spell ends. To free yourself of the line of effect restriction for casting spells through the sensor, multiply the DC by x10. The Spellcraft The reveal seed has a base Spellcraft DC of 25 if you use it to pierce illusions and see things as they really are. You can see through normal and magical darkness, notice secret doors hidden by magic, see the exact locations of creatures or objects under blur or displacement effects, see invisible creatures or objects normally, see through illusions, see onto the Ethereal Plane (but not into extradimensional spaces), and see the true form of polymorphed, changed, or transmuted things. The range of such sight is 120 feet."
+      },
+      {
+        "id": "slay",
+        "name": "SLAY",
+        "title": "SEED: SLAY",
+        "schoolFull": "Necromancy [Death]",
+        "schools": [
+          {
+            "name": "Necromancy",
+            "descriptors": [
+              "Death"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 241
+        },
+        "spellcraftDc": 25,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "300 ft."
+        },
+        "target": {
+          "raw": "One living creature"
+        },
+        "duration": {
+          "raw": "Instantaneous"
+        },
+        "savingThrow": {
+          "raw": "Fortitude partial or half (see text)"
+        },
+        "spellResistance": {
+          "raw": "Yes"
+        },
+        "longDescription": "A spell developed using the slay seed snuffs out the life force of a living creature, killing it instantly. The slay seed kills a creature of up to 80 HD. The subject is entitled to a Fortitude saving throw to survive the attack. If the save is successful, it instead takes 3d6+20 points of damage. For each additional 80 HD affected (or each additional creature affected), increase the Spellcraft DC by +8. Alternatively, you can use the day seed in an epic spell to suppress the life force of the target by bestowing 2d4 negative levels on the target (or half as many negative levels on a successful Fortitude save). For each additional 1d4 negative levels bestowed, increase the Spellcraft DC by +4. If the subject has at least as many negative levels as Hit Dice, it dies. If the subject survives and the negative levels persist for 24 hours or longer, the subject must make another Fortitude saving throw, or the negative levels are converted to actual level loss."
+      },
+      {
+        "id": "summon",
+        "name": "SUMMON",
+        "title": "SEED: SUMMON",
+        "schoolFull": "Conjuration (Summoning)",
+        "schools": [
+          {
+            "name": "Conjuration",
+            "subschools": [
+              "Summoning"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 253
+        },
+        "spellcraftDc": 14,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "75 ft."
+        },
+        "effect": {
+          "raw": "One summoned creature"
+        },
+        "duration": {
+          "raw": "20 rounds (D)"
+        },
+        "savingThrow": {
+          "raw": "Will negates (see text)"
+        },
+        "spellResistance": {
+          "raw": "Yes (see text)"
+        },
+        "longDescription": "You can summon an outsider. It appears where you designate and acts immediately, on your turn, if its spell resistance is overcome and it fails a Will saving throw. It attacks your opponents to the best of its ability. If you can communicate with the outsider, you can direct it not to attack, to attack particular enemies, or to perform other actions. The spell conjures an outsider you select from the Monster Manual (or an alternative source allowed by your DM) of CR 2 or less. For each +1 CR of the summoned outsider, increase the Spellcraft DC by +2. For each additional outsider of the same Challenge Rating summoned, multiply the Spellcraft DC by x2. When you develop a spell with the summon seed that summons an air, chaotic, earth, evil, fire, good, lawful, or water creature, the completed spell is also of that type. If you increase the Spellcraft DC by +10, you can summon a creature of CR 2 or less from another monster type or subtype, such as giant, humanoid (goblinoid), or undead. The summoned creature is assumed to have been plucked from some other plane (or somewhere on the same plane). The summoned creature attacks your opponents to the best of its ability; or, if you can communicate with it, it will perform other actions. However, the summoning ends if the creature is asked to perform a task inimical to its nature, such as commanding a good creature to attack an innocent, or commanding any creature to commit suicide. For each +1 CR of the summoned creature, increase the Spellcraft DC by +2. Finally, if you increase the Spellcraft DC by +60, you can summon a unique individual you specify from anywhere in the multiverse. You must know the target's name and some facts about its life, defeat any magic protection against discovery or other protection possessed by the target, and overcome the target's spell resisance, and it must fail a Will saving throw. Again, the target is under no special compulsion to serve you."
+      },
+      {
+        "id": "transform",
+        "name": "TRANSFORM",
+        "title": "SEED: TRANSFORM",
+        "schoolFull": "Transmutation",
+        "schools": [
+          {
+            "name": "Transmutation"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 265
+        },
+        "spellcraftDc": 21,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "300 ft."
+        },
+        "target": {
+          "raw": "One creature or inanimate, nonmagical object"
+        },
+        "duration": {
+          "raw": "Permanent"
+        },
+        "savingThrow": {
+          "raw": "Fortitude negates (see text)"
+        },
+        "spellResistance": {
+          "raw": "Yes"
+        },
+        "longDescription": "Spells using the transform seed change the subject into another form of creature or object. The new form can range in size from Diminutive to one size larger than the subject normal form. For each additional increment of size change, increase the Spellcraft DC by +6. If you want to transform a nonmagical, inanimate object into a creature of your type or transform a creature into a nonmagical, inanimate object, increase the Spellcraft DC by +10. If you want to change a creature of one type into another type (for example, undead to outsider), increase the Spellcraft DC by +5. Transformations involving nonmagical, inanimate substances with hardness are more difficult; for each 2 points of hardness, increase the Spellcraft DC by +1. To transform a creature into an incorporeal or gaseous form, increase the Spellcraft DC by +10. Conversely, if you want to overcome the natural immunity of a gaseous or incorporeal creature to transformation, increase the Spellcraft DC by+10. The transform seed can also change its target into someone specific. To transform an object or creature into the specific likeness of another individual (including memories and mental abilities), increase the Spellcraft DC by +25. If the transformed creature doesn't have the levels or Hit Dice of its new likeness, it can only use the abilities of the creature at its own level or Hit Dice. If slain or destroyed, the transformed creature or object reverts to its original form. The subject's equipment, if any, remains untransformed or melds into the new form's body, at your option. The transformed creature or object acquires the physical and natural abilities of the creature or object it has been changed into while retaining its own memories and mental ability scores. Mental abilities include personality, Intelligence, Wisdom, and Charisma scores, level and class, hit points (despite any change in its Constitution score), alignment, base attack bonus, base saves, extraordinary abilities, spells, and spell-like abilities, but not its supernatural abitities. Physical abilities include natural size and Strength, Dexterity, and Constitution scores. Natural abilities include armor, natural weapons, and similar gross physical qualitities (presence or absence of wings, number of extremities, and so forth), and possibly hardness. Creatures transformed into inanimate objects do not gain the benefit of their untransformed physical abilities, and may well be blind, deaf, dumb, and unfeeling. Objects transformed into creatures gain that creature's average physical ability scores, but are considered to have mental ability scores of 0 (the fortify seed can add points to each mental ability, if desired). For each normal extraordinary ability or supernatural ability granted to the transformed creature (allowing a human transformed into a basilisk to use the basilisk's petrifying gaze, for example), increase the Spellcraft DC by +10. The transformed subject can have no more Hit Dice than you have or than the subject has (whichever is greater). In any case, for each Hit Die the assumed form has above 15, increase the Spellcraft DC by +2."
+      },
+      {
+        "id": "transport",
+        "name": "TRANSPORT",
+        "title": "SEED: TRANSPORT",
+        "schoolFull": "Transmutation [Teleportation]",
+        "schools": [
+          {
+            "name": "Transmutation",
+            "descriptors": [
+              "Teleportation"
+            ]
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 277
+        },
+        "spellcraftDc": 27,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Touch"
+        },
+        "target": {
+          "raw": "You and touched objects or other touched willing creatures weighing up to 1,000 lb."
+        },
+        "duration": {
+          "raw": "Instantaneous, or 5 rounds for temporal transport"
+        },
+        "savingThrow": {
+          "raw": "None or Will negates (see text)"
+        },
+        "spellResistance": {
+          "raw": "No or Yes (see text)"
+        },
+        "longDescription": "Spells using the transport seed instantly take you to a designated destination, regardless of distance. For interplanar travel, increase the Spellcraft DC by +4. For each additional 50 pounds in objects and willing creatures beyond the base 1,000 pounds, increase the Spellcraft DC by +2. The base use of the transport seed provides instantaneous travel through the Astral Plane. To shift the transportation medium to another medium (such as the Plane of Shadow), increase the Spellcraft DC by +2. You need not make a saving throw, nor is spell resistance applicable to you. Only objects worn or carried (attended) by another person receive saving throws and spell resistance. For a spell intended to transport unwilling creatures, increase the Spellcraft DC by +4. You must have at least a reliable description of the place to which you are transporting. If you attempt to use the transport seed with insufficient or misleading information, you disappear and simply reappear in your original location. As a special use of the transport seed, you can develop a spell that temporarily transports you into a different time stream (leaving you in the same physical location); this increases the Spellcraft DC by +8. If you move yourself or the subject into a slower time stream for 5 rounds, time ceases to flow for the subject, and its condition becomes fixed—no force or effect can harm it until the duration expires. If you move yourself into a faster time stream, you speed up so greatly that all other creatures seem frozen, though they are actually still moving at their normal speeds. You are free to act for 5 rounds of apparent time. Normal and magical fire, cold, poison gas, and similar effects can still harm you. While you are in the fast time stream, other creatures are invulnerable to your attacks and spells; however, you can create spell effects and leave them to take effect when you reenter normal time. Because of the branching nature of time, epic spells used to transport a subject into a faster time stream cannot be made permanent, nor can the duration of 5 rounds be extended. More simply, you can haste or slow a subject for 20 rounds by transporting it to the appropriate time stream. This decreases the Spellcraft DC by –4."
+      },
+      {
+        "id": "ward",
+        "name": "WARD",
+        "title": "SEED: WARD",
+        "schoolFull": "Abjuration",
+        "schools": [
+          {
+            "name": "Abjuration"
+          }
+        ],
+        "file": "SEED DESCRIPTIONS.txt",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 289
+        },
+        "spellcraftDc": 14,
+        "components": {
+          "raw": "V, S",
+          "codes": [
+            "V",
+            "S"
+          ],
+          "ritual": false,
+          "xp": false
+        },
+        "castingTime": {
+          "raw": "1 minute"
+        },
+        "range": {
+          "raw": "Touch"
+        },
+        "targetOrEffect": {
+          "raw": "Touched creature or object of 2,000 lb. or less; or 10-ft.-radius spherical emanation, centered on you"
+        },
+        "duration": {
+          "raw": "24 hours"
+        },
+        "savingThrow": {
+          "raw": "None"
+        },
+        "spellResistance": {
+          "raw": "Yes"
+        },
+        "longDescription": "You can grant a creature protection from damage of a specified type. You can protect a creature from standard damage or from energy damage. You can protect a creature or area from magic. Alternatively, you can hedge out a type of creature from a specified area. A ward against standard damage protects a creature from whichever two you select of the three damage types: bludgeoning, piercing, and slashing. For a ward against all three types, increase the Spellcraft DC by +4. Each round, the spell created with the ward seed absorbs the first 5 points of damage the creature would otherwise take, regardless of whether the source of the damage is natural or magical. For each additional point of protection, increase the Spellcraft DC by +2. A ward against energy grants a creature protection from whichever one you select of the five energy types: acid, cold, electricity, fire, or sonic. Each round, the spell absorbs the first 5 points of damage the creature would otherwise take from the specified energy type, regardless of whether the source of damage is natural or magical. The spell protects the recipients equipment as well. For each additional point of protection, increase the Spellcraft DC by +1. A ward against a specific type of creature prevents bodily contact from whichever one of several monster types you select from the Monster Manual (giants, humanoids, or outsiders, for example). This causes the natural weapon attacks of such creatures to fail and the creatures to recoil if such attacks require touching the warded creature. The protection ends if the warded creature makes an attack against or intentionally moves within 5 feet of the blocked creature. Spell resistance can allow a creature to overcome this protection and touch the warded creature. A ward against magic creates an immobile, faintly shimmering magical sphere (with radius 10 feet) that surrounds you and excludes all spell effects of up to 1st level. Alternatively, you can ward just the target and not create the radius effect. For each additional level of spells to be excluded, increase the Spellcraft DC by +20 (but see below). The area or effect of any such spells does not include the area of the ward, and such spells fail to affect any target within the ward. This includes spell-like abilities and spells or spell-like effects from magic items. However, any type of spell can be cast through or out of the ward. You can leave and return to the protected area without penalty (unless the spell specifically targets a creature and does not provide a radius effect). The ward could be brought down by a targeted dispel magic spell. Epic spells using the dispel seed may bring down a ward if the enemy spellcaster succeeds at a caster level check. The ward may also be brought down with a targeted epic spell using the destroy seed if the enemy spellcaster succeeds at a caster level check."
       }
     ],
     "metamagicByFeatId": {
@@ -234443,6 +235570,21 @@
             ]
           },
           "prose": "If you expend the resources, you develop the spell if you have access to all the seeds. Spells containing the life or heal seed only available to those with 24 or more ranks in Knowledge (religion) or Knowledge (nature)."
+        }
+      },
+      {
+        "id": "epic-seed-base-dc",
+        "name": "Epic Seed Base DC",
+        "category": "epic-magic",
+        "status": "structured",
+        "source": {
+          "file": "SEED DESCRIPTIONS.txt",
+          "line": 3
+        },
+        "mechanic": {
+          "kind": "epic-seed-base-dc",
+          "prose": "An additional line, Spellcraft DC, indicates the base DC of the Spellcraft check required to cast an epic spell with this seed.",
+          "note": "Each seed record carries its printed base DC; epic spell To Develop markers cite it as \"Seed: name (DC n)\"."
         }
       },
       {
@@ -586736,6 +587878,9 @@
     "SCROLLS STAVES AND WANDS.txt": {
       "file": "SCROLLS STAVES AND WANDS.txt"
     },
+    "SEED DESCRIPTIONS.txt": {
+      "file": "SEED DESCRIPTIONS.txt"
+    },
     "SKILLS.txt": {
       "file": "SKILLS.txt"
     },
@@ -647087,6 +648232,975 @@
         "kind": "reference",
         "corePath": "/magic/epicSpells/45/xpCost"
       },
+      "magic.epicSeeds": {
+        "title": "Epic seeds",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds"
+      },
+      "magic.epicSeeds/afflict": {
+        "title": "AFFLICT",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/0",
+        "sourcePath": "/magic/epicSeeds/0/source"
+      },
+      "magic.epicSeeds/afflict/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/0/components"
+      },
+      "magic.epicSeeds/afflict/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/0/castingTime"
+      },
+      "magic.epicSeeds/afflict/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/0/range"
+      },
+      "magic.epicSeeds/afflict/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/0/target"
+      },
+      "magic.epicSeeds/afflict/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/0/duration"
+      },
+      "magic.epicSeeds/afflict/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/0/savingThrow"
+      },
+      "magic.epicSeeds/afflict/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/0/spellResistance"
+      },
+      "magic.epicSeeds/animate": {
+        "title": "ANIMATE",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/1",
+        "sourcePath": "/magic/epicSeeds/1/source"
+      },
+      "magic.epicSeeds/animate/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/1/components"
+      },
+      "magic.epicSeeds/animate/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/1/castingTime"
+      },
+      "magic.epicSeeds/animate/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/1/range"
+      },
+      "magic.epicSeeds/animate/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/1/target"
+      },
+      "magic.epicSeeds/animate/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/1/duration"
+      },
+      "magic.epicSeeds/animate/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/1/savingThrow"
+      },
+      "magic.epicSeeds/animate/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/1/spellResistance"
+      },
+      "magic.epicSeeds/animate-dead": {
+        "title": "ANIMATE DEAD",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/2",
+        "sourcePath": "/magic/epicSeeds/2/source"
+      },
+      "magic.epicSeeds/animate-dead/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/2/components"
+      },
+      "magic.epicSeeds/animate-dead/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/2/castingTime"
+      },
+      "magic.epicSeeds/animate-dead/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/2/range"
+      },
+      "magic.epicSeeds/animate-dead/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/2/target"
+      },
+      "magic.epicSeeds/animate-dead/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/2/duration"
+      },
+      "magic.epicSeeds/animate-dead/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/2/savingThrow"
+      },
+      "magic.epicSeeds/animate-dead/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/2/spellResistance"
+      },
+      "magic.epicSeeds/armor": {
+        "title": "ARMOR",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/3",
+        "sourcePath": "/magic/epicSeeds/3/source"
+      },
+      "magic.epicSeeds/armor/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/3/components"
+      },
+      "magic.epicSeeds/armor/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/3/castingTime"
+      },
+      "magic.epicSeeds/armor/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/3/range"
+      },
+      "magic.epicSeeds/armor/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/3/target"
+      },
+      "magic.epicSeeds/armor/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/3/duration"
+      },
+      "magic.epicSeeds/armor/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/3/savingThrow"
+      },
+      "magic.epicSeeds/armor/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/3/spellResistance"
+      },
+      "magic.epicSeeds/banish": {
+        "title": "BANISH",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/4",
+        "sourcePath": "/magic/epicSeeds/4/source"
+      },
+      "magic.epicSeeds/banish/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/4/components"
+      },
+      "magic.epicSeeds/banish/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/4/castingTime"
+      },
+      "magic.epicSeeds/banish/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/4/range"
+      },
+      "magic.epicSeeds/banish/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/4/target"
+      },
+      "magic.epicSeeds/banish/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/4/duration"
+      },
+      "magic.epicSeeds/banish/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/4/savingThrow"
+      },
+      "magic.epicSeeds/banish/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/4/spellResistance"
+      },
+      "magic.epicSeeds/compel": {
+        "title": "COMPEL",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/5",
+        "sourcePath": "/magic/epicSeeds/5/source"
+      },
+      "magic.epicSeeds/compel/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/5/components"
+      },
+      "magic.epicSeeds/compel/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/5/castingTime"
+      },
+      "magic.epicSeeds/compel/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/5/range"
+      },
+      "magic.epicSeeds/compel/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/5/target"
+      },
+      "magic.epicSeeds/compel/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/5/duration"
+      },
+      "magic.epicSeeds/compel/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/5/savingThrow"
+      },
+      "magic.epicSeeds/compel/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/5/spellResistance"
+      },
+      "magic.epicSeeds/conceal": {
+        "title": "CONCEAL",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/6",
+        "sourcePath": "/magic/epicSeeds/6/source"
+      },
+      "magic.epicSeeds/conceal/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/6/components"
+      },
+      "magic.epicSeeds/conceal/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/6/castingTime"
+      },
+      "magic.epicSeeds/conceal/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/6/range"
+      },
+      "magic.epicSeeds/conceal/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/6/target"
+      },
+      "magic.epicSeeds/conceal/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/6/duration"
+      },
+      "magic.epicSeeds/conceal/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/6/savingThrow"
+      },
+      "magic.epicSeeds/conceal/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/6/spellResistance"
+      },
+      "magic.epicSeeds/conjure": {
+        "title": "CONJURE",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/7",
+        "sourcePath": "/magic/epicSeeds/7/source"
+      },
+      "magic.epicSeeds/conjure/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/7/components"
+      },
+      "magic.epicSeeds/conjure/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/7/castingTime"
+      },
+      "magic.epicSeeds/conjure/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/7/range"
+      },
+      "magic.epicSeeds/conjure/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/7/effect"
+      },
+      "magic.epicSeeds/conjure/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/7/duration"
+      },
+      "magic.epicSeeds/conjure/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/7/savingThrow"
+      },
+      "magic.epicSeeds/conjure/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/7/spellResistance"
+      },
+      "magic.epicSeeds/contact": {
+        "title": "CONTACT",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/8",
+        "sourcePath": "/magic/epicSeeds/8/source"
+      },
+      "magic.epicSeeds/contact/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/8/components"
+      },
+      "magic.epicSeeds/contact/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/8/castingTime"
+      },
+      "magic.epicSeeds/contact/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/8/range"
+      },
+      "magic.epicSeeds/contact/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/8/target"
+      },
+      "magic.epicSeeds/contact/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/8/duration"
+      },
+      "magic.epicSeeds/contact/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/8/savingThrow"
+      },
+      "magic.epicSeeds/contact/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/8/spellResistance"
+      },
+      "magic.epicSeeds/delude": {
+        "title": "DELUDE",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/9",
+        "sourcePath": "/magic/epicSeeds/9/source"
+      },
+      "magic.epicSeeds/delude/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/9/components"
+      },
+      "magic.epicSeeds/delude/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/9/castingTime"
+      },
+      "magic.epicSeeds/delude/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/9/range"
+      },
+      "magic.epicSeeds/delude/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/9/effect"
+      },
+      "magic.epicSeeds/delude/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/9/duration"
+      },
+      "magic.epicSeeds/delude/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/9/savingThrow"
+      },
+      "magic.epicSeeds/delude/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/9/spellResistance"
+      },
+      "magic.epicSeeds/destroy": {
+        "title": "DESTROY",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/10",
+        "sourcePath": "/magic/epicSeeds/10/source"
+      },
+      "magic.epicSeeds/destroy/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/10/components"
+      },
+      "magic.epicSeeds/destroy/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/10/castingTime"
+      },
+      "magic.epicSeeds/destroy/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/10/range"
+      },
+      "magic.epicSeeds/destroy/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/10/target"
+      },
+      "magic.epicSeeds/destroy/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/10/duration"
+      },
+      "magic.epicSeeds/destroy/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/10/savingThrow"
+      },
+      "magic.epicSeeds/destroy/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/10/spellResistance"
+      },
+      "magic.epicSeeds/dispel": {
+        "title": "DISPEL",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/11",
+        "sourcePath": "/magic/epicSeeds/11/source"
+      },
+      "magic.epicSeeds/dispel/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/11/components"
+      },
+      "magic.epicSeeds/dispel/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/11/castingTime"
+      },
+      "magic.epicSeeds/dispel/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/11/range"
+      },
+      "magic.epicSeeds/dispel/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/11/target"
+      },
+      "magic.epicSeeds/dispel/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/11/duration"
+      },
+      "magic.epicSeeds/dispel/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/11/savingThrow"
+      },
+      "magic.epicSeeds/dispel/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/11/spellResistance"
+      },
+      "magic.epicSeeds/energy": {
+        "title": "ENERGY",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/12",
+        "sourcePath": "/magic/epicSeeds/12/source"
+      },
+      "magic.epicSeeds/energy/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/12/components"
+      },
+      "magic.epicSeeds/energy/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/12/castingTime"
+      },
+      "magic.epicSeeds/energy/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/12/range"
+      },
+      "magic.epicSeeds/energy/area": {
+        "title": "Area",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/12/area"
+      },
+      "magic.epicSeeds/energy/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/12/duration"
+      },
+      "magic.epicSeeds/energy/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/12/savingThrow"
+      },
+      "magic.epicSeeds/energy/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/12/spellResistance"
+      },
+      "magic.epicSeeds/foresee": {
+        "title": "FORESEE",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/13",
+        "sourcePath": "/magic/epicSeeds/13/source"
+      },
+      "magic.epicSeeds/foresee/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/13/components"
+      },
+      "magic.epicSeeds/foresee/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/13/castingTime"
+      },
+      "magic.epicSeeds/foresee/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/13/range"
+      },
+      "magic.epicSeeds/foresee/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/13/target"
+      },
+      "magic.epicSeeds/foresee/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/13/duration"
+      },
+      "magic.epicSeeds/fortify": {
+        "title": "FORTIFY",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/14",
+        "sourcePath": "/magic/epicSeeds/14/source"
+      },
+      "magic.epicSeeds/fortify/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/14/components"
+      },
+      "magic.epicSeeds/fortify/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/14/castingTime"
+      },
+      "magic.epicSeeds/fortify/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/14/range"
+      },
+      "magic.epicSeeds/fortify/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/14/target"
+      },
+      "magic.epicSeeds/fortify/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/14/duration"
+      },
+      "magic.epicSeeds/fortify/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/14/savingThrow"
+      },
+      "magic.epicSeeds/fortify/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/14/spellResistance"
+      },
+      "magic.epicSeeds/heal": {
+        "title": "HEAL",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/15",
+        "sourcePath": "/magic/epicSeeds/15/source"
+      },
+      "magic.epicSeeds/heal/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/15/components"
+      },
+      "magic.epicSeeds/heal/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/15/castingTime"
+      },
+      "magic.epicSeeds/heal/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/15/range"
+      },
+      "magic.epicSeeds/heal/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/15/target"
+      },
+      "magic.epicSeeds/heal/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/15/duration"
+      },
+      "magic.epicSeeds/heal/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/15/savingThrow"
+      },
+      "magic.epicSeeds/heal/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/15/spellResistance"
+      },
+      "magic.epicSeeds/life": {
+        "title": "LIFE",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/16",
+        "sourcePath": "/magic/epicSeeds/16/source"
+      },
+      "magic.epicSeeds/life/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/16/components"
+      },
+      "magic.epicSeeds/life/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/16/castingTime"
+      },
+      "magic.epicSeeds/life/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/16/range"
+      },
+      "magic.epicSeeds/life/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/16/target"
+      },
+      "magic.epicSeeds/life/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/16/duration"
+      },
+      "magic.epicSeeds/life/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/16/savingThrow"
+      },
+      "magic.epicSeeds/life/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/16/spellResistance"
+      },
+      "magic.epicSeeds/reflect": {
+        "title": "REFLECT",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/17",
+        "sourcePath": "/magic/epicSeeds/17/source"
+      },
+      "magic.epicSeeds/reflect/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/17/components"
+      },
+      "magic.epicSeeds/reflect/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/17/castingTime"
+      },
+      "magic.epicSeeds/reflect/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/17/range"
+      },
+      "magic.epicSeeds/reflect/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/17/target"
+      },
+      "magic.epicSeeds/reflect/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/17/duration"
+      },
+      "magic.epicSeeds/reveal": {
+        "title": "REVEAL",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/18",
+        "sourcePath": "/magic/epicSeeds/18/source"
+      },
+      "magic.epicSeeds/reveal/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/18/components"
+      },
+      "magic.epicSeeds/reveal/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/18/castingTime"
+      },
+      "magic.epicSeeds/reveal/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/18/range"
+      },
+      "magic.epicSeeds/reveal/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/18/effect"
+      },
+      "magic.epicSeeds/reveal/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/18/duration"
+      },
+      "magic.epicSeeds/reveal/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/18/savingThrow"
+      },
+      "magic.epicSeeds/reveal/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/18/spellResistance"
+      },
+      "magic.epicSeeds/slay": {
+        "title": "SLAY",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/19",
+        "sourcePath": "/magic/epicSeeds/19/source"
+      },
+      "magic.epicSeeds/slay/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/19/components"
+      },
+      "magic.epicSeeds/slay/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/19/castingTime"
+      },
+      "magic.epicSeeds/slay/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/19/range"
+      },
+      "magic.epicSeeds/slay/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/19/target"
+      },
+      "magic.epicSeeds/slay/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/19/duration"
+      },
+      "magic.epicSeeds/slay/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/19/savingThrow"
+      },
+      "magic.epicSeeds/slay/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/19/spellResistance"
+      },
+      "magic.epicSeeds/summon": {
+        "title": "SUMMON",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/20",
+        "sourcePath": "/magic/epicSeeds/20/source"
+      },
+      "magic.epicSeeds/summon/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/20/components"
+      },
+      "magic.epicSeeds/summon/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/20/castingTime"
+      },
+      "magic.epicSeeds/summon/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/20/range"
+      },
+      "magic.epicSeeds/summon/effect": {
+        "title": "Effect",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/20/effect"
+      },
+      "magic.epicSeeds/summon/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/20/duration"
+      },
+      "magic.epicSeeds/summon/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/20/savingThrow"
+      },
+      "magic.epicSeeds/summon/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/20/spellResistance"
+      },
+      "magic.epicSeeds/transform": {
+        "title": "TRANSFORM",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/21",
+        "sourcePath": "/magic/epicSeeds/21/source"
+      },
+      "magic.epicSeeds/transform/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/21/components"
+      },
+      "magic.epicSeeds/transform/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/21/castingTime"
+      },
+      "magic.epicSeeds/transform/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/21/range"
+      },
+      "magic.epicSeeds/transform/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/21/target"
+      },
+      "magic.epicSeeds/transform/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/21/duration"
+      },
+      "magic.epicSeeds/transform/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/21/savingThrow"
+      },
+      "magic.epicSeeds/transform/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/21/spellResistance"
+      },
+      "magic.epicSeeds/transport": {
+        "title": "TRANSPORT",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/22",
+        "sourcePath": "/magic/epicSeeds/22/source"
+      },
+      "magic.epicSeeds/transport/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/22/components"
+      },
+      "magic.epicSeeds/transport/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/22/castingTime"
+      },
+      "magic.epicSeeds/transport/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/22/range"
+      },
+      "magic.epicSeeds/transport/target": {
+        "title": "Target",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/22/target"
+      },
+      "magic.epicSeeds/transport/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/22/duration"
+      },
+      "magic.epicSeeds/transport/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/22/savingThrow"
+      },
+      "magic.epicSeeds/transport/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/22/spellResistance"
+      },
+      "magic.epicSeeds/ward": {
+        "title": "WARD",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/23",
+        "sourcePath": "/magic/epicSeeds/23/source"
+      },
+      "magic.epicSeeds/ward/components": {
+        "title": "Components",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/23/components"
+      },
+      "magic.epicSeeds/ward/castingTime": {
+        "title": "Casting time",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/23/castingTime"
+      },
+      "magic.epicSeeds/ward/range": {
+        "title": "Range",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/23/range"
+      },
+      "magic.epicSeeds/ward/targetOrEffect": {
+        "title": "Target or effect",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/23/targetOrEffect"
+      },
+      "magic.epicSeeds/ward/duration": {
+        "title": "Duration",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/23/duration"
+      },
+      "magic.epicSeeds/ward/savingThrow": {
+        "title": "Saving throw",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/23/savingThrow"
+      },
+      "magic.epicSeeds/ward/spellResistance": {
+        "title": "Spell resistance",
+        "kind": "reference",
+        "corePath": "/magic/epicSeeds/23/spellResistance"
+      },
       "magic.metamagicByFeatId": {
         "title": "Magic.metamagic by feat id",
         "kind": "reference",
@@ -691629,573 +693743,584 @@
         "kind": "reference",
         "corePath": "/mechanics/rules/17/mechanic/lifeHealKnowledge"
       },
-      "mechanics.rules/initiative-order": {
-        "title": "Initiative Checks and Order",
+      "mechanics.rules/epic-seed-base-dc": {
+        "title": "Epic Seed Base DC",
         "kind": "reference",
         "corePath": "/mechanics/rules/18",
-        "textPath": "/mechanics/rules/18/summary",
         "sourcePath": "/mechanics/rules/18/source"
       },
-      "mechanics.rules/initiative-order/mechanic": {
+      "mechanics.rules/epic-seed-base-dc/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/18/mechanic"
       },
-      "mechanics.rules/flat-footed": {
-        "title": "Flat-Footed",
+      "mechanics.rules/initiative-order": {
+        "title": "Initiative Checks and Order",
         "kind": "reference",
         "corePath": "/mechanics/rules/19",
         "textPath": "/mechanics/rules/19/summary",
         "sourcePath": "/mechanics/rules/19/source"
       },
-      "mechanics.rules/flat-footed/mechanic": {
+      "mechanics.rules/initiative-order/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/19/mechanic"
       },
-      "mechanics.rules/surprise-round": {
-        "title": "Surprise and the Surprise Round",
+      "mechanics.rules/flat-footed": {
+        "title": "Flat-Footed",
         "kind": "reference",
         "corePath": "/mechanics/rules/20",
         "textPath": "/mechanics/rules/20/summary",
         "sourcePath": "/mechanics/rules/20/source"
       },
-      "mechanics.rules/surprise-round/mechanic": {
+      "mechanics.rules/flat-footed/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/20/mechanic"
       },
-      "mechanics.rules/threatened-squares-and-reach": {
-        "title": "Threatened Squares and Reach",
+      "mechanics.rules/surprise-round": {
+        "title": "Surprise and the Surprise Round",
         "kind": "reference",
         "corePath": "/mechanics/rules/21",
         "textPath": "/mechanics/rules/21/summary",
         "sourcePath": "/mechanics/rules/21/source"
       },
-      "mechanics.rules/threatened-squares-and-reach/mechanic": {
+      "mechanics.rules/surprise-round/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/21/mechanic"
       },
-      "mechanics.rules/attacks-of-opportunity": {
-        "title": "Attacks of Opportunity",
+      "mechanics.rules/threatened-squares-and-reach": {
+        "title": "Threatened Squares and Reach",
         "kind": "reference",
         "corePath": "/mechanics/rules/22",
         "textPath": "/mechanics/rules/22/summary",
         "sourcePath": "/mechanics/rules/22/source"
       },
-      "mechanics.rules/attacks-of-opportunity/mechanic": {
+      "mechanics.rules/threatened-squares-and-reach/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/22/mechanic"
       },
-      "mechanics.rules/combat-reflexes-aoo": {
-        "title": "Combat Reflexes and Additional Attacks of Opportunity",
+      "mechanics.rules/attacks-of-opportunity": {
+        "title": "Attacks of Opportunity",
         "kind": "reference",
         "corePath": "/mechanics/rules/23",
         "textPath": "/mechanics/rules/23/summary",
         "sourcePath": "/mechanics/rules/23/source"
       },
-      "mechanics.rules/combat-reflexes-aoo/mechanic": {
+      "mechanics.rules/attacks-of-opportunity/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/23/mechanic"
       },
-      "mechanics.rules/delay-action": {
-        "title": "Delay",
+      "mechanics.rules/combat-reflexes-aoo": {
+        "title": "Combat Reflexes and Additional Attacks of Opportunity",
         "kind": "reference",
         "corePath": "/mechanics/rules/24",
         "textPath": "/mechanics/rules/24/summary",
         "sourcePath": "/mechanics/rules/24/source"
       },
-      "mechanics.rules/delay-action/mechanic": {
+      "mechanics.rules/combat-reflexes-aoo/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/24/mechanic"
       },
-      "mechanics.rules/ready-action": {
-        "title": "Ready",
+      "mechanics.rules/delay-action": {
+        "title": "Delay",
         "kind": "reference",
         "corePath": "/mechanics/rules/25",
         "textPath": "/mechanics/rules/25/summary",
         "sourcePath": "/mechanics/rules/25/source"
       },
-      "mechanics.rules/ready-action/mechanic": {
+      "mechanics.rules/delay-action/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/25/mechanic"
       },
-      "mechanics.rules/distract-spellcaster-readied": {
-        "title": "Distracting Spellcasters",
+      "mechanics.rules/ready-action": {
+        "title": "Ready",
         "kind": "reference",
         "corePath": "/mechanics/rules/26",
         "textPath": "/mechanics/rules/26/summary",
         "sourcePath": "/mechanics/rules/26/source"
       },
-      "mechanics.rules/distract-spellcaster-readied/mechanic": {
+      "mechanics.rules/ready-action/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/26/mechanic"
       },
-      "mechanics.rules/counterspell-readied": {
-        "title": "Readying to Counterspell",
+      "mechanics.rules/distract-spellcaster-readied": {
+        "title": "Distracting Spellcasters",
         "kind": "reference",
         "corePath": "/mechanics/rules/27",
         "textPath": "/mechanics/rules/27/summary",
         "sourcePath": "/mechanics/rules/27/source"
       },
-      "mechanics.rules/counterspell-readied/mechanic": {
+      "mechanics.rules/distract-spellcaster-readied/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/27/mechanic"
       },
-      "mechanics.rules/ready-weapon-against-charge": {
-        "title": "Readying a Weapon against a Charge",
+      "mechanics.rules/counterspell-readied": {
+        "title": "Readying to Counterspell",
         "kind": "reference",
         "corePath": "/mechanics/rules/28",
         "textPath": "/mechanics/rules/28/summary",
         "sourcePath": "/mechanics/rules/28/source"
       },
-      "mechanics.rules/ready-weapon-against-charge/mechanic": {
+      "mechanics.rules/counterspell-readied/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/28/mechanic"
       },
-      "mechanics.rules/attack-roll-resolution": {
-        "title": "Attack Roll Resolution",
+      "mechanics.rules/ready-weapon-against-charge": {
+        "title": "Readying a Weapon against a Charge",
         "kind": "reference",
         "corePath": "/mechanics/rules/29",
         "textPath": "/mechanics/rules/29/summary",
         "sourcePath": "/mechanics/rules/29/source"
       },
-      "mechanics.rules/attack-roll-resolution/mechanic": {
+      "mechanics.rules/ready-weapon-against-charge/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/29/mechanic"
       },
-      "mechanics.rules/attack-bonus-formulas": {
-        "title": "Attack Bonus",
+      "mechanics.rules/attack-roll-resolution": {
+        "title": "Attack Roll Resolution",
         "kind": "reference",
         "corePath": "/mechanics/rules/30",
         "textPath": "/mechanics/rules/30/summary",
         "sourcePath": "/mechanics/rules/30/source"
       },
-      "mechanics.rules/attack-bonus-formulas/mechanic": {
+      "mechanics.rules/attack-roll-resolution/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/30/mechanic"
       },
-      "mechanics.rules/attack-bonus-formulas/mechanic/formulas": {
-        "title": "Formulas",
-        "kind": "reference",
-        "corePath": "/mechanics/rules/30/mechanic/formulas"
-      },
-      "mechanics.rules/damage-rules": {
-        "title": "Damage",
+      "mechanics.rules/attack-bonus-formulas": {
+        "title": "Attack Bonus",
         "kind": "reference",
         "corePath": "/mechanics/rules/31",
         "textPath": "/mechanics/rules/31/summary",
         "sourcePath": "/mechanics/rules/31/source"
       },
-      "mechanics.rules/damage-rules/mechanic": {
+      "mechanics.rules/attack-bonus-formulas/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/31/mechanic"
       },
-      "mechanics.rules/armor-class-formula": {
-        "title": "Armor Class",
+      "mechanics.rules/attack-bonus-formulas/mechanic/formulas": {
+        "title": "Formulas",
+        "kind": "reference",
+        "corePath": "/mechanics/rules/31/mechanic/formulas"
+      },
+      "mechanics.rules/damage-rules": {
+        "title": "Damage",
         "kind": "reference",
         "corePath": "/mechanics/rules/32",
         "textPath": "/mechanics/rules/32/summary",
         "sourcePath": "/mechanics/rules/32/source"
       },
-      "mechanics.rules/armor-class-formula/mechanic": {
+      "mechanics.rules/damage-rules/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/32/mechanic"
       },
-      "mechanics.rules/speed-and-movement-rates": {
-        "title": "Speed and Movement Rates",
+      "mechanics.rules/armor-class-formula": {
+        "title": "Armor Class",
         "kind": "reference",
         "corePath": "/mechanics/rules/33",
         "textPath": "/mechanics/rules/33/summary",
         "sourcePath": "/mechanics/rules/33/source"
       },
-      "mechanics.rules/speed-and-movement-rates/mechanic": {
+      "mechanics.rules/armor-class-formula/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/33/mechanic"
       },
-      "mechanics.rules/saving-throw-formulas": {
-        "title": "Saving Throws",
+      "mechanics.rules/speed-and-movement-rates": {
+        "title": "Speed and Movement Rates",
         "kind": "reference",
         "corePath": "/mechanics/rules/34",
         "textPath": "/mechanics/rules/34/summary",
         "sourcePath": "/mechanics/rules/34/source"
       },
-      "mechanics.rules/saving-throw-formulas/mechanic": {
+      "mechanics.rules/speed-and-movement-rates/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/34/mechanic"
       },
-      "mechanics.rules/saving-throw-formulas/mechanic/abilityBySave": {
-        "title": "Ability by save",
-        "kind": "reference",
-        "corePath": "/mechanics/rules/34/mechanic/abilityBySave"
-      },
-      "mechanics.rules/combat-modifier-tables": {
-        "title": "Favourable and Unfavourable Conditions",
+      "mechanics.rules/saving-throw-formulas": {
+        "title": "Saving Throws",
         "kind": "reference",
         "corePath": "/mechanics/rules/35",
         "textPath": "/mechanics/rules/35/summary",
         "sourcePath": "/mechanics/rules/35/source"
       },
-      "mechanics.rules/combat-modifier-tables/mechanic": {
+      "mechanics.rules/saving-throw-formulas/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/35/mechanic"
       },
-      "mechanics.rules/two-weapon-fighting": {
-        "title": "Two-Weapon Fighting",
+      "mechanics.rules/saving-throw-formulas/mechanic/abilityBySave": {
+        "title": "Ability by save",
+        "kind": "reference",
+        "corePath": "/mechanics/rules/35/mechanic/abilityBySave"
+      },
+      "mechanics.rules/combat-modifier-tables": {
+        "title": "Favourable and Unfavourable Conditions",
         "kind": "reference",
         "corePath": "/mechanics/rules/36",
         "textPath": "/mechanics/rules/36/summary",
         "sourcePath": "/mechanics/rules/36/source"
       },
-      "mechanics.rules/two-weapon-fighting/mechanic": {
+      "mechanics.rules/combat-modifier-tables/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/36/mechanic"
       },
-      "mechanics.rules/cover": {
-        "title": "Cover",
+      "mechanics.rules/two-weapon-fighting": {
+        "title": "Two-Weapon Fighting",
         "kind": "reference",
         "corePath": "/mechanics/rules/37",
         "textPath": "/mechanics/rules/37/summary",
         "sourcePath": "/mechanics/rules/37/source"
       },
-      "mechanics.rules/cover/mechanic": {
+      "mechanics.rules/two-weapon-fighting/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/37/mechanic"
       },
-      "mechanics.rules/cover/mechanic/bonuses": {
-        "title": "Bonuses",
-        "kind": "reference",
-        "corePath": "/mechanics/rules/37/mechanic/bonuses"
-      },
-      "mechanics.rules/cover/mechanic/bonuses/normal": {
-        "title": "Normal",
-        "kind": "reference",
-        "corePath": "/mechanics/rules/37/mechanic/bonuses/normal"
-      },
-      "mechanics.rules/cover/mechanic/bonuses/soft": {
-        "title": "Soft",
-        "kind": "reference",
-        "corePath": "/mechanics/rules/37/mechanic/bonuses/soft"
-      },
-      "mechanics.rules/cover/mechanic/bonuses/improved": {
-        "title": "Improved",
-        "kind": "reference",
-        "corePath": "/mechanics/rules/37/mechanic/bonuses/improved"
-      },
-      "mechanics.rules/concealment": {
-        "title": "Concealment",
+      "mechanics.rules/cover": {
+        "title": "Cover",
         "kind": "reference",
         "corePath": "/mechanics/rules/38",
         "textPath": "/mechanics/rules/38/summary",
         "sourcePath": "/mechanics/rules/38/source"
       },
-      "mechanics.rules/concealment/mechanic": {
+      "mechanics.rules/cover/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/38/mechanic"
       },
-      "mechanics.rules/concealment/mechanic/missChancePercent": {
-        "title": "Miss chance percent",
+      "mechanics.rules/cover/mechanic/bonuses": {
+        "title": "Bonuses",
         "kind": "reference",
-        "corePath": "/mechanics/rules/38/mechanic/missChancePercent"
+        "corePath": "/mechanics/rules/38/mechanic/bonuses"
       },
-      "mechanics.rules/flanking": {
-        "title": "Flanking",
+      "mechanics.rules/cover/mechanic/bonuses/normal": {
+        "title": "Normal",
+        "kind": "reference",
+        "corePath": "/mechanics/rules/38/mechanic/bonuses/normal"
+      },
+      "mechanics.rules/cover/mechanic/bonuses/soft": {
+        "title": "Soft",
+        "kind": "reference",
+        "corePath": "/mechanics/rules/38/mechanic/bonuses/soft"
+      },
+      "mechanics.rules/cover/mechanic/bonuses/improved": {
+        "title": "Improved",
+        "kind": "reference",
+        "corePath": "/mechanics/rules/38/mechanic/bonuses/improved"
+      },
+      "mechanics.rules/concealment": {
+        "title": "Concealment",
         "kind": "reference",
         "corePath": "/mechanics/rules/39",
         "textPath": "/mechanics/rules/39/summary",
         "sourcePath": "/mechanics/rules/39/source"
       },
-      "mechanics.rules/flanking/mechanic": {
+      "mechanics.rules/concealment/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/39/mechanic"
       },
-      "mechanics.rules/helpless-and-coup-de-grace": {
-        "title": "Helpless Defenders and Coup de Grace",
+      "mechanics.rules/concealment/mechanic/missChancePercent": {
+        "title": "Miss chance percent",
+        "kind": "reference",
+        "corePath": "/mechanics/rules/39/mechanic/missChancePercent"
+      },
+      "mechanics.rules/flanking": {
+        "title": "Flanking",
         "kind": "reference",
         "corePath": "/mechanics/rules/40",
         "textPath": "/mechanics/rules/40/summary",
         "sourcePath": "/mechanics/rules/40/source"
       },
-      "mechanics.rules/helpless-and-coup-de-grace/mechanic": {
+      "mechanics.rules/flanking/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/40/mechanic"
       },
-      "mechanics.rules/hit-point-thresholds": {
-        "title": "Hit Point Thresholds",
+      "mechanics.rules/helpless-and-coup-de-grace": {
+        "title": "Helpless Defenders and Coup de Grace",
         "kind": "reference",
         "corePath": "/mechanics/rules/41",
         "textPath": "/mechanics/rules/41/summary",
         "sourcePath": "/mechanics/rules/41/source"
       },
-      "mechanics.rules/hit-point-thresholds/mechanic": {
+      "mechanics.rules/helpless-and-coup-de-grace/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/41/mechanic"
       },
-      "mechanics.rules/massive-damage": {
-        "title": "Massive Damage",
+      "mechanics.rules/hit-point-thresholds": {
+        "title": "Hit Point Thresholds",
         "kind": "reference",
         "corePath": "/mechanics/rules/42",
         "textPath": "/mechanics/rules/42/summary",
         "sourcePath": "/mechanics/rules/42/source"
       },
-      "mechanics.rules/massive-damage/mechanic": {
+      "mechanics.rules/hit-point-thresholds/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/42/mechanic"
       },
-      "mechanics.rules/disabled-at-zero-hp": {
-        "title": "Disabled",
+      "mechanics.rules/massive-damage": {
+        "title": "Massive Damage",
         "kind": "reference",
         "corePath": "/mechanics/rules/43",
         "textPath": "/mechanics/rules/43/summary",
         "sourcePath": "/mechanics/rules/43/source"
       },
-      "mechanics.rules/disabled-at-zero-hp/mechanic": {
+      "mechanics.rules/massive-damage/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/43/mechanic"
       },
-      "mechanics.rules/dying-and-stability": {
-        "title": "Dying, Stability and Recovery",
+      "mechanics.rules/disabled-at-zero-hp": {
+        "title": "Disabled",
         "kind": "reference",
         "corePath": "/mechanics/rules/44",
         "textPath": "/mechanics/rules/44/summary",
         "sourcePath": "/mechanics/rules/44/source"
       },
-      "mechanics.rules/dying-and-stability/mechanic": {
+      "mechanics.rules/disabled-at-zero-hp/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/44/mechanic"
       },
-      "mechanics.rules/natural-healing": {
-        "title": "Natural and Magical Healing",
+      "mechanics.rules/dying-and-stability": {
+        "title": "Dying, Stability and Recovery",
         "kind": "reference",
         "corePath": "/mechanics/rules/45",
         "textPath": "/mechanics/rules/45/summary",
         "sourcePath": "/mechanics/rules/45/source"
       },
-      "mechanics.rules/natural-healing/mechanic": {
+      "mechanics.rules/dying-and-stability/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/45/mechanic"
       },
-      "mechanics.rules/temporary-hit-points": {
-        "title": "Temporary Hit Points",
+      "mechanics.rules/natural-healing": {
+        "title": "Natural and Magical Healing",
         "kind": "reference",
         "corePath": "/mechanics/rules/46",
         "textPath": "/mechanics/rules/46/summary",
         "sourcePath": "/mechanics/rules/46/source"
       },
-      "mechanics.rules/temporary-hit-points/mechanic": {
+      "mechanics.rules/natural-healing/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/46/mechanic"
       },
-      "mechanics.rules/nonlethal-damage": {
-        "title": "Nonlethal Damage",
+      "mechanics.rules/temporary-hit-points": {
+        "title": "Temporary Hit Points",
         "kind": "reference",
         "corePath": "/mechanics/rules/47",
         "textPath": "/mechanics/rules/47/summary",
         "sourcePath": "/mechanics/rules/47/source"
       },
-      "mechanics.rules/nonlethal-damage/mechanic": {
+      "mechanics.rules/temporary-hit-points/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/47/mechanic"
       },
-      "mechanics.rules/alignment-taxonomy": {
-        "title": "The Nine Alignments",
+      "mechanics.rules/nonlethal-damage": {
+        "title": "Nonlethal Damage",
         "kind": "reference",
         "corePath": "/mechanics/rules/48",
         "textPath": "/mechanics/rules/48/summary",
         "sourcePath": "/mechanics/rules/48/source"
       },
-      "mechanics.rules/alignment-taxonomy/mechanic": {
+      "mechanics.rules/nonlethal-damage/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/48/mechanic"
       },
-      "mechanics.rules/alignment-class-restrictions": {
-        "title": "Class Alignment Restrictions",
+      "mechanics.rules/alignment-taxonomy": {
+        "title": "The Nine Alignments",
         "kind": "reference",
         "corePath": "/mechanics/rules/49",
         "textPath": "/mechanics/rules/49/summary",
         "sourcePath": "/mechanics/rules/49/source"
       },
-      "mechanics.rules/alignment-class-restrictions/mechanic": {
+      "mechanics.rules/alignment-taxonomy/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/49/mechanic"
       },
-      "mechanics.rules/modifier-definition": {
-        "title": "what a modifier is",
+      "mechanics.rules/alignment-class-restrictions": {
+        "title": "Class Alignment Restrictions",
         "kind": "reference",
         "corePath": "/mechanics/rules/50",
         "textPath": "/mechanics/rules/50/summary",
         "sourcePath": "/mechanics/rules/50/source"
       },
-      "mechanics.rules/modifier-definition/mechanic": {
+      "mechanics.rules/alignment-class-restrictions/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/50/mechanic"
       },
-      "mechanics.rules/modifier-stacking": {
-        "title": "when modifiers stack",
+      "mechanics.rules/modifier-definition": {
+        "title": "what a modifier is",
         "kind": "reference",
         "corePath": "/mechanics/rules/51",
         "textPath": "/mechanics/rules/51/summary",
         "sourcePath": "/mechanics/rules/51/source"
       },
-      "mechanics.rules/modifier-stacking/mechanic": {
+      "mechanics.rules/modifier-definition/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/51/mechanic"
       },
-      "mechanics.rules/modifier-types": {
-        "title": "lookup table of the 18 modifier types with what each applies to,",
+      "mechanics.rules/modifier-stacking": {
+        "title": "when modifiers stack",
         "kind": "reference",
         "corePath": "/mechanics/rules/52",
         "textPath": "/mechanics/rules/52/summary",
         "sourcePath": "/mechanics/rules/52/source"
       },
-      "mechanics.rules/modifier-types/mechanic": {
+      "mechanics.rules/modifier-stacking/mechanic": {
         "title": "Mechanic",
         "kind": "reference",
         "corePath": "/mechanics/rules/52/mechanic"
       },
+      "mechanics.rules/modifier-types": {
+        "title": "lookup table of the 18 modifier types with what each applies to,",
+        "kind": "reference",
+        "corePath": "/mechanics/rules/53",
+        "textPath": "/mechanics/rules/53/summary",
+        "sourcePath": "/mechanics/rules/53/source"
+      },
+      "mechanics.rules/modifier-types/mechanic": {
+        "title": "Mechanic",
+        "kind": "reference",
+        "corePath": "/mechanics/rules/53/mechanic"
+      },
       "mechanics.rules/modifier-types/mechanic/typesById": {
         "title": "Types by id",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById"
+        "corePath": "/mechanics/rules/53/mechanic/typesById"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/ability": {
         "title": "Ability Modifier",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/ability",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/ability/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/ability",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/ability/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/alchemical": {
         "title": "Alchemical Bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/alchemical",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/alchemical/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/alchemical",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/alchemical/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/armor": {
         "title": "Armor Bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/armor",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/armor/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/armor",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/armor/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/circumstance": {
         "title": "Circumstance Modifier",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/circumstance",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/circumstance/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/circumstance",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/circumstance/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/competence": {
         "title": "Competence Modifier",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/competence",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/competence/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/competence",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/competence/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/deflection": {
         "title": "Deflection Bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/deflection",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/deflection/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/deflection",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/deflection/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/dodge": {
         "title": "Dodge Bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/dodge",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/dodge/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/dodge",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/dodge/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/enhancement": {
         "title": "Enhancement Bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/enhancement",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/enhancement/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/enhancement",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/enhancement/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/insight": {
         "title": "Insight Bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/insight",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/insight/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/insight",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/insight/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/luck": {
         "title": "Luck Modifier",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/luck",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/luck/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/luck",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/luck/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/morale": {
         "title": "Morale Modifier",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/morale",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/morale/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/morale",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/morale/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/natural-armor": {
         "title": "Natural Armor Bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/natural-armor",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/natural-armor/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/natural-armor",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/natural-armor/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/profane": {
         "title": "Profane Modifier",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/profane",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/profane/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/profane",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/profane/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/racial": {
         "title": "Racial bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/racial",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/racial/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/racial",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/racial/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/resistance": {
         "title": "Resistance Bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/resistance",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/resistance/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/resistance",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/resistance/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/sacred": {
         "title": "Sacred Modifier",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/sacred",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/sacred/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/sacred",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/sacred/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/shield": {
         "title": "Shield Bonus",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/shield",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/shield/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/shield",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/shield/description"
       },
       "mechanics.rules/modifier-types/mechanic/typesById/size": {
         "title": "Size Modifier",
         "kind": "reference",
-        "corePath": "/mechanics/rules/52/mechanic/typesById/size",
-        "textPath": "/mechanics/rules/52/mechanic/typesById/size/description"
+        "corePath": "/mechanics/rules/53/mechanic/typesById/size",
+        "textPath": "/mechanics/rules/53/mechanic/typesById/size/description"
       },
       "mechanics.listenCheckDCs": {
         "title": "Mechanics.listen check dcs",
@@ -788574,6 +790699,12 @@
         "kind": "reference",
         "corePath": "/sources/SCROLLS STAVES AND WANDS.txt",
         "sourcePath": "/sources/SCROLLS STAVES AND WANDS.txt/file"
+      },
+      "canon/SEED DESCRIPTIONS.txt": {
+        "title": "SEED DESCRIPTIONS.txt",
+        "kind": "reference",
+        "corePath": "/sources/SEED DESCRIPTIONS.txt",
+        "sourcePath": "/sources/SEED DESCRIPTIONS.txt/file"
       },
       "canon/SKILLS.txt": {
         "title": "SKILLS.txt",

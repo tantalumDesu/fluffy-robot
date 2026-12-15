@@ -3364,3 +3364,19 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   holds printed values verbatim - three printed burn markers ((-280 DC), (-50 DC), (-105 DC)) each
   break both the composition and the 1 DC per 100 XP rate and the compensating reading restores
   both. Nine pins in test_epic_spells.EpicSpellCatalogTest.
+
+## 2026-12-15 - epic seeds: SEED DESCRIPTIONS.txt typed, seed markers cross-checked
+
+- Canon intake from the DM's `main` upload (`41456a5`), normalized to the corpus convention and
+  reflowed for anchors (8 print-artifact joins, 9 run-in label splits, 9 description cuts). Word
+  stream verbatim except one print hyphenation with a page number ("cre-1 ated" -> "created"). The
+  DM's warning held: the upload carried the same artifact classes as EPIC SPELL DESCRIPTIONS.txt
+  plus print quirks now ledgered ("Morhg", "Instantaneousous", "natural armora bonus", a missing
+  sentence period).
+- All 24 seeds typed into `magic.epicSeeds` with their printed base DCs (including FORTIFY "17 (see
+  text)" and REVEAL "19 (see text)"), and every seed marker in the 46 epic spells resolves to a
+  typed seed. Markers match their cited base DCs exactly except five (`EPIC-SEEDS-AUDIT.md`): two
+  consistent +10 fortify citations, Hellball's multi-type energy base, Mummy Dust's "animate (DC
+  23)" (matches animate dead - suspected print slip), and Pestilence's +5 afflict. The animate-dead
+  undead table agrees with the three printed undead markers (Skeleton -12, Wight -4, Ghoul -10).
+  Eight pins in test_epic_seeds.EpicSeedCatalogTest.
