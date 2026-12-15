@@ -39,11 +39,19 @@ actions, opportunity spends, five-foot step, restricted activity), `tools/effect
 
 ## Notes
 
-Documented boundary (fail-closed): the Delay and Ready actions are typed as shared-rule records
-(`combat_catalog.py`) but have no initiative reordering in the encounter machinery — `spend_action`
-refuses both by name, so neither can be silently misordered. The initiative order itself is
-caller-supplied (`new_encounter(actor_order)`), with the printed tie-breaks (result, then modifier,
-then re-roll) held in the typed `initiative-order` record rather than derived.
+**Update (2026-12-15, same day — DM upload):** Delay and Ready are now wired into the encounter
+machinery per the DM's uploaded `SPECIAL INITIATIVE ACTIONS.txt` — `delay_action` /
+`resume_delayed_action` fix the new initiative count at the resume point and refuse to interrupt;
+`ready_action` spends the standard and `trigger_ready` reorders the actor immediately ahead of the
+trigger source, interrupts mid-turn and hands the turn back at `end_turn`, and limits the fired
+action to the prepared type (plus free actions and the five-foot step, which follows the printed
+door example and refuses after the readying actor's own movement in the round). Pending delay and
+ready promises expire at the actor's next action ("you can delay again" / "you can ready the same
+action again"). `spend_action` still refuses 'delay'/'ready' by name — they are a turn decision and
+a standard action, not spendable action types. Pins: `test_game_time.DelayAndReadyTest`. The
+initiative order itself remains caller-supplied (`new_encounter(actor_order)`), with the printed
+tie-breaks (result, then modifier, then re-roll) held in the typed `initiative-order` record rather
+than derived.
 
 The `flat-footed` condition policy (`condition_rules.py`) carries `no-opportunity-attacks`; the
 Combat Reflexes override is read from the feat's effect rows at the allowance composer, so the

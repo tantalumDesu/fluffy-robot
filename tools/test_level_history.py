@@ -61,3 +61,46 @@ class LevelHistoryTest(unittest.TestCase):
         self.assertEqual(result['classLevels'], {'fighter': 21, 'barbarian': 1})
         self.assertEqual(result['classBaseCombat']['bab'], 20)
         self.assertEqual(result['epicCharacterBonuses'], {'level': 22, 'saveBonus': 1, 'attackBonus': 1})
+
+
+class EpicProgressionTest(unittest.TestCase):
+    """EPIC SAVE AND ATTACK BONUSES.txt composition and the epic grants cadence."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.core = load_core()
+
+    def test_epic_bonuses_stack_on_the_final_twentieth_level_base(self):
+        h20 = replay_level_history(self.core, ['fighter'] * 20)
+        self.assertIsNone(h20['epicCharacterBonuses'])           # no epic track below 21st
+        self.assertEqual(h20['classBaseCombat']['bab'], 20)
+        h25 = replay_level_history(self.core, ['fighter'] * 25)
+        self.assertEqual(h25['epicCharacterBonuses'],
+                         {'level': 25, 'saveBonus': 2, 'attackBonus': 3})
+        self.assertEqual(h25['classBaseCombat']['bab'], 20)      # frozen at the 20th-level row
+        self.assertEqual(h25['classBaseCombat']['bab'] + h25['epicCharacterBonuses']['attackBonus'], 23)
+        h30 = replay_level_history(self.core, ['fighter'] * 30)
+        self.assertEqual((h30['classBaseCombat']['bab'] + h30['epicCharacterBonuses']['attackBonus'],
+                          h30['epicCharacterBonuses']['saveBonus']), (25, 5))
+
+    def test_the_printed_epic_tables_end_at_thirtieth_level(self):
+        with self.assertRaisesRegex(ValueError, 'progression row'):
+            replay_level_history(self.core, ['fighter'] * 31)
+
+    def test_epic_grants_follow_the_printed_cadence(self):
+        history = replay_level_history(self.core, ['fighter'] * 30)
+        feats = [e['characterLevel'] for e in history['entries'] if e['generalFeatChoices']]
+        abilities = [e['characterLevel'] for e in history['entries'] if e['abilityScoreIncrease']]
+        self.assertEqual(feats, [1, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30])
+        self.assertEqual(abilities, [4, 8, 12, 16, 20, 24, 28])
+
+    def test_multiclass_base_rows_freeze_at_the_twentieth_character_level(self):
+        # EPIC SAVE AND ATTACK BONUSES.txt: the epic bonuses sit "on top of
+        # their final 20th-level base bonuses" - the class-table rows recorded
+        # through character level 20. Fighter 20 then wizard 5 (character
+        # level 25) keeps the fighter-20 row plus the level-25 epic track.
+        history = replay_level_history(self.core, ['fighter'] * 20 + ['wizard'] * 5)
+        self.assertEqual(history['classLevels'], {'fighter': 20, 'wizard': 5})
+        self.assertEqual(history['classBaseCombat']['bab'], 20)
+        self.assertEqual(history['epicCharacterBonuses'],
+                         {'level': 25, 'saveBonus': 2, 'attackBonus': 3})

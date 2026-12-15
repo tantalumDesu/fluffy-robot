@@ -1,8 +1,8 @@
 import json
 import unittest
 
-from tools.alignment import (aligned_burst_plan, class_alignment_status, evaluate_alignment_change,
-                             source_alignment_context)
+from tools.alignment import (aligned_burst_plan, check_spell_alignment, class_alignment_status,
+                             evaluate_alignment_change, source_alignment_context)
 from tools.level_history import advance_level_history, replay_level_history
 from tools.core_cache import load_core
 from tools.organize_core import PATH
@@ -30,6 +30,35 @@ class AlignmentTest(unittest.TestCase):
                          ['classes']['paladin']['advancement'], 'eligible')
         self.assertEqual(evaluate_alignment_change(core, ['barbarian'], 'LG')['classes']['barbarian']['features'],
                          'lose-rage-only')
+
+    def test_opposed_alignment_descriptors_ban_cleric_spells(self):
+        core = self.core
+        # CLERIC.txt: "A cleric can't cast spells of an alignment opposed to his
+        # own or his deity's (if he has one)" — indicated by the chaos, evil,
+        # good, and law descriptors. The printed keywords are Lawful/Chaotic/
+        # Good/Evil; the bridge to the axis ids must reach all four.
+        chaotic = {'descriptors': ['Chaotic']}
+        lawful = {'descriptors': ['Lawful']}
+        good = {'descriptors': ['Good']}
+        sonic = {'descriptors': ['Sonic']}
+        self.assertEqual(check_spell_alignment(core, 'cleric', chaotic, 'LG',
+                                               deity_alignment='LN', deity_known=True), 'ineligible')
+        self.assertEqual(check_spell_alignment(core, 'cleric', lawful, 'LG',
+                                               deity_alignment='LN', deity_known=True), 'eligible')
+        # the deity's own tags ban too: LN cleric of a LG deity casting [Chaotic]
+        self.assertEqual(check_spell_alignment(core, 'cleric', chaotic, 'LN',
+                                               deity_alignment='LG', deity_known=True), 'ineligible')
+        self.assertEqual(check_spell_alignment(core, 'cleric', good, 'NE',
+                                               deity_alignment='NE', deity_known=True), 'ineligible')
+        self.assertEqual(check_spell_alignment(core, 'cleric', lawful, 'CE',
+                                               deity_alignment='CE', deity_known=True), 'ineligible')
+        # unknown alignment facts stay fail-closed; non-divine casters are open
+        self.assertEqual(check_spell_alignment(core, 'cleric', chaotic, None,
+                                               deity_known=True), 'needs-review')
+        self.assertEqual(check_spell_alignment(core, 'wizard', chaotic, 'LG',
+                                               deity_alignment='LN', deity_known=True), 'eligible')
+        self.assertEqual(check_spell_alignment(core, 'cleric', sonic, 'LG',
+                                               deity_alignment='LN', deity_known=True), 'eligible')
 
     def test_history_checks_alignment_at_selection_only(self):
         core = self.core

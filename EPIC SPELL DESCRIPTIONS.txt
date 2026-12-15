@@ -1,6 +1,6 @@
 EPIC SPELL DESCRIPTIONS
 
-The epic spells herein are presented in alphabetical order. Each epic spell description follows the same format used for simple 0- to 9th-level spells, as described in the Spell Format section in Chapter 11 of the Player’s Handbook. There are two additional entries for epic spells: Spellcraft DC and To Develop.
+The epic spells herein are presented in alphabetical order. Each epic spell description follows the same format used for simple 0- to 9th-level spells, as described in the Spell Format section in Chapter 11 of the Player's Handbook. There are two additional entries for epic spells: Spellcraft DC and To Develop.
 
 Spellcraft DC: This is the DC of the Spellcraft check required to cast the epic spell. When casting an epic spell, you gain a +5 bonus on your Spellcraft check of the base seed of the epic spell is from your arcane school speciality or primary psionic discipline. Your take a –15 penalty if the epic spell seed is from your prohibited arcane school.
 
@@ -44,9 +44,10 @@ Target: You or creature touched
 Duration: Contingent until expended, then instantaneous
 Saving Throw: None (see text)
 Spell Resistance: Yes (harmless)
-To Develop: 468,000 gp; 10 days; 18,720 XP. Seed: life (DC 27). Factor: activates when subject is slain (+25 DC). Contingent resurrection returns the subject to life if she is slain.
+To Develop: 468,000 gp; 10 days; 18,720 XP. Seed: life (DC 27). Factor: activates when subject is slain (+25 DC).
+Contingent resurrection returns the subject to life if she is slain.
 
-Once cast, the spell remains quiescent and does not activate until the trigger conditions have been met (but each day it remains untriggered, it uses up an epic spell slot, even if you cast it on another creature). Once triggered, the spell is expended. If the subject is killed (the trigger), she is restored to life and complete health 1 minute later, so long as even a tiny bit of dust remains for contingent resurrection to act upon. A golden shaft of light shines down from the heavens, illuminating the subject and everything within 20 feet, as the target’s life is visibly restored. The creature is restored to full hit points, vigor, and health, with no loss of prepared spells. However, the subject loses one level (or 1 point of Constitution if the subject was 1st level). Contingent resurrection does not work on a creature that has died of old age.
+Once cast, the spell remains quiescent and does not activate until the trigger conditions have been met (but each day it remains untriggered, it uses up an epic spell slot, even if you cast it on another creature). Once triggered, the spell is expended. If the subject is killed (the trigger), she is restored to life and complete health 1 minute later, so long as even a tiny bit of dust remains for contingent resurrection to act upon. A golden shaft of light shines down from the heavens, illuminating the subject and everything within 20 feet, as the target's life is visibly restored. The creature is restored to full hit points, vigor, and health, with no loss of prepared spells. However, the subject loses one level (or 1 point of Constitution if the subject was 1st level). Contingent resurrection does not work on a creature that has died of old age.
 
 Create Living Vault (Ritual)
 Conjuration (Creation)
@@ -58,7 +59,7 @@ Effect: One living vault, 50 ft. by 50 ft. by 10 ft.
 Duration: Instantaneous
 Saving Throw: None
 Spell Resistance: None
-To Develop: 540,000 gp; 11 days; 21,600 XP. Seeds: animate (DC 25) large chunk of stone, fortify (DC 27). Factors: allow vault to “grow” to proper size in 4d4 days (ad hoc +20 DC), increase HD of object by 92 (+184 DC), grant magical immunity (ad hoc +105 DC), increase damage reduction to 30 (+29 DC) and to /+7 (+18 DC), make permanent (×5 DC). Mitigating factors: increase casting time by 10 minutes (–20 DC), increase casting time by 100 days (–200 DC), 16d6 backlash (–16 DC), seven additional casters contributing one epic spell slot (–133 DC), four additional casters contributing one 2nd-level spell slot (–12 DC), one additional casters contributing one 1st-level spell slot (–1 DC), burn 20,000 XP per epic caster (–1,600 DC).
+To Develop: 540,000 gp; 11 days; 21,600 XP. Seeds: animate (DC 25) large chunk of stone, fortify (DC 27). Factors: allow vault to "grow" to proper size in 4d4 days (ad hoc +20 DC), increase HD of object by 92 (+184 DC), grant magical immunity (ad hoc +105 DC), increase damage reduction to 30 (+29 DC) and to /+7 (+18 DC), make permanent (x5 DC). Mitigating factors: increase casting time by 10 minutes (–20 DC), increase casting time by 100 days (–200 DC), 16d6 backlash (–16 DC), seven additional casters contributing one epic spell slot (–133 DC), four additional casters contributing one 2nd-level spell slot (–12 DC), one additional casters contributing one 1st-level spell slot (–1 DC), burn 20,000 XP per epic caster (–1,600 DC).
 
 You can create a construct known as a living vault (see Chapter 5: Monsters) to protect and hide your treasures.
 
@@ -76,14 +77,24 @@ Spellcraft DC: 56
 Components: V, S
 Casting Time: 1 minute
 Range: Personal
-Effect: Aura of one thousand insects that surrounds you
-
-in a 10-ft.-radius spread Duration: 20 rounds (D) Saving Throw: None (see text) Spell Resistance: No To Develop: 504,000 gp; 11 days; 20,160 XP. Seeds: summon (DC 14), fortify (DC 17). Factors: summon vermin mass instead of one creature (ad hoc +8 DC), grant damage reduction 1/+6 (+15 DC), allow mass to move at your speed (ad hoc +2 DC), perfect control of vermin (ad hoc +2 DC). Mitigating factor: change range to personal (–2 DC). When you “don” a crown of vermin, one thousand venomous, biting and stinging spiders, scorpions, beetles, and centipedes apparently erupt from the very air around you. This swarm forms a living aura around you to a radius of 10 feet. You are immune to your own crown of vermin. The swarm goes where you go at your speed, even if you take to the air or water (though water drowns the vermin after 1 full round of immersion, unless the spell is cast underwater, in which case aquatic or marine vermin answer the call and cannot leave the water). Each vermin in the crown of vermin bites a creature who enters the area occupied by the effect (or you force the effect into an area occupied by another creature) for 1 point of damage, and then dies. Each victim takes enough points of damage to kill it, destroying that number of vermin in the process. Victims get a Reflex saving throw each round to avoid the full press, and if successful, take only 10d10 bites (and 10d10 points of damage). A total of 1,000 points of damage can be dealt to those who fall prey to the crown of vermin. The vermin have damage reduction 1/+6, allowing them to affect creatures with high damage reduction. Likewise, the vermin are slightly more resistant to normal damage. If there aren’t enough vermin to kill all the creatures in the spell’s effect, the creature with the fewest hit points is affected first, then the creature with the second fewest hit points, and so on. After all creatures that can be killed have been killed, any remaining damage is distributed among the survivors equally. You can force them into areas that would normally deter common vermin. You can completely suppress your vermin aura as a free action so that no vermin are visible at all. The time that vermin are suppressed does not count toward the spell’s duration. Alternatively, you can roughly shape and move the vermin in any fashion you desire within the limits of the 10-foot-radius spread as a move-equivalent action. For example, you could leave a corridor within the area free of vermin, or give a functional or fanciful shape to the mass. The vermin cannot be wrested from your control through any means. The vermin make all saving throws to avoid damaging effects using your base saving throw bonuses. They gain your spell resistance, if any, and they get saving throws against spells that would otherwise automatically slay vermin. You can see through your crown of vermin without difficulty, but you gain one-half concealment against enemy attacks launched both outside and within your crown of vermin.
+Effect: Aura of one thousand insects that surrounds you in a 10-ft.-radius spread
+Duration: 20 rounds (D)
+Saving Throw: None (see text)
+Spell Resistance: No
+To Develop: 504,000 gp; 11 days; 20,160 XP. Seeds: summon (DC 14), fortify (DC 17). Factors: summon vermin mass instead of one creature (ad hoc +8 DC), grant damage reduction 1/+6 (+15 DC), allow mass to move at your speed (ad hoc +2 DC), perfect control of vermin (ad hoc +2 DC). Mitigating factor: change range to personal (–2 DC).
+When you "don" a crown of vermin, one thousand venomous, biting and stinging spiders, scorpions, beetles, and centipedes apparently erupt from the very air around you. This swarm forms a living aura around you to a radius of 10 feet. You are immune to your own crown of vermin. The swarm goes where you go at your speed, even if you take to the air or water (though water drowns the vermin after 1 full round of immersion, unless the spell is cast underwater, in which case aquatic or marine vermin answer the call and cannot leave the water). Each vermin in the crown of vermin bites a creature who enters the area occupied by the effect (or you force the effect into an area occupied by another creature) for 1 point of damage, and then dies. Each victim takes enough points of damage to kill it, destroying that number of vermin in the process. Victims get a Reflex saving throw each round to avoid the full press, and if successful, take only 10d10 bites (and 10d10 points of damage). A total of 1,000 points of damage can be dealt to those who fall prey to the crown of vermin. The vermin have damage reduction 1/+6, allowing them to affect creatures with high damage reduction. Likewise, the vermin are slightly more resistant to normal damage. If there aren't enough vermin to kill all the creatures in the spell's effect, the creature with the fewest hit points is affected first, then the creature with the second fewest hit points, and so on. After all creatures that can be killed have been killed, any remaining damage is distributed among the survivors equally. You can force them into areas that would normally deter common vermin. You can completely suppress your vermin aura as a free action so that no vermin are visible at all. The time that vermin are suppressed does not count toward the spell's duration. Alternatively, you can roughly shape and move the vermin in any fashion you desire within the limits of the 10-foot-radius spread as a move-equivalent action. For example, you could leave a corridor within the area free of vermin, or give a functional or fanciful shape to the mass. The vermin cannot be wrested from your control through any means. The vermin make all saving throws to avoid damaging effects using your base saving throw bonuses. They gain your spell resistance, if any, and they get saving throws against spells that would otherwise automatically slay vermin. You can see through your crown of vermin without difficulty, but you gain one-half concealment against enemy attacks launched both outside and within your crown of vermin.
 
 Damnation
-Enchantment (Compulsion) [Teleportation] [Mind-
-
-Affecting] Spellcraft DC: 97 Components: V, S, XP Casting Time: 1 action Target: Creature touched Duration: Instantaneous (20 hours for compulsion) Saving Throw: Will negates (see text) Spell Resistance: Yes To Develop: 873,000 gp; 18 days; 34,920 XP. Seeds: foresee (to preview likely hellscape) (DC 17), transport (DC 27), compel (to keep target in hell) (DC 19). Factors: unwilling target (+4 DC), 1-action casting time (+20 DC), +15 to DC of subject’s save (+30 DC). Mitigating factor: burn 2,000 XP (–20 DC). You send your foe to hell, if you succeed at a melee touch attack, the target must succeed at a Will saving throw (DC = the standard epic spell DC + 15). If he fails his saving throw, he is sent straight to a layer of the Nine Hells (or the Abyss, at your option) swarming with fiends. The subject will not willingly leave the Nine Hells for 20 hours, believing that his predicament is a just reward for an ill-spent life. Even after the compulsion fades, he must devise his own escape from the Nine Hells. Unless your DM devises a specific location and scenario in the Nine Hells, the subject encounters a group of 1d4 pit fiends (or balors, if in the Abyss) every hour he spends in hell. See the Monster Manual for statistics for these creatures, as well as Chapter 5 for statistics for infernals, a new kind of creature.
+Enchantment (Compulsion) [Teleportation] [Mind-Affecting]
+Spellcraft DC: 97
+Components: V, S, XP
+Casting Time: 1 action
+Target: Creature touched
+Duration: Instantaneous (20 hours for compulsion)
+Saving Throw: Will negates (see text)
+Spell Resistance: Yes
+To Develop: 873,000 gp; 18 days; 34,920 XP. Seeds: foresee (to preview likely hellscape) (DC 17), transport (DC 27), compel (to keep target in hell) (DC 19). Factors: unwilling target (+4 DC), 1-action casting time (+20 DC), +15 to DC of subject's save (+30 DC). Mitigating factor: burn 2,000 XP (–20 DC).
+You send your foe to hell, if you succeed at a melee touch attack, the target must succeed at a Will saving throw (DC = the standard epic spell DC + 15). If he fails his saving throw, he is sent straight to a layer of the Nine Hells (or the Abyss, at your option) swarming with fiends. The subject will not willingly leave the Nine Hells for 20 hours, believing that his predicament is a just reward for an ill-spent life. Even after the compulsion fades, he must devise his own escape from the Nine Hells. Unless your DM devises a specific location and scenario in the Nine Hells, the subject encounters a group of 1d4 pit fiends (or balors, if in the Abyss) every hour he spends in hell. See the Monster Manual for statistics for these creatures, as well as Chapter 5 for statistics for infernals, a new kind of creature.
 
 XP Cost: 2,000 XP.
 
@@ -99,7 +110,7 @@ Saving Throw: Fort negates
 Spell Resistance: Yes
 To Develop: 738,000 gp; 15 days; 29,520 XP. Seeds: slay (DC 25), animate dead (DC 23), delude (DC 14). Factors: change undead type to ghoul (–10 DC), apply figment element to all 5 senses (+10 DC), 1-action casting time (+20 DC)
 
-You instantly slay a single target and at the same moment animate the body so that it appears that nothing has happened to the creature. The target’s companions (if any) do not immediately realize what has transpired. The target receives a Fortitude saving throw to survive the attack. If the save fails, the target remains in its exact position with no apparent ill effects. In reality, it is now a ghoul under your control. The target’s companions notice nothing unusual about the state of the target until they interact with it, at which time each companion receives a Will saving throw to notice discrepancies (“By Moradin’s beard, you move slowly today!”). The ghoul serves you indefinitely. You cannot exceed the normal limit for controlling undead through use of this spell, but other means that allow you to exceed the normal limit for controlled undead work just as well with undead created with demise unseen.
+You instantly slay a single target and at the same moment animate the body so that it appears that nothing has happened to the creature. The target's companions (if any) do not immediately realize what has transpired. The target receives a Fortitude saving throw to survive the attack. If the save fails, the target remains in its exact position with no apparent ill effects. In reality, it is now a ghoul under your control. The target's companions notice nothing unusual about the state of the target until they interact with it, at which time each companion receives a Will saving throw to notice discrepancies ("By Moradin's beard, you move slowly today!"). The ghoul serves you indefinitely. You cannot exceed the normal limit for controlling undead through use of this spell, but other means that allow you to exceed the normal limit for controlled undead work just as well with undead created with demise unseen.
 
 Dire Winter
 Evocation [Cold]
@@ -113,7 +124,7 @@ Saving Throw: None
 Spell Resistance: None
 To Develop: 2,871,000 gp; 58 days; 114,840 XP. Seed: energy (emanate 2d6 cold in 10-ft. radius) (DC 19). Factor: 100 times increase in base area (+400 DC). Mitigating factor: burn 10,000 XP (–100 DC).
 
-You summon winter. The creature or object you target emanates bitter cold to a radius of 1,000 feet for 20 hours. The emanated cold deals 2d6 points of damage per round against unprotected creatures (the target is susceptible if not magically protected or otherwise resistant to the energy). The intense cold freezes water out of the air, causing constant snowfall and wind. The snow and wind produce a blizzard effect within the area (see the Weather Hazards section in Chapter 3 of the DUNGEON MASTER’s Guide).
+You summon winter. The creature or object you target emanates bitter cold to a radius of 1,000 feet for 20 hours. The emanated cold deals 2d6 points of damage per round against unprotected creatures (the target is susceptible if not magically protected or otherwise resistant to the energy). The intense cold freezes water out of the air, causing constant snowfall and wind. The snow and wind produce a blizzard effect within the area (see the Weather Hazards section in Chapter 3 of the DUNGEON MASTER's Guide).
 
 XP Cost: 10,000 XP.
 
@@ -141,7 +152,7 @@ Effect: Ten summoned adult red dragons
 Duration: 20 rounds (D)
 Saving Throw: None (see text)
 Spell Resistance: No
-To Develop: 450,000 gp; 9 days; 18,000 XP. Seed: summon (DC 14). Factors: summon creature other than outsider (+10 DC), summon CR 14 creature (+24 DC), summon ten creatures (×10 DC). Mitigating factors: eleven additional casters contributing 9th-level spell slots (–187 DC), burn 2,000 XP per caster (–280 DC), 3d6 backlash (–3 DC).
+To Develop: 450,000 gp; 9 days; 18,000 XP. Seed: summon (DC 14). Factors: summon creature other than outsider (+10 DC), summon CR 14 creature (+24 DC), summon ten creatures (x10 DC). Mitigating factors: eleven additional casters contributing 9th-level spell slots (–187 DC), burn 2,000 XP per caster (–280 DC), 3d6 backlash (–3 DC).
 
 As dragon knight, except the spell summons ten adult red dragons. On the first round, they all prefer to simultaneously breathe fire on an enemy, if possible.
 
@@ -153,9 +164,12 @@ Spellcraft DC: 29
 Components: V, S
 Casting Time: 1 minute
 Range: Touch
-Target: You and other touched willing creatures
-
-weighing up to 1,000 lb. Duration: Instantaneous (D) Saving Throw: Yes (harmless) (see text) Spell Resistance: Yes (harmless) To Develop: 261,000 gp; 6 days; 10,400 XP. Seed: transport (DC 27). Factor: transport to region of dreams (+2 DC). You and any creatures you touch are drawn along a crystal arc of reverie to the edge of conscious thought and into the region of dreams. You can take more than one creature along with you (subject to your weight limit), but all must be touching each other. You physically enter the land of dreams, leaving nothing behind. In the region of dreams, you move through a menagerie of thoughts, desires, and phantoms created by the minds of dreamers everywhere. For every minute you move through the dream landscape, you can “wake” to find yourself five miles displaced in the waking world. Thus, a character can use this power to travel rapidly by physically entering where only dreams normally prowl, moving for a certain length of time (at five miles per minute) and then stepping back into the waking world. You do not know precisely where you will come out in the waking world, nor the conditions of the waking world through which you travel. You know approximately where you will end up based on time spent traveling in dream. Dreamscape can also be used to travel to other planes that contain creatures that dream, but doing this requires crossing into the dreams of outsiders, where you are subject to the dangers of alien dream realities. This is a potentially perilous proposition, at your DM’s option. Transferring to another plane of existence requires 1d4 hours of uninterrupted journey. Any creatures touched by you when dreamscape is cast also make the transition to the borders of unconscious thought. They may opt to follow you, wander off into the dreams of others, or stumble back into the waking world (50% chance for either of the latter results if they are lost or abandoned by you). Creatures unwilling to accompany you into the region of dreams receive a Will save, negating the effect if successful.
+Target: You and other touched willing creatures weighing up to 1,000 lb.
+Duration: Instantaneous (D)
+Saving Throw: Yes (harmless) (see text)
+Spell Resistance: Yes (harmless)
+To Develop: 261,000 gp; 6 days; 10,400 XP. Seed: transport (DC 27). Factor: transport to region of dreams (+2 DC).
+You and any creatures you touch are drawn along a crystal arc of reverie to the edge of conscious thought and into the region of dreams. You can take more than one creature along with you (subject to your weight limit), but all must be touching each other. You physically enter the land of dreams, leaving nothing behind. In the region of dreams, you move through a menagerie of thoughts, desires, and phantoms created by the minds of dreamers everywhere. For every minute you move through the dream landscape, you can "wake" to find yourself five miles displaced in the waking world. Thus, a character can use this power to travel rapidly by physically entering where only dreams normally prowl, moving for a certain length of time (at five miles per minute) and then stepping back into the waking world. You do not know precisely where you will come out in the waking world, nor the conditions of the waking world through which you travel. You know approximately where you will end up based on time spent traveling in dream. Dreamscape can also be used to travel to other planes that contain creatures that dream, but doing this requires crossing into the dreams of outsiders, where you are subject to the dangers of alien dream realities. This is a potentially perilous proposition, at your DM's option. Transferring to another plane of existence requires 1d4 hours of uninterrupted journey. Any creatures touched by you when dreamscape is cast also make the transition to the borders of unconscious thought. They may opt to follow you, wander off into the dreams of others, or stumble back into the waking world (50% chance for either of the latter results if they are lost or abandoned by you). Creatures unwilling to accompany you into the region of dreams receive a Will save, negating the effect if successful.
 
 Eclipse
 Conjuration (Creation)
@@ -183,9 +197,9 @@ Effect: One duplicate of caster
 Duration: 8 hours
 Saving Throw: None
 Spell Resistance: No
-To Develop: 711,000 gp; 15 days; 28,440 XP. Seed: conjure (to make base substance) (DC 21), transform (DC 21) transport (to move part of caster’s soul into duplicate) (DC 27). Factors: nonliving substance to humanoid (+10 DC), transform into specific individual (+25 DC). Mitigating factor: burn 2,500 XP (–50 DC).
+To Develop: 711,000 gp; 15 days; 28,440 XP. Seed: conjure (to make base substance) (DC 21), transform (DC 21) transport (to move part of caster's soul into duplicate) (DC 27). Factors: nonliving substance to humanoid (+10 DC), transform into specific individual (+25 DC). Mitigating factor: burn 2,500 XP (–50 DC).
 
-You split off a portion of your essence, creating a duplicate of yourself with a fragment of your soul. Upon casting eidolon, you create a duplicate version of yourself as you were when you were a 21st-level character, and you gain one negative level while your duplicate persists. For each additional negative level you bestow upon yourself at the time of casting, the eidolon has one additional character level. No matter how many negative levels you bestow on yourself, your eidolon can never have more character levels than you have (taking your negative levels into account). For example, a 30th-level wizard could cast eidolon, then bestow four negative levels upon herself to make her eidolon a 25th-level duplicate (and herself a character with an effective level of 26th). She could not give the eidolon even one more level, because then the eidolon would have more character levels than she does. Treat the duplicate as yourself with a number of negative levels conferred that would lower you to the character level of the eidolon. Your eidolon is considered fresh and rested when created. It may cast any spell you have access to, including an epic spell. Use the eidolon’s Spellcraft modifier as the basis for the number of epic spells it can cast in a day, and its effective character level as a basis for its skills, feats, and other abilities. Your eidolon is effectively lower level than you and probably can’t cast all the spells you know. A powerful enough eidolon might conceivably cast the eidolon spell itself. Your eidolon appears in whatever mundane clothing you desire when initially conjured, but it has no other possessions. It shares part of your soul, so it is you for all intents and purposes. You and your eidolon communicate with each other normally. Usually, your eidolon does not begrudge its brief existence, because it is still part of you. If your eidolon is killed prior to the expiration of the spell’s duration, you immediately regain the lost levels. Normally, the eidolon does not last long enough to threaten you with permanent level drain.
+You split off a portion of your essence, creating a duplicate of yourself with a fragment of your soul. Upon casting eidolon, you create a duplicate version of yourself as you were when you were a 21st-level character, and you gain one negative level while your duplicate persists. For each additional negative level you bestow upon yourself at the time of casting, the eidolon has one additional character level. No matter how many negative levels you bestow on yourself, your eidolon can never have more character levels than you have (taking your negative levels into account). For example, a 30th-level wizard could cast eidolon, then bestow four negative levels upon herself to make her eidolon a 25th-level duplicate (and herself a character with an effective level of 26th). She could not give the eidolon even one more level, because then the eidolon would have more character levels than she does. Treat the duplicate as yourself with a number of negative levels conferred that would lower you to the character level of the eidolon. Your eidolon is considered fresh and rested when created. It may cast any spell you have access to, including an epic spell. Use the eidolon's Spellcraft modifier as the basis for the number of epic spells it can cast in a day, and its effective character level as a basis for its skills, feats, and other abilities. Your eidolon is effectively lower level than you and probably can't cast all the spells you know. A powerful enough eidolon might conceivably cast the eidolon spell itself. Your eidolon appears in whatever mundane clothing you desire when initially conjured, but it has no other possessions. It shares part of your soul, so it is you for all intents and purposes. You and your eidolon communicate with each other normally. Usually, your eidolon does not begrudge its brief existence, because it is still part of you. If your eidolon is killed prior to the expiration of the spell's duration, you immediately regain the lost levels. Normally, the eidolon does not last long enough to threaten you with permanent level drain.
 
 XP Cost: 2,500 XP.
 
@@ -199,9 +213,9 @@ Target: One living creature
 Duration: Permanent
 Saving Throw: Will negates
 Spell Resistance: Yes
-To Develop: 720,000 gp; 15 days; 28,800 XP. Seed: compel (DC 19). Factors: stricter compulsion of any creature (ad hoc +11 DC), 1-action casting time (+20 DC), permanent (×5 DC). Mitigating factor: 2d6 backlash (–2 DC), four additional casters contributing one 9th-level spell slot (–68 DC), burn 2,000 XP per caster (–100 DC).
+To Develop: 720,000 gp; 15 days; 28,800 XP. Seed: compel (DC 19). Factors: stricter compulsion of any creature (ad hoc +11 DC), 1-action casting time (+20 DC), permanent (x5 DC). Mitigating factor: 2d6 backlash (–2 DC), four additional casters contributing one 9th-level spell slot (–68 DC), burn 2,000 XP per caster (–100 DC).
 
-You make a permanent thrall of any living creature. You establish a telepathic link with the subject’s mind. If the creature has a language, you can generally force the subject to perform as you desire, within the limits of its abilities. If the creature has no language, you can communicate only basic commands, such as “Come here,” “Go there,” “Fight,” and “Stand still.” You know what the subject is experiencing, but you do not receive direct sensory input from it. A subject forced to take an action against its nature receives a saving throw with a penalty of –10 to resist taking that particular action, but if it succeeds, it still remains your thrall despite its minor mutiny. Once a subject makes a successful saving throw to resist a specific order, it makes all future saving throws to resist taking that specific action without a penalty. Protection from evil or a similar spell can prevent you from exercising control or using the telepathic link while the subject is so protected, but it does not prevent the establishment of enslave or dispel it.
+You make a permanent thrall of any living creature. You establish a telepathic link with the subject's mind. If the creature has a language, you can generally force the subject to perform as you desire, within the limits of its abilities. If the creature has no language, you can communicate only basic commands, such as "Come here," "Go there," "Fight," and "Stand still." You know what the subject is experiencing, but you do not receive direct sensory input from it. A subject forced to take an action against its nature receives a saving throw with a penalty of –10 to resist taking that particular action, but if it succeeds, it still remains your thrall despite its minor mutiny. Once a subject makes a successful saving throw to resist a specific order, it makes all future saving throws to resist taking that specific action without a penalty. Protection from evil or a similar spell can prevent you from exercising control or using the telepathic link while the subject is so protected, but it does not prevent the establishment of enslave or dispel it.
 
 XP Cost: 2,000 XP.
 
@@ -217,7 +231,7 @@ Saving Throw: None
 Spell Resistance: No
 To Develop: 621,000 gp; 13 days; 24,840 XP. Seed: dispel (DC 19). Factors: +30 to dispel check (+30 DC), 1-action casting time (+20 DC).
 
-You can cancel another caster’s epic spell or standard spell. To use epic counterspell, select an opponent as the target. You do this by readying an action, electing to wait to complete your action until your opponent tries to cast a spell (you may still move your speed, because readying a counterspell is a standard action). If the target tries to cast a spell, make a dispel check: Roll d20+40 against a DC of 11 + the foe’s caster level. If the check is successful, your spell negates your foe’s spell.
+You can cancel another caster's epic spell or standard spell. To use epic counterspell, select an opponent as the target. You do this by readying an action, electing to wait to complete your action until your opponent tries to cast a spell (you may still move your speed, because readying a counterspell is a standard action). If the target tries to cast a spell, make a dispel check: Roll d20+40 against a DC of 11 + the foe's caster level. If the check is successful, your spell negates your foe's spell.
 
 Epic Mage Armor
 Conjuration (Creation) [Force]
@@ -229,7 +243,8 @@ Target: Creature touched
 Duration: 24 hours (D)
 Saving Throw: Will negates (harmless)
 Spell Resistance: Yes (harmless)
-To Develop: 414,000 gp; 9 days; 16,560 XP. Seed: armor (DC 14). Factor: +16 additional armor bonus (+32 DC). An invisible but tangible field of force surrounds the subject of epic mage armor, providing a +20 armor bonus to Armor Class. Unlike mundane armor, epic mage armor entails no armor check penalty, arcane spell failure chance, or speed reduction. Because epic mage armor is made of force, incorporeal creatures can’t bypass it the way they do normal armor.
+To Develop: 414,000 gp; 9 days; 16,560 XP. Seed: armor (DC 14). Factor: +16 additional armor bonus (+32 DC).
+An invisible but tangible field of force surrounds the subject of epic mage armor, providing a +20 armor bonus to Armor Class. Unlike mundane armor, epic mage armor entails no armor check penalty, arcane spell failure chance, or speed reduction. Because epic mage armor is made of force, incorporeal creatures can't bypass it the way they do normal armor.
 
 Epic Repulsion
 Abjuration
@@ -241,7 +256,7 @@ Target: Object or creature touched
 Duration: Permanent
 Saving Throw: None
 Spell Resistance: Yes
-To Develop: 468,000 gp; 10 days; 18,720 XP. Seed: ward (DC 14). Factor: permanent (×5 DC). Mitigating factor: increase casting time by 9 minutes (–18 DC).
+To Develop: 468,000 gp; 10 days; 18,720 XP. Seed: ward (DC 14). Factor: permanent (x5 DC). Mitigating factor: increase casting time by 9 minutes (–18 DC).
 
 You can create a permanent ward against a specific type of creature (choose from among those in the Monster Manual). Any creature of the specified type cannot attack or touch the warded creature or object. The protection ends if the warded creature makes an attack against or intentionally moves to within 5 feet of a specified creature. Spell resistance can allow a creature to overcome this protection and touch the warded creature.
 
@@ -255,7 +270,7 @@ Target: Object or creature touched
 Duration: Permanent
 Saving Throw: None
 Spell Resistance: Yes
-To Develop: 630,000 gp; 13 days; 25,200 XP. Seed: reflect (DC 27). Factors: reflect up to 9th-level spells (+160 DC), change range to touch (+2 DC), permanent (×5 DC). Mitigating factors: increase casting time by 10 minutes (–20 DC), increase casting time by 41 days (–82 DC), 20d6 backlash (–20 DC), six additional casters contributing one 8th-level spell slot (–90 DC), burn 9,500 XP per caster (–665 DC).
+To Develop: 630,000 gp; 13 days; 25,200 XP. Seed: reflect (DC 27). Factors: reflect up to 9th-level spells (+160 DC), change range to touch (+2 DC), permanent (x5 DC). Mitigating factors: increase casting time by 10 minutes (–20 DC), increase casting time by 41 days (–82 DC), 20d6 backlash (–20 DC), six additional casters contributing one 8th-level spell slot (–90 DC), burn 9,500 XP per caster (–665 DC).
 
 You can create a permanent ward against all spells of 1st through 9th level that target the subject. These spells are reflected back on the caster. Spells that affect an area are not affected by this spell.
 
@@ -271,7 +286,7 @@ Target: Touched creature or object of 2,000 lb. or less
 Duration: Permanent
 Saving Throw: Will negates
 Spell Resistance: Yes
-To Develop: 1,350,000 gp; 27 days; 54,000 XP. Seed: ward (DC 14). Factors: specific protections entangle (+0 DC), hold monster (+8 DC), hold person (+4 DC), imprisonment (+16 DC), paralysis (ad hoc +6 DC), petrification (ad hoc +6 DC), sleep (+0 DC), slow (+4 DC), stunning (ad hoc +6 DC), temporal stasis (+16 DC), and web (+4 DC); permanent (×5 DC). Mitigating factors: ten additional casters contributing 9th-level spell slots (–170 DC), burn 10,000 XP (–100 DC).
+To Develop: 1,350,000 gp; 27 days; 54,000 XP. Seed: ward (DC 14). Factors: specific protections entangle (+0 DC), hold monster (+8 DC), hold person (+4 DC), imprisonment (+16 DC), paralysis (ad hoc +6 DC), petrification (ad hoc +6 DC), sleep (+0 DC), slow (+4 DC), stunning (ad hoc +6 DC), temporal stasis (+16 DC), and web (+4 DC); permanent (x5 DC). Mitigating factors: ten additional casters contributing 9th-level spell slots (–170 DC), burn 10,000 XP (–100 DC).
 
 The subject goes boldly where others fear to tread, becoming permanently immune to the following specific spells, effects, and spell-like abilities: entangle, hold, imprisonment, paralysis, petrification, sleep, slow, stunning, temporal stasis, and web. This is a ritual spell requiring ten other spellcasters, each of whom must contribute an unused 9th-level spell slot to the casting.
 
@@ -297,9 +312,12 @@ Spellcraft DC: 59
 Components: V, S, XP
 Casting Time: 1 round
 Range: 12,000 ft.
-Target: One creature, or up to a 10-foot cube of
-
-nonliving matter Duration: Instantaneous Saving Throw: Fortitude half Spell Resistance: Yes To Develop: 531,000 gp; 11 days; 21,240 XP. Seed: destroy (DC 29). Factors: increase damage to 35d6 (+30 DC), 1action casting time (+20 DC). Mitigating factor: burn 2,000 XP (–20 DC). As ruin, except the target is dealt 35d6 points of damage.
+Target: One creature, or up to a 10-foot cube of nonliving matter
+Duration: Instantaneous
+Saving Throw: Fortitude half
+Spell Resistance: Yes
+To Develop: 531,000 gp; 11 days; 21,240 XP. Seed: destroy (DC 29). Factors: increase damage to 35d6 (+30 DC), 1action casting time (+20 DC). Mitigating factor: burn 2,000 XP (–20 DC).
+As ruin, except the target is dealt 35d6 points of damage.
 
 XP Cost: 2,000 XP.
 
@@ -315,7 +333,7 @@ Saving Throw: Reflex half
 Spell Resistance: Yes
 To Develop: 810,000 gp; 17 days; 32,400 XP. Seed: energy (deals 10d6 each of acid, fire, electricity, sonic) (DC 76). Factors: change area from bolt to ball (+2 DC), double base area (+6 DC), 1-action casting time (+20 DC). Mitigating factors: 10d6 backlash (–10 DC), burn 400 XP (–4 DC).
 
-A hellball is a massive blast of energy that detonates with a thundering roar. It deals 10d6 points of acid damage, 10d6 points of fire damage, 10d6 points of electricity damage, and 10d6 points of sonic damage to all creatures within the area. Unattended objects also take this damage. The spell is barely controlled, and you take 10d6 points of damage as you release it (in addition to burning 400 XP). You point your finger and determine the range (distance and height) at which the hellball is to detonate. A sun-bright, fist-sized globe of strobing energy streaks forth and, unless it impacts a material body or solid barrier prior to attaining the indicated range, blossoms into an effect described by the rare survivor as “hell on earth.”
+A hellball is a massive blast of energy that detonates with a thundering roar. It deals 10d6 points of acid damage, 10d6 points of fire damage, 10d6 points of electricity damage, and 10d6 points of sonic damage to all creatures within the area. Unattended objects also take this damage. The spell is barely controlled, and you take 10d6 points of damage as you release it (in addition to burning 400 XP). You point your finger and determine the range (distance and height) at which the hellball is to detonate. A sun-bright, fist-sized globe of strobing energy streaks forth and, unless it impacts a material body or solid barrier prior to attaining the indicated range, blossoms into an effect described by the rare survivor as "hell on earth."
 
 XP Cost: 400 XP.
 
@@ -329,7 +347,7 @@ Target: You; creature or object touched
 Duration: 12 hours or until discharged
 To Develop: 927,000 gp; 19 days; 37,080 XP. Seeds: ward (5 points against bludgeoning and piercing) (DC 14), reflect (DC 27). Factors: also against slashing (+4 DC), additional 15 points of protection (+30 DC), contingent reflection of damage on creature touched (+28 DC).
 
-Once you’ve cast this spell, you can absorb, store, and redirect the energy contained in the swing of a club, the slash of a sword, or the piercing flight of an arrow. You absorb 20 points of each separate slashing, bludgeoning, and piercing attack made against you, saving it for later. You can absorb up to 150 points of damage in this fashion; however, if the stored damage is not discharged prior to reaching the 150-point limit, the spell automatically discharges, dealing the 150 points of damage to you. You keep track of the number of points of damage you’ve absorbed (you don’t have to keep track of the type of damage). At any time during the spell’s duration, you can make a touch attack against another creature or object. If successful, you deal the target some or all (your choice) of the points of damage you’ve stored. The damage delivered is considered bludgeoning damage. You can absorb and discharge damage any number of times during the spell’s duration, so long as you don’t absorb more than 150 points at a time. When the spell expires, any stored damage you have not redirected is discharged into you.
+Once you've cast this spell, you can absorb, store, and redirect the energy contained in the swing of a club, the slash of a sword, or the piercing flight of an arrow. You absorb 20 points of each separate slashing, bludgeoning, and piercing attack made against you, saving it for later. You can absorb up to 150 points of damage in this fashion; however, if the stored damage is not discharged prior to reaching the 150-point limit, the spell automatically discharges, dealing the 150 points of damage to you. You keep track of the number of points of damage you've absorbed (you don't have to keep track of the type of damage). At any time during the spell's duration, you can make a touch attack against another creature or object. If successful, you deal the target some or all (your choice) of the points of damage you've stored. The damage delivered is considered bludgeoning damage. You can absorb and discharge damage any number of times during the spell's duration, so long as you don't absorb more than 150 points at a time. When the spell expires, any stored damage you have not redirected is discharged into you.
 
 Let Go of Me
 Transmutation
@@ -343,7 +361,7 @@ Saving Throw: Fortitude half
 Spell Resistance: Yes
 To Develop: 387,000 gp; 8 days; 15,480 XP. Seed: destroy (DC 29). Factors: quickened (+28 DC), no verbal or somatic components (+4 DC). Mitigating factors: limited circumstance (ad hoc –8 DC), 10d6 backlash (–10 DC).
 
-You radiate destruction, dealing 20d6 points of damage to any creature grappling you. The damage dealt is of no particular type or energy—it is a purely destructive impulse, if grappled by a magical force, such as Bigby’s grasping hand or Bigby’s crushing hand, the force is automatically destroyed. Being grappled is dangerous for most spellcasters, so few mind taking 10d6 points of backlash damage.
+You radiate destruction, dealing 20d6 points of damage to any creature grappling you. The damage dealt is of no particular type or energy—it is a purely destructive impulse, if grappled by a magical force, such as Bigby's grasping hand or Bigby's crushing hand, the force is automatically destroyed. Being grappled is dangerous for most spellcasters, so few mind taking 10d6 points of backlash damage.
 
 Living Lightning
 Evocation [Electricity]
@@ -351,9 +369,12 @@ Spellcraft DC: 140
 Components: None
 Casting Time: 1 action
 Range: 300 ft. or 150 ft.
-Area: A bolt 5 ft. wide by 300 ft. long, or 10 ft. wide by
-
-150 ft. long Duration: Instantaneous Saving Throw: Reflex half Spell Resistance: Yes To Develop: 1,260,000 gp; 26 days; 50,400 XP. Seeds: life (DC 27), energy (DC 19). Factors: 1-action casting time (+20 DC), no verbal or somatic components (+4 DC), giving life to a spell (ad hoc ×2 DC). You develop a spell that you can cast; thereafter, the spell can effectively “cast itself.” When you cast the spell, a stroke of energy deals 10d6 points of electricity damage to each creature within the spell’s area. Living lightning follows all the standard rules for epic spell casting when you cast it. Living lightning is sentient and generally friendly toward you. It has your mental ability scores, but it has no physical ability scores. It senses the world through your senses and communicates with you by thought. As a selftriggering spell, it isn’t truly alive but is a fragment of your personality. It cares little for the world around it, but at your urging (and sometimes at its own discretion) it casts itself at your foes. Casters who prepare spells before casting must prepare living lightning normally in order for it to cast itself. When the spell casts itself, it acts on your initiative but does not count against your own actions in the round. Assuming you had enough epic spell slots for the day, you could be simultaneously taking another action, including casting another epic spell or nonepic spell. You cannot simultaneously cast living lightning while it is casting its own effect, even if it has been prepared more than once. Living lightning uses up one of your epic spell slots for the day whenever it casts itself. When you’ve used up all your epic spell slots for the day (or you’ve cast all your prepared living lightning spells, if you are a caster who must prepare spells), living lightning becomes quiescent. It remains so until you’ve rested to regain your epic spell slots for the next day.
+Area: A bolt 5 ft. wide by 300 ft. long, or 10 ft. wide by 150 ft. long
+Duration: Instantaneous
+Saving Throw: Reflex half
+Spell Resistance: Yes
+To Develop: 1,260,000 gp; 26 days; 50,400 XP. Seeds: life (DC 27), energy (DC 19). Factors: 1-action casting time (+20 DC), no verbal or somatic components (+4 DC), giving life to a spell (ad hoc x2 DC).
+You develop a spell that you can cast; thereafter, the spell can effectively "cast itself." When you cast the spell, a stroke of energy deals 10d6 points of electricity damage to each creature within the spell's area. Living lightning follows all the standard rules for epic spell casting when you cast it. Living lightning is sentient and generally friendly toward you. It has your mental ability scores, but it has no physical ability scores. It senses the world through your senses and communicates with you by thought. As a selftriggering spell, it isn't truly alive but is a fragment of your personality. It cares little for the world around it, but at your urging (and sometimes at its own discretion) it casts itself at your foes. Casters who prepare spells before casting must prepare living lightning normally in order for it to cast itself. When the spell casts itself, it acts on your initiative but does not count against your own actions in the round. Assuming you had enough epic spell slots for the day, you could be simultaneously taking another action, including casting another epic spell or nonepic spell. You cannot simultaneously cast living lightning while it is casting its own effect, even if it has been prepared more than once. Living lightning uses up one of your epic spell slots for the day whenever it casts itself. When you've used up all your epic spell slots for the day (or you've cast all your prepared living lightning spells, if you are a caster who must prepare spells), living lightning becomes quiescent. It remains so until you've rested to regain your epic spell slots for the next day.
 
 Lord of Nightmares
 Conjuration (Summoning)
@@ -367,7 +388,7 @@ Saving Throw: None
 Spell Resistance: No
 To Develop: 450,000 gp; 9 days; 18,000 XP. Seed: summon (DC 14). Factors: summon CR 31 creature (+58 DC), allow creature to possess body and act at its own discretion (ad hoc –20 DC), 1-action casting time (+20 DC). Mitigating factors: 12d6 backlash (–12 DC), burn 1,000 XP (–10 DC).
 
-You are possessed by a creature of nightmare—a dream larva (see Chapter 5: Monsters). For 20 rounds, the dream larva’s body physically replaces yours, though the dream larva has your equipment. The dream larva is free to call on all its own powers and abilities, or use your equipment. Your consciousness and physical form are suppressed for the duration of the possession. You have no way to dismiss the spell, communicate, or otherwise maintain awareness once possession has commenced. The dream larva, temporarily freed from its imprisonment in some distant nightmare, will attempt to slay and incapacitate any creature it can see or find, whether it is a friend or foe of the caster. Casting lord of nightmares entails some risk for the caster, since it’s unknown what terrible mischief a dream larva might get up to over the course of 20 rounds. The larva will dispatch all enemies it can find before turning to its own concerns. Sometimes a dream larva will attempt to place itself in a dangerous or precarious situation prior to the end of the spell, leaving the caster to extricate himself. If the dream larva is slain during the duration of the spell, your consciousness is instantly restored to aware ness within your own body. Your condition remains what it was when you completed casting lord of nightmare, regardless of what damage the dream larva received. However, magic item charges used, potions consumed, and other physical resources used up by the dream larva are permanent.
+You are possessed by a creature of nightmare—a dream larva (see Chapter 5: Monsters). For 20 rounds, the dream larva's body physically replaces yours, though the dream larva has your equipment. The dream larva is free to call on all its own powers and abilities, or use your equipment. Your consciousness and physical form are suppressed for the duration of the possession. You have no way to dismiss the spell, communicate, or otherwise maintain awareness once possession has commenced. The dream larva, temporarily freed from its imprisonment in some distant nightmare, will attempt to slay and incapacitate any creature it can see or find, whether it is a friend or foe of the caster. Casting lord of nightmares entails some risk for the caster, since it's unknown what terrible mischief a dream larva might get up to over the course of 20 rounds. The larva will dispatch all enemies it can find before turning to its own concerns. Sometimes a dream larva will attempt to place itself in a dangerous or precarious situation prior to the end of the spell, leaving the caster to extricate himself. If the dream larva is slain during the duration of the spell, your consciousness is instantly restored to aware ness within your own body. Your condition remains what it was when you completed casting lord of nightmare, regardless of what damage the dream larva received. However, magic item charges used, potions consumed, and other physical resources used up by the dream larva are permanent.
 
 XP Cost: 1,000 XP.
 
@@ -383,7 +404,7 @@ Saving Throw: Fortitude negates
 Spell Resistance: Yes
 To Develop: 495,000 gp; 10 days; 19,800 XP. Seed: transform (DC 21). Factors: change target to area of 20-ft. hemisphere (+10 DC), increase area by 100% (+4 DC), 1action casting time (+20 DC).
 
-Culled from the repertoire of the legendary wizard Miko, this epic spell turns all Medium-size or smaller creatures in the area into frogs. The transformed creatures retain their mental faculties, including personality, Intelligence, Wisdom, and Charisma scores, level and class, hit points (despite any change in Constitution score), alignment, base attack bonus, base save bonuses, extraordinary abilities, spells, and spell-like abilities, but not supernatural abilities. They assume the physical characteristics of frogs, including natural size and Strength, Dexterity, and Constitution scores. (Use the statistics for the toad as given in the Monster Manual.) All the creatures’ equipment drops to the ground upon transformation.
+Culled from the repertoire of the legendary wizard Miko, this epic spell turns all Medium-size or smaller creatures in the area into frogs. The transformed creatures retain their mental faculties, including personality, Intelligence, Wisdom, and Charisma scores, level and class, hit points (despite any change in Constitution score), alignment, base attack bonus, base save bonuses, extraordinary abilities, spells, and spell-like abilities, but not supernatural abilities. They assume the physical characteristics of frogs, including natural size and Strength, Dexterity, and Constitution scores. (Use the statistics for the toad as given in the Monster Manual.) All the creatures' equipment drops to the ground upon transformation.
 
 Momento Mori
 Necromancy [Death]
@@ -395,7 +416,7 @@ Target: One living creature
 Duration: Instantaneous
 Saving Throw: Fortitude partial (see text)
 Spell Resistance: Yes
-To Develop: 774,000 gp; 16 days; 30,960 XP. Seed: slay (DC 25). Factor: increase to 160 HD (+8 DC), quickened (+28 DC), no verbal or somatic components (+4 DC), +10 to DC of subject’s save (+20 DC).
+To Develop: 774,000 gp; 16 days; 30,960 XP. Seed: slay (DC 25). Factor: increase to 160 HD (+8 DC), quickened (+28 DC), no verbal or somatic components (+4 DC), +10 to DC of subject's save (+20 DC).
 
 Your passing thought connotes death for the target. As a free action that counts as a quickened spell, you will the target dead without a word or gesture. Your bloodthirsty wish snuffs out the life force of a living creature of 160 or fewer HD, killing it instantly. The subject is entitled to a Fortitude saving throw (DC 30 + relevant ability modifier) to have a chance of surviving the attack. If the save is successful, the target instead takes 3d6+20 points of damage.
 
@@ -413,33 +434,21 @@ To Develop: 315,000 gp; 7 days; 12,600 XP. Seed: animate (DC 23). Factors: 16-HD
 
 When you sprinkle the dust of ground mummies in conjunction with casting mummy dust, two Large 18-HD mummies (see below) spring up from the dust in an area adjacent to you. The mummies follow your every command according to their abilities, until they are destroyed or you lose control of them by attempting to control more Hit Dice of undead than you have caster levels.
 
-Material Component: Specially prepared mummy dust
-
-(10,000 gp).
+Material Component: Specially prepared mummy dust (10,000 gp).
 
 XP Cost: 2,000 XP.
 
 Mummy, Advanced: CR 6; Large undead; HD 18d12+3; hp 120; Init –2; Spd 30 ft.; AC 17, touch 7, flat-footed 17; Atk +17 melee (1d8+8, slam); Face/Reach 5 ft. by 5 ft./10 ft.; SA Despair, mummy rot; SQ Undead traits, resistant to blows, DR 5/+1, fire vulnerability; AL LE; SV Fort +8, Ref +4, Will +13; Str 25, Dex 6, Con —, Int 6, Wis 14, Cha 15. Skills and Feats: Hide +9, Listen +15, Move Silently +13, Spot +15; Alertness, Blind-Fight, Great Fortitude, Power Attack, Weapon Focus (slam).
 
-Despair (Su): At the sight of a mummy, the viewer must
+Despair (Su): At the sight of a mummy, the viewer must succeed at a Will save (DC 21), or be paralyzed with fear for 1d4 rounds. Whether or not the save is successful, that creature cannot be affected again by that mummy's despair ability for one day.
 
-succeed at a Will save (DC 21), or be paralyzed with fear for 1d4 rounds. Whether or not the save is successful, that creature cannot be affected again by that mummy’s despair ability for one day.
+Mummy Rot (Su): Supernatural disease—slam, Fortitude save (DC 20), incubation period 1 day; damage 1d6 temporary Constitution. Unlike normal diseases, mummy rot continues until the victim reaches Constitution 0 (and dies) or receives a remove disease spell or similar magic (see Disease in Chapter 3 of the DUNGEON MASTER's Guide). An afflicted creature that dies shrivels away into sand and dust that blow away into nothing at the first wind unless both remove disease and raise dead are cast on the remains within 6 rounds.
 
-Mummy Rot (Su): Supernatural disease—slam, For-
+Undead Traits: Immune to poison, sleep, paralysis, stunning, disease, death, effects, necromantic effects, mind-affecting effects, and any effect requiring a Fortitude save unless it also works on objects. Not subject to critical hits, subdual damage, ability damage, ability drain, or energy drain. Negative energy heals. Not at risk of death from massive damage, but destroyed at 0 hit points or less. Darkvision 60 ft. Cannot be raised; resurrection works only if creature is willing.
 
-titude save (DC 20), incubation period 1 day; damage 1d6 temporary Constitution. Unlike normal diseases, mummy rot continues until the victim reaches Constitution 0 (and dies) or receives a remove disease spell or similar magic (see Disease in Chapter 3 of the DUNGEON MASTER’s Guide). An afflicted creature that dies shrivels away into sand and dust that blow away into nothing at the first wind unless both remove disease and raise dead are cast on the remains within 6 rounds.
+Resistant to Blows (Ex): Physical attacks deal only half damage to mummies. Apply this effect before damage reduction.
 
-Undead Traits: Immune to poison, sleep, paralysis,
-
-stunning, disease, death, effects, necromantic effects, mind-affecting effects, and any effect requiring a Fortitude save unless it also works on objects. Not subject to critical hits, subdual damage, ability damage, ability drain, or energy drain. Negative energy heals. Not at risk of death from massive damage, but destroyed at 0 hit points or less. Darkvision 60 ft. Cannot be raised; resurrection works only if creature is willing.
-
-Resistant to Blows (Ex): Physical attacks deal only
-
-half damage to mummies. Apply this effect before damage reduction.
-
-Fire Vulnerability (Ex): A mummy takes double
-
-damage from fire attacks unless a save is allowed for half damage. A successful save halves the damage and a failure doubles it.
+Fire Vulnerability (Ex): A mummy takes double damage from fire attacks unless a save is allowed for half damage. A successful save halves the damage and a failure doubles it.
 
 Nailed to the Sky
 Transmutation [Teleportation]
@@ -453,7 +462,7 @@ Saving Throw: Will negates
 Spell Resistance: Yes
 To Develop: 558,000 gp; 12 days; 22,320 XP. Seeds: foresee (to preview endpoint of teleportation) (DC 17), transport (DC 27). Factors: unwilling target (+4 DC), increase range from touch (+4 DC), 1-action casting time (+20 DC). Mitigating factor: burn 1,000 XP (–10 DC).
 
-Your spell fixes the target to the heavens. Nailed to the sky actually places the target so far from the surface of the world and at such a speed that it keeps missing the surface as it falls back, so it enters an eternal orbit. Unless the target can magically fly or has some other form of non-physical propulsion available, the target is stuck until someone else rescues it. Even if the target can fly, the surface is 2 to 4 hours away, assuming a fly spell, which allows a maximum speed of 720 feet per round while descending. The target may not survive that long. Depending on the world where nailed to the sky is cast, conditions so far from its surface may be deadly. Deleterious effects include scorching heat, cold, and vacuum. Targets subject to these conditions take 2d6 points of damage each from heat or cold and 1d4 points of damage from the vacuum each round. The target immediately begins to suffocate (see the Suffocation sidebar in Chapter 3 of the DUNGEON MASTER’s Guide).
+Your spell fixes the target to the heavens. Nailed to the sky actually places the target so far from the surface of the world and at such a speed that it keeps missing the surface as it falls back, so it enters an eternal orbit. Unless the target can magically fly or has some other form of non-physical propulsion available, the target is stuck until someone else rescues it. Even if the target can fly, the surface is 2 to 4 hours away, assuming a fly spell, which allows a maximum speed of 720 feet per round while descending. The target may not survive that long. Depending on the world where nailed to the sky is cast, conditions so far from its surface may be deadly. Deleterious effects include scorching heat, cold, and vacuum. Targets subject to these conditions take 2d6 points of damage each from heat or cold and 1d4 points of damage from the vacuum each round. The target immediately begins to suffocate (see the Suffocation sidebar in Chapter 3 of the DUNGEON MASTER's Guide).
 
 XP Cost: 1,000 XP.
 
@@ -463,9 +472,12 @@ Spellcraft DC: 38
 Components: V, S, DF, Ritual, XP
 Casting Time: 100 days, 11 minutes
 Range: 0 ft.
-Effect: One constructed creature up to Medium-size (20
-
-cu. ft.) Duration: Permanent Saving Throw: None Spell Resistance: No To Develop: 360,000 gp; 8 days; 14,400 XP. Seeds: conjure (DC 21), life (DC 27), fortify (DC 17). Factors: +4 HD (5 hp per HD) (+20 DC), +6 to natural AC (+12 DC), add three more natural attacks (ad hoc +6 DC), add black cloud spell-like ability (+33 DC), add SR 19 (+15 DC), permanent (×5 DC). Mitigating factors: 50d6 backlash (–50 DC), increase casting time by 10 minutes (–20 DC), increase casting time by 100 days (–200 DC), burn 10,000 XP (–105 DC), eleven additional casters contributing 9th-level spell slots (–187 DC), ten additional casters contributing 8th-level spell slots (–150 DC), ten additional casters contributing 1st-level spell slots (–10 DC). Copied from the repertoire of a fiendish epic caster from Acheron, this spell literally creates a new creature: an achaierai, as it appears in the Monster Manual. When first created, the achaierai is Medium-size, but it grows to Large size in 1d4 days. A created achaierai does not possess the treasure, culture, or specific knowledge of a normal achaierai. If released to be among its own kind, it quickly picks up achaierai traits and alignment.
+Effect: One constructed creature up to Medium-size (20 cu. ft.)
+Duration: Permanent
+Saving Throw: None
+Spell Resistance: No
+To Develop: 360,000 gp; 8 days; 14,400 XP. Seeds: conjure (DC 21), life (DC 27), fortify (DC 17). Factors: +4 HD (5 hp per HD) (+20 DC), +6 to natural AC (+12 DC), add three more natural attacks (ad hoc +6 DC), add black cloud spell-like ability (+33 DC), add SR 19 (+15 DC), permanent (x5 DC). Mitigating factors: 50d6 backlash (–50 DC), increase casting time by 10 minutes (–20 DC), increase casting time by 100 days (–200 DC), burn 10,000 XP (–105 DC), eleven additional casters contributing 9th-level spell slots (–187 DC), ten additional casters contributing 8th-level spell slots (–150 DC), ten additional casters contributing 1st-level spell slots (–10 DC).
+Copied from the repertoire of a fiendish epic caster from Acheron, this spell literally creates a new creature: an achaierai, as it appears in the Monster Manual. When first created, the achaierai is Medium-size, but it grows to Large size in 1d4 days. A created achaierai does not possess the treasure, culture, or specific knowledge of a normal achaierai. If released to be among its own kind, it quickly picks up achaierai traits and alignment.
 
 XP Cost: 10,000 XP.
 
@@ -477,7 +489,8 @@ Casting Time: 1 minute
 Range: Personal
 Target: You
 Duration: 12 hours
-To Develop: 243,000 gp; 5 days; 9,720 XP. Seed: reflect (DC 27). Ranged attacks targeted against you rebound on the original attacker. Any time during the duration, five attacks are automatically reflected back on the original attacker; you decide which attacks before damage is rolled. The reflected attack rebounds on the attacker using the same attack roll. Once five attacks are so reflected, the spell ends.
+To Develop: 243,000 gp; 5 days; 9,720 XP. Seed: reflect (DC 27).
+Ranged attacks targeted against you rebound on the original attacker. Any time during the duration, five attacks are automatically reflected back on the original attacker; you decide which attacks before damage is rolled. The reflected attack rebounds on the attacker using the same attack roll. Once five attacks are so reflected, the spell ends.
 
 Pestilence (Ritual)
 Conjuration, Necromancy
@@ -491,7 +504,7 @@ Saving Throw: Fortitude negates
 Spell Resistance: Yes
 To Develop: 936,000 gp; 19 days; 37,440 XP. Seed: afflict (DC 19). Factors: change target to area (+10 DC), change 20-ft. radius to 1,000-ft. radius (+200 DC), disease effects (as per contagion spell) (ad hoc +21 DC), additional target type (plants) (+10 DC). Mitigating factors: casting time increased by 9 minutes (–18 DC), two additional casters contributing epic spell slots (–38 DC), burn 10,000 XP (–100 DC).
 
-When pestilence is successfully cast, a wave of illness radiates outward from the site of the ritual, instantly infecting every living thing in the area with the debilitating disease known as slimy doom. Within 24 hours, everything in the area begins to show signs of rot and decay, plants liquefy and yellow, drooping to the ground as they begin to dissolve. Animals and people are consumed from within by the disease, initially bleeding from the gums, eyes, nose, and other soft tissue, and eventually exhibiting ghastly, purple blotches. The disease culminates in open, scabrous wounds over the entirety of the victims’ bodies. The entire region afflicted by this horrid disease is quickly engulfed in fetid stenches and overrun by flies and maggots, adding further discomfort to the victims. Each day that a victim fails a Fortitude save, it takes 1d4 points of temporary Constitution damage. If the victim then fails a second save, 1 point of that damage is permanent drain. If the victim succeeds at the first saving throw of the day on consecutive days, he has recovered from the disease. This magical form of the disease is not contagious and will not spread beyond those initially infected. This potent and terrible ritual might be perpetrated upon a small rural farming community, spreading in every direction and afflicting crops, orchards, farm animals and residents alike in devastating fashion. Or it could be cast in the middle of a bustling metropolis, infecting commoners and nobility alike. Fruits and vegetables infected with slimy doom are unfit for consumption, as are disease-ridden livestock. This is a ritual spell requiring two other spellcasters, each of whom must expend an unused epic spell slot for the casting. The primary caster must also burn 10,000 XP.
+When pestilence is successfully cast, a wave of illness radiates outward from the site of the ritual, instantly infecting every living thing in the area with the debilitating disease known as slimy doom. Within 24 hours, everything in the area begins to show signs of rot and decay, plants liquefy and yellow, drooping to the ground as they begin to dissolve. Animals and people are consumed from within by the disease, initially bleeding from the gums, eyes, nose, and other soft tissue, and eventually exhibiting ghastly, purple blotches. The disease culminates in open, scabrous wounds over the entirety of the victims' bodies. The entire region afflicted by this horrid disease is quickly engulfed in fetid stenches and overrun by flies and maggots, adding further discomfort to the victims. Each day that a victim fails a Fortitude save, it takes 1d4 points of temporary Constitution damage. If the victim then fails a second save, 1 point of that damage is permanent drain. If the victim succeeds at the first saving throw of the day on consecutive days, he has recovered from the disease. This magical form of the disease is not contagious and will not spread beyond those initially infected. This potent and terrible ritual might be perpetrated upon a small rural farming community, spreading in every direction and afflicting crops, orchards, farm animals and residents alike in devastating fashion. Or it could be cast in the middle of a bustling metropolis, infecting commoners and nobility alike. Fruits and vegetables infected with slimy doom are unfit for consumption, as are disease-ridden livestock. This is a ritual spell requiring two other spellcasters, each of whom must expend an unused epic spell slot for the casting. The primary caster must also burn 10,000 XP.
 
 XP Cost: 10,000 XP.
 
@@ -519,7 +532,7 @@ Area: 100-ft.-radius hemispherical island
 Duration: Permanent
 Saving Throw: None
 Spell Resistance: No
-To Develop: 360,000 gp; 8 days; 14,400 XP. Seed: conjure (DC 21). Factors: change area to 10-ft. radius, 30-ft. high cylinder (+2 DC), change radius to 100 ft. (+40 DC), change height to 1,000 feet (+133 DC), permanent (×5 DC). Mitigating factors: increase casting time by 10 minutes (–20 DC), increase casting time by 65 days (–130 DC), nineteen additional casters contributing epic spell slots (–361 DC), one additional caster contributing 6th-level spell slots (–11 DC), burn 2,000 XP per epic caster (–400 DC), spell only works on liquid (ad hoc –20 DC).
+To Develop: 360,000 gp; 8 days; 14,400 XP. Seed: conjure (DC 21). Factors: change area to 10-ft. radius, 30-ft. high cylinder (+2 DC), change radius to 100 ft. (+40 DC), change height to 1,000 feet (+133 DC), permanent (x5 DC). Mitigating factors: increase casting time by 10 minutes (–20 DC), increase casting time by 65 days (–130 DC), nineteen additional casters contributing epic spell slots (–361 DC), one additional caster contributing 6th-level spell slots (–11 DC), burn 2,000 XP per epic caster (–400 DC), spell only works on liquid (ad hoc –20 DC).
 
 You can literally raise a new island from out of the sea, bringing to the surface a sandy or rocky but otherwise barren protrusion that is solid, stable, and permanently established. The island is roughly circular and about 200 feet in diameter. Raise island only works if the ocean is less 1,000 feet deep where the spell is cast. Rumors exist of extremely powerful rituals involving epic spellcasters and dozens or even hundreds of other contributors, summoning forth great masses of land from the middle of the ocean or, in acts of terrible devastation, sinking small continents and the civilizations that dwelt on them. A variant reversal of the spell could be developed separately, causing small islands and sandbars to sink (perhaps to help clear shipping channels).
 
@@ -531,9 +544,12 @@ Spellcraft DC: 27
 Components: V, S, XP
 Casting Time: 1 full round
 Range: 12,000 ft.
-Target: One creature, or up to a 10-foot cube of
-
-nonliving matter Duration: Instantaneous Saving Throw: Fortitude half Spell Resistance: Yes To Develop: 243,000 gp; 5 days; 9,720 XP. Seed: destroy (DC 29). Factor: reduce casting time by 9 rounds (+18 DC). Mitigating factor: burn 2,000 XP (–20 DC). You deal 20d6 points of damage to a single target within range and line of sight. If the target is reduced to –10 hit points or less (or a construct, object, or undead is reduced to 0 hit points), it is utterly destroyed as if disintegrated. Only a trace of fine dust remains.
+Target: One creature, or up to a 10-foot cube of nonliving matter
+Duration: Instantaneous
+Saving Throw: Fortitude half
+Spell Resistance: Yes
+To Develop: 243,000 gp; 5 days; 9,720 XP. Seed: destroy (DC 29). Factor: reduce casting time by 9 rounds (+18 DC). Mitigating factor: burn 2,000 XP (–20 DC).
+You deal 20d6 points of damage to a single target within range and line of sight. If the target is reduced to –10 hit points or less (or a construct, object, or undead is reduced to 0 hit points), it is utterly destroyed as if disintegrated. Only a trace of fine dust remains.
 
 XP Cost: 2,000 XP.
 
@@ -544,9 +560,35 @@ Components: V, S
 Casting Time: 1 minute
 Range: Touch
 Target: You or creature touched
-Duration: Contingent until expended, then 1 round of
-
-safe time Saving Throw: None Spell Resistance: No To Develop: 576,000 gp; 12 days; 23,040 XP. Seed: transport (DC 27). Factors: move to time stream (+8 DC), reduce static time to 1 round (ad hoc +4 DC), activates when you would otherwise take 50 or more points of damage (+25 DC). Safe time can move you (or the target) out of harm’s way by shunting you into a static time stream. Once cast, the spell remains quiescent and does not activate until the trigger conditions have been met. Each day it remains untriggered, it uses up an epic spell slot, even if you cast it on another creature. Once triggered, the spell is expended normally. When you would otherwise be subject to any instantaneous effect that would deal you 50 or more points of damage, you are instead transported to a static time stream where time ceases to flow for you. Your condition becomes fixed—no force or effect can harm you until 1 round of real time has passed. Thus, you duck the damage you would otherwise receive, but you also miss out on one round of activity. To you, no time passes at all, but to onlookers who are part of real time, you stand frozen and fixed in space for 1 full round. Soul Dominion Divination, Enchantment (Compulsion) [Mind-Affecting] Spellcraft DC: 72 Components: V, S Casting Time: 10 minutes Range: See text Target: One other living creature Duration: 20 minutes (D) Saving Throw: Will negates (see text) Spell Resistance: No To Develop: 648,000 gp; 13 days; 25,920 XP. Seeds: contact (DC 23), reveal (DC 19), compel (DC 19). Factors: apply to all five senses (+8 DC), total compulsory control (+10 DC), stricter compulsion of any creature (ad hoc +11 DC). Mitigating factor: increase casting time by 9 minutes (–18 DC). As soul scry, except you can also take total control of the target’s body. The target receives a Will saving throw, and if successful, prevents you from making the telepathic connection. The target is aware of the attempted takeover as a strange, momentary tingling. If the Will save fails, you are able to control the subject’s body as if it were your own, hearing, seeing, feeling, smelling, and tasting everything the target senses. Once you dismiss the spell or its duration ends, the target resumes control of its body, fully aware of all events that occurred, having been a helpless witness trapped inside its own body. The target knows the name and general nature of its possessor if it succeeds at an additional Will saving throw. You cannot control undead or incorporeal creatures with soul dominion. Soul Scry Divination Spellcraft DC: 55 Components: V, S Casting Time: 10 minutes Range: See text Target: One other living creature Duration: 20 minutes (D) Saving Throw: Will negates Spell Resistance: No To Develop: 495,000 gp; 10 days; 19,800 XP. Seeds: contact (DC 23), reveal (DC 19), conceal (DC 17). Factors: apply to all five senses (+8 DC), conceal detection (ad hoc +6 DC). Mitigating factor: increase casting time by 9 minutes (–18 DC). When you cast this spell, you are temporarily able to tap the consciousness of another sentient creature with whom you are familiar (by meeting, observing, or successfully scrying the subject), experiencing everything she does with all five senses. The target receives a Will save, and if successful, prevents you from making the telepathic connection. Whether the saving throw is successful or not, the target is unaware of the attempted intrusion. Once the subject is tapped, you are able to hear, see, fell, smell, and taste everything the subject senses. You cannot control the subject, however. You can only see what the subject chooses to look at, and you taste something only if the subject eats or drinks it during the spell’s duration! During this time, your own body remains in a trancelike state. If the subject takes damage, you sense the injuries, although your own body does not actually suffer any ill effects. If the subject is knocked unconscious or killed, the spell immediately ends.
+Duration: Contingent until expended, then 1 round of safe time
+Saving Throw: None
+Spell Resistance: No
+To Develop: 576,000 gp; 12 days; 23,040 XP. Seed: transport (DC 27). Factors: move to time stream (+8 DC), reduce static time to 1 round (ad hoc +4 DC), activates when you would otherwise take 50 or more points of damage (+25 DC).
+Safe time can move you (or the target) out of harm's way by shunting you into a static time stream. Once cast, the spell remains quiescent and does not activate until the trigger conditions have been met. Each day it remains untriggered, it uses up an epic spell slot, even if you cast it on another creature. Once triggered, the spell is expended normally. When you would otherwise be subject to any instantaneous effect that would deal you 50 or more points of damage, you are instead transported to a static time stream where time ceases to flow for you. Your condition becomes fixed—no force or effect can harm you until 1 round of real time has passed. Thus, you duck the damage you would otherwise receive, but you also miss out on one round of activity. To you, no time passes at all, but to onlookers who are part of real time, you stand frozen and fixed in space for 1 full round.
+Soul Dominion
+Divination, Enchantment (Compulsion) [Mind-Affecting]
+Spellcraft DC: 72
+Components: V, S
+Casting Time: 10 minutes
+Range: See text
+Target: One other living creature
+Duration: 20 minutes (D)
+Saving Throw: Will negates (see text)
+Spell Resistance: No
+To Develop: 648,000 gp; 13 days; 25,920 XP. Seeds: contact (DC 23), reveal (DC 19), compel (DC 19). Factors: apply to all five senses (+8 DC), total compulsory control (+10 DC), stricter compulsion of any creature (ad hoc +11 DC). Mitigating factor: increase casting time by 9 minutes (–18 DC).
+As soul scry, except you can also take total control of the target's body. The target receives a Will saving throw, and if successful, prevents you from making the telepathic connection. The target is aware of the attempted takeover as a strange, momentary tingling. If the Will save fails, you are able to control the subject's body as if it were your own, hearing, seeing, feeling, smelling, and tasting everything the target senses. Once you dismiss the spell or its duration ends, the target resumes control of its body, fully aware of all events that occurred, having been a helpless witness trapped inside its own body. The target knows the name and general nature of its possessor if it succeeds at an additional Will saving throw. You cannot control undead or incorporeal creatures with soul dominion.
+Soul Scry
+Divination
+Spellcraft DC: 55
+Components: V, S
+Casting Time: 10 minutes
+Range: See text
+Target: One other living creature
+Duration: 20 minutes (D)
+Saving Throw: Will negates
+Spell Resistance: No
+To Develop: 495,000 gp; 10 days; 19,800 XP. Seeds: contact (DC 23), reveal (DC 19), conceal (DC 17). Factors: apply to all five senses (+8 DC), conceal detection (ad hoc +6 DC). Mitigating factor: increase casting time by 9 minutes (–18 DC).
+When you cast this spell, you are temporarily able to tap the consciousness of another sentient creature with whom you are familiar (by meeting, observing, or successfully scrying the subject), experiencing everything she does with all five senses. The target receives a Will save, and if successful, prevents you from making the telepathic connection. Whether the saving throw is successful or not, the target is unaware of the attempted intrusion. Once the subject is tapped, you are able to hear, see, fell, smell, and taste everything the subject senses. You cannot control the subject, however. You can only see what the subject chooses to look at, and you taste something only if the subject eats or drinks it during the spell's duration! During this time, your own body remains in a trancelike state. If the subject takes damage, you sense the injuries, although your own body does not actually suffer any ill effects. If the subject is knocked unconscious or killed, the spell immediately ends.
 
 Spell Worm
 Enchantment (Compulsion) [Mind-Affecting]
@@ -560,7 +602,7 @@ Saving Throw: Will negates
 Spell Resistance: Yes
 To Develop: 405,000 gp; 9 days; 16,200 XP. Seed: compel (DC 19). Factors: unobtrusive (ad hoc +6 DC), 1-action casting time (+20 DC).
 
-You infect the subject with a compulsive urge that uses up her spells for the day. On a failed save, the subject must spend a standard action each round abandoning her highest-level spell (or losing her highest-level unused spell slot). Each round, the subject eliminates another spell or spell slot, moving to lower-level spells once all the higher-level spells are gone. In the case of prepared spells, the subject decides which spells to abandon at each level. If the subject has more than one standard action allowed in the round (from a haste spell or other magic), she may spend those actions as she desires. The subject doesn’t realize the spells or spell slots are gone until she tries to cast a spell and finds it unavailable. Abandoning a spell slot or losing a spell is standard action, but it does not draw an attack of opportunity. It is a purely mental exercise not obvious to observers.
+You infect the subject with a compulsive urge that uses up her spells for the day. On a failed save, the subject must spend a standard action each round abandoning her highest-level spell (or losing her highest-level unused spell slot). Each round, the subject eliminates another spell or spell slot, moving to lower-level spells once all the higher-level spells are gone. In the case of prepared spells, the subject decides which spells to abandon at each level. If the subject has more than one standard action allowed in the round (from a haste spell or other magic), she may spend those actions as she desires. The subject doesn't realize the spells or spell slots are gone until she tries to cast a spell and finds it unavailable. Abandoning a spell slot or losing a spell is standard action, but it does not draw an attack of opportunity. It is a purely mental exercise not obvious to observers.
 
 Summon Behemoth
 Conjuration (Summoning)
@@ -588,7 +630,7 @@ Saving Throw: None
 Spell Resistance: No
 To Develop: 531,000 gp; 11 days; 21,240 XP. Seed: dispel (DC 19). Factors: additional +30 to dispel check (+30 DC), 1-action casting time (+20 DC). Mitigating factor: 10d6 backlash (–10 DC).
 
-As greater dispelling (see Chapter 11: Spells in the Player’s Handbook), except that the maximum bonus on the dispel check is +40, and you take 10d6 points of backlash damage.
+As greater dispelling (see Chapter 11: Spells in the Player's Handbook), except that the maximum bonus on the dispel check is +40, and you take 10d6 points of backlash damage.
 
 Time Duplicate
 Transmutation [Teleportation]
@@ -601,7 +643,7 @@ Saving Throw: None (harmless)
 Spell Resistance: None (harmless)
 To Develop: 639,000 gp; 13 days; 25,560 XP. Seed: transport (to move future you back in time 1 round) (DC 27). Factors: move to time stream (+8 DC), stretch the base temporal effect (ad hoc +8 DC), quickened (+28 DC).
 
-You snatch yourself from 1 round in the future, depositing your future self in an adjacent space as a free action that counts as a quickened spell. Your future self is technically only a possible future self (the time stream is a maelstrom of multiple probabilities), but snatching that future self from 1 round in the future collapses probability, and the possible future becomes the definite future. You and your future self are both free to act normally this round (you’ve already used up your limit of one quickened spell per round, but your duplicate hasn’t). Your future self has all the resources you have at the moment you finish casting time duplicate. Because your future self was previously only a possibility, his or her resources are not depleted as a result of whatever might occur this round (even if you die this round). Likewise, he or she doesn’t have any special knowledge of what might occur during this round. Because your future self is still part of the time stream, the round it spends with you is a round it misses in its own future. Because your future duplicate is also you, you miss the next round as well. You simply aren’t there. Tampering with the time stream is a tricky business. Here is a round-by-round summary. Round One: You cast time duplicate, your future self from round two arrives, and you both act normally. Round Two: Your future self—you—gets snatched back in time to help your past self. During this round, there are no versions of you present. Round Three: You rejoin the time stream. You arrive in the same location and condition that your future self ended with at the end of the first round. Any resources (spells, damage, staff charges) your future self used up in round one are gone for real. Record them now. Using this spell to snatch a single future self stretches time and probability to its limit; more powerful versions of time duplicate are not possible. You cannot bring more than a single future version of yourself back to help you at one time, nor can you snatch a version of you from farther in the future.
+You snatch yourself from 1 round in the future, depositing your future self in an adjacent space as a free action that counts as a quickened spell. Your future self is technically only a possible future self (the time stream is a maelstrom of multiple probabilities), but snatching that future self from 1 round in the future collapses probability, and the possible future becomes the definite future. You and your future self are both free to act normally this round (you've already used up your limit of one quickened spell per round, but your duplicate hasn't). Your future self has all the resources you have at the moment you finish casting time duplicate. Because your future self was previously only a possibility, his or her resources are not depleted as a result of whatever might occur this round (even if you die this round). Likewise, he or she doesn't have any special knowledge of what might occur during this round. Because your future self is still part of the time stream, the round it spends with you is a round it misses in its own future. Because your future duplicate is also you, you miss the next round as well. You simply aren't there. Tampering with the time stream is a tricky business. Here is a round-by-round summary. Round One: You cast time duplicate, your future self from round two arrives, and you both act normally. Round Two: Your future self—you—gets snatched back in time to help your past self. During this round, there are no versions of you present. Round Three: You rejoin the time stream. You arrive in the same location and condition that your future self ended with at the end of the first round. Any resources (spells, damage, staff charges) your future self used up in round one are gone for real. Record them now. Using this spell to snatch a single future self stretches time and probability to its limit; more powerful versions of time duplicate are not possible. You cannot bring more than a single future version of yourself back to help you at one time, nor can you snatch a version of you from farther in the future.
 
 Vengeful Gaze of God
 Transmutation
@@ -609,13 +651,14 @@ Spellcraft DC: 419
 Components: V, S
 Casting Time: 1 action
 Range: 12,000 ft.
-Target: One creature, or up to a 10-foot cube of
+Target: One creature, or up to a 10-foot cube of nonliving matter in line of sight
+Duration: Instantaneous
+Saving Throw: Fortitude half
+Spell Resistance: Yes
+To Develop: 3,771,000 gp; 76 days; 150,840 XP. Seed: destroy (DC 29). Factor: increase damage to 305d6 (+570 DC), 1-action casting time (+20 DC). Mitigating factor: 200d6 backlash (–200 DC).
+The target of this spell is subject to a fury like unto heavenly wrath that deals 305d6 points of damage (or half of that if a Fortitude save succeeds). If the target is reduced to –10 hit points or less (or a construct, object, or undead is reduced to 0 hit points), it is utterly destroyed as if disintegrated, leaving behind only a trace of fine dust. Channeling such terrific forces has its price, and the caster is likewise dealt 200d6 points of damage as your eyes bleed and your skin convulses when the power is released. This spell often kills the caster, but it's often worth it.
 
-nonliving matter in line of sight Duration: Instantaneous Saving Throw: Fortitude half Spell Resistance: Yes To Develop: 3,771,000 gp; 76 days; 150,840 XP. Seed: destroy (DC 29). Factor: increase damage to 305d6 (+570 DC), 1-action casting time (+20 DC). Mitigating factor: 200d6 backlash (–200 DC). The target of this spell is subject to a fury like unto heavenly wrath that deals 305d6 points of damage (or half of that if a Fortitude save succeeds). If the target is reduced to –10 hit points or less (or a construct, object, or undead is reduced to 0 hit points), it is utterly destroyed as if disintegrated, leaving behind only a trace of fine dust. Channeling such terrific forces has its price, and the caster is likewise dealt 200d6 points of damage as your eyes bleed and your skin convulses when the power is released. This spell often kills the caster, but it’s often worth it.
-
-Note: Table 3–4: Average Damage Dice is useful if you
-
-don’t want to roll hundreds of 6-sided dice.
+Note: Table 3–4: Average Damage Dice is useful if you don't want to roll hundreds of 6-sided dice.
 
 Verdigris
 Transmutation
@@ -641,7 +684,7 @@ Area: 1,000-ft.-radius hemisphere
 Duration: Permanent
 Saving Throw: Reflex half
 Spell Resistance: No
-To Develop: 1,530,000 gp; 31 days; 61,200 XP. Seed: conjure (DC 21). Factor: change area to 20-ft.-radius hemisphere (+2 DC), increase radius to 1,000 ft. (+196 DC), increase range to 1,500 ft. (+8 DC), deal 10d6 damage during growth (ad hoc +19 DC), increase damage to 40d6 (+60 DC), permanent (×5 DC). Mitigating factors: increase casting time by 9 minutes (–18 DC), eleven additional casters contributing 6th-level spell slots (–121 DC), three additional casters contributing 4th-level spell slots (–21 DC), burn 10,000 XP per 6th-level spell contributor plus caster (–1,200 DC).
+To Develop: 1,530,000 gp; 31 days; 61,200 XP. Seed: conjure (DC 21). Factor: change area to 20-ft.-radius hemisphere (+2 DC), increase radius to 1,000 ft. (+196 DC), increase range to 1,500 ft. (+8 DC), deal 10d6 damage during growth (ad hoc +19 DC), increase damage to 40d6 (+60 DC), permanent (x5 DC). Mitigating factors: increase casting time by 9 minutes (–18 DC), eleven additional casters contributing 6th-level spell slots (–121 DC), three additional casters contributing 4th-level spell slots (–21 DC), burn 10,000 XP per 6th-level spell contributor plus caster (–1,200 DC).
 
 As verdigris, except creatures in the area take 40d6 points of damage (Reflex save for half), as do buildings, and the plant growth is permanent.
 

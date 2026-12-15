@@ -3307,3 +3307,76 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   Reflexes entry is updated to the DM's copy where it drifted (flavor line, the "When foes leave
   themselves open" clause, the Dex 15 worked example, and the one-per-opportunity sentence).
   Boundary recorded: Delay and Ready refuse by name — no initiative reordering is wired.
+
+## 2026-12-15 — deity and domains audit: opposed-alignment descriptors fixed
+
+- Probe-first check of the cleric deity/domain machinery (`DEITY-DOMAINS-AUDIT.md`): the 17 domain
+  alignment prerequisites (one step per axis, anchored to the printed lines), two-domain selection,
+  the DM-fiat deity prompt, cleric-vs-deity one-step and true-neutral rules, the regular-pool
+  spontaneous conversion (domain slots excluded), and the print-exact turning stacking (cleric +
+  paladin - 3 at paladin 4th) all match the canon. Fixed: the opposed-alignment spell ban silently
+  passed every Law/Chaos spell - the printed keywords `Lawful`/`Chaotic` never matched the
+  `law`/`chaos` axis ids - so an LG cleric could cast [Chaotic] spells. The keyword to axis bridge
+  now reaches all four descriptors (pins added).
+
+## 2026-12-15 - Delay and Ready implemented from the DM's uploaded canon
+
+- The DM uploaded a fresh SPECIAL INITIATIVE ACTIONS.txt transcription to main (authoritative
+  intake): it restores three sentences the earlier transcription dropped (the Delay trade-off
+  "Delaying is useful... The price you pay is lost initiative", the readied-action doorway example,
+  and the door example for the five-foot step) and adds "spell-caster", "(page 223)" and "(see Table
+  7-5: Weapons)". Canon fixed to their copy; layout and punctuation normalized to the corpus
+  convention (paragraph lines, ASCII apostrophes, LF).
+- Delay and Ready are now implemented in the encounter machinery (tools/game_time.py):
+  delay_action/resume_delayed_action (take no action now, fix the new initiative count at the resume
+  point, never interrupt, expire at the actor's next action), ready_action/trigger_ready (readying
+  is a standard action that does not provoke; the prepared standard/move/free action fires just
+  before the triggering action, reorders the actor immediately ahead of the trigger source for the
+  rest of the encounter, interrupts mid-turn and hands the turn back at end_turn), and the five-foot
+  step follows the printed door example on the readying actor's own movement. Nine pins in
+  test_game_time.DelayAndReadyTest; the ENCOUNTER-AUDIT.md boundary note is updated.
+
+## 2026-12-15 - epic progression audit: the 21-30 ladders verified
+
+- Last shortlist batch (`EPIC-PROGRESSION-AUDIT.md`): the epic save/attack table (21st-30th)
+  composes exactly as printed - "on top of their final 20th-level base bonuses" (a 25th-level
+  fighter attacks at +23 = the fighter-20 base + the level-25 epic bonus); no epic track below 21st;
+  level 31st+ fails closed at the printed class tables (named refusal, nothing invented); the grants
+  cadence continues the printed patterns (feats every third level at 21/24/27/30, abilities every
+  fourth at 24/28); the epic class ladders and bonus-feat cadences match their tables. Four pins in
+  test_level_history.EpicProgressionTest make the composition, the 30th-level boundary, the cadence,
+  and the multiclass "final 20th-level base" reading explicit.
+
+## 2026-12-15 - epic spells: EPIC SPELL DESCRIPTIONS.txt typed, development arithmetic audited
+
+- Canon intake from the DM's `main` upload (`f618e7f`), normalized to the corpus convention (LF,
+  ASCII quotes, x for multiplication) and reflowed to one field per line for anchors: 16
+  print-artifact joins, 2 glued entry headers recovered (Soul Dominion, Soul Scry), 11 run-in label
+  blocks split, 14 descriptions cut from To Develop lines. The word stream is verbatim except one
+  print hyphenation ("For-" + "titude" -> "Fortitude").
+- All 46 epic spells typed into `magic.epicSpells` (new `tools/epic_spells.py`) with the printed
+  seeds-and-factors breakdown marker by marker, plus two anchored rules: the casting check (+5
+  arcane specialty / -15 prohibited school) and the development gate (resources + seed access;
+  life/heal seeds require 24+ ranks in Knowledge (religion) or (nature)).
+- Development arithmetic audited against the printed examples (gold = 9,000 x DC, days =
+  ceil(gold/50,000), XP = gold/25; composition: adds in printed order, xN multiplies the running
+  total). 42 of 46 breakdowns compose exactly; the 4-entry anomaly ledger (`EPIC-SPELLS-AUDIT.md`)
+  holds printed values verbatim - three printed burn markers ((-280 DC), (-50 DC), (-105 DC)) each
+  break both the composition and the 1 DC per 100 XP rate and the compensating reading restores
+  both. Nine pins in test_epic_spells.EpicSpellCatalogTest.
+
+## 2026-12-15 - epic seeds: SEED DESCRIPTIONS.txt typed, seed markers cross-checked
+
+- Canon intake from the DM's `main` upload (`41456a5`), normalized to the corpus convention and
+  reflowed for anchors (8 print-artifact joins, 9 run-in label splits, 9 description cuts). Word
+  stream verbatim except one print hyphenation with a page number ("cre-1 ated" -> "created"). The
+  DM's warning held: the upload carried the same artifact classes as EPIC SPELL DESCRIPTIONS.txt
+  plus print quirks now ledgered ("Morhg", "Instantaneousous", "natural armora bonus", a missing
+  sentence period).
+- All 24 seeds typed into `magic.epicSeeds` with their printed base DCs (including FORTIFY "17 (see
+  text)" and REVEAL "19 (see text)"), and every seed marker in the 46 epic spells resolves to a
+  typed seed. Markers match their cited base DCs exactly except five (`EPIC-SEEDS-AUDIT.md`): two
+  consistent +10 fortify citations, Hellball's multi-type energy base, Mummy Dust's "animate (DC
+  23)" (matches animate dead - suspected print slip), and Pestilence's +5 afflict. The animate-dead
+  undead table agrees with the three printed undead markers (Skeleton -12, Wight -4, Ghoul -10).
+  Eight pins in test_epic_seeds.EpicSeedCatalogTest.
