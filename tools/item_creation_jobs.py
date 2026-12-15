@@ -80,11 +80,17 @@ def _supplies_and_xp(base_price_cp):
     return dict(suppliesCp=supplies, xp=xp_cp // 100, reasonIds=[])
 
 
-def _days(base_price_cp, *, minimum=1, hours_per_day=8):
+def _days(base_price_cp, *, minimum=1, hours_per_day=8, fixed_work_days=None):
     exact_days = base_price_cp / 100 / 1000
     whole, remainder = divmod(base_price_cp, 100 * 1000)
     days = max(minimum, whole + (1 if remainder else 0))
     final_day_hours = round(remainder / (100 * 1000) * hours_per_day, 2)
+    if fixed_work_days is not None:
+        # Fixed-time creations (potions: "they always take just one day to
+        # brew" — MAGIC ITEM CREATION.txt) schedule their own day count and
+        # never carry a partial final day.
+        return dict(workDaysExact=exact_days, workDays=fixed_work_days, minimumDays=minimum,
+                    finalDayHours=None, workHoursPerDay=hours_per_day)
     return dict(workDaysExact=exact_days, workDays=days, minimumDays=minimum,
                 finalDayHours=final_day_hours if remainder and days > minimum else None,
                 workHoursPerDay=hours_per_day)
@@ -164,7 +170,9 @@ def quote_creation(core, *, feat_id, item_id=None, spell_id=None, caster_level=N
                                'cost to the market price — MAGIC ITEM '
                                'CREATION.txt)')
     costs = _supplies_and_xp(base_price_cp)
-    days = _days(base_price_cp)
+    # Potions are the one exception to the one-day-per-1,000-gp rule: they
+    # always take just one day to brew (MAGIC ITEM CREATION.txt).
+    days = _days(base_price_cp, fixed_work_days=1 if feat_id == 'brew-potion' else None)
     reason_ids = list(costs['reasonIds'])
     if days['finalDayHours'] and days['workDays'] > days['minimumDays']:
         reason_ids.append('partial-final-day')

@@ -109,6 +109,12 @@ class QuoteTest(unittest.TestCase):
         quote = quote_creation(CORE, feat_id='brew-potion', spell_id='cure-light-wounds',
                                caster_level=3, targets_creatures=True)
         self.assertEqual((quote['basePriceCp'], quote['xp']), (15000, 6))
+        # Potions always take just one day to brew (MAGIC ITEM CREATION.txt's
+        # exception to one day per 1,000 gp), whatever the base price schedules.
+        big = quote_creation(CORE, feat_id='brew-potion', spell_id='haste',
+                             caster_level=20, targets_creatures=True)
+        self.assertEqual((big['basePriceCp'], big['workDays'], big['status']),
+                         (300000, 1, 'quoted'))
 
     def test_the_scroll_formula_and_obligations(self):
         quote = quote_creation(CORE, feat_id='scribe-scroll', spell_id='fireball',

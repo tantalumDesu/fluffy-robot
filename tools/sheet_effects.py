@@ -10709,13 +10709,18 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                               for stat in ('attack', 'weapon-damage')))
     feat('two-weapon-defense', modifier('ac', 1, 'shield', requires={'qualifiesForTwoWeaponDefense': True}),
          modifier('ac', 2, 'shield', requires={'qualifiesForTwoWeaponDefense': True, 'defensiveStance': True}))
-    # 2026-12-07 corpus ruling: a flat-footed character can't make attacks of
-    # opportunity (COMBAT INITIATIVE & SURPRISE.txt, Flat-Footed) and Combat
-    # Reflexes only adds Dexterity to the number of opportunities (same file,
-    # Combat Reflexes and Additional Attacks of Opportunity) — the feat row
-    # carries no flat-footed exception.
+    # 2026-12-15 DM ruling (live-copy intake of the Combat Reflexes feat text):
+    # "With this feat, you may also make attacks of opportunity while
+    # flat-footed" and the Normal line ("without this feat... can't make
+    # attacks of opportunity while flat-footed") — Combat Reflexes is the
+    # printed flat-footed exception (FEATS.txt). It adds Dexterity bonus
+    # attacks on top of the one any character is entitled to (1 + Dex bonus;
+    # the Dex 15 example totals three), still one attack per opportunity.
+    # Supersedes the 2026-12-07 note that read the feat row as carrying no
+    # flat-footed exception.
     feat('combat-reflexes', {'operation': 'opportunity-attacks',
-                             'extraFrom': 'positive-dexterity-modifier'})
+                             'extraFrom': 'positive-dexterity-modifier',
+                             'allowedWhileFlatFooted': True})
     # 2026-12-04 untyped-feat batch: context-gated numbers the caller confirms
     # at the moment the context holds. `conditional-bonus` rows never auto-apply
     # (application_mode fails closed to adjudicate); the values and their exact

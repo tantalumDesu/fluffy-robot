@@ -427,6 +427,23 @@ class OpportunityLedgerTest(unittest.TestCase):
         spent = record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=1)
         self.assertEqual(len(opportunity_spends(spent, 'hero')), 1)
 
+    def test_combat_reflexes_is_the_printed_flat_footed_exception(self):
+        from tools.effect_state import opportunity_attack_limit
+        reflexes = [(e, {}) for e in self.core['effects']['featEffectsByFeatId']['combat-reflexes']]
+        # DM ruling 2026-12-15 (live-copy intake, FEATS.txt): "With this feat,
+        # you may also make attacks of opportunity while flat-footed" — and the
+        # printed example (Dexterity 15) totals three attacks: the one any
+        # character is entitled to plus the +2 Dexterity bonus.
+        self.assertEqual(opportunity_attack_limit(2, True, reflexes), 3)
+        self.assertEqual(opportunity_attack_limit(2, True, []), 0)
+        spent = record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=3,
+                                         flat_footed=True, allowed_while_flat_footed=True)
+        self.assertEqual(len(opportunity_spends(spent, 'hero')), 1)
+        # without the confirmed exception the flat-footed refusal still holds
+        with self.assertRaisesRegex(ValueError, 'flat-footed'):
+            record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=3,
+                                     flat_footed=True)
+
     def test_movement_from_one_opponent_counts_once(self):
         moved = record_opportunity_spend(self.encounter, 'hero', 'rival', allowance=2, movement=True)
         with self.assertRaisesRegex(ValueError, 'counts as one opportunity'):

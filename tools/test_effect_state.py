@@ -57,10 +57,11 @@ class EffectStateTest(unittest.TestCase):
         self.assertEqual(modifier_total('ac', defense, {'qualifiesForTwoWeaponDefense': True, 'defensiveStance': True}), 2)
         reflexes = [(e, {}) for e in self.feats['combat-reflexes']]
         self.assertEqual(opportunity_attack_limit(3, False, reflexes), 4)
-        # 2026-12-07 corpus ruling: a flat-footed character can't make attacks
-        # of opportunity and Combat Reflexes adds only count (COMBAT
-        # INITIATIVE & SURPRISE.txt).
-        self.assertEqual(opportunity_attack_limit(3, True, reflexes), 0)
+        # 2026-12-15 DM ruling (live-copy intake of the feat text, FEATS.txt:
+        # "With this feat, you may also make attacks of opportunity while
+        # flat-footed"): Combat Reflexes is the printed flat-footed exception;
+        # without the feat a flat-footed character's allowance is 0.
+        self.assertEqual(opportunity_attack_limit(3, True, reflexes), 4)
         self.assertEqual(opportunity_attack_limit(3, True, []), 0)
         haste = [(e, {}) for e in self.spells['haste']]
         self.assertEqual(movement_speed(20, haste * 2), 40)
