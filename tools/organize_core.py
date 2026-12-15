@@ -1514,8 +1514,9 @@ def epic_experience_awards_catalog():
 
     EPIC EXPERIENCE AWARDS.txt (Epic Level Handbook ch. 3, 'Running an Epic
     Game', pp. 120-121) is task-authorized agent intake (2026-12-14),
-    transcribed from three scans of the Epic Level Handbook and pending DM
-    verification against the DM's copy. The printed grid covers party levels
+    transcribed from three scans of the Epic Level Handbook and verified
+    cell-by-cell against the DM's hand transcription (2026-12-14). The printed
+    grid covers party levels
     21st-40th at CR 14-40 with the same '*'/'**' policy as the DMG table;
     every cell is typed as printed. The printed formulas (300/400/200 x the
     party level at CR = level/+1/-1, doubling per 2 CR up and halving per 2

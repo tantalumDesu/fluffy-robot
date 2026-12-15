@@ -3173,3 +3173,13 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   `mechanics.epicExperienceAwards`) now carries 5,550, making the whole grid formula-consistent; the
   printed 5,500 is recorded in pending-rules.md for provenance. Supersedes the deviation note in the
   previous entry.
+
+## 2026-12-14 — epic tables verified against the DM's copy
+
+- The DM transcribed both epic tables from their Epic Level Handbook and the agent transcription was
+  compared cell by cell: Table 3–8 (Epic Encounter Numbers) matches in all 108 cells, including the
+  "Any" rule row and the printed "Pair"/"Two" duplication and "Party Level" row key; Table 3–9 (Epic
+  Experience Point Awards) matches in 539 of 540 cells. The single variance is the adjudicated 37th
+  × CR 35 cell — the DM's copy confirms the print reads 5,500 (provenance as recorded) while the
+  typed value remains 5,550 per the formula ruling. The epic transcription verification is complete;
+  the remaining epic items are policy calls recorded in pending-rules.md.

@@ -2040,7 +2040,7 @@ and performs no I/O. Unsupported table cells raise and are ad hoc by DM decision
 [pending decisions](pending-rules.md#encounter-and-experience-award-questions) for the open source
 questions.
 
-**Epic levels (ELH ch. 3, agent transcription pending DM verification).**
+**Epic levels (ELH ch. 3, DM-verified against the DM's hand transcription 2026-12-14).**
 `mechanics.epicExperienceAwards` types Table 3–9 (party levels 21st–40th × CR 14–40, same `*`/`**`
 policy, the half-up rounds printed) and the printed formulas above the printed ranges (300/400/200 ×
 the party level at CR = level/+1/−1, doubling per 2 CR up and halving per 2 CR down).

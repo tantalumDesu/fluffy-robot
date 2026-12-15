@@ -12,21 +12,23 @@ source-backed audit and manual boundaries are in [CANON-AUDIT.md](CANON-AUDIT.md
 
 The Epic Level Handbook's Table 3–8 (Epic Encounter Numbers), Table 3–9 (Epic Experience Point
 Awards), and the surrounding prose ("Running an Epic Game", ch. 3) are task-authorized agent intake
-(2026-12-14), transcribed from three scans and flagged for DM verification against the DM's copy.
-Open questions:
+(2026-12-14), transcribed from three scans and **verified cell-by-cell against the DM's hand
+transcription (2026-12-14)**: Table 3–8 matches in all 108 cells; Table 3–9 matches in 539 of 540,
+the single variance being the adjudicated cell below. Remaining questions:
 
 - **One deviant award cell (RESOLVED 2026-12-14):** the 37th-level row at CR 35 prints **5,500**
   where the printed formula (37 × 150) gives 5,550; both scans agree on the print. DM ruling: go
   with the formula — source-book editing is not trusted over its own printed math. The typed cell is
   **5,550** and the whole typed grid is formula-consistent; the printed 5,500 is kept here for
-  provenance.
+  provenance and is confirmed by the DM's copy (the print does read 5,500).
 - **Rows 31st–39th (and above 40th) have no printed table row:** the printed "Any" rule row (EL–1,
   EL, EL+1 | EL–2 | … | EL–1 + EL–3) generates them, and the runtime instantiates it as printed
   rule. Confirm that mechanical application is wanted for levels outside the printed rows.
-- **The "Pair" column duplicates "Two" in every printed row** (20/21/22-style pairs all resolve to
-  the same EL as two creatures). Typed as printed; both keys are available.
-- **The row key prints "Party Level"** where the DMG table's is "EL"; the runtime treats party level
-  and EL as the same measure here, following the printed prose.
+- **The "Pair" column duplicates "Two" in every printed row** (confirmed against the DM's copy):
+  20/21/22-style pairs all resolve to the same EL as two creatures. Typed as printed; both keys are
+  available.
+- **The row key prints "Party Level"** (confirmed against the DM's copy) where the DMG table's is
+  "EL"; the runtime treats party level and EL as the same measure here, following the printed prose.
 - **One OCR wording variance** between scans ("The nature of an encounter need not change" vs "The
   nature of the encounter…"); typed "of an encounter" (2 of 3 scans).
 
