@@ -854,7 +854,10 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
         dex_part = min(0, dex) if 'denied-dex-to-ac' in ac_flags else dex
         other = bonus_total('ac', effects, dict(context, flags=ac_flags, attackMode=mode))
         ac[key] = dict(total=10 + dex_part + other, base=10, dexterity=dex_part, modifiers=other)
-    check_penalty = min(armor_check, load.get('checkPenalty', 0))
+    # Armor and load check penalties are untyped penalties from different
+    # sources, so they stack (RULES.txt's stacking rule; ARMOR.txt: a
+    # character's encumbrance "may also apply an armor check penalty").
+    check_penalty = armor_check + load.get('checkPenalty', 0)
     skills, tool_checks, skill_limits = {}, {}, {}
     # While raging the barbarian cannot use any Charisma-, Dexterity-, or
     # Intelligence-based skills (except Balance, Escape Artist, Intimidate, and
@@ -923,6 +926,15 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
             value = (entry['speedFt'] if isinstance(entry, dict) else entry) / 2
             value = int(value) if value.is_integer() else value
             speeds[key] = dict(entry, speedFt=value) if isinstance(entry, dict) else value
+    # Run pace (TACTICAL MOVEMENT.txt: quadruple speed; the load rows in
+    # RULES.txt: heavy load runs at x3). Overloaded movement and no-run
+    # conditions leave no run at all.
+    if speed is None:
+        run_speed_ft = None
+    elif load_band == 'overloaded' or 'no-run' in flags:
+        run_speed_ft = 0
+    else:
+        run_speed_ft = speed * load.get('runMultiplier', 4)
     aerial_armor_bands = [entry['effectiveArmorBand'] for entry in worn_equipment if entry['kind'] == 'armor']
     armor_band = ('heavy' if 'heavy' in aerial_armor_bands else 'medium' if 'medium' in aerial_armor_bands
                   else 'light' if 'light' in aerial_armor_bands else 'none')
@@ -1221,7 +1233,8 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                                          for pick in trait_picks)),
                 toolCheckModifiersBySkillId=tool_checks, armorFit=fits, loadBand=load_band, carryingLimits=limits,
                 senses=senses, situationalBonuses=class_situational_rows, itemGrantFacts=item_grant_facts,
-                landSpeedFt=speed, speedsById=speeds, aerialModesById=aerial_modes, armorCheckPenalty=check_penalty,
+                landSpeedFt=speed, runSpeedFt=run_speed_ft, speedsById=speeds,
+                aerialModesById=aerial_modes, armorCheckPenalty=check_penalty,
                 abilityChecks={stat: ability_mod[stat] + bonus_total('ability-check', effects) + (nonproficient_check if stat in ('str', 'dex') else 0)
                                for stat, value in ability_mod.items()},
                 damageReduction=project_damage_reduction(core, history.get('classLevels', {}), [*damage_reduction_grants, *item_dr, *spell_dr]),

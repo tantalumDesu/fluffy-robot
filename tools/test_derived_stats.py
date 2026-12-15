@@ -28,6 +28,59 @@ class DerivedSheetTest(unittest.TestCase):
                          dict(normal=13, touch=11, flatFooted=12))
         self.assertEqual(self.sheet('dwarf', carried_weight_lb=150)['landSpeedFt'], 20)
 
+    def test_load_penalties_stack_with_the_armor_check_penalty(self):
+        chainmail = dict(instanceId='armor', itemId='armor:chainmail')  # armor check penalty -5
+        light = self.sheet(equipment=[dict(chainmail)], carried_weight_lb=50)
+        self.assertEqual((light['loadBand'], light['armorCheckPenalty']), ('light', -5))
+        medium = self.sheet(equipment=[dict(chainmail)], carried_weight_lb=100)
+        self.assertEqual((medium['loadBand'], medium['armorCheckPenalty']), ('medium', -8))
+        heavy = self.sheet(equipment=[dict(chainmail)], carried_weight_lb=150)
+        self.assertEqual((heavy['loadBand'], heavy['armorCheckPenalty']), ('heavy', -11))
+        leather = dict(instanceId='armor', itemId='armor:leather')
+        self.assertEqual(self.sheet(equipment=[dict(leather)], carried_weight_lb=150)['armorCheckPenalty'], -6)
+        # the stacked penalties reach the flagged skills, doubled for Swim,
+        # and the reduced speed penalizes Jump too
+        skills = self.sheet(equipment=[dict(chainmail)], carried_weight_lb=100,
+                            skill_ranks={'climb': 5, 'swim': 5, 'jump': 2})['skillTotals']
+        self.assertEqual((skills['climb'], skills['swim'], skills['jump']), (-1, -9, -10))
+
+    def test_run_pace_follows_the_load_rows(self):
+        self.assertEqual(self.sheet(carried_weight_lb=50)['runSpeedFt'], 120)   # 30 ft x4
+        self.assertEqual(self.sheet(carried_weight_lb=100)['runSpeedFt'], 80)   # 20 ft x4
+        self.assertEqual(self.sheet(carried_weight_lb=150)['runSpeedFt'], 60)   # 20 ft x3
+        fatigued = self.sheet(carried_weight_lb=50, condition_ids=['fatigued'])
+        self.assertEqual((fatigued['landSpeedFt'], fatigued['runSpeedFt']), (20, 0))
+        # the dwarven exception exempts the load's speed reduction (20 ft stays
+        # 20 ft); the row's other effects, Run x3 included, still bind
+        dwarf = self.sheet('dwarf', carried_weight_lb=150)
+        self.assertEqual((dwarf['landSpeedFt'], dwarf['runSpeedFt']), (20, 60))
+
+    def test_capacity_extends_above_the_sourced_table(self):
+        scores = dict(str=30, dex=16, con=12, int=10, wis=10, cha=10)
+        giant = derive_sheet(self.core, dict(characterLevel=3, classBaseCombat=dict(bab=3, fort=3, ref=1, will=1)),
+                             'human', scores, carried_weight_lb=1000)
+        self.assertEqual({key: int(value) for key, value in giant['carryingLimits'].items()},
+                         dict(lightLb=533, mediumLb=1066, heavyLb=1600))
+        self.assertEqual(giant['loadBand'], 'medium')
+        scores['str'] = 35
+        taller = derive_sheet(self.core, dict(characterLevel=3, classBaseCombat=dict(bab=3, fort=3, ref=1, will=1)),
+                              'human', scores, carried_weight_lb=50)
+        self.assertEqual({key: int(value) for key, value in taller['carryingLimits'].items()},
+                         dict(lightLb=1066, mediumLb=2133, heavyLb=3200))
+
+    def test_container_contents_weigh_toward_the_load_band(self):
+        from tools.item_custody import add_item, new_inventory
+        state, chest = add_item(self.core, new_inventory(), 'gear:chest-empty',
+                                dict(kind='carrier', actorId='hero'), owner_id='hero')
+        state, mail = add_item(self.core, state, 'armor:chainmail',
+                               dict(kind='container', containerInstanceId=chest), owner_id='hero')
+        sheet = derive_sheet(self.core, dict(characterLevel=3, classBaseCombat=dict(bab=3, fort=3, ref=1, will=1)),
+                             'human', dict(str=14, dex=16, con=12, int=10, wis=10, cha=10),
+                             inventory_state=state, actor_id='hero')
+        # the chest's 25 lb plus the nested chainmail's 40 lb: 65 lb lands in
+        # the medium band and runs at the medium row's pace
+        self.assertEqual((sheet['loadBand'], sheet['runSpeedFt']), ('medium', 80))
+
     def test_sheet_inputs_record_and_options_agree(self):
         from tools.derived_stats import sheet_inputs
         with self.assertRaisesRegex(ValueError, 'Unknown sheet inputs'):

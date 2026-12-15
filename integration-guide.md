@@ -345,8 +345,16 @@ modifiers once from the current size; do not also add size bonuses repeated in r
 Grapple uses its special size modifier _instead of_ the normal attack-size modifier, while other
 applicable attack modifiers, such as armor nonproficiency, apply only once. `size_profile` returns
 modifiers suitable for the modifier resolver, and `carrying_limits` applies the biped/quadruped
-multiplier to Strength limits or uses explicitly supplied stat-block limits. Existing pack animal
-and pulled vehicle limits remain unchanged.
+multiplier to Strength limits or uses explicitly supplied stat-block limits. Above the sourced
+Strength table (30+) it continues the printed rows with the Tremendous Strength rule (Strength 30
+derives 533/1,066/1,600). Existing pack animal and pulled vehicle limits remain unchanged.
+
+On the sheet, load follows the effective Strength (ability bonuses from spells, items, morale, and
+penalties all move the limits, and active size changes apply their multiplier and size Strength
+adjustment). Armor and load check penalties stack as untyped penalties from different sources
+(`RULES.txt`'s stacking rule; `ARMOR.txt`: encumbrance "may also apply an armor check penalty"), the
+load's Max Dex cap joins the armor caps, and run pace is `runSpeedFt` — quadruple land speed, or
+triple at a heavy load (`RULES.txt`'s load rows), zero under `no-run` conditions and overload.
 
 Use `weapon_fit` with the intended wielder size recorded on the item instance. It checks melee
 handedness and applies the per-step attack penalty separately from nonproficiency. Damage uses the

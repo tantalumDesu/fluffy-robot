@@ -1,6 +1,11 @@
 """Shared size rules for race profiles, loads, and equipment fit."""
 from fractions import Fraction
 
+try:
+    from .carrying_capacity import heavy_load_lb
+except ImportError:  # bare-import fallback
+    from carrying_capacity import heavy_load_lb
+
 
 SIZE_HEADING = '5. Table: Creature Size Modifiers (size-modifiers)'
 ARMOR_HEADING = 'ARMOR FOR UNUSUAL CREATURES'
@@ -118,7 +123,15 @@ def carrying_limits(core, strength, size_id, locomotion='biped', *, explicit=Non
         return {key: Fraction(str(explicit[key])) for key in (*keys, 'dragLb') if key in explicit}
     row = next((r for r in core['inventory']['carryingCapacity'] if r['strength'] == strength), None)
     if row is None:
-        raise ValueError('Strength outside the sourced carrying table')
+        # Above the sourced table (Strength 30+) the SRD Tremendous Strength
+        # rule continues the printed rows: heavy per carrying_capacity's
+        # validated continuation, light and medium as the rows' own thirds
+        # (floor of heavy/3 and 2*heavy/3 — the convention every printed row
+        # follows; Strength 30 derives 533/1,066/1,600).
+        if type(strength) is not int or strength < 1:
+            raise ValueError('Strength outside the sourced carrying table')
+        heavy = heavy_load_lb(strength)
+        row = dict(lightLb=heavy // 3, mediumLb=2 * heavy // 3, heavyLb=heavy)
     size = core['mechanics']['sizeCategoriesById'][size_id]
     multiplier = Fraction(size['carryMultipliers'][locomotion])
     return {key: Fraction(row[key]) * multiplier for key in keys}
