@@ -3239,3 +3239,11 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   check penalties now stack instead of taking the worse (`RULES.txt`'s stacking rule), Strength 30+
   continues the printed capacity rows under Tremendous Strength instead of crashing the sheet, and
   the sheet derives `runSpeedFt` (x4, heavy load x3, zero under no-run/overload).
+
+## 2026-12-15 — item-effects bridge audit: direct-equipment grants, consumed instances
+
+- Focused check of the `effectsById` -> sheet plumbing (`ITEM-EFFECTS-AUDIT.md`): worn/possessed
+  scopes, assignment and wearer gates, paired wear, command-word toggles, spell/item enhancement
+  composition, and same-type stacking all resolved correctly. Fixed: direct `equipment=` sheets now
+  resolve catalogue `itemGrants` (a worn Belt of Giant Strength +4 used to leave Strength 14 with no
+  flag), and a consumed instance (`state.consumed`) grants nothing.

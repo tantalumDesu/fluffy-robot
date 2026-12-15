@@ -689,6 +689,20 @@ day. `companions.familiarLossByClassId` preserves the source rule, and `resolve_
 calculates XP from the table's save total. The caller records the loss, updates XP, and enforces the
 replacement wait using the campaign calendar before setting `canAcquireFamiliar`.
 
+## Magic item grants on the sheet
+
+Catalogue `itemGrants` resolve in both sheet input modes: ledger-backed sheets (with
+`inventory_state` and `actor_id`) walk every carried instance, and direct `equipment=` sheets
+resolve the grants of the equipped entries. A `worn` grant needs the item in one of its
+`allowedSlotIds`; `possessed` grants work while carried (Cloak of Charisma's prose keys on
+possession). `requiresAssignment` facts on the equipment entry (like `iounOrbitConfirmed`) and
+`wearerGate` race or tradition gates filter the same way in both modes. A consumed instance
+(`state.consumed`, e.g. a delayed item that has fired) grants nothing. Wielded-weapon grants ride
+the attack lines; command-word properties start per `initiallyActive` and toggle through
+`command_weapon_property`, which spends the property's `commandAction`. Spell-granted equipment
+enhancements (Magic Vestment) compose with the item's own enhancement through highest-same-type
+resolution.
+
 ## Equipment slots and two-weapon fighting
 
 `derive_sheet` accepts role-based `hand` assignments (`primary` or `offhand`), independent of

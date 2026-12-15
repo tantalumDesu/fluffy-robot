@@ -612,3 +612,29 @@ class DerivedSheetTest(unittest.TestCase):
         # Without any non-land data the map is land-only, matching the legacy field.
         bare = self.bare_sheet()
         self.assertEqual(bare['speedsById'], {'land': 30})
+
+    def test_item_grants_apply_on_direct_equipment_sheets(self):
+        # The effectsById itemGrants bridge reaches both input modes: a direct
+        # equipment entry resolves the same catalogue grants as the ledger.
+        belt = dict(instanceId='b', itemId='magic:wondrous:belt-of-giant-strength-4', slotId='waist')
+        self.assertEqual(self.sheet(equipment=[belt])['abilityScores']['str'], 18)
+        # Assignment gates still bind outside the ledger.
+        stone = dict(instanceId='i', itemId='magic:wondrous:ioun-stone-pale-blue-rhomboid')
+        self.assertEqual(self.sheet(equipment=[stone])['abilityScores']['str'], 14)
+        self.assertEqual(self.sheet(equipment=[dict(stone, iounOrbitConfirmed=True)])['abilityScores']['str'], 16)
+        # Wearer gates still bind outside the ledger.
+        dwarf_belt = dict(instanceId='d', itemId='magic:wondrous:belt-of-dwarvenkind', slotId='waist')
+        self.assertEqual(self.sheet('dwarf', equipment=[dwarf_belt])['abilityScores']['con'], 12)
+        self.assertEqual(self.sheet(equipment=[dwarf_belt])['abilityScores']['con'], 14)
+
+    def test_consumed_item_grants_nothing(self):
+        from tools.item_custody import add_item, equip_item, new_inventory
+
+        state, key = add_item(self.core, new_inventory(), 'magic:wondrous:belt-of-giant-strength-4',
+                              dict(kind='carrier', actorId='hero'), owner_id='hero')
+        state = equip_item(self.core, state, 'hero', key, slotId='waist')
+        sheet = self.sheet(inventory_state=state, actor_id='hero')
+        self.assertEqual(sheet['abilityScores']['str'], 18)
+        state['itemsByInstanceId'][key]['state']['consumed'] = True
+        sheet = self.sheet(inventory_state=state, actor_id='hero')
+        self.assertEqual(sheet['abilityScores']['str'], 14)

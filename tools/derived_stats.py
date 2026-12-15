@@ -197,25 +197,34 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     effects = list(active_effects)
     if inventory_state is not None:
         resolved_items = effective_item_core(core, inventory_state)['inventory']['itemsById']
-        worn = {entry['instanceId']: entry for entry in equipped}
-        for instance_id in inventory_view['carriedInstanceIds']:
-            if instance_id in dropped:
-                continue
-            instance = inventory_state['itemsByInstanceId'][instance_id]
-            item = resolved_items[instance['itemId']]
-            entry = worn.get(instance_id, {})
-            for grant in item.get('itemGrants', ()):
-                if grant['scope'] == 'worn' and entry.get('slotId') not in item.get('allowedSlotIds', ()):
-                    continue
-                if grant['scope'] not in ('worn', 'possessed'):
-                    continue
-                if any(entry.get(key) != value for key, value in grant.get('requiresAssignment', {}).items()):
-                    continue
-                if not wearer_gate_matches(core, history, grant.get('wearerGate'), race_id):
-                    continue
-                effects.append((grant['modifier'], {'itemInstanceId': instance_id}))
+        grant_instances = [(instance_id, inventory_state['itemsByInstanceId'][instance_id])
+                           for instance_id in inventory_view['carriedInstanceIds']]
     else:
+        # Direct-equipment sheets resolve the same catalogue grants; outside the
+        # ledger there is no carried-but-unequipped set, so the equipped entries
+        # are the carried set.
         resolved_items = core['inventory']['itemsById']
+        grant_instances = [(entry['instanceId'], entry) for entry in equipped]
+    worn = {entry['instanceId']: entry for entry in equipped}
+    for instance_id, instance in grant_instances:
+        if instance_id in dropped:
+            continue
+        if instance.get('state', {}).get('consumed'):
+            # A consumed instance is spent: it keeps its catalogue record but
+            # grants nothing further.
+            continue
+        item = resolved_items[instance['itemId']]
+        entry = worn.get(instance_id, {})
+        for grant in item.get('itemGrants', ()):
+            if grant['scope'] == 'worn' and entry.get('slotId') not in item.get('allowedSlotIds', ()):
+                continue
+            if grant['scope'] not in ('worn', 'possessed'):
+                continue
+            if any(entry.get(key) != value for key, value in grant.get('requiresAssignment', {}).items()):
+                continue
+            if not wearer_gate_matches(core, history, grant.get('wearerGate'), race_id):
+                continue
+            effects.append((grant['modifier'], {'itemInstanceId': instance_id}))
     paladin_service = None
     if paladin_mount_state is not None:
         paladin_service = mount_service(core, history, paladin_mount_state, game_seconds=game_seconds,
