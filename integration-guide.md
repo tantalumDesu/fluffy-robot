@@ -56,6 +56,13 @@ pools, and enforce feat prerequisites. Reapplying an already active spell requir
 choosing which casting to keep. Protection-from-alignment entries still automate only AC and saves,
 not mental control or summoned-creature contact.
 
+Ability damage is lost score points: pass `ability_damage` (per-ability points) to `derive_sheet` or
+keep the poison/disease ledger on the actor state and `project_sheet` applies it. The reduced score
+flows through Armor Class, saves, skills, checks, and carrying capacity like any other score.
+Effective scores never fall below 0 (the corpus's lowest states live there), while per-effect floors
+such as Ray of Enfeeblement's minimum 1 still clamp above that bound. Negative levels ride
+`negative_levels` and resolve through `summarize_negative_levels`.
+
 ## Character creation and leveling
 
 `progression.ruleIds` links to the generated progression entries in `mechanics.rules`. They use the

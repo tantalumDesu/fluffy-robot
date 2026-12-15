@@ -3257,3 +3257,13 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   multipliers (light/rapier exceptions, rounding, penalty reading), and the grapple size column.
   Recorded the typed penalties table's divergence from mainstream 3.5 printings as an open DM source
   question in `pending-rules.md` (typed table stands as printed until adjudicated).
+
+## 2026-12-15 — conditions and ability damage audit: score floor, damage ledger bridge
+
+- Focused check of conditions and ability damage (`CONDITIONS-ABILITY-AUDIT.md`): score-vs-penalty
+  semantics, the fatigue and fear chains, and negative-level stacking all match the typed canon.
+  Fixed: effective ability scores now floor at 0 (a large penalty used to crash the sheet in
+  `carrying_limits`), and the poison/disease `abilityDamage` ledger now reaches the sheet
+  (`ability_damage` sheet input, actor-state bridge; a poisoned actor used to project unchanged
+  scores and saves). Pins added for the floor, the ledger bridge, negative-level penalties, and
+  condition forcing/supersession.

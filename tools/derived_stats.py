@@ -64,7 +64,7 @@ SHEET_INPUT_KEYS = (
     'natural_speeds', 'fly_maneuverability', 'domains', 'natural_form_source_attack_feats', 'aerial_context',
     'bonus_languages', 'literacy_purchased', 'raging', 'bardic_song', 'defensive_stance',
     'max_hp', 'temporary_hp', 'trait_picks', 'flaw_ids',
-    'campaign_variants', 'reputation_deeds', 'reputation_columns',
+    'campaign_variants', 'reputation_deeds', 'reputation_columns', 'ability_damage',
 )
 DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             negative_levels=(), alignment_id=None, carried_weight_lb=None,
@@ -85,7 +85,7 @@ DEFAULT_SHEET_INPUTS = dict(equipment=(), active_effects=(), condition_ids=(),
                             bonus_languages=(), literacy_purchased=False, raging=False, bardic_song=None,
                             defensive_stance=False, max_hp=None, temporary_hp=0,
                             trait_picks=(), flaw_ids=(), campaign_variants=(),
-                            reputation_deeds=0, reputation_columns=None)
+                            reputation_deeds=0, reputation_columns=None, ability_damage=None)
 
 
 def wearer_gate_matches(core, history, gate, race_id):
@@ -151,7 +151,7 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
      fly_maneuverability, domains, natural_form_source_attack_feats, aerial_context,
      bonus_languages, literacy_purchased, raging, bardic_song, defensive_stance, max_hp,
      temporary_hp, trait_picks, flaw_ids, campaign_variants, reputation_deeds,
-     reputation_columns) = (merged[key] for key in SHEET_INPUT_KEYS)
+     reputation_columns, ability_damage) = (merged[key] for key in SHEET_INPUT_KEYS)
 
     companion_links = tuple(companion_links)
     feat_ids, feat_choices = tuple(feat_ids), tuple(feat_choices)
@@ -389,6 +389,18 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
                                  statId='skill:' + skill_ids[name.casefold()], amount=rule['amount'],
                                  bonusType=rule['bonusType'], stacking='highest-same-type'), {}))
     adjusted = size_adjusted_abilities(profile, scores)
+    # Ability damage is lost score points (CONDITIONS.txt "Ability Damaged"): the
+    # damage ledger reduces the score itself before bonuses and penalties apply.
+    damage = merged['ability_damage'] or {}
+    if damage:
+        unknown = sorted(set(damage) - set(adjusted))
+        if unknown:
+            raise ValueError(f'Unknown abilities in ability damage: {unknown}')
+        for key, points in damage.items():
+            if type(points) is not int or isinstance(points, bool) or points < 0:
+                raise ValueError('Ability damage points must be nonnegative integers')
+        adjusted = {key: (None if value is None else value - damage.get(key, 0))
+                    for key, value in adjusted.items()}
     abilities = {key: None if value is None else value + bonus_total('ability:' + key, effects) for key, value in adjusted.items()}
     # Score floors from penalty effects (e.g. ray of enfeeblement: the subject's
     # Strength score cannot drop below 1). A floor rides its own penalty row and
@@ -409,6 +421,11 @@ def derive_sheet(core, history, race_id, scores, *, inputs=None, **options):
     for key, floor in floors.items():
         if abilities.get(key) is not None and abilities[key] < floor:
             abilities[key] = floor
+    # Effective scores never fall below 0: the corpus frames its lowest states at
+    # Strength/Charisma/... 0 (CONDITIONS.txt), and Strength 0 already derives
+    # zero carrying limits below. Per-effect floors (Ray of Enfeeblement's
+    # minimum 1) sit above this bound.
+    abilities = {key: (0 if value is not None and value < 0 else value) for key, value in abilities.items()}
     policies = condition_policies(core)
     active_conditions = expand_conditions(policies, condition_ids)
     for key in sorted(active_conditions):

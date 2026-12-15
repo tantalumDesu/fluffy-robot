@@ -683,3 +683,55 @@ class DerivedSheetTest(unittest.TestCase):
         bull = (dict(id='bull', operation='modifier', statId='ability:str', amount=4,
                      bonusType='enhancement'), {})
         self.assertEqual(self.sheet(active_effects=[bull])['grappleBonus'], 7)
+
+    def test_ability_damage_reduces_scores_on_the_sheet(self):
+        # Ability damage is lost score points (CONDITIONS.txt "Ability Damaged"):
+        # the ledger reduces the score itself, and the poison machines' ledger
+        # reaches the sheet through the actor-state projection.
+        damaged = self.sheet(ability_damage={'str': 4, 'dex': 2})
+        self.assertEqual((damaged['abilityScores']['str'], damaged['abilityScores']['dex']), (10, 14))
+        self.assertEqual(float(damaged['carryingLimits']['heavyLb']), 100.0)
+        self.assertEqual(damaged['ac']['normal']['total'], 12)
+        for bad in ({'str': -1}, {'luck': 1}):
+            with self.assertRaises(ValueError):
+                self.sheet(ability_damage=bad)
+        from tools.ability_damage import poison_actor
+        from tools.actor_state import new_state, project_sheet
+        state = poison_actor(self.core, new_state(), 'poison', onset=0, rolled=7, save_total=5,
+                             caster_level=6, wis_modifier=2, now=100)
+        sheet, swept, _ = project_sheet(self.core, dict(characterLevel=3,
+                                        classBaseCombat=dict(bab=3, fort=3, ref=1, will=1)),
+                                        'human', dict(str=14, dex=16, con=12, int=10, wis=10, cha=10),
+                                        state, now=100)
+        self.assertEqual((sheet['abilityScores']['con'], sheet['saves']['fort'], swept['abilityDamage']),
+                         (5, 0, {'con': 7}))
+        with self.assertRaisesRegex(ValueError, 'live in the actor state'):
+            project_sheet(self.core, dict(characterLevel=3,
+                          classBaseCombat=dict(bab=3, fort=3, ref=1, will=1)), 'human',
+                          dict(str=14, dex=16, con=12, int=10, wis=10, cha=10), state,
+                          now=100, ability_damage={})
+
+    def test_effective_scores_floor_at_zero(self):
+        drain = (dict(id='str-drain', operation='modifier', statId='ability:str', amount=-20,
+                      bonusType='penalty'), {})
+        sheet = self.sheet(active_effects=[drain])
+        self.assertEqual(sheet['abilityScores']['str'], 0)
+        self.assertEqual((float(sheet['carryingLimits']['lightLb']),
+                          float(sheet['carryingLimits']['heavyLb'])), (0.0, 0.0))
+
+    def test_negative_level_penalties_reach_the_sheet(self):
+        levels = [dict(id='l1', kind='energy-drain', saveDc=15),
+                  dict(id='l2', kind='energy-drain', saveDc=15)]
+        clean = self.sheet(skill_ranks={'hide': 5})
+        drained = self.sheet(skill_ranks={'hide': 5}, negative_levels=levels)
+        self.assertEqual((clean['saves']['fort'] - drained['saves']['fort'],
+                          clean['abilityChecks']['str'] - drained['abilityChecks']['str'],
+                          clean['skillTotals']['hide'] - drained['skillTotals']['hide']), (2, 2, 2))
+        self.assertEqual((drained['negativeLevels']['count'], drained['negativeLevels']['hitPointPenalty'],
+                          drained['negativeLevels']['effectiveLevel']), (2, -10, 1))
+
+    def test_condition_score_forcing_and_supersession(self):
+        paralyzed = self.sheet(condition_ids=['paralyzed'])
+        self.assertEqual((paralyzed['abilityScores']['dex'], paralyzed['ac']['normal']['total']), (0, 5))
+        both = self.sheet(condition_ids=['fatigued', 'exhausted'])
+        self.assertEqual((both['abilityScores']['str'], both['abilityScores']['dex']), (8, 10))
