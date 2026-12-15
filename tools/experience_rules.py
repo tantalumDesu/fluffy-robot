@@ -12,7 +12,7 @@ LEVELS.txt): the base award for a defeated monster is the printed Table 2-6
 cell at the character's level row and the monster's CR. Fractional CRs are
 calculated as if the creature were CR [numerator], then divided by the
 denominator ("calculate XP as if the creature were CR 1, then divide the
-result by 2"). CRs above 20 double the award two levels below. The award is
+result by 2"; the extension to any m/n fraction is DM-blessed, 2026-12-14). CRs above 20 double the award two levels below. The award is
 divided by the party size (exact rational division; the per-character total
 rounds half up once at the end, the table's own convention). Encounter
 selection and group ELs come from Table 3-1 cells, the mixed-pair rule

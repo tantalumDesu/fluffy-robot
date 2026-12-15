@@ -2037,8 +2037,8 @@ match), `encounter_level_by_doubling`, `mixed_pair_for_el` / `el_for_mixed_pair`
 `encounter_difficulty` (EL relative to party level), and `difficulty_mix` (the DM-facing
 percentages). Pure policy math lives in `tools/experience_rules.py`, which takes rows as arguments
 and performs no I/O. Unsupported table cells raise and are ad hoc by DM decision (p. 39); see
-[pending decisions](pending-rules.md#encounter-and-experience-award-questions) for the open source
-questions.
+[pending decisions](pending-rules.md#encounter-and-experience-award-questions) for the
+source-question record (all resolved by DM rulings, 2026-12-14).
 
 **Epic levels (ELH ch. 3, DM-verified against the DM's hand transcription 2026-12-14).**
 `mechanics.epicExperienceAwards` types Table 3–9 (party levels 21st–40th × CR 14–40, same `*`/`**`

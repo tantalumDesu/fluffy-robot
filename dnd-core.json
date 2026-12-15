@@ -231831,6 +231831,13 @@
           "line": 45
         }
       },
+      "fractionRuleExtension": {
+        "text": "Campaign ruling: The printed rule extends to any fractional Challenge Rating m/n: calculate XP as if the creature were CR m, then divide the result by n (rounding half up). The printed text only names CR 1/2.",
+        "source": {
+          "file": "EXPERIENCE AWARDS.txt",
+          "line": 47
+        }
+      },
       "workedExample": {
         "text": "Example: A party of five PCs defeats two CR 2 monsters and a CR 3 monster. The party consists of a 3rd-level character, three 4th-level characters, and a 5th-level character. The 3rd-level character earns 600 XP for each CR 2 monster and 900 XP for the CR 3 monster. That's 2,100 XP, and dividing by 5 (the number of characters in the party) yields an experience award of 420 XP. The 4th-level characters each earn 400 XP [(600 + 600 + 800) / 5] and the 5th-level character earns 350 XP [(500 + 500 + 750) / 5].",
         "source": {
@@ -231893,7 +231900,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 80
+              "line": 82
             }
           },
           {
@@ -231926,7 +231933,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 81
+              "line": 83
             }
           },
           {
@@ -231959,7 +231966,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 82
+              "line": 84
             }
           },
           {
@@ -231992,7 +231999,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 83
+              "line": 85
             }
           },
           {
@@ -232025,7 +232032,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 84
+              "line": 86
             }
           },
           {
@@ -232058,7 +232065,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 85
+              "line": 87
             }
           },
           {
@@ -232091,7 +232098,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 86
+              "line": 88
             }
           },
           {
@@ -232124,7 +232131,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 87
+              "line": 89
             }
           },
           {
@@ -232157,7 +232164,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 88
+              "line": 90
             }
           },
           {
@@ -232190,7 +232197,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 89
+              "line": 91
             }
           },
           {
@@ -232223,7 +232230,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 90
+              "line": 92
             }
           },
           {
@@ -232256,7 +232263,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 91
+              "line": 93
             }
           },
           {
@@ -232289,7 +232296,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 92
+              "line": 94
             }
           },
           {
@@ -232322,7 +232329,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 93
+              "line": 95
             }
           },
           {
@@ -232355,7 +232362,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 94
+              "line": 96
             }
           },
           {
@@ -232388,7 +232395,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 95
+              "line": 97
             }
           },
           {
@@ -232421,7 +232428,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 96
+              "line": 98
             }
           },
           {
@@ -232454,7 +232461,7 @@
             ],
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 97
+              "line": 99
             }
           }
         ],
@@ -232462,7 +232469,7 @@
           "text": "For monsters with CRs higher than 20, double the reward for a CR two levels below the desired CR. Thus, a CR 21 reward equals double the CR 19 reward, CR 22 is double the CR 20 reward, CR 23 is double the CR 21 reward, and so on.",
           "source": {
             "file": "EXPERIENCE AWARDS.txt",
-            "line": 99
+            "line": 101
           }
         },
         "notes": [
@@ -232470,21 +232477,21 @@
             "text": "Bold numbers indicate the amount of XP that a standard encounter for a party of that level should provide.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 101
+              "line": 103
             }
           },
           {
             "text": "* The table doesn't support XP for monsters that individually are eight Challenge Ratings lower than the character's level, since an encounter with multiple weak creatures is hard to measure. See Assigning Ad Hoc XP Awards, page 39.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 103
+              "line": 105
             }
           },
           {
             "text": "** The table doesn't support awards for encounters eight or more Challenge Ratings higher than the character's level. If the party is taking on challenges that far above their level, something strange is going on, and the DM needs to think carefully about the awards rather than just taking them off a table. See Assigning Ad Hoc XP Awards, page 39.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 105
+              "line": 107
             }
           }
         ]
@@ -232493,7 +232500,7 @@
         "text": "An encounter so easy that it uses up none or almost none of the PCs' resources shouldn't result in any XP award at all, while a dangerous encounter that the PCs overcome handily through luck or excellent strategy is worth full XP. However, an encounter in which the PCs defeat something far above their own level (CRs higher than their level by eight or more) was probably the result of fantastic luck or a unique set of circumstances, and thus a full XP award may not be appropriate. You're going to have to make these decisions. As a guideline, the minimum and maximum awards given on Table 2–6: Experience Point Awards (Single Monster) for a group of a given level are the least and most XP you should award a group. Circumstances in your campaign may alter this, however.",
         "source": {
           "file": "EXPERIENCE AWARDS.txt",
-          "line": 136
+          "line": 138
         }
       },
       "trapChallengeRatings": {
@@ -232502,14 +232509,14 @@
             "text": "Traps vary considerably. Those presented in this book (see pages 70–74) have Challenge Ratings assigned to them. For traps you and your players create, as a rule of thumb, assign +1 CR for every 2d6 points of damage the trap deals. For magic traps, start at CR 1 and then assign +1 CR for every 2d6 points of damage the trap deals or +1 for every level of the spell the trap simulates. Traps generally shouldn't have a Challenge Rating greater than 10.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 74
+              "line": 76
             }
           },
           {
             "text": "Overcoming the challenge of a trap involves encountering the trap, either by disarming it, avoiding it, or simply surviving the damage it deals. A trap never discovered or never bypassed was not encountered (and hence provides no XP award).",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 76
+              "line": 78
             }
           }
         ],
@@ -232519,13 +232526,13 @@
         "neverEncounteredXp": 0,
         "source": {
           "file": "EXPERIENCE AWARDS.txt",
-          "line": 72
+          "line": 74
         }
       },
       "modifyingAwards": {
         "source": {
           "file": "EXPERIENCE AWARDS.txt",
-          "line": 125
+          "line": 127
         },
         "rows": [
           {
@@ -232535,7 +232542,7 @@
             "elAdjustmentValue": -2,
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 127
+              "line": 129
             }
           },
           {
@@ -232545,7 +232552,7 @@
             "elAdjustmentValue": -1,
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 128
+              "line": 130
             }
           },
           {
@@ -232555,7 +232562,7 @@
             "elAdjustmentValue": 1,
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 129
+              "line": 131
             }
           },
           {
@@ -232565,7 +232572,7 @@
             "elAdjustmentValue": 2,
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 130
+              "line": 132
             }
           }
         ],
@@ -232573,7 +232580,7 @@
           "text": "Encounters of EL 2 or lower are the exception. They increase and decrease in proportion to the change in XP. For example, an EL 1 encounter that's twice as difficult as normal is EL 2, not EL 3.",
           "source": {
             "file": "EXPERIENCE AWARDS.txt",
-            "line": 111
+            "line": 113
           }
         },
         "caveats": [
@@ -232581,35 +232588,35 @@
             "text": "Experience points drive the game. Don't be too stingy or too generous.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 117
+              "line": 119
             }
           },
           {
             "text": "Most encounters do not need modifying. Don't waste a lot of time worrying about the minutiae. Don't worry about modifying encounters until after you have played the game a while.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 119
+              "line": 121
             }
           },
           {
             "text": "Bad rolls or poor choices on the PCs' part should not modify ELs or XP awards. If the encounter is difficult because the players were unlucky or careless, they don't get more experience.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 121
+              "line": 123
             }
           },
           {
             "text": "Just because the PCs are worn down from prior encounters does not mean that later (more difficult) encounters should gain higher awards. Judge the difficulty of an encounter on its own merits.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 123
+              "line": 125
             }
           },
           {
             "text": "You can, of course, increase or decrease XP by smaller amounts, such as +10% or –10%, and just eyeball the EL.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 113
+              "line": 115
             }
           }
         ]
@@ -232620,21 +232627,21 @@
             "text": "Sometimes the XP table doesn't quite cover a given situation. If two orcs are an EL 1 encounter, four orcs EL 3, eight orcs EL 5, and sixteen orcs EL 7 (maybe), are thirty-two orcs an EL 9 encounter? A party of 9th-level characters almost certainly can wipe them out with ease. By 9th level, a character's defenses are so good that a standard orc cannot hit him or her, and one or two spells cast by a character of that level could destroy all thirty-two orcs. At such a point, your judgment overrules whatever the XP table would say.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 134
+              "line": 136
             }
           },
           {
             "text": "An encounter so easy that it uses up none or almost none of the PCs' resources shouldn't result in any XP award at all, while a dangerous encounter that the PCs overcome handily through luck or excellent strategy is worth full XP. However, an encounter in which the PCs defeat something far above their own level (CRs higher than their level by eight or more) was probably the result of fantastic luck or a unique set of circumstances, and thus a full XP award may not be appropriate. You're going to have to make these decisions. As a guideline, the minimum and maximum awards given on Table 2–6: Experience Point Awards (Single Monster) for a group of a given level are the least and most XP you should award a group. Circumstances in your campaign may alter this, however.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 136
+              "line": 138
             }
           },
           {
             "text": "You might decide that an EL 2 encounter is worth at least a little to your 10th-level party since it caused them to waste some major spells, so you give them half the XP an EL 3 encounter would have earned them, or 125 XP. Or you might judge that a large quantity of CR 1 monsters is indeed an appropriate challenge for a 10th-level party because the group had lost all their equipment before the fight started.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 138
+              "line": 140
             }
           }
         ]
@@ -232644,7 +232651,7 @@
           "text": "Sometimes you may want to estimate experience point awards for actions that normally don't result in an XP award under the standard system. These are called story awards, and they should only be used by an experienced DM.",
           "source": {
             "file": "EXPERIENCE AWARDS.txt",
-            "line": 152
+            "line": 154
           }
         },
         "noncombat": {
@@ -232653,28 +232660,28 @@
               "text": "You could award experience points for solving a puzzle, learning a secret, convincing an NPC to help, or escaping from a powerful hag foe. Mysteries, puzzles, and roleplaying encounters (such as negotiations) can be assigned Challenge Ratings, but these sorts of awards require more ad hoc ruling on the DM's part.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 156
+                "line": 158
               }
             },
             {
               "text": "Challenge Ratings for noncombat encounters are even more of a variable than traps. A roleplaying encounter should only be considered a challenge at all if there's some risk involved and success or failure really matters. For example, the PCs encounter an NPC who knows the secret password to get into a magical prison that holds their companion. The PCs must get the information out of her—if they don't, their friend remains trapped forever. In another instance, the characters must cross a raging river by wading, swimming, or climbing across a rope. If they fail, they can't get to where the magic gem lies, and if they fail spectacularly, they are washed away down the river.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 158
+                "line": 160
               }
             },
             {
               "text": "You might see such situations as having a Challenge Rating equal to the level of the party. Simple puzzles and minor encounters should have a CR lower than the party's level, if they are worth an award at all. They should never have a CR higher than the party's level. As a rule, you probably don't want to hand out a lot of experience for these kinds of encounters unless you intentionally want to run a low-combat game.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 160
+                "line": 162
               }
             },
             {
               "text": "In the end, this kind of story award feels pretty much like a standard award. Don't ever feel obligated to give out XP for an encounter that you don't feel was much of a challenge. Remember that the key word in \"experience award\" is award. The PCs should have to do something impressive to get an award.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 162
+                "line": 164
               }
             }
           ],
@@ -232686,35 +232693,35 @@
               "text": "Often an adventure has a mission or a goal that pulls the PCs into the action. Should the PCs accomplish their goal, they may get a story award. No Challenge Ratings are involved here: The XP award is entirely up to you.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 166
+                "line": 168
               }
             },
             {
               "text": "Such rewards should be fairly large—large enough to seem significant when compared to the standard awards earned along the way toward achieving the mission goal. The mission award should be more than the XP for any single encounter on the mission, but not more than all standard awards for encounters for the mission put together (see Story Awards and Standard Awards, below).",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 168
+                "line": 170
               }
             },
             {
               "text": "Some DMs want the answer to be \"Of course they do.\" To accomplish this, you need to set up a system in which you can award XP for accomplishing goals and for actions and encounters that don't involve combat. It's possible that in a single adventure a party can have multiple goals. Sometimes the goals are all known at the outset: Unchain the gold dragon, destroy or imprison the two black dragons, and find the lost staff of healing. Sometimes the next goal is discovered when the first one is accomplished: Now that the illithid is dead, find the people who were under its mental control and bring them back to town.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 150
+                "line": 152
               }
             },
             {
               "text": "Some players will want to set up personal goals for their characters. Perhaps the PC paladin holds a grudge against the night hag from when they encountered her before. Although not critical to the adventure at hand, it becomes his personal goal to avenge the wrongs she committed by destroying her. Or, another character wants to find the magic item that will enable her to return to her home village and stop the plague. These are worthy goals, and the individual character who achieves them should get a special award. \"I want to get more powerful\" is not an individual goal, since that's what just about everyone wants to accomplish.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 172
+                "line": 174
               }
             },
             {
               "text": "Remember: A goal that's easy to accomplish is worth little or no award. Likewise, goals that merely reflect standard awards (such as \"Kill all the monsters in this cavern complex\") should be treated as standard awards.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 174
+                "line": 176
               }
             }
           ],
@@ -232722,7 +232729,7 @@
             "text": "Such rewards should be fairly large—large enough to seem significant when compared to the standard awards earned along the way toward achieving the mission goal. The mission award should be more than the XP for any single encounter on the mission, but not more than all standard awards for encounters for the mission put together (see Story Awards and Standard Awards, below).",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 168
+              "line": 170
             }
           }
         },
@@ -232732,14 +232739,14 @@
               "text": "A player who enjoys playing a role well may sometimes make decisions that fit his or her character but don't necessarily lead to the most favorable outcome for that character. Good roleplayers might perform some deeds that seem particularly fitting for their characters. Someone playing a bard might compose a short poem about events in the campaign. A smart-aleck sorcerer might crack an in-game joke that sends the other players to the floor laughing. Another player might have his character fall in love with an NPC and then devote some portion of his time to playing out that love affair. Such roleplaying should be rewarded, since it enhances the game. (If it doesn't enhance the game, don't give an award.)",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 178
+                "line": 180
               }
             },
             {
               "text": "XP awards for roleplaying are purely ad hoc. That is, no system exists for assigning Challenge Ratings to bits of roleplaying. The awards should be just large enough for the player to notice them, probably no more than 50 XP per character level per adventure.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 180
+                "line": 182
               }
             }
           ],
@@ -232750,21 +232757,21 @@
             "text": "You can handle story awards in one of two ways. The first is to make all awards story awards. Thus, killing monsters would earn no experience in and of itself—although it may allow characters to achieve what they need to do in order to earn a story award. If you follow this method, you should still pay attention to how many experience points the characters would be earning by defeating enemies, so that you can make sure the PCs' treasure totals are in line with what they should be earning.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 184
+              "line": 186
             }
           },
           {
             "text": "The second way is to use standard awards for defeating enemies but award only half the normal amount for doing so, making up the other half through story awards. This method has the virtue of keeping the treasure earned at about the same rate as XP earned.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 186
+              "line": 188
             }
           },
           {
             "text": "Don't simply add story awards to standard awards (even if you compensate by giving out more treasure as well) unless you want to speed up character progression.",
             "source": {
               "file": "EXPERIENCE AWARDS.txt",
-              "line": 188
+              "line": 190
             }
           }
         ]
@@ -232773,21 +232780,21 @@
         "text": "If a character takes part in an encounter, even if she dies during the encounter, that character gets a share of the experience points. If a character dies and is raised, the awarded experience points are granted to her after she comes back from the dead (and after she loses the level from death, if appropriate).",
         "source": {
           "file": "EXPERIENCE AWARDS.txt",
-          "line": 208
+          "line": 210
         }
       },
       "experiencePenalties": {
         "text": "Characters can lose experience points by casting certain spells or creating magic items. This allocation of personal power serves a specific game function: It limits and controls these activities, as well as making them interesting choices for players. In general, however, you shouldn't use experience in any other situation. While awards can be used to encourage behavior, penalties don't serve to discourage bad behavior. They usually only lead to arguments and anger. If a player behaves in a way you don't want him to behave, talk to him about it. If he continues, stop playing with him.",
         "source": {
           "file": "EXPERIENCE AWARDS.txt",
-          "line": 204
+          "line": 206
         }
       },
       "designNote": {
         "text": "The experience point award for encounters is based on the concept that 13.33 encounters of an EL equal to the player characters' level allow them to gain a level.",
         "source": {
           "file": "EXPERIENCE AWARDS.txt",
-          "line": 216
+          "line": 218
         },
         "encountersPerLevel": 13.33
       },
@@ -232800,14 +232807,14 @@
               "text": "Instead of calculating experience points, just hand out about 75 XP times the average party level for each character in the party per balanced encounter. Hand out more for tough encounters: 100 XP per level per character, or even 150 XP. Award less for easy ones: 25 to 50 XP.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 142
+                "line": 144
               }
             },
             {
               "text": "Alternatively, you could give out 300 XP times the average party level for each character per session, modified slightly for tough or easy sessions. It's very simple to track how quickly characters gain levels using this system. The drawback is that it generalizes PC rewards, rather than granting them based on specific accomplishments. You risk players becoming dissatisfied by gaining the same reward every session.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 144
+                "line": 146
               }
             }
           ]
@@ -232820,14 +232827,14 @@
               "text": "You control the pace of character progress, and the easiest way to do that is through experience point awards. Obviously, if you want the characters to progress faster, simply make every award 10%, 20%, or even 50% larger. If you want characters to progress more slowly, give awards that are some suitable fraction of the original award.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 198
+                "line": 200
               }
             },
             {
               "text": "When modifying awards in this way, keep track of the amount of change you impose on the PCs' progress. You need to balance this with the pace of treasure awarded. For example, if you increase the amount of experience earned by the characters by 20% across the board, treasure also needs to increase by 20%, or else the PCs end up poor and underequipped for their level.",
               "source": {
                 "file": "EXPERIENCE AWARDS.txt",
-                "line": 200
+                "line": 202
               }
             }
           ]
@@ -232837,7 +232844,7 @@
     "encounterLevels": {
       "source": {
         "file": "ENCOUNTER LEVELS.txt",
-        "line": 23
+        "line": 25
       },
       "intro": [
         {
@@ -232863,6 +232870,13 @@
             "line": 11
           }
         },
+        "ogreErratumNote": {
+          "text": "Campaign ruling: The ogre example above predates the Monster Manual erratum that raised the ogre's CR to 3; the corpus uses the errata'd CR 3. With the errata'd ogre, the same EL 6 lookup yields three CR 3 creatures.",
+          "source": {
+            "file": "ENCOUNTER LEVELS.txt",
+            "line": 13
+          }
+        },
         "reverseProcedure": {
           "text": "For example, suppose you want to send ogres against a 6th-level party. The Monster Manual entry on ogres shows that they are CR 2. Looking at the \"6\" row in the \"Encounter Level\" column, you read across to the \"2\" entry and then check the top of that column to find that four CR 2 monsters make a good 6th-level encounter. To determine the Encounter Level of a group of monsters, reverse these steps (begin with the number of creatures, read down to find the CR for the creature, then look left to find the appropriate EL).",
           "source": {
@@ -232876,7 +232890,7 @@
           "text": "In general, if a creature's Challenge Rating is two lower than a given Encounter Level, then two creatures of that kind equal an encounter of that Encounter Level. Thus, a pair of frost giants (CR 9 each) is an EL 11 encounter. The progression holds of doubling the number of creatures for each drop of two places in their individual CR, so that four CR 7 creatures (say, four hill giants) are an EL 11 encounter, as are eight CR 5 creatures (such as shadow mastiffs). This calculation does not work, however, with creatures whose CR is 1 or lower, so be sure to use Table 3–1: Encounter Numbers for such encounters.",
           "source": {
             "file": "ENCOUNTER LEVELS.txt",
-            "line": 13
+            "line": 15
           },
           "crDropPerDoubling": 2,
           "notForCrOneOrLower": true
@@ -232885,7 +232899,7 @@
           "text": "Mixed Pair: When dealing with a creature whose Challenge Rating is only one lower than the intended EL, you can raise the EL by one by adding a second creature whose CR is three less than the desired EL. For example, a DM wants to set up an encounter with an aboleth (CR 7) for an 8th-level party. Two aboleths would be EL 9, and she wants an encounter of EL 8, so she decides to give the aboleth a companion or pet to raise the encounter to EL 8. Checking Table 3–1: Encounter Numbers, she finds that the entry for 8th-level encounters in the \"Mixed Pair\" column is \"7+5.\" This means that a CR 7 monster and a CR 5 monster together are an EL 8 encounter.",
           "source": {
             "file": "ENCOUNTER LEVELS.txt",
-            "line": 15
+            "line": 17
           },
           "crOffsetsFromEl": [
             1,
@@ -232896,21 +232910,21 @@
           "text": "In general, you can treat a group of creatures as a single creature whose CR equals the group's EL. For example, instead of having the PCs encounter one CR 4 creature (say, a brown bear), you could substitute two CR 2 creatures (a pair of black bears), whose EL together is 4. However, creatures whose CR is far below the party's level often provide no challenge at all, so don't substitute hordes of low-CR creatures for a single high-CR creature.",
           "source": {
             "file": "ENCOUNTER LEVELS.txt",
-            "line": 17
+            "line": 19
           }
         },
         "fractional": {
           "text": "Some monsters' CRs are fractions. For instance, a single orc (CR 1/2) is not a good challenge even for a 1st-level party. This means that you should either calculate XP as if the orc were CR 1, then divide by 2, or treat each pair of orcs encountered as a CR 1 monster.",
           "source": {
             "file": "ENCOUNTER LEVELS.txt",
-            "line": 19
+            "line": 21
           }
         },
         "dozenLimit": {
           "text": "Encounters with more than a dozen creatures are difficult to judge. If you need thirteen or more creatures to provide enough XP for a standard encounter, then those individual monsters are probably so weak that they don't make for a good encounter. That's why Table 3–1 doesn't have an entry larger than twelve for \"Number of Creatures.\"",
           "source": {
             "file": "ENCOUNTER LEVELS.txt",
-            "line": 21
+            "line": 23
           },
           "maxCount": 12
         }
@@ -232932,7 +232946,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 25
+              "line": 27
             }
           },
           {
@@ -232949,7 +232963,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 26
+              "line": 28
             }
           },
           {
@@ -232966,7 +232980,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 27
+              "line": 29
             }
           },
           {
@@ -232983,7 +232997,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 28
+              "line": 30
             }
           },
           {
@@ -233000,7 +233014,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 29
+              "line": 31
             }
           },
           {
@@ -233017,7 +233031,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 30
+              "line": 32
             }
           },
           {
@@ -233034,7 +233048,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 31
+              "line": 33
             }
           },
           {
@@ -233051,7 +233065,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 32
+              "line": 34
             }
           },
           {
@@ -233068,7 +233082,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 33
+              "line": 35
             }
           },
           {
@@ -233085,7 +233099,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 34
+              "line": 36
             }
           },
           {
@@ -233102,7 +233116,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 35
+              "line": 37
             }
           },
           {
@@ -233119,7 +233133,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 36
+              "line": 38
             }
           },
           {
@@ -233136,7 +233150,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 37
+              "line": 39
             }
           },
           {
@@ -233153,7 +233167,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 38
+              "line": 40
             }
           },
           {
@@ -233170,7 +233184,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 39
+              "line": 41
             }
           },
           {
@@ -233187,7 +233201,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 40
+              "line": 42
             }
           },
           {
@@ -233204,7 +233218,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 41
+              "line": 43
             }
           },
           {
@@ -233221,7 +233235,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 42
+              "line": 44
             }
           },
           {
@@ -233238,7 +233252,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 43
+              "line": 45
             }
           },
           {
@@ -233255,7 +233269,7 @@
             },
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 44
+              "line": 46
             }
           }
         ]
@@ -233266,21 +233280,21 @@
             "text": "So, what counts as a \"challenge\"? Since a game session probably includes many encounters, you don't want to make every encounter one that taxes the PCs to their limits. They would have to stop the adventure and rest for an extensive period after every fight, and that slows down the game.",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 48
+              "line": 50
             }
           },
           {
             "text": "An encounter with an Encounter Level (EL) equal to the PCs' level is one that should expend about 20% of their resources—hit points, spells, magic item uses, and so on. This means, on average, that after about four encounters of the party's level the PCs need to rest, heal, and regain spells. A fifth encounter would probably wipe them out.",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 50
+              "line": 52
             }
           },
           {
             "text": "The party should be able to take on many more encounters lower than their level but fewer encounters with ELs higher than their level. As a general rule, if the EL is two lower than the party's level, the PCs should be able to take on twice as many encounters before having to stop and rest. Two levels lower than that, and the number of encounters they can cope with doubles again, and so on. By contrast, an encounter of even one or two levels higher than the party level might tax the PCs to their limit, although with luck they might be able to take on two such encounters before needing to recover. Remember that when the EL is higher than the party level, the chance for PC fatality rises dramatically.",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 52
+              "line": 54
             }
           }
         ],
@@ -233296,7 +233310,7 @@
             "elRelativeToPartyLevel": "EL lower than party level",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 60
+              "line": 62
             }
           },
           {
@@ -233306,7 +233320,7 @@
             "elRelativeToPartyLevel": "Special (see below)",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 61
+              "line": 63
             }
           },
           {
@@ -233316,7 +233330,7 @@
             "elRelativeToPartyLevel": "EL equals that of party",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 62
+              "line": 64
             }
           },
           {
@@ -233326,7 +233340,7 @@
             "elRelativeToPartyLevel": "EL 1–4 higher than party level",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 63
+              "line": 65
             }
           },
           {
@@ -233336,7 +233350,7 @@
             "elRelativeToPartyLevel": "EL 5+ higher than party level",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 64
+              "line": 66
             }
           }
         ],
@@ -233365,7 +233379,7 @@
             "text": "Easy: The PCs win handily with little threat to themselves. The Encounter Level for the encounter is lower than the party level. The group should be able to handle an almost limitless number of these encounters.",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 66
+              "line": 68
             }
           },
           {
@@ -233374,7 +233388,7 @@
             "text": "Easy if Handled Properly: There's a trick to this kind of encounter—a trick the PCs must discover to have a good chance of victory. Find and eliminate the evil cleric with greater invisibility first so she stops bolstering the undead, and everything else about the encounter becomes much easier. If not handled properly, this kind of encounter becomes challenging or even very difficult.",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 68
+              "line": 70
             }
           },
           {
@@ -233383,7 +233397,7 @@
             "text": "Challenging: Most encounters seriously threaten at least one member of the group in some way. These are challenging encounters, about equal in Encounter Level to the party level. The average adventuring group should be able to handle four challenging encounters before they run low on spells, hit points, and other resources. If an encounter doesn't cost the PCs some significant portion of their resources, it's not challenging.",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 70
+              "line": 72
             }
           },
           {
@@ -233392,7 +233406,7 @@
             "text": "Very Difficult: One PC might very well die. The Encounter Level is higher than the party level. This sort of encounter may be more dangerous than an overpowering one, because it's not immediately obvious to the players that the PCs should flee.",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 72
+              "line": 74
             }
           },
           {
@@ -233401,13 +233415,13 @@
             "text": "Overpowering: The PCs should run. If they don't, they will almost certainly lose. The Encounter Level is five or more levels higher than the party level.",
             "source": {
               "file": "ENCOUNTER LEVELS.txt",
-              "line": 74
+              "line": 76
             }
           }
         ],
         "source": {
           "file": "ENCOUNTER LEVELS.txt",
-          "line": 58
+          "line": 60
         }
       }
     },
@@ -685430,6 +685444,13 @@
         "textPath": "/mechanics/experienceAwards/fractionRule/text",
         "sourcePath": "/mechanics/experienceAwards/fractionRule/source"
       },
+      "mechanics.experienceAwards/fractionRuleExtension": {
+        "title": "Fraction rule extension",
+        "kind": "reference",
+        "corePath": "/mechanics/experienceAwards/fractionRuleExtension",
+        "textPath": "/mechanics/experienceAwards/fractionRuleExtension/text",
+        "sourcePath": "/mechanics/experienceAwards/fractionRuleExtension/source"
+      },
       "mechanics.experienceAwards/workedExample": {
         "title": "Worked example",
         "kind": "reference",
@@ -685562,6 +685583,13 @@
         "corePath": "/mechanics/encounterLevels/multipleMonsters/example",
         "textPath": "/mechanics/encounterLevels/multipleMonsters/example/text",
         "sourcePath": "/mechanics/encounterLevels/multipleMonsters/example/source"
+      },
+      "mechanics.encounterLevels/multipleMonsters/ogreErratumNote": {
+        "title": "Ogre erratum note",
+        "kind": "reference",
+        "corePath": "/mechanics/encounterLevels/multipleMonsters/ogreErratumNote",
+        "textPath": "/mechanics/encounterLevels/multipleMonsters/ogreErratumNote/text",
+        "sourcePath": "/mechanics/encounterLevels/multipleMonsters/ogreErratumNote/source"
       },
       "mechanics.encounterLevels/multipleMonsters/reverseProcedure": {
         "title": "Reverse procedure",

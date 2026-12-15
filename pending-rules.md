@@ -14,51 +14,49 @@ The Epic Level Handbook's Table 3–8 (Epic Encounter Numbers), Table 3–9 (Epi
 Awards), and the surrounding prose ("Running an Epic Game", ch. 3) are task-authorized agent intake
 (2026-12-14), transcribed from three scans and **verified cell-by-cell against the DM's hand
 transcription (2026-12-14)**: Table 3–8 matches in all 108 cells; Table 3–9 matches in 539 of 540,
-the single variance being the adjudicated cell below. Remaining questions:
+the single variance being the adjudicated cell below. All items are resolved and recorded here for
+provenance:
 
 - **One deviant award cell (RESOLVED 2026-12-14):** the 37th-level row at CR 35 prints **5,500**
   where the printed formula (37 × 150) gives 5,550; both scans agree on the print. DM ruling: go
   with the formula — source-book editing is not trusted over its own printed math. The typed cell is
   **5,550** and the whole typed grid is formula-consistent; the printed 5,500 is kept here for
   provenance and is confirmed by the DM's copy (the print does read 5,500).
-- **Rows 31st–39th (and above 40th) have no printed table row:** the printed "Any" rule row (EL–1,
-  EL, EL+1 | EL–2 | … | EL–1 + EL–3) generates them, and the runtime instantiates it as printed
-  rule. Confirm that mechanical application is wanted for levels outside the printed rows.
+- **Rows 31st–39th (and above 40th) have no printed table row (RESOLVED 2026-12-14):** the printed
+  "Any" rule row generates them and the runtime instantiates it mechanically, as printed rule and
+  nothing invented. The DM confirmed this application.
 - **The "Pair" column duplicates "Two" in every printed row** (confirmed against the DM's copy):
   20/21/22-style pairs all resolve to the same EL as two creatures. Typed as printed; both keys are
   available.
 - **The row key prints "Party Level"** (confirmed against the DM's copy) where the DMG table's is
   "EL"; the runtime treats party level and EL as the same measure here, following the printed prose.
-- **One OCR wording variance** between scans ("The nature of an encounter need not change" vs "The
-  nature of the encounter…"); typed "of an encounter" (2 of 3 scans).
+- **One OCR wording variance (RESOLVED 2026-12-14):** the scans disagreed on "The nature of an
+  encounter" vs "the encounter" in the Epic Encounters prose; the DM's copy confirms **"an"**,
+  matching the typed text.
 
 ### Encounter and experience award questions
 
 The DMG experience-award and encounter-level tables (Tables 2–6, 3–1, 3–2) are transcribed and
-verified, but a few printed conflicts and gaps need the DM's call:
+verified; all items below are resolved by DM rulings (2026-12-14) and recorded here for provenance:
 
-- **Ogre Challenge Rating in the printed walkthrough:** the Encounter Numbers example ("four CR 2
-  monsters make a good 6th-level encounter") predates the Monster Manual erratum that raised the
-  ogre's CR to 3 (the corpus core uses the errata'd CR 3). The example is transcribed verbatim as
-  printed; if the errata'd CR is used instead, the same lookup gives three CR 3 creatures at EL 6.
-- **NPC Challenge Ratings table, 2003 vs. premium printing:** the 2003 printing lists the ogre NPC
-  rows as CR 3/3/11 (warrior 1) and CR 3/4/12 (fighter 1) and says the class-less ogre "has a CR of
-  2"; the premium printing lists CR 4/4/12 and CR 4/5/13 and says "CR of 3" (consistent with the
-  errata'd ogre). The corpus uses the premium values. The two printings also word the
-  associated/nonassociated class rule differently (2003: "add the creature's base CR to its total
-  class levels"). Decide whether the 2003 variant is worth a documented alternative.
-- **Fractional Challenge Ratings beyond 1/2:** the printed text only says to calculate XP as if a CR
-  1/2 creature were CR 1, then divide by 2 (or pair them as CR 1). The engine generalizes the
-  division to any 1/n CR and to numerators above 1 (2/3, 3/4) as printed-consistent arithmetic; that
-  generalization is not printed in as many words.
+- **Ogre Challenge Rating in the printed walkthrough (RESOLVED 2026-12-14):** the Encounter Numbers
+  example ("four CR 2 monsters make a good 6th-level encounter") predates the Monster Manual erratum
+  that raised the ogre's CR to 3. DM ruling: the example stays verbatim and a campaign-ruling note
+  in the canon (typed as `multipleMonsters.ogreErratumNote`) records that with the errata'd ogre the
+  same EL 6 lookup yields three CR 3 creatures.
+- **NPC Challenge Ratings table, 2003 vs. premium printing (RESOLVED 2026-12-14):** DM ruling:
+  premium printing only. The typed data keeps the premium (errata-consistent) values; the 2003 rows
+  and wording stay recorded here as the known variant.
+- **Fractional Challenge Ratings beyond 1/2 (RESOLVED 2026-12-14):** DM ruling: the generalization
+  is blessed as printed-consistent arithmetic (any m/n CR computes as CR m then divided by n, half
+  up). Recorded as a campaign ruling in the canon (typed as `fractionRuleExtension`); the printed
+  text names only CR 1/2.
 - **Encounter Difficulty table header (RESOLVED 2026-12-14):** the third column's header was not
   legible in the available scans. The DM's transcription confirms the printed header as "% of Total
   | Encounter | Description", now typed as printed (the typed column key stays
   `elRelativeToPartyLevel`); the rows and descriptions matched the DM's copy exactly.
-- **Ad hoc encounter example overlaps:** the printed Table 3–1 lists some groups at two ELs (four CR
-  1/2 creatures fit EL 2 and EL 3 cells); the ad hoc text ("four orcs EL 3, eight orcs EL 5") picks
-  the higher match without explaining why. The lookup returns every printed match and does not
-  smooth the overlap away.
+- **Ad hoc encounter example overlaps (RESOLVED 2026-12-14):** DM ruling: the lookup returns every
+  printed match and the DM chooses; nothing is smoothed or invented.
 
 ### Mounts and unusual body plans
 

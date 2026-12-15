@@ -3183,3 +3183,15 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   × CR 35 cell — the DM's copy confirms the print reads 5,500 (provenance as recorded) while the
   typed value remains 5,550 per the formula ruling. The epic transcription verification is complete;
   the remaining epic items are policy calls recorded in pending-rules.md.
+
+## 2026-12-14 — encounter and experience source questions resolved
+
+- Four DM rulings close the last open source questions on the experience/encounter feature: (1) the
+  pre-erratum ogre walkthrough example stays verbatim and gains a campaign-ruling note in the canon
+  (typed as `multipleMonsters.ogreErratumNote`) recording the errata'd CR 3 lookup (three CR 3
+  creatures at EL 6); (2) the NPC Challenge Ratings table keeps the premium printing only, the 2003
+  variant staying recorded in pending-rules.md; (3) the fractional-CR extension is blessed as
+  printed-consistent arithmetic (any m/n as CR m divided by n, half up) and recorded as a campaign
+  ruling in the canon (typed as `fractionRuleExtension`); (4) overlapping Table 3-1 cells keep
+  returning every printed match with the DM choosing - nothing smoothed. All items in
+  pending-rules.md's encounter/experience sections are now resolved.

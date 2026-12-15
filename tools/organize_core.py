@@ -1292,6 +1292,7 @@ def experience_awards_catalog():
         'participantsRule': paragraph('Only characters who take part in an encounter'),
         'summonsRule': paragraph('Do not award XP for creatures that enemies summon'),
         'fractionRule': paragraph('Some monsters are fractions of a Challenge Rating'),
+        'fractionRuleExtension': paragraph('Campaign ruling: The printed rule extends'),
         'workedExample': dict(
             paragraph('Example: A party of five PCs'),
             partyLevels=[3, 4, 4, 4, 5],
@@ -1469,6 +1470,7 @@ def encounter_levels_catalog():
         'multipleMonsters': {
             'balanceProcedure': paragraph('To balance an encounter with a party'),
             'example': paragraph('For example, suppose you want to send ogres'),
+            'ogreErratumNote': paragraph('Campaign ruling: The ogre example above'),
             'reverseProcedure': paragraph('To determine the Encounter Level of a group')},
         'combinationRules': {
             'doublingProgression': dict(
