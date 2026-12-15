@@ -8,6 +8,23 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — errata audit: core sourcebook errata vs canon and dnd-core
+
+The full v.3.5 core-book errata (PHB/DMG/MM) arrived in chat (`Errata.txt`, 69 entries) and was
+audited item-by-item against the canon and the typed core. The audit is a ledger, not a change
+batch: no canon text moved. Verdicts (`ERRATA-AUDIT.md`): 42 applied, 9 partial, 5 not-applied, 13
+not-held. Highlights: the corpus already reflects most Monster Manual creature fixes (the Change
+Shape family, the dinosaurs' replacement blocks, the gelatinous cube, zombie DR 5/slashing, the
+Weapon Finesse bonus-feat table for its eight held creatures) and the magic-item corrections
+(necklace prices, golem manuals, staff of life, arrow deflection, Table 8–1, the polymorph effect);
+the divergence set is the planetar (still lists polymorph (self only), no Change Shape), the epic
+ranger/druid companion text, the DR Ex/Su classification (absent from both layers), phasm and
+yuan-ti Alternate Form second sentences, the beholder/gauth bite +5, the lycanthrope Changing Form
+sentences, the mind flayer's Telepathy paragraph, and small deltas in Hardness, Vorpal, Wild Shape,
+Animal Shapes, and the girallon's rend value. Dispositions (apply vs keep-canon) await the batch
+ruling. `Errata.txt` transcription anomalies (planetar mislabeled, truncated zombie entry) are
+ledgered in the audit, never silently fixed.
+
 ## 2026-12-15 — Monster/nonepic feats and Control Shape intake
 
 The sixth intake batch: the Monster Skills and Feats chapter and the nonepic-feats section arrived
