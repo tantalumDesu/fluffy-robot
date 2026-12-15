@@ -176,10 +176,12 @@ silently filled from related creatures.
 ## Magic item price questions
 
 Source confirmation welcome; do not reconstruct. The typed catalogue holds the printed figures
-verbatim and marks each conflict. The six open groups (full derivations in MAGIC-ITEM-AUDIT.md):
+verbatim and marks each conflict. All groups resolved (full derivations in MAGIC-ITEM-AUDIT.md):
 
-- **Price/cost pairs whose own arithmetic does not balance** (market figure vs the figure the
-  printed cost implies, no obvious typo repair): Breastplate of Command 25,400 vs 21,600
+- **Price/cost pairs whose own arithmetic does not balance (RESOLVED 2026-12-14):** owner ruling:
+  hold both verbatim — where the print is internally inconsistent and no repair is provable, the
+  printed market price governs market value, the printed cost pair stands as printed, and the
+  mismatch stays flagged. Pinned group: Breastplate of Command 25,400 vs 21,600
   (`MAGICAL ARMOR.txt:199`), Celestial Armor 22,400 vs 25,100 (`:203`), Frost Brand 54,475 vs 54,613
   (`MAGICAL WEAPONS.txt:229`), Maul of the Titans 25,305 vs 18,305 (`WONDROUS ITEMS.txt:872`),
   Screaming Bolt 267 vs 253.5 (`MAGICAL WEAPONS.txt:279`), and Spined Shield 5,580 vs 5,527.5
