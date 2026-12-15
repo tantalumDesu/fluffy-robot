@@ -68,7 +68,8 @@ def new_encounter(actor_order, *, start_seconds=0, surprise_actors=None, encount
     return dict(order=actors, surpriseActors=aware, round=0 if aware is not None else 1,
                 index=-1, startSeconds=start_seconds, encounterId=uuid4().hex if encounter_id is None else encounter_id,
                 phase='between-turns', actions={}, pending={}, mountedByRiderId={}, actedActorIdsThisRound=[],
-                roundLedgerByActorId={}, pendingSwiftLossByActorId={})
+                roundLedgerByActorId={}, pendingSwiftLossByActorId={},
+                pendingDelayByActorId={}, pendingReadyByActorId={}, interruptedTurns=[])
 
 
 def encounter_clock(encounter):
@@ -99,23 +100,38 @@ def _next_turn_position(encounter):
     return state, actor
 
 
-def start_next_turn(encounter, *, condition_flags_by_actor=None, condition_flags_at_turn=None):
-    """Advance in initiative order and return (state, completed cast plans)."""
-    state, actor = _next_turn_position(encounter)
-    state.setdefault('actedActorIdsThisRound', []).append(actor)
+def _begin_turn(state, actor, *, base_budget=None, flags=(), mark_readied=None):
+    """Start ``actor``'s turn in place: budget, flags, and pending-cast pickup.
+
+    Shared by the initiative walk (`start_next_turn`) and the reorder flows
+    (`resume_delayed_action`, `trigger_ready`). A pending delay or untriggered
+    ready drops at "your next action" (SPECIAL INITIATIVE ACTIONS.txt,
+    Initiative Consequences of Delaying/Readying).
+    """
+    acted = state.setdefault('actedActorIdsThisRound', [])
+    if actor not in acted:
+        acted.append(actor)
     state['phase'] = 'start'
-    state['actions'] = dict(standard=1, move=int(state['round'] != 0), quickened=False, swift=1)
+    state['actions'] = (dict(base_budget) if base_budget is not None
+                        else dict(standard=1, move=int(state['round'] != 0),
+                                  quickened=False, swift=1))
     state['spentActions'] = []
     state['castingConsumedTurn'] = False
     state['turnBlockedByMountControl'] = False
+    state.get('pendingDelayByActorId', {}).pop(actor, None)
+    state.get('pendingReadyByActorId', {}).pop(actor, None)
+    if mark_readied is not None:
+        state['turnKind'] = 'readied'
+        state['readiedActionType'] = mark_readied
+    else:
+        state.pop('turnKind', None)
+        state.pop('readiedActionType', None)
     # An immediate action used off-turn spends this turn's swift (ACTIONS IN
     # COMBAT.txt, Immediate Action: "using an immediate action before your
     # turn is equivalent to using your swift action for the coming turn").
     if state.get('pendingSwiftLossByActorId', {}).pop(actor, None):
         state['spentActions'].append(['swift'])
-    flags = (condition_flags_at_turn(state, actor) if condition_flags_at_turn is not None
-             else (condition_flags_by_actor or {}).get(actor, ()))
-    apply_turn_conditions(state, flags)
+    apply_turn_conditions(state, flags, base_budget=state['actions'])
     if state['actions'].get('blocked') or 'allowed' in state['actions']:
         return state, []
     completed = []
@@ -136,10 +152,19 @@ def start_next_turn(encounter, *, condition_flags_by_actor=None, condition_flags
     return state, completed
 
 
-def apply_turn_conditions(state, flags):
+def start_next_turn(encounter, *, condition_flags_by_actor=None, condition_flags_at_turn=None):
+    """Advance in initiative order and return (state, completed cast plans)."""
+    state, actor = _next_turn_position(encounter)
+    flags = (condition_flags_at_turn(state, actor) if condition_flags_at_turn is not None
+             else (condition_flags_by_actor or {}).get(actor, ()))
+    return _begin_turn(state, actor, flags=flags)
+
+
+def apply_turn_conditions(state, flags, *, base_budget=None):
     """Recompute budgets from actions actually spent; never refund a spent action."""
-    budget = dict(standard=1, move=int(state['round'] != 0), quickened=state['actions'].get('quickened', False),
-                  swift=1)
+    budget = (dict(base_budget) if base_budget is not None
+              else dict(standard=1, move=int(state['round'] != 0),
+                        quickened=state['actions'].get('quickened', False), swift=1))
     spent = state.get('spentActions', ())
     flags = set(flags)
     for payment in spent:
@@ -227,6 +252,138 @@ def spend_action(encounter, action, *, movement_ft=None):
         entry['fiveFootStep'] = True
     state['phase'] = 'acting'
     return state
+
+
+def delay_action(encounter):
+    """Take no action now and delay (SPECIAL INITIATIVE ACTIONS.txt, DELAY).
+
+    The turn ends with nothing spent and the actor leaves the round's order of
+    battle until they take the delayed action (`resume_delayed_action`). The
+    delay expires if their next regular action comes first ("you don't get to
+    take a delayed action, though you can delay again"). Delaying never
+    interrupts anyone else's action.
+    """
+    if encounter['phase'] not in ('start', 'acting'):
+        raise ValueError('Not an available action phase or action type')
+    state = deepcopy(encounter)
+    actor = state['order'][state['index']]
+    if state.get('spentActions') or state.get('castingConsumedTurn'):
+        raise ValueError('Delaying means taking no action this turn')
+    if actor in state['pending']:
+        raise ValueError('Caster is occupied by a continuous cast')
+    state.setdefault('pendingDelayByActorId', {})[actor] = state['round']
+    if actor in state.get('actedActorIdsThisRound', []):
+        state['actedActorIdsThisRound'].remove(actor)
+    state['phase'] = 'end'
+    return state
+
+
+def pending_delay(encounter, actor_id):
+    """The round the actor's open delay was taken (falsy 0 counts), or None."""
+    return dict(encounter.get('pendingDelayByActorId', {})).get(actor_id)
+
+
+def resume_delayed_action(encounter, actor_id, *, condition_flags=()):
+    """Take the delayed action now, fixing the initiative result at this point.
+
+    The actor is inserted immediately after the count the encounter has
+    reached ("act then, thus fixing your new initiative count at that point")
+    and takes a normal turn. Requires the between-turns moment — delay cannot
+    interrupt anyone else's action (SPECIAL INITIATIVE ACTIONS.txt, DELAY).
+    """
+    if encounter['phase'] not in ('between-turns', 'end'):
+        raise ValueError("Delaying cannot interrupt anyone else's action")
+    if encounter.get('pendingDelayByActorId', {}).get(actor_id) is None:
+        raise ValueError('No delayed action is pending for this actor')
+    _require_member(encounter, actor_id)
+    state = deepcopy(encounter)
+    order = state['order']
+    old_idx = order.index(actor_id)
+    order.pop(old_idx)
+    if old_idx <= state['index']:
+        state['index'] -= 1
+    insert_at = state['index'] + 1
+    order.insert(insert_at, actor_id)
+    state['index'] = insert_at
+    return _begin_turn(state, actor_id, flags=tuple(condition_flags))
+
+
+def ready_action(encounter, action_type, *, trigger):
+    """Ready a standard, move, or free action (SPECIAL INITIATIVE ACTIONS.txt).
+
+    Readying is a standard action and does not provoke. `trigger` records the
+    caller's "conditions under which you will take it"; the prepared action
+    fires with `trigger_ready` before the actor's next action, or expires at
+    that turn ("you don't get to take a readied action, though you can ready
+    the same action again").
+    """
+    if action_type not in ('standard', 'move', 'free'):
+        raise ValueError('You can ready a standard action, a move action, or a free action')
+    if not isinstance(trigger, str) or not trigger.strip():
+        raise ValueError('Specify the conditions under which you will take the action')
+    state = spend_action(encounter, 'standard')
+    actor = state['order'][state['index']]
+    state.setdefault('pendingReadyByActorId', {})[actor] = dict(
+        actionType=action_type, trigger=trigger, readyRound=state['round'],
+        readyGameSeconds=encounter_clock(state)['gameSeconds'])
+    return state
+
+
+def pending_ready(encounter, actor_id):
+    """The actor's untriggered readied action record, or None."""
+    return dict(encounter.get('pendingReadyByActorId', {})).get(actor_id)
+
+
+def trigger_ready(encounter, actor_id, *, interrupt_actor_id, condition_flags=()):
+    """Take the readied action just before the action that triggers it.
+
+    The actor is reordered immediately ahead of `interrupt_actor_id` for the
+    rest of the encounter ("you act immediately ahead of the character whose
+    action triggered your readied action") and takes only the prepared action
+    (plus free actions and the usual five-foot step, which still refuses after
+    any other movement this round). Called during the interrupter's turn, the
+    interrupted turn is stashed and resumes at `end_turn` ("he continues his
+    actions once you complete your readied action"); called between turns, the
+    interrupter's turn proceeds next. The window is any time before the
+    readying actor's own next action (SPECIAL INITIATIVE ACTIONS.txt, READY).
+    """
+    if actor_id == interrupt_actor_id:
+        raise ValueError("The trigger must come from another character's activities")
+    _require_member(encounter, actor_id)
+    _require_member(encounter, interrupt_actor_id)
+    ready = encounter.get('pendingReadyByActorId', {}).get(actor_id)
+    if ready is None:
+        raise ValueError('No readied action is pending for this actor')
+    state = deepcopy(encounter)
+    interrupted = None
+    if state['phase'] in ('start', 'acting'):
+        current = state['order'][state['index']]
+        if current != interrupt_actor_id:
+            raise ValueError('The readied action fires just before the triggering action')
+        interrupted = dict(turnActorId=current, phase=state['phase'],
+                           actions=state['actions'],
+                           spentActions=list(state.get('spentActions', [])),
+                           castingConsumedTurn=state.get('castingConsumedTurn'),
+                           turnBlockedByMountControl=state.get('turnBlockedByMountControl'),
+                           turnKind=state.get('turnKind'),
+                           readiedActionType=state.get('readiedActionType'))
+    elif state['phase'] in ('between-turns', 'end'):
+        _, next_actor = _next_turn_position(state)
+        if next_actor != interrupt_actor_id:
+            raise ValueError('The readied action fires just before the triggering action')
+    else:
+        raise ValueError('Not an available action phase or action type')
+    order = state['order']
+    order.pop(order.index(actor_id))
+    order.insert(order.index(interrupt_actor_id), actor_id)
+    state['index'] = order.index(actor_id)
+    if interrupted is not None:
+        state.setdefault('interruptedTurns', []).append(interrupted)
+    base = dict(standard=1 if ready['actionType'] == 'standard' else 0,
+                move=1 if ready['actionType'] == 'move' else 0,
+                quickened=False, swift=0)
+    return _begin_turn(state, actor_id, base_budget=base, flags=tuple(condition_flags),
+                       mark_readied=ready['actionType'])
 
 
 def _require_member(encounter, actor_id):
@@ -365,7 +522,25 @@ def end_turn(encounter):
     state['phase'] = 'end'
     actor = state['order'][state['index']]
     pending = state['pending'].get(actor)
-    return state, [state['pending'].pop(actor)['plan']] if pending and pending.get('completeAtEnd') else []
+    completed = ([state['pending'].pop(actor)['plan']]
+                 if pending and pending.get('completeAtEnd') else [])
+    # A readied action that interrupted a turn hands the turn back at its end
+    # ("he continues his actions once you complete your readied action").
+    if state.get('turnKind') == 'readied' and state.get('interruptedTurns'):
+        saved = state['interruptedTurns'].pop()
+        state['index'] = state['order'].index(saved['turnActorId'])
+        state['phase'] = saved['phase']
+        state['actions'] = saved['actions']
+        state['spentActions'] = saved['spentActions']
+        state['castingConsumedTurn'] = saved['castingConsumedTurn']
+        state['turnBlockedByMountControl'] = saved['turnBlockedByMountControl']
+        if saved.get('turnKind') is None:
+            state.pop('turnKind', None)
+            state.pop('readiedActionType', None)
+        else:
+            state['turnKind'] = saved['turnKind']
+            state['readiedActionType'] = saved.get('readiedActionType')
+    return state, completed
 
 
 def interrupt_cast(encounter, actor):

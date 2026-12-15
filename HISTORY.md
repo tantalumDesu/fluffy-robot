@@ -3318,3 +3318,20 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
   passed every Law/Chaos spell - the printed keywords `Lawful`/`Chaotic` never matched the
   `law`/`chaos` axis ids - so an LG cleric could cast [Chaotic] spells. The keyword to axis bridge
   now reaches all four descriptors (pins added).
+
+## 2026-12-15 - Delay and Ready implemented from the DM's uploaded canon
+
+- The DM uploaded a fresh SPECIAL INITIATIVE ACTIONS.txt transcription to main (authoritative
+  intake): it restores three sentences the earlier transcription dropped (the Delay trade-off
+  "Delaying is useful... The price you pay is lost initiative", the readied-action doorway example,
+  and the door example for the five-foot step) and adds "spell-caster", "(page 223)" and "(see Table
+  7-5: Weapons)". Canon fixed to their copy; layout and punctuation normalized to the corpus
+  convention (paragraph lines, ASCII apostrophes, LF).
+- Delay and Ready are now implemented in the encounter machinery (tools/game_time.py):
+  delay_action/resume_delayed_action (take no action now, fix the new initiative count at the resume
+  point, never interrupt, expire at the actor's next action), ready_action/trigger_ready (readying
+  is a standard action that does not provoke; the prepared standard/move/free action fires just
+  before the triggering action, reorders the actor immediately ahead of the trigger source for the
+  rest of the encounter, interrupts mid-turn and hands the turn back at end_turn), and the five-foot
+  step follows the printed door example on the readying actor's own movement. Nine pins in
+  test_game_time.DelayAndReadyTest; the ENCOUNTER-AUDIT.md boundary note is updated.

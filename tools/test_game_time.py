@@ -2,10 +2,11 @@ import json
 import unittest
 
 from tools.effect_state import active_spells, apply_spell
-from tools.game_time import (claim_round_use, duration_timing, encounter_clock, end_turn, interrupt_cast,
-                             new_encounter, opportunity_spends, record_opportunity_spend, round_use_claimed,
-                             schedule_cast, schedule_downtime_cast, seconds, spend_action, start_next_turn,
-                             use_immediate_action)
+from tools.game_time import (claim_round_use, delay_action, duration_timing, encounter_clock, end_turn,
+                             interrupt_cast, new_encounter, opportunity_spends, pending_delay,
+                             pending_ready, ready_action, record_opportunity_spend, resume_delayed_action,
+                             round_use_claimed, schedule_cast, schedule_downtime_cast, seconds, spend_action,
+                             start_next_turn, trigger_ready, use_immediate_action)
 from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.spellbooks import learn_wizard_spells, new_spellbook
@@ -479,3 +480,164 @@ class OpportunityLedgerTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DelayAndReadyTest(unittest.TestCase):
+    """SPECIAL INITIATIVE ACTIONS.txt: Delay and Ready (DM intake 2026-12-15)."""
+
+    def test_delay_reorders_the_initiative_and_fixes_the_new_count(self):
+        enc = new_encounter(['a', 'b', 'c'])
+        state, _ = start_next_turn(enc)
+        state = delay_action(state)
+        self.assertEqual((pending_delay(state, 'a'), state['phase']), (1, 'end'))
+        self.assertEqual(state['actedActorIdsThisRound'], [])
+        state, _ = start_next_turn(state)          # b acts
+        state, _ = end_turn(state)
+        state, _ = resume_delayed_action(state, 'a')
+        self.assertEqual(state['order'], ['b', 'a', 'c'])
+        self.assertEqual(state['order'][state['index']], 'a')
+        self.assertEqual((state['actions']['standard'], state['actions']['move']), (1, 1))
+        state, _ = end_turn(state)
+        state, _ = start_next_turn(state)          # c
+        state, _ = end_turn(state)
+        state, _ = start_next_turn(state)          # round two: the new order holds
+        self.assertEqual((state['round'], state['order'][state['index']]), (2, 'b'))
+
+    def test_delay_expires_at_the_next_regular_action(self):
+        enc = new_encounter(['a', 'b', 'c'])
+        state, _ = start_next_turn(enc)
+        state = delay_action(state)
+        for _ in range(2):
+            state, _ = start_next_turn(state)
+            state, _ = end_turn(state)
+        state, _ = start_next_turn(state)          # a's old slot comes up
+        self.assertIsNone(pending_delay(state, 'a'))
+        self.assertEqual(state['actions']['move'], 1)  # a normal turn; "you can delay again"
+        again = delay_action(state)
+        self.assertEqual(pending_delay(again, 'a'), 2)
+
+    def test_delay_never_interrupts_and_needs_an_untouched_turn(self):
+        enc = new_encounter(['a', 'b', 'c'])
+        state, _ = start_next_turn(enc)
+        state = delay_action(state)
+        state, _ = start_next_turn(state)          # b's turn is live
+        with self.assertRaisesRegex(ValueError, 'interrupt'):
+            resume_delayed_action(state, 'a')
+        spent, _ = start_next_turn(new_encounter(['a', 'b']))
+        spent = spend_action(spent, 'move')
+        with self.assertRaisesRegex(ValueError, 'taking no action'):
+            delay_action(spent)
+
+    def test_ready_costs_the_standard_and_keeps_the_move(self):
+        enc = new_encounter(['a', 'b'])
+        state, _ = start_next_turn(enc)
+        state = ready_action(state, 'standard', trigger='if b closes')
+        self.assertEqual(state['actions'],
+                         {'standard': 0, 'move': 1, 'quickened': False, 'swift': 1})
+        self.assertEqual(pending_ready(state, 'a')['actionType'], 'standard')
+        with self.assertRaisesRegex(ValueError, 'standard action, a move action, or a free action'):
+            ready_action(state, 'attack', trigger='if b closes')
+        with self.assertRaisesRegex(ValueError, 'conditions under which'):
+            ready_action(state, 'standard', trigger='  ')
+        state = spend_action(state, 'move')        # the move action is still the actor's
+
+    def test_the_readied_action_fires_just_before_the_trigger_on_the_prepared_action_only(self):
+        enc = new_encounter(['a', 'b', 'c'])
+        state, _ = start_next_turn(enc)
+        state = ready_action(state, 'standard', trigger='if b closes')
+        state, _ = end_turn(state)
+        with self.assertRaisesRegex(ValueError, 'another character'):
+            trigger_ready(state, 'a', interrupt_actor_id='a')
+        with self.assertRaisesRegex(ValueError, 'No readied action'):
+            trigger_ready(state, 'b', interrupt_actor_id='a')
+        with self.assertRaisesRegex(ValueError, 'just before the triggering action'):
+            trigger_ready(state, 'a', interrupt_actor_id='c')
+        fired, _ = trigger_ready(state, 'a', interrupt_actor_id='b')
+        self.assertEqual(fired['order'], ['a', 'b', 'c'])
+        self.assertEqual(fired['order'][fired['index']], 'a')
+        self.assertEqual((fired['actions']['standard'], fired['actions']['move'],
+                          fired['actions']['swift']), (1, 0, 0))
+        with self.assertRaisesRegex(ValueError, 'full-round action requires both'):
+            spend_action(fired, 'full-round')
+        with self.assertRaisesRegex(ValueError, 'already spent'):
+            spend_action(fired, 'swift')
+        fired = spend_action(fired, 'standard')
+        with self.assertRaisesRegex(ValueError, 'already spent'):
+            spend_action(fired, 'standard')
+        fired, _ = end_turn(fired)
+        nxt, _ = start_next_turn(fired)
+        self.assertEqual(nxt['order'][nxt['index']], 'b')
+
+    def test_the_readied_action_interrupts_and_the_interrupted_turn_resumes(self):
+        enc = new_encounter(['a', 'b', 'c'])
+        ready_state, _ = start_next_turn(enc)
+        ready_state = ready_action(ready_state, 'move', trigger='if b attacks')
+        ready_state, _ = end_turn(ready_state)
+        b_turn, _ = start_next_turn(ready_state)
+        b_turn = spend_action(b_turn, 'move', movement_ft=30)
+        fired, _ = trigger_ready(b_turn, 'a', interrupt_actor_id='b')
+        self.assertEqual(fired['interruptedTurns'][0]['turnActorId'], 'b')
+        self.assertEqual(fired['order'], ['a', 'b', 'c'])
+        fired = spend_action(fired, 'move')
+        resumed, _ = end_turn(fired)
+        self.assertEqual(resumed['order'][resumed['index']], 'b')
+        self.assertEqual((resumed['phase'], resumed['actions']['standard'], resumed['spentActions']),
+                         ('acting', 1, [['move']]))
+        resumed = spend_action(resumed, 'standard')
+        resumed, _ = end_turn(resumed)
+        nxt, _ = start_next_turn(resumed)
+        self.assertEqual(nxt['order'][nxt['index']], 'c')
+
+    def test_the_readied_five_foot_step_follows_the_readying_actors_own_movement(self):
+        # SPECIAL INITIATIVE ACTIONS.txt: "if you move up to an open door and
+        # then ready an action to swing your sword at whatever comes near, you
+        # can't take a 5-foot step along with the readied action (since you've
+        # already moved in this round)."
+        enc = new_encounter(['a', 'b'])
+        state, _ = start_next_turn(enc)
+        state = spend_action(state, 'move', movement_ft=30)
+        state = ready_action(state, 'standard', trigger='if b comes near')
+        state, _ = end_turn(state)
+        fired, _ = trigger_ready(state, 'a', interrupt_actor_id='b')
+        with self.assertRaisesRegex(ValueError, 'five-foot step needs a round with no other movement'):
+            spend_action(fired, 'five-foot-step')
+        enc = new_encounter(['a', 'b'])
+        state, _ = start_next_turn(enc)
+        state = ready_action(state, 'standard', trigger='if b comes near')
+        state, _ = end_turn(state)
+        fired, _ = trigger_ready(state, 'a', interrupt_actor_id='b')
+        fired = spend_action(fired, 'five-foot-step')
+        fired = spend_action(fired, 'standard')
+
+    def test_pending_ready_expires_at_the_next_action(self):
+        enc = new_encounter(['a', 'b'])
+        state, _ = start_next_turn(enc)
+        state = ready_action(state, 'free', trigger='never')
+        state, _ = end_turn(state)
+        state, _ = start_next_turn(state)
+        state, _ = end_turn(state)
+        state, _ = start_next_turn(state)          # a's next action
+        self.assertIsNone(pending_ready(state, 'a'))
+
+    def test_the_next_round_readied_action_costs_the_regular_action(self):
+        enc = new_encounter(['b', 'c', 'a'])
+        state, _ = start_next_turn(enc)
+        state, _ = end_turn(state)                 # b
+        state, _ = start_next_turn(state)
+        state, _ = end_turn(state)                 # c
+        state, _ = start_next_turn(state)          # a readies at the last slot
+        state = ready_action(state, 'standard', trigger='if b acts')
+        state, _ = end_turn(state)
+        b_turn, _ = start_next_turn(state)         # round two: b first
+        self.assertEqual((b_turn['round'], b_turn['order'][b_turn['index']]), (2, 'b'))
+        fired, _ = trigger_ready(b_turn, 'a', interrupt_actor_id='b')
+        self.assertEqual(fired['order'], ['a', 'b', 'c'])
+        fired = spend_action(fired, 'standard')
+        b_turn, _ = end_turn(fired)
+        b_turn = spend_action(b_turn, 'move')
+        b_turn, _ = end_turn(b_turn)
+        nxt, _ = start_next_turn(b_turn)
+        self.assertEqual((nxt['round'], nxt['order'][nxt['index']]), (2, 'c'))
+        nxt, _ = end_turn(nxt)
+        last, _ = start_next_turn(nxt)
+        self.assertEqual((last['round'], last['order'][last['index']]), (3, 'a'))
