@@ -56,7 +56,7 @@ DIFFICULTY
 Sometimes, the PCs encounter something that's a pushover for them. At other times, an encounter is too difficult, and they have to run away. A well-constructed adventure has a variety of encounters at several different levels of difficulty. Table 3–2: Encounter Difficulty shows (in percentage terms) how many encounters of a certain difficulty an adventure should have.
 
 Table: Encounter Difficulty
-% of Total	Encounter Description	EL
+% of Total	Encounter	Description
 10%	Easy	EL lower than party level
 20%	Easy if handled properly	Special (see below)
 50%	Challenging	EL equals that of party

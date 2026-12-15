@@ -1438,6 +1438,9 @@ def encounter_levels_catalog():
             raise ValueError('Table 3-1 anchor mismatch at EL %d column %r' % (el, column))
 
     difficulty_heading = find_line('Table: Encounter Difficulty')
+    difficulty_header = rows[difficulty_heading + 1].split('\t')
+    if difficulty_header != ['% of Total', 'Encounter', 'Description']:
+        raise ValueError('Unexpected Table 3-2 header: %r' % (difficulty_header,))
     table_labels = ('Easy', 'Easy if handled properly', 'Challenging',
                     'Very difficult', 'Overpowering')
     difficulty_ids = [difficulty_id for _, difficulty_id in DIFFICULTY_DESCRIPTION_IDS]

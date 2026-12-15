@@ -49,9 +49,10 @@ verified, but a few printed conflicts and gaps need the DM's call:
   1/2 creature were CR 1, then divide by 2 (or pair them as CR 1). The engine generalizes the
   division to any 1/n CR and to numerators above 1 (2/3, 3/4) as printed-consistent arithmetic; that
   generalization is not printed in as many words.
-- **Encounter Difficulty table header:** the third column's header is not legible in the available
-  scans; its cells ("EL lower than party level", "Special (see below)", ...) make the content
-  unambiguous, and it is typed as `elRelativeToPartyLevel`.
+- **Encounter Difficulty table header (RESOLVED 2026-12-14):** the third column's header was not
+  legible in the available scans. The DM's transcription confirms the printed header as "% of Total
+  | Encounter | Description", now typed as printed (the typed column key stays
+  `elRelativeToPartyLevel`); the rows and descriptions matched the DM's copy exactly.
 - **Ad hoc encounter example overlaps:** the printed Table 3–1 lists some groups at two ELs (four CR
   1/2 creatures fit EL 2 and EL 3 cells); the ad hoc text ("four orcs EL 3, eight orcs EL 5") picks
   the higher match without explaining why. The lookup returns every printed match and does not
