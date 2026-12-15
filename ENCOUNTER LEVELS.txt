@@ -10,6 +10,8 @@ To balance an encounter with a party, determine the party's level (the average o
 
 For example, suppose you want to send ogres against a 6th-level party. The Monster Manual entry on ogres shows that they are CR 2. Looking at the "6" row in the "Encounter Level" column, you read across to the "2" entry and then check the top of that column to find that four CR 2 monsters make a good 6th-level encounter. To determine the Encounter Level of a group of monsters, reverse these steps (begin with the number of creatures, read down to find the CR for the creature, then look left to find the appropriate EL).
 
+Campaign ruling: The ogre example above predates the Monster Manual erratum that raised the ogre's CR to 3; the corpus uses the errata'd CR 3. With the errata'd ogre, the same EL 6 lookup yields three CR 3 creatures.
+
 In general, if a creature's Challenge Rating is two lower than a given Encounter Level, then two creatures of that kind equal an encounter of that Encounter Level. Thus, a pair of frost giants (CR 9 each) is an EL 11 encounter. The progression holds of doubling the number of creatures for each drop of two places in their individual CR, so that four CR 7 creatures (say, four hill giants) are an EL 11 encounter, as are eight CR 5 creatures (such as shadow mastiffs). This calculation does not work, however, with creatures whose CR is 1 or lower, so be sure to use Table 3–1: Encounter Numbers for such encounters.
 
 Mixed Pair: When dealing with a creature whose Challenge Rating is only one lower than the intended EL, you can raise the EL by one by adding a second creature whose CR is three less than the desired EL. For example, a DM wants to set up an encounter with an aboleth (CR 7) for an 8th-level party. Two aboleths would be EL 9, and she wants an encounter of EL 8, so she decides to give the aboleth a companion or pet to raise the encounter to EL 8. Checking Table 3–1: Encounter Numbers, she finds that the entry for 8th-level encounters in the "Mixed Pair" column is "7+5." This means that a CR 7 monster and a CR 5 monster together are an EL 8 encounter.
@@ -56,7 +58,7 @@ DIFFICULTY
 Sometimes, the PCs encounter something that's a pushover for them. At other times, an encounter is too difficult, and they have to run away. A well-constructed adventure has a variety of encounters at several different levels of difficulty. Table 3–2: Encounter Difficulty shows (in percentage terms) how many encounters of a certain difficulty an adventure should have.
 
 Table: Encounter Difficulty
-% of Total	Encounter Description	EL
+% of Total	Encounter	Description
 10%	Easy	EL lower than party level
 20%	Easy if handled properly	Special (see below)
 50%	Challenging	EL equals that of party

@@ -302,7 +302,8 @@ if __name__ == '__main__':
 
 
 # --- Epic Level Handbook Tables 3-8 and 3-9 (EPIC ENCOUNTERS.txt / EPIC
-# EXPERIENCE AWARDS.txt; hand-copied pins pending DM verification 2026-12-14).
+# EXPERIENCE AWARDS.txt; hand-copied pins, DM-verified cell-by-cell against
+# the DM's hand transcription 2026-12-14).
 
 EPIC_TABLE_3_9 = {
     21: (525, 788, 1050, 1575, 2100, 3150, 4200, 6300, 8400, 12600, 16800, 25200, 33600, 50400, 67200, '**', '**', '**', '**', '**', '**', '**', '**', '**', '**', '**', '**'),

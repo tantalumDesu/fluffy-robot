@@ -1292,6 +1292,7 @@ def experience_awards_catalog():
         'participantsRule': paragraph('Only characters who take part in an encounter'),
         'summonsRule': paragraph('Do not award XP for creatures that enemies summon'),
         'fractionRule': paragraph('Some monsters are fractions of a Challenge Rating'),
+        'fractionRuleExtension': paragraph('Campaign ruling: The printed rule extends'),
         'workedExample': dict(
             paragraph('Example: A party of five PCs'),
             partyLevels=[3, 4, 4, 4, 5],
@@ -1438,6 +1439,9 @@ def encounter_levels_catalog():
             raise ValueError('Table 3-1 anchor mismatch at EL %d column %r' % (el, column))
 
     difficulty_heading = find_line('Table: Encounter Difficulty')
+    difficulty_header = rows[difficulty_heading + 1].split('\t')
+    if difficulty_header != ['% of Total', 'Encounter', 'Description']:
+        raise ValueError('Unexpected Table 3-2 header: %r' % (difficulty_header,))
     table_labels = ('Easy', 'Easy if handled properly', 'Challenging',
                     'Very difficult', 'Overpowering')
     difficulty_ids = [difficulty_id for _, difficulty_id in DIFFICULTY_DESCRIPTION_IDS]
@@ -1466,6 +1470,7 @@ def encounter_levels_catalog():
         'multipleMonsters': {
             'balanceProcedure': paragraph('To balance an encounter with a party'),
             'example': paragraph('For example, suppose you want to send ogres'),
+            'ogreErratumNote': paragraph('Campaign ruling: The ogre example above'),
             'reverseProcedure': paragraph('To determine the Encounter Level of a group')},
         'combinationRules': {
             'doublingProgression': dict(
@@ -1511,8 +1516,9 @@ def epic_experience_awards_catalog():
 
     EPIC EXPERIENCE AWARDS.txt (Epic Level Handbook ch. 3, 'Running an Epic
     Game', pp. 120-121) is task-authorized agent intake (2026-12-14),
-    transcribed from three scans of the Epic Level Handbook and pending DM
-    verification against the DM's copy. The printed grid covers party levels
+    transcribed from three scans of the Epic Level Handbook and verified
+    cell-by-cell against the DM's hand transcription (2026-12-14). The printed
+    grid covers party levels
     21st-40th at CR 14-40 with the same '*'/'**' policy as the DMG table;
     every cell is typed as printed. The printed formulas (300/400/200 x the
     party level at CR = level/+1/-1, doubling per 2 CR up and halving per 2

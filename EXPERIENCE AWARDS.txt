@@ -44,6 +44,8 @@ Monsters Below CR 1
 
 Some monsters are fractions of a Challenge Rating. For instance, a single orc is not a good challenge for even a 1st-level party, although two might be. You could think of an orc as approximately CR 1/2. For these cases, calculate XP as if the creature were CR 1, then divide the result by 2.
 
+Campaign ruling: The printed rule extends to any fractional Challenge Rating m/n: calculate XP as if the creature were CR m, then divide the result by n (rounding half up). The printed text only names CR 1/2.
+
 Challenge Ratings for NPCs
 
 An NPC with a PC class has a Challenge Rating equal to the NPC's level. Thus, an 8th-level sorcerer is an 8th-level encounter. As a rule of thumb, doubling the number of foes adds 2 to the Encounter Level. Therefore, two 8th-level fighters are an EL 10 encounter. A party of four NPC 8th-level characters is an EL 12 encounter.
