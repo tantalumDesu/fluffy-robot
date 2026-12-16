@@ -6,9 +6,10 @@ Skill Points at Each Additional Level: 6 + Int modifier
 
 Spells: The ranger's caster level is equal to one-half his or her class level, as normal. The ranger's number of spells per day does not increase after 20th level.
 
+Animal Companion: The epic ranger's animal companion continues to increase in power as normal. For rangers above 41st level, consult the epic druid for details on how an animal companion's power level increases.
+
 Favored Enemy (Ex): The epic ranger gains one additional favored enemy (and his bonuses against all existing favored enemies go up by +1) every five levels after 20th (25th, 30th, and so on).
 
-Animal companion:  The epic ranger's animal companion continues to increase in power.  The ranger's effective druid level is half his or her ranger level.
 
 Bonus Feats: The epic ranger gains a bonus feat (selected from the list of epic ranger feats) every three levels after 20th.
 

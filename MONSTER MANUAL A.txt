@@ -138,9 +138,11 @@ A planetar's natural weapons, as well as any weapons it wields, are treated as g
 
 Regeneration: A planetar takes damage from evil-aligned weapons and from spells and effects with the evil descriptor.
 
+Change Shape (Su): A planetar can assume the form of any Small or Medium humanoid.
+
 Spell-Like Abilities: Caster level 17th. The save DCs are Charisma-based.
 
-At will—continual flame, dispel magic, holy smite (DC 20), invisibility (self only), lesser restoration (DC 18), remove curse (DC 19), remove disease (DC 19), remove fear (DC 17), speak with dead (DC 19); 3/day—blade barrier (DC 22), flame strike (DC 21), polymorph (self only), power word stun, raise dead, waves of fatigue;
+At will—continual flame, dispel magic, holy smite (DC 20), invisibility (self only), lesser restoration (DC 18), remove curse (DC 19), remove disease (DC 19), remove fear (DC 17), speak with dead (DC 19); 3/day—blade barrier (DC 22), flame strike (DC 21), power word stun, raise dead, waves of fatigue;
 
 1/day—earthquake (DC 24), greater restoration (DC 23), mass charm monster (DC 24), waves of exhaustion.
 

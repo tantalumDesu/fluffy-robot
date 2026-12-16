@@ -38,8 +38,8 @@ _GUARDS = (
     'assume elemental form twice per day',
     'she can do so three times per day',
     'change into a Huge elemental',
-    'Each time you use wild shape, you regain hit points as if you had rested '
-    'for a night',
+    'Each time you use wild shape, you regain lost hit points as if you had '
+    'rested for a night',
     "a standard action and doesn't provoke an attack of opportunity",
     '1 hour per druid level',
 )

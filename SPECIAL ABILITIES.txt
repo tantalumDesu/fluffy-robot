@@ -136,6 +136,15 @@ Some magical creatures have the supernatural ability to instantly heal damage fr
 
 The numerical part of a creature's damage reduction is the amount of hit points the creature ignores from normal attacks. Usually, a certain type of weapon can overcome this reduction. This information is separated from the damage reduction number by a slash. Damage reduction may be overcome by special materials, by magic weapons (any weapon with a +1 or higher enhancement bonus, not counting the enhancement from masterwork quality), certain types of weapons (such as slashing or bludgeoning), and weapons imbued with an alignment. If a dash follows the slash then the damage reduction is effective against any attack that does not ignore damage reduction.
 
+Damage Reduction is either extraordinary (Ex) or supernatural (Su). Use the following guidelines if it is not specified.
+
+* DR X/slashing, piercing, or bludgeoning should be (Ex)
+* DR X/adamantine should be (Ex)
+* DR X/-- should be (Ex)
+* DR X/silver or cold iron should be (Su)
+* DR X/magic should be (Su)
+* DR X/chaotic, lawful, holy, or unholy should be (Su)
+
 Ammunition fired from a projectile weapon with an enhancement bonus of +1 or higher is treated as a magic weapon for the purpose of overcoming damage reduction. Similarly, ammunition fired from a projectile weapon with an alignment gains the alignment of that projectile weapon (in addition to any alignment it may already have).
 
 Whenever damage reduction completely negates the damage from an attack, it also negates most special effects that accompany the attack, such as injury type poison, a monk's stunning, and injury type disease. Damage reduction does not negate touch attacks, energy damage dealt along with an attack, or energy drains. Nor does it affect poisons or diseases delivered by inhalation, ingestion, or contact.

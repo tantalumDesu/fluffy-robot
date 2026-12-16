@@ -136,7 +136,8 @@ class TitleAbsorptionTest(unittest.TestCase):
         self.assertEqual(creatures['hoary-steed']['vulnerabilities'], ['fire'])
         self.assertEqual(creatures['hoary-steed']['spellResistance'], 20)
         self.assertEqual(creatures['hoary-steed']['damageReduction'],
-                         dict(amount=5, damageType='magic and cold iron'))
+                         dict(amount=5, damageType='magic and cold iron',
+                              kind='supernatural'))
 
 
 class GroupIntroTest(unittest.TestCase):

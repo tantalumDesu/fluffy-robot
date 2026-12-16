@@ -36,6 +36,9 @@ if __package__:
     from .source_text import normalized, spell_sources
     from .effect_policy import POLICY, annotate
     from .condition_cures import catalog as cure_catalog
+    from .statblock_fields import damage_reduction_kind
+    from .epic_magic_items import (artifacts_epic, catalog as epic_magic_items_catalog,
+                                intelligent_items_epic)
     from . import summon_templates
     from . import elementals
     from . import outsiders
@@ -100,6 +103,9 @@ else:
     from source_text import normalized, spell_sources
     from effect_policy import POLICY, annotate
     from condition_cures import catalog as cure_catalog
+    from statblock_fields import damage_reduction_kind
+    from epic_magic_items import (artifacts_epic, catalog as epic_magic_items_catalog,
+                               intelligent_items_epic)
     import summon_templates
     import elementals
     import outsiders
@@ -1228,6 +1234,9 @@ def creatures():
 
 # Explicit bounds for multi-paragraph features; unlisted end means one source line.
 CLASS_TEXT_BOUNDS = {
+    'druid': {'wild-shape': ('Wild Shape (Su):', 'A Thousand Faces (Su):')},
+    'epic-druid': {'animal-companion': ('Animal Companion:', 'Wild Shape:')},
+    'epic-ranger': {'animal-companion': ('Animal Companion:', 'Favored Enemy (Ex):')},
     'bard': {'suggestion': ('Suggestion (Sp):', 'Inspire Greatness (Su):')},
     'epic-sorcerer': {'familiar': ('Familiar:', None)},
     'epic-wizard': {'familiar': ('Familiar:', None)},
@@ -2762,6 +2771,27 @@ def custody_catalog(items):
                 source=source(file, heading=heading))
 
 
+# The Monster Manual erratum classifies damage reduction as extraordinary or
+# supernatural "if it is not specified". These are the printed guidelines
+# verbatim; damage types the guidelines do not name (good, evil, epic) stay
+# unclassified rather than inferred (ERRATA-AUDIT.md).
+def stamp_damage_reduction_kinds(node):
+    """Walk the built core and classify every typed damage reduction."""
+    if isinstance(node, dict):
+        reduction = node.get('damageReduction')
+        if isinstance(reduction, dict) and reduction.get('damageType'):
+            kind = damage_reduction_kind(reduction['damageType'])
+            if kind:
+                reduction['kind'] = kind
+            else:
+                reduction.pop('kind', None)
+        for value in node.values():
+            stamp_damage_reduction_kinds(value)
+    elif isinstance(node, list):
+        for value in node:
+            stamp_damage_reduction_kinds(value)
+
+
 def trade_catalog():
     file = 'COIN AND TRADE.txt'
     coin_heading = 'Table: Coin Denominations'
@@ -3214,6 +3244,15 @@ def build(old):
         category='feat-selection', status='structured', source=source('RULES.txt', heading='FEAT SELECTION UNIQUENESS'),
         mechanic={'kind': 'feat-selection', 'defaultMaxTakes': 1, 'evaluateAt': 'selection-level',
                   'countGrantedFeats': True, 'unknownPrerequisitePolicy': 'needs-review'}))
+    dr_rule_id = 'damage-reduction-type-classification'
+    groups['mechanics']['rules'] = [rule for rule in groups['mechanics']['rules'] if rule['id'] != dr_rule_id]
+    groups['mechanics']['rules'].append(dict(id=dr_rule_id, name='Damage Reduction Type Classification',
+        category='combat', status='structured', source=source('SPECIAL ABILITIES.txt', heading='DAMAGE REDUCTION'),
+        mechanic={'kind': 'damage-reduction-classification',
+                  'extraordinaryTypes': ['slashing', 'piercing', 'bludgeoning', 'adamantine', 'none'],
+                  'supernaturalTypes': ['silver', 'cold iron', 'magic', 'chaotic', 'lawful', 'holy', 'unholy'],
+                  'unaddressedTypesStayUnclassified': True,
+                  'appliedWhen': 'not specified'}))
     feat_records = encode_feats(index(feats()),
                                 table('EPIC FEATS.txt', 'Table: Normal Maximum Spellcasting Prerequisites'))
     epic_file = 'EPIC FEATS.txt'
@@ -3572,7 +3611,9 @@ def build(old):
             items[item_id]['weightLb'] = curse['weightLb']
     link_cursed_items(items, lines, source)
     intelligent_rules = intelligent_item_catalog(lines, source)
+    intelligent_rules = {**intelligent_rules, 'epic': intelligent_items_epic(lines, source)}
     artifact_records = artifact_catalog(lines, source)
+    artifact_records = {**artifacts_epic(lines, source), **artifact_records}
     for key, artifact_record in artifact_records.items():
         item_id = artifact_record['itemId']
         if item_id not in items:
@@ -3868,7 +3909,8 @@ def build(old):
                          'prerequisitePolicy': dict(abilityScoreBasis='baseline', temporaryEnhancementsQualify=False,
                              explicitBaselineField='baselineAbilityScores', legacyBaselineField='abilityScores',
                              source=source('RULES.txt', heading='CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT'))},
-                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'intelligentItemRules': intelligent_rules, 'artifactsById': artifact_records, 'magicItemCreation': {**magic_item_creation_catalog(lines, source, slug, items), **creation_rules}, 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
+                inventory={'itemsById': items, 'purchaseRules': purchase_catalog(items), 'skillTools': skill_tool_catalog(items, lines, source), 'weaponSheetRules': item_weapon_catalog(lines, source), 'tradeRules': trade_catalog(), 'custodyRules': custody_catalog(items), 'magicAccessoryTables': accessory_tables, 'wondrousItemTables': wondrous_tables, 'specificCursedItemsById': cursed_items, 'intelligentItemRules': intelligent_rules, 'artifactsById': artifact_records, 'magicItemCreation': {**magic_item_creation_catalog(lines, source, slug, items), **creation_rules},
+                'epicMagicItems': epic_magic_items_catalog(lines, source), 'equipmentSlots': equipment_slots, 'fallbackWeaponId': 'weapon:unarmed-strike', 'packAnimalsById': pack, 'carryingCapacity': capacity, 'pulledVehicleRules': vehicle_rules, 'equipmentSizeRules': equipment_size_rules, 'encumbranceByBand': encumbrance, 'weaponAlignmentPropertiesById': weapon_alignment_properties},
                 companions={'creaturesById': companions, 'sharedCreatureOptionsById': shared_options, 'improvedFamiliarOptionsById': improved_familiars,
                             'summonTemplatesById': summon_templates.catalog(),
                             'dmTemplatesById': dm_templates,
@@ -3915,8 +3957,9 @@ def build(old):
                                 multiattack=dict(featId='multiattack', fallbackAttackPenalty=-5, source=source('DRUID.txt', heading='Multiattack')),
                                 bonusHitDice=dict(kind='racial', dieSides=8, babAsClassId='druid', skillProgressionTypeId='animal',
                                     source=source('DRUID.txt', heading='Bonus HD'))),
-                            'animalCompanionEpic': dict(afterEffectiveLevel=20, interval=3, bonusHitDice=2,
-                                strengthDexterityAdjustment=1, bonusTricks=1, source=source('EPIC DRUID.txt', heading='Animal Companion')),
+                            'animalCompanionEpic': dict(afterEffectiveLevel=18, interval=3, bonusHitDice=2,
+                                naturalArmorAdjustment=2, strengthDexterityAdjustment=1, bonusTricks=1,
+                                source=source('EPIC DRUID.txt', heading='Animal Companion')),
                             'animalCompanionAdvancement': list(advancement('DRUID.txt', ('bonusHitDice', 'naturalArmorAdjustment', 'strengthDexterityAdjustment', 'bonusTricks'))),
                             'paladinMountService': paladin_mount_service(),
                             'paladinMountAdvancement': list(advancement('PALADIN.txt', ('bonusHitDice', 'naturalArmorAdjustment', 'strengthAdjustment', 'intelligence'))),
@@ -3933,6 +3976,7 @@ def build(old):
                 sources={path.name: {'file': path.name} for path in sorted(ROOT.glob('*.txt'))})
 
     result['ruleTooltips'] = build_tooltips(result)
+    stamp_damage_reduction_kinds(result)
     return result
 
 

@@ -348,6 +348,9 @@ In addition to being highly intelligent, wholly evil, and terribly sadistic, min
 A mind flayer is about the same height and weight as a human.
 
 Mind flayers speak Undercommon but prefer to communicate telepathically.
+
+Telepathy (Su): A mind flayer can communicate telepathically with any other creature within 100 ft. that has a language.
+
 COMBAT
 
 Mind flayers like to fight from a distance, using their psionic abilities, particularly mind blast. If pressed into melee combat, a mind flayer lashes its enemies with the tentacles ringing its mouth.

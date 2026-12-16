@@ -1042,7 +1042,7 @@ Yuan-ti are geniuses and fight as such. They plan elaborate traps and utilize th
 
 In a mixed group, the least valuable and powerful attack first. This means that the purebloods go before the halfbloods, which go before the abominations. The group leader may order particular members forward before others if that makes for better strategy.
 
-Alternate Form (Sp): All yuan-ti can assume the form of a Tiny to Large viper (see the Snake entry, page 280) as a psionic ability. This ability is similar to a polymorph spell (caster level 19th), but a yuan-ti does not regain any hit points for changing form, and it can only assume viper forms. The yuan-ti loses its natural weapons (if any) and gains the natural weapon of the viper form it assumes. If the yuan-ti has a poisonous bite of its own, it uses its own or the viper's poison, whichever is more potent.
+Alternate Form (Sp): All yuan-ti can assume the form of a Tiny to Large viper (see the Snake entry, page 280) as a psionic ability. The yuan-ti loses its natural weapons (if any) and gains the natural weapon of the viper form it assumes. If the yuan-ti has a poisonous bite of its own, it uses its own or the viper's poison, whichever is more potent.
 
 Detect Poison (Sp): All yuan-ti have the psionic ability to detect poison as the spell (caster level 6th).
 YUAN-TI CHARACTERS

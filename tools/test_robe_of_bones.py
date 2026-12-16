@@ -78,7 +78,8 @@ class UndeadRegistryTest(unittest.TestCase):
         self.assertEqual(goblin['abilityScores'], dict(str=11, dex=17, con=None,
                                                        int=None, wis=10, cha=1))
         self.assertEqual(goblin['damageReduction'], dict(amount=5,
-                                                         damageType='bludgeoning'))
+                                                         damageType='bludgeoning',
+                                                         kind='extraordinary'))
         self.assertIn('immunity to cold', goblin['specialQualityNames'])
         self.assertIn('the SRD goblin', goblin['derivation']['base'])
         commoner = FIGURES['human-commoner-skeleton-medium']
@@ -91,7 +92,8 @@ class UndeadRegistryTest(unittest.TestCase):
                          (13, '1/2'))
         self.assertEqual(gzombie['attackText'], 'Slam +2 melee (1d4+1)')
         self.assertEqual(gzombie['damageReduction'], dict(amount=5,
-                                                          damageType='slashing'))
+                                                          damageType='slashing',
+                                                          kind='extraordinary'))
         self.assertIn('Single actions only', gzombie['specialQualityNames'])
         wzombie = FIGURES['wolf-zombie-medium']
         self.assertEqual(wzombie['hitDiceText'], '4d12+3 (29 hp)')

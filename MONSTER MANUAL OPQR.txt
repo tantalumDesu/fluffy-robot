@@ -485,7 +485,7 @@ Amorphous (Ex): A phasm in its natural form has immunity to poison, sleep, paral
 
 Resilient (Ex): A phasm has a +4 racial bonus on Fortitude and Reflex saves (included in the statistics block).
 
-Alternate Form (Su): A phasm can assume any form of Large size or smaller as a standard action. This ability functions as a polymorph spell cast on itself (caster level 15th), except that the phasm does not regain hit points for changing form. A phasm can remain in its alternate form until it chooses to assume a new one or return to its natural form.
+Alternate Form (Su): A phasm can assume any form of Large size or smaller as a standard action. A phasm can remain in its alternate form until it chooses to assume a new one or return to its natural form.
 
 Tremorsense (Ex): A phasm can automatically sense the location of anything within 60 feet that is in contact with the ground, so long as it is touching the ground itself.
 

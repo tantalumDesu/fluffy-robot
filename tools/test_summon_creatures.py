@@ -307,7 +307,7 @@ class TypedDefensesTest(unittest.TestCase):
                          dict(spellResistance=19))
         self.assertEqual(self.defenses_of('outsiders', 'balor'),
                          dict(spellResistance=28,
-                              damageReduction=dict(amount=15, damageType='cold iron and good'),
+                              damageReduction=dict(amount=15, damageType='cold iron and good', kind='supernatural'),
                               energyResistance=dict(acid=10, cold=10),
                               immunities=['electricity', 'fire', 'poison']))
         self.assertEqual(self.defenses_of('outsiders', 'vrock'),
@@ -317,7 +317,7 @@ class TypedDefensesTest(unittest.TestCase):
                               immunities=['electricity', 'poison']))
         self.assertEqual(self.defenses_of('outsiders', 'night-hag'),
                          dict(spellResistance=25,
-                              damageReduction=dict(amount=10, damageType='cold iron and magic'),
+                              damageReduction=dict(amount=10, damageType='cold iron and magic', kind='supernatural'),
                               immunities=['fire', 'cold', 'charm', 'sleep', 'fear']))
         self.assertEqual(self.defenses_of('outsiders', 'djinni'),
                          dict(immunities=['acid']))  # the SRD djinni has no SR
@@ -333,11 +333,11 @@ class TypedDefensesTest(unittest.TestCase):
 
     def test_elemental_defenses(self):
         self.assertEqual(self.defenses_of('elementals', 'fire-elemental-elder'),
-                         dict(damageReduction=dict(amount=10, damageType='–'),
+                         dict(damageReduction=dict(amount=10, damageType='–', kind='extraordinary'),
                               immunities=['fire'], vulnerabilities=['cold']))
         self.assertEqual(self.defenses_of('elementals', 'earth-elemental-small'), {})
         self.assertEqual(self.defenses_of('elementals', 'crysmal'),
-                         dict(damageReduction=dict(amount=5, damageType='bludgeoning'),
+                         dict(damageReduction=dict(amount=5, damageType='bludgeoning', kind='extraordinary'),
                               energyResistance=dict(electricity=15),
                               immunities=['fire', 'cold']))
         self.assertEqual(self.defenses_of('elementals', 'thoqqua'),

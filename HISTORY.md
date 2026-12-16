@@ -8,6 +8,129 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — epic magic items intake, slice 7 of 7: artifacts typed
+
+`inventory.artifactsById` extended with the chapter's fifteen artifacts (7 minor, 8 major), merged
+into the existing DMG artifact home in its reference-only shape (tier, itemId, resolution);
+apostrophe slugs follow the DMG style. Artifact trailers use the unpriced `Caster Level: ; Weight:`
+form, and the Iron Gauntlet of Hextor carries no stat line at all - both as transcribed. Four pins
+in tools/test_epic_magic_items.py (27 total across the intake). The seven-slice plan is complete:
+CREATING EPIC MAGIC ITEMS.txt is typed end to end. Awaiting merge instructions for PR #103.
+
+## 2026-12-15 — epic magic items intake, slice 6 of 7: intelligent items typed
+
+`inventory.intelligentItemRules.epic` typed from the INTELLIGENT ITEMS section, extending the
+existing intelligent-item home: Tables 4-26 through 4-35 (the 1d4 mental-ability assignment roll;
+the capabilities roll with typed primary/extraordinary/awesome counts and the held
+`Roll again, but add 1d6` instruction row; alignment; communication; 24 primary, 27 extraordinary,
+and 21 awesome power rows; purpose and special-purpose powers; and the attribute-to-points Item Ego
+table). The section's prose rules are anchored as sources. Four pins in
+tools/test_epic_magic_items.py (23 total). Slice 7 (artifacts) pending.
+
+## 2026-12-15 — epic magic items intake, slice 5 of 7: slot items typed
+
+`inventory.epicMagicItems.slotItems` typed from the RINGS/RODS/SCROLLS/STAFFS/WONDROUS sections:
+Tables 4-18 through 4-25, with 4-22 and 4-23 as ten-section series (10th- through 19th-level spell
+sections; Metamagic (1) through (10)); and the named items with creation trailers (12 epic rings, 15
+epic rods, 13 epic staffs, 15 epic wondrous items). Held transcription state pinned rather than
+fixed: Table 4-18's d% gap 16-18, Table 4-19's overlapping `01-08`/`05-16` rows, and the Epic
+Protection trailer's three garbles (`20th:` colon, `(+3)` where `(+8)` reads, `1,620.000` period) —
+plus the Nightmares `or At the effects` garble ledgered. Four pins in tools/test_epic_magic_items.py
+(19 total). Slices 6-7 pending.
+
+## 2026-12-15 — epic magic items intake, slice 4 of 7: weapons typed
+
+`inventory.epicMagicItems.weapon` typed from the WEAPONS section: Tables 4-9 through 4-17 with typed
+value columns, the Table 4-14 nested ammunition sub-rows (Arrows, Bolts, Bullets under the
+Ammunition parent), 15 epic weapon special abilities with trailers, and the 12 specific weapons with
+their creation trailers. Held transcription state is preserved in the typed data itself: the Table
+4-15 `98-100 Roll twice again 2` row lost its tab (flagged `heldTranscription`), and Table 4-17's
+Finaldeath row prints the reversed range `79-64` (the ladder implies 79-84) — pinned as-is, not
+fixed. Two more garbles ledgered (`Axe, ore double` at :357; `rol1 again` at :440). Six pins in
+tools/test_epic_magic_items.py (15 total). Slices 5-7 pending.
+
+## 2026-12-15 — epic magic items intake, slice 3 of 7: armor and shields typed
+
+`inventory.epicMagicItems.armor` typed from the ARMOR section: Tables 4-2 through 4-8 each
+range-complete over d% 1-100 with typed value columns (gp prices, +N modifiers) and the footnote
+lines held; 11 epic armor/shield special abilities with name, verbatim description, and trailer
+fields (tiered caster levels kept as printed); and the 6 specific armors and shields with their
+creation trailers (Antimagic Armor through Warlord's Breastplate, Cost to Create included where
+printed). Two more transcription anomalies held and ledgered (the `21st(20/+4)` missing space at
+:207; the Celestial Battalion color table's `11-80` Red range garble at :256 — the Dragonskin
+table's 71-80 row shows the intended range). Five pins in tools/test_epic_magic_items.py (9 total).
+Slices 4-7 pending.
+
+## 2026-12-15 — epic magic items intake, slice 2 of 7: random generation typed
+
+The RANDOM EPIC MAGIC ITEMS procedure and tables are typed into
+`inventory.epicMagicItems.randomGeneration`: Table 4-1 range-complete over d% 1-100 (armor and
+shields through wondrous items, each row carrying its follow-up table reference), the no-epic-
+potions/no-epic-wands rule (potions cap at 3rd-level spells, wands at 4th), and the three
+special-quality d% tables (armor/shields/rings/rods/staffs/wondrous; ranged; melee), each
+range-complete over 1-100. Two more transcription anomalies held in the ledger (step 4's unclosed
+parenthesis; the `Armor, Shields. Rings` period). The Rods row's garbled `Table 4-1 9` reference is
+**fixed to `Table 4-19`** per the user ruling ("it's Table 4-19 as is probably obvious"), with the
+adjudication recorded in `EPIC-MAGIC-ITEMS-AUDIT.md`. Four pins in `test_epic_magic_items.py`.
+Slices 3-7 pending.
+
+## 2026-12-15 — epic magic items intake, slice 1 of 7: creation process typed
+
+The uploaded ELH chapter `CREATING EPIC MAGIC ITEMS.txt` (1,547 lines) is intaken as canon verbatim
+modulo normalization (CRLF → LF, `’` → `'` ×226, trailing whitespace ×11 — ledgered in
+`EPIC-MAGIC-ITEMS-AUDIT.md`, which also carries the 7-slice plan and the held transcription
+anomalies: "ids spells" at :789, "Table 4–1 9" at :45, the `712,000 gp, Only multiply` comma splice,
+and two double spaces). Slice 1 types the creation process into
+`inventory.magicItemCreation.epicCrafting`, every value anchored to the canon: minimum caster level
+for 10th+-level spells = 11 + spell level (CL 21st at 10th, CL 28th at 17th); the prerequisite pair
+rule (Craft Staff + Craft Epic Staff → `craft-staff` + `craft-epic-staff`, both in `feats.byId`);
+the ×10 market-price multiplier on the beyond-limit characteristic's portion only (belt +6 = 36,000
+gp; +8 Str = 640,000 gp; +8 Str & +6 Con = 712,000 gp with the Con portion doubled, not ×10); and
+the XP formulas (÷100 + 10,000 XP for items, ÷25 + 1,000 XP for epic scrolls — ring of epic
+protection +10 → 30,000 XP, quickened antimagic field scroll 5,250 gp → 1,210 XP). Four pins in
+`test_magic_item_creation.py`. Slices 2–7 (random tables, armor, weapons, slot items, intelligent
+items, artifacts) pending.
+
+## 2026-12-15 — errata application: the 14 divergent items reach the errata'd state
+
+Per the batch ruling ("apply all errata — everything ledgered in ERRATA-AUDIT.md"), the 5
+not-applied + 9 partial items were applied to canon: the DR guideline paragraph and type bullets
+land in `SPECIAL ABILITIES.txt` with the classification typed as `damageReduction.kind`
+(`extraordinary`/`supernatural`; types the guideline does not address stay unclassified) and
+recorded as `mechanics.rules.damage-reduction-type-classification`; `EPIC DRUID.txt` and
+`EPIC RANGER.txt` carry the errata'd companion paragraphs and `progression.animalCompanionEpic` is
+the typed ladder 18/3 (+2 HD, +2 natural armor, +1 Str/Dex, +1 trick); phasm and yuan-ti lose the
+second Change Shape sentence; `MAGICAL WEAPONS.txt` loses the hardness first sentence and
+`MAGICAL WEAPON TABLES.txt` gains the vorpal reroll clause; wild shape gains "(see the Monster
+Manual)" and "regain **lost** hit points"; Animal Shapes gains "in the Monster Manual"; the planetar
+gains Change Shape (Su) and loses polymorph; the girallon paragraph reads 2d4+9 (only
+`MONSTER MANUAL G.txt:741` was wrong — `ANIMALS.txt:415` was already right); the beholder's bite is
++7 (2d4) and the gauth's +3 (1d6–1) per the "+5 to its bite attacks" rule (the beholder line was
+`+2 (2d4)`, not `–2`); Changing Form's sentences 3–5 are deleted; and the mind flayer gains the
+"Telepathy (Su): …within 100 ft. that has a language." paragraph. `ERRATA-AUDIT.md` §7 records the
+per-item dispositions plus the two corrections to the audit's own claims (girallon, beholder). The
+13 not-held items stay out of scope; the four transcription anomalies stay held. Verification:
+generator builds clean, source/audit/tally green, the full suite (2,976 tests) passes with `kind`
+pins updated across the monster tests and the wild-shape guards moved to the errata'd sentence, and
+the docs gates are green.
+
+## 2026-12-15 — errata audit: core sourcebook errata vs canon and dnd-core
+
+The full v.3.5 core-book errata (PHB/DMG/MM) arrived in chat (`Errata.txt`, 69 entries) and was
+audited item-by-item against the canon and the typed core. The audit is a ledger, not a change
+batch: no canon text moved. Verdicts (`ERRATA-AUDIT.md`): 42 applied, 9 partial, 5 not-applied, 13
+not-held. Highlights: the corpus already reflects most Monster Manual creature fixes (the Change
+Shape family, the dinosaurs' replacement blocks, the gelatinous cube, zombie DR 5/slashing, the
+Weapon Finesse bonus-feat table for its eight held creatures) and the magic-item corrections
+(necklace prices, golem manuals, staff of life, arrow deflection, Table 8–1, the polymorph effect);
+the divergence set is the planetar (still lists polymorph (self only), no Change Shape), the epic
+ranger/druid companion text, the DR Ex/Su classification (absent from both layers), phasm and
+yuan-ti Alternate Form second sentences, the beholder/gauth bite +5, the lycanthrope Changing Form
+sentences, the mind flayer's Telepathy paragraph, and small deltas in Hardness, Vorpal, Wild Shape,
+Animal Shapes, and the girallon's rend value. Dispositions (apply vs keep-canon) await the batch
+ruling. `Errata.txt` transcription anomalies (planetar mislabeled, truncated zombie entry) are
+ledgered in the audit, never silently fixed.
+
 ## 2026-12-15 — Monster/nonepic feats and Control Shape intake
 
 The sixth intake batch: the Monster Skills and Feats chapter and the nonepic-feats section arrived

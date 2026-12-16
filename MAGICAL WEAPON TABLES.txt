@@ -125,7 +125,7 @@ Wounding	+2 bonus	—
 Speed	+3 bonus	—
 Brilliant energy	+4 bonus	—
 Dancing	+4 bonus	—
-Vorpal	+5 bonus	Slashing weapons only.
+Vorpal	+5 bonus	Slashing weapons only. Reroll if randomly generated for a piercing or bludgeoning weapon.
 Add base price modifier to enhancement bonus on Table: Weapons to determine total market price.
 
 Table: RANGED WEAPON SPECIAL ABILITIES

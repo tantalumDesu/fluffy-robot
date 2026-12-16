@@ -451,7 +451,7 @@ class MonsterManualCDTest(unittest.TestCase):
         self.assertEqual(balor['meleeAttack']['name'], '+1 vorpal longsword')
         self.assertTrue(balor['fullAttackMultiweapon'])
         self.assertEqual(balor['damageReduction'],
-                         dict(amount=15, damageType='cold iron and good'))
+                         dict(amount=15, damageType='cold iron and good', kind='supernatural'))
         sla_ability = next(ability for ability in balor['specialAbilities']
                            if ability['name'] == 'Spell-Like Abilities')
         self.assertEqual(sla_ability['mechanicsCoverage'], dict(
@@ -610,7 +610,7 @@ class MonsterManualDragonsTest(unittest.TestCase):
         self.assertEqual(great_wyrm['frightfulPresenceDC'], 33)
         self.assertIsNone(great_wyrm['levelAdjustment'])
         self.assertEqual(self.monsters['black-dragon-very-old']['damageReduction'],
-                         dict(amount=15, damageType='magic'))
+                         dict(amount=15, damageType='magic', kind='supernatural'))
 
     def test_the_shared_variety_fields_ride_every_age(self):
         for monster_id in ('red-dragon-wyrmling', 'red-dragon-adult',
@@ -758,7 +758,7 @@ class MonsterManualDEFTest(unittest.TestCase):
         elder = self.monsters['air-elemental-elder']
         self.assertEqual((elder['hitPoints'], elder['abilityScores']['dex']), (204, 33))
         self.assertEqual(elder['speeds'], dict(flySpeedFt=100, landSpeedFt=0))
-        self.assertEqual(elder['damageReduction'], dict(amount=10, damageType='–'))
+        self.assertEqual(elder['damageReduction'], dict(amount=10, damageType='–', kind='extraordinary'))
         self.assertEqual([(feat['name'], feat['bonusFeat'])
                           for feat in elder['feats']
                           if feat['name'] in ('Improved Initiative', 'Weapon Finesse')],
@@ -770,14 +770,14 @@ class MonsterManualDEFTest(unittest.TestCase):
                          dict(count=1, name='slam', attackBonus=6,
                               damageText='1d6+1 plus 1d6 fire'))
         self.assertEqual(self.monsters['earth-elemental-large']['damageReduction'],
-                         dict(amount=5, damageType='–'))
+                         dict(amount=5, damageType='–', kind='extraordinary'))
         self.assertEqual(self.monsters['water-elemental-elder']['speeds'],
                          dict(landSpeedFt=30, swimSpeedFt=120))
 
     def test_the_eladrins_type_with_both_ac_forms(self):
         bralani = self.monsters['bralani']
         self.assertEqual(bralani['damageReduction'],
-                         dict(amount=10, damageType='cold iron or evil'))
+                         dict(amount=10, damageType='cold iron or evil', kind='supernatural'))
         self.assertEqual((bralani['immunities'], bralani['energyResistance'],
                           bralani['spellResistance'], bralani['levelAdjustment']),
                          (['electricity', 'petrification'], {'cold': 10, 'fire': 10},
@@ -965,9 +965,9 @@ class MonsterManualGTest(unittest.TestCase):
     def test_the_defenses_type(self):
         clay = self.monsters['clay-golem']
         self.assertEqual((clay['damageReduction'], clay['immunities']),
-                         (dict(amount=10, damageType='adamantine and bludgeoning'), ['magic']))
+                         (dict(amount=10, damageType='adamantine and bludgeoning', kind='extraordinary'), ['magic']))
         self.assertEqual(self.monsters['avoral']['damageReduction'],
-                         dict(amount=10, damageType='evil or silver'))
+                         dict(amount=10, damageType='evil or silver', kind='supernatural'))
         leonal = self.monsters['leonal']
         self.assertEqual((leonal['spellResistance'], leonal['energyResistance']),
                          (28, {'cold': 10, 'sonic': 10}))
@@ -1170,7 +1170,7 @@ class MonsterManualHITest(unittest.TestCase):
                          ['acid', 'sleep', 'paralysis'])
         fiend = self.monsters['sample-half-fiend']
         self.assertEqual((fiend['spellResistance'], fiend['damageReduction']),
-                         (17, dict(amount=5, damageType='magic')))
+                         (17, dict(amount=5, damageType='magic', kind='supernatural')))
         self.assertEqual(monster_sheet(CORE, 'marut')['armorClass']['touchAc'], 10)
 
     def test_the_volume_spell_entries_resolve(self):
@@ -1270,7 +1270,7 @@ class MonsterManualJKLTest(unittest.TestCase):
         self.assertEqual(bear['sameAsFirstColumn'], ['Feats', 'Organization'])
         self.assertEqual(bear['organizationText'],
                          self.monsters['werebear-human-form']['organizationText'])
-        self.assertEqual(bear['damageReduction'], dict(amount=10, damageType='silver'))
+        self.assertEqual(bear['damageReduction'], dict(amount=10, damageType='silver', kind='supernatural'))
         lord = self.monsters['werewolf-lord-hybrid-form']
         self.assertEqual((lord['name'], lord['statBlockTitle']),
                          ('Werewolf Lord, Hybrid Form',
@@ -1597,7 +1597,7 @@ class MonsterManualSTest(unittest.TestCase):
             self.assertEqual((record['typeId'], record['templateFamilyId'], record['skills'],
                               record['specialAttackNames'], record['damageReduction']),
                              ('undead', 'creating-a-skeleton', [], [],
-                              dict(amount=5, damageType='bludgeoning')))
+                              dict(amount=5, damageType='bludgeoning', kind='extraordinary')))
             self.assertEqual(record['hitDice']['sides'], 12)
         template = self.families['creating-a-skeleton']['descriptionText']
         self.assertTrue(template.startswith('"Skeleton" is an acquired template'))
@@ -1758,7 +1758,7 @@ class MonsterManualTUVWXYZTest(unittest.TestCase):
                               record['feats'], record['damageReduction']),
                              ('undead', 'creating-a-zombie', [],
                               [dict(name='Toughness', bonusFeat=True)],
-                              dict(amount=5, damageType='slashing')))
+                              dict(amount=5, damageType='slashing', kind='extraordinary')))
         template = self.families['creating-a-zombie']['descriptionText']
         self.assertTrue(template.startswith('"Zombie" is an acquired template'))
         self.assertIn('Size\tAC Bonus', template)
@@ -1960,7 +1960,7 @@ class MonsterSheetWiringTest(unittest.TestCase):
                           azer['vulnerabilities']), (13, ['fire'], ['cold']))
         bodak = self.monsters['bodak']
         self.assertEqual(bodak['damageReduction'],
-                         dict(amount=10, damageType='cold iron'))
+                         dict(amount=10, damageType='cold iron', kind='supernatural'))
         self.assertEqual(self.monsters['chaos-beast']['immunities'],
                          ['critical hits', 'transformation'])
         self.assertIsNone(self.monsters['aboleth']['spellResistance'])
@@ -2219,7 +2219,7 @@ class BestiaryAuditTest(unittest.TestCase):
         self.assertEqual(wyrm['specialAbilitiesCumulativeText'],
                          'Immunity to fire, vulnerability to cold, Locate object, DR 5/magic, '
                          'DR 10/magic, Suggestion, DR 15/magic, Find the path, DR 20/magic')
-        self.assertEqual(wyrm['damageReduction'], {'amount': 20, 'damageType': 'magic'})
+        self.assertEqual(wyrm['damageReduction'], {'amount': 20, 'damageType': 'magic', 'kind': 'supernatural'})
         self.assertEqual((wyrm['immunities'], wyrm['vulnerabilities']), (['fire'], ['cold']))
         self.assertEqual(wyrm['spaceReach'], dict(spaceFeet=20, reachFeet=15,
                                                   note='20 ft. with bite',

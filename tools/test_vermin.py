@@ -163,7 +163,7 @@ class ProseVerifiedPinsTest(unittest.TestCase):
         self.assertEqual(beetle['baseAttackBonus'], 96)
         self.assertEqual(beetle['grappleBonus'], 128)  # official page and formula
         self.assertEqual(beetle['spellResistance'], 60)
-        self.assertEqual(beetle['damageReduction'], dict(amount=20, damageType='–'))
+        self.assertEqual(beetle['damageReduction'], dict(amount=20, damageType='–', kind='extraordinary'))
         self.assertEqual(beetle['challengeRating'], 50)
 
     def test_the_devastation_centipede_keeps_the_srd_off_by_one_grapple(self):
