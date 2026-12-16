@@ -8,6 +8,15 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — update-document follow-up rulings applied
+
+The four chapter anomalies surfaced during the ELH update ingest are ruled and applied: the
+Axiomatic Power `but they cannot be` garble and the Unholy Power `+3d6` spacing fixed; the Rapid
+Healing ring's lost heading restored before its orphan trailer (entry reattached, its printed
+description still lost to the transcription - absence pinned); and the Universal Elemental
+Resistance, Minor rename/price rule kept **active-pending** per the owner, to be applied when the
+entry arrives with the upcoming epic level monsters content.
+
 ## 2026-12-16 — Epic Level Handbook update document ingested
 
 The uploaded ELH update document checked for errors first (12 findings ruled on inline), then

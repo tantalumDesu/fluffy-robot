@@ -192,9 +192,11 @@ def catalog(lines, source):
     dispositions = [dict(item=name, disposition='applied') for name in item_names]
     for entry in dispositions:
         if entry['item'] == 'Universal Elemental Resistance, Minor':
-            entry['disposition'] = 'not-held'
-            entry['reason'] = ('the chapter carries no such entry or table row; the '
-                               'update item could not be applied (held for adjudication)')
+            entry['disposition'] = 'active-pending'
+            entry['reason'] = ('the chapter carries no such entry or table row yet; the '
+                               'rename and price rule stays active per owner ruling '
+                               '2026-12-16, to be applied when the entry arrives with the '
+                               'epic level monsters content')
     magic_items = dict(source=source(file, line=items_start + 1),
                        appliedTo='CREATING EPIC MAGIC ITEMS.txt', dispositions=dispositions)
 

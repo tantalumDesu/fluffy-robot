@@ -337386,7 +337386,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1465
+          "line": 1466
         },
         "resolution": "reference-only"
       },
@@ -337399,7 +337399,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1468
+          "line": 1469
         },
         "resolution": "reference-only"
       },
@@ -337412,7 +337412,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1472
+          "line": 1473
         },
         "resolution": "reference-only"
       },
@@ -337425,7 +337425,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1475
+          "line": 1476
         },
         "resolution": "reference-only"
       },
@@ -337438,7 +337438,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1478
+          "line": 1479
         },
         "resolution": "reference-only"
       },
@@ -337451,7 +337451,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1484
+          "line": 1485
         },
         "resolution": "reference-only"
       },
@@ -337464,7 +337464,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1487
+          "line": 1488
         },
         "resolution": "reference-only"
       },
@@ -337477,7 +337477,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1508
+          "line": 1509
         },
         "resolution": "reference-only"
       },
@@ -337490,7 +337490,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1512
+          "line": 1513
         },
         "resolution": "reference-only"
       },
@@ -337503,7 +337503,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1520
+          "line": 1521
         },
         "resolution": "reference-only"
       },
@@ -337516,7 +337516,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1524
+          "line": 1525
         },
         "resolution": "reference-only"
       },
@@ -337529,7 +337529,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1526
+          "line": 1527
         },
         "resolution": "reference-only"
       },
@@ -337542,7 +337542,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1528
+          "line": 1529
         },
         "resolution": "reference-only"
       },
@@ -337555,7 +337555,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1532
+          "line": 1533
         },
         "resolution": "reference-only"
       },
@@ -337568,7 +337568,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1534
+          "line": 1535
         },
         "resolution": "reference-only"
       },
@@ -381322,7 +381322,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1228
+              "line": 1229
             }
           ]
         },
@@ -381425,13 +381425,13 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1237
+              "line": 1238
             }
           ]
         },
         "marketPriceModifierSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1250
+          "line": 1251
         },
         "alignmentRoll": {
           "name": "ITEM ALIGNMENT",
@@ -381504,13 +381504,13 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1255
+              "line": 1256
             }
           ]
         },
         "alignmentSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1253
+          "line": 1254
         },
         "communicationRoll": {
           "name": "EPIC ITEM COMMUNICATION",
@@ -381570,13 +381570,13 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1271
+              "line": 1272
             }
           ]
         },
         "communicationSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1269
+          "line": 1270
         },
         "primaryAbilitiesRoll": {
           "name": "INTELLIGENT ITEM PRIMARY ABILITIES",
@@ -381758,7 +381758,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1286
+              "line": 1287
             }
           ]
         },
@@ -381993,7 +381993,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1316
+              "line": 1317
             }
           ]
         },
@@ -382182,7 +382182,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1349
+              "line": 1350
             }
           ]
         },
@@ -382277,17 +382277,17 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1385
+              "line": 1386
             }
           ]
         },
         "purposeSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1380
+          "line": 1381
         },
         "purposeRuleSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1383
+          "line": 1384
         },
         "specialPurposePowersRoll": {
           "name": "INTELLIGENT ITEM SPECIAL PURPOSE POWERS",
@@ -382360,7 +382360,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1404
+              "line": 1405
             }
           ]
         },
@@ -382427,13 +382427,13 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1420
+              "line": 1421
             }
           ]
         },
         "egoRuleSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1418
+          "line": 1419
         }
       }
     },
@@ -382446,7 +382446,7 @@
         "weight": "1/2 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1465
+          "line": 1466
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -382458,7 +382458,7 @@
         "description": "This mystic book is of great value to arcane spellcasters of good alignment (LG, NG, CG). Study of the work requires one week. Upon completion, the good arcane caster gains a +1 inherent bonus to the ability score controlling his arcane spellcasting ability (for example, Intelligence for wizards\nor Charisma for bards and sorcerers) and experience points sufficient to place him halfway into the next level experience. (If the reader has levels in more than one\narcane spellcasting class, he must choose one of the classes to be affected.) Nongood arcane spellcasters (LN, N, CN, LE, NE, or CE) are permanently drained of 1d4+1 points of Constitution and must atone (see the atonement spell) in order to gain any further experience. Anyone incapable of casting arcane spells who reads even a single word of the work must make a Will save (DC 20) or suffer insanity (see the insanity spell). Except as indicated above, the writing in a libram of gainful conjuration can't be distinguished from any other book, libram, tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the same character ever benefit from reading a similar tome a second time. Caster Level: 19th; Weight: 3 lb.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1468
+          "line": 1469
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -382472,7 +382472,7 @@
         "weight": "3 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1472
+          "line": 1473
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -382486,7 +382486,7 @@
         "weight": "3 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1475
+          "line": 1476
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -382500,7 +382500,7 @@
         "weight": "3 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1478
+          "line": 1479
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -382514,7 +382514,7 @@
         "weight": "3 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1484
+          "line": 1485
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -382528,7 +382528,7 @@
         "weight": "—",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1487
+          "line": 1488
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -382540,7 +382540,7 @@
         "description": "According to dwarven legend, this axe is the last survivor of the Five Great Tools forged by the First King of the Dwarves. Over the generations, the Axe of the Dwarfish Lords has appeared and disappeared dozens of times, its reappearance always anguring great change and upheaval among the dwarves.\nThis +6 keen throwing goblinoid bane dwarven waraxe is crafted so that the back end of the axe head resembles an erupting volcano, with the flames forming the head's\njigged prongs. Any dwarf who holds it doubles the range of his darkvision. Any nondwarf who grasps the Axe takes 2 points of temporary Charisma damage; these points cannot be healed or restored in any way while the Axe is held. The current owner of the Axe gains a +10 bonus on Craft (armorsmithing, blacksmithing, gemcutting, stonemasonry, and weaponsmithing) checks. The wielder of the Axe can summon an elder earth elemental (as summon monster IX; duration 20 rounds) once per week.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1508
+          "line": 1509
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -382552,7 +382552,7 @@
         "description": "The origin of this mighty tome supposedly predates the development of written language among humans. Also known as Yagrax's Tome, the Codex of the Infinite Planes has survived cataclysm, wars, and the fires of the City of Brass, though its current whereabouts are (perhaps fortunately) unknown. The Codex itself is enormous—supposedly, it requires two strong men to lift it. The covers are fashioned from pure obsidian and its pages crafted of flexible lead. Its\neldritch pages feature strange, alien writing illuminated with drawings both fantastic and grotesque. No matter how many pages are turned, another always remains. Anyone opening the Codex for the first time is utterly annihilated, as with a destruction spell (Fortitude DC 30 for only 10d6 damage). Those who survive can peruse its pages and learn its powers, though not without risk. Each day spent studying the Codex allows the reader to make a Spellcraft check (DC 50) to learn one of its powers (choose the power learned randomly; add a +1 circumstance bonus on the check per additional day spent reading until a power is learned). However, each day of study also forces the reader to make a Will save (DC 30 +1 per day of study) to avoid being driven insane (as the inanity spell). The powers of the Codex of the Infinite Planes are as follows: astral projection, banishment, elemental swarm, gate, greater planar ally, greater planar binding, plane shift, and soul bind. Each is usable at will the owner of the Codex (assuming that he has learned how to access the power). The Codex of the Infinite Planes has a caster level of 30th for the purposes of all powers and catastrophes, and all saving throw DCs are 20 + spell level. Activating any power requires both a Concentration check and a Spellcraft check (DC 40 + twice the spell level of the power; you can't take 10 on this check). Any failure on either check indicates a catastrophe befalls the user (roll on the table below for the effect). You can only incur one catastrophe per power use, even if you fail both checks.\nd%\tCatastrophe\n01–25\tNatural Fury: An earthquake spell centered on the reader strikes every round for 1 minute, and an intensified storm of vengeance spell is centered and targeted on the reader.\n26–50\tFiendish Vengeance: A gate opens and 1d3+1 balor demons, pit fiends, or similar evil outsiders immediately step through and attempt to destroy the owner of the Codex.\n51–75\tUltimate Imprisonment: Reader's soul is captured (as trap the soul; no save allowed) in a random gem somewhere on the plane while his body is entombed beneath the earth (as imprisonment).\n76–100\tDeath: The reader utters a wail of the banshee and then is subject to a destruction spell. This repeats every round for 10 rounds until the reader is dead.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1512
+          "line": 1513
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -382564,7 +382564,7 @@
         "description": "These holy relics were carried by the demigod Al'Akbar during his mortal days. To this day, the followers of that deity search the lands to recover these relics, hoping that their recovery will unite and empower the faithful. The Cup of Al'Akbar is a large gem-set golden chalice requiring two hands to lift. It emits light (as the daylight spell) at all times and automatically dispels any darkness-based spells whose area it enters. If the cup is filled with holy water (requiring a full gallon), that substance will act as a potion of cure critical wounds or a potion of neutralize poison (owner's choice) if drunk. This liquid\ncan't be saved or stored in any way. The Talisman of Al'Akbar is a small eight-pointed platinum star hanging from a chain of gold and pearls. The wearer gains a +6\nenhancement bonus to Charisma and may cast remove blindness/deafness, remove curse, and remove disease at will. Furthermore, if the Talisman is placed within the Cup and the Cup filled with holy water, that liquid acts as a special elixir of resurrection (as the spell). This effect will function only once per month. Any evil or chaotic creature that touches the Cup or Talisman is struck with a holy word (if evil) or dictum (if chaotic) spell (or both if the creature is chaotic evil).",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1520
+          "line": 1521
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -382576,7 +382576,7 @@
         "description": "This lump of rock has a marquis-cut black sapphire set in its center, making it appear similar to a large eye. Ore legends claim that the rock is actually the petrified eye of Gruumsh himself, put out ages ago by the elf deity Corellon Larethian. Elven sages scoff at this story, insisting that Corellon destroyed Gruumsh's eye completely. Nevertheless, the Eye of Gruumsh has great power, particularly in the hands of one of ore blood. If possessed by an ore, it grants a +6 enhancement bonus to Strength and Charisma, and the ore's darkvision range is doubled. Nonorcs who possess the Eye gain a +2 enhancement bonus to Strength but take a –2 penalty to Intelligence and Charisma. Regardless of the owner's race, any weapon wielded by the owner of the Eye is considered an elf bane weapon. Furthermore, by holding the Eye before you, you can perceive things as if you had true seeing cast upon you. This can be activated only once per day but lasts as long as you concentrate on it (requiring a standard action each round).",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1524
+          "line": 1525
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -382588,7 +382588,7 @@
         "description": "This enormous suit of black iron +10 full plate armor increases the wearer's size by one category (to a maximum of Colossal). The wearer gains a +10 enhancement bonus to Strength and is rendered immune to mind-affecting effects, poison, disease, and similar effects. He is not subject to critical hits, subdual damage, ability damage, energy drain, or death from massive damage. Unlike the iron golem after which the armor is modeled, Golem Armor is immune to rust attacks. The wearer of Golem Armor gains damage reduction 15/adamantine. He also cannot regain hit points by any means (mundane or magical) while the armor is worn. It requires 1 hour to don or extract oneself from Golem Armor.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1526
+          "line": 1527
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -382600,7 +382600,7 @@
         "description": "When humanity was young, a nation in the distant west found itself under the foot of a tyrannical wizard-king, one of the first to master the arcane arts. Seeing the nation's plight, a humble cleric named Arnd prayed to his gods for mercy and was provided a vest of shimmering chain that would stand against the mightiest foe. Though Arnd has long since passed away, the Coat remains. Rumors persist that it continually seeks out new owners to wear it into battle.\n\nThe Invulnerable Coat of Arnd is a +5 chain shirt of heavy fortification. It grants its wearer damage reduction 10/epic and resistance 20 against acid, cold, electricity, fire, and sonic energy. If the wearer can turn undead, treat the wearer as having +4 class levels for purposes of caster level, turning undead, smiting evil, and laying on hands. For instance, a 21st-level cleric would have an effective caster level of 25th, while a 21st-level paladin could lay on hands for 25 x her Charisma modifier in points of damage healed.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1528
+          "line": 1529
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -382612,7 +382612,7 @@
         "description": "This right-handed gauntlet of black iron was worn by Hextor in his first battle against his half-brother Heironeous and was imbued with a fraction of his power and intellect. Since that day, the Gauntlet has been passed down to various lieutenants and high priests of the faith of Hextor, always seeking to find the right vessel to further its destructive urges. The Gauntlet grants a +8 enhancement bonus to Strength. The wearer doubles the damage bonus on any smite attacks he makes. If the wearer has the Leadership feat, the wearer's Leadership score increases by +4, but the wearer can never attract or keep followers or cohorts who are good or chaotic. Once per day, the wielder can use implosion as a 20th-level caster (DC 23). The Iron Gauntlet of Hextor is intelligent (Int 13, Wis 18, Cha 24, Ego 26) and lawful evil. It can communicate telepathically with its wearer, though it cannot speak. It will always seek to dominate any wearer who isn't lawful evil, forcing such an owner to commit lawful evil deeds (or else find a more suitable wearer).",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1532
+          "line": 1533
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -382624,7 +382624,7 @@
         "description": "This strangely crafted platinum ring of unknown origin is set with a gem of nine facets, each one inscribed with a different incomprehensible rune. Each day at sunrise, the gem turns to display a different facet (with no apparent pattern, though some wearers have reported the ability to control the active facet to some extent). The active facet determines the Ring's power for that day. Each day, roll 1d10 to determine which facet (and thus which power) is active.\n\n1d10\tActive Facet Power\n1\tWearer is immune to disease\n2\tWearer needs no air to survive\n3\tWearer gains +5 natural armor bonus\n4\tWearer gains low-light vision\n5\tWearer gains fast healing 1\n6\tWearer can fIy at will\n7\tWearer gains cold resistance 30\n8\tWearer gains freedom of movement\n9\tWearer gains +5 resistance bonus on saving throws\n10\tWearer may select which facet is active\n\nThe wearer of the Ring of Gaxx can, with a great deal of mental exertion, attempt to change the active facet away from one he does not desire. This requires a full-round action and a Concentration check (DC 50), and deals 2d6 points of subdual damage regardless of success. If the save is successful, the new facet is determined randomly. If the Ring of Gaxx is removed, the former wearer takes 2d6 points of subdual damage each minute until it is replaced or until his subdual damage exceeds his current hit points (though the subdual damage resumes again immediately when the former wearer regains consciousness).",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1534
+          "line": 1535
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -400273,7 +400273,7 @@
           "weapon-ability-axiomatic-power": {
             "id": "weapon-ability-axiomatic-power",
             "name": "Axiomatic Power",
-            "description": "A weapon of axiomatic power is lawfully aligned and infused with the power of law. When it strikes a chaotic target, this power erupts forth and deals +3d6 points of bonus lawful damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of lawful damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any chaotic creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, hut they cannot he overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the axiomatic power upon their ammunition. This special ability does not stack with the lawful special ability described in the DUNGEON MASTER's Guide. This weapon is lawful-aligned and thus bypasses the corresponding damage reduction.",
+            "description": "A weapon of axiomatic power is lawfully aligned and infused with the power of law. When it strikes a chaotic target, this power erupts forth and deals +3d6 points of bonus lawful damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of lawful damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any chaotic creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the axiomatic power upon their ammunition. This special ability does not stack with the lawful special ability described in the DUNGEON MASTER's Guide. This weapon is lawful-aligned and thus bypasses the corresponding damage reduction.",
             "casterLevel": "23rd",
             "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, dictum",
             "marketPrice": "+8 bonus",
@@ -400345,7 +400345,7 @@
           "weapon-ability-unholy-power": {
             "id": "weapon-ability-unholy-power",
             "name": "Unholy Power",
-            "description": "A weapon of unholy power is evilly aligned and blessed with unholy power. When it strikes a good target, this power erupts forth and deals + 3d6 points of bonus unholy (evil) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of unholy (evil) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any good creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the unholy power upon their ammunition. This special ability does not stack with the unholy special ability described in the DUNGEON MASTER's Guide. This weapon is evil-aligned and thus bypasses the corresponding damage reduction.",
+            "description": "A weapon of unholy power is evilly aligned and blessed with unholy power. When it strikes a good target, this power erupts forth and deals +3d6 points of bonus unholy (evil) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of unholy (evil) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any good creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the unholy power upon their ammunition. This special ability does not stack with the unholy special ability described in the DUNGEON MASTER's Guide. This weapon is evil-aligned and thus bypasses the corresponding damage reduction.",
             "casterLevel": "23rd",
             "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, unholy word",
             "marketPrice": "+8 bonus",
@@ -401102,7 +401102,7 @@
             "sources": [
               {
                 "file": "CREATING EPIC MAGIC ITEMS.txt",
-                "line": 683
+                "line": 684
               }
             ]
           },
@@ -401132,7 +401132,7 @@
             "sources": [
               {
                 "file": "CREATING EPIC MAGIC ITEMS.txt",
-                "line": 791
+                "line": 792
               }
             ]
           },
@@ -401264,7 +401264,7 @@
             "sources": [
               {
                 "file": "CREATING EPIC MAGIC ITEMS.txt",
-                "line": 796
+                "line": 797
               }
             ]
           },
@@ -401424,7 +401424,7 @@
             "sources": [
               {
                 "file": "CREATING EPIC MAGIC ITEMS.txt",
-                "line": 1025
+                "line": 1026
               }
             ]
           },
@@ -401881,7 +401881,7 @@
             "sources": [
               {
                 "file": "CREATING EPIC MAGIC ITEMS.txt",
-                "line": 1132
+                "line": 1133
               }
             ]
           },
@@ -402440,7 +402440,7 @@
             "sources": [
               {
                 "file": "CREATING EPIC MAGIC ITEMS.txt",
-                "line": 812
+                "line": 813
               }
             ]
           },
@@ -403139,7 +403139,7 @@
             "sources": [
               {
                 "file": "CREATING EPIC MAGIC ITEMS.txt",
-                "line": 907
+                "line": 908
               }
             ]
           }
@@ -403222,11 +403222,23 @@
             "name": "Ironskin",
             "description": "This plain band of black iron grants its wearer damage reduction 15/adamantine.",
             "casterLevel": "20th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, iron body",
+            "marketPrice": "400,000 gp. Rapid Healing: The wearer of this ring of bone grants a living wearer fast healing 3. It must be worn for 24 hours before its powers activate, and if removed it will not function again until it has been worn for 24 hours by the same individual",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 660
+            }
+          },
+          "epic-ring-rapid-healing": {
+            "id": "epic-ring-rapid-healing",
+            "name": "Rapid Healing",
+            "description": "",
+            "casterLevel": "20th",
             "prerequisites": "Forge Ring, Forge Epic Ring, regenerate",
             "marketPrice": "300,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 660
+              "line": 662
             }
           },
           "epic-ring-sequestering": {
@@ -403238,7 +403250,7 @@
             "marketPrice": "300,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 664
+              "line": 665
             }
           },
           "epic-ring-universal-energy-immunity": {
@@ -403250,7 +403262,7 @@
             "marketPrice": "2,160,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 667
+              "line": 668
             }
           },
           "epic-ring-universal-energy-resistance-greater": {
@@ -403263,7 +403275,7 @@
             "costToCreate": "154,000 gp + 13,080 XP",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 671
+              "line": 672
             }
           },
           "epic-ring-virtuous-good": {
@@ -403276,7 +403288,7 @@
             "costToCreate": "125,000 gp + 12,500 XP",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 674
+              "line": 675
             }
           },
           "epic-ring-weaponbreaking": {
@@ -403289,7 +403301,7 @@
             "costToCreate": "300,000 gp + 16,000 XP",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 677
+              "line": 678
             }
           }
         },
@@ -403303,7 +403315,7 @@
             "marketPrice": "1,500,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 719
+              "line": 720
             }
           },
           "epic-rod-epic-cancellation": {
@@ -403315,7 +403327,7 @@
             "marketPrice": "330,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 723
+              "line": 724
             }
           },
           "epic-rod-epic-might": {
@@ -403324,7 +403336,7 @@
             "description": "This rod is similar to a rod of lordly might, although it is far more powerful. It is larger than its normal counterpart, and it is constructed of adamantine rather than normal metal. It has six buttons, several spell-like functions, and several mundane uses, and it can also be used as a magic weapon of various sorts. The following spell-like functions of the rod can each be used once per day:\n\t• Dominate Person: Touched foe is recipient of a dominate person spell, if the wielder so commands (Will save DC 24). The wielder must choose to use this power and then succeed with a melee touch attack to activate the power, if the attack fails, the effect is lost.\n\t• Stun: Upon command, all enemies viewing the rod are stunned, as per the power word, stun spell (10-foot maximum range, Will save DC 24). Invoking this power is a standard action.\n\t• Damage: Upon command, the rod deals 10d8 points of damage to an opponent on a successful touch attack and cures the wielder of a like amount of damage (Will save DC 26). The wielder must choose to use this power before attacking, as with dominate person.",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 726
+              "line": 727
             }
           },
           "epic-rod-epic-negation": {
@@ -403333,7 +403345,7 @@
             "description": "This rod negates the spell or spell-like function or functions of magic items, including epic magic items (but not artifacts). The wielder points the rod at the magic item, and a pale gray beam shoots forth to touch the target device, attacking as a ray (a ranged touch attack). The ray negates any currently active item function and has a 75% chance to negate any other spell or spell-like functions of that device, regardless of the level or power of the functions, for 2d4 rounds. To negate instantaneous effects, the rod wielder needs to have readied an action. The target item gets no saving throw or means to resist this effect. The rod can function three times per day.\nCaster Level: 24th; Prerequisites: Craft Rod, Craft Epic Rod, dispel magic, limited wish or miracle; Market Price:446,000 gp.",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 741
+              "line": 742
             }
           },
           "epic-rod-epic-rulership": {
@@ -403346,7 +403358,7 @@
             "costToCreate": "300,000 gp + 15,500 XP",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 744
+              "line": 745
             }
           },
           "epic-rod-epic-spellcaster": {
@@ -403358,7 +403370,7 @@
             "marketPrice": "245,400 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 747
+              "line": 748
             }
           },
           "epic-rod-epic-splendor": {
@@ -403371,7 +403383,7 @@
             "costToCreate": "191,200 gp + 12,124 XP",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 750
+              "line": 751
             }
           },
           "epic-rod-excellent-magic": {
@@ -403384,7 +403396,7 @@
             "costToCreate": "325,000 gp + 26,000 XP",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 753
+              "line": 754
             }
           },
           "epic-rod-fortification": {
@@ -403397,7 +403409,7 @@
             "costToCreate": "231,985 gp + 14,634 XP",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 756
+              "line": 757
             }
           },
           "epic-rod-invulnerability": {
@@ -403409,7 +403421,7 @@
             "marketPrice": "600,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 761
+              "line": 762
             }
           },
           "epic-rod-nightmares": {
@@ -403421,7 +403433,7 @@
             "marketPrice": "284,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 769
+              "line": 770
             }
           },
           "epic-rod-paradise": {
@@ -403433,7 +403445,7 @@
             "marketPrice": "610,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 772
+              "line": 773
             }
           },
           "epic-rod-the-path": {
@@ -403445,7 +403457,7 @@
             "marketPrice": "306,870 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 775
+              "line": 776
             }
           },
           "epic-rod-restless-death": {
@@ -403457,7 +403469,7 @@
             "marketPrice": "625,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 782
+              "line": 783
             }
           },
           "epic-rod-wyrm": {
@@ -403470,7 +403482,7 @@
             "costToCreate": "729,400 gp + 24,576 XP (brass or white), 781,600 gp + 25,620 XP (black or copper), 835,600 gp + 26,700 XP (bronze or green), 891,400 gp + 27,816 XP (blue or silver), 949,000 gp + 28,968 XP (gold or red)",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 785
+              "line": 786
             }
           }
         },
@@ -403484,7 +403496,7 @@
             "marketPrice": "683,437 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1044
+              "line": 1045
             }
           },
           "epic-staff-domination": {
@@ -403496,7 +403508,7 @@
             "marketPrice": "464,400 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1050
+              "line": 1051
             }
           },
           "epic-staff-fiery-power": {
@@ -403508,7 +403520,7 @@
             "marketPrice": "500,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1057
+              "line": 1058
             }
           },
           "epic-staff-the-hierophants": {
@@ -403520,7 +403532,7 @@
             "marketPrice": "501,187 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1065
+              "line": 1066
             }
           },
           "epic-staff-mighty-force": {
@@ -403529,7 +403541,7 @@
             "description": "This platinum-shod staff has three powers.\n• Shield (quickened, 1 charge, may be activated once per round)\n• Forcecage (1 charge)\n• Bigby's crushing hand (1 charge)\nCaster Level: 21st; Prerequisites: Craft Staff, Craft Epic Staff, Quicken Spell, Bigby's crushing hand, forcecage, shield; Marker Price: 265,000 gp.",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1072
+              "line": 1073
             }
           },
           "epic-staff-natures-fury": {
@@ -403541,7 +403553,7 @@
             "marketPrice": "500,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1078
+              "line": 1079
             }
           },
           "epic-staff-necromancy": {
@@ -403554,7 +403566,7 @@
             "costToCreate": "1,290,156 gp + 14,303 XP",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1085
+              "line": 1086
             }
           },
           "epic-staff-planar-might": {
@@ -403566,7 +403578,7 @@
             "marketPrice": "460,000 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1092
+              "line": 1093
             }
           },
           "epic-staff-prism": {
@@ -403578,7 +403590,7 @@
             "marketPrice": "326,812 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1099
+              "line": 1100
             }
           },
           "epic-staff-rapid-barrage": {
@@ -403590,7 +403602,7 @@
             "marketPrice": "417,750 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1105
+              "line": 1106
             }
           },
           "epic-staff-spheres": {
@@ -403602,7 +403614,7 @@
             "marketPrice": "228,375 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1110
+              "line": 1111
             }
           },
           "epic-staff-walls": {
@@ -403614,7 +403626,7 @@
             "marketPrice": "275,625 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1116
+              "line": 1117
             }
           },
           "epic-staff-winter": {
@@ -403626,7 +403638,7 @@
             "marketPrice": "292,500 gp",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1122
+              "line": 1123
             }
           }
         },
@@ -403640,7 +403652,7 @@
             "marketPrice": "720,000 gp (+6), 980,000 gp (+7), 1,280,000 gp (+8), 1,620,000 gp (+9), 2,000,000 gp (+10); Weight: —",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1178
+              "line": 1179
             }
           },
           "epic-wondrous-belt-of-epic-strength": {
@@ -403652,7 +403664,7 @@
             "marketPrice": "640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: 1 lb",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1181
+              "line": 1182
             }
           },
           "epic-wondrous-boots-of-swiftness": {
@@ -403664,7 +403676,7 @@
             "marketPrice": "256,000 gp; Weight: 1 lb",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1184
+              "line": 1185
             }
           },
           "epic-wondrous-bracers-of-epic-armor": {
@@ -403676,7 +403688,7 @@
             "marketPrice": "1,210,000 (+11), 1,440,000 (+12), 1,690,000 gp (+13), 1,960,000 (+14), 2,250,000 gp (+15); Weight: 1 lb",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1188
+              "line": 1189
             }
           },
           "epic-wondrous-bracers-of-epic-health": {
@@ -403688,7 +403700,7 @@
             "marketPrice": "640,000 gp(+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: 1 lb",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1191
+              "line": 1192
             }
           },
           "epic-wondrous-bracers-of-relentless-might": {
@@ -403700,7 +403712,7 @@
             "marketPrice": "4,384,000 gp; Weight: 1 lb",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1194
+              "line": 1195
             }
           },
           "epic-wondrous-cabinet-of-feasting": {
@@ -403712,7 +403724,7 @@
             "marketPrice": "288,000 gp; Weight: 20 lb",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1197
+              "line": 1198
             }
           },
           "epic-wondrous-cloak-of-epic-charisma": {
@@ -403724,7 +403736,7 @@
             "marketPrice": "640,000 gp (+8), 10,000 gp (+10), 1,440,000 gp (+12); Weight: 1 lb",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1200
+              "line": 1201
             }
           },
           "epic-wondrous-cloak-of-epic-resistance": {
@@ -403733,7 +403745,7 @@
             "description": "These garments offer magic protection in the form of a +6 or higher resistance bonus on all saving throws (Fortitude, Reflex, and Will). Caster Level: 20th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, resistance, creator's caster level must be three times the cloak's bonus; Market Price: 360,000 (+6), 490,000 (+7), 640,000 gp (+8), 810,000 (+9), 1,000,000 gp (+10); Weight: 1 lb.",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1203
+              "line": 1204
             }
           },
           "epic-wondrous-gate-key": {
@@ -403745,7 +403757,7 @@
             "marketPrice": "640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: —",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1205
+              "line": 1206
             }
           },
           "epic-wondrous-headband-of-epic-intellect": {
@@ -403757,7 +403769,7 @@
             "marketPrice": "640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: —",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1209
+              "line": 1210
             }
           },
           "epic-wondrous-horseshoes-of-the-peerless-steed": {
@@ -403769,7 +403781,7 @@
             "marketPrice": "217,000 gp; Weight: 1 lb. each",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1212
+              "line": 1213
             }
           },
           "epic-wondrous-mantle-of-epic-spell-resistance": {
@@ -403778,7 +403790,7 @@
             "description": "This embroidered garment is worn over normal clothing or armor. It grants the wearer spell resistance 40. Caster Level: 29th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, spell resistance; Market Price: 290,000 gp. Weight: 1 lb.",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1215
+              "line": 1216
             }
           },
           "epic-wondrous-mantle-of-great-stealth": {
@@ -403790,7 +403802,7 @@
             "marketPrice": "242,000 gp; Weight: 1 lb",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1217
+              "line": 1218
             }
           },
           "epic-wondrous-periapt-of-epic-wisdom": {
@@ -403802,7 +403814,7 @@
             "marketPrice": "640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: —",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1220
+              "line": 1221
             }
           }
         }
@@ -403848,8 +403860,8 @@
           },
           {
             "item": "Universal Elemental Resistance, Minor",
-            "disposition": "not-held",
-            "reason": "the chapter carries no such entry or table row; the update item could not be applied (held for adjudication)"
+            "disposition": "active-pending",
+            "reason": "the chapter carries no such entry or table row yet; the rename and price rule stays active per owner ruling 2026-12-16, to be applied when the entry arrives with the epic level monsters content"
           },
           {
             "item": "Universal Elemental Immunity",
@@ -779021,6 +779033,12 @@
         "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-ironskin",
         "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-ironskin/description",
         "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-ironskin/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-rapid-healing": {
+        "title": "Rapid Healing",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-rapid-healing",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-rapid-healing/source"
       },
       "inventory.epicMagicItems/slotItems/ringsById/epic-ring-sequestering": {
         "title": "Sequestering",

@@ -53,14 +53,14 @@ Per the errata precedent (`ERRATA-AUDIT.md`), the section's updates were applied
 | Intelligent Items: hybrid-systems note                                                                            | applied (section note)                                                               |
 | Golem Armor (DR 15/adamantine); Invulnerable Coat of Arnd (DR 10/epic)                                            | applied                                                                              |
 
-## Held anomalies found during application (chapter file; not fixed)
+## Held anomalies found during application (chapter file; ruled 2026-12-16)
 
-| Location                            | Printed                                                     | Note                                                                                                                         |
-| ----------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `CREATING EPIC MAGIC ITEMS.txt:546` | `hut they cannot he overcome` (Axiomatic Power description) | `hut` reads as `but`, `he` as `be`                                                                                           |
-| `CREATING EPIC MAGIC ITEMS.txt:564` | `deals + 3d6 points` (Unholy Power description)             | stray space after `+`                                                                                                        |
-| `CREATING EPIC MAGIC ITEMS.txt:663` | orphan trailer `Caster Level: … regenerate; …`              | the `Rapid healing` ring (Table 4-18 row 59-63) lost its heading and description in transcription; only its trailer survives |
-| (absent)                            | Universal Elemental Resistance, Minor                       | see the not-held disposition above                                                                                           |
+| Location                            | Printed                                                     | Note                                                                                                                                                                                         |
+| ----------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CREATING EPIC MAGIC ITEMS.txt:546` | `hut they cannot he overcome` (Axiomatic Power description) | **resolved 2026-12-16** — user ruling: `but they cannot be overcome`; canon fixed                                                                                                            |
+| `CREATING EPIC MAGIC ITEMS.txt:564` | `deals + 3d6 points` (Unholy Power description)             | **resolved 2026-12-16** — stray space dropped; canon fixed                                                                                                                                   |
+| `CREATING EPIC MAGIC ITEMS.txt:663` | orphan trailer `Caster Level: … regenerate; …`              | **resolved 2026-12-16** — the `Rapid Healing:` heading restored before the trailer (entry reattached); the printed description itself is lost to the transcription and its absence is pinned |
+| (absent)                            | Universal Elemental Resistance, Minor                       | see the **active-pending** disposition above                                                                                                                                                 |
 
 ## Typed facts
 

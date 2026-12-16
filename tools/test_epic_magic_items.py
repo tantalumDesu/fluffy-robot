@@ -195,8 +195,14 @@ class EpicSlotItemsSliceTest(unittest.TestCase):
         covered = [n for row in rods['rows'] for n in range(row['low'], row['high'] + 1)]
         self.assertEqual(covered, list(range(1, 101)))
 
+    def test_rapid_healing_entry_restored_with_description_gap_held(self):
+        ring = self.slots['ringsById']['epic-ring-rapid-healing']
+        self.assertEqual(ring['casterLevel'], '20th')  # the orphan trailer is reattached
+        self.assertEqual(ring['description'], '')  # the printed description is lost
+        self.assertIn('regenerate', ring['prerequisites'])
+
     def test_named_item_collections(self):
-        self.assertEqual(len(self.slots['ringsById']), 12)
+        self.assertEqual(len(self.slots['ringsById']), 13)
         self.assertEqual(len(self.slots['rodsById']), 15)
         self.assertEqual(len(self.slots['staffsById']), 13)
         self.assertEqual(len(self.slots['wondrousItemsById']), 15)

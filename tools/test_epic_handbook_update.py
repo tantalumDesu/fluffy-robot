@@ -82,7 +82,7 @@ class MagicItemUpdateTest(unittest.TestCase):
 
     def test_dispositions(self):
         verdicts = {row['item']: row['disposition'] for row in self.update['dispositions']}
-        self.assertEqual(verdicts['Universal Elemental Resistance, Minor'], 'not-held')
+        self.assertEqual(verdicts['Universal Elemental Resistance, Minor'], 'active-pending')
         self.assertEqual(len([v for v in verdicts.values() if v == 'applied']), 12)
 
     def test_chapter_reflects_the_updates(self):
