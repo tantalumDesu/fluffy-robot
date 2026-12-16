@@ -27,6 +27,19 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 | 6     | INTELLIGENT ITEMS (:1223): price modifier, alignment, communication, abilities tables, special purposes, ego                            | `inventory.intelligentItemRules`           | pending             |
 | 7     | ARTIFACTS (:1459): MINOR (:1462), MAJOR (:1504)                                                                                         | `inventory.artifactsById`                  | pending             |
 
+## Slice 2 — typed facts (`inventory.epicMagicItems.randomGeneration`)
+
+- Table 4–1 (random epic magic item generation) typed range-complete over d% 1–100: armor and
+  shields 01–15 (Table 4–2), weapons 16–30 (4–9), rings 31–50 (4–18), rods 51–60 (4–19), scrolls
+  61–75 (4–20), staffs 76–87 (4–24), wondrous items 88–100 (4–25). The Rods row's garbled
+  `Table 4–1 9` reference is fixed to `Table 4–19` per user ruling 2026-12-15; the anomaly table
+  above records the adjudication. (4–24), wondrous items 88–100 (4–25).
+- No epic potions or epic wands (potions cap at 3rd-level spells; wands at 4th).
+- Special-quality d% tables typed for the three classes (armor/shields/rings/rods/staffs/wondrous;
+  ranged weapons; melee weapons), each range-complete over 1–100.
+- Step 4 cross-references the DMG "Charges, Doses, and Multiple Charges and Uses" rules (the
+  sentence's unclosed parenthesis is held, see the anomaly table).
+
 ## Slice 1 — typed facts (`inventory.magicItemCreation.epicCrafting`)
 
 - Minimum caster level for spells of 10th level or higher: **11 + spell level** (worked anchors: a
@@ -42,16 +55,18 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 
 ## Transcription anomalies (held, never silently fixed)
 
-| Line    | Anomaly                                             | Note                                                         |
-| ------- | --------------------------------------------------- | ------------------------------------------------------------ |
-| `:11`   | `for a total of 712,000 gp, Only multiply`          | comma where a sentence break belongs                         |
-| `:11`   | `Constitution, would cost`                          | extra comma                                                  |
-| `:242`  | `appear demonic, The helmet`                        | comma where a sentence break belongs                         |
-| `:49`   | `Rods (Table 4–1 9)` (space inside the number 4–19) | table-number typo                                            |
-| `:789`  | `An epic scroll contains ids spells.`               | garbled spell count; unresolvable from the corpus — held     |
-| `:1179` | `Craft Wondrous Item. Craft Epic Wondrous Item`     | period where the list comma belongs (other rows use a comma) |
-| `:1207` | `gp (+12);` + two spaces + `Weight: —.`             | double space                                                 |
-| `:1531` | `(DC 23).` + two spaces + `The Iron Gauntlet`       | double space                                                 |
+| Line    | Anomaly                                                | Note                                                                 |
+| ------- | ------------------------------------------------------ | -------------------------------------------------------------------- |
+| `:11`   | `for a total of 712,000 gp, Only multiply`             | comma where a sentence break belongs                                 |
+| `:11`   | `Constitution, would cost`                             | extra comma                                                          |
+| `:242`  | `appear demonic, The helmet`                           | comma where a sentence break belongs                                 |
+| `:49`   | `Rods (Table 4–1 9)` (space inside the number 4–19)    | **resolved 2026-12-15** — user ruling: it is Table 4–19; canon fixed |
+| `:789`  | `An epic scroll contains ids spells.`                  | garbled spell count; unresolvable from the corpus — held             |
+| `:1179` | `Craft Wondrous Item. Craft Epic Wondrous Item`        | period where the list comma belongs (other rows use a comma)         |
+| `:1207` | `gp (+12);` + two spaces + `Weight: —.`                | double space                                                         |
+| `:1531` | `(DC 23).` + two spaces + `The Iron Gauntlet`          | double space                                                         |
+| `:25`   | `Armor, Shields. Rings, Rods, Staffs, Wondrous Items:` | period where the list comma belongs                                  |
+| `:42`   | `…in Chapter 8 of the DUNGEON MASTER's Guide.`         | step 4's opening parenthesis is never closed                         |
 
 The slice-1 typed facts read the held-verbatim text; the `712,000 gp, Only multiply` anchor asserts
 the anomaly is still present (a silent fix would fail the build's expectations loudly only through

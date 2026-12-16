@@ -393884,6 +393884,212 @@
       "mendNote": "The mend path (half XP, half raw materials, half time; ring, wondrous, arms and armor) is quote-only: the engine carries no broken-item state, so the mend adjudicates caller-side.",
       "extraCostNote": "Costly material components or XP costs noted in an item's own description ride that description and stay caller-side (MAGIC ITEM CREATION.txt)."
     },
+    "epicMagicItems": {
+      "status": "partial-canon",
+      "source": {
+        "file": "CREATING EPIC MAGIC ITEMS.txt",
+        "line": 1
+      },
+      "randomGeneration": {
+        "status": "typed",
+        "steps": {
+          "generateType": {
+            "text": "Use Table 4–1: Random Epic Magic Item Generation",
+            "excludesEpicPotionsAndWands": true,
+            "reason": "potions can't duplicate the effects of spells higher than 3rd level, and the limit for spells carried in wands is 4th level",
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 21
+              }
+            ]
+          },
+          "referToTypeTable": {
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 22
+              }
+            ]
+          },
+          "rollSpecialQualities": {
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 23
+              }
+            ]
+          },
+          "rollCharges": {
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 42
+              }
+            ],
+            "crossReference": "Charges, Doses, and Multiple Charges and Uses in Chapter 8 of the DUNGEON MASTER's Guide"
+          }
+        },
+        "specialQualityTables": {
+          "armor-shields-rings-rods-staffs-wondrous": {
+            "rows": [
+              {
+                "low": 1,
+                "high": 1,
+                "text": "The object is intelligent"
+              },
+              {
+                "low": 2,
+                "high": 61,
+                "text": "Something (a design, inscription, or the like) provides a clue to the object's function."
+              },
+              {
+                "low": 62,
+                "high": 100,
+                "text": "The object has no special qualities."
+              }
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 26
+              }
+            ]
+          },
+          "ranged-weapons": {
+            "rows": [
+              {
+                "low": 1,
+                "high": 5,
+                "text": "The weapon is intelligent."
+              },
+              {
+                "low": 6,
+                "high": 45,
+                "text": "Something (a design, inscription, or the like) provides a clue to the weapon's function."
+              },
+              {
+                "low": 46,
+                "high": 100,
+                "text": "The weapon has no special qualities."
+              }
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 31
+              }
+            ]
+          },
+          "melee-weapons": {
+            "rows": [
+              {
+                "low": 1,
+                "high": 20,
+                "text": "The weapon sheds light."
+              },
+              {
+                "low": 21,
+                "high": 25,
+                "text": "The weapon is intelligent."
+              },
+              {
+                "low": 26,
+                "high": 35,
+                "text": "The weapon is both intelligent and sheds light"
+              },
+              {
+                "low": 36,
+                "high": 75,
+                "text": "Something (a design, inscription, or the like) provides a clue to the weapon's function."
+              },
+              {
+                "low": 76,
+                "high": 100,
+                "text": "The weapon has no special qualities."
+              }
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 36
+              }
+            ]
+          }
+        },
+        "table41": {
+          "name": "RANDOM EPIC MAGIC ITEM GENERATION",
+          "rows": [
+            {
+              "low": 1,
+              "high": 15,
+              "item": "Armor and Shields",
+              "referencedTable": "Table 4–2"
+            },
+            {
+              "low": 16,
+              "high": 30,
+              "item": "Weapons",
+              "referencedTable": "Table 4–9"
+            },
+            {
+              "low": 31,
+              "high": 50,
+              "item": "Rings",
+              "referencedTable": "Table 4–18"
+            },
+            {
+              "low": 51,
+              "high": 60,
+              "item": "Rods",
+              "referencedTable": "Table 4–19"
+            },
+            {
+              "low": 61,
+              "high": 75,
+              "item": "Scrolls",
+              "referencedTable": "Table 4–20"
+            },
+            {
+              "low": 76,
+              "high": 87,
+              "item": "Staffs",
+              "referencedTable": "Table 4–24"
+            },
+            {
+              "low": 88,
+              "high": 100,
+              "item": "Wondrous Items",
+              "referencedTable": "Table 4–25"
+            }
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 44
+            }
+          ]
+        },
+        "sources": [
+          {
+            "file": "CREATING EPIC MAGIC ITEMS.txt",
+            "line": 20
+          },
+          {
+            "file": "CREATING EPIC MAGIC ITEMS.txt",
+            "line": 25
+          },
+          {
+            "file": "CREATING EPIC MAGIC ITEMS.txt",
+            "line": 30
+          },
+          {
+            "file": "CREATING EPIC MAGIC ITEMS.txt",
+            "line": 35
+          }
+        ]
+      }
+    },
     "equipmentSlots": {
       "handIds": [
         "primary",
@@ -767842,6 +768048,68 @@
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/scrollCasterLevels/defaultCasterLevelBySpellLevel/9",
         "sourcePath": "/inventory/magicItemCreation/scrollCasterLevels/defaultCasterLevelBySpellLevel/9/source"
+      },
+      "inventory.epicMagicItems": {
+        "title": "Inventory.epic magic items",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems",
+        "sourcePath": "/inventory/epicMagicItems/source"
+      },
+      "inventory.epicMagicItems/randomGeneration": {
+        "title": "Random generation",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration"
+      },
+      "inventory.epicMagicItems/randomGeneration/steps": {
+        "title": "Steps",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/steps"
+      },
+      "inventory.epicMagicItems/randomGeneration/steps/generateType": {
+        "title": "Generate type",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/steps/generateType",
+        "textPath": "/inventory/epicMagicItems/randomGeneration/steps/generateType/text"
+      },
+      "inventory.epicMagicItems/randomGeneration/steps/referToTypeTable": {
+        "title": "Refer to type table",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/steps/referToTypeTable"
+      },
+      "inventory.epicMagicItems/randomGeneration/steps/rollSpecialQualities": {
+        "title": "Roll special qualities",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/steps/rollSpecialQualities"
+      },
+      "inventory.epicMagicItems/randomGeneration/steps/rollCharges": {
+        "title": "Roll charges",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/steps/rollCharges"
+      },
+      "inventory.epicMagicItems/randomGeneration/specialQualityTables": {
+        "title": "Special quality tables",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/specialQualityTables"
+      },
+      "inventory.epicMagicItems/randomGeneration/specialQualityTables/armor-shields-rings-rods-staffs-wondrous": {
+        "title": "Armor shields rings rods staffs wondrous",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/specialQualityTables/armor-shields-rings-rods-staffs-wondrous"
+      },
+      "inventory.epicMagicItems/randomGeneration/specialQualityTables/ranged-weapons": {
+        "title": "Ranged weapons",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/specialQualityTables/ranged-weapons"
+      },
+      "inventory.epicMagicItems/randomGeneration/specialQualityTables/melee-weapons": {
+        "title": "Melee weapons",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/specialQualityTables/melee-weapons"
+      },
+      "inventory.epicMagicItems/randomGeneration/table41": {
+        "title": "RANDOM EPIC MAGIC ITEM GENERATION",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/randomGeneration/table41"
       },
       "inventory.equipmentSlots": {
         "title": "Inventory.equipment slots",

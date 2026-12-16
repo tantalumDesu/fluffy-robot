@@ -8,6 +8,19 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — epic magic items intake, slice 2 of 7: random generation typed
+
+The RANDOM EPIC MAGIC ITEMS procedure and tables are typed into
+`inventory.epicMagicItems.randomGeneration`: Table 4-1 range-complete over d% 1-100 (armor and
+shields through wondrous items, each row carrying its follow-up table reference), the no-epic-
+potions/no-epic-wands rule (potions cap at 3rd-level spells, wands at 4th), and the three
+special-quality d% tables (armor/shields/rings/rods/staffs/wondrous; ranged; melee), each
+range-complete over 1-100. Two more transcription anomalies held in the ledger (step 4's unclosed
+parenthesis; the `Armor, Shields. Rings` period). The Rods row's garbled `Table 4-1 9` reference is
+**fixed to `Table 4-19`** per the user ruling ("it's Table 4-19 as is probably obvious"), with the
+adjudication recorded in `EPIC-MAGIC-ITEMS-AUDIT.md`. Four pins in `test_epic_magic_items.py`.
+Slices 3-7 pending.
+
 ## 2026-12-15 — epic magic items intake, slice 1 of 7: creation process typed
 
 The uploaded ELH chapter `CREATING EPIC MAGIC ITEMS.txt` (1,547 lines) is intaken as canon verbatim

@@ -46,7 +46,7 @@ d%	Item
 01–15	Armor and Shields (Table 4–2)
 16–30	Weapons (Table 4–9)
 31–50	Rings (Table 4–18)
-51–60	Rods (Table 4–1 9)
+51–60	Rods (Table 4–19)
 61–75	Scrolls (Table 4–20)
 76–87	Staffs (Table 4–24)
 88–100	Wondrous Items (Table 4–25)

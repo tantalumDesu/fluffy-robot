@@ -1,0 +1,80 @@
+"""ELH Creating Epic Magic Items — typed generation tables and ability catalogs.
+
+Built slice by slice; each block is anchored to CREATING EPIC MAGIC ITEMS.txt
+and the transcription anomalies of that text stay held and ledgered in
+EPIC-MAGIC-ITEMS-AUDIT.md (garbles are never silently fixed here).
+"""
+import re
+
+
+def catalog(lines, source):
+    file = 'CREATING EPIC MAGIC ITEMS.txt'
+
+    def anchor(pattern):
+        (row, match), = ((i, match) for i, text in enumerate(lines(file), 1)
+                         if (match := re.search(pattern, text)))
+        return source(file, line=row), match
+
+    def rows_between(start_pattern, stop_pattern):
+        text = lines(file)
+        start, = (i for i, row in enumerate(text) if re.match(start_pattern, row))
+        stop = next(i for i in range(start + 1, len(text)) if re.match(stop_pattern, text[i]))
+        rows = []
+        for i in range(start + 1, stop):
+            m = re.match(r'(\d+)(?:\u2013(\d+))?\t(.+)', text[i])
+            if m:
+                rows.append(dict(low=int(m[1]), high=int(m[2] or m[1]), text=m[3].strip()))
+        return [source(file, line=start + 2)], rows
+
+    def dpercent(low, high, text):
+        return dict(low=low, high=high, text=text)
+
+    procedure_source, _ = anchor(r'^By the time your campaign reaches the point of including epic magic items')
+    step1_source, step1 = anchor(r'^1\. Use Table 4\u20131: Random Epic Magic Item Generation')
+    step2_source, _ = anchor(r'^2\. Refer to the table that corresponds to the type of item')
+    step3_source, _ = anchor(r'^3\. Once the item has been determined, roll d% for its special qualities')
+    step4_source, _ = anchor(r'^4\. If the item has charges or uses, roll randomly to determine how many charges')
+    quality_source, _ = anchor(r'^Armor, Shields\. Rings, Rods, Staffs, Wondrous Items:$')
+    ranged_source, _ = anchor(r'^Ranged Weapons:$')
+    melee_source, _ = anchor(r'^Melee Weapons:$')
+    table41_source, table41_head = anchor(r'^TABLE 4\u20131: (RANDOM EPIC MAGIC ITEM GENERATION)$')
+
+    table41_rows = []
+    text = lines(file)
+    head_row, = (i for i, row in enumerate(text) if row == 'TABLE 4\u20131: RANDOM EPIC MAGIC ITEM GENERATION')
+    for i in range(head_row + 2, len(text)):
+        if not text[i].strip():
+            break
+        m = re.match(r'(\d+)\u2013(\d+)\t([^(]+)\(Table ([\d\u2013 ]+)\)', text[i])
+        if not m:
+            raise ValueError(f'table 4-1 row not typed: {text[i]!r}')
+        table41_rows.append(dict(low=int(m[1]), high=int(m[2]), item=m[3].strip(),
+                                 referencedTable=f'Table {m[4].strip()}'))
+
+    quality_groups = {}
+    for key, pattern in (('armor-shields-rings-rods-staffs-wondrous', r'^Armor, Shields\. '),
+                         ('ranged-weapons', r'^Ranged Weapons:$'),
+                         ('melee-weapons', r'^Melee Weapons:$')):
+        source_row, rows = rows_between(pattern, r'^(Ranged Weapons:|Melee Weapons:|4\. )')
+        quality_groups[key] = dict(rows=rows, sources=source_row)
+
+    return dict(
+        status='partial-canon',
+        source=source(file, line=1),
+        randomGeneration=dict(
+            status='typed',
+            steps=dict(
+                generateType=dict(text=step1[0][2:].strip(), excludesEpicPotionsAndWands=True,
+                                  reason="potions can't duplicate the effects of spells higher "
+                                         'than 3rd level, and the limit for spells carried in '
+                                         'wands is 4th level', sources=[step1_source]),
+                referToTypeTable=dict(sources=[step2_source]),
+                rollSpecialQualities=dict(sources=[step3_source]),
+                rollCharges=dict(sources=[step4_source], crossReference='Charges, Doses, and '
+                              'Multiple Charges and Uses in Chapter 8 of the DUNGEON MASTER\'s Guide'),
+            ),
+            specialQualityTables=quality_groups,
+            table41=dict(name=table41_head[1], rows=table41_rows, sources=[table41_source]),
+            sources=[procedure_source, quality_source, ranged_source, melee_source],
+        ),
+    )
