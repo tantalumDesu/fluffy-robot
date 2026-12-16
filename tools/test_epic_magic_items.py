@@ -102,3 +102,59 @@ class EpicArmorSliceTest(unittest.TestCase):
         celestial = items['specific-armor-armor-of-the-celestial-battalion']
         self.assertIn('Line of acid', celestial['description'])
         self.assertEqual(celestial['casterLevel'], '20th')
+
+
+class EpicWeaponSliceTest(unittest.TestCase):
+    """ELH slice 4: weapons (Tables 4-9..4-17, abilities, specific weapons)."""
+
+    def setUp(self):
+        self.weapon = load_core()['inventory']['epicMagicItems']['weapon']
+
+    def test_nine_tables_are_range_complete(self):
+        self.assertEqual(sorted(self.weapon['tablesById']),
+                         ['4–10', '4–11', '4–12', '4–13', '4–14', '4–15', '4–16', '4–17', '4–9'])
+        for number, table in self.weapon['tablesById'].items():
+            if number == '4–17':
+                continue  # held range garble pinned below
+            covered = [n for row in table['rows']
+                       for n in range(row['low'], row['high'] + 1)]
+            self.assertEqual(covered, list(range(1, 101)), number)
+
+    def test_ammunition_sub_rows_are_typed_under_their_parent(self):
+        rows = self.weapon['tablesById']['4–14']['rows']
+        ammunition = rows[0]
+        self.assertEqual(ammunition['cells'], ['Ammunition'])
+        self.assertEqual([sub['cells'][0] for sub in ammunition['subRows']],
+                         ['Arrows (50)', 'Bolts, crossbow (50)', 'Bullets, sling (50)'])
+
+    def test_held_reversed_range_in_specific_weapons_is_pinned_not_fixed(self):
+        rows = self.weapon['tablesById']['4–17']['rows']
+        finaldeath, = [row for row in rows if row['cells'][0] == 'Finaldeath']
+        # The transcription prints 79-64 (reversed); the ladder implies 79-84.
+        # Held verbatim until adjudicated; EPIC-MAGIC-ITEMS-AUDIT.md logs it.
+        self.assertEqual((finaldeath['low'], finaldeath['high']), (79, 64))
+
+    def test_base_price_and_type_determination(self):
+        self.assertEqual(self.weapon['tablesById']['4–9']['rows'][0],
+                         {'low': 1, 'high': 3, 'cells': ['+1', '+2,000 gp'],
+                          'value': {'gp': 2000}})
+        kind = self.weapon['tablesById']['4–11']['rows'][0]
+        self.assertIn('Common melee weapon (roll on Table 4–12)', kind['cells'])
+
+    def test_held_space_separated_row_is_flagged_not_fixed(self):
+        row = self.weapon['tablesById']['4–15']['rows'][-1]
+        self.assertEqual(row['low'], 98)
+        self.assertEqual(row['cells'], ['Roll twice again 2'])
+        self.assertEqual(row['heldTranscription'], 'space-separated row')
+
+    def test_ability_and_specific_weapon_trailers(self):
+        abilities = self.weapon['abilitiesById']
+        self.assertEqual(len(abilities), 15)
+        acid = abilities['weapon-ability-acidic-blast']
+        self.assertEqual((acid['casterLevel'], acid['marketPrice']), ('21st', '+6 bonus'))
+        weapons = self.weapon['specificItemsById']
+        self.assertEqual(len(weapons), 12)
+        backstabber = weapons['specific-weapon-backstabber']
+        self.assertIn("+6 short sword", backstabber['description'])
+        self.assertEqual(backstabber['casterLevel'], '21st')
+        self.assertEqual(backstabber['marketPrice'], '770,310 gp')

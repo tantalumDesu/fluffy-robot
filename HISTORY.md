@@ -8,6 +8,17 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — epic magic items intake, slice 4 of 7: weapons typed
+
+`inventory.epicMagicItems.weapon` typed from the WEAPONS section: Tables 4-9 through 4-17 with typed
+value columns, the Table 4-14 nested ammunition sub-rows (Arrows, Bolts, Bullets under the
+Ammunition parent), 15 epic weapon special abilities with trailers, and the 12 specific weapons with
+their creation trailers. Held transcription state is preserved in the typed data itself: the Table
+4-15 `98-100 Roll twice again 2` row lost its tab (flagged `heldTranscription`), and Table 4-17's
+Finaldeath row prints the reversed range `79-64` (the ladder implies 79-84) — pinned as-is, not
+fixed. Two more garbles ledgered (`Axe, ore double` at :357; `rol1 again` at :440). Six pins in
+tools/test_epic_magic_items.py (15 total). Slices 5-7 pending.
+
 ## 2026-12-15 — epic magic items intake, slice 3 of 7: armor and shields typed
 
 `inventory.epicMagicItems.armor` typed from the ARMOR section: Tables 4-2 through 4-8 each

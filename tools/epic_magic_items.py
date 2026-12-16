@@ -70,10 +70,27 @@ def catalog(lines, source):
         header = text[head_row + 1].split('\t')
         rows, footnotes = [], []
         for i in range(head_row + 2, len(text)):
+            if re.match(r'^\t+\d', text[i]):
+                m = re.match(r'^\t+(\d+)(?:\u2013(\d+))?\t(.+)', text[i])
+                if not m or not rows:
+                    raise ValueError(f'table {number} sub-row not typed: {text[i]!r}')
+                cells = [cell.strip() for cell in m[3].split('\t')]
+                sub = dict(low=int(m[1]), high=int(m[2] or m[1]), cells=cells)
+                gp = re.fullmatch(r'\+?([\d,]+) gp', cells[-1])
+                if gp:
+                    sub['value'] = dict(gp=int(gp[1].replace(',', '')))
+                rows[-1].setdefault('subRows', []).append(sub)
+                continue
             if not re.match(r'^\d', text[i]):
                 break
             m = re.match(r'(\d+)(?:\u2013(\d+))?\t(.+)', text[i])
             if not m:
+                held = re.match(r'(\d+)(?:\u2013(\d+)) (.+)', text[i])
+                if held:
+                    rows.append(dict(low=int(held[1]), high=int(held[2] or held[1]),
+                                     cells=[held[3].strip()],
+                                     heldTranscription='space-separated row'))
+                    continue
                 note = re.match(r'^(\d+) (.+)', text[i])
                 if note:
                     footnotes.append(text[i])
@@ -155,6 +172,21 @@ def catalog(lines, source):
     armor_abilities = parse_entries(r'^Acid Warding:', r'^TABLE 4\u20138:', 'armor-ability-')
     specific_intro_source, specific_intro = anchor(r'^The following specific suits of armor and shields')
     armor_specific = parse_entries(r'Antimagic Armor:', r'^WEAPONS$', 'specific-armor-')
+    weapon_table_headings = (('4\u20139', 'WEAPONS'),
+                             ('4\u201310', 'EPIC WEAPONS'),
+                             ('4\u201311', 'WEAPON TYPE DETERMINATION'),
+                             ('4\u201312', 'COMMON MELEE WEAPONS'),
+                             ('4\u201313', 'UNCOMMON MELEE WEAPONS'),
+                             ('4\u201314', 'RANGED WEAPONS'),
+                             ('4\u201315', 'MELEE WEAPON SPECIAL ABILITIES'),
+                             ('4\u201316', 'RANGED WEAPONS SPECIAL ABILITIES'),
+                             ('4\u201317', 'SPECIFIC WEAPONS'))
+    weapon_tables = {number: table_block(number, heading)
+                     for number, heading in weapon_table_headings}
+    weapon_intro_source, weapon_intro = anchor(r'^Most magic weapons only have enhancement bonuses')
+    weapon_abilities = parse_entries(r'^Acidic Blast:', r'^Specific Weapons$', 'weapon-ability-')
+    weapon_specific_intro_source, weapon_specific_intro = anchor(r'^The following specific weapons usually')
+    weapon_specific = parse_entries(r'^Backstabber:', r'^RINGS$', 'specific-weapon-')
 
     return dict(
         status='partial-canon',
@@ -182,5 +214,14 @@ def catalog(lines, source):
             abilitiesById={entry['id']: entry for entry in armor_abilities},
             specificItemsIntro=specific_intro[0], specificItemsIntroSource=specific_intro_source,
             specificItemsById={entry['id']: entry for entry in armor_specific},
+        ),
+        weapon=dict(
+            status='typed',
+            intro=weapon_intro[0], introSource=weapon_intro_source,
+            tablesById=weapon_tables,
+            abilitiesById={entry['id']: entry for entry in weapon_abilities},
+            specificItemsIntro=weapon_specific_intro[0],
+            specificItemsIntroSource=weapon_specific_intro_source,
+            specificItemsById={entry['id']: entry for entry in weapon_specific},
         ),
     )

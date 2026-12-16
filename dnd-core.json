@@ -395464,6 +395464,2073 @@
             }
           }
         }
+      },
+      "weapon": {
+        "status": "typed",
+        "intro": "Most magic weapons only have enhancement bonuses",
+        "introSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 483
+        },
+        "tablesById": {
+          "4–9": {
+            "name": "WEAPONS",
+            "header": [
+              "d%",
+              "Enhancement Bonus",
+              "Market Price 1"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 3,
+                "cells": [
+                  "+1",
+                  "+2,000 gp"
+                ],
+                "value": {
+                  "gp": 2000
+                }
+              },
+              {
+                "low": 4,
+                "high": 7,
+                "cells": [
+                  "+2",
+                  "+8,000 gp"
+                ],
+                "value": {
+                  "gp": 8000
+                }
+              },
+              {
+                "low": 8,
+                "high": 13,
+                "cells": [
+                  "+3",
+                  "+18,000 gp"
+                ],
+                "value": {
+                  "gp": 18000
+                }
+              },
+              {
+                "low": 14,
+                "high": 20,
+                "cells": [
+                  "+4",
+                  "+32,000 gp"
+                ],
+                "value": {
+                  "gp": 32000
+                }
+              },
+              {
+                "low": 21,
+                "high": 28,
+                "cells": [
+                  "+5",
+                  "+50,000 gp"
+                ],
+                "value": {
+                  "gp": 50000
+                }
+              },
+              {
+                "low": 29,
+                "high": 36,
+                "cells": [
+                  "+6",
+                  "+720,000 gp"
+                ],
+                "value": {
+                  "gp": 720000
+                }
+              },
+              {
+                "low": 37,
+                "high": 43,
+                "cells": [
+                  "+7",
+                  "+980,000 gp"
+                ],
+                "value": {
+                  "gp": 980000
+                }
+              },
+              {
+                "low": 44,
+                "high": 49,
+                "cells": [
+                  "+8",
+                  "+1,280,000 gp"
+                ],
+                "value": {
+                  "gp": 1280000
+                }
+              },
+              {
+                "low": 50,
+                "high": 53,
+                "cells": [
+                  "+9",
+                  "+1,620,000 gp"
+                ],
+                "value": {
+                  "gp": 1620000
+                }
+              },
+              {
+                "low": 54,
+                "high": 56,
+                "cells": [
+                  "+10",
+                  "+2,000,000 gp"
+                ],
+                "value": {
+                  "gp": 2000000
+                }
+              },
+              {
+                "low": 57,
+                "high": 61,
+                "cells": [
+                  "Specific weapon 2"
+                ]
+              },
+              {
+                "low": 62,
+                "high": 80,
+                "cells": [
+                  "Melee weapon with special ability and roll again 3"
+                ]
+              },
+              {
+                "low": 81,
+                "high": 99,
+                "cells": [
+                  "Ranged weapon with special ability and roll again 3"
+                ]
+              },
+              {
+                "low": 100,
+                "high": 100,
+                "cells": [
+                  "Roll on Table 4–10"
+                ]
+              }
+            ],
+            "footnotes": [
+              "1 This price is for 50 arrows, crossbow bolts, or sling bullets.",
+              "2 See Table 4–17: Specific Weapons.",
+              "3 See Table 4–15: Melee Weapon Special Abilities for melee weapons or Table 4–16: Ranged Weapon Special Abilities for ranged weapons."
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 290
+              }
+            ]
+          },
+          "4–10": {
+            "name": "EPIC WEAPONS",
+            "header": [
+              "d%",
+              "Enhancement Bonus",
+              "Market Price"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 21,
+                "cells": [
+                  "+11",
+                  "+2,420,000 gp"
+                ],
+                "value": {
+                  "gp": 2420000
+                }
+              },
+              {
+                "low": 22,
+                "high": 39,
+                "cells": [
+                  "+12",
+                  "+2,880,000 gp"
+                ],
+                "value": {
+                  "gp": 2880000
+                }
+              },
+              {
+                "low": 40,
+                "high": 54,
+                "cells": [
+                  "+13",
+                  "+3,380,000 gp"
+                ],
+                "value": {
+                  "gp": 3380000
+                }
+              },
+              {
+                "low": 55,
+                "high": 66,
+                "cells": [
+                  "+14",
+                  "+3,920,000 gp"
+                ],
+                "value": {
+                  "gp": 3920000
+                }
+              },
+              {
+                "low": 67,
+                "high": 76,
+                "cells": [
+                  "+15",
+                  "+4,500,000 gp"
+                ],
+                "value": {
+                  "gp": 4500000
+                }
+              },
+              {
+                "low": 77,
+                "high": 84,
+                "cells": [
+                  "+16",
+                  "+5,120,000 gp"
+                ],
+                "value": {
+                  "gp": 5120000
+                }
+              },
+              {
+                "low": 85,
+                "high": 90,
+                "cells": [
+                  "+17",
+                  "+5,780,000 gp"
+                ],
+                "value": {
+                  "gp": 5780000
+                }
+              },
+              {
+                "low": 91,
+                "high": 94,
+                "cells": [
+                  "+18",
+                  "+6,480,000 gp"
+                ],
+                "value": {
+                  "gp": 6480000
+                }
+              },
+              {
+                "low": 95,
+                "high": 97,
+                "cells": [
+                  "+19",
+                  "+7,220,000 gp"
+                ],
+                "value": {
+                  "gp": 7220000
+                }
+              },
+              {
+                "low": 98,
+                "high": 99,
+                "cells": [
+                  "+20",
+                  "+8,000,000 gp"
+                ],
+                "value": {
+                  "gp": 8000000
+                }
+              },
+              {
+                "low": 100,
+                "high": 100,
+                "cells": [
+                  "Roll again and add +10 to bonus 1",
+                  "2"
+                ]
+              }
+            ],
+            "footnotes": [
+              "1 This is cumulative if rolled multiple times.",
+              "2 For enhancement bonuses higher than +20, the market price modifier is equal to the square of the bonus x 20,000 gp."
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 310
+              }
+            ]
+          },
+          "4–11": {
+            "name": "WEAPON TYPE DETERMINATION",
+            "header": [
+              "d%",
+              "Weapon Type"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 70,
+                "cells": [
+                  "Common melee weapon (roll on Table 4–12)"
+                ]
+              },
+              {
+                "low": 71,
+                "high": 80,
+                "cells": [
+                  "Uncommon melee weapon (roll on Table 4–13)"
+                ]
+              },
+              {
+                "low": 81,
+                "high": 100,
+                "cells": [
+                  "Ranged weapon (roll on Table 4–14)"
+                ]
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 326
+              }
+            ]
+          },
+          "4–12": {
+            "name": "COMMON MELEE WEAPONS",
+            "header": [
+              "d%",
+              "Weapon 1",
+              "Weapon Cost 2"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 4,
+                "cells": [
+                  "Dagger",
+                  "+302 gp"
+                ],
+                "value": {
+                  "gp": 302
+                }
+              },
+              {
+                "low": 5,
+                "high": 14,
+                "cells": [
+                  "Greataxe",
+                  "+320 gp"
+                ],
+                "value": {
+                  "gp": 320
+                }
+              },
+              {
+                "low": 15,
+                "high": 24,
+                "cells": [
+                  "Greatsword",
+                  "+350 gp"
+                ],
+                "value": {
+                  "gp": 350
+                }
+              },
+              {
+                "low": 25,
+                "high": 28,
+                "cells": [
+                  "Kama",
+                  "+302 gp"
+                ],
+                "value": {
+                  "gp": 302
+                }
+              },
+              {
+                "low": 29,
+                "high": 41,
+                "cells": [
+                  "Longsword",
+                  "+315 gp"
+                ],
+                "value": {
+                  "gp": 315
+                }
+              },
+              {
+                "low": 42,
+                "high": 45,
+                "cells": [
+                  "Mace, light",
+                  "+305 gp"
+                ],
+                "value": {
+                  "gp": 305
+                }
+              },
+              {
+                "low": 46,
+                "high": 50,
+                "cells": [
+                  "Mace, heavy",
+                  "+312 gp"
+                ],
+                "value": {
+                  "gp": 312
+                }
+              },
+              {
+                "low": 51,
+                "high": 54,
+                "cells": [
+                  "Nunchaku",
+                  "+302 gp"
+                ],
+                "value": {
+                  "gp": 302
+                }
+              },
+              {
+                "low": 55,
+                "high": 57,
+                "cells": [
+                  "Quarterstaff 3",
+                  "+600 gp"
+                ],
+                "value": {
+                  "gp": 600
+                }
+              },
+              {
+                "low": 58,
+                "high": 61,
+                "cells": [
+                  "Rapier",
+                  "+320 gp"
+                ],
+                "value": {
+                  "gp": 320
+                }
+              },
+              {
+                "low": 62,
+                "high": 66,
+                "cells": [
+                  "Scimitar",
+                  "+315 gp"
+                ],
+                "value": {
+                  "gp": 315
+                }
+              },
+              {
+                "low": 67,
+                "high": 70,
+                "cells": [
+                  "Shortspear",
+                  "+302 gp"
+                ],
+                "value": {
+                  "gp": 302
+                }
+              },
+              {
+                "low": 71,
+                "high": 74,
+                "cells": [
+                  "Siangham",
+                  "+303 gp"
+                ],
+                "value": {
+                  "gp": 303
+                }
+              },
+              {
+                "low": 75,
+                "high": 84,
+                "cells": [
+                  "Sword, bastard",
+                  "+335 gp"
+                ],
+                "value": {
+                  "gp": 335
+                }
+              },
+              {
+                "low": 85,
+                "high": 89,
+                "cells": [
+                  "Sword, short",
+                  "+310 gp"
+                ],
+                "value": {
+                  "gp": 310
+                }
+              },
+              {
+                "low": 90,
+                "high": 100,
+                "cells": [
+                  "Waraxe, dwarven",
+                  "+330 gp"
+                ],
+                "value": {
+                  "gp": 330
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 332
+              }
+            ]
+          },
+          "4–13": {
+            "name": "UNCOMMON MELEE WEAPONS",
+            "header": [
+              "d%",
+              "Weapon 1",
+              "Weapon Cost 2"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 3,
+                "cells": [
+                  "Axe, ore double 3",
+                  "+660 gp"
+                ],
+                "value": {
+                  "gp": 660
+                }
+              },
+              {
+                "low": 4,
+                "high": 7,
+                "cells": [
+                  "Battleaxe",
+                  "+310 gp"
+                ],
+                "value": {
+                  "gp": 310
+                }
+              },
+              {
+                "low": 8,
+                "high": 10,
+                "cells": [
+                  "Chain, spiked",
+                  "+325 gp"
+                ],
+                "value": {
+                  "gp": 325
+                }
+              },
+              {
+                "low": 11,
+                "high": 12,
+                "cells": [
+                  "Club",
+                  "+300 gp"
+                ],
+                "value": {
+                  "gp": 300
+                }
+              },
+              {
+                "low": 13,
+                "high": 16,
+                "cells": [
+                  "Crossbow, hand",
+                  "+400 gp"
+                ],
+                "value": {
+                  "gp": 400
+                }
+              },
+              {
+                "low": 17,
+                "high": 19,
+                "cells": [
+                  "Crossbow, repeating",
+                  "+550 gp"
+                ],
+                "value": {
+                  "gp": 550
+                }
+              },
+              {
+                "low": 20,
+                "high": 21,
+                "cells": [
+                  "Dagger, punching",
+                  "+302 gp"
+                ],
+                "value": {
+                  "gp": 302
+                }
+              },
+              {
+                "low": 22,
+                "high": 23,
+                "cells": [
+                  "Falchion",
+                  "+375 gp"
+                ],
+                "value": {
+                  "gp": 375
+                }
+              },
+              {
+                "low": 24,
+                "high": 26,
+                "cells": [
+                  "Flail, dire 3",
+                  "+690 gp"
+                ],
+                "value": {
+                  "gp": 690
+                }
+              },
+              {
+                "low": 27,
+                "high": 31,
+                "cells": [
+                  "Flail, heavy",
+                  "+315 gp"
+                ],
+                "value": {
+                  "gp": 315
+                }
+              },
+              {
+                "low": 32,
+                "high": 35,
+                "cells": [
+                  "Flail, light",
+                  "+308 gp"
+                ],
+                "value": {
+                  "gp": 308
+                }
+              },
+              {
+                "low": 36,
+                "high": 37,
+                "cells": [
+                  "Gauntlet",
+                  "+302 gp"
+                ],
+                "value": {
+                  "gp": 302
+                }
+              },
+              {
+                "low": 38,
+                "high": 39,
+                "cells": [
+                  "Gauntlet, spiked",
+                  "+305 gp"
+                ],
+                "value": {
+                  "gp": 305
+                }
+              },
+              {
+                "low": 40,
+                "high": 41,
+                "cells": [
+                  "Glaive",
+                  "+308 gp"
+                ],
+                "value": {
+                  "gp": 308
+                }
+              },
+              {
+                "low": 42,
+                "high": 43,
+                "cells": [
+                  "Greatclub",
+                  "+305 gp"
+                ],
+                "value": {
+                  "gp": 305
+                }
+              },
+              {
+                "low": 44,
+                "high": 45,
+                "cells": [
+                  "Guisarme",
+                  "+309 gp"
+                ],
+                "value": {
+                  "gp": 309
+                }
+              },
+              {
+                "low": 46,
+                "high": 48,
+                "cells": [
+                  "Halberd",
+                  "+310 gp"
+                ],
+                "value": {
+                  "gp": 310
+                }
+              },
+              {
+                "low": 49,
+                "high": 51,
+                "cells": [
+                  "Halfspear",
+                  "+301 gp"
+                ],
+                "value": {
+                  "gp": 301
+                }
+              },
+              {
+                "low": 52,
+                "high": 54,
+                "cells": [
+                  "Hammer, gnome hooked 3",
+                  "+620 gp"
+                ],
+                "value": {
+                  "gp": 620
+                }
+              },
+              {
+                "low": 55,
+                "high": 56,
+                "cells": [
+                  "Hammer, light",
+                  "+301 gp"
+                ],
+                "value": {
+                  "gp": 301
+                }
+              },
+              {
+                "low": 57,
+                "high": 58,
+                "cells": [
+                  "Handaxe",
+                  "+306 gp"
+                ],
+                "value": {
+                  "gp": 306
+                }
+              },
+              {
+                "low": 59,
+                "high": 61,
+                "cells": [
+                  "Kukri",
+                  "+308 gp"
+                ],
+                "value": {
+                  "gp": 308
+                }
+              },
+              {
+                "low": 62,
+                "high": 63,
+                "cells": [
+                  "Lance, heavy",
+                  "+310 gp"
+                ],
+                "value": {
+                  "gp": 310
+                }
+              },
+              {
+                "low": 64,
+                "high": 65,
+                "cells": [
+                  "Lance, light",
+                  "+306 gp"
+                ],
+                "value": {
+                  "gp": 306
+                }
+              },
+              {
+                "low": 66,
+                "high": 67,
+                "cells": [
+                  "Longspear",
+                  "+305 gp"
+                ],
+                "value": {
+                  "gp": 305
+                }
+              },
+              {
+                "low": 68,
+                "high": 70,
+                "cells": [
+                  "Morningstar",
+                  "+308 gp"
+                ],
+                "value": {
+                  "gp": 308
+                }
+              },
+              {
+                "low": 71,
+                "high": 72,
+                "cells": [
+                  "Net",
+                  "+320 gp"
+                ],
+                "value": {
+                  "gp": 320
+                }
+              },
+              {
+                "low": 73,
+                "high": 74,
+                "cells": [
+                  "Pick, heavy",
+                  "+308 gp"
+                ],
+                "value": {
+                  "gp": 308
+                }
+              },
+              {
+                "low": 75,
+                "high": 76,
+                "cells": [
+                  "Pick, light",
+                  "+304 gp"
+                ],
+                "value": {
+                  "gp": 304
+                }
+              },
+              {
+                "low": 77,
+                "high": 78,
+                "cells": [
+                  "Ranseur",
+                  "+310 gp"
+                ],
+                "value": {
+                  "gp": 310
+                }
+              },
+              {
+                "low": 79,
+                "high": 80,
+                "cells": [
+                  "Sap",
+                  "+301 gp"
+                ],
+                "value": {
+                  "gp": 301
+                }
+              },
+              {
+                "low": 81,
+                "high": 82,
+                "cells": [
+                  "Scythe",
+                  "+318 gp"
+                ],
+                "value": {
+                  "gp": 318
+                }
+              },
+              {
+                "low": 83,
+                "high": 84,
+                "cells": [
+                  "Shuriken",
+                  "+301 gp"
+                ],
+                "value": {
+                  "gp": 301
+                }
+              },
+              {
+                "low": 85,
+                "high": 86,
+                "cells": [
+                  "Sickle",
+                  "+306 gp"
+                ],
+                "value": {
+                  "gp": 306
+                }
+              },
+              {
+                "low": 87,
+                "high": 89,
+                "cells": [
+                  "Sword, two-bladed 3",
+                  "+700 gp"
+                ],
+                "value": {
+                  "gp": 700
+                }
+              },
+              {
+                "low": 90,
+                "high": 91,
+                "cells": [
+                  "Trident",
+                  "+315 gp"
+                ],
+                "value": {
+                  "gp": 315
+                }
+              },
+              {
+                "low": 92,
+                "high": 94,
+                "cells": [
+                  "Urgrosh, dwarven 3",
+                  "+650 gp"
+                ],
+                "value": {
+                  "gp": 650
+                }
+              },
+              {
+                "low": 95,
+                "high": 97,
+                "cells": [
+                  "Warhammer",
+                  "+312 gp"
+                ],
+                "value": {
+                  "gp": 312
+                }
+              },
+              {
+                "low": 98,
+                "high": 100,
+                "cells": [
+                  "Whip",
+                  "+301 gp"
+                ],
+                "value": {
+                  "gp": 301
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 355
+              }
+            ]
+          },
+          "4–14": {
+            "name": "RANGED WEAPONS",
+            "header": [
+              "d%",
+              "Weapon",
+              "Weapon Cost 1"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 10,
+                "cells": [
+                  "Ammunition"
+                ],
+                "subRows": [
+                  {
+                    "low": 1,
+                    "high": 50,
+                    "cells": [
+                      "Arrows (50)",
+                      "+350 gp"
+                    ],
+                    "value": {
+                      "gp": 350
+                    }
+                  },
+                  {
+                    "low": 51,
+                    "high": 80,
+                    "cells": [
+                      "Bolts, crossbow (50)",
+                      "+350 gp"
+                    ],
+                    "value": {
+                      "gp": 350
+                    }
+                  },
+                  {
+                    "low": 81,
+                    "high": 100,
+                    "cells": [
+                      "Bullets, sling (50)",
+                      "+350 gp"
+                    ],
+                    "value": {
+                      "gp": 350
+                    }
+                  }
+                ]
+              },
+              {
+                "low": 11,
+                "high": 15,
+                "cells": [
+                  "Axe, throwing",
+                  "+308 gp"
+                ],
+                "value": {
+                  "gp": 308
+                }
+              },
+              {
+                "low": 16,
+                "high": 25,
+                "cells": [
+                  "Crossbow, heavy",
+                  "+350 gp"
+                ],
+                "value": {
+                  "gp": 350
+                }
+              },
+              {
+                "low": 26,
+                "high": 35,
+                "cells": [
+                  "Crossbow, light",
+                  "+335 gp"
+                ],
+                "value": {
+                  "gp": 335
+                }
+              },
+              {
+                "low": 36,
+                "high": 39,
+                "cells": [
+                  "Dart",
+                  "+300 gp 5 sp"
+                ]
+              },
+              {
+                "low": 40,
+                "high": 41,
+                "cells": [
+                  "Javelin",
+                  "+301 gp"
+                ],
+                "value": {
+                  "gp": 301
+                }
+              },
+              {
+                "low": 42,
+                "high": 46,
+                "cells": [
+                  "Shortbow",
+                  "+330 gp"
+                ],
+                "value": {
+                  "gp": 330
+                }
+              },
+              {
+                "low": 47,
+                "high": 51,
+                "cells": [
+                  "Shortbow, composite",
+                  "+375 gp"
+                ],
+                "value": {
+                  "gp": 375
+                }
+              },
+              {
+                "low": 52,
+                "high": 56,
+                "cells": [
+                  "Shortbow, mighty composite (+1 Str bonus)",
+                  "+450 gp"
+                ],
+                "value": {
+                  "gp": 450
+                }
+              },
+              {
+                "low": 57,
+                "high": 61,
+                "cells": [
+                  "Shortbow, mighty composite (+2 Str bonus)",
+                  "+525 gp"
+                ],
+                "value": {
+                  "gp": 525
+                }
+              },
+              {
+                "low": 62,
+                "high": 65,
+                "cells": [
+                  "Sling",
+                  "+300 gp"
+                ],
+                "value": {
+                  "gp": 300
+                }
+              },
+              {
+                "low": 66,
+                "high": 75,
+                "cells": [
+                  "Longbow",
+                  "+375 gp"
+                ],
+                "value": {
+                  "gp": 375
+                }
+              },
+              {
+                "low": 76,
+                "high": 80,
+                "cells": [
+                  "Longbow, composite",
+                  "+400 gp"
+                ],
+                "value": {
+                  "gp": 400
+                }
+              },
+              {
+                "low": 81,
+                "high": 85,
+                "cells": [
+                  "Longbow, mighty composite (+1 Str bonus)",
+                  "+500 gp"
+                ],
+                "value": {
+                  "gp": 500
+                }
+              },
+              {
+                "low": 86,
+                "high": 90,
+                "cells": [
+                  "Longbow, mighty composite (+2 Str bonus)",
+                  "+600 gp"
+                ],
+                "value": {
+                  "gp": 600
+                }
+              },
+              {
+                "low": 91,
+                "high": 95,
+                "cells": [
+                  "Longbow, mighty composite (+3 Str bonus)",
+                  "+700 gp"
+                ],
+                "value": {
+                  "gp": 700
+                }
+              },
+              {
+                "low": 96,
+                "high": 100,
+                "cells": [
+                  "Longbow, mighty composite (+4 Str bonus)",
+                  "+800 gp"
+                ],
+                "value": {
+                  "gp": 800
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 401
+              }
+            ]
+          },
+          "4–15": {
+            "name": "MELEE WEAPON SPECIAL ABILITIES",
+            "header": [
+              "d%",
+              "Special Ability",
+              "Market Price Modifier 1"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 8,
+                "cells": [
+                  "Acidic blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 9,
+                "high": 16,
+                "cells": [
+                  "Fiery blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 17,
+                "high": 24,
+                "cells": [
+                  "Icy blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 25,
+                "high": 32,
+                "cells": [
+                  "Lightning blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 33,
+                "high": 40,
+                "cells": [
+                  "Mighty disruption",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 41,
+                "high": 48,
+                "cells": [
+                  "Sonic blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 49,
+                "high": 56,
+                "cells": [
+                  "Dread",
+                  "+7 bonus"
+                ],
+                "value": {
+                  "bonus": 7
+                }
+              },
+              {
+                "low": 57,
+                "high": 61,
+                "cells": [
+                  "Chaotic power",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 62,
+                "high": 66,
+                "cells": [
+                  "Everdancing",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 67,
+                "high": 71,
+                "cells": [
+                  "Holy power",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 72,
+                "high": 76,
+                "cells": [
+                  "Lawful power",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 77,
+                "high": 81,
+                "cells": [
+                  "Unholy power",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 82,
+                "high": 89,
+                "cells": [
+                  "Roll on Table 8–15 in the DUNGEON MASTER'S Guide, then rol1 again on this table"
+                ]
+              },
+              {
+                "low": 90,
+                "high": 97,
+                "cells": [
+                  "Roll twice on Table 8–15 in the DUNGEON MASTER'S Guide"
+                ]
+              },
+              {
+                "low": 98,
+                "high": 100,
+                "cells": [
+                  "Roll twice again 2"
+                ],
+                "heldTranscription": "space-separated row"
+              }
+            ],
+            "footnotes": [
+              "1 Add to enhancement bonus on Table 4–9: Epic Weapons to determine total market price.",
+              "2 If you roll a special ability twice, only one counts. If you roll two versions of the same special ability, use the better."
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 426
+              }
+            ]
+          },
+          "4–16": {
+            "name": "RANGED WEAPONS SPECIAL ABILITIES",
+            "header": [
+              "d%",
+              "Special Ability",
+              "Market Price Modifier 1"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 7,
+                "cells": [
+                  "Acidic blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 8,
+                "high": 14,
+                "cells": [
+                  "Distant shot",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 15,
+                "high": 21,
+                "cells": [
+                  "Fiery blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 22,
+                "high": 28,
+                "cells": [
+                  "Icy blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 29,
+                "high": 35,
+                "cells": [
+                  "Lightning blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 36,
+                "high": 41,
+                "cells": [
+                  "Sonic blast",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 42,
+                "high": 48,
+                "cells": [
+                  "Triple-throw",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 49,
+                "high": 53,
+                "cells": [
+                  "Unerring accuracy",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 54,
+                "high": 60,
+                "cells": [
+                  "Dread",
+                  "+7 bonus"
+                ],
+                "value": {
+                  "bonus": 7
+                }
+              },
+              {
+                "low": 61,
+                "high": 65,
+                "cells": [
+                  "Chaotic power",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 66,
+                "high": 70,
+                "cells": [
+                  "Holy power",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 71,
+                "high": 75,
+                "cells": [
+                  "Lawful power",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 76,
+                "high": 80,
+                "cells": [
+                  "Unholy power",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 81,
+                "high": 88,
+                "cells": [
+                  "Roll on Table 8–16 in DUNGEON MASTER'S Guide, then roll again on this table"
+                ]
+              },
+              {
+                "low": 89,
+                "high": 96,
+                "cells": [
+                  "Roll twice on Table 8–16 in the DUNGEON MASTER'S Guide"
+                ]
+              },
+              {
+                "low": 97,
+                "high": 100,
+                "cells": [
+                  "Roll twice again 2"
+                ]
+              }
+            ],
+            "footnotes": [
+              "1 Add to enhancement bonus on Table 4–9: Weapons to determine total market price.",
+              "2 If you roll a special ability twice, only one counts. If you roll too versions of the same special ability, use the better."
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 446
+              }
+            ]
+          },
+          "4–17": {
+            "name": "SPECIFIC WEAPONS",
+            "header": [
+              "d%",
+              "Specific Weapon",
+              "Market Price"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 18,
+                "cells": [
+                  "Stormbrand",
+                  "235,350 gp"
+                ],
+                "value": {
+                  "gp": 235350
+                }
+              },
+              {
+                "low": 19,
+                "high": 33,
+                "cells": [
+                  "Quarterstaff of alacrity",
+                  "462,600 gp"
+                ],
+                "value": {
+                  "gp": 462600
+                }
+              },
+              {
+                "low": 34,
+                "high": 48,
+                "cells": [
+                  "Souldrinker",
+                  "478,335 gp"
+                ],
+                "value": {
+                  "gp": 478335
+                }
+              },
+              {
+                "low": 49,
+                "high": 60,
+                "cells": [
+                  "Backstabber",
+                  "770,310 gp"
+                ],
+                "value": {
+                  "gp": 770310
+                }
+              },
+              {
+                "low": 61,
+                "high": 68,
+                "cells": [
+                  "Mace of ruin",
+                  "1,000,312 gp"
+                ],
+                "value": {
+                  "gp": 1000312
+                }
+              },
+              {
+                "low": 69,
+                "high": 72,
+                "cells": [
+                  "Gripsoul",
+                  "1,856,500 gp"
+                ],
+                "value": {
+                  "gp": 1856500
+                }
+              },
+              {
+                "low": 73,
+                "high": 78,
+                "cells": [
+                  "Elven greatbow",
+                  "2,900,400 gp"
+                ],
+                "value": {
+                  "gp": 2900400
+                }
+              },
+              {
+                "low": 79,
+                "high": 64,
+                "cells": [
+                  "Finaldeath",
+                  "3,580,308 gp"
+                ],
+                "value": {
+                  "gp": 3580308
+                }
+              },
+              {
+                "low": 85,
+                "high": 90,
+                "cells": [
+                  "Chaosbringer",
+                  "4,025,350 gp"
+                ],
+                "value": {
+                  "gp": 4025350
+                }
+              },
+              {
+                "low": 91,
+                "high": 94,
+                "cells": [
+                  "Holy devastator",
+                  "4,620,315 gp"
+                ],
+                "value": {
+                  "gp": 4620315
+                }
+              },
+              {
+                "low": 95,
+                "high": 98,
+                "cells": [
+                  "Unholy despoiler",
+                  "4,620,315 gp"
+                ],
+                "value": {
+                  "gp": 4620315
+                }
+              },
+              {
+                "low": 99,
+                "high": 100,
+                "cells": [
+                  "Everwhirling chain",
+                  "5,220,325 gp"
+                ],
+                "value": {
+                  "gp": 5220325
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 467
+              }
+            ]
+          }
+        },
+        "abilitiesById": {
+          "weapon-ability-acidic-blast": {
+            "id": "weapon-ability-acidic-blast",
+            "name": "Acidic Blast",
+            "description": "On command, an acidic blast weapon drips a potent acid (though this deals no damage to the wielder). On any hit, this acid splashes the creature struck, dealing +3d6 points of bonus acid damage. On a successful critical hit it instead deals +6d6 points of acid damage (or +9d6 if the critical multiplier is x3, or +12d6 if the critical multiplier is x4). Bows, crossbows, and slings with this special ability bestow the bonus acid damage upon their ammunition.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, acid fog",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 485
+            }
+          },
+          "weapon-ability-chaotic-power": {
+            "id": "weapon-ability-chaotic-power",
+            "name": "Chaotic Power",
+            "description": "A weapon of chaotic power is chaotically aligned and infused with the power of chaos. When it strikes a lawful target, this power erupts forth and deals +3d6 points of bonus chaotic damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of chaotic damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any lawful creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the chaotic power upon their ammunition. This special ability does not stack with the chaotic special ability described in the DUNGEON MASTER's Guide.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, word of chaos",
+            "marketPrice": "+8 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 488
+            }
+          },
+          "weapon-ability-distant-shot": {
+            "id": "weapon-ability-distant-shot",
+            "name": "Distant Shot",
+            "description": "A distant shot weapon can be used against any target within line of sight at no penalty for range.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, discern location",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 491
+            }
+          },
+          "weapon-ability-dread": {
+            "id": "weapon-ability-dread",
+            "name": "Dread",
+            "description": "A dread weapon excels at attacking one type of creature. Against its designated foe, its effective enhancement bonus is +4 better than its normal enhancement bonus (so a +3 dread longsword is a +7 longsword against its foe). Further, it deals +4d6 points of bonus damage against the foe, and if it scores a successful critical hit against the foe, that creature must make a Fortitude save (DC 27) or be destroyed instantly and turned to dust. (This even affects creatures immune to critical hits or death magic.) To randomly determine a dread weapon's designated foe, roll on the following table:\n\nd%\tDesignated Foe\n01–05\tAberrations\n06–08\tAnimals\n09–13\tBeasts\n14–20\tConstructs\n21–25\tDragons\n16–30\tElementals\n31–35\tFey\n36–40\tGiants\n41–45\tMagical beasts\n46–50\tMonstrous humanoids\n51–53\tOozes\n54–58\tOutsiders, chaotic\n59–65\tOutsiders, evil\n66–70\tOutsiders, good\n71–75\tOutsiders, lawful\n76–77\tPlants\n78–85\tShapechangers\n86–92\tUndead\n93–94\tVermin\n95–100\tHumanoids (roll on humanoid subtype table below)\n\nd%\tHumanoid Subtype\n01–10\tAquatic (includes aquatic elf, lizardfolk, locathah, merfolk, sahuagin)\n11–20\tDwarf\n21–32\tElf (includes half-elf)\n33–37\tGnoll\n38–42\tGnome\n43–57\tGoblinoid (includes bugbear, goblin, hobgoblin)\n58–62\tHalfling\n63–74\tHuman\n75–89\tReptilian (includes kobold, lizardfolk, troglodyte)\n90–99\tOrc (includes half-orc)\n100\tOther (DM's choice of any subtype not included here, or roll again)",
+            "casterLevel": "22nd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, summon monster IX",
+            "marketPrice": "+7 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 494
+            }
+          },
+          "weapon-ability-everdancing": {
+            "id": "weapon-ability-everdancing",
+            "name": "Everdancing",
+            "description": "An everdancing weapon is much like a dancing weapon, though it can be loosed with a free action and will fight as long as desired. It can move up to 60 feet away from its owner. Its owner can instruct it to move to a different target as a move-equivalent action. If its owner is rendered unconscious or otherwise unable to direct it, it will fight the same opponent as long as that opponent is conscious and within range. The owner of an everdancing weapon can grasp it again as a free action (assuming it is within reach).",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, animate objects",
+            "marketPrice": "+8 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 533
+            }
+          },
+          "weapon-ability-fiery-blast": {
+            "id": "weapon-ability-fiery-blast",
+            "name": "Fiery Blast",
+            "description": "On command, a fiery blast weapon is sheathed in fire (though this deals no damage to the welder;. On any hit, this fire engulfs the creature struck, dealing +3d6 points of bonus fire damage. On a successful critical hit it instead deals +6d6 points of fire damage (or +9d6 it the critical multiplier is x3, or +12d6 if the critical multiplier is x4). Bows, crossbows, and slings with this special ability bestow the bonus fire damage upon their ammunition.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, fireball",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 536
+            }
+          },
+          "weapon-ability-holy-power": {
+            "id": "weapon-ability-holy-power",
+            "name": "Holy Power",
+            "description": "A weapon of holy power is good aligned and blessed with holy power. When it strikes an evil target, this power erupts forth and deals +3d6 points of bonus holy (good) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of holy (good) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any evil creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the holy power upon their ammunition. This special ability does not stack with the holy special ability described in the DUNGEON MASTER's Guide.",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, holy word",
+            "marketPrice": "+8 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 539
+            }
+          },
+          "weapon-ability-icy-blast": {
+            "id": "weapon-ability-icy-blast",
+            "name": "Icy Blast",
+            "description": "On command, an icy blast weapon is sheathed in icy cold (though this deals no damage to the wielder). On any hit, this cold washes over the creature struck, dealing +3d6 points of bonus cold damage. On a successful critical hit it instead deals +6d6 points of cold damage (or +9d6 if the critical multiplier is x3, or +12d6 if the critical multiplier is x4). Bows, crossbows, and slings with this special ability bestow the bonus cold damage upon their ammunition.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, cone of cold",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 542
+            }
+          },
+          "weapon-ability-lawful-power": {
+            "id": "weapon-ability-lawful-power",
+            "name": "Lawful Power",
+            "description": "A weapon of lawful power is lawfully aligned and infused with the power of law. When it strikes a chaotic target, this power erupts forth and deals +3d6 points of bonus lawful damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of lawful damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any chaotic creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, hut they cannot he overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the lawful power upon their ammunition. This special ability does not stack with the lawful special ability described in the DUNGEON MASTER's Guide.",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, dictum",
+            "marketPrice": "+8 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 545
+            }
+          },
+          "weapon-ability-lightning-blast": {
+            "id": "weapon-ability-lightning-blast",
+            "name": "Lightning Blast",
+            "description": "On command, a lightning blast weapon crackles with electrical energy (though this deals no damage to the wielder). On any hit, lightning coruscates around the creature struck, dealing +3d6 points of bonus electricity damage. On a successful critical hit it instead deals +6d6 points of electricity damage (or +9d6 if the critical multiplier is x3, or +12d6 if the critical multiplier is x4). Bows, crossbows, and slings with this special ability bestow the bonus electricity damage upon their ammunition.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, lightning bolt",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 548
+            }
+          },
+          "weapon-ability-mighty-disruption": {
+            "id": "weapon-ability-mighty-disruption",
+            "name": "Mighty Disruption",
+            "description": "Like the weapon of disruption, this type of weapon is the bane of all undead. Any undead creature struck in combat must succeed at a Fortitude save (DC 21) or be destroyed. A weapon of mighty disruption must be a bludgeoning weapon. (If you roll this property randomly for a piercing or slashing weapon, reroll.)",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, true resurrection",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 551
+            }
+          },
+          "weapon-ability-sonic-blast": {
+            "id": "weapon-ability-sonic-blast",
+            "name": "Sonic Blast",
+            "description": "On command, a sonic blast weapon emits a low thrumming hum (though this deals no damage to the wielder). On any hit, this becomes a thunderous roar that deals + 3d6 points of bonus sonic damage to the creature struck. On a successful critical hit instead deals +6d6 points of sonic damage (or +9d6 if the critical multiplier is x3, or +12d6 if the critical multiplier is x4). Bows, crossbows, and slings with this special ability bestow the bonus sonic damage upon their ammunition.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, shout",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 554
+            }
+          },
+          "weapon-ability-triple-throw": {
+            "id": "weapon-ability-triple-throw",
+            "name": "Triple-Throw",
+            "description": "This special ability can only be placed on a weapon that can be thrown. (If you roll this property randomly for a weapon that cannot be thrown, reroll.) A triple-throw weapon creates two duplicates of itself when thrown. Both the original and the duplicate weapons attack separately (at the same attack bonus). Regardless of the success of any of the attacks, the duplicates immediately disappear after the attack is completed. Any bonuses on damage due to accuracy or precision including those from sneak attacks, the Precise Shot feat the ranger's favored enemy bonus) apply only to the original weapon's damage, not to the duplicates.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, shades",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 557
+            }
+          },
+          "weapon-ability-unerring-accuracy": {
+            "id": "weapon-ability-unerring-accuracy",
+            "name": "Unerring Accuracy",
+            "description": "A weapon of unerring accuracy negates any cover or concealment bonuses (short of total cover or total concealment) of its target.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, true seeing",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 560
+            }
+          },
+          "weapon-ability-unholy-power": {
+            "id": "weapon-ability-unholy-power",
+            "name": "Unholy Power",
+            "description": "A weapon of unholy power is evilly aligned and blessed with unholy power. When it strikes a good target, this power erupts forth and deals + 3d6 points of bonus unholy (evil) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of unholy (evil) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any good creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the unholy power upon their ammunition. This special ability does not stack with the unholy special ability described in the DUNGEON MASTER's Guide.",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, unholy word",
+            "marketPrice": "+8 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 563
+            }
+          }
+        },
+        "specificItemsIntro": "The following specific weapons usually",
+        "specificItemsIntroSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 567
+        },
+        "specificItemsById": {
+          "specific-weapon-backstabber": {
+            "id": "specific-weapon-backstabber",
+            "name": "Backstabber",
+            "description": "This +6 short sword adds +2d6 to the wielder's sneak attack damage. If the wielder does not have the sneak attack ability, this weapon does not grant it.\n+ 17,700 XP.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, inflict moderate wounds",
+            "marketPrice": "770,310 gp",
+            "costToCreate": "385,310 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 569
+            }
+          },
+          "specific-weapon-chaosbringer": {
+            "id": "specific-weapon-chaosbringer",
+            "name": "Chaosbringer",
+            "description": "This +6 greataxe of chaotic power grants its wielder the ability to fly into a rage (identical to a barbarian's rage) once per day (or one additional time per day if the wielder already has the rage class feature). If the wielder has the greater rage class feature, the weapon also grants the wielder the Incite Rage epic feat.",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, emotion, mass charm",
+            "marketPrice": "4,025,350 gp",
+            "costToCreate": "2,012,850 gp + 50,250 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 573
+            }
+          },
+          "specific-weapon-elven-greatbow": {
+            "id": "specific-weapon-elven-greatbow",
+            "name": "Elven Greatbow",
+            "description": "In the hands of any nonelf, this bow performs only as a +2 composite longbow. In the hands of an elf, this weapon functions as a +5 mighty composite longbow of unerring accuracy. Its \"pull\" (the Strength bonus of its mighty aspect) matches its elven wielder's current Strength at all times. Furthermore, any arrows loosed from the bow are considered keen, regardless of the enhancement bonus of the arrow fired.",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, bull's strength, keen edge, true seeing",
+            "marketPrice": "2,900,400 gp",
+            "costToCreate": "1,450,400 gp + 39,400 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 576
+            }
+          },
+          "specific-weapon-everwhirling-chain": {
+            "id": "specific-weapon-everwhirling-chain",
+            "name": "Everwhirling Chain",
+            "description": "This +4 defending everdancing spiked chain of speed continuously twitches in its wielder's hands, as if it is ready to spring to the attack (or defense) of its own accord. The wielder of the everwhirling chain can use it to make any number of attacks of opportunity per round (as if he had the Improved Combat Reflexes feat).",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, animate objects, haste, shield (or shield of faith)",
+            "marketPrice": "5,220,325 gp",
+            "costToCreate": "2,610,325 gp + 52,200 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 579
+            }
+          },
+          "specific-weapon-finaldeath": {
+            "id": "specific-weapon-finaldeath",
+            "name": "Finaldeath",
+            "description": "This +5 undead dread ghost touch morningstar also grants its wielder immunity to energy drain attacks. Furthermore, if its wielder is capable of turning undead, he gains the Positive Energy Aura feat.",
+            "casterLevel": "22nd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, negative energy protection, plane shift, summon monster IX, creator must be able to turn undead",
+            "marketPrice": "3,580,308 gp",
+            "costToCreate": "1,790,308 gp + 45,800 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 582
+            }
+          },
+          "specific-weapon-gripsoul": {
+            "id": "specific-weapon-gripsoul",
+            "name": "Gripsoul",
+            "description": "This terrible weapon is enruned with green, glowing sigils, and is set with a jet-black pearl on the crossguard. Gripsoul is a +6 keen longsword, but instead of dealing additional damage on a critical hit, the weapon imprisons the victim in a gem set in the pommel of the sword as per a binding spell heightened to 16th level (DC 30). The same is true of any blow that would otherwise kill a foe or knock him unconscious. Only one creature can be so held, but the wielder can release the bound soul at any time with a command word.",
+            "casterLevel": "27th",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, binding",
+            "marketPrice": "1,856,500 gp",
+            "costToCreate": "934,500 gp + 28,440 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 585
+            }
+          },
+          "specific-weapon-holy-devastator": {
+            "id": "specific-weapon-holy-devastator",
+            "name": "Holy Devastator",
+            "description": "In the hands of any character other than a paladin, this sword performs as a +3 holy longsword. In the hands of a paladin, this weapon functions as a +7 longsword of holy power and grants a +5 sacred bonus on the wielder's saving throws against spells with the evil descriptor or spells cast by evil characters. If the paladin wielder smites evil with the holy devastator, she adds twice her paladin level to damage (rather than her paladin level).",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, holy aura, holy smite, holy word",
+            "marketPrice": "4,620,315 gp",
+            "costToCreate": "2,310,315 gp + 56,200 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 588
+            }
+          },
+          "specific-weapon-mace-of-ruin": {
+            "id": "specific-weapon-mace-of-ruin",
+            "name": "Mace of Ruin",
+            "description": "This +7 heavy mace ignores the hardness or damage reduction of any object or creature it strikes. Furthermore, the weapon can deal critical hits to objects and constructs as if they were living creatures.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, disintegrate",
+            "marketPrice": "1,000,312 gp",
+            "costToCreate": "500,312 gp + 20,000 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 591
+            }
+          },
+          "specific-weapon-quarterstaff-of-alacrity": {
+            "id": "specific-weapon-quarterstaff-of-alacrity",
+            "name": "Quarterstaff of Alacrity",
+            "description": "Both ends of this +5 quarterstaff of speed have equal enhancement and special powers, meaning that it allows an additional attack with each end every round. While the quarterstaff of alacrity is held, it grants its wielder a +5 resistance bonus on Reflex saves. It also deflects ranged weapons as if the wielder had the Deflect Arrows and\nInfinite Deflection feats.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from arrows, shield",
+            "marketPrice": "462,600 gp",
+            "costToCreate": "231,600 gp +14,620 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 594
+            }
+          },
+          "specific-weapon-souldrinker": {
+            "id": "specific-weapon-souldrinker",
+            "name": "Souldrinker",
+            "description": "This +5 bastard sword bestows 2d4 negative levels on its target whenever it deals damage, just as if its target had been struck by the energy drain spell. Each negative level bestowed grants the wielder 5 temporary hit points. One day after being struck, the subject must make a Fortitude save (DC 25) for each negative level or lose a level. If this sword's power causes a character to have negative levels at least equal to her current level, the character is instantly slain and the wielder gains an additional 10 temporary hit points. Temporary hit points gained from this weapon last for a maximum of 1 hour.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor. Spell Focus (Necromancy), energy drain",
+            "marketPrice": "478,335 gp",
+            "costToCreate": "239,315 gp + 14,780 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 598
+            }
+          },
+          "specific-weapon-stormbrand": {
+            "id": "specific-weapon-stormbrand",
+            "name": "Stormbrand",
+            "description": "This +4 thundering shocking burst greatsword allows its wielder to fly at will (as the fly spell). Furthermore, the wielder can move normally (including flying) even in the strongest winds. When the weapon is drawn, the wielder gains electricity resistance 30 and sonic resistance 30.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, blindness/deafness, call lightning or lightning bolt, control winds, fly, protection from elements",
+            "marketPrice": "235,350 gp",
+            "costToCreate": "117,850 gp + 12,350 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 601
+            }
+          },
+          "specific-weapon-unholy-despoiler": {
+            "id": "specific-weapon-unholy-despoiler",
+            "name": "Unholy Despoiler",
+            "description": "In the hands of any character other than a blackguard, this sword performs as a +3 unholy longsword. In the hands of a blackguard, this weapon functions as a +7 longsword of unholy power and grants a +5 profane bonus on the wielder's saving throws it spells with the good descriptor or spells cast by good characters. If a blackguard wielder smites good with the unholy despoiler, she adds twice her blackguard level to damage (rather than her blackguard level).",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, blasphemy, unholy aura, unholy blight",
+            "marketPrice": "4,650,315 gp",
+            "costToCreate": "2,325,315 gp + 56,500 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 604
+            }
+          }
+        }
       }
     },
     "equipmentSlots": {
@@ -769672,6 +771739,272 @@
         "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate",
         "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate/description",
         "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate/source"
+      },
+      "inventory.epicMagicItems/weapon": {
+        "title": "Weapon",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon"
+      },
+      "inventory.epicMagicItems/weapon/introSource": {
+        "title": "Intro source",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/introSource",
+        "sourcePath": "/inventory/epicMagicItems/weapon/introSource/file"
+      },
+      "inventory.epicMagicItems/weapon/tablesById": {
+        "title": "Tables by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById"
+      },
+      "inventory.epicMagicItems/weapon/tablesById/4–9": {
+        "title": "WEAPONS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById/4–9"
+      },
+      "inventory.epicMagicItems/weapon/tablesById/4–10": {
+        "title": "EPIC WEAPONS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById/4–10"
+      },
+      "inventory.epicMagicItems/weapon/tablesById/4–11": {
+        "title": "WEAPON TYPE DETERMINATION",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById/4–11"
+      },
+      "inventory.epicMagicItems/weapon/tablesById/4–12": {
+        "title": "COMMON MELEE WEAPONS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById/4–12"
+      },
+      "inventory.epicMagicItems/weapon/tablesById/4–13": {
+        "title": "UNCOMMON MELEE WEAPONS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById/4–13"
+      },
+      "inventory.epicMagicItems/weapon/tablesById/4–14": {
+        "title": "RANGED WEAPONS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById/4–14"
+      },
+      "inventory.epicMagicItems/weapon/tablesById/4–15": {
+        "title": "MELEE WEAPON SPECIAL ABILITIES",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById/4–15"
+      },
+      "inventory.epicMagicItems/weapon/tablesById/4–16": {
+        "title": "RANGED WEAPONS SPECIAL ABILITIES",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById/4–16"
+      },
+      "inventory.epicMagicItems/weapon/tablesById/4–17": {
+        "title": "SPECIFIC WEAPONS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/tablesById/4–17"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById": {
+        "title": "Abilities by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-acidic-blast": {
+        "title": "Acidic Blast",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-acidic-blast",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-acidic-blast/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-acidic-blast/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-chaotic-power": {
+        "title": "Chaotic Power",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-chaotic-power",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-chaotic-power/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-chaotic-power/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-distant-shot": {
+        "title": "Distant Shot",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-distant-shot",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-distant-shot/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-distant-shot/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-dread": {
+        "title": "Dread",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-dread",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-dread/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-dread/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-everdancing": {
+        "title": "Everdancing",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-everdancing",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-everdancing/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-everdancing/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-fiery-blast": {
+        "title": "Fiery Blast",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-fiery-blast",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-fiery-blast/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-fiery-blast/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-holy-power": {
+        "title": "Holy Power",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-holy-power",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-holy-power/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-holy-power/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-icy-blast": {
+        "title": "Icy Blast",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-icy-blast",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-icy-blast/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-icy-blast/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-lawful-power": {
+        "title": "Lawful Power",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-lawful-power",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-lawful-power/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-lawful-power/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-lightning-blast": {
+        "title": "Lightning Blast",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-lightning-blast",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-lightning-blast/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-lightning-blast/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-mighty-disruption": {
+        "title": "Mighty Disruption",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-mighty-disruption",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-mighty-disruption/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-mighty-disruption/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-sonic-blast": {
+        "title": "Sonic Blast",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-sonic-blast",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-sonic-blast/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-sonic-blast/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-triple-throw": {
+        "title": "Triple-Throw",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-triple-throw",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-triple-throw/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-triple-throw/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-unerring-accuracy": {
+        "title": "Unerring Accuracy",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-unerring-accuracy",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-unerring-accuracy/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-unerring-accuracy/source"
+      },
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-unholy-power": {
+        "title": "Unholy Power",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-unholy-power",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-unholy-power/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-unholy-power/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsIntroSource": {
+        "title": "Specific items intro source",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsIntroSource",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsIntroSource/file"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById": {
+        "title": "Specific items by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-backstabber": {
+        "title": "Backstabber",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-backstabber",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-backstabber/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-backstabber/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-chaosbringer": {
+        "title": "Chaosbringer",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-chaosbringer",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-chaosbringer/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-chaosbringer/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-elven-greatbow": {
+        "title": "Elven Greatbow",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-elven-greatbow",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-elven-greatbow/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-elven-greatbow/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-everwhirling-chain": {
+        "title": "Everwhirling Chain",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-everwhirling-chain",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-everwhirling-chain/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-everwhirling-chain/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-finaldeath": {
+        "title": "Finaldeath",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-finaldeath",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-finaldeath/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-finaldeath/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-gripsoul": {
+        "title": "Gripsoul",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-gripsoul",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-gripsoul/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-gripsoul/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-holy-devastator": {
+        "title": "Holy Devastator",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-holy-devastator",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-holy-devastator/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-holy-devastator/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-mace-of-ruin": {
+        "title": "Mace of Ruin",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-mace-of-ruin",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-mace-of-ruin/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-mace-of-ruin/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-quarterstaff-of-alacrity": {
+        "title": "Quarterstaff of Alacrity",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-quarterstaff-of-alacrity",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-quarterstaff-of-alacrity/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-quarterstaff-of-alacrity/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-souldrinker": {
+        "title": "Souldrinker",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-souldrinker",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-souldrinker/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-souldrinker/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-stormbrand": {
+        "title": "Stormbrand",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-stormbrand",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-stormbrand/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-stormbrand/source"
+      },
+      "inventory.epicMagicItems/weapon/specificItemsById/specific-weapon-unholy-despoiler": {
+        "title": "Unholy Despoiler",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-unholy-despoiler",
+        "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-unholy-despoiler/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-unholy-despoiler/source"
       },
       "inventory.equipmentSlots": {
         "title": "Inventory.equipment slots",

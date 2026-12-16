@@ -27,6 +27,16 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 | 6     | INTELLIGENT ITEMS (:1223): price modifier, alignment, communication, abilities tables, special purposes, ego                            | `inventory.intelligentItemRules`           | pending             |
 | 7     | ARTIFACTS (:1459): MINOR (:1462), MAJOR (:1504)                                                                                         | `inventory.artifactsById`                  | pending             |
 
+## Slice 4 — typed facts (`inventory.epicMagicItems.weapon`)
+
+- Tables 4–9…4–17 typed with value columns and nested ammunition sub-rows (Table 4–14: Arrows,
+  Bolts, Bullets under the Ammunition parent row). Range-complete over d% 1–100 except Table 4–17,
+  whose `79–64` Finaldeath row is a held reversed range (pinned as-is).
+- 15 epic weapon special abilities typed with trailer fields; 12 specific weapons typed with their
+  creation trailers (Backstabber through Everwhirling Chain).
+- Held rows are flagged `heldTranscription` in the typed data rather than silently normalized (the
+  Table 4–15 `98–100 Roll twice again 2` row lost its tab).
+
 ## Slice 3 — typed facts (`inventory.epicMagicItems.armor`)
 
 - Tables 4–2…4–8 typed range-complete over d% 1–100 each (base prices, epic bonus prices, random
@@ -82,6 +92,10 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 | `:42`   | `…in Chapter 8 of the DUNGEON MASTER's Guide.`                    | step 4's opening parenthesis is never closed                                                                                     |
 | `:207`  | `21st(20/+4)` in the Great Invulnerability trailer                | missing space after `21st`                                                                                                       |
 | `:256`  | `11–80\tRed\tCone of fire` in the Celestial Battalion color table | range garble — overlaps 61–70 and duplicates 71–80's slot (the Dragonskin table's `71–80` row confirms the intended range); held |
+| `:357`  | `Axe, ore double 3` in Table 4–13                                 | `ore` reads as `orc` (orc double axe)                                                                                            |
+| `:440`  | `then rol1 again on this table` in Table 4–15                     | `rol1` reads as `roll`                                                                                                           |
+| `:443`  | `98–100 Roll twice again 2` in Table 4–15                         | row missing its tab; typed as a held row                                                                                         |
+| `:476`  | `79–64\tFinaldeath` in Table 4–17                                 | reversed range (the ladder implies 79–84); pinned held                                                                           |
 
 The slice-1 typed facts read the held-verbatim text; the `712,000 gp, Only multiply` anchor asserts
 the anomaly is still present (a silent fix would fail the build's expectations loudly only through
