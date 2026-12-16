@@ -8,6 +8,16 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — epic magic items intake, slice 6 of 7: intelligent items typed
+
+`inventory.intelligentItemRules.epic` typed from the INTELLIGENT ITEMS section, extending the
+existing intelligent-item home: Tables 4-26 through 4-35 (the 1d4 mental-ability assignment roll;
+the capabilities roll with typed primary/extraordinary/awesome counts and the held
+`Roll again, but add 1d6` instruction row; alignment; communication; 24 primary, 27 extraordinary,
+and 21 awesome power rows; purpose and special-purpose powers; and the attribute-to-points Item Ego
+table). The section's prose rules are anchored as sources. Four pins in
+tools/test_epic_magic_items.py (23 total). Slice 7 (artifacts) pending.
+
 ## 2026-12-15 — epic magic items intake, slice 5 of 7: slot items typed
 
 `inventory.epicMagicItems.slotItems` typed from the RINGS/RODS/SCROLLS/STAFFS/WONDROUS sections:

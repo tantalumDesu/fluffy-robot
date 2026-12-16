@@ -207,3 +207,43 @@ class EpicSlotItemsSliceTest(unittest.TestCase):
         self.assertEqual(ring['casterLevel'], '20th')  # printed "20th:" tolerated
         self.assertIn('1,280,000 gp (+3)', ring['marketPrice'])  # reads as +8
         self.assertIn('1,620.000 gp', ring['marketPrice'])  # printed with a period
+
+
+class EpicIntelligentItemsSliceTest(unittest.TestCase):
+    """ELH slice 6: intelligent items (Tables 4-26..4-35) under intelligentItemRules.epic."""
+
+    def setUp(self):
+        self.epic = load_core()['inventory']['intelligentItemRules']['epic']
+
+    def test_mental_ability_scores_roll(self):
+        rows = self.epic['mentalAbilityScoresRoll']['rows']
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0]['highScore'], 'Intelligence')
+        self.assertEqual((rows[0]['low'], rows[0]['high']), (1, 1))
+
+    def test_capabilities_roll_types_the_counts(self):
+        rows = self.epic['capabilitiesRoll']['rows']
+        self.assertEqual(rows[0]['abilityScores'], 'Two 2d6+10, one 3d6')
+        self.assertEqual(rows[0]['primaryAbilities'], 3)
+        self.assertEqual(rows[0]['extraordinaryPowers'], 1)
+        top = [row for row in rows if row['low'] == 72][0]
+        self.assertEqual(top['awesomePowers'], 2)
+        instruction = [row for row in rows if row['low'] == 74][0]
+        self.assertIn('Roll again, but add 1d6', instruction['instruction'])
+
+    def test_power_purpose_and_ego_tables(self):
+        self.assertEqual(len(self.epic['primaryAbilitiesRoll']['rows']), 24)
+        self.assertEqual(len(self.epic['extraordinaryPowersRoll']['rows']), 27)
+        self.assertEqual(len(self.epic['awesomePowersRoll']['rows']), 21)
+        self.assertEqual(len(self.epic['purposeRoll']['rows']), 11)
+        self.assertEqual(len(self.epic['specialPurposePowersRoll']['rows']), 8)
+        ego = self.epic['egoTable']['rows']
+        self.assertEqual(ego[0], {'attribute': 'Each +1 enhancement of item up to +5',
+                                  'points': 1})
+        self.assertEqual(ego[1]['points'], 2)
+
+    def test_prose_rules_are_anchored(self):
+        self.assertIn('marketPriceModifierSource', self.epic)
+        self.assertIn('egoRuleSource', self.epic)
+        self.assertIn('purposeRuleSource', self.epic)
+        self.assertEqual(self.epic['status'], 'typed')

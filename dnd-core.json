@@ -379646,6 +379646,1188 @@
           "file": "INTELLIGENT & ARTIFACTS.txt",
           "line": 201
         }
+      },
+      "epic": {
+        "status": "typed",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1223
+        },
+        "mentalAbilityScoresRoll": {
+          "name": "MENTAL ABILITY SCORES FOR INTELLIGENT ITEMS",
+          "header": [
+            "1d4",
+            "High Score",
+            "Medium Score",
+            "Low Score"
+          ],
+          "rows": [
+            {
+              "low": 1,
+              "high": 1,
+              "cells": [
+                "Intelligence",
+                "Charisma",
+                "Wisdom"
+              ],
+              "highScore": "Intelligence",
+              "mediumScore": "Charisma",
+              "lowScore": "Wisdom"
+            },
+            {
+              "low": 2,
+              "high": 2,
+              "cells": [
+                "Intelligence",
+                "Wisdom",
+                "Charisma"
+              ],
+              "highScore": "Intelligence",
+              "mediumScore": "Wisdom",
+              "lowScore": "Charisma"
+            },
+            {
+              "low": 3,
+              "high": 3,
+              "cells": [
+                "Wisdom",
+                "Intelligence",
+                "Charisma"
+              ],
+              "highScore": "Wisdom",
+              "mediumScore": "Intelligence",
+              "lowScore": "Charisma"
+            },
+            {
+              "low": 4,
+              "high": 4,
+              "cells": [
+                "Charisma",
+                "Intelligence",
+                "Wisdom"
+              ],
+              "highScore": "Charisma",
+              "mediumScore": "Intelligence",
+              "lowScore": "Wisdom"
+            }
+          ],
+          "footnotes": [],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1227
+            }
+          ]
+        },
+        "capabilitiesRoll": {
+          "name": "EPIC ITEM INTELLIGENCE, WISDOM, CHARISMA, AND CAPABILITIES",
+          "header": [
+            "d%",
+            "Ability Scores",
+            "Capabilities"
+          ],
+          "rows": [
+            {
+              "low": 1,
+              "high": 22,
+              "cells": [
+                "Two 2d6+10, one 3d6",
+                "Three primary abilities, one extraordinary power"
+              ],
+              "abilityScores": "Two 2d6+10, one 3d6",
+              "primaryAbilities": 3,
+              "extraordinaryPowers": 1
+            },
+            {
+              "low": 23,
+              "high": 40,
+              "cells": [
+                "Two 2d6+11, one 3d6",
+                "Three primary abilities, two extraordinary powers"
+              ],
+              "abilityScores": "Two 2d6+11, one 3d6",
+              "primaryAbilities": 3,
+              "extraordinaryPowers": 2
+            },
+            {
+              "low": 41,
+              "high": 54,
+              "cells": [
+                "Two 2d6+12, one 3d6",
+                "Four primary abilities, two extraordinary powers"
+              ],
+              "abilityScores": "Two 2d6+12, one 3d6",
+              "primaryAbilities": 4,
+              "extraordinaryPowers": 2
+            },
+            {
+              "low": 55,
+              "high": 64,
+              "cells": [
+                "Two 2d6+14, one 3d6",
+                "Four primary abilities, three extraordinary powers"
+              ],
+              "abilityScores": "Two 2d6+14, one 3d6",
+              "primaryAbilities": 4,
+              "extraordinaryPowers": 3
+            },
+            {
+              "low": 65,
+              "high": 71,
+              "cells": [
+                "Two 2d6+16, one 3d6",
+                "Four primary abilities, three extraordinary powers, one awesome power"
+              ],
+              "abilityScores": "Two 2d6+16, one 3d6",
+              "primaryAbilities": 4,
+              "extraordinaryPowers": 3,
+              "awesomePowers": 1
+            },
+            {
+              "low": 72,
+              "high": 73,
+              "cells": [
+                "Two 2d6+18, one 3d6",
+                "Four primary abilities, three extraordinary powers, two awesome powers"
+              ],
+              "abilityScores": "Two 2d6+18, one 3d6",
+              "primaryAbilities": 4,
+              "extraordinaryPowers": 3,
+              "awesomePowers": 2
+            },
+            {
+              "low": 74,
+              "high": 74,
+              "cells": [
+                "Roll again, but add 1d6 to each ability score 1"
+              ],
+              "instruction": "Roll again, but add 1d6 to each ability score 1"
+            },
+            {
+              "low": 75,
+              "high": 100,
+              "cells": [
+                "Use Table 8–31 in the DUNGEON MASTER's Guide"
+              ],
+              "instruction": "Use Table 8–31 in the DUNGEON MASTER's Guide"
+            }
+          ],
+          "footnotes": [
+            "1 Cumulative if rolled multiple times."
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1236
+            }
+          ]
+        },
+        "marketPriceModifierSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1249
+        },
+        "alignmentRoll": {
+          "name": "ITEM ALIGNMENT",
+          "header": [
+            "d%",
+            "Alignment of Item"
+          ],
+          "rows": [
+            {
+              "low": 1,
+              "high": 5,
+              "cells": [
+                "Chaotic good"
+              ]
+            },
+            {
+              "low": 6,
+              "high": 15,
+              "cells": [
+                "Chaotic neutral 1"
+              ]
+            },
+            {
+              "low": 21,
+              "high": 25,
+              "cells": [
+                "Neutral evil 1"
+              ]
+            },
+            {
+              "low": 26,
+              "high": 30,
+              "cells": [
+                "Lawful evil"
+              ]
+            },
+            {
+              "low": 31,
+              "high": 55,
+              "cells": [
+                "Lawful good"
+              ]
+            },
+            {
+              "low": 56,
+              "high": 60,
+              "cells": [
+                "Lawful neutral 1"
+              ]
+            },
+            {
+              "low": 61,
+              "high": 80,
+              "cells": [
+                "Neutral good 1"
+              ]
+            },
+            {
+              "low": 81,
+              "high": 100,
+              "cells": [
+                "Neutral"
+              ]
+            }
+          ],
+          "footnotes": [
+            "16 20\tChaotic evil",
+            "1 The item can also be used by any character whose alignment corresponds to the nonneutral portion of the item's alignment (in other words, chaotic, evil, good, or lawful). Thus, any chaotic character (CG, CN, CE) can use an item with chaotic neutral alignment."
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1254
+            }
+          ]
+        },
+        "alignmentSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1252
+        },
+        "communicationRoll": {
+          "name": "EPIC ITEM COMMUNICATION",
+          "header": [
+            "d%",
+            "Communication Mode",
+            "Market Price Modifier"
+          ],
+          "rows": [
+            {
+              "low": 1,
+              "high": 10,
+              "cells": [
+                "Semiempathy 1",
+                "+1,000 gp"
+              ]
+            },
+            {
+              "low": 11,
+              "high": 35,
+              "cells": [
+                "Empathy 2",
+                "+2,000 gp"
+              ]
+            },
+            {
+              "low": 36,
+              "high": 75,
+              "cells": [
+                "Speech 3",
+                "+3,000 gp"
+              ]
+            },
+            {
+              "low": 76,
+              "high": 85,
+              "cells": [
+                "Telepathy 4",
+                "+5,000 gp"
+              ]
+            },
+            {
+              "low": 86,
+              "high": 100,
+              "cells": [
+                "Speech 3 and telepathy 4",
+                "+8,000 gp"
+              ]
+            }
+          ],
+          "footnotes": [
+            "1 The possessor receives some signal (a throb or tingle, for example) when the item's ability functions.",
+            "2 The possessor feels urges and sometimes emotions from the item that encourage or discourage certain courses of action.",
+            "3 Speaks Common plus one language per point of Intelligence bonus. Roll d%: 01–05, the item cannot read any languages; 06–75, the item can read any language it can speak (+1,000 gp to market price); 76–90, it can read all languages (+2,000 gp to market price); 91–100, it can read all languages as well as read magic (+3,000 gp to market price).",
+            "4 The item can communicate silently with any wielder who has an Intelligence of 1 or higher, regardless of any language barrier."
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1270
+            }
+          ]
+        },
+        "communicationSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1268
+        },
+        "primaryAbilitiesRoll": {
+          "name": "INTELLIGENT ITEM PRIMARY ABILITIES",
+          "header": [
+            "d%",
+            "Primary Ability"
+          ],
+          "rows": [
+            {
+              "low": 1,
+              "high": 4,
+              "cells": [
+                "Item has 10 ranks in Intuit Direction"
+              ]
+            },
+            {
+              "low": 5,
+              "high": 8,
+              "cells": [
+                "Item has 10 ranks in Sense Motive"
+              ]
+            },
+            {
+              "low": 9,
+              "high": 12,
+              "cells": [
+                "Wielder has free use of Combat Reflexes"
+              ]
+            },
+            {
+              "low": 13,
+              "high": 16,
+              "cells": [
+                "Wielder has free use of Blind-Fight"
+              ]
+            },
+            {
+              "low": 17,
+              "high": 20,
+              "cells": [
+                "Wielder has free use of Improved Initiative"
+              ]
+            },
+            {
+              "low": 21,
+              "high": 24,
+              "cells": [
+                "Wielder has free use of Mobility"
+              ]
+            },
+            {
+              "low": 25,
+              "high": 28,
+              "cells": [
+                "Wielder has free use of Sunder"
+              ]
+            },
+            {
+              "low": 29,
+              "high": 32,
+              "cells": [
+                "Wielder has free use of Expertise"
+              ]
+            },
+            {
+              "low": 33,
+              "high": 39,
+              "cells": [
+                "Detect [opposing alignment] at will"
+              ]
+            },
+            {
+              "low": 40,
+              "high": 42,
+              "cells": [
+                "Find traps at will"
+              ]
+            },
+            {
+              "low": 43,
+              "high": 47,
+              "cells": [
+                "Detect secret doors at will"
+              ]
+            },
+            {
+              "low": 48,
+              "high": 54,
+              "cells": [
+                "Detect magic at will"
+              ]
+            },
+            {
+              "low": 55,
+              "high": 57,
+              "cells": [
+                "Wielder has free use of uncanny dodge (as a 5th-level barbarian)"
+              ]
+            },
+            {
+              "low": 58,
+              "high": 60,
+              "cells": [
+                "Wielder has free use of evasion"
+              ]
+            },
+            {
+              "low": 61,
+              "high": 65,
+              "cells": [
+                "Wielder can use see invisibility at will"
+              ]
+            },
+            {
+              "low": 66,
+              "high": 70,
+              "cells": [
+                "Cure light wounds (1d8+5) on wielder 1/day"
+              ]
+            },
+            {
+              "low": 71,
+              "high": 75,
+              "cells": [
+                "Feather fall on wielder 1/day"
+              ]
+            },
+            {
+              "low": 76,
+              "high": 76,
+              "cells": [
+                "Locate object in a 120-ft. radius"
+              ]
+            },
+            {
+              "low": 77,
+              "high": 77,
+              "cells": [
+                "Wielder does not need to sleep"
+              ]
+            },
+            {
+              "low": 78,
+              "high": 78,
+              "cells": [
+                "Wielder does not need to breathe"
+              ]
+            },
+            {
+              "low": 79,
+              "high": 79,
+              "cells": [
+                "Jump for 20 minutes on wielder 1/day"
+              ]
+            },
+            {
+              "low": 80,
+              "high": 80,
+              "cells": [
+                "Spider climb for 20 minutes on wielder 1/day"
+              ]
+            },
+            {
+              "low": 81,
+              "high": 90,
+              "cells": [
+                "Roll twice again on this table"
+              ]
+            },
+            {
+              "low": 91,
+              "high": 100,
+              "cells": [
+                "Roll on Table 4–31: Intelligent Item Extraordinary Powers instead"
+              ]
+            }
+          ],
+          "footnotes": [],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1285
+            }
+          ]
+        },
+        "extraordinaryPowersRoll": {
+          "name": "INTELLIGENT ITEM EXTRAORDINARY POWERS",
+          "header": [
+            "d%",
+            "Extraordinary Power",
+            "Uses"
+          ],
+          "rows": [
+            {
+              "low": 1,
+              "high": 5,
+              "cells": [
+                "Charm person (DC 11 1) on contact",
+                "3/day"
+              ]
+            },
+            {
+              "low": 6,
+              "high": 10,
+              "cells": [
+                "Clairaudience/clairvoyance (100-ft. range, 1 minute per use)",
+                "3/day"
+              ]
+            },
+            {
+              "low": 11,
+              "high": 15,
+              "cells": [
+                "Magic missile (200-ft. range, 3 missiles)",
+                "3/day"
+              ]
+            },
+            {
+              "low": 16,
+              "high": 20,
+              "cells": [
+                "Shield on wielder",
+                "3/day"
+              ]
+            },
+            {
+              "low": 21,
+              "high": 25,
+              "cells": [
+                "Detect thoughts (100-ft. range, 1 minute per use)",
+                "3/day"
+              ]
+            },
+            {
+              "low": 26,
+              "high": 30,
+              "cells": [
+                "Levitation (wielder only, 10 minute duration)",
+                "3/day"
+              ]
+            },
+            {
+              "low": 31,
+              "high": 35,
+              "cells": [
+                "Invisibility (wielder only, up to 30 minutes per use)",
+                "3/day"
+              ]
+            },
+            {
+              "low": 36,
+              "high": 40,
+              "cells": [
+                "Fly (30 minutes per use)",
+                "2/day"
+              ]
+            },
+            {
+              "low": 41,
+              "high": 45,
+              "cells": [
+                "Lightning bolt (8d6 points of damage, 200-ft. range, DC 13 1)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 46,
+              "high": 50,
+              "cells": [
+                "Summon monster III",
+                "1/day"
+              ]
+            },
+            {
+              "low": 51,
+              "high": 55,
+              "cells": [
+                "Telepathy (100-ft. range)",
+                "2/day"
+              ]
+            },
+            {
+              "low": 56,
+              "high": 60,
+              "cells": [
+                "Cat's grace (wielder only)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 61,
+              "high": 65,
+              "cells": [
+                "Bull's strength (wielder only)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 66,
+              "high": 70,
+              "cells": [
+                "Haste (wielder only, 10 rounds)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 71,
+              "high": 73,
+              "cells": [
+                "Telekinesis (250 lb. maximum, 1 minute each use)",
+                "2/day"
+              ]
+            },
+            {
+              "low": 74,
+              "high": 76,
+              "cells": [
+                "Heal",
+                "1/day"
+              ]
+            },
+            {
+              "low": 77,
+              "high": 77,
+              "cells": [
+                "Teleport, 600 lb. maximum",
+                "1/day"
+              ]
+            },
+            {
+              "low": 78,
+              "high": 78,
+              "cells": [
+                "Globe of invulnerability",
+                "1/day"
+              ]
+            },
+            {
+              "low": 79,
+              "high": 79,
+              "cells": [
+                "Stoneskin (wielder only, 10 minutes per use)",
+                "2/day"
+              ]
+            },
+            {
+              "low": 80,
+              "high": 80,
+              "cells": [
+                "Feeblemind by touch",
+                "2/day"
+              ]
+            },
+            {
+              "low": 81,
+              "high": 81,
+              "cells": [
+                "True seeing",
+                "At will"
+              ]
+            },
+            {
+              "low": 82,
+              "high": 82,
+              "cells": [
+                "Wall of force",
+                "1/day"
+              ]
+            },
+            {
+              "low": 83,
+              "high": 83,
+              "cells": [
+                "Summon monster VI",
+                "1/day"
+              ]
+            },
+            {
+              "low": 84,
+              "high": 84,
+              "cells": [
+                "Finger of death (100 ft. range, DC 17 1)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 85,
+              "high": 85,
+              "cells": [
+                "Passwall",
+                "At will"
+              ]
+            },
+            {
+              "low": 86,
+              "high": 90,
+              "cells": [
+                "Roll twice again on this table",
+                "—"
+              ]
+            },
+            {
+              "low": 91,
+              "high": 100,
+              "cells": [
+                "Roll again on this table, and then roll for a special purpose on Table 4–33",
+                "—"
+              ]
+            }
+          ],
+          "footnotes": [
+            "1 Choose an ability score of the item (usually the highest) at the time the item is created or randomly generated. Add that ability's bonus to the given DC."
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1315
+            }
+          ]
+        },
+        "awesomePowersRoll": {
+          "name": "INTELLIGENT ITEM AWESOME POWERS",
+          "header": [
+            "d%",
+            "Awesome Power",
+            "Uses"
+          ],
+          "rows": [
+            {
+              "low": 1,
+              "high": 4,
+              "cells": [
+                "Astral projection",
+                "1/day"
+              ]
+            },
+            {
+              "low": 5,
+              "high": 8,
+              "cells": [
+                "Bull's strength (wielder only; intensified: +10 enhancement bonus to Strength)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 9,
+              "high": 12,
+              "cells": [
+                "Cat's grace (wielder only; intensified; +10 enhancement bonus to Dexterity)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 13,
+              "high": 16,
+              "cells": [
+                "Chain lightning (enhanced; 20d6 damage; DC 16 1)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 17,
+              "high": 20,
+              "cells": [
+                "Dominate monster (DC 19 1) on contact",
+                "1/day"
+              ]
+            },
+            {
+              "low": 21,
+              "high": 24,
+              "cells": [
+                "Endurance (wielder only; intensified; +10 enhancement bonus to Constitution)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 25,
+              "high": 28,
+              "cells": [
+                "Energy drain (DC 19 1) on contact",
+                "1/day"
+              ]
+            },
+            {
+              "low": 29,
+              "high": 32,
+              "cells": [
+                "Finger of death (heightened to 9th level; DC 19 1)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 33,
+              "high": 36,
+              "cells": [
+                "Foresight (wielder only)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 37,
+              "high": 40,
+              "cells": [
+                "Gate",
+                "1/day"
+              ]
+            },
+            {
+              "low": 41,
+              "high": 44,
+              "cells": [
+                "Haste (wielder only; extended; 40-round duration)",
+                "3/day"
+              ]
+            },
+            {
+              "low": 45,
+              "high": 48,
+              "cells": [
+                "Improved invisibility (wielder only; extended; 40-minute duration)",
+                "2/day"
+              ]
+            },
+            {
+              "low": 49,
+              "high": 52,
+              "cells": [
+                "Mass heal",
+                "1/day"
+              ]
+            },
+            {
+              "low": 53,
+              "high": 56,
+              "cells": [
+                "Meteor swarm (DC 19 1)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 57,
+              "high": 60,
+              "cells": [
+                "Phase door",
+                "2/day"
+              ]
+            },
+            {
+              "low": 61,
+              "high": 64,
+              "cells": [
+                "Prismatic sphere (DC 19 1)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 65,
+              "high": 68,
+              "cells": [
+                "Stoneskin (wielder only; extended; 400-minute duration)",
+                "3/day"
+              ]
+            },
+            {
+              "low": 69,
+              "high": 72,
+              "cells": [
+                "Summon monster IX 2 (extended; 40-round duration)",
+                "1/day"
+              ]
+            },
+            {
+              "low": 73,
+              "high": 76,
+              "cells": [
+                "Sunburst (heightened to 9th level; DC 19 1)",
+                "2/day"
+              ]
+            },
+            {
+              "low": 77,
+              "high": 80,
+              "cells": [
+                "Teleport without error",
+                "2/day"
+              ]
+            },
+            {
+              "low": 81,
+              "high": 90,
+              "cells": [
+                "Roll twice again on this table",
+                "—"
+              ]
+            }
+          ],
+          "footnotes": [
+            "91–100 Roll again on this table, and then roll for a special purpose on Table 8–35 in the DUNGEON MASTER's Guide\t—",
+            "1 Choose an ability score of the item (usually the highest) at the time the item is created or randomly generated. Add that ability's bonus to the listed DC.",
+            "2 The weapon can only summon monsters whose alignment has no components that oppose the item's alignment. For instance, a lawful good weapon cannot summon a chaotic or"
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1348
+            }
+          ]
+        },
+        "purposeRoll": {
+          "name": "INTELLIGENT ITEM PURPOSE",
+          "header": [
+            "d%",
+            "Purpose"
+          ],
+          "rows": [
+            {
+              "low": 1,
+              "high": 20,
+              "cells": [
+                "Defeat/slay diametrically opposed alignment 1"
+              ]
+            },
+            {
+              "low": 21,
+              "high": 30,
+              "cells": [
+                "Defeat/slay arcane spellcasters (including magic-using monsters)"
+              ]
+            },
+            {
+              "low": 31,
+              "high": 40,
+              "cells": [
+                "Defeat/slay divine spellcasters (including divine entities and servitors)"
+              ]
+            },
+            {
+              "low": 41,
+              "high": 50,
+              "cells": [
+                "Defeat/slay nonspellcasters"
+              ]
+            },
+            {
+              "low": 51,
+              "high": 55,
+              "cells": [
+                "Defeat/slay a particular creature type (see Monster Manual for choices)"
+              ]
+            },
+            {
+              "low": 56,
+              "high": 60,
+              "cells": [
+                "Defeat/slay a particular race or kind of creature"
+              ]
+            },
+            {
+              "low": 61,
+              "high": 70,
+              "cells": [
+                "Defend a particular race or kind of creature"
+              ]
+            },
+            {
+              "low": 71,
+              "high": 80,
+              "cells": [
+                "Defeat/slay the servants of a specific deity"
+              ]
+            },
+            {
+              "low": 81,
+              "high": 90,
+              "cells": [
+                "Defend the servants and interests of a specific deity"
+              ]
+            },
+            {
+              "low": 91,
+              "high": 95,
+              "cells": [
+                "Defeat/slay all (other than the item and the wielder)"
+              ]
+            },
+            {
+              "low": 96,
+              "high": 100,
+              "cells": [
+                "DM's or character's choice"
+              ]
+            }
+          ],
+          "footnotes": [
+            "1 The purpose or the neutral (N) version of this item is to preserve the balance by defeating/slaying powerful beings of the extreme alignments (LC, LE, CG, CE)."
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1384
+            }
+          ]
+        },
+        "purposeSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1379
+        },
+        "purposeRuleSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1382
+        },
+        "specialPurposePowersRoll": {
+          "name": "INTELLIGENT ITEM SPECIAL PURPOSE POWERS",
+          "header": [
+            "d%",
+            "Special Purpose Power"
+          ],
+          "rows": [
+            {
+              "low": 1,
+              "high": 10,
+              "cells": [
+                "Blindness 1 (DC 17 2) for 2d6 rounds"
+              ]
+            },
+            {
+              "low": 11,
+              "high": 20,
+              "cells": [
+                "Confusion 1 (DC 19 2) for 2d6 rounds"
+              ]
+            },
+            {
+              "low": 21,
+              "high": 25,
+              "cells": [
+                "Fear 1 (DC 19 2) for 1d4 rounds"
+              ]
+            },
+            {
+              "low": 26,
+              "high": 55,
+              "cells": [
+                "Hold monster 1 (DC 19 2) for 1d4 rounds"
+              ]
+            },
+            {
+              "low": 56,
+              "high": 65,
+              "cells": [
+                "Slay living 1 (DC 20 2)"
+              ]
+            },
+            {
+              "low": 66,
+              "high": 75,
+              "cells": [
+                "Disintegrate 1 (DC 21 2)"
+              ]
+            },
+            {
+              "low": 76,
+              "high": 80,
+              "cells": [
+                "True resurrection on wielder, one time only"
+              ]
+            },
+            {
+              "low": 81,
+              "high": 100,
+              "cells": [
+                "+4 luck bonus on all saving throws, +4 deflection AC bonus, spell resistance 30"
+              ]
+            }
+          ],
+          "footnotes": [
+            "1 This power affects the opponent of the item's wielder on a successful hit unless the opponent makes a Will save at the listed DC.",
+            "2 Choose an ability score of the item (usually the highest) at the time the item is created or randomly generated. Add that ability's bonus to the listed DC."
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1403
+            }
+          ]
+        },
+        "egoTable": {
+          "name": "ITEM EGO",
+          "header": [
+            "Attribute of Item",
+            "Ego Points"
+          ],
+          "rows": [
+            {
+              "attribute": "Each +1 enhancement of item up to +5",
+              "points": 1
+            },
+            {
+              "attribute": "Each +1 enhancement of item above +5",
+              "points": 2
+            },
+            {
+              "attribute": "Each +1 bonus of special abilities",
+              "points": 1
+            },
+            {
+              "attribute": "Each primary ability",
+              "points": 1
+            },
+            {
+              "attribute": "Each extraordinary power 1",
+              "points": 2
+            },
+            {
+              "attribute": "Each awesome power 1",
+              "points": 6
+            },
+            {
+              "attribute": "Special purpose",
+              "points": 4
+            },
+            {
+              "attribute": "Telepathic ability",
+              "points": 1
+            },
+            {
+              "attribute": "Read languages ability",
+              "points": 1
+            },
+            {
+              "attribute": "Read magic ability",
+              "points": 1
+            },
+            {
+              "attribute": "Each +1 of Intelligence bonus",
+              "points": 1
+            },
+            {
+              "attribute": "Each +1 of Wisdom bonus",
+              "points": 1
+            },
+            {
+              "attribute": "Each +1 of Charisma bonus",
+              "points": 1
+            }
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1419
+            }
+          ]
+        },
+        "egoRuleSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1417
+        }
       }
     },
     "artifactsById": {
@@ -766502,6 +767684,98 @@
         "kind": "reference",
         "corePath": "/inventory/intelligentItemRules/rivalry",
         "sourcePath": "/inventory/intelligentItemRules/rivalry/source"
+      },
+      "inventory.intelligentItemRules/epic": {
+        "title": "Epic",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic",
+        "sourcePath": "/inventory/intelligentItemRules/epic/source"
+      },
+      "inventory.intelligentItemRules/epic/mentalAbilityScoresRoll": {
+        "title": "MENTAL ABILITY SCORES FOR INTELLIGENT ITEMS",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/mentalAbilityScoresRoll"
+      },
+      "inventory.intelligentItemRules/epic/capabilitiesRoll": {
+        "title": "EPIC ITEM INTELLIGENCE, WISDOM, CHARISMA, AND CAPABILITIES",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/capabilitiesRoll"
+      },
+      "inventory.intelligentItemRules/epic/marketPriceModifierSource": {
+        "title": "Market price modifier source",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/marketPriceModifierSource",
+        "sourcePath": "/inventory/intelligentItemRules/epic/marketPriceModifierSource/file"
+      },
+      "inventory.intelligentItemRules/epic/alignmentRoll": {
+        "title": "ITEM ALIGNMENT",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/alignmentRoll"
+      },
+      "inventory.intelligentItemRules/epic/alignmentSource": {
+        "title": "Alignment source",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/alignmentSource",
+        "sourcePath": "/inventory/intelligentItemRules/epic/alignmentSource/file"
+      },
+      "inventory.intelligentItemRules/epic/communicationRoll": {
+        "title": "EPIC ITEM COMMUNICATION",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/communicationRoll"
+      },
+      "inventory.intelligentItemRules/epic/communicationSource": {
+        "title": "Communication source",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/communicationSource",
+        "sourcePath": "/inventory/intelligentItemRules/epic/communicationSource/file"
+      },
+      "inventory.intelligentItemRules/epic/primaryAbilitiesRoll": {
+        "title": "INTELLIGENT ITEM PRIMARY ABILITIES",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/primaryAbilitiesRoll"
+      },
+      "inventory.intelligentItemRules/epic/extraordinaryPowersRoll": {
+        "title": "INTELLIGENT ITEM EXTRAORDINARY POWERS",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/extraordinaryPowersRoll"
+      },
+      "inventory.intelligentItemRules/epic/awesomePowersRoll": {
+        "title": "INTELLIGENT ITEM AWESOME POWERS",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/awesomePowersRoll"
+      },
+      "inventory.intelligentItemRules/epic/purposeRoll": {
+        "title": "INTELLIGENT ITEM PURPOSE",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/purposeRoll"
+      },
+      "inventory.intelligentItemRules/epic/purposeSource": {
+        "title": "Purpose source",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/purposeSource",
+        "sourcePath": "/inventory/intelligentItemRules/epic/purposeSource/file"
+      },
+      "inventory.intelligentItemRules/epic/purposeRuleSource": {
+        "title": "Purpose rule source",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/purposeRuleSource",
+        "sourcePath": "/inventory/intelligentItemRules/epic/purposeRuleSource/file"
+      },
+      "inventory.intelligentItemRules/epic/specialPurposePowersRoll": {
+        "title": "INTELLIGENT ITEM SPECIAL PURPOSE POWERS",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/specialPurposePowersRoll"
+      },
+      "inventory.intelligentItemRules/epic/egoTable": {
+        "title": "ITEM EGO",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/egoTable"
+      },
+      "inventory.intelligentItemRules/epic/egoRuleSource": {
+        "title": "Ego rule source",
+        "kind": "reference",
+        "corePath": "/inventory/intelligentItemRules/epic/egoRuleSource",
+        "sourcePath": "/inventory/intelligentItemRules/epic/egoRuleSource/file"
       },
       "inventory.artifactsById": {
         "title": "Inventory.artifacts by id",

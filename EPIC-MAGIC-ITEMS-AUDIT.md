@@ -27,6 +27,16 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 | 6     | INTELLIGENT ITEMS (:1223): price modifier, alignment, communication, abilities tables, special purposes, ego                            | `inventory.intelligentItemRules`           | pending             |
 | 7     | ARTIFACTS (:1459): MINOR (:1462), MAJOR (:1504)                                                                                         | `inventory.artifactsById`                  | pending             |
 
+## Slice 6 — typed facts (`inventory.intelligentItemRules.epic`)
+
+- Tables 4–26…4–35 typed under the existing intelligent-item home: the 1d4 mental-ability assignment
+  roll (high/medium/low per roll), the capabilities roll with typed primary/extraordinary/awesome
+  counts and the `Roll again, but add 1d6` instruction row held verbatim, alignment, communication,
+  the three ability-power tables (24 primary, 27 extraordinary, 21 awesome rows), purpose (11 rows),
+  special-purpose powers (8 rows), and the attribute→points Item Ego table (13 rows).
+- The section's prose rules (market price modifier, alignment, communication, special-purpose and
+  purpose handling, ego) are anchored as sources.
+
 ## Slice 5 — typed facts (`inventory.epicMagicItems.slotItems`)
 
 - Tables 4–18…4–25 typed; 4–22 (actual spell level) and 4–23 (metamagic level adjustment) are

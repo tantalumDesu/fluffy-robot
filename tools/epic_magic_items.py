@@ -284,3 +284,105 @@ def catalog(lines, source):
             wondrousItemsById={entry['id']: entry for entry in epic_wondrous},
         ),
     )
+
+
+def intelligent_items_epic(lines, source):
+    """ELH intelligent-item rules (Tables 4-26..4-35) for intelligentItemRules.epic."""
+    file = 'CREATING EPIC MAGIC ITEMS.txt'
+    text = lines(file)
+
+    def anchor(pattern):
+        (row, match), = ((i, match) for i, line in enumerate(text, 1)
+                         if (match := re.search(pattern, line)))
+        return source(file, line=row), match
+
+    def dpercent_table(number, heading):
+        head_pattern = f'^TABLE {number}: {heading}$'
+        for head_row, row in enumerate(text):
+            if re.match(head_pattern, row):
+                table_name = row.split(': ', 1)[1]
+                break
+        else:
+            raise ValueError(f'table {number} not found')
+        header = text[head_row + 1].split('\t')
+        rows, footnotes = [], []
+        for i in range(head_row + 2, len(text)):
+            if not re.match(r'^\d', text[i]):
+                break
+            m = re.match(r'(\d+)(?:\u2013(\d+))?\t(.+)', text[i])
+            if not m:
+                footnotes.append(text[i])
+                continue
+            rows.append(dict(low=int(m[1]), high=int(m[2] or m[1]),
+                             cells=[cell.strip() for cell in m[3].split('\t')]))
+        return dict(name=table_name, header=header, rows=rows, footnotes=footnotes,
+                    sources=[source(file, line=head_row + 1)])
+
+    WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5,
+             'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
+
+    def capability_counts(cell):
+        counts = {}
+        for word, key in (('primary abilit(?:ies|y)', 'primaryAbilities'),
+                          ('extraordinary powers?', 'extraordinaryPowers'),
+                          ('awesome powers?', 'awesomePowers')):
+            m = re.search(r'(\w+) ' + word, cell)
+            if m and m[1].lower() in WORDS:
+                counts[key] = WORDS[m[1].lower()]
+        return counts
+
+    scores_table = dpercent_table('4\u201326', 'MENTAL ABILITY SCORES FOR INTELLIGENT ITEMS')
+    for row in scores_table['rows']:
+        row['highScore'], row['mediumScore'], row['lowScore'] = row['cells']
+    capabilities = dpercent_table('4\u201327', 'EPIC ITEM INTELLIGENCE, WISDOM, CHARISMA, AND CAPABILITIES')
+    for row in capabilities['rows']:
+        if len(row['cells']) < 2:
+            row['instruction'] = row['cells'][0]
+            continue
+        row['abilityScores'] = row['cells'][0]
+        row.update(capability_counts(row['cells'][1]))
+    alignment = dpercent_table('4\u201328', 'ITEM ALIGNMENT')
+    communication = dpercent_table('4\u201329', 'EPIC ITEM COMMUNICATION')
+    primary = dpercent_table('4\u201330', 'INTELLIGENT ITEM PRIMARY ABILITIES')
+    extraordinary = dpercent_table('4\u201331', 'INTELLIGENT ITEM EXTRAORDINARY POWERS')
+    awesome = dpercent_table('4\u201332', 'INTELLIGENT ITEM AWESOME POWERS')
+    purpose = dpercent_table('4\u201333', 'INTELLIGENT ITEM PURPOSE')
+    purpose_powers = dpercent_table('4\u201334', 'INTELLIGENT ITEM SPECIAL PURPOSE POWERS')
+
+    ego_head, = (i for i, row in enumerate(text) if row == 'TABLE 4\u201335: ITEM EGO')
+    ego_rows = []
+    for i in range(ego_head + 2, len(text)):
+        if not text[i].strip() or not '\t' in text[i]:
+            break
+        attribute, points = text[i].split('\t', 1)
+        ego_rows.append(dict(attribute=attribute.strip(), points=int(points.strip())))
+    ego_table = dict(name='ITEM EGO', header=text[ego_head + 1].split('\t'), rows=ego_rows,
+                     sources=[source(file, line=ego_head + 1)])
+
+    price_source, _ = anchor(r'^Each intelligent item is a unique combination of sentience')
+    alignment_source, _ = anchor(r'^Any item with Intelligence has an alignment')
+    communication_source, _ = anchor(r'^Like a character, an intelligent item speaks Common')
+    purpose_source, _ = anchor(r"^Items with special purposes are a challenge for the DM")
+    purpose_rule_source, _ = anchor(r"^An item's purpose must suit the type and alignment")
+    ego_rule_source, _ = anchor(r'^Ego is a measure of the total power and force of personality')
+
+    return dict(
+        status='typed',
+        source=source(file, line=1223),
+        mentalAbilityScoresRoll=scores_table,
+        capabilitiesRoll=capabilities,
+        marketPriceModifierSource=price_source,
+        alignmentRoll=alignment,
+        alignmentSource=alignment_source,
+        communicationRoll=communication,
+        communicationSource=communication_source,
+        primaryAbilitiesRoll=primary,
+        extraordinaryPowersRoll=extraordinary,
+        awesomePowersRoll=awesome,
+        purposeRoll=purpose,
+        purposeSource=purpose_source,
+        purposeRuleSource=purpose_rule_source,
+        specialPurposePowersRoll=purpose_powers,
+        egoTable=ego_table,
+        egoRuleSource=ego_rule_source,
+    )

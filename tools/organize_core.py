@@ -37,7 +37,7 @@ if __package__:
     from .effect_policy import POLICY, annotate
     from .condition_cures import catalog as cure_catalog
     from .statblock_fields import damage_reduction_kind
-    from .epic_magic_items import catalog as epic_magic_items_catalog
+    from .epic_magic_items import catalog as epic_magic_items_catalog, intelligent_items_epic
     from . import summon_templates
     from . import elementals
     from . import outsiders
@@ -103,7 +103,7 @@ else:
     from effect_policy import POLICY, annotate
     from condition_cures import catalog as cure_catalog
     from statblock_fields import damage_reduction_kind
-    from epic_magic_items import catalog as epic_magic_items_catalog
+    from epic_magic_items import catalog as epic_magic_items_catalog, intelligent_items_epic
     import summon_templates
     import elementals
     import outsiders
@@ -3609,6 +3609,7 @@ def build(old):
             items[item_id]['weightLb'] = curse['weightLb']
     link_cursed_items(items, lines, source)
     intelligent_rules = intelligent_item_catalog(lines, source)
+    intelligent_rules = {**intelligent_rules, 'epic': intelligent_items_epic(lines, source)}
     artifact_records = artifact_catalog(lines, source)
     for key, artifact_record in artifact_records.items():
         item_id = artifact_record['itemId']
