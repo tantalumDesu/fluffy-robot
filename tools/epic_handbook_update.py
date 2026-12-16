@@ -176,10 +176,32 @@ def catalog(lines, source):
     feat_blocks['improved-flyby-attack'] = parse_feat_block(flyby_start, nonepic_stop)
     nonepic_intro, = [line for line in nonepic_block
                       if line.startswith('All non-epic feats that appeared')]
+    # The Epic Leadership block carries the printed cohort example table; type
+    # it as a structured table beside the feat and keep the feat text to prose
+    # (the same split the family percentile tables use).
+    cohort_head, = (i for i, row in enumerate(text)
+                    if row == 'TABLE: EXAMPLE SPECIAL EPIC COHORTS')
+    leadership = feat_blocks['epic-leadership']
+    desc_lines = (leadership.get('description') or '').split('\n')
+    cut = desc_lines.index('TABLE: EXAMPLE SPECIAL EPIC COHORTS')
+    cohort_columns = desc_lines[cut + 1].split('\t')
+    cohort_rows = []
+    for line in desc_lines[cut + 2:]:
+        if not line.strip():
+            continue
+        cells = line.split('\t')
+        if len(cells) != 3:
+            raise ValueError(f'unparseable cohort row: {line!r}')
+        cohort_rows.append(dict(zip(('creature', 'alignment', 'levelEquivalent'), cells)))
+    leadership['description'] = '\n'.join(desc_lines[:cut]).rstrip()
+    example_cohorts = dict(
+        source=source(file, line=cohort_head + 1),
+        columns=cohort_columns, rows=cohort_rows)
     epic_feats = dict(
         source=source(file, line=feats_start + 1),
         table=feats_table, renames=renames, eliminatedFeat=eliminated,
         intro=feats_block[1], nonepicIntro=nonepic_intro,
+        exampleSpecialEpicCohorts=example_cohorts,
         revisedById=feat_blocks)
 
     # ---------- epic magic items dispositions ----------

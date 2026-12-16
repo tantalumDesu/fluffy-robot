@@ -73,6 +73,9 @@ Per the errata precedent (`ERRATA-AUDIT.md`), the section's updates were applied
   revised feat blocks (including Improved Flyby Attack and the Magical Beast Companion lists).
   Improved Ki Strike cross-references `inventory.magicItemCreation.epicCrafting.epicWeapon` (the
   adjudicated epic-weapon definition).
+- `feats.epicUpdate.exampleSpecialEpicCohorts` — the printed Example Special Epic Cohorts table (16
+  rows: creature, alignment, level equivalent) typed beside Epic Leadership; the feat description
+  keeps its prose only (epic audit 2026-12-16).
 - `companions.epicMonsterUpdate` — the cold/fire subtype updates, the Overcoming Damage Reduction
   table (13 rows) with the natural-weapon epic/magic treatment lists, and the Ruin Swarm.
 - `skills.conversion30to35` / `feats.conversion30to35` — the generic 3.0-to-3.5 conversion tables
