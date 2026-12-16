@@ -326,8 +326,9 @@ class MonsterRaceOptionTest(unittest.TestCase):
 
     def test_prose_only_character_sections_join_flagged(self):
         # The MM sections the transcription carries as class advice only (the
-        # racial-trait bullets are absent from the files): typed from the
-        # available facts, every unknown kept flagged, never invented.
+        # racial-trait bullets are absent from the files): the transcribed
+        # Savage Species framework derives a baseline stat block from the stat
+        # block, flagged as derived - an explicit printed example wins over it.
         expected = {'kuo-toa': 3, 'locathah': 1, 'sahuagin': 2, 'xill': 4,
                     'cloud-giant': 0, 'fire-giant': 4, 'frost-giant': 4,
                     'storm-giant': 0, 'merfolk': 1}
@@ -335,7 +336,28 @@ class MonsterRaceOptionTest(unittest.TestCase):
             race = self.races[race_id]
             self.assertEqual(race['levelAdjustment'], level_adjustment, race_id)
             self.assertIn('racialTraitsAbsentFromTranscription', race['reviewFlags'])
-            self.assertEqual(race['own']['abilityAdjustments'], [], race_id)
+            self.assertIn('racialTraitsDerivedFromSavageSpecies', race['reviewFlags'])
+        kuo_toa = self.races['kuo-toa']['own']
+        self.assertEqual(kuo_toa['abilityAdjustments'],
+                         [dict(type='abilityAdjustment', ability='Strength', abbr='Str', amount=2),
+                          dict(type='abilityAdjustment', ability='Constitution', abbr='Con', amount=2),
+                          dict(type='abilityAdjustment', ability='Intelligence', abbr='Int', amount=2),
+                          dict(type='abilityAdjustment', ability='Wisdom', abbr='Wis', amount=4),
+                          dict(type='abilityAdjustment', ability='Charisma', abbr='Cha', amount=-2)])
+        self.assertEqual((kuo_toa['racialHitDice']['levels'], kuo_toa['racialHitDice']['hitDice'],
+                          kuo_toa['effectiveCharacterLevel']), (2, '2d8', 5))
+        self.assertEqual(kuo_toa['racialSkillPoints']['multiplier'], 5)  # 2 HD + 3
+        self.assertEqual(kuo_toa['racialFeats'], dict(count=1))  # 1 + floor(2/3)
+        self.assertEqual(kuo_toa['naturalArmor'], dict(bonus=6))
+        giant = self.races['cloud-giant']['own']
+        self.assertEqual(giant['racialHitDice']['levels'], 17)
+        self.assertEqual(giant['racialSkillPoints']['multiplier'], 20)  # 17 HD + 3
+        self.assertEqual(giant['racialFeats'], dict(count=6))  # 1 + floor(17/3)
+        self.assertEqual(next(m['amount'] for m in giant['abilityAdjustments']
+                              if m['abbr'] == 'Str'), 24)  # Str 34 - 10
+        # An explicit printed example is never overwritten by the derivation.
+        self.assertNotIn('racialTraitsDerivedFromSavageSpecies',
+                         self.races['kobold']['reviewFlags'])
         self.assertEqual(
             self.races['kuo-toa']['own']['favoredClass'],
             dict(any=False, classes=[dict(classId='rogue', condition=None)]))
@@ -1680,6 +1702,7 @@ class MonsterManualSTest(unittest.TestCase):
         sahuagin = self.races['sahuagin']
         self.assertEqual(sahuagin['reviewFlags'],
                          ['racialTraitsAbsentFromTranscription',
+                          'racialTraitsDerivedFromSavageSpecies',
                           'levelAdjustmentFromStatBlock', 'sizeFromStatBlock',
                           'speedFromStatBlock'])
         self.assertEqual((sahuagin['levelAdjustment'], sahuagin['own']['favoredClass']),

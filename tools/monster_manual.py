@@ -2022,6 +2022,23 @@ def _race_option(race_id, body, creature, file_name, entry_tail):
             name = favored.group(1)
             state.favored_class = dict(any=False,
                                        classes=[dict(classId=_slug(name), condition=None)])
+        # Baseline for the canon gap: no stats exist anywhere in canon for
+        # these races, so the stat block plus the transcribed Savage Species
+        # framework (MONSTER CHARACTERS.txt) derive one. Flagged as derived;
+        # an explicit printed example would win over it (adjudication pending).
+        try:
+            from tools.ss_character_rules import (derive_character_block,
+                                                  race_facts_from_block)
+        except ImportError:
+            from ss_character_rules import derive_character_block, race_facts_from_block
+        facts = race_facts_from_block(derive_character_block(creature))
+        state.adjustments = facts['abilityAdjustments']
+        state.creature_type = facts['creatureType']
+        state.racial_hit_dice = facts['racialHitDice']
+        state.racial_skill_points = facts['racialSkillPoints']
+        state.racial_feats = facts['racialFeats']
+        state.natural_armor = facts['naturalArmor']
+        review_flags.append('racialTraitsDerivedFromSavageSpecies')
     if state.level_adjustment is None:
         # The githyanki and goblin sections print no level-adjustment bullet;
         # the stat block's Level Adjustment line stands in, flagged. A dash in

@@ -197,14 +197,26 @@ before; a bulleted sibling keeps its prose-only twin (bare GNOLL CHARACTERS) out
 catalog. SLAADI CHARACTERS and YUAN-TI CHARACTERS remain `monsterFamiliesById` prose: their
 subjects are color-prefixed or variant ids with no 1:1 creature record.
 
+**Savage Species baseline for the canon gap (2026-12-16):** where canon holds no racial-trait
+stats at all (the nine prose-only sections), the transcribed Savage Species chapter 2 framework
+(`MONSTER CHARACTERS.txt`, shipped as `companions.savageSpeciesCharacterRules` and implemented
+in `tools/ss_character_rules.py`) derives a baseline stat block from the monster's own stat
+block: ability modifiers by the subtract-10-or-11 rule, retained Hit Dice/natural armor/base
+attack, starting skill points `(2 + Int mod) x (HD + 3)` and feats `1 + floor(HD / 3)`, effective
+character level HD + LA. Each derived record carries `racialTraitsDerivedFromSavageSpecies`
+beside the absent-from-transcription flag; an explicit printed example (kobold, bugbear, hill
+giant, ...) is never overwritten by the derivation. Exceptions to the framework remain
+expected and are held for owner adjudication.
+
 ### Held anomalies (2026-12-16, awaiting adjudication)
 
 1. **Racial-trait bullets absent from the transcription.** The nine prose-only character
    sections print no racial-trait bullets in the scanned volumes (`RACES.txt` holds none of
-   them), so the nine race records carry the favored class typed from prose and every other
-   trait field left empty with `racialTraitsAbsentFromTranscription` set. Either adjudicate the
-   flags as final (partial records are the deliverable) or supply the missing bullets and the
-   parser will type them like the bulleted sections.
+   them). A Savage Species framework baseline now derives the stats (flagged
+   `racialTraitsDerivedFromSavageSpecies`, favored class typed from prose); the flag records
+   that the values are derived, not printed. Adjudicate the derived values as the working
+   baseline (or call out the oddities), or supply the missing bullets - a printed example
+   replaces the derivation.
 2. **Dash level adjustments in stat blocks.** The cloud giant, storm giant, and xill stat
    blocks print `Level Adjustment: -`. Typed as level adjustment 0 with
    `statBlockLevelAdjustmentIsDash` on the race record. Confirm that reading, or state the

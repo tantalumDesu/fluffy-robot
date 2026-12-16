@@ -51681,7 +51681,44 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 24
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 12
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 6
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Charisma",
+              "abbr": "Cha",
+              "amount": 2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 50,
@@ -51691,15 +51728,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 0,
+          "racialHitDice": {
+            "levels": 17,
+            "creatureType": "giant",
+            "hitDice": "17d8",
+            "babBonus": 12,
+            "saves": {
+              "fortitude": 10,
+              "reflex": 5,
+              "will": 7
+            }
+          },
+          "effectiveCharacterLevel": 17,
           "levelAdjustment": 0,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "20 x (2 + Int modifier)",
+            "multiplier": 20,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 6
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 12
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -51729,7 +51785,44 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 24
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 12
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 6
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Charisma",
+              "abbr": "Cha",
+              "amount": 2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 50,
@@ -51739,15 +51832,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 0,
+          "racialHitDice": {
+            "levels": 17,
+            "creatureType": "giant",
+            "hitDice": "17d8",
+            "babBonus": 12,
+            "saves": {
+              "fortitude": 10,
+              "reflex": 5,
+              "will": 7
+            }
+          },
+          "effectiveCharacterLevel": 17,
           "levelAdjustment": 0,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "20 x (2 + Int modifier)",
+            "multiplier": 20,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 6
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 12
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -51773,6 +51885,7 @@
         },
         "reviewFlags": [
           "racialTraitsAbsentFromTranscription",
+          "racialTraitsDerivedFromSavageSpecies",
           "levelAdjustmentFromStatBlock",
           "statBlockLevelAdjustmentIsDash",
           "sizeFromStatBlock",
@@ -51800,7 +51913,32 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 20
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": -2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 10
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 4
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 30,
@@ -51810,15 +51948,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 4,
+          "racialHitDice": {
+            "levels": 15,
+            "creatureType": "giant",
+            "hitDice": "15d8",
+            "babBonus": 11,
+            "saves": {
+              "fortitude": 9,
+              "reflex": 5,
+              "will": 7
+            }
+          },
+          "effectiveCharacterLevel": 19,
           "levelAdjustment": 4,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "18 x (2 + Int modifier)",
+            "multiplier": 18,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 6
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 8
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -51848,7 +52005,32 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 20
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": -2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 10
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 4
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 30,
@@ -51858,15 +52040,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 4,
+          "racialHitDice": {
+            "levels": 15,
+            "creatureType": "giant",
+            "hitDice": "15d8",
+            "babBonus": 11,
+            "saves": {
+              "fortitude": 9,
+              "reflex": 5,
+              "will": 7
+            }
+          },
+          "effectiveCharacterLevel": 19,
           "levelAdjustment": 4,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "18 x (2 + Int modifier)",
+            "multiplier": 18,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 6
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 8
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -51892,6 +52093,7 @@
         },
         "reviewFlags": [
           "racialTraitsAbsentFromTranscription",
+          "racialTraitsDerivedFromSavageSpecies",
           "levelAdjustmentFromStatBlock",
           "sizeFromStatBlock",
           "speedFromStatBlock"
@@ -51913,7 +52115,32 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 18
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": -2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 10
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 4
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 40,
@@ -51923,15 +52150,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 4,
+          "racialHitDice": {
+            "levels": 14,
+            "creatureType": "giant",
+            "hitDice": "14d8",
+            "babBonus": 10,
+            "saves": {
+              "fortitude": 9,
+              "reflex": 4,
+              "will": 4
+            }
+          },
+          "effectiveCharacterLevel": 18,
           "levelAdjustment": 4,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "17 x (2 + Int modifier)",
+            "multiplier": 17,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 5
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 9
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -51961,7 +52207,32 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 18
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": -2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 10
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 4
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 40,
@@ -51971,15 +52242,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 4,
+          "racialHitDice": {
+            "levels": 14,
+            "creatureType": "giant",
+            "hitDice": "14d8",
+            "babBonus": 10,
+            "saves": {
+              "fortitude": 9,
+              "reflex": 4,
+              "will": 4
+            }
+          },
+          "effectiveCharacterLevel": 18,
           "levelAdjustment": 4,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "17 x (2 + Int modifier)",
+            "multiplier": 17,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 5
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 9
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -52005,6 +52295,7 @@
         },
         "reviewFlags": [
           "racialTraitsAbsentFromTranscription",
+          "racialTraitsDerivedFromSavageSpecies",
           "levelAdjustmentFromStatBlock",
           "sizeFromStatBlock",
           "speedFromStatBlock"
@@ -53342,7 +53633,44 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 28
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 12
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 6
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 10
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Charisma",
+              "abbr": "Cha",
+              "amount": 4
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 35,
@@ -53352,15 +53680,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 0,
+          "racialHitDice": {
+            "levels": 19,
+            "creatureType": "giant",
+            "hitDice": "19d8",
+            "babBonus": 14,
+            "saves": {
+              "fortitude": 11,
+              "reflex": 6,
+              "will": 8
+            }
+          },
+          "effectiveCharacterLevel": 19,
           "levelAdjustment": 0,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "22 x (2 + Int modifier)",
+            "multiplier": 22,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 7
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 12
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -53390,7 +53737,44 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 28
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 12
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 6
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 10
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Charisma",
+              "abbr": "Cha",
+              "amount": 4
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 35,
@@ -53400,15 +53784,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 0,
+          "racialHitDice": {
+            "levels": 19,
+            "creatureType": "giant",
+            "hitDice": "19d8",
+            "babBonus": 14,
+            "saves": {
+              "fortitude": 11,
+              "reflex": 6,
+              "will": 8
+            }
+          },
+          "effectiveCharacterLevel": 19,
           "levelAdjustment": 0,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "22 x (2 + Int modifier)",
+            "multiplier": 22,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 7
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 12
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -53434,6 +53837,7 @@
         },
         "reviewFlags": [
           "racialTraitsAbsentFromTranscription",
+          "racialTraitsDerivedFromSavageSpecies",
           "levelAdjustmentFromStatBlock",
           "statBlockLevelAdjustmentIsDash",
           "sizeFromStatBlock",
@@ -55790,11 +56194,42 @@
         "traits": [],
         "own": {
           "creatureType": {
-            "type": "monstrous humanoid",
+            "type": "monstrous-humanoid",
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Charisma",
+              "abbr": "Cha",
+              "amount": -2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 20,
@@ -55804,15 +56239,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 3,
+          "racialHitDice": {
+            "levels": 2,
+            "creatureType": "monstrous-humanoid",
+            "hitDice": "2d8",
+            "babBonus": 2,
+            "saves": {
+              "fortitude": 2,
+              "reflex": 3,
+              "will": 3
+            }
+          },
+          "effectiveCharacterLevel": 5,
           "levelAdjustment": 3,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "5 x (2 + Int modifier)",
+            "multiplier": 5,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 1
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 6
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -55846,11 +56300,42 @@
         },
         "effective": {
           "creatureType": {
-            "type": "monstrous humanoid",
+            "type": "monstrous-humanoid",
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Charisma",
+              "abbr": "Cha",
+              "amount": -2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 20,
@@ -55860,15 +56345,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 3,
+          "racialHitDice": {
+            "levels": 2,
+            "creatureType": "monstrous-humanoid",
+            "hitDice": "2d8",
+            "babBonus": 2,
+            "saves": {
+              "fortitude": 2,
+              "reflex": 3,
+              "will": 3
+            }
+          },
+          "effectiveCharacterLevel": 5,
           "levelAdjustment": 3,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "5 x (2 + Int modifier)",
+            "multiplier": 5,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 1
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 6
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -55902,6 +56406,7 @@
         },
         "reviewFlags": [
           "racialTraitsAbsentFromTranscription",
+          "racialTraitsDerivedFromSavageSpecies",
           "levelAdjustmentFromStatBlock",
           "sizeFromStatBlock",
           "speedFromStatBlock"
@@ -56486,7 +56991,26 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 10,
@@ -56496,15 +57020,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 1,
+          "racialHitDice": {
+            "levels": 2,
+            "creatureType": "humanoid",
+            "hitDice": "2d8",
+            "babBonus": 1,
+            "saves": {
+              "fortitude": 3,
+              "reflex": 0,
+              "will": 0
+            }
+          },
+          "effectiveCharacterLevel": 3,
           "levelAdjustment": 1,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "5 x (2 + Int modifier)",
+            "multiplier": 5,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 1
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 3
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -56542,7 +57085,26 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 10,
@@ -56552,15 +57114,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 1,
+          "racialHitDice": {
+            "levels": 2,
+            "creatureType": "humanoid",
+            "hitDice": "2d8",
+            "babBonus": 1,
+            "saves": {
+              "fortitude": 3,
+              "reflex": 0,
+              "will": 0
+            }
+          },
+          "effectiveCharacterLevel": 3,
           "levelAdjustment": 1,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "5 x (2 + Int modifier)",
+            "multiplier": 5,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 1
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 3
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -56594,6 +57175,7 @@
         },
         "reviewFlags": [
           "racialTraitsAbsentFromTranscription",
+          "racialTraitsDerivedFromSavageSpecies",
           "levelAdjustmentFromStatBlock",
           "sizeFromStatBlock",
           "speedFromStatBlock"
@@ -56622,7 +57204,32 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": -2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 5,
@@ -56632,12 +57239,29 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 1,
+          "racialHitDice": {
+            "levels": 1,
+            "creatureType": "humanoid",
+            "hitDice": "1d8",
+            "babBonus": 1,
+            "saves": {
+              "fortitude": 2,
+              "reflex": 0,
+              "will": 0
+            }
+          },
+          "effectiveCharacterLevel": 2,
           "levelAdjustment": 1,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "4 x (2 + Int modifier)",
+            "multiplier": 4,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 1
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
           "naturalArmor": null,
@@ -56678,7 +57302,32 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": -2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 5,
@@ -56688,12 +57337,29 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 1,
+          "racialHitDice": {
+            "levels": 1,
+            "creatureType": "humanoid",
+            "hitDice": "1d8",
+            "babBonus": 1,
+            "saves": {
+              "fortitude": 2,
+              "reflex": 0,
+              "will": 0
+            }
+          },
+          "effectiveCharacterLevel": 2,
           "levelAdjustment": 1,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "4 x (2 + Int modifier)",
+            "multiplier": 4,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 1
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
           "naturalArmor": null,
@@ -56730,6 +57396,7 @@
         },
         "reviewFlags": [
           "racialTraitsAbsentFromTranscription",
+          "racialTraitsDerivedFromSavageSpecies",
           "levelAdjustmentFromStatBlock",
           "sizeFromStatBlock",
           "speedFromStatBlock"
@@ -59251,11 +59918,48 @@
         "traits": [],
         "own": {
           "creatureType": {
-            "type": "monstrous humanoid",
+            "type": "monstrous-humanoid",
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Charisma",
+              "abbr": "Cha",
+              "amount": -2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 30,
@@ -59265,15 +59969,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 2,
+          "racialHitDice": {
+            "levels": 2,
+            "creatureType": "monstrous-humanoid",
+            "hitDice": "2d8",
+            "babBonus": 2,
+            "saves": {
+              "fortitude": 2,
+              "reflex": 3,
+              "will": 3
+            }
+          },
+          "effectiveCharacterLevel": 4,
           "levelAdjustment": 2,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "5 x (2 + Int modifier)",
+            "multiplier": 5,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 1
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 5
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -59307,11 +60030,48 @@
         },
         "effective": {
           "creatureType": {
-            "type": "monstrous humanoid",
+            "type": "monstrous-humanoid",
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Charisma",
+              "abbr": "Cha",
+              "amount": -2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 30,
@@ -59321,15 +60081,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 2,
+          "racialHitDice": {
+            "levels": 2,
+            "creatureType": "monstrous-humanoid",
+            "hitDice": "2d8",
+            "babBonus": 2,
+            "saves": {
+              "fortitude": 2,
+              "reflex": 3,
+              "will": 3
+            }
+          },
+          "effectiveCharacterLevel": 4,
           "levelAdjustment": 2,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "5 x (2 + Int modifier)",
+            "multiplier": 5,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 1
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 5
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -59363,6 +60142,7 @@
         },
         "reviewFlags": [
           "racialTraitsAbsentFromTranscription",
+          "racialTraitsDerivedFromSavageSpecies",
           "levelAdjustmentFromStatBlock",
           "sizeFromStatBlock",
           "speedFromStatBlock"
@@ -61827,7 +62607,38 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 6
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 40,
@@ -61837,15 +62648,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 4,
+          "racialHitDice": {
+            "levels": 5,
+            "creatureType": "outsider",
+            "hitDice": "5d8",
+            "babBonus": 5,
+            "saves": {
+              "fortitude": 4,
+              "reflex": 4,
+              "will": 4
+            }
+          },
+          "effectiveCharacterLevel": 9,
           "levelAdjustment": 4,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "8 x (2 + Int modifier)",
+            "multiplier": 8,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 2
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 7
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -61875,7 +62705,38 @@
             "subtype": null,
             "derived": false
           },
-          "abilityAdjustments": [],
+          "abilityAdjustments": [
+            {
+              "type": "abilityAdjustment",
+              "ability": "Strength",
+              "abbr": "Str",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Dexterity",
+              "abbr": "Dex",
+              "amount": 6
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Constitution",
+              "abbr": "Con",
+              "amount": 4
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Intelligence",
+              "abbr": "Int",
+              "amount": 2
+            },
+            {
+              "type": "abilityAdjustment",
+              "ability": "Wisdom",
+              "abbr": "Wis",
+              "amount": 2
+            }
+          ],
           "abilityFloors": [],
           "speed": {
             "landFeet": 40,
@@ -61885,15 +62746,34 @@
           "darkvisionFeet": null,
           "lowLightVision": false,
           "carryingCapacity": null,
-          "racialHitDice": null,
-          "effectiveCharacterLevel": 4,
+          "racialHitDice": {
+            "levels": 5,
+            "creatureType": "outsider",
+            "hitDice": "5d8",
+            "babBonus": 5,
+            "saves": {
+              "fortitude": 4,
+              "reflex": 4,
+              "will": 4
+            }
+          },
+          "effectiveCharacterLevel": 9,
           "levelAdjustment": 4,
-          "racialSkillPoints": null,
+          "racialSkillPoints": {
+            "formula": "8 x (2 + Int modifier)",
+            "multiplier": 8,
+            "ability": "Int",
+            "minimum": null
+          },
           "classSkills": [],
-          "racialFeats": null,
+          "racialFeats": {
+            "count": 2
+          },
           "bonusFeats": [],
           "bonusSkillPoints": [],
-          "naturalArmor": null,
+          "naturalArmor": {
+            "bonus": 7
+          },
           "naturalWeapons": [],
           "skillBonuses": [],
           "saveBonuses": [],
@@ -61919,6 +62799,7 @@
         },
         "reviewFlags": [
           "racialTraitsAbsentFromTranscription",
+          "racialTraitsDerivedFromSavageSpecies",
           "levelAdjustmentFromStatBlock",
           "sizeFromStatBlock",
           "speedFromStatBlock"
@@ -614902,6 +615783,61 @@
           "If the base creature can fly, maneuverability drops to clumsy."
         ]
       }
+    },
+    "savageSpeciesCharacterRules": {
+      "source": {
+        "file": "MONSTER CHARACTERS.txt",
+        "note": "Savage Species ch. 2 transcription"
+      },
+      "abilityScoreModifiers": {
+        "rule": "Subtract either 10 or 11 (whichever leaves an even number) from each ability score in its Monster Manual entry to determine the number you add to your ability score roll.",
+        "workedExample": {
+          "base": "behir: Str 26, Dex 13, Con 21, Int 7, Wis 14, Cha 12",
+          "derived": "+16 Strength, +2 Dexterity, +10 Constitution, -4 Intelligence, +4 Wisdom, +2 Charisma"
+        },
+        "lowScoreRule": "Do not roll for any ability score the base creature has that is less than 6; just use the base creature's score without applying any further racial modifiers to it.",
+        "pcFloor": "A creature with an Intelligence score below 3 cannot be a PC; ability scores below 1 are usually unplayable."
+      },
+      "startingSkillPoints": {
+        "rule": "(2 + Int mod) x (HD + 3)",
+        "dragonOrFey": "(6 + Int mod) x (HD + 3)",
+        "note": "Table 2-1: Monster Character Starting Skill Points."
+      },
+      "startingFeats": {
+        "rule": "one feat, plus one additional feat if it has at least 3 Hit Dice, plus an additional feat for each additional 3 HD it has (1 + floor(HD / 3))",
+        "note": "Table 2-5 grants a feat at HD or level 1, 3, 6, 9, 12, 15, and 18."
+      },
+      "table24RetainedAndLost": {
+        "keep": [
+          "Hit Dice",
+          "Natural armor",
+          "Base attack bonus",
+          "Size",
+          "Type",
+          "Natural weapons",
+          "Face/Reach",
+          "Special attacks",
+          "Special qualities"
+        ],
+        "lose": [
+          "Feats",
+          "Skills",
+          "Treasure",
+          "Organization",
+          "Challenge Rating"
+        ],
+        "change": [
+          "Initiative",
+          "Speed",
+          "Base save bonuses",
+          "Alignment"
+        ],
+        "notes": [
+          "Monster characters retain any racial bonus feats, such as a marilith's Multidexterity feat.",
+          "Monster characters retain any racial bonuses to skills and treat the base creature's skills as class skills.",
+          "The transcription repeats a trailing \"Size\" row in the Keep column; carried as the single Size entry (held anomaly, unadjudicated)."
+        ]
+      }
     }
   },
   "positioning": {
@@ -615125,6 +616061,9 @@
     },
     "MONK.txt": {
       "file": "MONK.txt"
+    },
+    "MONSTER CHARACTERS.txt": {
+      "file": "MONSTER CHARACTERS.txt"
     },
     "MONSTER MANUAL A.txt": {
       "file": "MONSTER MANUAL A.txt"
@@ -622624,6 +623563,31 @@
         "kind": "reference",
         "corePath": "/progression/races/19/own/speed"
       },
+      "progression.races/cloud-giant/own/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/19/own/racialHitDice"
+      },
+      "progression.races/cloud-giant/own/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/19/own/racialHitDice/saves"
+      },
+      "progression.races/cloud-giant/own/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/19/own/racialSkillPoints"
+      },
+      "progression.races/cloud-giant/own/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/19/own/racialFeats"
+      },
+      "progression.races/cloud-giant/own/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/19/own/naturalArmor"
+      },
       "progression.races/cloud-giant/own/languages": {
         "title": "Languages",
         "kind": "reference",
@@ -622643,6 +623607,31 @@
         "title": "Speed",
         "kind": "reference",
         "corePath": "/progression/races/19/effective/speed"
+      },
+      "progression.races/cloud-giant/effective/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/19/effective/racialHitDice"
+      },
+      "progression.races/cloud-giant/effective/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/19/effective/racialHitDice/saves"
+      },
+      "progression.races/cloud-giant/effective/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/19/effective/racialSkillPoints"
+      },
+      "progression.races/cloud-giant/effective/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/19/effective/racialFeats"
+      },
+      "progression.races/cloud-giant/effective/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/19/effective/naturalArmor"
       },
       "progression.races/cloud-giant/effective/languages": {
         "title": "Languages",
@@ -622670,6 +623659,31 @@
         "kind": "reference",
         "corePath": "/progression/races/20/own/speed"
       },
+      "progression.races/fire-giant/own/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/20/own/racialHitDice"
+      },
+      "progression.races/fire-giant/own/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/20/own/racialHitDice/saves"
+      },
+      "progression.races/fire-giant/own/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/20/own/racialSkillPoints"
+      },
+      "progression.races/fire-giant/own/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/20/own/racialFeats"
+      },
+      "progression.races/fire-giant/own/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/20/own/naturalArmor"
+      },
       "progression.races/fire-giant/own/languages": {
         "title": "Languages",
         "kind": "reference",
@@ -622689,6 +623703,31 @@
         "title": "Speed",
         "kind": "reference",
         "corePath": "/progression/races/20/effective/speed"
+      },
+      "progression.races/fire-giant/effective/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/20/effective/racialHitDice"
+      },
+      "progression.races/fire-giant/effective/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/20/effective/racialHitDice/saves"
+      },
+      "progression.races/fire-giant/effective/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/20/effective/racialSkillPoints"
+      },
+      "progression.races/fire-giant/effective/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/20/effective/racialFeats"
+      },
+      "progression.races/fire-giant/effective/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/20/effective/naturalArmor"
       },
       "progression.races/fire-giant/effective/languages": {
         "title": "Languages",
@@ -622716,6 +623755,31 @@
         "kind": "reference",
         "corePath": "/progression/races/21/own/speed"
       },
+      "progression.races/frost-giant/own/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/21/own/racialHitDice"
+      },
+      "progression.races/frost-giant/own/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/21/own/racialHitDice/saves"
+      },
+      "progression.races/frost-giant/own/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/21/own/racialSkillPoints"
+      },
+      "progression.races/frost-giant/own/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/21/own/racialFeats"
+      },
+      "progression.races/frost-giant/own/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/21/own/naturalArmor"
+      },
       "progression.races/frost-giant/own/languages": {
         "title": "Languages",
         "kind": "reference",
@@ -622735,6 +623799,31 @@
         "title": "Speed",
         "kind": "reference",
         "corePath": "/progression/races/21/effective/speed"
+      },
+      "progression.races/frost-giant/effective/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/21/effective/racialHitDice"
+      },
+      "progression.races/frost-giant/effective/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/21/effective/racialHitDice/saves"
+      },
+      "progression.races/frost-giant/effective/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/21/effective/racialSkillPoints"
+      },
+      "progression.races/frost-giant/effective/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/21/effective/racialFeats"
+      },
+      "progression.races/frost-giant/effective/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/21/effective/naturalArmor"
       },
       "progression.races/frost-giant/effective/languages": {
         "title": "Languages",
@@ -623168,6 +624257,31 @@
         "kind": "reference",
         "corePath": "/progression/races/24/own/speed"
       },
+      "progression.races/storm-giant/own/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/24/own/racialHitDice"
+      },
+      "progression.races/storm-giant/own/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/24/own/racialHitDice/saves"
+      },
+      "progression.races/storm-giant/own/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/24/own/racialSkillPoints"
+      },
+      "progression.races/storm-giant/own/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/24/own/racialFeats"
+      },
+      "progression.races/storm-giant/own/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/24/own/naturalArmor"
+      },
       "progression.races/storm-giant/own/languages": {
         "title": "Languages",
         "kind": "reference",
@@ -623187,6 +624301,31 @@
         "title": "Speed",
         "kind": "reference",
         "corePath": "/progression/races/24/effective/speed"
+      },
+      "progression.races/storm-giant/effective/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/24/effective/racialHitDice"
+      },
+      "progression.races/storm-giant/effective/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/24/effective/racialHitDice/saves"
+      },
+      "progression.races/storm-giant/effective/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/24/effective/racialSkillPoints"
+      },
+      "progression.races/storm-giant/effective/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/24/effective/racialFeats"
+      },
+      "progression.races/storm-giant/effective/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/24/effective/naturalArmor"
       },
       "progression.races/storm-giant/effective/languages": {
         "title": "Languages",
@@ -623928,6 +625067,31 @@
         "kind": "reference",
         "corePath": "/progression/races/30/own/speed"
       },
+      "progression.races/kuo-toa/own/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/30/own/racialHitDice"
+      },
+      "progression.races/kuo-toa/own/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/30/own/racialHitDice/saves"
+      },
+      "progression.races/kuo-toa/own/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/30/own/racialSkillPoints"
+      },
+      "progression.races/kuo-toa/own/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/30/own/racialFeats"
+      },
+      "progression.races/kuo-toa/own/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/30/own/naturalArmor"
+      },
       "progression.races/kuo-toa/own/favoredClass": {
         "title": "Favored class",
         "kind": "reference",
@@ -623952,6 +625116,31 @@
         "title": "Speed",
         "kind": "reference",
         "corePath": "/progression/races/30/effective/speed"
+      },
+      "progression.races/kuo-toa/effective/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/30/effective/racialHitDice"
+      },
+      "progression.races/kuo-toa/effective/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/30/effective/racialHitDice/saves"
+      },
+      "progression.races/kuo-toa/effective/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/30/effective/racialSkillPoints"
+      },
+      "progression.races/kuo-toa/effective/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/30/effective/racialFeats"
+      },
+      "progression.races/kuo-toa/effective/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/30/effective/naturalArmor"
       },
       "progression.races/kuo-toa/effective/favoredClass": {
         "title": "Favored class",
@@ -624168,6 +625357,31 @@
         "kind": "reference",
         "corePath": "/progression/races/32/own/speed"
       },
+      "progression.races/locathah/own/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/32/own/racialHitDice"
+      },
+      "progression.races/locathah/own/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/32/own/racialHitDice/saves"
+      },
+      "progression.races/locathah/own/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/32/own/racialSkillPoints"
+      },
+      "progression.races/locathah/own/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/32/own/racialFeats"
+      },
+      "progression.races/locathah/own/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/32/own/naturalArmor"
+      },
       "progression.races/locathah/own/favoredClass": {
         "title": "Favored class",
         "kind": "reference",
@@ -624192,6 +625406,31 @@
         "title": "Speed",
         "kind": "reference",
         "corePath": "/progression/races/32/effective/speed"
+      },
+      "progression.races/locathah/effective/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/32/effective/racialHitDice"
+      },
+      "progression.races/locathah/effective/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/32/effective/racialHitDice/saves"
+      },
+      "progression.races/locathah/effective/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/32/effective/racialSkillPoints"
+      },
+      "progression.races/locathah/effective/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/32/effective/racialFeats"
+      },
+      "progression.races/locathah/effective/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/32/effective/naturalArmor"
       },
       "progression.races/locathah/effective/favoredClass": {
         "title": "Favored class",
@@ -624224,6 +625463,26 @@
         "kind": "reference",
         "corePath": "/progression/races/33/own/speed"
       },
+      "progression.races/merfolk/own/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/33/own/racialHitDice"
+      },
+      "progression.races/merfolk/own/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/33/own/racialHitDice/saves"
+      },
+      "progression.races/merfolk/own/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/33/own/racialSkillPoints"
+      },
+      "progression.races/merfolk/own/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/33/own/racialFeats"
+      },
       "progression.races/merfolk/own/favoredClass": {
         "title": "Favored class",
         "kind": "reference",
@@ -624248,6 +625507,26 @@
         "title": "Speed",
         "kind": "reference",
         "corePath": "/progression/races/33/effective/speed"
+      },
+      "progression.races/merfolk/effective/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/33/effective/racialHitDice"
+      },
+      "progression.races/merfolk/effective/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/33/effective/racialHitDice/saves"
+      },
+      "progression.races/merfolk/effective/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/33/effective/racialSkillPoints"
+      },
+      "progression.races/merfolk/effective/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/33/effective/racialFeats"
       },
       "progression.races/merfolk/effective/favoredClass": {
         "title": "Favored class",
@@ -625054,6 +626333,31 @@
         "kind": "reference",
         "corePath": "/progression/races/38/own/speed"
       },
+      "progression.races/sahuagin/own/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/38/own/racialHitDice"
+      },
+      "progression.races/sahuagin/own/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/38/own/racialHitDice/saves"
+      },
+      "progression.races/sahuagin/own/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/38/own/racialSkillPoints"
+      },
+      "progression.races/sahuagin/own/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/38/own/racialFeats"
+      },
+      "progression.races/sahuagin/own/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/38/own/naturalArmor"
+      },
       "progression.races/sahuagin/own/favoredClass": {
         "title": "Favored class",
         "kind": "reference",
@@ -625078,6 +626382,31 @@
         "title": "Speed",
         "kind": "reference",
         "corePath": "/progression/races/38/effective/speed"
+      },
+      "progression.races/sahuagin/effective/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/38/effective/racialHitDice"
+      },
+      "progression.races/sahuagin/effective/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/38/effective/racialHitDice/saves"
+      },
+      "progression.races/sahuagin/effective/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/38/effective/racialSkillPoints"
+      },
+      "progression.races/sahuagin/effective/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/38/effective/racialFeats"
+      },
+      "progression.races/sahuagin/effective/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/38/effective/naturalArmor"
       },
       "progression.races/sahuagin/effective/favoredClass": {
         "title": "Favored class",
@@ -625828,6 +627157,31 @@
         "kind": "reference",
         "corePath": "/progression/races/43/own/speed"
       },
+      "progression.races/xill/own/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/43/own/racialHitDice"
+      },
+      "progression.races/xill/own/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/43/own/racialHitDice/saves"
+      },
+      "progression.races/xill/own/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/43/own/racialSkillPoints"
+      },
+      "progression.races/xill/own/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/43/own/racialFeats"
+      },
+      "progression.races/xill/own/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/43/own/naturalArmor"
+      },
       "progression.races/xill/own/languages": {
         "title": "Languages",
         "kind": "reference",
@@ -625847,6 +627201,31 @@
         "title": "Speed",
         "kind": "reference",
         "corePath": "/progression/races/43/effective/speed"
+      },
+      "progression.races/xill/effective/racialHitDice": {
+        "title": "Racial hit dice",
+        "kind": "reference",
+        "corePath": "/progression/races/43/effective/racialHitDice"
+      },
+      "progression.races/xill/effective/racialHitDice/saves": {
+        "title": "Saves",
+        "kind": "reference",
+        "corePath": "/progression/races/43/effective/racialHitDice/saves"
+      },
+      "progression.races/xill/effective/racialSkillPoints": {
+        "title": "Racial skill points",
+        "kind": "reference",
+        "corePath": "/progression/races/43/effective/racialSkillPoints"
+      },
+      "progression.races/xill/effective/racialFeats": {
+        "title": "Racial feats",
+        "kind": "reference",
+        "corePath": "/progression/races/43/effective/racialFeats"
+      },
+      "progression.races/xill/effective/naturalArmor": {
+        "title": "Natural armor",
+        "kind": "reference",
+        "corePath": "/progression/races/43/effective/naturalArmor"
       },
       "progression.races/xill/effective/languages": {
         "title": "Languages",
@@ -824405,6 +825784,12 @@
         "kind": "reference",
         "corePath": "/sources/MONK.txt",
         "sourcePath": "/sources/MONK.txt/file"
+      },
+      "canon/MONSTER CHARACTERS.txt": {
+        "title": "MONSTER CHARACTERS.txt",
+        "kind": "reference",
+        "corePath": "/sources/MONSTER CHARACTERS.txt",
+        "sourcePath": "/sources/MONSTER CHARACTERS.txt/file"
       },
       "canon/MONSTER MANUAL A.txt": {
         "title": "MONSTER MANUAL A.txt",

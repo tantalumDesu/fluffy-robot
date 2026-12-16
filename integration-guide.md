@@ -403,6 +403,18 @@ along with `ruleSource` (canon file and line) and the five template-based charac
 Call the derivers rather than copying those fields into state. On demand:
 `python tools/creature_templates.py derive <template> <base-id> [--variety gold] [--race] [--base-animal wolf] [--variant natural]`.
 
+## Monster characters without printed racial traits
+
+`companions.savageSpeciesCharacterRules` (from `MONSTER CHARACTERS.txt`, Savage Species ch. 2)
+is the framework behind the nine bestiary races whose character sections print no racial-trait
+bullets. Their `progression.races` records carry a derived baseline: racial Hit Dice, skill
+points `(2 + Int mod) x (HD + 3)`, feats `1 + floor(HD / 3)`, natural armor, ability modifiers
+(score − 10 or 11), and effective character level HD + LA - each flagged
+`racialTraitsDerivedFromSavageSpecies` (and `racialTraitsAbsentFromTranscription`). Consume the
+race record like any other; the flags say the values are derived, not printed, so presenters
+may mark them provisional. Racial-trait bullet blocks that do exist in canon always take
+precedence. `python tools/ss_character_rules.py [derive <monster-id>]` reprints the derivation.
+
 ## Alignment
 
 `mechanics.alignmentsById` stores both axes. `source_alignment_context` supplies alignment tags to

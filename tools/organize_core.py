@@ -3999,6 +3999,11 @@ def build(old):
     except ImportError:
         from creature_templates import templateDerivationCatalog
     result['companions']['templateDerivationById'] = templateDerivationCatalog()
+    try:
+        from tools.ss_character_rules import SS_RULES as _savage_species_rules
+    except ImportError:
+        from ss_character_rules import SS_RULES as _savage_species_rules
+    result['companions']['savageSpeciesCharacterRules'] = _savage_species_rules
     return result
 
 

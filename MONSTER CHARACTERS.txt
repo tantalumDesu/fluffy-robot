@@ -1,0 +1,70 @@
+MONSTER CHARACTERS
+
+Table 2–1: Monster Character Starting Skill Points
+Type
+Aberration	(2 + Int mod) x (HD + 3)
+Animal	(2 + Int mod) x (HD + 3)
+Construct	(2 + Int mod) x (HD + 3)
+Dragon	(6 + Int mod) x (HD + 3)
+Elemental	(2 + Int mod) x (HD + 3)
+Fey	(6 + Int mod) x (HD + 3)
+Giant	(2 + Int mod) x (HD + 3)
+Humanoid	(2 + Int mod) x (HD + 3)
+Magical beast	(2 + Int mod) x (HD + 3)
+Monstrous humanoid	(2 + Int mod) x (HD + 3)
+Outsider	(2 + Int mod) x (HD + 3)
+Plant	(2 + Int mod) x (HD + 3)
+Undead	(2 + Int mod) x (HD + 3)
+
+ABILITY SCORES
+Do not roll for any ability score the base creature has that is less than 6; just use the base creature's score without applying any further racial modifiers to it. Be aware that creatures with ability scores below 1 are usually unplayable, and any creature with an Intelligence score below 3 cannot be a PC, since 3 is the minimum Intelligence score for a player character.
+Subtract either 10 or 11 (whichever leaves an even number) from each ability score in its Monster Manual entry to determine the number you add to your ability score roll. For example, a behir has the following ability scores—Str 26, Dex 13, Con 21, Int 7, Wis 14, Cha 12. Subtracting 10 from the even numbers and 11 from the odd numbers gives the following racial ability score modifiers: +16 Strength, +2 Dexterity, +10 Constitution, –4 Intelligence, +4 Wisdom, and +2 Charisma.
+
+MONSTER FEATURES
+A monster character keeps some of the base creature's features and loses others. The table below lists what the character retains from the base creature.
+
+Table 2–4: Retained and Lost Monster Qualities
+Keep	Lose	Change
+Hit Dice	Feats 1	Initiative
+Natural armor	Skills 2	Speed
+Base attack bonus	Treasure	Base save bonuses
+Size	Organization	Alignment
+Type	Challenge Rating	
+Natural weapons		
+Face/Reach		
+Special attacks		
+Special qualities		
+Size		
+1 Monster characters retain any racial bonus feats, such as a marilith's Multidexterity feat.
+2 Monster characters retain any racial bonuses to skills and treat the base creature's skills as class skills.
+
+As shown on the table, a monster character keeps more than it loses. It loses its monster feats and skills because you are building a specific character, not the base creature, so you have the opportunity to make new choices if you wish. While you may choose the same feats and spend skill points the same way, you do not have to do so. Character level or class level never changes a creature's size or its monster features unless the base creature's description specifies that the feature is based on class level or character level. Class level in a spellcasting class does change the caster level for any special ability that has a
+caster level. Add class level to the base creature's Hit Dice to get the new caster level.
+Initiative changes if the monster's Dexterity changes or if it gains or loses a feat such as Improved Initiative. A monster's speed usually changes because it wears heavier or lighter armor. The creature's land speed does not change, and the monster does not lose any types of movement. Base save bonuses change if ability scores or related feats change.
+Alignment may change as covered in Chapter 8: Campaigns.
+
+SKILL POINTS AND FEATS
+Refer to Monster Character Skill Points and Feats, earlier in this chapter, for rules about how many skill points and feats a monster character receives. Table 2–1: Monster Character Starting Skill Points gives  the number of skill points available to each monster type. Additional skill points granted by class level follow the rules in the Player's Handbook. A monster character starts with one feat, plus one additional feat if it has at least 3 Hit Dice, plus an additional feat for each additional 3 HD it has. It gains additional feats for class levels by adding the levels to the base creature's Hit Dice and checking the total against Table 2–5: Experience and Level-Dependent Benefits.
+
+Table 2–5: Experience and Level-Dependent Benefits
+Hit Dice or Character Level	XP	Class Skill Max Ranks	Cross-Class Skill Max Ranks	Feats	Ability Increases
+1	0	4	2	feat	—
+2	1,000	5	2 1/2	—	—
+3	3,000	6	3	feat	—
+4	6,000	7	3 1/2	—	increase
+5	10,000	8	4	—	—
+6	15,000	9	4 1/2	feat	—
+7	21,000	10	5	—	—
+8	28,000	11	5 1/2	—	increase
+9	36,000	12	6	feat	—
+10	45,000	13	6 1/2	—	—
+11	55,000	14	7	—	—
+12	66,000	15	7 1/2	feat	increase
+13	78,000	16	8	—	—
+14	91,000	17	8 1/2	—	—
+15	105,000	18	9	feat	—
+16	120,000	19	9 1/2	—	increase
+17	136,000	20	10	—	—
+18	153,000	21	10 1/2	feat	—
+19	171,000	22	11	—	—
+20	190,000	23	11 1/2	—	increase
