@@ -140,8 +140,8 @@ exception or policy change requires a new decision.
 
 ## Templated creature derivation
 
-Templates are a creature-generation layer, both for PC/NPC race bases and for
-monster/animal/vermin entries. Two halves share `tools/creature_templates.py`:
+Templates are a creature-generation layer, both for PC/NPC race bases and for monster/animal/vermin
+entries. Two halves share `tools/creature_templates.py`:
 
 - **Actor overlay engine** (pre-existing): `acquire_template` / `template_contributions` compose
   template layers into the race `effective` shape for a character build; `base_facts_from_race`
@@ -150,77 +150,75 @@ monster/animal/vermin entries. Two halves share `tools/creature_templates.py`:
 - **Creature-entry derivation**: `derive_creature(base, template_id, …)` generates a derived
   creature entry from any corpus creature record (any of the eleven "Creating a ... " templates),
   and `derive_creature_from_race` does the same for PC/NPC race bases. Outputs are stackable (the
-  derived record is itself a valid base), the base record is never mutated, and every delta is
-  typed from the MM template-chapter rule text carried in `companions.monsterFamiliesById`:
-  zombie (`creating-a-zombie` MONSTER MANUAL TUVWXYZ.txt:1165), skeleton (MONSTER MANUAL
-  S.txt:361), fiendish (MONSTER MANUAL DEF.txt:941), celestial (MONSTER MANUAL B.txt:367),
-  half-dragon (MONSTER MANUAL HI.txt:231), half-celestial (HI.txt:153), half-fiend (HI.txt:338),
-  ghost (MONSTER MANUAL G.txt:221), lich (MONSTER MANUAL JKL.txt:296), vampire (MONSTER MANUAL
-  TUVWXYZ.txt:597), lycanthrope (MONSTER MANUAL JKL.txt:809). Fully mechanical appliers: all
-  eleven (lycanthrope needs `base_animal` plus `variant` natural/afflicted; half-dragon needs
-  `dragonVariety`; all three fail closed). Gates refuse positively-known misfits and carry
-  unverifiable facts as notes. On-demand CLI:
+  derived record is itself a valid base), the base record is never mutated, and every delta is typed
+  from the MM template-chapter rule text carried in `companions.monsterFamiliesById`: zombie
+  (`creating-a-zombie` MONSTER MANUAL TUVWXYZ.txt:1165), skeleton (MONSTER MANUAL S.txt:361),
+  fiendish (MONSTER MANUAL DEF.txt:941), celestial (MONSTER MANUAL B.txt:367), half-dragon (MONSTER
+  MANUAL HI.txt:231), half-celestial (HI.txt:153), half-fiend (HI.txt:338), ghost (MONSTER MANUAL
+  G.txt:221), lich (MONSTER MANUAL JKL.txt:296), vampire (MONSTER MANUAL TUVWXYZ.txt:597),
+  lycanthrope (MONSTER MANUAL JKL.txt:809). Fully mechanical appliers: all eleven (lycanthrope needs
+  `base_animal` plus `variant` natural/afflicted; half-dragon needs `dragonVariety`; all three fail
+  closed). Gates refuse positively-known misfits and carry unverifiable facts as notes. On-demand
+  CLI:
   `python tools/creature_templates.py derive <template> <base-id> [--variety gold] [--race] [--base-animal wolf] [--variant natural]`.
 
 **Engine-first derivation (2026-12-16 revision):** the character and encounter engines derive
 fiendish/celestial/zombie/any-template versions at will; **nothing is pre-generated**. The former
-baked `companions.templatedCreaturesById` set (fiendish dire rat, celestial lion, zombie umber
-hulk, half-dragon celestial lammasu) is removed. In its place `companions.templateDerivationById`
-ships a `templateDerivationCatalog()`: one record per template carrying the typed derivation rule
-fields (`baseCreatureRequirements`, `typeSubtypeAfter`, `hitDice`, `challengeRatingRule`,
-`levelAdjustment`, `abilityScoreChanges`, `damageReduction`, `energyResistances`,
-`spellResistance`, special attacks/qualities, spell-like abilities where the template has them),
-plus `ruleSource` (file + line of the canon rule text), `eligibilityNotes`, and the lycanthrope
-size tables (`hybridAttacksBySize`, `animalFormAbilityModifiers`, `levelAdjustmentByVariant`)
-and the half-dragon `dragonVarieties`. Stacked examples reproduce the CR-ranked list exactly:
-ghost + 5th-level human fighter CR 7, vampire + 5th-level human fighter CR 7 (elite half-elf
-Mnk 9/Shd 4 CR 15), lich + 11th-level human wizard CR 13, human warrior 1/2 + wolf werewolf
-CR 5/2 (LA +3 natural / +2 afflicted), zombie umber hulk CR 5, fiendish dire rat 1/2, celestial
-lion 4, stacked celestial + gold half-dragon lammasu 11 (gold per the golden protector, MONSTER
-MANUAL JKL.txt:229 — the list row itself states no variety).
+baked `companions.templatedCreaturesById` set (fiendish dire rat, celestial lion, zombie umber hulk,
+half-dragon celestial lammasu) is removed. In its place `companions.templateDerivationById` ships a
+`templateDerivationCatalog()`: one record per template carrying the typed derivation rule fields
+(`baseCreatureRequirements`, `typeSubtypeAfter`, `hitDice`, `challengeRatingRule`,
+`levelAdjustment`, `abilityScoreChanges`, `damageReduction`, `energyResistances`, `spellResistance`,
+special attacks/qualities, spell-like abilities where the template has them), plus `ruleSource`
+(file + line of the canon rule text), `eligibilityNotes`, and the lycanthrope size tables
+(`hybridAttacksBySize`, `animalFormAbilityModifiers`, `levelAdjustmentByVariant`) and the
+half-dragon `dragonVarieties`. Stacked examples reproduce the CR-ranked list exactly: ghost +
+5th-level human fighter CR 7, vampire + 5th-level human fighter CR 7 (elite half-elf Mnk 9/Shd 4 CR
+15), lich + 11th-level human wizard CR 13, human warrior 1/2 + wolf werewolf CR 5/2 (LA +3 natural /
++2 afflicted), zombie umber hulk CR 5, fiendish dire rat 1/2, celestial lion 4, stacked celestial +
+gold half-dragon lammasu 11 (gold per the golden protector, MONSTER MANUAL JKL.txt:229 — the list
+row itself states no variety).
 
-**Character-side template sets:** the five "X as characters" write-ups (half-celestial,
-half-fiend, lich, vampire, lycanthropes-as-characters — MONSTER MANUAL JKL.txt:917) type as
-`asCharacters` blocks on their `templateDerivationById` records rather than `progression.races`
-rows: a lich or vampire character is its base race/class build plus the template, so the block
-carries the level adjustment rule (`+4`, `+8`, `+2 afflicted / +3 natural` plus animal racial
-Hit Dice), note, and rule source for the deriver to consume.
+**Character-side template sets:** the five "X as characters" write-ups (half-celestial, half-fiend,
+lich, vampire, lycanthropes-as-characters — MONSTER MANUAL JKL.txt:917) type as `asCharacters`
+blocks on their `templateDerivationById` records rather than `progression.races` rows: a lich or
+vampire character is its base race/class build plus the template, so the block carries the level
+adjustment rule (`+4`, `+8`, `+2 afflicted / +3 natural` plus animal racial Hit Dice), note, and
+rule source for the deriver to consume.
 
-**Bestiary character sections as races:** every "*X* CHARACTERS" section with a 1:1 monster
-creature types as a `progression.races` record (45 total). The nine prose-only sections —
-kuo-toa, locathah, sahuagin, xill, cloud/fire/frost/storm giant (MONSTER MANUAL G.txt), and
-merfolk (MONSTER MANUAL MN.txt) — join with `racialTraitsAbsentFromTranscription` plus
-`levelAdjustmentFromStatBlock`, `sizeFromStatBlock`, `speedFromStatBlock` fallback flags. The
-bulleted sections (gnoll via GNOLLS AS CHARACTERS, mind flayer, kobold, lizardfolk, githyanki,
-githzerai, grimlock, satyr, pixie, troglodyte, troll, yuan-ti pureblood, ogre, etc.) type as
-before; a bulleted sibling keeps its prose-only twin (bare GNOLL CHARACTERS) out of the race
-catalog. SLAADI CHARACTERS and YUAN-TI CHARACTERS remain `monsterFamiliesById` prose: their
-subjects are color-prefixed or variant ids with no 1:1 creature record.
+**Bestiary character sections as races:** every "_X_ CHARACTERS" section with a 1:1 monster creature
+types as a `progression.races` record (45 total). The nine prose-only sections — kuo-toa, locathah,
+sahuagin, xill, cloud/fire/frost/storm giant (MONSTER MANUAL G.txt), and merfolk (MONSTER MANUAL
+MN.txt) — join with `racialTraitsAbsentFromTranscription` plus `levelAdjustmentFromStatBlock`,
+`sizeFromStatBlock`, `speedFromStatBlock` fallback flags. The bulleted sections (gnoll via GNOLLS AS
+CHARACTERS, mind flayer, kobold, lizardfolk, githyanki, githzerai, grimlock, satyr, pixie,
+troglodyte, troll, yuan-ti pureblood, ogre, etc.) type as before; a bulleted sibling keeps its
+prose-only twin (bare GNOLL CHARACTERS) out of the race catalog. SLAADI CHARACTERS and YUAN-TI
+CHARACTERS remain `monsterFamiliesById` prose: their subjects are color-prefixed or variant ids with
+no 1:1 creature record.
 
-**Savage Species baseline for the canon gap (2026-12-16):** where canon holds no racial-trait
-stats at all (the nine prose-only sections), the transcribed Savage Species chapter 2 framework
-(`MONSTER CHARACTERS.txt`, shipped as `companions.savageSpeciesCharacterRules` and implemented
-in `tools/ss_character_rules.py`) derives a baseline stat block from the monster's own stat
-block: ability modifiers by the subtract-10-or-11 rule, retained Hit Dice/natural armor/base
-attack, starting skill points `(2 + Int mod) x (HD + 3)` and feats `1 + floor(HD / 3)`, effective
-character level HD + LA. Each derived record carries `racialTraitsDerivedFromSavageSpecies`
-beside the absent-from-transcription flag; an explicit printed example (kobold, bugbear, hill
-giant, ...) is never overwritten by the derivation. Exceptions to the framework remain
-expected and are held for owner adjudication.
+**Savage Species baseline for the canon gap (2026-12-16):** where canon holds no racial-trait stats
+at all (the nine prose-only sections), the transcribed Savage Species chapter 2 framework
+(`MONSTER CHARACTERS.txt`, shipped as `companions.savageSpeciesCharacterRules` and implemented in
+`tools/ss_character_rules.py`) derives a baseline stat block from the monster's own stat block:
+ability modifiers by the subtract-10-or-11 rule, retained Hit Dice/natural armor/base attack,
+starting skill points `(2 + Int mod) x (HD + 3)` and feats `1 + floor(HD / 3)`, effective character
+level HD + LA. Each derived record carries `racialTraitsDerivedFromSavageSpecies` beside the
+absent-from-transcription flag; an explicit printed example (kobold, bugbear, hill giant, ...) is
+never overwritten by the derivation. Exceptions to the framework remain expected and are held for
+owner adjudication.
 
 ### Held anomalies (2026-12-16, awaiting adjudication)
 
-1. **Racial-trait bullets absent from the transcription.** The nine prose-only character
-   sections print no racial-trait bullets in the scanned volumes (`RACES.txt` holds none of
-   them). A Savage Species framework baseline now derives the stats (flagged
-   `racialTraitsDerivedFromSavageSpecies`, favored class typed from prose); the flag records
-   that the values are derived, not printed. Adjudicate the derived values as the working
-   baseline (or call out the oddities), or supply the missing bullets - a printed example
-   replaces the derivation.
-2. **Dash level adjustments in stat blocks.** The cloud giant, storm giant, and xill stat
-   blocks print `Level Adjustment: -`. Typed as level adjustment 0 with
-   `statBlockLevelAdjustmentIsDash` on the race record. Confirm that reading, or state the
-   intended value.
+1. **Racial-trait bullets absent from the transcription.** The nine prose-only character sections
+   print no racial-trait bullets in the scanned volumes (`RACES.txt` holds none of them). A Savage
+   Species framework baseline now derives the stats (flagged `racialTraitsDerivedFromSavageSpecies`,
+   favored class typed from prose); the flag records that the values are derived, not printed.
+   Adjudicate the derived values as the working baseline (or call out the oddities), or supply the
+   missing bullets - a printed example replaces the derivation.
+2. **Dash level adjustments in stat blocks.** The cloud giant, storm giant, and xill stat blocks
+   print `Level Adjustment: -`. Typed as level adjustment 0 with `statBlockLevelAdjustmentIsDash` on
+   the race record. Confirm that reading, or state the intended value.
 
 **Typed-data correction (2026-12-16):** the fiendish `resistanceBands` in
 `tools/summon_templates.py` read 5/10/15/20; the MM fiendish table mirrors the celestial one
