@@ -109,6 +109,43 @@ def catalog(lines, source):
         return dict(name=match.split(': ', 1)[1], header=header, rows=rows,
                     footnotes=footnotes, sources=[source(file, line=head_row + 1)])
 
+    def subtable_series(number, heading):
+        head_pattern = f'^TABLE {number}: {heading}$'
+        for head_row, row in enumerate(text):
+            if re.match(head_pattern, row):
+                table_name = row.split(': ', 1)[1]
+                break
+        else:
+            raise ValueError(f'table {number} not found')
+        sections = []
+        i = head_row + 1
+        while i < len(text):
+            if not text[i].strip():
+                i += 1
+                continue
+            if re.match(r'^TABLE ', text[i]):
+                break
+            if re.match(r'^\d+(?:\u2013\d+)?\t', text[i]):
+                raise ValueError(f'table {number} stray row: {text[i]!r}')
+            title = text[i]
+            if i + 1 >= len(text) or not text[i + 1].startswith('d%'):
+                break
+            i += 1
+            header = text[i].split('\t')
+            i += 1
+            rows, footnotes = [], []
+            while i < len(text) and re.match(r'^\d', text[i]):
+                m = re.match(r'(\d+)(?:\u2013(\d+))?\t(.+)', text[i])
+                if m:
+                    cells = [cell.strip() for cell in m[3].split('\t')]
+                    rows.append(dict(low=int(m[1]), high=int(m[2] or m[1]), cells=cells))
+                else:
+                    footnotes.append(text[i])
+                i += 1
+            sections.append(dict(title=title, header=header, rows=rows, footnotes=footnotes))
+        return dict(name=table_name, sections=sections,
+                    sources=[source(file, line=head_row + 1)])
+
     def parse_entries(first_heading_pattern, stop_pattern, kind_prefix):
         entries = []
         for i, row in enumerate(text):
@@ -131,7 +168,7 @@ def catalog(lines, source):
         i = start
         while i < stop:
             m = re.match(r'^([A-Z][\w\'\u2019,\- ]+?)(?:: |:\s*$)', work[i])
-            if not m or work[i].startswith('Caster '):
+            if not m or work[i].startswith('Caster ') or len(m[1]) > 50:
                 i += 1
                 continue
             name = m[1].strip()
@@ -141,7 +178,7 @@ def catalog(lines, source):
             while j < stop and not (j > i and re.match(r'^([A-Z][\w\'\u2019,\- ]+?)(?:: |:\s*$)', work[j])
                                     and not work[j].startswith('Caster ')):
                 line = work[j]
-                t = re.match(r'^Caster [Ll]evel: (.+?); Prerequisites: (.+?); Market Price: (.+?)(?:; Cost to Create: (.+?))?\.?$', line)
+                t = re.match(r'^Caster [Ll]evel: (.+?)[:;] Prerequisites: (.+?); Market Price: (.+?)(?:; Cost to Create: (.+?))?\.?$', line)
                 if t:
                     trailer = dict(casterLevel=t[1].rstrip('.'), prerequisites=t[2],
                                    marketPrice=t[3])
@@ -187,6 +224,20 @@ def catalog(lines, source):
     weapon_abilities = parse_entries(r'^Acidic Blast:', r'^Specific Weapons$', 'weapon-ability-')
     weapon_specific_intro_source, weapon_specific_intro = anchor(r'^The following specific weapons usually')
     weapon_specific = parse_entries(r'^Backstabber:', r'^RINGS$', 'specific-weapon-')
+    slot_table_headings = (('4\u201318', 'EPIC RINGS'),
+                           ('4\u201319', 'EPIC RODS'),
+                           ('4\u201320', 'SCROLL TYPES'),
+                           ('4\u201321', 'EPIC SCROLL SPELL LEVELS'),
+                           ('4\u201324', 'EPIC STAFFS'),
+                           ('4\u201325', 'EPIC WONDROUS ITEMS'))
+    slot_tables = {number: table_block(number, heading)
+                   for number, heading in slot_table_headings}
+    slot_tables['4\u201322'] = subtable_series('4\u201322', 'ACTUAL SPELL LEVEL')
+    slot_tables['4\u201323'] = subtable_series('4\u201323', 'METAMAGIC LEVEL ADJUSTMENT TO SPELLS')
+    epic_rings = parse_entries(r'^Adamant Law:', r'^RODS$', 'epic-ring-')
+    epic_rods = parse_entries(r'^Epic Absorption:', r'^SCROLLS$', 'epic-rod-')
+    epic_staffs = parse_entries(r'^Cosmos:', r'^WONDROUS ITEMS$', 'epic-staff-')
+    epic_wondrous = parse_entries(r'^Amulet of Epic Natural Armor:', r'^INTELLIGENT ITEMS$', 'epic-wondrous-')
 
     return dict(
         status='partial-canon',
@@ -223,5 +274,13 @@ def catalog(lines, source):
             specificItemsIntro=weapon_specific_intro[0],
             specificItemsIntroSource=weapon_specific_intro_source,
             specificItemsById={entry['id']: entry for entry in weapon_specific},
+        ),
+        slotItems=dict(
+            status='typed',
+            tablesById=slot_tables,
+            ringsById={entry['id']: entry for entry in epic_rings},
+            rodsById={entry['id']: entry for entry in epic_rods},
+            staffsById={entry['id']: entry for entry in epic_staffs},
+            wondrousItemsById={entry['id']: entry for entry in epic_wondrous},
         ),
     )

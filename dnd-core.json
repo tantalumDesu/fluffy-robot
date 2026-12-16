@@ -397531,6 +397531,3294 @@
             }
           }
         }
+      },
+      "slotItems": {
+        "status": "typed",
+        "tablesById": {
+          "4–18": {
+            "name": "EPIC RINGS",
+            "header": [
+              "d%",
+              "Ring",
+              "Market Price"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 8,
+                "cells": [
+                  "Universal elemental resistance, major",
+                  "216,000 gp"
+                ],
+                "value": {
+                  "gp": 216000
+                }
+              },
+              {
+                "low": 9,
+                "high": 13,
+                "cells": [
+                  "Elemental immunity (acid)",
+                  "240,000 gp"
+                ],
+                "value": {
+                  "gp": 240000
+                }
+              },
+              {
+                "low": 14,
+                "high": 15,
+                "cells": [
+                  "Elemental immunity (cold)",
+                  "240,000 gp"
+                ],
+                "value": {
+                  "gp": 240000
+                }
+              },
+              {
+                "low": 19,
+                "high": 23,
+                "cells": [
+                  "Elemental immunity (electricity)",
+                  "240,000 gp"
+                ],
+                "value": {
+                  "gp": 240000
+                }
+              },
+              {
+                "low": 24,
+                "high": 28,
+                "cells": [
+                  "Elemental immunity (fire)",
+                  "240,000 gp"
+                ],
+                "value": {
+                  "gp": 240000
+                }
+              },
+              {
+                "low": 29,
+                "high": 33,
+                "cells": [
+                  "Elemental immunity (sonic)",
+                  "240,000 gp"
+                ],
+                "value": {
+                  "gp": 240000
+                }
+              },
+              {
+                "low": 34,
+                "high": 38,
+                "cells": [
+                  "Adamant law",
+                  "250,000 gp"
+                ],
+                "value": {
+                  "gp": 250000
+                }
+              },
+              {
+                "low": 39,
+                "high": 43,
+                "cells": [
+                  "Chaotic fury",
+                  "250,000 gp"
+                ],
+                "value": {
+                  "gp": 250000
+                }
+              },
+              {
+                "low": 44,
+                "high": 48,
+                "cells": [
+                  "Epic wizardry (V)",
+                  "250,000 gp"
+                ],
+                "value": {
+                  "gp": 250000
+                }
+              },
+              {
+                "low": 49,
+                "high": 53,
+                "cells": [
+                  "Ineffable evil",
+                  "250,000 gp"
+                ],
+                "value": {
+                  "gp": 250000
+                }
+              },
+              {
+                "low": 54,
+                "high": 58,
+                "cells": [
+                  "Virtuous good",
+                  "250,000 gp"
+                ],
+                "value": {
+                  "gp": 250000
+                }
+              },
+              {
+                "low": 59,
+                "high": 63,
+                "cells": [
+                  "Rapid healing",
+                  "300,000 gp"
+                ],
+                "value": {
+                  "gp": 300000
+                }
+              },
+              {
+                "low": 64,
+                "high": 68,
+                "cells": [
+                  "Sequestering",
+                  "300,000 gp"
+                ],
+                "value": {
+                  "gp": 300000
+                }
+              },
+              {
+                "low": 69,
+                "high": 72,
+                "cells": [
+                  "Epic wizardry (VI)",
+                  "360,000 gp"
+                ],
+                "value": {
+                  "gp": 360000
+                }
+              },
+              {
+                "low": 73,
+                "high": 76,
+                "cells": [
+                  "Ironskin",
+                  "400,000 gp"
+                ],
+                "value": {
+                  "gp": 400000
+                }
+              },
+              {
+                "low": 77,
+                "high": 80,
+                "cells": [
+                  "Epic wizardry (VII)",
+                  "490,000 gp"
+                ],
+                "value": {
+                  "gp": 490000
+                }
+              },
+              {
+                "low": 81,
+                "high": 83,
+                "cells": [
+                  "Weaponbreaking",
+                  "600,000 gp"
+                ],
+                "value": {
+                  "gp": 600000
+                }
+              },
+              {
+                "low": 84,
+                "high": 86,
+                "cells": [
+                  "Epic wizardry (VIII)",
+                  "640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 87,
+                "high": 89,
+                "cells": [
+                  "Epic protection +6",
+                  "720,000 gp"
+                ],
+                "value": {
+                  "gp": 720000
+                }
+              },
+              {
+                "low": 90,
+                "high": 92,
+                "cells": [
+                  "Epic wizardry (IX)",
+                  "810,000 gp"
+                ],
+                "value": {
+                  "gp": 810000
+                }
+              },
+              {
+                "low": 93,
+                "high": 95,
+                "cells": [
+                  "Epic protection +7",
+                  "980,000 gp"
+                ],
+                "value": {
+                  "gp": 980000
+                }
+              },
+              {
+                "low": 96,
+                "high": 97,
+                "cells": [
+                  "Epic protection +8",
+                  "1,280,000 gp"
+                ],
+                "value": {
+                  "gp": 1280000
+                }
+              },
+              {
+                "low": 98,
+                "high": 98,
+                "cells": [
+                  "Epic protection +9",
+                  "1,620,000 gp"
+                ],
+                "value": {
+                  "gp": 1620000
+                }
+              },
+              {
+                "low": 99,
+                "high": 99,
+                "cells": [
+                  "Epic protection +10",
+                  "2,000,000 gp"
+                ],
+                "value": {
+                  "gp": 2000000
+                }
+              },
+              {
+                "low": 100,
+                "high": 100,
+                "cells": [
+                  "Universal elemental immunity",
+                  "2,160,000 gp"
+                ],
+                "value": {
+                  "gp": 2160000
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 610
+              }
+            ]
+          },
+          "4–19": {
+            "name": "EPIC RODS",
+            "header": [
+              "d%",
+              "Rod",
+              "Market Price"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 8,
+                "cells": [
+                  "Epic spellcaster",
+                  "245,000 gp"
+                ],
+                "value": {
+                  "gp": 245000
+                }
+              },
+              {
+                "low": 5,
+                "high": 16,
+                "cells": [
+                  "Nightmares",
+                  "284,000 gp"
+                ],
+                "value": {
+                  "gp": 284000
+                }
+              },
+              {
+                "low": 17,
+                "high": 24,
+                "cells": [
+                  "Epic splendour",
+                  "297,000 gp"
+                ],
+                "value": {
+                  "gp": 297000
+                }
+              },
+              {
+                "low": 25,
+                "high": 31,
+                "cells": [
+                  "The path",
+                  "306,870 gp"
+                ],
+                "value": {
+                  "gp": 306870
+                }
+              },
+              {
+                "low": 32,
+                "high": 38,
+                "cells": [
+                  "Epic cancellation",
+                  "330,000 gp"
+                ],
+                "value": {
+                  "gp": 330000
+                }
+              },
+              {
+                "low": 39,
+                "high": 45,
+                "cells": [
+                  "Epic negation",
+                  "446,000 gp"
+                ],
+                "value": {
+                  "gp": 446000
+                }
+              },
+              {
+                "low": 46,
+                "high": 51,
+                "cells": [
+                  "Besiegement",
+                  "447,745 gp"
+                ],
+                "value": {
+                  "gp": 447745
+                }
+              },
+              {
+                "low": 52,
+                "high": 57,
+                "cells": [
+                  "Fortification",
+                  "465,665 gp"
+                ],
+                "value": {
+                  "gp": 465665
+                }
+              },
+              {
+                "low": 58,
+                "high": 63,
+                "cells": [
+                  "Epic rulership",
+                  "575,000 gp"
+                ],
+                "value": {
+                  "gp": 575000
+                }
+              },
+              {
+                "low": 64,
+                "high": 69,
+                "cells": [
+                  "Invulnerability",
+                  "600,000 gp"
+                ],
+                "value": {
+                  "gp": 600000
+                }
+              },
+              {
+                "low": 70,
+                "high": 75,
+                "cells": [
+                  "Paradise",
+                  "610,000 gp"
+                ],
+                "value": {
+                  "gp": 610000
+                }
+              },
+              {
+                "low": 76,
+                "high": 80,
+                "cells": [
+                  "Restless death",
+                  "625,000 gp"
+                ],
+                "value": {
+                  "gp": 625000
+                }
+              },
+              {
+                "low": 81,
+                "high": 85,
+                "cells": [
+                  "Excellent magic",
+                  "650,000 gp"
+                ],
+                "value": {
+                  "gp": 650000
+                }
+              },
+              {
+                "low": 86,
+                "high": 86,
+                "cells": [
+                  "Wyrm (white)",
+                  "1,458,200 gp"
+                ],
+                "value": {
+                  "gp": 1458200
+                }
+              },
+              {
+                "low": 87,
+                "high": 87,
+                "cells": [
+                  "Wyrm (brass)",
+                  "1,458,200 gp"
+                ],
+                "value": {
+                  "gp": 1458200
+                }
+              },
+              {
+                "low": 88,
+                "high": 90,
+                "cells": [
+                  "Epic absorption",
+                  "1,500,000 gp"
+                ],
+                "value": {
+                  "gp": 1500000
+                }
+              },
+              {
+                "low": 91,
+                "high": 91,
+                "cells": [
+                  "Wyrm (copper)",
+                  "1,562,600 gp"
+                ],
+                "value": {
+                  "gp": 1562600
+                }
+              },
+              {
+                "low": 92,
+                "high": 92,
+                "cells": [
+                  "Wyrm (black)",
+                  "1,562,600 gp"
+                ],
+                "value": {
+                  "gp": 1562600
+                }
+              },
+              {
+                "low": 93,
+                "high": 93,
+                "cells": [
+                  "Wyrm (bronze)",
+                  "1,670,600 gp"
+                ],
+                "value": {
+                  "gp": 1670600
+                }
+              },
+              {
+                "low": 94,
+                "high": 94,
+                "cells": [
+                  "Wyrm (green)",
+                  "1,670,600 gp"
+                ],
+                "value": {
+                  "gp": 1670600
+                }
+              },
+              {
+                "low": 95,
+                "high": 95,
+                "cells": [
+                  "Wyrm (blue)",
+                  "1,782,200 gp"
+                ],
+                "value": {
+                  "gp": 1782200
+                }
+              },
+              {
+                "low": 96,
+                "high": 96,
+                "cells": [
+                  "Wyrm (silver)",
+                  "1,782,200 gp"
+                ],
+                "value": {
+                  "gp": 1782200
+                }
+              },
+              {
+                "low": 97,
+                "high": 97,
+                "cells": [
+                  "Wyrm (gold)",
+                  "1,897,400 gp"
+                ],
+                "value": {
+                  "gp": 1897400
+                }
+              },
+              {
+                "low": 98,
+                "high": 98,
+                "cells": [
+                  "Wyrm (red)",
+                  "1,897,400 gp"
+                ],
+                "value": {
+                  "gp": 1897400
+                }
+              },
+              {
+                "low": 99,
+                "high": 100,
+                "cells": [
+                  "Epic might",
+                  "4,293,432 gp"
+                ],
+                "value": {
+                  "gp": 4293432
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 683
+              }
+            ]
+          },
+          "4–20": {
+            "name": "SCROLL TYPES",
+            "header": [
+              "d%",
+              "Type"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 70,
+                "cells": [
+                  "Arcane"
+                ]
+              },
+              {
+                "low": 71,
+                "high": 100,
+                "cells": [
+                  "Divine"
+                ]
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 791
+              }
+            ]
+          },
+          "4–21": {
+            "name": "EPIC SCROLL SPELL LEVELS",
+            "header": [
+              "d%",
+              "Spell Level",
+              "Spell's Caster Level",
+              "Market Price 1",
+              "XP Cost"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 26,
+                "cells": [
+                  "10th",
+                  "21st",
+                  "5,250 gp",
+                  "1,210 XP"
+                ]
+              },
+              {
+                "low": 27,
+                "high": 46,
+                "cells": [
+                  "11th",
+                  "22nd",
+                  "6,050 gp",
+                  "1,242 XP"
+                ]
+              },
+              {
+                "low": 47,
+                "high": 61,
+                "cells": [
+                  "12th",
+                  "23rd",
+                  "6,900 gp",
+                  "1,276 XP"
+                ]
+              },
+              {
+                "low": 62,
+                "high": 71,
+                "cells": [
+                  "13th",
+                  "24th",
+                  "7,800 gp",
+                  "1,312 XP"
+                ]
+              },
+              {
+                "low": 72,
+                "high": 79,
+                "cells": [
+                  "14th",
+                  "25th",
+                  "8,750 gp",
+                  "1,350 XP"
+                ]
+              },
+              {
+                "low": 80,
+                "high": 85,
+                "cells": [
+                  "15th",
+                  "26th",
+                  "9,750 gp",
+                  "1,390 XP"
+                ]
+              },
+              {
+                "low": 86,
+                "high": 90,
+                "cells": [
+                  "16th",
+                  "27th",
+                  "10,800 gp",
+                  "1,432 XP"
+                ]
+              },
+              {
+                "low": 91,
+                "high": 94,
+                "cells": [
+                  "17th",
+                  "28th",
+                  "11,900 gp",
+                  "1,476 XP"
+                ]
+              },
+              {
+                "low": 95,
+                "high": 97,
+                "cells": [
+                  "18th",
+                  "29th",
+                  "13,050 gp",
+                  "1,522 XP"
+                ]
+              },
+              {
+                "low": 98,
+                "high": 99,
+                "cells": [
+                  "19th",
+                  "30th",
+                  "14,250 gp",
+                  "1,570 XP"
+                ]
+              },
+              {
+                "low": 100,
+                "high": 100,
+                "cells": [
+                  "Roll again and add +102",
+                  "Spell level +11",
+                  "Varies",
+                  "Varies"
+                ]
+              }
+            ],
+            "footnotes": [
+              "1 Market price does not include price of material components or XP costs for spell.",
+              "2 This result is cumulative if rolled multiple times."
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 796
+              }
+            ]
+          },
+          "4–24": {
+            "name": "EPIC STAFFS",
+            "header": [
+              "d%",
+              "Staff",
+              "Market Price"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 9,
+                "cells": [
+                  "Spheres",
+                  "228,375 gp"
+                ],
+                "value": {
+                  "gp": 228375
+                }
+              },
+              {
+                "low": 10,
+                "high": 18,
+                "cells": [
+                  "Mighty force",
+                  "265,000 gp"
+                ],
+                "value": {
+                  "gp": 265000
+                }
+              },
+              {
+                "low": 19,
+                "high": 27,
+                "cells": [
+                  "Walls",
+                  "275,625 gp"
+                ],
+                "value": {
+                  "gp": 275625
+                }
+              },
+              {
+                "low": 28,
+                "high": 36,
+                "cells": [
+                  "Winter",
+                  "292,500 gp"
+                ],
+                "value": {
+                  "gp": 292500
+                }
+              },
+              {
+                "low": 37,
+                "high": 45,
+                "cells": [
+                  "Prism",
+                  "326,812 gp"
+                ],
+                "value": {
+                  "gp": 326812
+                }
+              },
+              {
+                "low": 46,
+                "high": 54,
+                "cells": [
+                  "Rapid barrage",
+                  "417,750 gp"
+                ],
+                "value": {
+                  "gp": 417750
+                }
+              },
+              {
+                "low": 55,
+                "high": 63,
+                "cells": [
+                  "Planar might",
+                  "460,000 gp"
+                ],
+                "value": {
+                  "gp": 460000
+                }
+              },
+              {
+                "low": 64,
+                "high": 71,
+                "cells": [
+                  "Domination",
+                  "464,400 gp"
+                ],
+                "value": {
+                  "gp": 464400
+                }
+              },
+              {
+                "low": 72,
+                "high": 79,
+                "cells": [
+                  "Fiery power",
+                  "500,000 gp"
+                ],
+                "value": {
+                  "gp": 500000
+                }
+              },
+              {
+                "low": 80,
+                "high": 87,
+                "cells": [
+                  "Nature's fury",
+                  "500,000 gp"
+                ],
+                "value": {
+                  "gp": 500000
+                }
+              },
+              {
+                "low": 88,
+                "high": 95,
+                "cells": [
+                  "Hierophants",
+                  "501,187 gp"
+                ],
+                "value": {
+                  "gp": 501187
+                }
+              },
+              {
+                "low": 96,
+                "high": 98,
+                "cells": [
+                  "Cosmos",
+                  "683,487 gp"
+                ],
+                "value": {
+                  "gp": 683487
+                }
+              },
+              {
+                "low": 99,
+                "high": 100,
+                "cells": [
+                  "Necromancy",
+                  "1,505,312 gp"
+                ],
+                "value": {
+                  "gp": 1505312
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 1025
+              }
+            ]
+          },
+          "4–25": {
+            "name": "EPIC WONDROUS ITEMS",
+            "header": [
+              "d%",
+              "Wondrous Item",
+              "Market Price"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 2,
+                "cells": [
+                  "Horseshoes of the peerless steed",
+                  "217,000 gp"
+                ],
+                "value": {
+                  "gp": 217000
+                }
+              },
+              {
+                "low": 3,
+                "high": 4,
+                "cells": [
+                  "Mantle of great stealth",
+                  "242,000 gp"
+                ],
+                "value": {
+                  "gp": 242000
+                }
+              },
+              {
+                "low": 5,
+                "high": 6,
+                "cells": [
+                  "Boots of swiftness",
+                  "256,000 gp"
+                ],
+                "value": {
+                  "gp": 256000
+                }
+              },
+              {
+                "low": 7,
+                "high": 8,
+                "cells": [
+                  "Cabinet of feasting",
+                  "288,000 gp"
+                ],
+                "value": {
+                  "gp": 288000
+                }
+              },
+              {
+                "low": 9,
+                "high": 10,
+                "cells": [
+                  "Mantle of epic spell resistance",
+                  "290,000 gp"
+                ],
+                "value": {
+                  "gp": 290000
+                }
+              },
+              {
+                "low": 11,
+                "high": 13,
+                "cells": [
+                  "Cloak of epic resistance +6",
+                  "360,000 gp"
+                ],
+                "value": {
+                  "gp": 360000
+                }
+              },
+              {
+                "low": 14,
+                "high": 15,
+                "cells": [
+                  "Gate key",
+                  "378,000 gp"
+                ],
+                "value": {
+                  "gp": 378000
+                }
+              },
+              {
+                "low": 16,
+                "high": 18,
+                "cells": [
+                  "Cloak of epic resistance +7",
+                  "490,000 gp"
+                ],
+                "value": {
+                  "gp": 490000
+                }
+              },
+              {
+                "low": 19,
+                "high": 21,
+                "cells": [
+                  "Belt of epic strength +8",
+                  "640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 22,
+                "high": 24,
+                "cells": [
+                  "Bracers of epic health +8",
+                  "640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 25,
+                "high": 27,
+                "cells": [
+                  "Cloak of epic charisma +8",
+                  "640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 28,
+                "high": 30,
+                "cells": [
+                  "Cloak of epic resistance +8",
+                  "640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 31,
+                "high": 33,
+                "cells": [
+                  "Cloves of epic dexterity +8",
+                  "640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 34,
+                "high": 36,
+                "cells": [
+                  "Headband of epic intellect +8",
+                  "640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 37,
+                "high": 39,
+                "cells": [
+                  "Periapt of epic wisdom +8",
+                  "640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 40,
+                "high": 42,
+                "cells": [
+                  "Amulet of epic natural armor +6",
+                  "720,000 gp"
+                ],
+                "value": {
+                  "gp": 720000
+                }
+              },
+              {
+                "low": 43,
+                "high": 45,
+                "cells": [
+                  "Cloak of epic resistance +9",
+                  "810,000 gp"
+                ],
+                "value": {
+                  "gp": 810000
+                }
+              },
+              {
+                "low": 46,
+                "high": 48,
+                "cells": [
+                  "Amulet of epic natural armor +7",
+                  "980,000 gp"
+                ],
+                "value": {
+                  "gp": 980000
+                }
+              },
+              {
+                "low": 49,
+                "high": 51,
+                "cells": [
+                  "Belt of epic strength + 10",
+                  "1,000,000 gp"
+                ],
+                "value": {
+                  "gp": 1000000
+                }
+              },
+              {
+                "low": 52,
+                "high": 54,
+                "cells": [
+                  "Bracers of epic health +10",
+                  "1,000,000 gp"
+                ],
+                "value": {
+                  "gp": 1000000
+                }
+              },
+              {
+                "low": 55,
+                "high": 57,
+                "cells": [
+                  "Cloak of epic charisma +10",
+                  "1,000,000 gp"
+                ],
+                "value": {
+                  "gp": 1000000
+                }
+              },
+              {
+                "low": 58,
+                "high": 59,
+                "cells": [
+                  "Cloak of epic resistance +10",
+                  "1,000,000 gp"
+                ],
+                "value": {
+                  "gp": 1000000
+                }
+              },
+              {
+                "low": 60,
+                "high": 62,
+                "cells": [
+                  "Cloves of epic dexterity +10",
+                  "1,000,000 gp"
+                ],
+                "value": {
+                  "gp": 1000000
+                }
+              },
+              {
+                "low": 63,
+                "high": 65,
+                "cells": [
+                  "Headband of epic intellect +10",
+                  "1,000,000 gp"
+                ],
+                "value": {
+                  "gp": 1000000
+                }
+              },
+              {
+                "low": 66,
+                "high": 68,
+                "cells": [
+                  "Periapt of epic wisdom +10",
+                  "1,000,000 gp"
+                ],
+                "value": {
+                  "gp": 1000000
+                }
+              },
+              {
+                "low": 69,
+                "high": 71,
+                "cells": [
+                  "Bracers of epic armor + 1 1",
+                  "1,210,000 gp"
+                ],
+                "value": {
+                  "gp": 1210000
+                }
+              },
+              {
+                "low": 72,
+                "high": 74,
+                "cells": [
+                  "Amulet of epic natural armor +8",
+                  "1,280,000 gp"
+                ],
+                "value": {
+                  "gp": 1280000
+                }
+              },
+              {
+                "low": 75,
+                "high": 76,
+                "cells": [
+                  "Belt of epic strength +12",
+                  "1,440,000 gp"
+                ],
+                "value": {
+                  "gp": 1440000
+                }
+              },
+              {
+                "low": 77,
+                "high": 78,
+                "cells": [
+                  "Bracers of epic armor + 12",
+                  "1,440,000 gp"
+                ],
+                "value": {
+                  "gp": 1440000
+                }
+              },
+              {
+                "low": 79,
+                "high": 80,
+                "cells": [
+                  "Bracers of epic health +12",
+                  "1,440,000 gp"
+                ],
+                "value": {
+                  "gp": 1440000
+                }
+              },
+              {
+                "low": 81,
+                "high": 82,
+                "cells": [
+                  "Cloak of epic charisma +12",
+                  "1,440,000 gp"
+                ],
+                "value": {
+                  "gp": 1440000
+                }
+              },
+              {
+                "low": 83,
+                "high": 84,
+                "cells": [
+                  "Cloves of epic dexterity +12",
+                  "1,440,000 gp"
+                ],
+                "value": {
+                  "gp": 1440000
+                }
+              },
+              {
+                "low": 85,
+                "high": 86,
+                "cells": [
+                  "Headband of epic intellect +12",
+                  "1,440,000 gp"
+                ],
+                "value": {
+                  "gp": 1440000
+                }
+              },
+              {
+                "low": 87,
+                "high": 88,
+                "cells": [
+                  "Periapt of epic wisdom +12",
+                  "1,440,000 gp"
+                ],
+                "value": {
+                  "gp": 1440000
+                }
+              },
+              {
+                "low": 89,
+                "high": 90,
+                "cells": [
+                  "Amulet of epic natural armor +9",
+                  "1,620,000 gp"
+                ],
+                "value": {
+                  "gp": 1620000
+                }
+              },
+              {
+                "low": 91,
+                "high": 92,
+                "cells": [
+                  "Bracers of epic armor + 13",
+                  "1,690,000 gp"
+                ],
+                "value": {
+                  "gp": 1690000
+                }
+              },
+              {
+                "low": 93,
+                "high": 94,
+                "cells": [
+                  "Bracers of epic armor + 14",
+                  "1,960,000 gp"
+                ],
+                "value": {
+                  "gp": 1960000
+                }
+              },
+              {
+                "low": 95,
+                "high": 96,
+                "cells": [
+                  "Amulet of epic natural armor + 10",
+                  "2,000,000 gp"
+                ],
+                "value": {
+                  "gp": 2000000
+                }
+              },
+              {
+                "low": 97,
+                "high": 98,
+                "cells": [
+                  "Bracers of epic armor +15",
+                  "2,250,000 gp"
+                ],
+                "value": {
+                  "gp": 2250000
+                }
+              },
+              {
+                "low": 99,
+                "high": 100,
+                "cells": [
+                  "Bracers of relentless might",
+                  "4,384,000 gp"
+                ],
+                "value": {
+                  "gp": 4384000
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 1132
+              }
+            ]
+          },
+          "4–22": {
+            "name": "ACTUAL SPELL LEVEL",
+            "sections": [
+              {
+                "title": "10th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 3,
+                    "cells": [
+                      "1st-level spell plus metamagic (9)"
+                    ]
+                  },
+                  {
+                    "low": 4,
+                    "high": 8,
+                    "cells": [
+                      "2nd-level spell plus metamagic (8)"
+                    ]
+                  },
+                  {
+                    "low": 9,
+                    "high": 15,
+                    "cells": [
+                      "3rd-level spell plus metamagic (7)"
+                    ]
+                  },
+                  {
+                    "low": 16,
+                    "high": 24,
+                    "cells": [
+                      "4th-level spell plus metamagic (6)"
+                    ]
+                  },
+                  {
+                    "low": 25,
+                    "high": 35,
+                    "cells": [
+                      "5th-level spell plus metamagic (5)"
+                    ]
+                  },
+                  {
+                    "low": 36,
+                    "high": 48,
+                    "cells": [
+                      "6th-level spell plus metamagic (4)"
+                    ]
+                  },
+                  {
+                    "low": 49,
+                    "high": 63,
+                    "cells": [
+                      "7th-level spell plus metamagic (3)"
+                    ]
+                  },
+                  {
+                    "low": 64,
+                    "high": 80,
+                    "cells": [
+                      "8th-level spell plus metamagic (2)"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 99,
+                    "cells": [
+                      "9th-level spell plus metamagic (1)"
+                    ]
+                  },
+                  {
+                    "low": 100,
+                    "high": 100,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "11th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 3,
+                    "cells": [
+                      "1st-level spell plus metamagic (10)"
+                    ]
+                  },
+                  {
+                    "low": 4,
+                    "high": 8,
+                    "cells": [
+                      "2nd-level spell plus metamagic (9)"
+                    ]
+                  },
+                  {
+                    "low": 9,
+                    "high": 15,
+                    "cells": [
+                      "3rd-level spell plus metamagic (8)"
+                    ]
+                  },
+                  {
+                    "low": 16,
+                    "high": 24,
+                    "cells": [
+                      "4th-level spell plus metamagic (7)"
+                    ]
+                  },
+                  {
+                    "low": 25,
+                    "high": 35,
+                    "cells": [
+                      "5th-level spell plus metamagic (6)"
+                    ]
+                  },
+                  {
+                    "low": 36,
+                    "high": 48,
+                    "cells": [
+                      "6th-level spell plus metamagic (5)"
+                    ]
+                  },
+                  {
+                    "low": 49,
+                    "high": 63,
+                    "cells": [
+                      "7th-level spell plus metamagic (4)"
+                    ]
+                  },
+                  {
+                    "low": 64,
+                    "high": 80,
+                    "cells": [
+                      "8th-level spell plus metamagic (3)"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 99,
+                    "cells": [
+                      "9th-level spell plus metamagic (2)"
+                    ]
+                  },
+                  {
+                    "low": 100,
+                    "high": 100,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "12th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 5,
+                    "cells": [
+                      "2nd-level spell plus metamagic (10)"
+                    ]
+                  },
+                  {
+                    "low": 6,
+                    "high": 12,
+                    "cells": [
+                      "3rd-level spell plus metamagic (9)"
+                    ]
+                  },
+                  {
+                    "low": 13,
+                    "high": 21,
+                    "cells": [
+                      "4th-level spell plus metamagic (8)"
+                    ]
+                  },
+                  {
+                    "low": 22,
+                    "high": 32,
+                    "cells": [
+                      "5th-level spell plus metamagic (7)"
+                    ]
+                  },
+                  {
+                    "low": 33,
+                    "high": 45,
+                    "cells": [
+                      "6th-level spell plus metamagic (6)"
+                    ]
+                  },
+                  {
+                    "low": 46,
+                    "high": 60,
+                    "cells": [
+                      "7th-level spell plus metamagic (5)"
+                    ]
+                  },
+                  {
+                    "low": 61,
+                    "high": 77,
+                    "cells": [
+                      "8th-level spell plus metamagic (4)"
+                    ]
+                  },
+                  {
+                    "low": 78,
+                    "high": 99,
+                    "cells": [
+                      "9th-level spell plus metamagic (3)"
+                    ]
+                  },
+                  {
+                    "low": 100,
+                    "high": 100,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "13th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 8,
+                    "cells": [
+                      "3rd-level spell plus metamagic (10)"
+                    ]
+                  },
+                  {
+                    "low": 9,
+                    "high": 18,
+                    "cells": [
+                      "4th-level spell plus metamagic (9)"
+                    ]
+                  },
+                  {
+                    "low": 19,
+                    "high": 30,
+                    "cells": [
+                      "5th-level spell plus metamagic (8)"
+                    ]
+                  },
+                  {
+                    "low": 31,
+                    "high": 44,
+                    "cells": [
+                      "6th-level spell plus metamagic (7)"
+                    ]
+                  },
+                  {
+                    "low": 45,
+                    "high": 60,
+                    "cells": [
+                      "7th-level spell plus metamagic (6)"
+                    ]
+                  },
+                  {
+                    "low": 61,
+                    "high": 78,
+                    "cells": [
+                      "8th-level spell plus metamagic (5)"
+                    ]
+                  },
+                  {
+                    "low": 79,
+                    "high": 99,
+                    "cells": [
+                      "9th-level spell plus metamagic (4)"
+                    ]
+                  },
+                  {
+                    "low": 100,
+                    "high": 100,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "14th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 11,
+                    "cells": [
+                      "4th-level spell plus metamagic (10)"
+                    ]
+                  },
+                  {
+                    "low": 12,
+                    "high": 24,
+                    "cells": [
+                      "5th-level spell plus metamagic (9)"
+                    ]
+                  },
+                  {
+                    "low": 25,
+                    "high": 39,
+                    "cells": [
+                      "6th-level spell plus metamagic (8)"
+                    ]
+                  },
+                  {
+                    "low": 40,
+                    "high": 56,
+                    "cells": [
+                      "7th-level spell plus metamagic (7)"
+                    ]
+                  },
+                  {
+                    "low": 57,
+                    "high": 75,
+                    "cells": [
+                      "8th-level spell plus metamagic (6)"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 99,
+                    "cells": [
+                      "9th-level spell plus metamagic (5)"
+                    ]
+                  },
+                  {
+                    "low": 100,
+                    "high": 100,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "15th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 15,
+                    "cells": [
+                      "5th-level spell plus metamagic (10)"
+                    ]
+                  },
+                  {
+                    "low": 16,
+                    "high": 33,
+                    "cells": [
+                      "6th-level spell plus metamagic (9)"
+                    ]
+                  },
+                  {
+                    "low": 34,
+                    "high": 53,
+                    "cells": [
+                      "7th-level spell plus metamagic (8)"
+                    ]
+                  },
+                  {
+                    "low": 44,
+                    "high": 75,
+                    "cells": [
+                      "8th-level spell plus metamagic (7)"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 99,
+                    "cells": [
+                      "9th-level spell plus metamagic (6)"
+                    ]
+                  },
+                  {
+                    "low": 0,
+                    "high": 0,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "16th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 18,
+                    "cells": [
+                      "6th-level spell plus metamagic (10)"
+                    ]
+                  },
+                  {
+                    "low": 19,
+                    "high": 41,
+                    "cells": [
+                      "7th-level spell plus metamagic (9)"
+                    ]
+                  },
+                  {
+                    "low": 42,
+                    "high": 68,
+                    "cells": [
+                      "8th-level spell plus metamagic (8)"
+                    ]
+                  },
+                  {
+                    "low": 69,
+                    "high": 99,
+                    "cells": [
+                      "9th-level spell plus metamagic (7)"
+                    ]
+                  },
+                  {
+                    "low": 100,
+                    "high": 100,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "17th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 25,
+                    "cells": [
+                      "7th-level spell plus metamagic (10)"
+                    ]
+                  },
+                  {
+                    "low": 26,
+                    "high": 60,
+                    "cells": [
+                      "8th-level spell plus metamagic (9)"
+                    ]
+                  },
+                  {
+                    "low": 61,
+                    "high": 99,
+                    "cells": [
+                      "9th-level spell plus metamagic (8)"
+                    ]
+                  },
+                  {
+                    "low": 100,
+                    "high": 100,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "18th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 41,
+                    "cells": [
+                      "8th-level spell plus metamagic (10)"
+                    ]
+                  },
+                  {
+                    "low": 42,
+                    "high": 59,
+                    "cells": [
+                      "9th-level spell plus metamagic (9)"
+                    ]
+                  },
+                  {
+                    "low": 100,
+                    "high": 100,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "19th-Level Spell",
+                "header": [
+                  "d%",
+                  "Spell Level and Metamagic Level Adjustment"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 99,
+                    "cells": [
+                      "9th-level spell plus metamagic (10)"
+                    ]
+                  },
+                  {
+                    "low": 100,
+                    "high": 100,
+                    "cells": [
+                      "DM's choice"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              }
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 812
+              }
+            ]
+          },
+          "4–23": {
+            "name": "METAMAGIC LEVEL ADJUSTMENT TO SPELLS",
+            "sections": [
+              {
+                "title": "Metamagic (1)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 20,
+                    "cells": [
+                      "Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 21,
+                    "high": 40,
+                    "cells": [
+                      "Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 41,
+                    "high": 80,
+                    "cells": [
+                      "Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 100,
+                    "cells": [
+                      "Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "Metamagic (2)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 25,
+                    "cells": [
+                      "Empower Spell"
+                    ]
+                  },
+                  {
+                    "low": 26,
+                    "high": 50,
+                    "cells": [
+                      "Heighten Spell (+2 levels)"
+                    ]
+                  },
+                  {
+                    "low": 51,
+                    "high": 55,
+                    "cells": [
+                      "Roll on Metamagic (1) and add Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 56,
+                    "high": 65,
+                    "cells": [
+                      "Roll on Metamagic (1) and add Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 66,
+                    "high": 90,
+                    "cells": [
+                      "Roll on Metamagic (1) and add Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 91,
+                    "high": 100,
+                    "cells": [
+                      "Roll on Metamagic (1) and add Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "Metamagic (3)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 25,
+                    "cells": [
+                      "Heighten Spell (+3 levels)"
+                    ]
+                  },
+                  {
+                    "low": 26,
+                    "high": 50,
+                    "cells": [
+                      "Maximize Spell"
+                    ]
+                  },
+                  {
+                    "low": 51,
+                    "high": 65,
+                    "cells": [
+                      "Roll on Metamagic (1) and add Empower Spell"
+                    ]
+                  },
+                  {
+                    "low": 66,
+                    "high": 70,
+                    "cells": [
+                      "Roll on Metamagic (2) and add Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 71,
+                    "high": 75,
+                    "cells": [
+                      "Roll on Metamagic (2) and add Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 95,
+                    "cells": [
+                      "Roll on Metamagic (2) and add Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 96,
+                    "high": 100,
+                    "cells": [
+                      "Roll on Metamagic (2) and add Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "Metamagic (4)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 15,
+                    "cells": [
+                      "Enhance Spell"
+                    ]
+                  },
+                  {
+                    "low": 16,
+                    "high": 40,
+                    "cells": [
+                      "Heighten Spell (+4 levels)"
+                    ]
+                  },
+                  {
+                    "low": 41,
+                    "high": 55,
+                    "cells": [
+                      "Quicken Spell"
+                    ]
+                  },
+                  {
+                    "low": 56,
+                    "high": 65,
+                    "cells": [
+                      "Roll on Metamagic (1) and add Maximize Spell"
+                    ]
+                  },
+                  {
+                    "low": 66,
+                    "high": 75,
+                    "cells": [
+                      "Roll on Metamagic (2) and add Empower Spell"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 80,
+                    "cells": [
+                      "Roll on Metamagic (3) and add Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 85,
+                    "cells": [
+                      "Roll on Metamagic (3) and add Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 86,
+                    "high": 95,
+                    "cells": [
+                      "Roll on Metamagic (3) and add Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 96,
+                    "high": 100,
+                    "cells": [
+                      "Roll on Metamagic (3) and add Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "Metamagic (5)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 30,
+                    "cells": [
+                      "Heighten Spell (+5 levels)"
+                    ]
+                  },
+                  {
+                    "low": 31,
+                    "high": 40,
+                    "cells": [
+                      "Roll on Metamagic (1) and add Enhance Spell"
+                    ]
+                  },
+                  {
+                    "low": 41,
+                    "high": 55,
+                    "cells": [
+                      "Roll on Metamagic (1) and add Quicken Spell"
+                    ]
+                  },
+                  {
+                    "low": 56,
+                    "high": 65,
+                    "cells": [
+                      "Roll on Metamagic (2) and add Maximize Spell"
+                    ]
+                  },
+                  {
+                    "low": 66,
+                    "high": 75,
+                    "cells": [
+                      "Roll on Metamagic (3) and add Empower Spell"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 80,
+                    "cells": [
+                      "Roll on Metamagic (4) and add Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 85,
+                    "cells": [
+                      "Roll on Metamagic (4) and add Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 86,
+                    "high": 95,
+                    "cells": [
+                      "Roll on Metamagic (4) and add Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 96,
+                    "high": 100,
+                    "cells": [
+                      "Roll on Metamagic (4) and add Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "Metamagic (6)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 30,
+                    "cells": [
+                      "Heighten Spell (+6 levels)"
+                    ]
+                  },
+                  {
+                    "low": 31,
+                    "high": 40,
+                    "cells": [
+                      "Roll on Metamagic (2) and add Enhance Spell"
+                    ]
+                  },
+                  {
+                    "low": 41,
+                    "high": 55,
+                    "cells": [
+                      "Roll on Metamagic (2) and add Quicken Spell"
+                    ]
+                  },
+                  {
+                    "low": 56,
+                    "high": 65,
+                    "cells": [
+                      "Roll on Metamagic (3) and add Maximize Spell"
+                    ]
+                  },
+                  {
+                    "low": 66,
+                    "high": 75,
+                    "cells": [
+                      "Roll on Metamagic (4) and add Empower Spell"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 80,
+                    "cells": [
+                      "Roll on Metamagic (5) and add Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 85,
+                    "cells": [
+                      "Roll on Metamagic (5) and add Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 86,
+                    "high": 95,
+                    "cells": [
+                      "Roll on Metamagic (5) and add Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 96,
+                    "high": 100,
+                    "cells": [
+                      "Roll on Metamagic (5) and add Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "Metamagic (7)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 25,
+                    "cells": [
+                      "Heighten Spell (+7 levels)"
+                    ]
+                  },
+                  {
+                    "low": 26,
+                    "high": 45,
+                    "cells": [
+                      "Intensify Spell"
+                    ]
+                  },
+                  {
+                    "low": 46,
+                    "high": 55,
+                    "cells": [
+                      "Roll on Metamagic (3) and add Enhance Spell"
+                    ]
+                  },
+                  {
+                    "low": 56,
+                    "high": 65,
+                    "cells": [
+                      "Roll on Metamagic (3) and add Quicken Spell"
+                    ]
+                  },
+                  {
+                    "low": 66,
+                    "high": 75,
+                    "cells": [
+                      "Roll on Metamagic (4) and add Maximize Spell"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 80,
+                    "cells": [
+                      "Roll on Metamagic (5) and add Empower Spell"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 85,
+                    "cells": [
+                      "Roll on Metamagic (6) and add Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 86,
+                    "high": 90,
+                    "cells": [
+                      "Roll on Metamagic (6) and add Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 91,
+                    "high": 95,
+                    "cells": [
+                      "Roll on Metamagic (6) and add Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 96,
+                    "high": 100,
+                    "cells": [
+                      "Roll on Metamagic (6) and add Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "Metamagic (8)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 30,
+                    "cells": [
+                      "Heighten Spell (+8 levels)"
+                    ]
+                  },
+                  {
+                    "low": 31,
+                    "high": 45,
+                    "cells": [
+                      "Roll on Metamagic (1) and add Intensify Spell"
+                    ]
+                  },
+                  {
+                    "low": 46,
+                    "high": 55,
+                    "cells": [
+                      "Roll on Metamagic (4) and add Enhance Spell"
+                    ]
+                  },
+                  {
+                    "low": 56,
+                    "high": 65,
+                    "cells": [
+                      "Roll on Metamagic (4) and add Quicken Spell"
+                    ]
+                  },
+                  {
+                    "low": 66,
+                    "high": 75,
+                    "cells": [
+                      "Roll on Metamagic (5) and add Maximize Spell"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 80,
+                    "cells": [
+                      "Roll on Metamagic (6) and add Empower Spell"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 85,
+                    "cells": [
+                      "Roll on Metamagic (7) and add Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 86,
+                    "high": 90,
+                    "cells": [
+                      "Roll on Metamagic (7) and add Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 91,
+                    "high": 95,
+                    "cells": [
+                      "Roll on Metamagic (7) and add Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 96,
+                    "high": 100,
+                    "cells": [
+                      "Roll on Metamagic (7) and add Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "Metamagic (9)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 30,
+                    "cells": [
+                      "Heighten Spell (+9 levels)"
+                    ]
+                  },
+                  {
+                    "low": 31,
+                    "high": 45,
+                    "cells": [
+                      "Roll on Metamagic (2) and add Intensify Spell"
+                    ]
+                  },
+                  {
+                    "low": 46,
+                    "high": 55,
+                    "cells": [
+                      "Roll on Metamagic (5) and add Enhance Spell"
+                    ]
+                  },
+                  {
+                    "low": 56,
+                    "high": 65,
+                    "cells": [
+                      "Roll on Metamagic (5) and add Quicken Spell"
+                    ]
+                  },
+                  {
+                    "low": 66,
+                    "high": 75,
+                    "cells": [
+                      "Roll on Metamagic (6) and add Maximize Spell"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 80,
+                    "cells": [
+                      "Roll on Metamagic (7) and add Empower Spell"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 85,
+                    "cells": [
+                      "Roll on Metamagic (8) and add Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 86,
+                    "high": 90,
+                    "cells": [
+                      "Roll on Metamagic (8) and add Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 91,
+                    "high": 95,
+                    "cells": [
+                      "Roll on Metamagic (8) and add Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 96,
+                    "high": 100,
+                    "cells": [
+                      "Roll on Metamagic (8) and add Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              },
+              {
+                "title": "Metamagic (10)",
+                "header": [
+                  "d%",
+                  "Metamagic Effects"
+                ],
+                "rows": [
+                  {
+                    "low": 1,
+                    "high": 30,
+                    "cells": [
+                      "Heighten Spell (+10 levels)"
+                    ]
+                  },
+                  {
+                    "low": 31,
+                    "high": 45,
+                    "cells": [
+                      "Roll on Metamagic (3) and add Intensify Spell"
+                    ]
+                  },
+                  {
+                    "low": 46,
+                    "high": 55,
+                    "cells": [
+                      "Roll on Metamagic (6) and add Enhance Spell"
+                    ]
+                  },
+                  {
+                    "low": 56,
+                    "high": 65,
+                    "cells": [
+                      "Roll on Metamagic (6) and add Quicken Spell"
+                    ]
+                  },
+                  {
+                    "low": 66,
+                    "high": 75,
+                    "cells": [
+                      "Roll on Metamagic (7) and add Maximize Spell"
+                    ]
+                  },
+                  {
+                    "low": 76,
+                    "high": 80,
+                    "cells": [
+                      "Roll on Metamagic (8) and add Empower Spell"
+                    ]
+                  },
+                  {
+                    "low": 81,
+                    "high": 85,
+                    "cells": [
+                      "Roll on Metamagic (9) and add Enlarge Spell"
+                    ]
+                  },
+                  {
+                    "low": 86,
+                    "high": 90,
+                    "cells": [
+                      "Roll on Metamagic (9) and add Extend Spell"
+                    ]
+                  },
+                  {
+                    "low": 91,
+                    "high": 95,
+                    "cells": [
+                      "Roll on Metamagic (9) and add Heighten Spell (+1 level)"
+                    ]
+                  },
+                  {
+                    "low": 96,
+                    "high": 100,
+                    "cells": [
+                      "Roll on Metamagic (9) and add Silent Spell"
+                    ]
+                  }
+                ],
+                "footnotes": []
+              }
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 907
+              }
+            ]
+          }
+        },
+        "ringsById": {
+          "epic-ring-adamant-law": {
+            "id": "epic-ring-adamant-law",
+            "name": "Adamant Law",
+            "description": "The wearer of this blue-black ring is constantly sheathed in a shield of law effect. It bestows one negative level on any chaotic creature that puts it on. The negative level remains as long as the ring is worn and disappears when the ring is removed. This negative level never results in actual level loss, but it cannot be overcome in any way (including restoration spells) while the ring is worn.",
+            "casterLevel": "15th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, shield of law, creator must be lawful",
+            "marketPrice": "250,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 641
+            }
+          },
+          "epic-ring-chaotic-fury": {
+            "id": "epic-ring-chaotic-fury",
+            "name": "Chaotic Fury",
+            "description": "The wearer of this jagged metal ring is constantly sheathed in a cloak of chaos effect. It bestows one negative level on any lawful creature that puts it on. The negative level remains as long as the ring is worn and disappears when the ring is removed. This negative level never results in actual level loss, but it cannot be overcome in any way (including restoration spells) while the ring is worn.",
+            "casterLevel": "15th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, cloak of chaos, creator must be chaotic",
+            "marketPrice": "250,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 644
+            }
+          },
+          "epic-ring-elemental-immunity": {
+            "id": "epic-ring-elemental-immunity",
+            "name": "Elemental Immunity",
+            "description": "This plain adamantine band continually provides the wearer with immunity to a single type of energy: fire, cold, electricity, acid, or sonic. The wearer takes no damage from the energy of the specific type.",
+            "casterLevel": "20th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, protection from elements",
+            "marketPrice": "240,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 647
+            }
+          },
+          "epic-ring-epic-protection": {
+            "id": "epic-ring-epic-protection",
+            "name": "Epic Protection",
+            "description": "This ring offers continual magical protection in the form of a deflection bonus to Armor Class of +6 or higher.",
+            "casterLevel": "20th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, shield of faith, creator's caster level must be three times the ring's bonus",
+            "marketPrice": "720,000 gp (+6), 980,000 gp (+7), 1,280,000 gp (+3), 1,620.000 gp (+9), 2,000,000 gp (+10)",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 650
+            }
+          },
+          "epic-ring-epic-wizardry": {
+            "id": "epic-ring-epic-wizardry",
+            "name": "Epic Wizardry",
+            "description": "Like the ring of wizardry, this special ring comes in a variety of types useful only to arcane spellcasters. The wearer's arcane spells per day are doubled for one particular spell level. An epic ring of wizardry V doubles 5th-level spells, an epic ring of wizardry VI doubles 6th-level spells, an epic ring of wizardry VII doubles 7th-level\nspells, an epic ring of wizardry VIII doubles 8th-level spells, and an epic ring of wizardry IX doubles 9th-level spells. Bonus spells from high ability scores, school specialization, or any other source are not doubled.",
+            "casterLevel": "23rd (epic wizardry V), 26th (epic wizardry VI), 29th (epic wizardry VII), 32nd (epic wizardry VIII), 35th (epic wizardry IX)",
+            "prerequisites": "Forge Ring, Forge Epic Ring, wish",
+            "marketPrice": "250,000 gp (epic wizardry V), 360,000 gp (epic wizardry VI), 490,000 gp (epic wizardry VII), 640,000 gp (epic wizardry VIII), 810,000 gp (epic wizardry IX)",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 653
+            }
+          },
+          "epic-ring-ineffable-evil": {
+            "id": "epic-ring-ineffable-evil",
+            "name": "Ineffable Evil",
+            "description": "The wearer of this crimson ring is constantly sheathed in an unholy aura effect. It bestows one negative level on any good creature that puts it on. The negative level remains as long as the ring is worn and disappears when the ring is removed. This negative level never results in actual level loss, but it cannot be overcome in any way (including restoration spells) while the ring is worn.",
+            "casterLevel": "15th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, unholy aura, creator must be evil",
+            "marketPrice": "250,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 657
+            }
+          },
+          "epic-ring-ironskin": {
+            "id": "epic-ring-ironskin",
+            "name": "Ironskin",
+            "description": "This plain band of black iron grants its wearer damage reduction 10/+5.",
+            "casterLevel": "20th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, regenerate",
+            "marketPrice": "300,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 660
+            }
+          },
+          "epic-ring-sequestering": {
+            "id": "epic-ring-sequestering",
+            "name": "Sequestering",
+            "description": "This crystalline ring becomes invisible when worn. Upon command, the wearer gains the benefits of a sequester spell (though she does not become comatose as normal for the spell).",
+            "casterLevel": "20th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, sequester",
+            "marketPrice": "300,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 664
+            }
+          },
+          "epic-ring-universal-elemental-immunity": {
+            "id": "epic-ring-universal-elemental-immunity",
+            "name": "Universal Elemental Immunity",
+            "description": "This ring appears to be fashioned from four lengths of pure element: acid, fire, cold, electricity. The stone set in the band emits a rumble like distant thunder once every day. When worn, it functions as a ring of elemental immunity for all types of energy—fire, cold, electricity, acid, and sonic. The wearer takes no damage\nfrom energy of any of these types.",
+            "casterLevel": "20th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, protection from elements",
+            "marketPrice": "2,160,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 667
+            }
+          },
+          "epic-ring-universal-elemental-resistance-major": {
+            "id": "epic-ring-universal-elemental-resistance-major",
+            "name": "Universal Elemental Resistance, Major",
+            "description": "This ring functions as a ring of major elemental resistance for all types of energy—fire, cold, electricity, acid, and sonic. When the wearer would normally take such damage, subtract 30 points of damage per round from the amount before applying.",
+            "casterLevel": "20th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, protection from elements",
+            "marketPrice": "216,000 gp",
+            "costToCreate": "108,000 gp + 12,160 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 671
+            }
+          },
+          "epic-ring-virtuous-good": {
+            "id": "epic-ring-virtuous-good",
+            "name": "Virtuous Good",
+            "description": "The wearer of this pure golden ring is constantly sheathed in a holy aura effect. It bestows one negative level on any evil creature that puts it on. The negative level remains as long as the ring is worn and disappears when the ring is removed. This negative level never results in actual level loss, but it cannot be overcome in any way (including restoration spells) while the ring is worn.",
+            "casterLevel": "15th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, holy aura, creator must be good",
+            "marketPrice": "250,000 gp",
+            "costToCreate": "125,000 gp + 12,500 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 674
+            }
+          },
+          "epic-ring-weaponbreaking": {
+            "id": "epic-ring-weaponbreaking",
+            "name": "Weaponbreaking",
+            "description": "A ring of weaponbreaking is identical to a ring of ironskin, and has one additional power. Any weapon that successfully strikes the wearer must also make a Fortitude saving throw (DC 20) or be shattered into pieces.",
+            "casterLevel": "20th",
+            "prerequisites": "Forge Ring, Forge Epic Ring, iron body, shatter",
+            "marketPrice": "600,000 gp",
+            "costToCreate": "300,000 gp + 16,000 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 677
+            }
+          }
+        },
+        "rodsById": {
+          "epic-rod-epic-absorption": {
+            "id": "epic-rod-epic-absorption",
+            "name": "Epic Absorption",
+            "description": "Like a rod of absorption, this rod\ndraws single-target or ray spells and spell-like abilities into itself, nullifying the effect and storing the potential spell levels until the wielder releases the energy in the form of spells of her own. Spells of any level (including those boosted beyond 9th level by metamagic) can be absorbed, although epic spells cannot. The rod absorbs a maximum of 150 spell levels and can thereafter only discharge any remaining potential it might have. The rod cannot be recharged.",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Rod, Craft Epic Rod, Empower Spell, Maximize Spell, empowered maximized spell turning",
+            "marketPrice": "1,500,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 719
+            }
+          },
+          "epic-rod-epic-cancellation": {
+            "id": "epic-rod-epic-cancellation",
+            "name": "Epic Cancellation",
+            "description": "This rod is similar in appearance to a rod of cancellation, but more powerful. Its touch drains an item of all magical properties, including the magical energy in epic magic items (but not most artifacts). The item touched gets a Will saving throw (DC 26). If a creature is holding the magic item at the time, then the item can use the holder's Will save bonus in place of its own. In such cases, contact is established by making a melee touch attack roll. Upon draining three items, the rod becomes brittle and useless. Drained items can only be restored by wish, miracle, or epic spells specifically designed to restore lost power. A rod of epic cancellation can neutralize a normal sphere of annihilation without itself being cancelled.",
+            "casterLevel": "25th",
+            "prerequisites": "Craft Rod, Craft Epic Rod, dispel magic",
+            "marketPrice": "330,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 723
+            }
+          },
+          "epic-rod-epic-might": {
+            "id": "epic-rod-epic-might",
+            "name": "Epic Might",
+            "description": "This rod is similar to a rod of lordly might, although it is far more powerful. It is larger than its normal counterpart, and it is constructed of adamantine rather than normal metal. It has six buttons, several spell-like functions, and several mundane uses, and it can also be used as a magic weapon of various sorts. The following spell-like functions of the rod can each be used once per day:\n\t• Dominate Person: Touched foe is recipient of a dominate person spell, if the wielder so commands (Will save DC 24). The wielder must choose to use this power and then succeed with a melee touch attack to activate the power, if the attack fails, the effect is lost.\n\t• Stun: Upon command, all enemies viewing the rod are stunned, as per the power word, stun spell (10-foot maximum range, Will save DC 24). Invoking this power is a standard action.\n\t• Damage: Upon command, the rod deals 10d8 points of damage to an opponent on a successful touch attack and cures the wielder of a like amount of damage (Will save DC 26). The wielder must choose to use this power before attacking, as with dominate person.",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 726
+            }
+          },
+          "epic-rod-epic-negation": {
+            "id": "epic-rod-epic-negation",
+            "name": "Epic Negation",
+            "description": "This rod negates the spell or spell-like function or functions of magic items, including epic magic items (but not artifacts). The wielder points the rod at the magic item, and a pale gray beam shoots forth to touch the target device, attacking as a ray (a ranged touch attack). The ray negates any currently active item function and has a 75% chance to negate any other spell or spell-like functions of that device, regardless of the level or power of the functions, for 2d4 rounds. To negate instantaneous effects, the rod wielder needs to have readied an action. The target item gets no saving throw or means to resist this effect. The rod can function three times per day.\nCaster Level: 24th; Prerequisites: Craft Rod, Craft Epic Rod, dispel magic, limited wish or miracle; Market Price:446,000 gp.",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 741
+            }
+          },
+          "epic-rod-epic-rulership": {
+            "id": "epic-rod-epic-rulership",
+            "name": "Epic Rulership",
+            "description": "This rod appears to be a royal scepter worth at least 25,000 gp in materials and workmanship alone. The wielder can command the obedience and fealty of creatures within 360 feet when she activates the device (a standard action). Creatures totaling 900 Hit Dice can be ruled, but creatures with Intelligence scores of 17 or higher are entitled to a Will saving throw (DC 29) to negate the effect. Ruled creatures obey the wielder as if she were their absolute sovereign. Still, if the wielder gives a command that is contrary to the nature of the creatures commanded, the magic is broken. The rod can be used for 1,500 total minutes before crumbling to dust. This duration need not be continuous.",
+            "casterLevel": "25th",
+            "prerequisites": "Craft Rod, Craft Epic Rod, Improved Heighten Spell, improved heightened mass charm",
+            "marketPrice": "575,000 gp",
+            "costToCreate": "300,000 gp + 15,500 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 744
+            }
+          },
+          "epic-rod-epic-spellcaster": {
+            "id": "epic-rod-epic-spellcaster",
+            "name": "Epic Spellcaster",
+            "description": "This magnificent adamantine rod grants its wielder a +10 insight bonus on Spellcraft checks made to cast epic spells for as long as he holds or carries the rod.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Rod, Craft Epic Rod",
+            "marketPrice": "245,400 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 747
+            }
+          },
+          "epic-rod-epic-splendor": {
+            "id": "epic-rod-epic-splendor",
+            "name": "Epic Splendor",
+            "description": "This rod grants its wielder a +8 enhancement bonus to Charisma for as long as she holds or carries the item. Three times per day, the rod creates and garbs her in clothing of the finest fabrics, plus adornments of fur and jewels. Apparel created by the rod can remain in existence up to 24 hours. The value of the garb ranges from 70,000 to 100,000 gp (1d4+6 x 10,000 gp)—10,000 gp for the fabric, 50,000 gp for the furs, and the rest for jewel trim (maximum of 40 gems, maximum value 1,000 gp each). In addition, the rod can, once per week, create a palatial mansion in any floor plan the user desires. The mansion is palatial, able to accommodate up to 250 people, housing them in private chambers and serving them fine banquets. The mansion lasts for three days, after which time it, and everything originally in it (including items removed from the mansion), disappear.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Rod, Craft Epic Rod, fabricate, Mordenkainen's magnificent mansion",
+            "marketPrice": "297,400 gp",
+            "costToCreate": "191,200 gp + 12,124 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 750
+            }
+          },
+          "epic-rod-excellent-magic": {
+            "id": "epic-rod-excellent-magic",
+            "name": "Excellent Magic",
+            "description": "This rod sports a shining adamantine headpiece. Once per day when casting a nonepic or epic spell that has an experience point component, the rod supplies up to 2,000 XP, not the caster. If more experience points are required to cast the spell, the caster provides them. As a special use of the rod, the caster can substitute the power inherent in the rod for the experience point development cost of an epic spell. Doing so drains all the power from the rod, rendering it useless.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Rod, Craft Epic Rod",
+            "marketPrice": "650,000 gp",
+            "costToCreate": "325,000 gp + 26,000 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 753
+            }
+          },
+          "epic-rod-fortification": {
+            "id": "epic-rod-fortification",
+            "name": "Fortification",
+            "description": "This rod functions as a +3 light mace. In addition, it is useful for the construction and defense of fortifications. Whenever the wielder is benefiting from cover, the rod improves that to nine-tenths cover (+10 cover AC bonus and +4 cover Reflex save bonus; failure on the save results in half damage and success results in no damage), Three times per day, the rod can create food and water, as per the cleric spell, for twenty-four people. The rod also has the following powers:\n\tFortify: Four times per day, a stone wall can be created that is 12 inches thick, 10 feet high, and 30 feet long. This wall has a parapet and battlements across the top. Alternatively, the power can be used to mend a broken existing wall. The gap to be filled can be no more than 300 square feet in area.) In addition, once per day, a great door of iron can be created that is set into one of the newly created walls. This door, 4 inches thick, may be a double door, a drawbridge, or a portcullis, as chosen by the wielder.\n\tSiege Engine: One heavy catapult, two light catapults, or three ballistae may be generated with each use of this power. The power can be used four times per day. Ammunition for 20 shots is included with each weapon created. See the Siege Engines section in Chapter 5 of the DUNGEON MASTER's Guide for more information.",
+            "casterLevel": "24th",
+            "prerequisites": "Craft Rod, Craft Epic Rod, Craft Magic Arms and Armor, Bigby's interposing hand, create food and water, major creation, wall of iron, wall of stone",
+            "marketPrice": "465,665 gp",
+            "costToCreate": "231,985 gp + 14,634 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 756
+            }
+          },
+          "epic-rod-invulnerability": {
+            "id": "epic-rod-invulnerability",
+            "name": "Invulnerability",
+            "description": "When held, this stout adamantine rod grants its wielder the following powers:\n• +5 natural armor bonus.\n• +5 resistance bonus on saving throws.\n• Damage reduction 50/+3.\n• Immunity to critical hits.\n• Spell resistance 32.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Rod, Craft Epic Rod, iron body, resistance, spell resistance",
+            "marketPrice": "600,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 761
+            }
+          },
+          "epic-rod-nightmares": {
+            "id": "epic-rod-nightmares",
+            "name": "Nightmares",
+            "description": "This rod is constructed of an ebony material and takes the form of a horrible, writhing form with a skull-like unearthly head that is unsettling to behold. Anyone who comes within 20 feet of the wielder feels a grave sense of unease. Each person so affected must make a Will save (DC 17) or At the effects of a nightmare spell the next time he falls asleep. The wielder is immune to this effect. Three times per day, the wielder can utter a command word that causes the rod to emit a horrid, inhuman scream. Up to twenty of the closest creatures within a 30-foot radius who hear this terrible wail believe that their worst nightmares have become reality and suffer the effects of a wail of the banshee spell (DC 23).",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Rod, Craft Epic Rod, nightmare, permanency, wail of the banshee",
+            "marketPrice": "284,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 769
+            }
+          },
+          "epic-rod-paradise": {
+            "id": "epic-rod-paradise",
+            "name": "Paradise",
+            "description": "This item creates a nondimensional space, similar in effect to a rod of security. However, the rod's possessor and up to 999 other creatures can stay in complete safety for up to 1,000 days divided by the number of creatures affected. Natural healing takes place at five times the normal pace. The rod functions like its nonepic counterpart in all other ways (see the DUNGEON MASTER's Guide).",
+            "casterLevel": "24th",
+            "prerequisites": "Craft Rod, Craft Epic Rod, Improved Heighten Spell, improved heightened gate",
+            "marketPrice": "610,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 772
+            }
+          },
+          "epic-rod-the-path": {
+            "id": "epic-rod-the-path",
+            "name": "The Path",
+            "description": "This rod appears as a shillelagh of darkened, polished oak. It serves as an aid to trailblazing and travel. It grants the wielder a +30 enhancement bonus on Wilderness Lore checks for tracking and Intuit Direction checks. The handle of the rod is hollow, functioning like a telescope. When the wielder peers through it, the limits of vision are three times normal (and spotting distances for encounters are tripled; see Table 3–1 in the DUNGEON MASTER's Guide). In addition, the telescoping handle enables the wielder to view things as though affected by a true seeing spell. The rod also has the following powers:\n\tMap: Three times per day a section of the rod unrolls like a scroll from a tube, revealing a map of the surrounding area, centered on the location of the rod. The area shown on the map covers an area as small as 50 feet in radius to as large as 24 miles in radius, zooming in or out with a set of command words. The map reveals natural topography and all types of structures (even hidden ones), but it will not show the location of creatures.\n\tPassage: Three times per day, this power allows the wielder and up to five others in a 20-foot radius to move unhindered through natural plant growth or bodies of water (as per the freedom of movement spell).\n\tBridge: Once per day, this power allows the user to create a 5-foot-wide, 40-foot-long stone causeway across chasms and canyons. The bridge created lasts for 1 hour.\n\tPass without Trace: Once per day, this power can be used on the wielder and twenty others, for 21 minutes. It is otherwise as the spell of the same name (caster level 24th).",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Rod, Craft Epic Rod, find the path, freedom of movement, pass without trace, wall of stone",
+            "marketPrice": "306,870 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 775
+            }
+          },
+          "epic-rod-restless-death": {
+            "id": "epic-rod-restless-death",
+            "name": "Restless Death",
+            "description": "The holder of this rod can rebuke or control undead as if he were four levels higher. (The rod doesn't grant the ability to rebuke or control undead if you don't already have it.) In addition, the wielder may speak a command word to cast animate dead. Any skeletons or zombies animated by the rod's power are automatically controlled by the rod, up to the rod's maximum limit of 42 HD, and they follow the orders of the rod's wielder. These undead don't count toward the wielder's limit of controlled undead. Finally, the wielder can speak a second command word to cast slay living (heightened to 10th level; DC 25).",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Rod, Craft Epic Rod, animate dead, control undead, slay living",
+            "marketPrice": "625,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 782
+            }
+          },
+          "epic-rod-wyrm": {
+            "id": "epic-rod-wyrm",
+            "name": "Wyrm",
+            "description": "Any of the various rods in this series functions as a +5 quarterstaff. Upon casting the rod to the ground (a standard action) and uttering a command word, the rod grows into a specific type of dragon (depending on the specific type of rod) by the end of the round. The dragon created is a wyrm (see the Monster Manual for full details) and obeys the commands of the owner. The dragon returns to rod form (a full-round action) whenever the wielder desires, or whenever it moves farther than 500 feet from the owner. If the dragon form is slain, it returns to rod form and cannot be activated again for three days. A wyrm rod only functions if the possessor is of the same alignment as the dragon type.",
+            "casterLevel": "34th (white or brass), 35th (black or copper), 36th (green or bronze), 37th (blue or silver), 38th (red or gold",
+            "prerequisites": "Craft Rod, Craft Epic Rod, Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, Improved Heighten Spell, improved heightened polymorph other, creator must be same alignment as dragon type",
+            "marketPrice": "1,458,200 gp (brass or white), 1,562,600 gp (black or copper), 1,670,600 gp (bronze or green), 1,782,200 gp (blue or silver), 1,897,400 gp (gold or red)",
+            "costToCreate": "729,400 gp + 24,576 XP (brass or white), 781,600 gp + 25,620 XP (black or copper), 835,600 gp + 26,700 XP (bronze or green), 891,400 gp + 27,816 XP (blue or silver), 949,000 gp + 28,968 XP (gold or red)",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 785
+            }
+          }
+        },
+        "staffsById": {
+          "epic-staff-cosmos": {
+            "id": "epic-staff-cosmos",
+            "name": "Cosmos",
+            "description": "This smooth staff is crafted from a jet-black stone. Staring into its surface reveals a shimmering, wavering star field with the occasional comet, nebula, or solar flare visible. It allows use of the following spells:\n• Chain lightning (intensified, 1 charge, DC 29)\n• Meteor swarm (intensified, 1 charge, DC 34)\n• Sunburst (intensified, 1 charge, DC 32)",
+            "casterLevel": "27th",
+            "prerequisites": "Craft Staff, Craft Epic Staff, Intensify Spell, chain lightning, meteor swarm, sunburst",
+            "marketPrice": "683,437 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1044
+            }
+          },
+          "epic-staff-domination": {
+            "id": "epic-staff-domination",
+            "name": "Domination",
+            "description": "This staff is short (about 4 feet long) and thick (about 4 inches in diameter) with iron bands encircling it like shackles at regular intervals. It allows use of the following heightened spells.\n• Dominate monster (1 charge, DC 33)\n• Demand (1 charge, DC 32)\n• Mass charm (1 charge, DC 32)\n• Geas (heightened, 1 charge, DC 33)",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Staff, Craft Epic Staff, Heighten Spell, demand, dominate monster, geas, mass charm",
+            "marketPrice": "464,400 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1050
+            }
+          },
+          "epic-staff-fiery-power": {
+            "id": "epic-staff-fiery-power",
+            "name": "Fiery Power",
+            "description": "This +5 flaming quarterstaff grants its wielder fire resistance 30 whenever held. In addition, it has the following powers:\n• Wall of fire (extended, 1 charge, DC 18)\n• Delayed blast fireball (intensified to 240 points of damage, 2 charges, DC 22)\n• Meteor swarm (heightened to 12th, 2 charges, DC 30)\n• Summon monster IX (extended, 2 charges, elder fire elemental only)\nA staff of fiery power can be broken in a retributive strike. The breaking of the staff must be purposeful and declared by the wielder. All charges currently in the staff are instantly released in a 30-foot- radius globe. All within 10 feet of the broken staff take points of damage equal to eight times the number of charges in the staff, those between 11 feet and 20 feet away take six times the number of charges in damage, and those 21 feet to 30 feet distant take four times the number of charges in damage. Successful Reflex saving throws (DC 17) reduce the damage sustained by half. The character breaking the staff has a 50% chance of traveling to another plane of existence; if he does not, the explosive release of spell energy destroys him. After all charges are used up from the staff, it remains a +5 quarterstaff with no special abilities. (Once empty of charges, it cannot be broken in a retributive strike.)",
+            "casterLevel": "25th",
+            "prerequisites": "Craft Staff, Craft Epic Staff, Extend Spell, Heighten Spell, Improved Heighten Spell, Intensify Spell, Spell Focus (Evocation), continual flame, delayed blast fireball, meteor swarm, protection from elements, summon monster IX, wall of fire",
+            "marketPrice": "500,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1057
+            }
+          },
+          "epic-staff-the-hierophants": {
+            "id": "epic-staff-the-hierophants",
+            "name": "The Hierophants",
+            "description": "This gnarled, age-darkened walking stick is carved in vines and allows use of the following spells:\n• Creeping doom (enlarged, extended, 1 charge, DC 23)\n• Command plants (enlarged, extended, 1 charge, DC 25)\n• Elemental swarm (intensified, 2 charges, DC 34)\n• Shambler (intensified, 2 charges, DC 34)",
+            "casterLevel": "27th",
+            "prerequisites": "Craft Staff, Craft Epic Staff, Enlarge Spell, Extend Spell, Intensify Spell, creeping doom, command plants, elemental swarm, shambler",
+            "marketPrice": "501,187 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1065
+            }
+          },
+          "epic-staff-mighty-force": {
+            "id": "epic-staff-mighty-force",
+            "name": "Mighty Force",
+            "description": "This platinum-shod staff has three powers.\n• Shield (quickened, 1 charge, may be activated once per round)\n• Forcecage (1 charge)\n• Bigby's crushing hand (1 charge)\nCaster Level: 21st; Prerequisites: Craft Staff, Craft Epic Staff, Quicken Spell, Bigby's crushing hand, forcecage, shield; Marker Price: 265,000 gp.",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1072
+            }
+          },
+          "epic-staff-nature-s-fury": {
+            "id": "epic-staff-nature-s-fury",
+            "name": "Nature's Fury",
+            "description": "This +5 aberration bane quarterstaff is made from a single gnarled piece of oak that has been struck by lightning. It allows use of the following spells.\n• Earthquake (1 charge)\n• Whirlwind (heightened to 10th level, 1 charge, DC 25)\n• Fire storm (heightened to 10th level, 1 charge, DC 25)\nAfter all charges are used up from a staff of nature's fury, it remains a +5 quarterstaff with no special abilities.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Staff, Craft Epic Staff, Heighten Spell, Improved Heighten Spell, earthquake, fire storm, summon monster I (or summon nature's ally I), whirlwind",
+            "marketPrice": "500,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1078
+            }
+          },
+          "epic-staff-necromancy": {
+            "id": "epic-staff-necromancy",
+            "name": "Necromancy",
+            "description": "This staff seems to be a series of finger bones fused together. It allows use of the following spells.\n• Circle of death (intensified, 2 charges, DC 29)\n• Create greater undead (1 charge)\n• Finger of death (improved heightened to 16th, 2 charges, DC 34)\n• Soul bind (improved heightened to 16th, 2 charges, DC 34). The soul trapped through the use of the soul bind spell is trapped in the staff rather than a gem. Only by breaking the staff can the souls be freed.",
+            "casterLevel": "27th",
+            "prerequisites": "Craft Staff, Craft Epic Staff, Intensify Spell, Heighten Spell, Improved Heighten Spell, circle of death, create greater undead, finger of death, soul bind",
+            "marketPrice": "1,505,312 gp",
+            "costToCreate": "1,290,156 gp + 14,303 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1085
+            }
+          },
+          "epic-staff-planar-might": {
+            "id": "epic-staff-planar-might",
+            "name": "Planar Might",
+            "description": "The wielder of this powerful staff is immune to the effects of any planar alignment traits, as well as the positive-dominant and negative-dominant traits (as described in Manual of the Planes). It also allows use of the following spells:\n• Greater planar ally (1 charge)\n• Greater planar binding (1 charge)\n• Gate (1 charge)\nWhen using the greater planar ally power, you must still bargain with the called creature. In addition to its other powers, a staff of planar might is a +5 outsider bane quarterstaff (roll 1d4 to determine what alignment of outsiders the staff's bane power works against: 1=chaotic, 2=evil, 3=good, 4=lawful). After all charges are used up from a staff of planar might, it remains a +5 quarterstaff with no special abilities.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Staff, Craft Epic Staff, gate, greater planar ally, greater planar binding, protection from elements",
+            "marketPrice": "460,000 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1092
+            }
+          },
+          "epic-staff-prism": {
+            "id": "epic-staff-prism",
+            "name": "Prism",
+            "description": "This staff stands 6 feet tall, is made of crystal, and has three flat sides rather than being round. It allows use of the following spells:\n• Prismatic sphere (extended, 1 charge, DC 25)\n• Prismatic spray (extended, 1 charge, DC 22)\n• Prismatic wall (extended, 1 charge, DC 23)",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Staff, Craft Epic Staff, Extend Spell, prismatic sphere, prismatic spray, prismatic wall",
+            "marketPrice": "326,812 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1099
+            }
+          },
+          "epic-staff-rapid-barrage": {
+            "id": "epic-staff-rapid-barrage",
+            "name": "Rapid Barrage",
+            "description": "Either of the rod's two powers can be activated as a free action (though the staff may only be activated once per round).\n• Magic missile (intensified, quickened, 1 charge, 5 missiles dealing 10 points of damage each)\n• Fireball (heightened to 6th, enhanced, quickened, 1 charge, 20d6 damage, DC 19)",
+            "casterLevel": "25th",
+            "prerequisites": "Craft Staff. Craft Epic Staff, Enhance Spell, Heighten Spell, Intensify Spell, Quicken Spell, fireball, magic missile",
+            "marketPrice": "417,750 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1105
+            }
+          },
+          "epic-staff-spheres": {
+            "id": "epic-staff-spheres",
+            "name": "Spheres",
+            "description": "This wooden staff is shod in iron and has a 5-inch-diameter iron ball adorning its top. It allows use of the following spells:\n• Otiluke's freezing sphere (1 charge, DC 19)\n• Otiluke's resilient sphere (1 charge, DC 16)\n• Otiluke's telekinetic sphere (1 charge, DC 22)",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Staff, Craft Epic Staff, Otiluke's freezing sphere, Otiluke's resilient sphere, Otiluke's telekinetic sphere",
+            "marketPrice": "228,375 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1110
+            }
+          },
+          "epic-staff-walls": {
+            "id": "epic-staff-walls",
+            "name": "Walls",
+            "description": "This staff is not round, but rather a square metallic pillar 6 feet tall, 2 inches on a side. It has a square stone headpiece, inset with a clear diamond. It allows use of the following spells.\n• Wall of iron (1 charge)\n• Wall of stone (1 charge)\n• Wall of force (1 charge)",
+            "casterLevel": "30th",
+            "prerequisites": "Craft Staff, Staff Craft Epic Staff, Extend Spell, extended wall of force, wall of iron, wall of stone",
+            "marketPrice": "275,625 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1116
+            }
+          },
+          "epic-staff-winter": {
+            "id": "epic-staff-winter",
+            "name": "Winter",
+            "description": "This steel pole is constantly coated with a thin layer of frost. It has a circular metallic headpiece 6 inches in diameter, through which a scene of a raging snowstorm is always visible. The staff allows the use of the following spells:\n• Cone of cold (intensified, 2 charges, DC 28)\n• Ice storm (intensified, 2 charges, DC 26)\n• Otiluke's freezing sphere (intensified, 2 charges, DC 29)\n• Wall of ice (1 charge)",
+            "casterLevel": "24th",
+            "prerequisites": "Craft Staff, Craft Epic Staff, Extend Spell, Intensify Spell, cone of cold, ice storm, Otiluke's freezing sphere, wall of ice",
+            "marketPrice": "292,500 gp",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1122
+            }
+          }
+        },
+        "wondrousItemsById": {
+          "epic-wondrous-amulet-of-epic-natural-armor": {
+            "id": "epic-wondrous-amulet-of-epic-natural-armor",
+            "name": "Amulet of Epic Natural Armor",
+            "description": "This amulet, usually crafted from dragon scales, toughens the wearer's body and flesh, giving him a natural armor bonus to his AC of +6 or higher, depending on the type of amulet.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item. Craft Epic Wondrous Item, barkskin, creator's caster level must be three times the amulet's bonus",
+            "marketPrice": "720,000 gp (+6), 980,000 gp (+7), 1,280,000 gp (+8), 1,620,000 gp (+9), 2,000,000 gp (+10); Weight: —",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1178
+            }
+          },
+          "epic-wondrous-belt-of-epic-strength": {
+            "id": "epic-wondrous-belt-of-epic-strength",
+            "name": "Belt of Epic Strength",
+            "description": "This wide belt is made of thick hide and studded with adamantine. The belt adds an enhancement bonus of +8 or higher to the wearer's Strength score.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, bull's strength",
+            "marketPrice": "640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: 1 lb",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1181
+            }
+          },
+          "epic-wondrous-boots-of-swiftness": {
+            "id": "epic-wondrous-boots-of-swiftness",
+            "name": "Boots of Swiftness",
+            "description": "These soft-soled leather shoes grant their wearer a +6 enhancement bonus to Dexterity. The wearer's speed doubles (this does not stack with any magical or supernatural enhancement to speed), she gains the evasion ability (as the rogue class feature), and the wearer's jumping distance is not limited by her height. The wearer gains a\n+20 competence bonus on Balance, Climb, Jump, and Tumble checks. Three times per day, the wearer can utter a command word to activate the boots' haste power (as the haste spell, lasts 20 rounds).",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, cat's grace, expeditious retreat, haste, jump",
+            "marketPrice": "256,000 gp; Weight: 1 lb",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1184
+            }
+          },
+          "epic-wondrous-bracers-of-epic-armor": {
+            "id": "epic-wondrous-bracers-of-epic-armor",
+            "name": "Bracers of Epic Armor",
+            "description": "These items appear to be wrist or arm guards. They surround the wearer with an invisible but tangible field of force; granting him an armor bonus of +11 or higher, just as though he were wearing armor. Both bracers must be worn for the magic to be effective.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, mage armor, creator's caster level must be twice the bracers' bonus",
+            "marketPrice": "1,210,000 (+11), 1,440,000 (+12), 1,690,000 gp (+13), 1,960,000 (+14), 2,250,000 gp (+15); Weight: 1 lb",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1188
+            }
+          },
+          "epic-wondrous-bracers-of-epic-health": {
+            "id": "epic-wondrous-bracers-of-epic-health",
+            "name": "Bracers of Epic Health",
+            "description": "These platinum arm bands usually bear the image of a dragon or other powerful creature. They grant the wearer an enhancement bonus of +8 or higher to Constitution.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, endurance",
+            "marketPrice": "640,000 gp(+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: 1 lb",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1191
+            }
+          },
+          "epic-wondrous-bracers-of-relentless-might": {
+            "id": "epic-wondrous-bracers-of-relentless-might",
+            "name": "Bracers of Relentless Might",
+            "description": "These adamantine tracers grant a +12 enhancement bonus to the wearer's Strength and Constitution. The wearer is treated as two size categories larger than normal (to a maximum of Colossal) for purposes of combat-related opposed checks that apply a modifier based on size, such as bull rush, grapple, and trip.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, bull's strength, endurance, enenlarge",
+            "marketPrice": "4,384,000 gp; Weight: 1 lb",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1194
+            }
+          },
+          "epic-wondrous-cabinet-of-feasting": {
+            "id": "epic-wondrous-cabinet-of-feasting",
+            "name": "Cabinet of Feasting",
+            "description": "This extraordinary cabinet has the ability to produce a delicious feast for up to forty people, three times per day. Merely opening the doors of the cabinet reveals platters of food of all types and flavors of the very freshest sort. The meal has all the qualities and benefits of that produced by a heroes' feast spell.",
+            "casterLevel": "40th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, heroes' feast",
+            "marketPrice": "288,000 gp; Weight: 20 lb",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1197
+            }
+          },
+          "epic-wondrous-cloak-of-epic-charisma": {
+            "id": "epic-wondrous-cloak-of-epic-charisma",
+            "name": "Cloak of Epic Charisma",
+            "description": "This lightweight and fashionable cloak has a decorative gold trim. When worn, it grants a +8 or higher enhancement bonus character's Charisma score.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, charm monster",
+            "marketPrice": "640,000 gp (+8), 10,000 gp (+10), 1,440,000 gp (+12); Weight: 1 lb",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1200
+            }
+          },
+          "epic-wondrous-cloak-of-epic-resistance": {
+            "id": "epic-wondrous-cloak-of-epic-resistance",
+            "name": "Cloak of Epic Resistance",
+            "description": "These garments offer magic protection in the form of a +6 or higher resistance bonus on all saving throws (Fortitude, Reflex, and Will). Caster Level: 20th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, resistance, creator's caster level must be three times the cloak's bonus; Market Price: 360,000 (+6), 490,000 (+7), 640,000 gp (+8), 810,000 (+9), 1,000,000 gp (+10); Weight: 1 lb.",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1203
+            }
+          },
+          "epic-wondrous-gate-key": {
+            "id": "epic-wondrous-gate-key",
+            "name": "Gate Key",
+            "description": "This small tube has a series of rotating rings and small buttons along its length. When properly operated, it can be used to attune any bounded space, such as a doorway or a cave opening, to another bounded space on another plane of existence previously visited by the wielder. When two bounded spaces are attuned, an interdimensional portal springs up at each location, and the two portals are connected. When the wielder creates a pair of portals, he also establishes the necessary key that travelers must have to access the portal. Possible keys include nothing, a pearl, a particular hair color, or even the gate key itself. Up to sixty different pairs of portals can be attuned in this manner. Once all sixty pairs of portals are created, the key cannot create additional gates, though it may still be the necessary key to access some or all of the portals. To any creature without the proper key, the interdimensional portals are not visible (through true seeing or similar magic reveals their presence).",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, cat's grace",
+            "marketPrice": "640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12);  Weight: —",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1205
+            }
+          },
+          "epic-wondrous-headband-of-epic-intellect": {
+            "id": "epic-wondrous-headband-of-epic-intellect",
+            "name": "Headband of Epic Intellect",
+            "description": "This device is a light cord with a small diamond set so that it rests upon the forehead of the wearer. The headband adds an enhancement bonus of +8 or higher to the wearer's Intelligence score.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, commune or legend lore",
+            "marketPrice": "640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: —",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1209
+            }
+          },
+          "epic-wondrous-horseshoes-of-the-peerless-steed": {
+            "id": "epic-wondrous-horseshoes-of-the-peerless-steed",
+            "name": "Horseshoes of the Peerless Steed",
+            "description": "These horseshoes magically adhere to the feet of any hoofed creature. Anyone riding the creature gains a +10 competence bonus on Ride checks and is treated as having ranks in the appropriate Ride skill (and thus does not take the –5 penalty for riding an unfamiliar mount). The horseshoes grant the creature (or its rider, as appropriate) the effects of the Trample, Ride-By Attack, and Spirited Charge feats. The wearer of the horseshoes gains spell resistance 32 against enchantment effects. In addition, the ground speed of the creature wearing the horseshoes doubles.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, Ride skill, haste, spell resistance",
+            "marketPrice": "217,000 gp; Weight: 1 lb. each",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1212
+            }
+          },
+          "epic-wondrous-mantle-of-epic-spell-resistance": {
+            "id": "epic-wondrous-mantle-of-epic-spell-resistance",
+            "name": "Mantle of Epic Spell Resistance",
+            "description": "This embroidered garment is worn over normal clothing or armor. It grants the wearer spell resistance 40. Caster Level: 29th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, spell resistance; Market Price: 290,000 gp. Weight: 1 lb.",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1215
+            }
+          },
+          "epic-wondrous-mantle-of-great-stealth": {
+            "id": "epic-wondrous-mantle-of-great-stealth",
+            "name": "Mantle of Great Stealth",
+            "description": "The wearer of this neutral gray cloak gains a +30 bonus on Hide and Move Silently checks. The wearer's outline is blurry and indistinct, granting one-half concealment (20% miss chance) at all times (as the blur spell). The mantle also grants nondetection to its wearer (as the spell).",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, blur, invisibility, nondetection, silence",
+            "marketPrice": "242,000 gp; Weight: 1 lb",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1217
+            }
+          },
+          "epic-wondrous-periapt-of-epic-wisdom": {
+            "id": "epic-wondrous-periapt-of-epic-wisdom",
+            "name": "Periapt of Epic Wisdom",
+            "description": "This large pearl set on a platinum chain grants an enhancement bonus of +8 or higher to the wearer's Wisdom score.",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Wondrous Item, Craft Epic Wondrous Item, commune or legend lore",
+            "marketPrice": "640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: —",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 1220
+            }
+          }
+        }
       }
     },
     "equipmentSlots": {
@@ -772005,6 +775293,461 @@
         "corePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-unholy-despoiler",
         "textPath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-unholy-despoiler/description",
         "sourcePath": "/inventory/epicMagicItems/weapon/specificItemsById/specific-weapon-unholy-despoiler/source"
+      },
+      "inventory.epicMagicItems/slotItems": {
+        "title": "Slot items",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems"
+      },
+      "inventory.epicMagicItems/slotItems/tablesById": {
+        "title": "Tables by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/tablesById"
+      },
+      "inventory.epicMagicItems/slotItems/tablesById/4–18": {
+        "title": "EPIC RINGS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/tablesById/4–18"
+      },
+      "inventory.epicMagicItems/slotItems/tablesById/4–19": {
+        "title": "EPIC RODS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/tablesById/4–19"
+      },
+      "inventory.epicMagicItems/slotItems/tablesById/4–20": {
+        "title": "SCROLL TYPES",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/tablesById/4–20"
+      },
+      "inventory.epicMagicItems/slotItems/tablesById/4–21": {
+        "title": "EPIC SCROLL SPELL LEVELS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/tablesById/4–21"
+      },
+      "inventory.epicMagicItems/slotItems/tablesById/4–24": {
+        "title": "EPIC STAFFS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/tablesById/4–24"
+      },
+      "inventory.epicMagicItems/slotItems/tablesById/4–25": {
+        "title": "EPIC WONDROUS ITEMS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/tablesById/4–25"
+      },
+      "inventory.epicMagicItems/slotItems/tablesById/4–22": {
+        "title": "ACTUAL SPELL LEVEL",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/tablesById/4–22"
+      },
+      "inventory.epicMagicItems/slotItems/tablesById/4–23": {
+        "title": "METAMAGIC LEVEL ADJUSTMENT TO SPELLS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/tablesById/4–23"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById": {
+        "title": "Rings by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-adamant-law": {
+        "title": "Adamant Law",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-adamant-law",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-adamant-law/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-adamant-law/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-chaotic-fury": {
+        "title": "Chaotic Fury",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-chaotic-fury",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-chaotic-fury/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-chaotic-fury/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-elemental-immunity": {
+        "title": "Elemental Immunity",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-elemental-immunity",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-elemental-immunity/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-elemental-immunity/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-epic-protection": {
+        "title": "Epic Protection",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-epic-protection",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-epic-protection/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-epic-protection/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-epic-wizardry": {
+        "title": "Epic Wizardry",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-epic-wizardry",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-epic-wizardry/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-epic-wizardry/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-ineffable-evil": {
+        "title": "Ineffable Evil",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-ineffable-evil",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-ineffable-evil/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-ineffable-evil/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-ironskin": {
+        "title": "Ironskin",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-ironskin",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-ironskin/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-ironskin/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-sequestering": {
+        "title": "Sequestering",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-sequestering",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-sequestering/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-sequestering/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-immunity": {
+        "title": "Universal Elemental Immunity",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-immunity",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-immunity/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-immunity/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-resistance-major": {
+        "title": "Universal Elemental Resistance, Major",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-resistance-major",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-resistance-major/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-resistance-major/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-virtuous-good": {
+        "title": "Virtuous Good",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-virtuous-good",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-virtuous-good/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-virtuous-good/source"
+      },
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-weaponbreaking": {
+        "title": "Weaponbreaking",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-weaponbreaking",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-weaponbreaking/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-weaponbreaking/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById": {
+        "title": "Rods by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-epic-absorption": {
+        "title": "Epic Absorption",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-absorption",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-absorption/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-absorption/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-epic-cancellation": {
+        "title": "Epic Cancellation",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-cancellation",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-cancellation/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-cancellation/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-epic-might": {
+        "title": "Epic Might",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-might",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-might/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-might/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-epic-negation": {
+        "title": "Epic Negation",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-negation",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-negation/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-negation/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-epic-rulership": {
+        "title": "Epic Rulership",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-rulership",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-rulership/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-rulership/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-epic-spellcaster": {
+        "title": "Epic Spellcaster",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-spellcaster",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-spellcaster/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-spellcaster/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-epic-splendor": {
+        "title": "Epic Splendor",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-splendor",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-splendor/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-epic-splendor/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-excellent-magic": {
+        "title": "Excellent Magic",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-excellent-magic",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-excellent-magic/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-excellent-magic/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-fortification": {
+        "title": "Fortification",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-fortification",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-fortification/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-fortification/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-invulnerability": {
+        "title": "Invulnerability",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-invulnerability",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-invulnerability/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-invulnerability/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-nightmares": {
+        "title": "Nightmares",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-nightmares",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-nightmares/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-nightmares/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-paradise": {
+        "title": "Paradise",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-paradise",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-paradise/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-paradise/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-the-path": {
+        "title": "The Path",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-the-path",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-the-path/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-the-path/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-restless-death": {
+        "title": "Restless Death",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-restless-death",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-restless-death/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-restless-death/source"
+      },
+      "inventory.epicMagicItems/slotItems/rodsById/epic-rod-wyrm": {
+        "title": "Wyrm",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-wyrm",
+        "textPath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-wyrm/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/rodsById/epic-rod-wyrm/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById": {
+        "title": "Staffs by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-cosmos": {
+        "title": "Cosmos",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-cosmos",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-cosmos/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-cosmos/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-domination": {
+        "title": "Domination",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-domination",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-domination/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-domination/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-fiery-power": {
+        "title": "Fiery Power",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-fiery-power",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-fiery-power/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-fiery-power/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-the-hierophants": {
+        "title": "The Hierophants",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-the-hierophants",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-the-hierophants/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-the-hierophants/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-mighty-force": {
+        "title": "Mighty Force",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-mighty-force",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-mighty-force/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-mighty-force/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-nature-s-fury": {
+        "title": "Nature's Fury",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-nature-s-fury",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-nature-s-fury/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-nature-s-fury/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-necromancy": {
+        "title": "Necromancy",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-necromancy",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-necromancy/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-necromancy/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-planar-might": {
+        "title": "Planar Might",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-planar-might",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-planar-might/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-planar-might/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-prism": {
+        "title": "Prism",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-prism",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-prism/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-prism/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-rapid-barrage": {
+        "title": "Rapid Barrage",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-rapid-barrage",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-rapid-barrage/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-rapid-barrage/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-spheres": {
+        "title": "Spheres",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-spheres",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-spheres/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-spheres/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-walls": {
+        "title": "Walls",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-walls",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-walls/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-walls/source"
+      },
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-winter": {
+        "title": "Winter",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-winter",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-winter/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-winter/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById": {
+        "title": "Wondrous items by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-amulet-of-epic-natural-armor": {
+        "title": "Amulet of Epic Natural Armor",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-amulet-of-epic-natural-armor",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-amulet-of-epic-natural-armor/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-amulet-of-epic-natural-armor/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-belt-of-epic-strength": {
+        "title": "Belt of Epic Strength",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-belt-of-epic-strength",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-belt-of-epic-strength/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-belt-of-epic-strength/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-boots-of-swiftness": {
+        "title": "Boots of Swiftness",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-boots-of-swiftness",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-boots-of-swiftness/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-boots-of-swiftness/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-epic-armor": {
+        "title": "Bracers of Epic Armor",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-epic-armor",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-epic-armor/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-epic-armor/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-epic-health": {
+        "title": "Bracers of Epic Health",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-epic-health",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-epic-health/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-epic-health/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-relentless-might": {
+        "title": "Bracers of Relentless Might",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-relentless-might",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-relentless-might/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-bracers-of-relentless-might/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cabinet-of-feasting": {
+        "title": "Cabinet of Feasting",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cabinet-of-feasting",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cabinet-of-feasting/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cabinet-of-feasting/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cloak-of-epic-charisma": {
+        "title": "Cloak of Epic Charisma",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cloak-of-epic-charisma",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cloak-of-epic-charisma/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cloak-of-epic-charisma/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cloak-of-epic-resistance": {
+        "title": "Cloak of Epic Resistance",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cloak-of-epic-resistance",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cloak-of-epic-resistance/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-cloak-of-epic-resistance/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-gate-key": {
+        "title": "Gate Key",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-gate-key",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-gate-key/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-gate-key/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-headband-of-epic-intellect": {
+        "title": "Headband of Epic Intellect",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-headband-of-epic-intellect",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-headband-of-epic-intellect/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-headband-of-epic-intellect/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-horseshoes-of-the-peerless-steed": {
+        "title": "Horseshoes of the Peerless Steed",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-horseshoes-of-the-peerless-steed",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-horseshoes-of-the-peerless-steed/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-horseshoes-of-the-peerless-steed/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-mantle-of-epic-spell-resistance": {
+        "title": "Mantle of Epic Spell Resistance",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-mantle-of-epic-spell-resistance",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-mantle-of-epic-spell-resistance/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-mantle-of-epic-spell-resistance/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-mantle-of-great-stealth": {
+        "title": "Mantle of Great Stealth",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-mantle-of-great-stealth",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-mantle-of-great-stealth/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-mantle-of-great-stealth/source"
+      },
+      "inventory.epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-periapt-of-epic-wisdom": {
+        "title": "Periapt of Epic Wisdom",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-periapt-of-epic-wisdom",
+        "textPath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-periapt-of-epic-wisdom/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/wondrousItemsById/epic-wondrous-periapt-of-epic-wisdom/source"
       },
       "inventory.equipmentSlots": {
         "title": "Inventory.equipment slots",

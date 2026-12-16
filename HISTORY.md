@@ -8,6 +8,17 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — epic magic items intake, slice 5 of 7: slot items typed
+
+`inventory.epicMagicItems.slotItems` typed from the RINGS/RODS/SCROLLS/STAFFS/WONDROUS sections:
+Tables 4-18 through 4-25, with 4-22 and 4-23 as ten-section series (10th- through 19th-level spell
+sections; Metamagic (1) through (10)); and the named items with creation trailers (12 epic rings, 15
+epic rods, 13 epic staffs, 15 epic wondrous items). Held transcription state pinned rather than
+fixed: Table 4-18's d% gap 16-18, Table 4-19's overlapping `01-08`/`05-16` rows, and the Epic
+Protection trailer's three garbles (`20th:` colon, `(+3)` where `(+8)` reads, `1,620.000` period) —
+plus the Nightmares `or At the effects` garble ledgered. Four pins in tools/test_epic_magic_items.py
+(19 total). Slices 6-7 pending.
+
 ## 2026-12-15 — epic magic items intake, slice 4 of 7: weapons typed
 
 `inventory.epicMagicItems.weapon` typed from the WEAPONS section: Tables 4-9 through 4-17 with typed

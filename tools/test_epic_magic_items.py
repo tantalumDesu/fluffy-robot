@@ -158,3 +158,52 @@ class EpicWeaponSliceTest(unittest.TestCase):
         self.assertIn("+6 short sword", backstabber['description'])
         self.assertEqual(backstabber['casterLevel'], '21st')
         self.assertEqual(backstabber['marketPrice'], '770,310 gp')
+
+
+class EpicSlotItemsSliceTest(unittest.TestCase):
+    """ELH slice 5: rings, rods, scrolls, staffs, wondrous items (Tables 4-18..4-25)."""
+
+    def setUp(self):
+        self.slots = load_core()['inventory']['epicMagicItems']['slotItems']
+
+    def test_eight_tables_and_two_section_series(self):
+        self.assertEqual(sorted(self.slots['tablesById']),
+                         ['4–18', '4–19', '4–20', '4–21', '4–22', '4–23', '4–24', '4–25'])
+        for number in ('4–20', '4–21', '4–24', '4–25'):
+            table = self.slots['tablesById'][number]
+            covered = [n for row in table['rows']
+                       for n in range(row['low'], row['high'] + 1)]
+            self.assertEqual(covered, list(range(1, 101)), number)
+        levels = self.slots['tablesById']['4–22']['sections']
+        self.assertEqual([section['title'] for section in levels],
+                         ['10th-Level Spell', '11th-Level Spell', '12th-Level Spell',
+                          '13th-Level Spell', '14th-Level Spell', '15th-Level Spell',
+                          '16th-Level Spell', '17th-Level Spell', '18th-Level Spell',
+                          '19th-Level Spell'])
+        meta = self.slots['tablesById']['4–23']['sections']
+        self.assertEqual([section['title'] for section in meta],
+                         [f'Metamagic ({n})' for n in range(1, 11)])
+
+    def test_held_range_garbles_are_pinned_not_fixed(self):
+        rings = self.slots['tablesById']['4–18']
+        covered = set(n for row in rings['rows'] for n in range(row['low'], row['high'] + 1))
+        # The transcription skips 16-18 between Elemental immunity (cold)
+        # and (electricity); held until adjudicated.
+        self.assertEqual([n for n in range(1, 101) if n not in covered], [16, 17, 18])
+        rods = self.slots['tablesById']['4–19']
+        self.assertEqual((rods['rows'][0]['low'], rods['rows'][0]['high']), (1, 8))
+        self.assertEqual((rods['rows'][1]['low'], rods['rows'][1]['high']), (5, 16))
+
+    def test_named_item_collections(self):
+        self.assertEqual(len(self.slots['ringsById']), 12)
+        self.assertEqual(len(self.slots['rodsById']), 15)
+        self.assertEqual(len(self.slots['staffsById']), 13)
+        self.assertEqual(len(self.slots['wondrousItemsById']), 15)
+        self.assertNotIn('epic-rod-the-following-weapon-uses-of-the-rod-have-no-limits-on-their-use',
+                         self.slots['rodsById'])
+
+    def test_epic_protection_trailer_holds_its_transcription(self):
+        ring = self.slots['ringsById']['epic-ring-epic-protection']
+        self.assertEqual(ring['casterLevel'], '20th')  # printed "20th:" tolerated
+        self.assertIn('1,280,000 gp (+3)', ring['marketPrice'])  # reads as +8
+        self.assertIn('1,620.000 gp', ring['marketPrice'])  # printed with a period
