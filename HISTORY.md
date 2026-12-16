@@ -8,6 +8,20 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — templates implemented as a creature-generation layer
+
+Asked whether the fiendish, celestial, and zombie templates were already in the corpus (they were —
+`companions.dmTemplatesById` holds all eleven with rule text in `monsterFamiliesById.creating-a-*`,
+and fiendish/celestial carry typed mechanics in `summonTemplatesById`), the applier was built on
+top: `derive_creature` / `derive_creature_from_race` in `tools/creature_templates.py` generate
+derived creature entries from monster/animal/vermin records or PC/NPC race records (the actor engine
+gains `base_facts_from_race`). Seven templates fully mechanical (zombie, skeleton, fiendish,
+celestial, half-dragon, half-celestial, half-fiend), stackable outputs, fail-closed gates, on-demand
+CLI. `companions.templatedCreaturesById` closes four CR-ranked-list rows: fiendish dire rat (1/2),
+celestial lion (4), zombie umber hulk (5), half-dragon celestial lammasu (11 — gold variety per the
+golden protector's parentage). Also corrected the fiendish `resistanceBands` transcription
+(5/10/15/20 → canon 5/5/10/10). 3,033 tests.
+
 ## 2026-12-16 — update-document follow-up rulings applied
 
 The four chapter anomalies surfaced during the ELH update ingest are ruled and applied: the

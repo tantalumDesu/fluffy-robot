@@ -413650,7 +413650,7 @@
           {
             "minHitDice": 4,
             "maxHitDice": 7,
-            "resistance": 10,
+            "resistance": 5,
             "energyTypes": [
               "cold",
               "fire"
@@ -413667,7 +413667,7 @@
           {
             "minHitDice": 8,
             "maxHitDice": 11,
-            "resistance": 15,
+            "resistance": 10,
             "energyTypes": [
               "cold",
               "fire"
@@ -413683,7 +413683,7 @@
           },
           {
             "minHitDice": 12,
-            "resistance": 20,
+            "resistance": 10,
             "energyTypes": [
               "cold",
               "fire"
@@ -612842,6 +612842,363 @@
         "Alignment": "Always neutral",
         "Advancement": "None",
         "combatHeading": true
+      }
+    },
+    "templatedCreaturesById": {
+      "fiendish-dire-rat": {
+        "id": "fiendish-dire-rat",
+        "name": "Fiendish Dire Rat",
+        "derived": true,
+        "automation": "derived",
+        "templateId": "fiendish-creature",
+        "templateName": "Fiendish Creature",
+        "templateType": "inherited",
+        "baseCreature": {
+          "id": "rat-dire",
+          "name": "Rat, Dire",
+          "source": {
+            "file": "ANIMAL COMPANIONS.txt",
+            "line": 167
+          }
+        },
+        "ruleSource": {
+          "file": "MONSTER MANUAL DEF.txt",
+          "line": 941
+        },
+        "sizeId": "small",
+        "typeAfterTemplate": "magical-beast",
+        "classificationAfter": "Small Magical Beast — derived from Rat, Dire",
+        "hitDice": {
+          "count": 1,
+          "sides": 8,
+          "bonus": "+1",
+          "hitPoints": null,
+          "derived": true
+        },
+        "hitDiceText": "1d8+1",
+        "originalHitDiceText": "1d8+1 (5 hp)",
+        "abilityScoresAfter": {
+          "str": 10,
+          "dex": 17,
+          "con": 12,
+          "int": 3,
+          "wis": 12,
+          "cha": 4
+        },
+        "abilityAdjustments": [],
+        "abilityOverrides": [
+          {
+            "operation": "set",
+            "ability": "int",
+            "value": 3,
+            "reason": "template Intelligence minimum"
+          }
+        ],
+        "naturalArmorBonusChange": null,
+        "naturalArmorAfter": null,
+        "addedAttacks": [],
+        "addedSpecialAttacks": [
+          "Smite Good (Su): 1/day, extra damage equal to HD (maximum +20) against a good foe."
+        ],
+        "addedSpecialQualities": [
+          "Darkvision out to 60 feet.",
+          "Damage reduction (see HD bands: none at 1-3 HD; 5/magic at 4-11 HD; 10/magic at 12+ HD).",
+          "Resistance to cold and fire (5 at 1-7 HD; 10 at 8+ HD).",
+          "Spell resistance equal to HD + 5 (maximum 25)."
+        ],
+        "challengeRating": "0.33",
+        "challengeRatingNote": "CR 0.33 + 0 by HD.",
+        "levelAdjustment": 2,
+        "alignmentAfter": "Always evil (any).",
+        "skills": null,
+        "feats": null,
+        "grantsSuppressed": [],
+        "recheckRules": [],
+        "eligibility": "Any corporeal aberration, animal, dragon, fey, giant, humanoid, magical beast, monstrous humanoid, ooze, plant, or vermin of nongood alignment.",
+        "eligibilityNotes": [
+          "Base alignment not stated; alignment eligibility unverified.",
+          "Corporeality not stated on the base record; assumed corporeal.",
+          "Do not recalculate Hit Dice, base attack bonus, saves, or skill points if the type changes.",
+          "If a fiendish creature gains damage reduction, its natural weapons are treated as magic weapons."
+        ]
+      },
+      "celestial-lion": {
+        "id": "celestial-lion",
+        "name": "Celestial Lion",
+        "derived": true,
+        "automation": "derived",
+        "templateId": "celestial-creature",
+        "templateName": "Celestial Creature",
+        "templateType": "inherited",
+        "baseCreature": {
+          "id": "lion",
+          "name": "Lion",
+          "source": {
+            "file": "ALTERNATIVE ANIMAL COMPANIONS.txt",
+            "line": 1374
+          }
+        },
+        "ruleSource": {
+          "file": "MONSTER MANUAL B.txt",
+          "line": 367
+        },
+        "sizeId": "large",
+        "typeAfterTemplate": "magical-beast",
+        "classificationAfter": "Large Magical Beast — derived from Lion",
+        "hitDice": {
+          "count": 5,
+          "sides": 8,
+          "bonus": "+10",
+          "hitPoints": null,
+          "derived": true
+        },
+        "hitDiceText": "5d8+10",
+        "originalHitDiceText": "5d8+10 (32 hp)",
+        "abilityScoresAfter": {
+          "str": 21,
+          "dex": 17,
+          "con": 15,
+          "int": 3,
+          "wis": 12,
+          "cha": 6
+        },
+        "abilityAdjustments": [],
+        "abilityOverrides": [
+          {
+            "operation": "set",
+            "ability": "int",
+            "value": 3,
+            "reason": "template Intelligence minimum"
+          }
+        ],
+        "naturalArmorBonusChange": null,
+        "naturalArmorAfter": null,
+        "addedAttacks": [],
+        "addedSpecialAttacks": [
+          "Smite Evil (Su): 1/day, extra damage equal to HD (maximum +20) against an evil foe."
+        ],
+        "addedSpecialQualities": [
+          "Darkvision out to 60 feet.",
+          "Damage reduction (see HD bands: none at 1-3 HD; 5/magic at 4-11 HD; 10/magic at 12+ HD).",
+          "Resistance to acid, cold, and electricity (5 at 1-7 HD; 10 at 8+ HD).",
+          "Spell resistance equal to HD + 5 (maximum 25)."
+        ],
+        "challengeRating": "4",
+        "challengeRatingNote": "CR 3 + 1 by HD.",
+        "levelAdjustment": 2,
+        "alignmentAfter": "Always good (any).",
+        "skills": null,
+        "feats": null,
+        "grantsSuppressed": [],
+        "recheckRules": [],
+        "eligibility": "Any corporeal aberration, animal, dragon, fey, giant, humanoid, magical beast, monstrous humanoid, plant, or vermin of good or neutral alignment.",
+        "eligibilityNotes": [
+          "Base alignment not stated; alignment eligibility unverified.",
+          "Corporeality not stated on the base record; assumed corporeal.",
+          "Do not recalculate Hit Dice, base attack bonus, saves, or skill points if the type changes.",
+          "If a celestial creature gains damage reduction, its natural weapons are treated as magic weapons."
+        ]
+      },
+      "zombie-umber-hulk": {
+        "id": "zombie-umber-hulk",
+        "name": "Zombie, Umber Hulk",
+        "derived": true,
+        "automation": "derived",
+        "templateId": "zombie",
+        "templateName": "Zombie",
+        "templateType": "acquired",
+        "baseCreature": {
+          "id": "umber-hulk",
+          "name": "Umber Hulk",
+          "source": {
+            "file": "MONSTER MANUAL TUVWXYZ.txt",
+            "line": 395
+          }
+        },
+        "ruleSource": {
+          "file": "MONSTER MANUAL TUVWXYZ.txt",
+          "line": 1165
+        },
+        "sizeId": "large",
+        "typeAfterTemplate": "undead",
+        "classificationAfter": "Large Undead — derived from Umber Hulk",
+        "hitDice": {
+          "count": 16,
+          "sides": 12,
+          "bonus": "",
+          "hitPoints": null,
+          "derived": true
+        },
+        "hitDiceText": "16d12",
+        "originalHitDiceText": "8d8+35 (71 hp)",
+        "abilityScoresAfter": {
+          "str": 25,
+          "dex": 11,
+          "wis": 10,
+          "cha": 1
+        },
+        "abilityAdjustments": [
+          {
+            "ability": "dex",
+            "amount": -2
+          },
+          {
+            "ability": "str",
+            "amount": 2
+          }
+        ],
+        "abilityOverrides": [
+          {
+            "operation": "remove",
+            "ability": "con"
+          },
+          {
+            "operation": "remove",
+            "ability": "int"
+          },
+          {
+            "operation": "set",
+            "ability": "cha",
+            "value": 1
+          },
+          {
+            "operation": "set",
+            "ability": "wis",
+            "value": 10
+          }
+        ],
+        "naturalArmorBonusChange": 3,
+        "naturalArmorAfter": 11,
+        "addedAttacks": [
+          {
+            "name": "Slam",
+            "damageDice": "1d8"
+          }
+        ],
+        "addedSpecialAttacks": [],
+        "addedSpecialQualities": [
+          "Damage Reduction 5/Slashing.",
+          "Single Actions Only (Ex)."
+        ],
+        "challengeRating": "5",
+        "challengeRatingNote": "CR set by Hit Dice (16 HD → 5).",
+        "levelAdjustment": null,
+        "alignmentAfter": "Always neutral evil.",
+        "skills": "A zombie has no skills.",
+        "feats": "Loses all feats of the base creature and gains Toughness.",
+        "grantsSuppressed": [
+          "all skills",
+          "all feats"
+        ],
+        "recheckRules": [
+          "Base attack bonus = 1/2 Hit Dice.",
+          "Fort +1/3 HD, Ref +1/3 HD, Will +1/2 HD + 2."
+        ],
+        "eligibility": "Any corporeal creature (other than an undead) that has a skeletal system.",
+        "eligibilityNotes": [
+          "Corporeality not stated on the base record; assumed corporeal.",
+          "Drops any Hit Dice from class levels (to a minimum of 1), doubles the Hit Dice left, and raises them to d12s.",
+          "Hit-point bonus dropped: undead have no Constitution.",
+          "Drops any Hit Dice from class levels (to a minimum of 1), doubles the Hit Dice left, and raises them to d12s.",
+          "Retains natural weapons and manufactured weapon attacks; retains none of the base creature's special attacks.",
+          "If the base creature can fly, maneuverability drops to clumsy."
+        ]
+      },
+      "half-dragon-celestial-lammasu": {
+        "id": "half-dragon-celestial-lammasu",
+        "name": "Half-Dragon Celestial Lammasu",
+        "derived": true,
+        "automation": "derived",
+        "templateId": "half-dragon",
+        "templateName": "Half-Dragon",
+        "templateType": "inherited",
+        "baseCreature": {
+          "id": "celestial-lammasu",
+          "name": "Celestial Lammasu",
+          "source": null
+        },
+        "ruleSource": {
+          "file": "MONSTER MANUAL HI.txt",
+          "line": 231
+        },
+        "sizeId": "large",
+        "typeAfterTemplate": "dragon",
+        "classificationAfter": "Large Dragon — derived from Celestial Lammasu",
+        "hitDice": {
+          "count": 7,
+          "sides": 12,
+          "bonus": "+21",
+          "hitPoints": null,
+          "derived": true
+        },
+        "hitDiceText": "7d12+21",
+        "originalHitDiceText": "7d10+21",
+        "abilityScoresAfter": {
+          "str": 31,
+          "dex": 12,
+          "con": 19,
+          "int": 18,
+          "wis": 17,
+          "cha": 16
+        },
+        "abilityAdjustments": [
+          {
+            "ability": "cha",
+            "amount": 2
+          },
+          {
+            "ability": "con",
+            "amount": 2
+          },
+          {
+            "ability": "int",
+            "amount": 2
+          },
+          {
+            "ability": "str",
+            "amount": 8
+          }
+        ],
+        "abilityOverrides": [],
+        "naturalArmorBonusChange": 4,
+        "naturalArmorAfter": null,
+        "addedAttacks": [
+          {
+            "name": "Bite",
+            "damageDice": "1d8"
+          },
+          {
+            "name": "Claw",
+            "count": 2,
+            "damageDice": "1d6",
+            "note": "Claws are the primary natural weapon."
+          }
+        ],
+        "addedSpecialAttacks": [
+          "Breath weapon (30-foot cone of fire) usable once per day, 6d8 damage; Reflex save (DC 10 + 1/2 racial HD + Con modifier) for half damage."
+        ],
+        "addedSpecialQualities": [
+          "Darkvision out to 60 feet and low-light vision.",
+          "Immunity to sleep and paralysis effects.",
+          "Immunity to fire (dragon variety)."
+        ],
+        "challengeRating": "11",
+        "challengeRatingNote": "Challenge Rating: Same as the base creature + 2 (minimum 3).",
+        "levelAdjustment": 3,
+        "alignmentAfter": "Same as the dragon variety.",
+        "skills": null,
+        "feats": null,
+        "grantsSuppressed": [],
+        "recheckRules": [],
+        "eligibility": "Any living, corporeal creature.",
+        "eligibilityNotes": [
+          "Corporeality not stated on the base record; assumed corporeal.",
+          "Racial Hit Dice raised one die size (class HD unchanged); hit points are not recalculated.",
+          "Increase the base creature's racial HD by one die size, to a maximum of d12; do not increase class HD.",
+          "A half-dragon that is Large or larger has wings and can fly at twice its base land speed (maximum 120 ft.) with average maneuverability.",
+          "Natural weapons are two claws (primary) and a bite; use the table values or the base creature's, whichever are greater."
+        ],
+        "dragonVariety": "gold"
       }
     }
   },

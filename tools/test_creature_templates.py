@@ -9,9 +9,10 @@ on every gate it states. Canon: dnd-core.json (`companions.templateCatalogue`), 
 import unittest
 
 from tools.core_cache import load_core
-from tools.creature_templates import (acquire_template, catalogue, clear_active_form,
-                                      remove_template, set_active_form,
-                                      template_contributions)
+from tools.creature_templates import (acquire_template, base_facts_from_race, catalogue,
+                                      clear_active_form, derive_creature,
+                                      derive_creature_from_race, remove_template,
+                                      set_active_form, template_contributions)
 
 CORE = load_core()
 HUMANOID = dict(creatureType='humanoid', sizeId='medium', corporeal=True,
@@ -221,6 +222,161 @@ class CompositionTest(unittest.TestCase):
                          acquisition_mode='Inherited')
         contributions = template_contributions(CORE, state, 'hero')
         self.assertEqual(contributions['energyResistance'], [])
+
+
+class DerivationTest(unittest.TestCase):
+    """Creature-entry derivation: templates as a creature-generation layer.
+
+    Cross-checks: the CR-ranked monster-list rows these derivations close —
+    'Celestial lion 4', 'Zombie, umber hulk 5', 'Fiendish dire rat 1/2' (CR
+    band +0 at 1 HD), and 'Half-dragon celestial lammasu 11' (8 +1 celestial
+    +2 half-dragon). Rule source: the Monster Manual template chapters carried
+    verbatim in companions.monsterFamiliesById.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        companions = CORE['companions']
+        cls.umber_hulk = companions['monstersById']['umber-hulk']
+        cls.rat_dire = companions['creaturesById']['rat-dire']
+        cls.lion = companions['creaturesById']['lion']
+        cls.lammasu = companions['monstersById']['lammasu']
+
+    def test_zombie_umber_hulk(self):
+        record = derive_creature(self.umber_hulk, 'zombie')
+        self.assertEqual(record['name'], 'Zombie, Umber Hulk')
+        self.assertEqual(record['id'], 'zombie-umber-hulk')
+        self.assertTrue(record['derived'])
+        # 8 racial HD doubled to 16, raised to d12; class HD (none) dropped.
+        self.assertEqual(record['hitDiceText'], '16d12')
+        self.assertEqual(record['hitDice']['count'], 16)
+        self.assertEqual(record['hitDice']['sides'], 12)
+        self.assertEqual(record['typeAfterTemplate'], 'undead')
+        scores = record['abilityScoresAfter']
+        self.assertEqual(scores['str'], 25)   # 23 + 2
+        self.assertEqual(scores['dex'], 11)   # 13 - 2
+        self.assertEqual(scores['wis'], 10)
+        self.assertEqual(scores['cha'], 1)
+        self.assertNotIn('con', scores)
+        self.assertNotIn('int', scores)
+        self.assertEqual(record['addedAttacks'],
+                         [dict(name='Slam', damageDice='1d8')])   # Large slam
+        self.assertEqual(record['naturalArmorBonusChange'], 3)    # Large +3
+        self.assertEqual(record['naturalArmorAfter'], 11)         # 8 + 3
+        self.assertIn('Damage Reduction 5/Slashing.', record['addedSpecialQualities'])
+        self.assertEqual(record['challengeRating'], '5')  # 16 HD → 15-16 band
+        self.assertEqual(record['alignmentAfter'], 'Always neutral evil.')
+        self.assertIsNone(record['levelAdjustment'])
+        self.assertIn('Toughness', record['feats'])
+        self.assertIn('Base attack bonus = 1/2 Hit Dice.', record['recheckRules'])
+        self.assertEqual(record['ruleSource'],
+                         dict(file='MONSTER MANUAL TUVWXYZ.txt', line=1165))
+
+    def test_skeleton_umber_hulk_keeps_hd_count(self):
+        record = derive_creature(self.umber_hulk, 'skeleton')
+        self.assertEqual(record['hitDiceText'], '8d12')  # no doubling
+        self.assertEqual(record['addedAttacks'],
+                         [dict(name='Claw', count=1, damageDice='1d6',
+                               note='One claw per hand; full attack uses each.')])
+        self.assertEqual(record['naturalArmorAfter'], 2)  # set to Large +2
+        self.assertEqual(record['abilityScoresAfter']['dex'], 15)
+        self.assertIn('Immunity to Cold (Ex).', record['addedSpecialQualities'])
+        self.assertIn('Damage Reduction 5/Bludgeoning.', record['addedSpecialQualities'])
+        self.assertEqual(record['challengeRating'], '4')  # 8-9 HD band
+
+    def test_fiendish_dire_rat(self):
+        record = derive_creature(self.rat_dire, 'fiendish-creature',
+                                 name='Fiendish Dire Rat')
+        self.assertEqual(record['id'], 'fiendish-dire-rat')
+        self.assertEqual(record['typeAfterTemplate'], 'magical-beast')
+        self.assertEqual(record['hitDiceText'], '1d8+1')  # not recalculated
+        self.assertEqual(record['abilityScoresAfter']['int'], 3)  # Int floor
+        self.assertEqual(record['challengeRating'], '0.33')  # +0 at 1 HD
+        self.assertEqual(record['levelAdjustment'], 2)
+        self.assertIn('Smite Good (Su)', record['addedSpecialAttacks'][0])
+        self.assertIn('Resistance to cold and fire (5 at 1-7 HD',
+                      ' '.join(record['addedSpecialQualities']))
+        self.assertIn('Spell resistance equal to HD + 5 (maximum 25).',
+                      record['addedSpecialQualities'])
+        self.assertEqual(record['templateType'], 'inherited')
+
+    def test_celestial_lion_matches_list_cr(self):
+        record = derive_creature(self.lion, 'celestial-creature')
+        self.assertEqual(record['name'], 'Celestial Lion')
+        self.assertEqual(record['challengeRating'], '4')  # CR 3 +1 at 5 HD
+        self.assertEqual(record['typeAfterTemplate'], 'magical-beast')
+        self.assertIn('Smite Evil (Su)', record['addedSpecialAttacks'][0])
+        self.assertIn('Resistance to acid, cold, and electricity (5 at 1-7 HD',
+                      ' '.join(record['addedSpecialQualities']))
+
+    def test_half_dragon_celestial_lammasu_stacks(self):
+        celestial = derive_creature(self.lammasu, 'celestial-creature')
+        record = derive_creature(celestial, 'half-dragon', dragonVariety='silver')
+        self.assertEqual(record['name'], 'Half-Dragon Celestial Lammasu')
+        self.assertEqual(record['challengeRating'], '11')  # 8 +1 +2
+        self.assertEqual(record['hitDiceText'], '7d12+21')  # d10 → d12
+        self.assertEqual(record['typeAfterTemplate'], 'dragon')
+        scores = record['abilityScoresAfter']
+        self.assertEqual((scores['str'], scores['con'], scores['int'], scores['cha']),
+                         (31, 19, 18, 16))
+        self.assertEqual(record['dragonVariety'], 'silver')
+        breath = ' '.join(record['addedSpecialAttacks'])
+        self.assertIn('30-foot cone of cold', breath)
+        self.assertIn('6d8', breath)
+        self.assertEqual(record['levelAdjustment'], 3)
+        self.assertEqual(record['baseCreature']['name'], 'Celestial Lammasu')
+
+    def test_base_record_is_never_mutated(self):
+        import copy
+        pristine = copy.deepcopy(self.umber_hulk)
+        derive_creature(self.umber_hulk, 'zombie')
+        self.assertEqual(self.umber_hulk, pristine)
+
+    def test_race_derivation_half_dragon(self):
+        record = derive_creature_from_race('human', 'half-dragon',
+                                           dragonVariety='red')
+        self.assertEqual(record['baseKind'], 'race')
+        self.assertEqual(record['baseRace']['id'], 'human')
+        self.assertEqual(record['typeAfterTemplate'], 'dragon')
+        self.assertEqual(record['levelAdjustment'], 3)  # race 0 + template 3
+        self.assertEqual(record['abilityAdjustments'],
+                         [dict(ability='cha', amount=2), dict(ability='con', amount=2),
+                          dict(ability='int', amount=2), dict(ability='str', amount=8)])
+        self.assertIn('30-foot cone of fire',
+                      ' '.join(record['addedSpecialAttacks']))
+
+    def test_race_derivation_zombie_mindless(self):
+        record = derive_creature_from_race('human', 'zombie')
+        self.assertEqual(record['typeAfterTemplate'], 'undead')
+        self.assertEqual(record['levelAdjustment'], '—')
+        operations = {(o['operation'], o['ability']) for o in record['abilityOverrides']}
+        self.assertEqual(operations, {('remove', 'con'), ('remove', 'int'),
+                                      ('set', 'wis'), ('set', 'cha')})
+
+    def test_race_base_facts_feed_the_actor_engine(self):
+        facts = base_facts_from_race('human')
+        self.assertEqual(facts['creatureType'], 'humanoid')
+        state = {}
+        acquire_template(CORE, state, 'hero', 'zombie',
+                         base_facts=facts, acquisition_mode='Acquired')
+        contributions = template_contributions(CORE, state, 'hero')
+        self.assertEqual(contributions['creatureTypeOverride']['typeId'], 'undead')
+
+    def test_derivation_fails_closed(self):
+        zombie = derive_creature(self.umber_hulk, 'zombie')
+        with self.assertRaisesRegex(ValueError, 'does not apply to undead'):
+            derive_creature(zombie, 'zombie')
+        with self.assertRaisesRegex(ValueError, 'dragonVariety'):
+            derive_creature(self.lammasu, 'half-dragon')
+        with self.assertRaisesRegex(ValueError, 'does not apply to good'):
+            derive_creature(self.rat_dire, 'fiendish-creature',
+                            baseAlignmentAxis='good')
+        weak = dict(self.rat_dire, name='Weak beast',
+                    abilityScores=dict(str=10, dex=10, con=10, int=2, wis=10, cha=10))
+        with self.assertRaisesRegex(ValueError, 'Intelligence 4 or higher'):
+            derive_creature(weak, 'half-celestial')
+        with self.assertRaisesRegex(ValueError, 'No derivation rules'):
+            derive_creature(self.rat_dire, 'not-a-template')
 
 
 if __name__ == '__main__':

@@ -138,6 +138,41 @@ exception or policy change requires a new decision.
 | **Missing statistics and replacement choices** | Keep unavailable base ranks, saves, HD rolls, or training facts explicitly unknown; don't reverse-engineer ranks from a listed total or invent choices. Record companion bonus-HD choices once and suppress/reactivate them as master progression changes. If a companion, familiar, or special mount is replaced, its individual gear, training, choices, and damage do not transfer to the new creature. Only source-defined master benefits or restrictions carry over. Confirm any exceptions you want. |
 | **Load and concurrent assignments**            | Count a rider, tack, packs, and carried cargo once against the creature's carrying limit and subtract that weight from pulling capacity. Ordinary riding may coexist with pulling; actual combat riding may not, regardless of training.                                                                                                                                                                                                                                                                    |
 
+## Templated creature derivation
+
+Templates are now a creature-generation layer, both for PC/NPC race bases and for
+monster/animal/vermin entries. Two halves share `tools/creature_templates.py`:
+
+- **Actor overlay engine** (pre-existing): `acquire_template` / `template_contributions` compose
+  template layers into the race `effective` shape for a character build; `base_facts_from_race`
+  adapts a `progression.races` record to those gates, so PC/NPC races flow through the same
+  eligibility checks.
+- **Creature-entry derivation** (new): `derive_creature(base, template_id, …)` generates a derived
+  creature entry from any corpus creature record, and `derive_creature_from_race` does the same for
+  PC/NPC race bases. Outputs are stackable (the derived record is itself a valid base), the base
+  record is never mutated, and every delta is typed from the MM template-chapter rule text carried
+  in `companions.monsterFamiliesById` (`creating-a-zombie` MONSTER MANUAL TUVWXYZ.txt:1165,
+  `creating-a-skeleton` MONSTER MANUAL S.txt:361, `creating-a-fiendish-creature` MONSTER MANUAL
+  DEF.txt:941, `creating-a-celestial-creature` MONSTER MANUAL B.txt:367, `creating-a-half-dragon`
+  MONSTER MANUAL HI.txt:231, `creating-a-half-celestial` :153, `creating-a-half-fiend` :338). Fully
+  mechanical appliers: zombie, skeleton, fiendish, celestial, half-dragon (needs `dragonVariety` —
+  fail-closed), half-celestial, half-fiend. Gates refuse positively-known misfits and carry
+  unverifiable facts as notes. On-demand CLI:
+  `python tools/creature_templates.py derive <template> <base-id> [--variety gold] [--race]`.
+
+`companions.templatedCreaturesById` materializes the four template-applied rows of the CR-ranked
+monster list: `fiendish-dire-rat` (1/2), `celestial-lion` (4), `zombie-umber-hulk` (5),
+`half-dragon-celestial-lammasu` (11). The stacked lammasu derivation reproduces the list CR exactly
+(8 base +1 celestial +2 half-dragon); the half-dragon step uses **gold** because the golden
+protector (MONSTER MANUAL JKL.txt:229) is "Child of a celestial lammasu and a gold dragon" — the
+list row itself states no variety (noted on the record).
+
+**Typed-data correction (2026-12-16):** the fiendish `resistanceBands` in
+`tools/summon_templates.py` read 5/10/15/20; the MM fiendish table mirrors the celestial one
+(5/5/10/10 — MONSTER MANUAL DEF.txt:941). Corrected, with pins in `test_summon.py` (the elephant
+band pin that asserted 15 updated to the canon value) and `test_summon_creatures.py`
+(`ResistanceBandCanonTest`).
+
 ## Current coverage
 
 - The structural audit finds no missing IDs from the `RULES.txt` index and no errors in its checked

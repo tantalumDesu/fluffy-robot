@@ -26,14 +26,19 @@ def catalog():
                  energyTypes=['acid', 'cold', 'electricity'],
                  damageReduction=dict(amount=10, bypassAnyOf=[['magic']])),
         ],
+        # The MM fiendish table mirrors the celestial one (MM p107): 1-3 HD
+        # resist 5; 4-7 HD resist 5 and DR 5/magic; 8-11 HD resist 10 and
+        # DR 5/magic; 12+ HD resist 10 and DR 10/magic. An earlier pass typed
+        # 5/10/15/20 here; the canon text in monsterFamiliesById
+        # (creating-a-fiendish-creature) wins.
         'fiendish-creature': [
             dict(maxHitDice=3, resistance=5, energyTypes=['cold', 'fire'],
                  damageReduction=None),
-            dict(minHitDice=4, maxHitDice=7, resistance=10, energyTypes=['cold', 'fire'],
+            dict(minHitDice=4, maxHitDice=7, resistance=5, energyTypes=['cold', 'fire'],
                  damageReduction=dict(amount=5, bypassAnyOf=[['magic']])),
-            dict(minHitDice=8, maxHitDice=11, resistance=15, energyTypes=['cold', 'fire'],
+            dict(minHitDice=8, maxHitDice=11, resistance=10, energyTypes=['cold', 'fire'],
                  damageReduction=dict(amount=5, bypassAnyOf=[['magic']])),
-            dict(minHitDice=12, resistance=20, energyTypes=['cold', 'fire'],
+            dict(minHitDice=12, resistance=10, energyTypes=['cold', 'fire'],
                  damageReduction=dict(amount=10, bypassAnyOf=[['magic']])),
         ],
     }

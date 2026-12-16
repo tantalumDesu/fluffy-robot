@@ -129,7 +129,9 @@ class SummonTemplateTest(unittest.TestCase):
         result = apply_summon_template(CORE, self.creatures['elephant'], 'fiendish-creature',
                                        base_alignment_axis='neutral')
         applied = result['applied']
-        self.assertEqual(applied['energyResistance'], {'cold': 15, 'fire': 15})
+        # MM p107 mirrors the celestial table: 8-11 HD resists 10 (an earlier
+        # pass typed 15 here; the canon template text wins).
+        self.assertEqual(applied['energyResistance'], {'cold': 10, 'fire': 10})
         self.assertEqual(applied['damageReduction'], dict(amount=5, bypassAnyOf=[['magic']]))
         self.assertTrue(applied['naturalWeaponsCountAsMagic'])
         self.assertEqual((applied['spellResistance'], applied['challengeRatingAdjustment']),
