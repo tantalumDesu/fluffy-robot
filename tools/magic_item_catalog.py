@@ -152,7 +152,7 @@ def catalog(lines, source, slug, items):
     belt_base_source, belt_base = find(epic_file, r'a belt of giant strength \(\+6\) costs 1,000 x \(6 x 6\), or ([\d,]+) gp')
     belt_epic_source, belt_epic = find(epic_file, r'1,000 x \(8 x 8\) x (\d+), or ([\d,]+) gp')
     belt_combo_source, belt_combo = find(epic_file, r'plus ([\d,]+) gp for the Constitution enhancement \(doubled from ([\d,]+) gp because')
-    belt_total_source, belt_total = find(epic_file, r'for a total of ([\d,]+) gp, Only multiply')
+    belt_total_source, belt_total = find(epic_file, r'for a total of ([\d,]+) gp\. Only multiply')
     xp_item_source, xp_item = find(epic_file, r'other than scrolls, divide the market price by (\d+), then add ([\d,]+) XP')
     xp_scroll_source, xp_scroll = find(epic_file, r'For epic scrolls, divide the market price by (\d+) \(as normal for creating a nonepic scroll\), then add ([\d,]+) XP')
     ring_source, ring = find(epic_file, r'ring of epic protection \+(\d+) has a market price of ([\d,]+) gp')
@@ -195,7 +195,12 @@ def catalog(lines, source, slug, items):
                            divisor=int(scroll_xp[2]), quotientXp=gp(scroll_xp[3]), flatXp=gp(scroll_xp[4]),
                            xpCost=gp(scroll_xp[5]))],
             sources=[xp_item_source, xp_scroll_source, ring_source, ring_xp_source,
-                     scroll_price_source, scroll_xp_source]))
+                     scroll_price_source, scroll_xp_source]),
+        epicWeapon=dict(
+            definition='Epic weapons are any weapon with >+10 effective enhancement bonus.',
+            rule=dict(effectiveEnhancementBonusMoreThan=10),
+            provenance=('user adjudication 2026-12-16 (fills the corpus gap: the DR rules '
+                        'reference "epic weapon" but the term is never defined in the corpus)')))
     bind_traits(effects, slug)
     pricing = price_catalog(lines, source, slug, items, effects, caps)
     creation = dict(status='partial-canon', pricing=pricing, recipesById=recipes, materialsById=materials, effectsById=effects,

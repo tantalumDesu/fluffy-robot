@@ -65,7 +65,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Axe of the Dwarvish Lords
 
-`axe-of-the-dwarvish-lords` — CREATING EPIC MAGIC ITEMS.txt line 1507.
+`axe-of-the-dwarvish-lords` — CREATING EPIC MAGIC ITEMS.txt line 1509.
 
 > Axe of the Dwarvish Lords: According to dwarven legend, this axe is the last survivor of the Five
 > Great Tools forged by the First King of the Dwarves. Over the generations, the Axe of the Dwarfish
@@ -91,7 +91,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Codex of the Infinite Planes
 
-`codex-of-the-infinite-planes` — CREATING EPIC MAGIC ITEMS.txt line 1511.
+`codex-of-the-infinite-planes` — CREATING EPIC MAGIC ITEMS.txt line 1513.
 
 > Codex of the Infinite Planes: The origin of this mighty tome supposedly predates the development
 > of written language among humans. Also known as Yagrax's Tome, the Codex of the Infinite Planes
@@ -132,7 +132,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Cup and Talisman of Al'Akbar
 
-`cup-and-talisman-of-alakbar` — CREATING EPIC MAGIC ITEMS.txt line 1519.
+`cup-and-talisman-of-alakbar` — CREATING EPIC MAGIC ITEMS.txt line 1521.
 
 > Cup and Talisman of Al'Akbar: These holy relics were carried by the demigod Al'Akbar during his
 > mortal days. To this day, the followers of that deity search the lands to recover these relics,
@@ -160,7 +160,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Everfull Purse
 
-`everfull-purse` — CREATING EPIC MAGIC ITEMS.txt line 1464.
+`everfull-purse` — CREATING EPIC MAGIC ITEMS.txt line 1466.
 
 > Everfull Purse: This leather belt pouch has the power to turn a single gold coin into many
 > overnight. If a single gold piece is placed in the everfull purse at sunset will be replaced at
@@ -169,7 +169,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Eye of Gruumsh
 
-`eye-of-gruumsh` — CREATING EPIC MAGIC ITEMS.txt line 1523.
+`eye-of-gruumsh` — CREATING EPIC MAGIC ITEMS.txt line 1525.
 
 > Eye of Gruumsh: This lump of rock has a marquis-cut black sapphire set in its center, making it
 > appear similar to a large eye. Ore legends claim that the rock is actually the petrified eye of
@@ -185,16 +185,16 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Golem Armor
 
-`golem-armor` — CREATING EPIC MAGIC ITEMS.txt line 1525.
+`golem-armor` — CREATING EPIC MAGIC ITEMS.txt line 1527.
 
 > Golem Armor: This enormous suit of black iron +10 full plate armor increases the wearer's size by
 > one category (to a maximum of Colossal). The wearer gains a +10 enhancement bonus to Strength and
 > is rendered immune to mind-affecting effects, poison, disease, and similar effects. He is not
 > subject to critical hits, subdual damage, ability damage, energy drain, or death from massive
 > damage. Unlike the iron golem after which the armor is modeled, Golem Armor is immune to rust
-> attacks. The wearer of Golem Armor gains damage reduction 50/+3. He also cannot regain hit points
-> by any means (mundane or magical) while the armor is worn. It requires 1 hour to don or extract
-> oneself from Golem Armor.
+> attacks. The wearer of Golem Armor gains damage reduction 15/adamantine. He also cannot regain hit
+> points by any means (mundane or magical) while the armor is worn. It requires 1 hour to don or
+> extract oneself from Golem Armor.
 
 ### Hammer of Thunderbolts
 
@@ -209,7 +209,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Invulnerable Coat of Arnd
 
-`invulnerable-coat-of-arnd` — CREATING EPIC MAGIC ITEMS.txt line 1527.
+`invulnerable-coat-of-arnd` — CREATING EPIC MAGIC ITEMS.txt line 1529.
 
 > Invulnerable Coat of Arnd: When humanity was young, a nation in the distant west found itself
 > under the foot of a tyrannical wizard-king, one of the first to master the arcane arts. Seeing the
@@ -220,7 +220,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Iron Gauntlet of Hextor
 
-`iron-gauntlet-of-hextor` — CREATING EPIC MAGIC ITEMS.txt line 1531.
+`iron-gauntlet-of-hextor` — CREATING EPIC MAGIC ITEMS.txt line 1533.
 
 > Iron Gauntlet of Hextor: This right-handed gauntlet of black iron was worn by Hextor in his first
 > battle against his half-brother Heironeous and was imbued with a fraction of his power and
@@ -229,7 +229,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 > urges. The Gauntlet grants a +8 enhancement bonus to Strength. The wearer doubles the damage bonus
 > on any smite attacks he makes. If the wearer has the Leadership feat, the wearer's Leadership
 > score increases by +4, but the wearer can never attract or keep followers or cohorts who are good
-> or chaotic. Once per day, the wielder can use implosion as a 20th-level caster (DC 23).  The Iron
+> or chaotic. Once per day, the wielder can use implosion as a 20th-level caster (DC 23). The Iron
 > Gauntlet of Hextor is intelligent (Int 13, Wis 18, Cha 24, Ego 26) and lawful evil. It can
 > communicate telepathically with its wearer, though it cannot speak. It will always seek to
 > dominate any wearer who isn't lawful evil, forcing such an owner to commit lawful evil deeds (or
@@ -237,7 +237,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Libram of Gainful Conjuration
 
-`libram-of-gainful-conjuration` — CREATING EPIC MAGIC ITEMS.txt line 1467.
+`libram-of-gainful-conjuration` — CREATING EPIC MAGIC ITEMS.txt line 1469.
 
 > Libram of Gainful Conjuration: This mystic book is of great value to arcane spellcasters of good
 > alignment (LG, NG, CG). Study of the work requires one week. Upon completion, the good arcane
@@ -256,7 +256,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Libram of Ineffable Damnation
 
-`libram-of-ineffable-damnation` — CREATING EPIC MAGIC ITEMS.txt line 1471.
+`libram-of-ineffable-damnation` — CREATING EPIC MAGIC ITEMS.txt line 1473.
 
 > Libram of Ineffable Damnation: This mystic book is of great value to arcane spellcasters of evil
 > alignment (LE, NE, CE). Study of the work requires one week. Upon completion, the evil arcane
@@ -274,7 +274,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Libram of Silver Magic
 
-`libram-of-silver-magic` — CREATING EPIC MAGIC ITEMS.txt line 1474.
+`libram-of-silver-magic` — CREATING EPIC MAGIC ITEMS.txt line 1476.
 
 > Libram of Silver Magic: This mystic book is of great value to arcane spellcasters of neutral
 > alignment (LN, N, CN). Study of the work requires one week. Upon completion, the neutral arcane
@@ -292,7 +292,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Manual of Puissant Skill at Arms
 
-`manual-of-puissant-skill-at-arms` — CREATING EPIC MAGIC ITEMS.txt line 1477.
+`manual-of-puissant-skill-at-arms` — CREATING EPIC MAGIC ITEMS.txt line 1479.
 
 > Manual of Puissant Skill at Arms: This treatise contains expert advice and instruction in the arts
 > of combat. Any barbarian, fighter, monk, paladin, or ranger who spends one week studying the
@@ -308,7 +308,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Manual of Stealthy Pilfering
 
-`manual-of-stealthy-pilfering` — CREATING EPIC MAGIC ITEMS.txt line 1483.
+`manual-of-stealthy-pilfering` — CREATING EPIC MAGIC ITEMS.txt line 1485.
 
 > Manual of Stealthy Pilfering: This guide thievery grants any rogue who spends a week studying its
 > lessons a +1 inherent bonus to Dexterity and experience points sufficient to place him halfway
@@ -321,7 +321,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Olidammara's Dice
 
-`olidammaras-dice` — CREATING EPIC MAGIC ITEMS.txt line 1486.
+`olidammaras-dice` — CREATING EPIC MAGIC ITEMS.txt line 1488.
 
 > Olidammara's Dice: This pair of yellowed ivory cubes appears much like any other pair of typical
 > (6-sided) dice, though in place of the "1" spot is Olidammara's symbol, the mask of comedy and
@@ -344,7 +344,7 @@ generation table; the profiles carry the prose facts and machines land per item 
 
 ### Ring of Gaxx
 
-`ring-of-gaxx` — CREATING EPIC MAGIC ITEMS.txt line 1533.
+`ring-of-gaxx` — CREATING EPIC MAGIC ITEMS.txt line 1535.
 
 > Ring of Gaxx: This strangely crafted platinum ring of unknown origin is set with a gem of nine
 > facets, each one inscribed with a different incomprehensible rune. Each day at sunrise, the gem

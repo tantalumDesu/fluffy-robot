@@ -66,7 +66,7 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 - 15 epic weapon special abilities typed with trailer fields; 12 specific weapons typed with their
   creation trailers (Backstabber through Everwhirling Chain).
 - Held rows are flagged `heldTranscription` in the typed data rather than silently normalized (the
-  Table 4–15 `98–100 Roll twice again 2` row lost its tab).
+  Table 4–15 `98–100 Roll twice again 2` (row is at `:442`) row lost its tab).
 
 ## Slice 3 — typed facts (`inventory.epicMagicItems.armor`)
 
@@ -109,28 +109,29 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 
 ## Transcription anomalies (held, never silently fixed)
 
-| Line        | Anomaly                                                                             | Note                                                                                                                             |
-| ----------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `:11`       | `for a total of 712,000 gp, Only multiply`                                          | comma where a sentence break belongs                                                                                             |
-| `:11`       | `Constitution, would cost`                                                          | extra comma                                                                                                                      |
-| `:242`      | `appear demonic, The helmet`                                                        | comma where a sentence break belongs                                                                                             |
-| `:49`       | `Rods (Table 4–1 9)` (space inside the number 4–19)                                 | **resolved 2026-12-15** — user ruling: it is Table 4–19; canon fixed                                                             |
-| `:789`      | `An epic scroll contains ids spells.`                                               | garbled spell count; unresolvable from the corpus — held                                                                         |
-| `:1179`     | `Craft Wondrous Item. Craft Epic Wondrous Item`                                     | period where the list comma belongs (other rows use a comma)                                                                     |
-| `:1207`     | `gp (+12);` + two spaces + `Weight: —.`                                             | double space                                                                                                                     |
-| `:1531`     | `(DC 23).` + two spaces + `The Iron Gauntlet`                                       | double space                                                                                                                     |
-| `:25`       | `Armor, Shields. Rings, Rods, Staffs, Wondrous Items:`                              | period where the list comma belongs                                                                                              |
-| `:42`       | `…in Chapter 8 of the DUNGEON MASTER's Guide.`                                      | step 4's opening parenthesis is never closed                                                                                     |
-| `:207`      | `21st(20/+4)` in the Great Invulnerability trailer                                  | missing space after `21st`                                                                                                       |
-| `:256`      | `11–80\tRed\tCone of fire` in the Celestial Battalion color table                   | range garble — overlaps 61–70 and duplicates 71–80's slot (the Dragonskin table's `71–80` row confirms the intended range); held |
-| `:357`      | `Axe, ore double 3` in Table 4–13                                                   | `ore` reads as `orc` (orc double axe)                                                                                            |
-| `:440`      | `then rol1 again on this table` in Table 4–15                                       | `rol1` reads as `roll`                                                                                                           |
-| `:443`      | `98–100 Roll twice again 2` in Table 4–15                                           | row missing its tab; typed as a held row                                                                                         |
-| `:476`      | `79–64\tFinaldeath` in Table 4–17                                                   | reversed range (the ladder implies 79–84); pinned held                                                                           |
-| `:614–:615` | Table 4–18 jumps `14–15` → `19–23`                                                  | d% 16–18 has no row (gap held)                                                                                                   |
-| `:685–:686` | Table 4–19 rows `01–08` then `05–16`                                                | overlapping ranges (one bound wrong); held                                                                                       |
-| `:651`      | Epic Protection trailer: `Caster Level: 20th:`, `1,280,000 gp (+3)`, `1,620.000 gp` | colon for semicolon; `(+3)` reads as `(+8)`; period for comma                                                                    |
-| `:769`      | `or At the effects of a nightmare spell` in Nightmares                              | garbled verb phrase                                                                                                              |
+| Line        | Anomaly                                                                             | Note                                                                                                                                                   |
+| ----------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `:11`       | `for a total of 712,000 gp, Only multiply`                                          | comma replaced with a period (**resolved 2026-12-16**, user ruling)                                                                                    |
+| `:11`       | `Constitution, would cost`                                                          | extra comma dropped (**resolved 2026-12-16**, user ruling)                                                                                             |
+| `:242`      | `appear demonic, The helmet`                                                        | comma replaced with a period (**resolved 2026-12-16**, user ruling)                                                                                    |
+| `:49`       | `Rods (Table 4–1 9)` (space inside the number 4–19)                                 | **resolved 2026-12-15** — user ruling: it is Table 4–19; canon fixed                                                                                   |
+| `:789`      | `An epic scroll contains ids spells.`                                               | **resolved 2026-12-16** — user ruling: `An epic scroll contains 1d8 spells.`; canon fixed                                                              |
+| `:1179`     | `Craft Wondrous Item. Craft Epic Wondrous Item`                                     | period replaced with a comma (**resolved 2026-12-16**, user ruling)                                                                                    |
+| `:1207`     | `gp (+12);` + two spaces + `Weight: —.`                                             | double space collapsed (**resolved 2026-12-16**, user ruling)                                                                                          |
+| `:1531`     | `(DC 23).` + two spaces + `The Iron Gauntlet`                                       | double space collapsed (**resolved 2026-12-16**, user ruling)                                                                                          |
+| `:25`       | `Armor, Shields. Rings, Rods, Staffs, Wondrous Items:`                              | period replaced with a comma (**resolved 2026-12-16**, user ruling)                                                                                    |
+| `:42`       | `…in Chapter 8 of the DUNGEON MASTER's Guide.`                                      | **resolved 2026-12-16** — paren closed (`Guide).`); canon fixed                                                                                        |
+| `:207`      | `21st(20/+4)` in the Great Invulnerability trailer                                  | missing space added (**resolved 2026-12-16**, user ruling)                                                                                             |
+| `:256`      | `11–80\tRed\tCone of fire` in the Celestial Battalion color table                   | **resolved 2026-12-16** — user ruling: the row is `71–80`; canon fixed                                                                                 |
+| `:357`      | `Axe, ore double 3` in Table 4–13                                                   | **resolved 2026-12-16** — `ore` is `orc`; canon fixed                                                                                                  |
+| `:440`      | `then rol1 again on this table` in Table 4–15                                       | **resolved 2026-12-16** — `rol1` is `roll`; canon fixed                                                                                                |
+| `:443`      | `98–100 Roll twice again 2` (row is at `:442`) in Table 4–15                        | **resolved 2026-12-16** — row re-tabbed; canon fixed                                                                                                   |
+| `:476`      | `79–64\tFinaldeath` in Table 4–17                                                   | **resolved 2026-12-16** — user ruling: the range is `79–84`; canon fixed                                                                               |
+| `:614–:615` | Table 4–18 jumps `14–15` → `19–23`                                                  | **resolved 2026-12-16** — user ruling: `14–15` is `14–18`; canon fixed                                                                                 |
+| `:685–:686` | Table 4–19 rows `01–08` then `05–16`                                                | **resolved 2026-12-16** — user ruling: `05–16` is `09–16`; canon fixed                                                                                 |
+| `:651`      | Epic Protection trailer: `Caster Level: 20th:`, `1,280,000 gp (+3)`, `1,620.000 gp` | **resolved 2026-12-16** — `20th:`, `(+3)`, `1,620.000` corrected to `20th;`, `(+8)`, `1,620,000`; canon fixed                                          |
+| `:769`      | `or At the effects of a nightmare spell` in Nightmares                              | **resolved 2026-12-16** — user ruling: `or suffer the effects of a nightmare spell`; canon fixed                                                       |
+| ruling      | Epic weapon definition (corpus gap)                                                 | **adjudicated 2026-12-16** — "Epic weapons are any weapon with >+10 effective enhancement bonus." typed as `magicItemCreation.epicCrafting.epicWeapon` |
 
 The slice-1 typed facts read the held-verbatim text; the `712,000 gp, Only multiply` anchor asserts
 the anomaly is still present (a silent fix would fail the build's expectations loudly only through

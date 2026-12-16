@@ -8,6 +8,45 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — update-document follow-up rulings applied
+
+The four chapter anomalies surfaced during the ELH update ingest are ruled and applied: the
+Axiomatic Power `but they cannot be` garble and the Unholy Power `+3d6` spacing fixed; the Rapid
+Healing ring's lost heading restored before its orphan trailer (entry reattached, its printed
+description still lost to the transcription - absence pinned); and the Universal Elemental
+Resistance, Minor rename/price rule kept **active-pending** per the owner, to be applied when the
+entry arrives with the upcoming epic level monsters content.
+
+## 2026-12-16 — Epic Level Handbook update document ingested
+
+The uploaded ELH update document checked for errors first (12 findings ruled on inline), then
+implemented end to end. `EPIC LEVEL HANDBOOK UPDATE.txt` normalized per the rulings (two monster
+spellings corrected, two typos, a stray paren, a missing tab, unwraps, table normalization); ledger
+in EPIC-HANDBOOK-UPDATE-AUDIT.md. The Epic Magic Items section applied to the chapter per the errata
+precedent: Great Invulnerability's DR tiers rebuilt (10/magic, 15/magic, 5/epic, 10/epic), Chaotic
+Power and Lawful Power renamed (anarchic/axiomatic power) with the four alignment lines, Unerring
+Accuracy and Ironskin rewritten, the universal energy resistance and immunity renames with prices,
+the rod and artifact DR changes, and the staffs and intelligent items rules notes. The Minor
+resistance ring update is not-held (no such entry in the chapter).
+
+Typed: 11 epic prestige-class progressions, the epic skills reassignments and Scry conversions, the
+18-row feats revision table with 19 blocks (Improved Ki Strike cross-links the adjudicated
+epic-weapon definition), the epic monster updates (cold/fire subtypes, Overcoming Damage Reduction,
+Ruin Swarm), and the generic 3.0-to-3.5 skill and feat conversion tables. Four chapter anomalies
+found en route are held and ledgered. 13 new pins (3,021 tests total).
+
+## 2026-12-16 — epic magic items adjudication: held anomalies resolved, epic weapon defined
+
+Owner rulings cleared the anomaly backlog in one pass: all eighteen held transcription garbles in
+CREATING EPIC MAGIC ITEMS.txt fixed and pinned (punctuation and spacing typos; the four table ladder
+repairs - 71-80 in the Celestial Battalion color table, 79-84 for Finaldeath, 14-18 in Table 4-18,
+09-16 in Table 4-19; the step-4 parenthesis; the re-tabbed 98-100 row; the Epic Protection trailer's
+20th; / (+8) / 1,620,000; and the ruled texts 'An epic scroll contains 1d8 spells' and 'or suffer
+the effects of a nightmare spell'). The corpus gap closed too: epic weapons are any weapon with >+10
+effective enhancement bonus, typed as `magicItemCreation.epicCrafting.epicWeapon` with its
+adjudication provenance. The ledger marks every row resolved 2026-12-16. All 3,008 tests green.
+Next: the Epic Level Handbook update document.
+
 ## 2026-12-15 — epic magic items intake, slice 7 of 7: artifacts typed
 
 `inventory.artifactsById` extended with the chapter's fifteen artifacts (7 minor, 8 major), merged

@@ -37,6 +37,7 @@ if __package__:
     from .effect_policy import POLICY, annotate
     from .condition_cures import catalog as cure_catalog
     from .statblock_fields import damage_reduction_kind
+    from .epic_handbook_update import catalog as epic_handbook_update_catalog
     from .epic_magic_items import (artifacts_epic, catalog as epic_magic_items_catalog,
                                 intelligent_items_epic)
     from . import summon_templates
@@ -104,6 +105,7 @@ else:
     from effect_policy import POLICY, annotate
     from condition_cures import catalog as cure_catalog
     from statblock_fields import damage_reduction_kind
+    from epic_handbook_update import catalog as epic_handbook_update_catalog
     from epic_magic_items import (artifacts_epic, catalog as epic_magic_items_catalog,
                                intelligent_items_epic)
     import summon_templates
@@ -3897,6 +3899,10 @@ def build(old):
                                   summonCreaturesById=summon_creatures,
                                   improvedFamiliarOptionsById=improved_familiars,
                                   outsidersById=outsider_creatures)
+    update = epic_handbook_update_catalog(lines, source)
+    groups['progression']['epicPrestigeProgressionsById'] = update['prestigeProgressionsById']
+    groups['skills']['epicUpdate'] = update['epicSkills']
+    groups['skills']['conversion30to35'] = update['conversion30to35']['skills']
     result = dict(schemaVersion=2, meta=meta, **groups,
                 treasure=treasure_table_catalog(lines('TREASURE TABLES.txt'), source,
                                                 items=items, wondrous_rows=wondrous_tables['rowsById'],
@@ -3977,6 +3983,10 @@ def build(old):
 
     result['ruleTooltips'] = build_tooltips(result)
     stamp_damage_reduction_kinds(result)
+    result['feats']['epicUpdate'] = update['epicFeats']
+    result['feats']['conversion30to35'] = update['conversion30to35']['feats']
+    result['companions']['epicMonsterUpdate'] = update['epicMonsters']
+    result['inventory']['epicMagicItems']['updateApplied'] = update['magicItems']
     return result
 
 
