@@ -58,10 +58,26 @@ _Note: consumption count unstated in prose — not invented (audit)._
 > Universal Solvent: This substance has the unique property of being able to dissolve sovereign glue
 > and tanglefoot bags. Applying the solvent is a standard action.
 
-## Artifacts (13)
+## Artifacts (28)
 
 _Note: artifacts enter campaigns only by deliberate choice — the source explicitly omits a
 generation table; the profiles carry the prose facts and machines land per item (audit)._
+
+### Axe of the Dwarvish Lords
+
+`axe-of-the-dwarvish-lords` — CREATING EPIC MAGIC ITEMS.txt line 1507.
+
+> Axe of the Dwarvish Lords: According to dwarven legend, this axe is the last survivor of the Five
+> Great Tools forged by the First King of the Dwarves. Over the generations, the Axe of the Dwarfish
+> Lords has appeared and disappeared dozens of times, its reappearance always anguring great change
+> and upheaval among the dwarves. This +6 keen throwing goblinoid bane dwarven waraxe is crafted so
+> that the back end of the axe head resembles an erupting volcano, with the flames forming the
+> head's jigged prongs. Any dwarf who holds it doubles the range of his darkvision. Any nondwarf who
+> grasps the Axe takes 2 points of temporary Charisma damage; these points cannot be healed or
+> restored in any way while the Axe is held. The current owner of the Axe gains a +10 bonus on Craft
+> (armorsmithing, blacksmithing, gemcutting, stonemasonry, and weaponsmithing) checks. The wielder
+> of the Axe can summon an elder earth elemental (as summon monster IX; duration 20 rounds) once per
+> week.
 
 ### Book of Infinite Spells
 
@@ -73,6 +89,66 @@ generation table; the profiles carry the prose facts and machines land per item 
 > spells contains 1d8+22 pages. The nature of each page is determined by a dice roll: 01–50, arcane
 > spell; 51–100, divine spell.
 
+### Codex of the Infinite Planes
+
+`codex-of-the-infinite-planes` — CREATING EPIC MAGIC ITEMS.txt line 1511.
+
+> Codex of the Infinite Planes: The origin of this mighty tome supposedly predates the development
+> of written language among humans. Also known as Yagrax's Tome, the Codex of the Infinite Planes
+> has survived cataclysm, wars, and the fires of the City of Brass, though its current whereabouts
+> are (perhaps fortunately) unknown. The Codex itself is enormous—supposedly, it requires two strong
+> men to lift it. The covers are fashioned from pure obsidian and its pages crafted of flexible
+> lead. Its eldritch pages feature strange, alien writing illuminated with drawings both fantastic
+> and grotesque. No matter how many pages are turned, another always remains. Anyone opening the
+> Codex for the first time is utterly annihilated, as with a destruction spell (Fortitude DC 30 for
+> only 10d6 damage). Those who survive can peruse its pages and learn its powers, though not without
+> risk. Each day spent studying the Codex allows the reader to make a Spellcraft check (DC 50) to
+> learn one of its powers (choose the power learned randomly; add a +1 circumstance bonus on the
+> check per additional day spent reading until a power is learned). However, each day of study also
+> forces the reader to make a Will save (DC 30 +1 per day of study) to avoid being driven insane (as
+> the inanity spell). The powers of the Codex of the Infinite Planes are as follows: astral
+> projection, banishment, elemental swarm, gate, greater planar ally, greater planar binding, plane
+> shift, and soul bind. Each is usable at will the owner of the Codex (assuming that he has learned
+> how to access the power). The Codex of the Infinite Planes has a caster level of 30th for the
+> purposes of all powers and catastrophes, and all saving throw DCs are 20 + spell level. Activating
+> any power requires both a Concentration check and a Spellcraft check (DC 40 + twice the spell
+> level of the power; you can't take 10 on this check). Any failure on either check indicates a
+> catastrophe befalls the user (roll on the table below for the effect). You can only incur one
+> catastrophe per power use, even if you fail both checks.
+
+> d% — Catastrophe
+
+> 01–25 — Natural Fury: An earthquake spell centered on the reader strikes every round for 1 minute,
+> and an intensified storm of vengeance spell is centered and targeted on the reader.
+
+> 26–50 — Fiendish Vengeance: A gate opens and 1d3+1 balor demons, pit fiends, or similar evil
+> outsiders immediately step through and attempt to destroy the owner of the Codex.
+
+> 51–75 — Ultimate Imprisonment: Reader's soul is captured (as trap the soul; no save allowed) in a
+> random gem somewhere on the plane while his body is entombed beneath the earth (as imprisonment).
+
+> 76–100 — Death: The reader utters a wail of the banshee and then is subject to a destruction
+> spell. This repeats every round for 10 rounds until the reader is dead.
+
+### Cup and Talisman of Al'Akbar
+
+`cup-and-talisman-of-alakbar` — CREATING EPIC MAGIC ITEMS.txt line 1519.
+
+> Cup and Talisman of Al'Akbar: These holy relics were carried by the demigod Al'Akbar during his
+> mortal days. To this day, the followers of that deity search the lands to recover these relics,
+> hoping that their recovery will unite and empower the faithful. The Cup of Al'Akbar is a large
+> gem-set golden chalice requiring two hands to lift. It emits light (as the daylight spell) at all
+> times and automatically dispels any darkness-based spells whose area it enters. If the cup is
+> filled with holy water (requiring a full gallon), that substance will act as a potion of cure
+> critical wounds or a potion of neutralize poison (owner's choice) if drunk. This liquid can't be
+> saved or stored in any way. The Talisman of Al'Akbar is a small eight-pointed platinum star
+> hanging from a chain of gold and pearls. The wearer gains a +6 enhancement bonus to Charisma and
+> may cast remove blindness/deafness, remove curse, and remove disease at will. Furthermore, if the
+> Talisman is placed within the Cup and the Cup filled with holy water, that liquid acts as a
+> special elixir of resurrection (as the spell). This effect will function only once per month. Any
+> evil or chaotic creature that touches the Cup or Talisman is struck with a holy word (if evil) or
+> dictum (if chaotic) spell (or both if the creature is chaotic evil).
+
 ### Deck of Many Things
 
 `deck-of-many-things` — INTELLIGENT & ARTIFACTS.txt line 240.
@@ -81,6 +157,44 @@ generation table; the profiles carry the prose facts and machines land per item 
 > or leather pouch. Each deck contains a number of cards or plaques made of ivory or vellum. Each is
 > engraved with glyphs, characters, and sigils. As soon as one of these cards is drawn from the
 > pack, its magic is bestowed upon the person who drew it, for better or worse.
+
+### Everfull Purse
+
+`everfull-purse` — CREATING EPIC MAGIC ITEMS.txt line 1464.
+
+> Everfull Purse: This leather belt pouch has the power to turn a single gold coin into many
+> overnight. If a single gold piece is placed in the everfull purse at sunset will be replaced at
+> rise by 25 gold pieces. The purse has no effect if more than one gold piece is left within, or if
+> anything other than gold is placed within.
+
+### Eye of Gruumsh
+
+`eye-of-gruumsh` — CREATING EPIC MAGIC ITEMS.txt line 1523.
+
+> Eye of Gruumsh: This lump of rock has a marquis-cut black sapphire set in its center, making it
+> appear similar to a large eye. Ore legends claim that the rock is actually the petrified eye of
+> Gruumsh himself, put out ages ago by the elf deity Corellon Larethian. Elven sages scoff at this
+> story, insisting that Corellon destroyed Gruumsh's eye completely. Nevertheless, the Eye of
+> Gruumsh has great power, particularly in the hands of one of ore blood. If possessed by an ore, it
+> grants a +6 enhancement bonus to Strength and Charisma, and the ore's darkvision range is doubled.
+> Nonorcs who possess the Eye gain a +2 enhancement bonus to Strength but take a –2 penalty to
+> Intelligence and Charisma. Regardless of the owner's race, any weapon wielded by the owner of the
+> Eye is considered an elf bane weapon. Furthermore, by holding the Eye before you, you can perceive
+> things as if you had true seeing cast upon you. This can be activated only once per day but lasts
+> as long as you concentrate on it (requiring a standard action each round).
+
+### Golem Armor
+
+`golem-armor` — CREATING EPIC MAGIC ITEMS.txt line 1525.
+
+> Golem Armor: This enormous suit of black iron +10 full plate armor increases the wearer's size by
+> one category (to a maximum of Colossal). The wearer gains a +10 enhancement bonus to Strength and
+> is rendered immune to mind-affecting effects, poison, disease, and similar effects. He is not
+> subject to critical hits, subdual damage, ability damage, energy drain, or death from massive
+> damage. Unlike the iron golem after which the armor is modeled, Golem Armor is immune to rust
+> attacks. The wearer of Golem Armor gains damage reduction 50/+3. He also cannot regain hit points
+> by any means (mundane or magical) while the armor is worn. It requires 1 hour to don or extract
+> oneself from Golem Armor.
 
 ### Hammer of Thunderbolts
 
@@ -93,6 +207,129 @@ generation table; the profiles carry the prose facts and machines land per item 
 > (only when using this weapon), and strikes dead any giant upon whom it scores a hit (Fortitude DC
 > 20 negates the death effect but not the damage).
 
+### Invulnerable Coat of Arnd
+
+`invulnerable-coat-of-arnd` — CREATING EPIC MAGIC ITEMS.txt line 1527.
+
+> Invulnerable Coat of Arnd: When humanity was young, a nation in the distant west found itself
+> under the foot of a tyrannical wizard-king, one of the first to master the arcane arts. Seeing the
+> nation's plight, a humble cleric named Arnd prayed to his gods for mercy and was provided a vest
+> of shimmering chain that would stand against the mightiest foe. Though Arnd has long since passed
+> away, the Coat remains. Rumors persist that it continually seeks out new owners to wear it into
+> battle.
+
+### Iron Gauntlet of Hextor
+
+`iron-gauntlet-of-hextor` — CREATING EPIC MAGIC ITEMS.txt line 1531.
+
+> Iron Gauntlet of Hextor: This right-handed gauntlet of black iron was worn by Hextor in his first
+> battle against his half-brother Heironeous and was imbued with a fraction of his power and
+> intellect. Since that day, the Gauntlet has been passed down to various lieutenants and high
+> priests of the faith of Hextor, always seeking to find the right vessel to further its destructive
+> urges. The Gauntlet grants a +8 enhancement bonus to Strength. The wearer doubles the damage bonus
+> on any smite attacks he makes. If the wearer has the Leadership feat, the wearer's Leadership
+> score increases by +4, but the wearer can never attract or keep followers or cohorts who are good
+> or chaotic. Once per day, the wielder can use implosion as a 20th-level caster (DC 23).  The Iron
+> Gauntlet of Hextor is intelligent (Int 13, Wis 18, Cha 24, Ego 26) and lawful evil. It can
+> communicate telepathically with its wearer, though it cannot speak. It will always seek to
+> dominate any wearer who isn't lawful evil, forcing such an owner to commit lawful evil deeds (or
+> else find a more suitable wearer).
+
+### Libram of Gainful Conjuration
+
+`libram-of-gainful-conjuration` — CREATING EPIC MAGIC ITEMS.txt line 1467.
+
+> Libram of Gainful Conjuration: This mystic book is of great value to arcane spellcasters of good
+> alignment (LG, NG, CG). Study of the work requires one week. Upon completion, the good arcane
+> caster gains a +1 inherent bonus to the ability score controlling his arcane spellcasting ability
+> (for example, Intelligence for wizards or Charisma for bards and sorcerers) and experience points
+> sufficient to place him halfway into the next level experience. (If the reader has levels in more
+> than one arcane spellcasting class, he must choose one of the classes to be affected.) Nongood
+> arcane spellcasters (LN, N, CN, LE, NE, or CE) are permanently drained of 1d4+1 points of
+> Constitution and must atone (see the atonement spell) in order to gain any further experience.
+> Anyone incapable of casting arcane spells who reads even a single word of the work must make a
+> Will save (DC 20) or suffer insanity (see the insanity spell). Except as indicated above, the
+> writing in a libram of gainful conjuration can't be distinguished from any other book, libram,
+> tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the
+> same character ever benefit from reading a similar tome a second time. Caster Level: 19th; Weight:
+> 3 lb.
+
+### Libram of Ineffable Damnation
+
+`libram-of-ineffable-damnation` — CREATING EPIC MAGIC ITEMS.txt line 1471.
+
+> Libram of Ineffable Damnation: This mystic book is of great value to arcane spellcasters of evil
+> alignment (LE, NE, CE). Study of the work requires one week. Upon completion, the evil arcane
+> caster gains a +1 inherent bonus to the ability score controlling his arcane spellcasting ability
+> (for example, Intelligence for wizards or Charisma for bards and sorcerers) and experience points
+> sufficient to place him halfway into the next level of experience. (If the reader has levels in
+> more than one arcane spellcasting class, he must choose one of the classes to be affected.)
+> Nonevil arcane spellcasters (LN, N, CN, LG, NG, or CG) are permanently drained of 1d4+1 points of
+> Constitution and must atone (see the atonement spell) in order to gain any further experience.
+> Anyone incapable of casting arcane spells who reads even a single word of the work must make a
+> Will save (DC 20) or suffer insanity (see the insanity spell). Except as indicated above, the
+> writing in a libram of ineffable damnation can't be distinguished from any other book, libram,
+> tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the
+> same character ever benefit from reading a similar tome a second time.
+
+### Libram of Silver Magic
+
+`libram-of-silver-magic` — CREATING EPIC MAGIC ITEMS.txt line 1474.
+
+> Libram of Silver Magic: This mystic book is of great value to arcane spellcasters of neutral
+> alignment (LN, N, CN). Study of the work requires one week. Upon completion, the neutral arcane
+> caster gains a +1 inherent bonus to the ability score controlling his arcane spellcasting ability
+> (for example, Intelligence for wizards or Charisma for bards and sorcerers) and experience points
+> sufficient to place him halfway into the next level of experience. (If the reader has levels in
+> more than one arcane spellcasting class, he must choose one of the classes to be affected.) Evil
+> or good arcane spellcasters (LE, NE, CE, LG, NG, or CG) are permanently drained of 1d4+1 points of
+> Constitution and must atone (see the atonement spell) in order to gain any further experience.
+> Anyone incapable of casting arcane spells who reads even a single word of the work must make a
+> Will save (DC 20) or suffer insanity (see the insanity spell). Except as indicated above, the
+> writing in a libram of silver magic can't be distinguished from any other book, libram, tome, or
+> so on until perused. Once read, the book vanishes, never to be seen again, nor can the same
+> character ever benefit from reading a similar tome a second time.
+
+### Manual of Puissant Skill at Arms
+
+`manual-of-puissant-skill-at-arms` — CREATING EPIC MAGIC ITEMS.txt line 1477.
+
+> Manual of Puissant Skill at Arms: This treatise contains expert advice and instruction in the arts
+> of combat. Any barbarian, fighter, monk, paladin, or ranger who spends one week studying the
+> manual gains a +1 inherent bonus to Strength and experience points sufficient to place him halfway
+> into the next level of experience. (If the reader has levels in more than one of the classes
+> listed, he must choose one of the classes to be affected.) A character without any levels in one
+> of the classes listed gains no bonus from the work, but if an arcane spellcaster without levels in
+> one of the classes listed scans even a single word she will lose 2d6x1,000 XP and must make a Will
+> save (DC 20) or have 1 point of Intelligence permanently drained. Except as indicated above, the
+> writing in a manual of puissant skill at arms can't be distinguished from any other book, libram,
+> tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the
+> same character ever benefit from reading a similar tome a second time.
+
+### Manual of Stealthy Pilfering
+
+`manual-of-stealthy-pilfering` — CREATING EPIC MAGIC ITEMS.txt line 1483.
+
+> Manual of Stealthy Pilfering: This guide thievery grants any rogue who spends a week studying its
+> lessons a +1 inherent bonus to Dexterity and experience points sufficient to place him halfway
+> into the next level of experience. A character without any rogue levels gains no bonus from the
+> work, but if a divine spellcaster without rogue levels scans even a single word she will lose
+> 2d6x1,000 XP and must make a Will save (DC 20) or have 1 point of Wisdom permanently drained.
+> Except as indicated above, the writing in a manual of stealthy pilfering can't be distinguished
+> from any other book, libram, tome, or so on until perused. Once read, the book vanishes, never to
+> be seen again, nor can the same character ever benefit from reading a similar tome a second time.
+
+### Olidammara's Dice
+
+`olidammaras-dice` — CREATING EPIC MAGIC ITEMS.txt line 1486.
+
+> Olidammara's Dice: This pair of yellowed ivory cubes appears much like any other pair of typical
+> (6-sided) dice, though in place of the "1" spot is Olidammara's symbol, the mask of comedy and
+> tragedy combined. A character with a pair of Olidammara's dice who wishes to roll them must
+> announce that he is rolling the dice (accidental rolls have no effect). Rolling the dice is a
+> standard action, and both dice must be rolled simultaneously to have any effect. To mimic the roll
+> of Olidammara's dice, the player should roll 2d6 and consult the table below:
+
 ### Philosopher's Stone
 
 `philosophers-stone` — INTELLIGENT & ARTIFACTS.txt line 323.
@@ -104,6 +341,16 @@ generation table; the profiles carry the prose facts and machines land per item 
 > 5,000 pounds of iron into silver, or up to 1,000 pounds of lead into gold. However, the
 > quicksilver becomes unstable once the stone is opened and loses its potency within 24 hours, so
 > all transmutations must take place within that period.
+
+### Ring of Gaxx
+
+`ring-of-gaxx` — CREATING EPIC MAGIC ITEMS.txt line 1533.
+
+> Ring of Gaxx: This strangely crafted platinum ring of unknown origin is set with a gem of nine
+> facets, each one inscribed with a different incomprehensible rune. Each day at sunrise, the gem
+> turns to display a different facet (with no apparent pattern, though some wearers have reported
+> the ability to control the active facet to some extent). The active facet determines the Ring's
+> power for that day. Each day, roll 1d10 to determine which facet (and thus which power) is active.
 
 ### Staff of the Magi
 

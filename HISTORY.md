@@ -8,6 +8,15 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — epic magic items intake, slice 7 of 7: artifacts typed
+
+`inventory.artifactsById` extended with the chapter's fifteen artifacts (7 minor, 8 major), merged
+into the existing DMG artifact home in its reference-only shape (tier, itemId, resolution);
+apostrophe slugs follow the DMG style. Artifact trailers use the unpriced `Caster Level: ; Weight:`
+form, and the Iron Gauntlet of Hextor carries no stat line at all - both as transcribed. Four pins
+in tools/test_epic_magic_items.py (27 total across the intake). The seven-slice plan is complete:
+CREATING EPIC MAGIC ITEMS.txt is typed end to end. Awaiting merge instructions for PR #103.
+
 ## 2026-12-15 — epic magic items intake, slice 6 of 7: intelligent items typed
 
 `inventory.intelligentItemRules.epic` typed from the INTELLIGENT ITEMS section, extending the

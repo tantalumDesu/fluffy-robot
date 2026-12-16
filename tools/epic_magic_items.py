@@ -146,55 +146,6 @@ def catalog(lines, source):
         return dict(name=table_name, sections=sections,
                     sources=[source(file, line=head_row + 1)])
 
-    def parse_entries(first_heading_pattern, stop_pattern, kind_prefix):
-        entries = []
-        for i, row in enumerate(text):
-            first = re.search(first_heading_pattern, row)
-            if first:
-                start = i
-                break
-        else:
-            raise ValueError(f'entry block not found: {first_heading_pattern}')
-        if first.start():
-            work = text[:start] + [text[start][first.start():]] + text[start + 1:]
-        else:
-            work = list(text)
-        for i in range(start, len(work)):
-            if i > start and re.match(stop_pattern, work[i]):
-                stop = i
-                break
-        else:
-            stop = len(work)
-        i = start
-        while i < stop:
-            m = re.match(r'^([A-Z][\w\'\u2019,\- ]+?)(?:: |:\s*$)', work[i])
-            if not m or work[i].startswith('Caster ') or len(m[1]) > 50:
-                i += 1
-                continue
-            name = m[1].strip()
-            body = []
-            j = i
-            trailer = {}
-            while j < stop and not (j > i and re.match(r'^([A-Z][\w\'\u2019,\- ]+?)(?:: |:\s*$)', work[j])
-                                    and not work[j].startswith('Caster ')):
-                line = work[j]
-                t = re.match(r'^Caster [Ll]evel: (.+?)[:;] Prerequisites: (.+?); Market Price: (.+?)(?:; Cost to Create: (.+?))?\.?$', line)
-                if t:
-                    trailer = dict(casterLevel=t[1].rstrip('.'), prerequisites=t[2],
-                                   marketPrice=t[3])
-                    if t[4]:
-                        trailer['costToCreate'] = t[4]
-                else:
-                    body.append(line)
-                j += 1
-            head_line = body[0] if body else ''
-            rest = head_line[len(name) + 1:].strip() if head_line.startswith(name + ':') else head_line
-            description = '\n'.join(([rest] if rest else []) + body[1:])
-            entry_id = kind_prefix + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
-            entries.append(dict(id=entry_id, name=name, description=description.strip(),
-                                **trailer, source=source(file, line=i + 1)))
-            i = j
-        return entries
 
     armor_table_headings = (('4–2', 'ARMOR AND SHIELDS'),
                             ('4–3', 'EPIC ARMOR AND SHIELDS'),
@@ -206,9 +157,9 @@ def catalog(lines, source):
     armor_tables = {number: table_block(number, heading)
                     for number, heading in armor_table_headings}
     intro_source, intro = anchor(r'^Most magic armor and shields only have enhancement bonuses')
-    armor_abilities = parse_entries(r'^Acid Warding:', r'^TABLE 4\u20138:', 'armor-ability-')
+    armor_abilities = parse_entries(text, source, r'^Acid Warding:', r'^TABLE 4\u20138:', 'armor-ability-')
     specific_intro_source, specific_intro = anchor(r'^The following specific suits of armor and shields')
-    armor_specific = parse_entries(r'Antimagic Armor:', r'^WEAPONS$', 'specific-armor-')
+    armor_specific = parse_entries(text, source, r'Antimagic Armor:', r'^WEAPONS$', 'specific-armor-')
     weapon_table_headings = (('4\u20139', 'WEAPONS'),
                              ('4\u201310', 'EPIC WEAPONS'),
                              ('4\u201311', 'WEAPON TYPE DETERMINATION'),
@@ -221,9 +172,9 @@ def catalog(lines, source):
     weapon_tables = {number: table_block(number, heading)
                      for number, heading in weapon_table_headings}
     weapon_intro_source, weapon_intro = anchor(r'^Most magic weapons only have enhancement bonuses')
-    weapon_abilities = parse_entries(r'^Acidic Blast:', r'^Specific Weapons$', 'weapon-ability-')
+    weapon_abilities = parse_entries(text, source, r'^Acidic Blast:', r'^Specific Weapons$', 'weapon-ability-')
     weapon_specific_intro_source, weapon_specific_intro = anchor(r'^The following specific weapons usually')
-    weapon_specific = parse_entries(r'^Backstabber:', r'^RINGS$', 'specific-weapon-')
+    weapon_specific = parse_entries(text, source, r'^Backstabber:', r'^RINGS$', 'specific-weapon-')
     slot_table_headings = (('4\u201318', 'EPIC RINGS'),
                            ('4\u201319', 'EPIC RODS'),
                            ('4\u201320', 'SCROLL TYPES'),
@@ -234,10 +185,10 @@ def catalog(lines, source):
                    for number, heading in slot_table_headings}
     slot_tables['4\u201322'] = subtable_series('4\u201322', 'ACTUAL SPELL LEVEL')
     slot_tables['4\u201323'] = subtable_series('4\u201323', 'METAMAGIC LEVEL ADJUSTMENT TO SPELLS')
-    epic_rings = parse_entries(r'^Adamant Law:', r'^RODS$', 'epic-ring-')
-    epic_rods = parse_entries(r'^Epic Absorption:', r'^SCROLLS$', 'epic-rod-')
-    epic_staffs = parse_entries(r'^Cosmos:', r'^WONDROUS ITEMS$', 'epic-staff-')
-    epic_wondrous = parse_entries(r'^Amulet of Epic Natural Armor:', r'^INTELLIGENT ITEMS$', 'epic-wondrous-')
+    epic_rings = parse_entries(text, source, r'^Adamant Law:', r'^RODS$', 'epic-ring-')
+    epic_rods = parse_entries(text, source, r'^Epic Absorption:', r'^SCROLLS$', 'epic-rod-')
+    epic_staffs = parse_entries(text, source, r'^Cosmos:', r'^WONDROUS ITEMS$', 'epic-staff-')
+    epic_wondrous = parse_entries(text, source, r'^Amulet of Epic Natural Armor:', r'^INTELLIGENT ITEMS$', 'epic-wondrous-')
 
     return dict(
         status='partial-canon',
@@ -386,3 +337,75 @@ def intelligent_items_epic(lines, source):
         egoTable=ego_table,
         egoRuleSource=ego_rule_source,
     )
+
+
+
+def artifacts_epic(lines, source):
+    """ELH artifacts section entries, for merge into inventory.artifactsById."""
+    file = 'CREATING EPIC MAGIC ITEMS.txt'
+    text = lines(file)
+    minor = parse_entries(text, source, r'^Everfull Purse:', r'^MAJOR ARTIFACTS$', '')
+    major = parse_entries(text, source, r'^Axe of the Dwarvish Lords:', r'^__never__$', '')
+    for entry in minor + major:
+        entry['tier'] = 'minor' if entry in minor else 'major'
+        entry['resolution'] = 'reference-only'
+        entry['itemId'] = 'artifact:' + entry['id']
+    return {entry['id']: entry for entry in minor + major}
+
+
+
+def parse_entries(text, source, first_heading_pattern, stop_pattern, kind_prefix):
+    file = 'CREATING EPIC MAGIC ITEMS.txt'
+    entries = []
+    for i, row in enumerate(text):
+        first = re.search(first_heading_pattern, row)
+        if first:
+            start = i
+            break
+    else:
+        raise ValueError(f'entry block not found: {first_heading_pattern}')
+    if first.start():
+        work = text[:start] + [text[start][first.start():]] + text[start + 1:]
+    else:
+        work = list(text)
+    for i in range(start, len(work)):
+        if i > start and re.match(stop_pattern, work[i]):
+            stop = i
+            break
+    else:
+        stop = len(work)
+    i = start
+    while i < stop:
+        m = re.match(r'^([A-Z][\w\'\u2019,\- ]+?)(?:: |:\s*$)', work[i])
+        if not m or work[i].startswith('Caster ') or len(m[1]) > 50:
+            i += 1
+            continue
+        name = m[1].strip()
+        body = []
+        j = i
+        trailer = {}
+        while j < stop and not (j > i and re.match(r'^([A-Z][\w\'\u2019,\- ]+?)(?:: |:\s*$)', work[j])
+                                and not work[j].startswith('Caster ')):
+            line = work[j]
+            t = re.match(r'^Caster [Ll]evel: (.+?)[:;] Prerequisites: (.+?); Market Price: (.+?)(?:; Cost to Create: (.+?))?\.?$', line)
+            if t:
+                trailer = dict(casterLevel=t[1].rstrip('.'), prerequisites=t[2],
+                               marketPrice=t[3])
+                if t[4]:
+                    trailer['costToCreate'] = t[4]
+            else:
+                t = re.match(r'^Caster [Ll]evel: (.+?); Weight: (.+?)' + chr(92) + '.?$', line)
+                if t:
+                    trailer = dict(casterLevel=t[1].rstrip(':'), weight=t[2].rstrip(':'))
+                else:
+                    body.append(line)
+            j += 1
+        head_line = body[0] if body else ''
+        rest = head_line[len(name) + 1:].strip() if head_line.startswith(name + ':') else head_line
+        description = '\n'.join(([rest] if rest else []) + body[1:])
+        bare = name.lower().replace(chr(39), '').replace('\u2019', '')
+        entry_id = kind_prefix + re.sub(r'[^a-z0-9]+', '-', bare).strip('-')
+        entries.append(dict(id=entry_id, name=name, description=description.strip(),
+                            **trailer, source=source(file, line=i + 1)))
+        i = j
+    return entries

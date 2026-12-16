@@ -247,3 +247,40 @@ class EpicIntelligentItemsSliceTest(unittest.TestCase):
         self.assertIn('egoRuleSource', self.epic)
         self.assertIn('purposeRuleSource', self.epic)
         self.assertEqual(self.epic['status'], 'typed')
+
+
+class EpicArtifactsSliceTest(unittest.TestCase):
+    """ELH slice 7: artifacts, merged into inventory.artifactsById."""
+
+    def setUp(self):
+        self.artifacts = load_core()['inventory']['artifactsById']
+        self.elh = {key: value for key, value in self.artifacts.items()
+                    if value.get('source', {}).get('file') == 'CREATING EPIC MAGIC ITEMS.txt'}
+
+    def test_fifteen_elh_artifacts_with_tiers(self):
+        self.assertEqual(len(self.elh), 15)
+        self.assertEqual(len(self.artifacts), 30)  # 15 DMG + 15 ELH
+        self.assertEqual(len([a for a in self.elh.values() if a['tier'] == 'minor']), 7)
+        self.assertEqual(len([a for a in self.elh.values() if a['tier'] == 'major']), 8)
+        for key, entry in self.elh.items():
+            self.assertEqual(entry['itemId'], 'artifact:' + key)
+            self.assertEqual(entry['resolution'], 'reference-only')
+
+    def test_everfull_purse_trailer(self):
+        purse = self.artifacts['everfull-purse']
+        self.assertEqual(purse['name'], 'Everfull Purse')
+        self.assertEqual(purse['casterLevel'], '20th')
+        self.assertEqual(purse['weight'], '1/2 lb')
+        self.assertIn('single gold coin into many overnight', purse['description'])
+
+    def test_major_artifact_without_trailer(self):
+        gauntlet = self.artifacts['iron-gauntlet-of-hextor']
+        self.assertEqual(gauntlet['tier'], 'major')
+        self.assertNotIn('casterLevel', gauntlet)  # the entry carries no stat line
+        self.assertIn('implosion', gauntlet['description'])
+
+    def test_apostrophe_slugs_follow_dmg_style(self):
+        self.assertIn('olidammaras-dice', self.artifacts)
+        self.assertIn('cup-and-talisman-of-alakbar', self.artifacts)
+        dice = self.artifacts['olidammaras-dice']
+        self.assertEqual(dice['weight'], '—')

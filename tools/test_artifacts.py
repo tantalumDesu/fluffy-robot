@@ -7,6 +7,8 @@ from tools.artifacts import catalog as build_artifacts
 
 CORE = load_core()
 ARTIFACTS = CORE['inventory']['artifactsById']
+DMG = {key: record for key, record in ARTIFACTS.items()
+       if record['source']['file'] == 'INTELLIGENT & ARTIFACTS.txt'}
 ITEMS = CORE['inventory']['itemsById']
 SOURCE_FILE = 'INTELLIGENT & ARTIFACTS.txt'
 
@@ -20,19 +22,20 @@ class ArtifactCatalogTest(unittest.TestCase):
     """Fifteen records; thirteen minted; sphere and talisman cross-referenced."""
 
     def test_all_fifteen_records(self):
-        self.assertEqual(len(ARTIFACTS), 15)
-        minors = [key for key, record in ARTIFACTS.items() if record['tier'] == 'minor']
-        majors = [key for key, record in ARTIFACTS.items() if record['tier'] == 'major']
+        self.assertEqual(len(DMG), 15)
+        self.assertEqual(len(ARTIFACTS), 30)  # 15 DMG + 15 ELH, merged
+        minors = [key for key, record in DMG.items() if record['tier'] == 'minor']
+        majors = [key for key, record in DMG.items() if record['tier'] == 'major']
         self.assertEqual(len(minors), 10)
         self.assertEqual(sorted(majors), ['moaning-diamond', 'orbs-of-dragonkind',
                                           'saints-mace', 'shadowstaff', 'shield-of-the-sun'])
-        for key, record in ARTIFACTS.items():
+        for key, record in DMG.items():
             self.assertTrue(record['source']['file'] == SOURCE_FILE, key)
             self.assertIn(record['resolution'],
                           ('reference-only', 'supported-workflow'), key)
 
     def test_the_thirteen_minted_items(self):
-        minted = {key for key, record in ARTIFACTS.items()
+        minted = {key for key, record in DMG.items()
                   if record['itemId'].startswith('artifact:')}
         self.assertEqual(len(minted), 13)
         # All thirteen are typed: six on the item-layer powers and passive
@@ -213,7 +216,7 @@ class GuardsTest(unittest.TestCase):
     def test_the_profiles_rebuild_from_the_source(self):
         records = build_artifacts(lambda file: source_lines(),
                                   lambda file, **anchor: {'file': file, **anchor})
-        self.assertEqual(json.loads(json.dumps(records)), ARTIFACTS)
+        self.assertEqual(json.loads(json.dumps(records)), DMG)
 
     def test_the_aura_lines(self):
         self.assertEqual(ARTIFACTS['hammer-of-thunderbolts']['aura'],

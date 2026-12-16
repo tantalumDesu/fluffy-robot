@@ -335965,6 +335965,201 @@
           }
         }
       },
+      "artifact:everfull-purse": {
+        "id": "artifact:everfull-purse",
+        "name": "Everfull Purse",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "everfull-purse",
+        "tier": "minor",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1464
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:libram-of-gainful-conjuration": {
+        "id": "artifact:libram-of-gainful-conjuration",
+        "name": "Libram of Gainful Conjuration",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "libram-of-gainful-conjuration",
+        "tier": "minor",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1467
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:libram-of-ineffable-damnation": {
+        "id": "artifact:libram-of-ineffable-damnation",
+        "name": "Libram of Ineffable Damnation",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "libram-of-ineffable-damnation",
+        "tier": "minor",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1471
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:libram-of-silver-magic": {
+        "id": "artifact:libram-of-silver-magic",
+        "name": "Libram of Silver Magic",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "libram-of-silver-magic",
+        "tier": "minor",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1474
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:manual-of-puissant-skill-at-arms": {
+        "id": "artifact:manual-of-puissant-skill-at-arms",
+        "name": "Manual of Puissant Skill at Arms",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "manual-of-puissant-skill-at-arms",
+        "tier": "minor",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1477
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:manual-of-stealthy-pilfering": {
+        "id": "artifact:manual-of-stealthy-pilfering",
+        "name": "Manual of Stealthy Pilfering",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "manual-of-stealthy-pilfering",
+        "tier": "minor",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1483
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:olidammaras-dice": {
+        "id": "artifact:olidammaras-dice",
+        "name": "Olidammara's Dice",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "olidammaras-dice",
+        "tier": "minor",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1486
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:axe-of-the-dwarvish-lords": {
+        "id": "artifact:axe-of-the-dwarvish-lords",
+        "name": "Axe of the Dwarvish Lords",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "axe-of-the-dwarvish-lords",
+        "tier": "major",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1507
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:codex-of-the-infinite-planes": {
+        "id": "artifact:codex-of-the-infinite-planes",
+        "name": "Codex of the Infinite Planes",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "codex-of-the-infinite-planes",
+        "tier": "major",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1511
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:cup-and-talisman-of-alakbar": {
+        "id": "artifact:cup-and-talisman-of-alakbar",
+        "name": "Cup and Talisman of Al'Akbar",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "cup-and-talisman-of-alakbar",
+        "tier": "major",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1519
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:eye-of-gruumsh": {
+        "id": "artifact:eye-of-gruumsh",
+        "name": "Eye of Gruumsh",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "eye-of-gruumsh",
+        "tier": "major",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1523
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:golem-armor": {
+        "id": "artifact:golem-armor",
+        "name": "Golem Armor",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "golem-armor",
+        "tier": "major",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1525
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:invulnerable-coat-of-arnd": {
+        "id": "artifact:invulnerable-coat-of-arnd",
+        "name": "Invulnerable Coat of Arnd",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "invulnerable-coat-of-arnd",
+        "tier": "major",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1527
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:iron-gauntlet-of-hextor": {
+        "id": "artifact:iron-gauntlet-of-hextor",
+        "name": "Iron Gauntlet of Hextor",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "iron-gauntlet-of-hextor",
+        "tier": "major",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1531
+        },
+        "resolution": "reference-only"
+      },
+      "artifact:ring-of-gaxx": {
+        "id": "artifact:ring-of-gaxx",
+        "name": "Ring of Gaxx",
+        "kind": "magic-accessory",
+        "family": "artifact",
+        "artifactId": "ring-of-gaxx",
+        "tier": "major",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1533
+        },
+        "resolution": "reference-only"
+      },
       "artifact:book-of-infinite-spells": {
         "id": "artifact:book-of-infinite-spells",
         "name": "Book of Infinite Spells",
@@ -380831,6 +381026,198 @@
       }
     },
     "artifactsById": {
+      "everfull-purse": {
+        "id": "everfull-purse",
+        "name": "Everfull Purse",
+        "description": "This leather belt pouch has the power to turn a single gold coin into many overnight. If a single gold piece is placed in the everfull purse at sunset will be replaced at rise by 25 gold pieces. The purse has no effect if more than one gold piece is left within, or if anything other than gold is placed within.",
+        "casterLevel": "20th",
+        "weight": "1/2 lb",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1464
+        },
+        "tier": "minor",
+        "resolution": "reference-only",
+        "itemId": "artifact:everfull-purse"
+      },
+      "libram-of-gainful-conjuration": {
+        "id": "libram-of-gainful-conjuration",
+        "name": "Libram of Gainful Conjuration",
+        "description": "This mystic book is of great value to arcane spellcasters of good alignment (LG, NG, CG). Study of the work requires one week. Upon completion, the good arcane caster gains a +1 inherent bonus to the ability score controlling his arcane spellcasting ability (for example, Intelligence for wizards\nor Charisma for bards and sorcerers) and experience points sufficient to place him halfway into the next level experience. (If the reader has levels in more than one\narcane spellcasting class, he must choose one of the classes to be affected.) Nongood arcane spellcasters (LN, N, CN, LE, NE, or CE) are permanently drained of 1d4+1 points of Constitution and must atone (see the atonement spell) in order to gain any further experience. Anyone incapable of casting arcane spells who reads even a single word of the work must make a Will save (DC 20) or suffer insanity (see the insanity spell). Except as indicated above, the writing in a libram of gainful conjuration can't be distinguished from any other book, libram, tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the same character ever benefit from reading a similar tome a second time. Caster Level: 19th; Weight: 3 lb.",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1467
+        },
+        "tier": "minor",
+        "resolution": "reference-only",
+        "itemId": "artifact:libram-of-gainful-conjuration"
+      },
+      "libram-of-ineffable-damnation": {
+        "id": "libram-of-ineffable-damnation",
+        "name": "Libram of Ineffable Damnation",
+        "description": "This mystic book is of great value to arcane spellcasters of evil alignment (LE, NE, CE). Study of the work requires one week. Upon completion, the evil arcane caster gains a +1 inherent bonus to the ability score controlling his arcane spellcasting ability (for example, Intelligence for wizards or Charisma for bards and sorcerers) and experience points sufficient to place him halfway into the next level of experience. (If the reader has levels in more than one arcane spellcasting class, he must choose one of the classes to be affected.) Nonevil arcane spellcasters (LN, N, CN, LG, NG, or CG) are permanently drained of 1d4+1 points of Constitution and must atone (see the atonement spell) in order to gain any further experience. Anyone incapable of casting arcane spells who reads even a single word of the work must make a Will save (DC 20) or suffer insanity (see the insanity spell). Except as indicated above, the writing in a libram of ineffable damnation can't be distinguished from any other book, libram, tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the same character ever benefit from reading a similar tome a second time.",
+        "casterLevel": "19th",
+        "weight": "3 lb",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1471
+        },
+        "tier": "minor",
+        "resolution": "reference-only",
+        "itemId": "artifact:libram-of-ineffable-damnation"
+      },
+      "libram-of-silver-magic": {
+        "id": "libram-of-silver-magic",
+        "name": "Libram of Silver Magic",
+        "description": "This mystic book is of great value to arcane spellcasters of neutral alignment (LN, N, CN). Study of the work requires one week. Upon completion, the neutral arcane caster gains a +1 inherent bonus to the ability score controlling his arcane spellcasting ability (for example, Intelligence for wizards or Charisma for bards and sorcerers) and experience points sufficient to place him halfway into the next level of experience. (If the reader has levels in more than one arcane spellcasting class, he must choose one of the classes to be affected.) Evil or good arcane spellcasters (LE, NE, CE, LG, NG, or CG) are permanently drained of 1d4+1 points of Constitution and must atone (see the atonement spell) in order to gain any further experience. Anyone incapable of casting arcane spells who reads even a single word of the work must make a Will save (DC 20) or suffer insanity (see the insanity spell). Except as indicated above, the writing in a libram of silver magic can't be distinguished from any other book, libram, tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the same character ever benefit from reading a similar tome a second time.",
+        "casterLevel": "19th",
+        "weight": "3 lb",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1474
+        },
+        "tier": "minor",
+        "resolution": "reference-only",
+        "itemId": "artifact:libram-of-silver-magic"
+      },
+      "manual-of-puissant-skill-at-arms": {
+        "id": "manual-of-puissant-skill-at-arms",
+        "name": "Manual of Puissant Skill at Arms",
+        "description": "This treatise contains expert advice and instruction in the arts of combat. Any barbarian, fighter, monk, paladin, or ranger who\nspends one week studying the manual gains a +1 inherent bonus to Strength and experience points sufficient to place him halfway into the next level of experience. (If the reader has levels in more than one of the classes listed, he must choose one of the classes to be affected.) A character without any levels in one of the classes\nlisted gains no bonus from the work, but if an arcane spellcaster without levels in one of the classes listed scans even a single word she will lose 2d6x1,000 XP and\nmust make a Will save (DC 20) or have 1 point of Intelligence permanently drained. Except as indicated above, the writing in a manual of puissant skill at arms can't be distinguished from any other book, libram, tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the same character ever benefit from reading a similar tome a second time.",
+        "casterLevel": "19th",
+        "weight": "3 lb",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1477
+        },
+        "tier": "minor",
+        "resolution": "reference-only",
+        "itemId": "artifact:manual-of-puissant-skill-at-arms"
+      },
+      "manual-of-stealthy-pilfering": {
+        "id": "manual-of-stealthy-pilfering",
+        "name": "Manual of Stealthy Pilfering",
+        "description": "This guide thievery grants any rogue who spends a week studying its lessons a +1 inherent bonus to Dexterity and experience points sufficient to place him halfway into the next level of experience. A character without any rogue levels gains no bonus from the work, but if a divine spellcaster without rogue levels scans even a single word she will lose 2d6x1,000 XP and must make a Will save (DC 20) or have 1 point of Wisdom permanently drained. Except as indicated above, the writing in a manual of stealthy pilfering can't be distinguished from any other book, libram, tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the same character ever benefit from reading a similar tome a second time.",
+        "casterLevel": "19th",
+        "weight": "3 lb",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1483
+        },
+        "tier": "minor",
+        "resolution": "reference-only",
+        "itemId": "artifact:manual-of-stealthy-pilfering"
+      },
+      "olidammaras-dice": {
+        "id": "olidammaras-dice",
+        "name": "Olidammara's Dice",
+        "description": "This pair of yellowed ivory cubes appears much like any other pair of typical (6-sided) dice, though in place of the \"1\" spot is Olidammara's symbol, the mask of comedy and tragedy combined. A character with a pair of Olidammara's dice who wishes to roll them must announce that he is rolling the dice (accidental rolls have no effect). Rolling the dice is a standard action, and both dice must be rolled simultaneously to have any effect. To mimic the roll of Olidammara's dice, the player should roll 2d6 and consult the table below:\n\n2d6\tEffect\n2\tLose 10,000 XP and dice roll again next round\n3\tPermanently lose 1d4+1 Dex\n4\tGain 1d4 negative levels (Fortitude DC 20 to remove)\n5\t–1 penalty on all attacks, saves, and checks for 1 hour\n6\t–4 penalty to AC for 10 minutes\n7\t+1 morale bonus on attacks and on saves against fear for 10 minutes\n8\tGain effects of blur for 10 minutes\n9\t+1 insight bonus on all attacks, saves, and checks for 1 hour\n10\tGain effects of freedom of movement for 1 hour\n11\tGain one limited wish (must be used within 1 minute)\n12\tGain 10,000 XP and may roll again next round\n\nNo character can gain any effect from an additional roll of the dice within 24 hours, with two exceptions. If you roll a 2, the dice automatically roll themselves at the beginning of your next turn and you must accept the additional result. If you roll a 12, you may choose to roll again in the next round (if more than 1 full round elapses between the roll of 12 and your bonus roll, you lose the bonus roll). There is no method (mundane or magical) to predict or influence the result of a roll of Olidammara's dice. Even powerful divination magic can't predict the outcome of a roll before it is made.",
+        "casterLevel": "20th",
+        "weight": "—",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1486
+        },
+        "tier": "minor",
+        "resolution": "reference-only",
+        "itemId": "artifact:olidammaras-dice"
+      },
+      "axe-of-the-dwarvish-lords": {
+        "id": "axe-of-the-dwarvish-lords",
+        "name": "Axe of the Dwarvish Lords",
+        "description": "According to dwarven legend, this axe is the last survivor of the Five Great Tools forged by the First King of the Dwarves. Over the generations, the Axe of the Dwarfish Lords has appeared and disappeared dozens of times, its reappearance always anguring great change and upheaval among the dwarves.\nThis +6 keen throwing goblinoid bane dwarven waraxe is crafted so that the back end of the axe head resembles an erupting volcano, with the flames forming the head's\njigged prongs. Any dwarf who holds it doubles the range of his darkvision. Any nondwarf who grasps the Axe takes 2 points of temporary Charisma damage; these points cannot be healed or restored in any way while the Axe is held. The current owner of the Axe gains a +10 bonus on Craft (armorsmithing, blacksmithing, gemcutting, stonemasonry, and weaponsmithing) checks. The wielder of the Axe can summon an elder earth elemental (as summon monster IX; duration 20 rounds) once per week.",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1507
+        },
+        "tier": "major",
+        "resolution": "reference-only",
+        "itemId": "artifact:axe-of-the-dwarvish-lords"
+      },
+      "codex-of-the-infinite-planes": {
+        "id": "codex-of-the-infinite-planes",
+        "name": "Codex of the Infinite Planes",
+        "description": "The origin of this mighty tome supposedly predates the development of written language among humans. Also known as Yagrax's Tome, the Codex of the Infinite Planes has survived cataclysm, wars, and the fires of the City of Brass, though its current whereabouts are (perhaps fortunately) unknown. The Codex itself is enormous—supposedly, it requires two strong men to lift it. The covers are fashioned from pure obsidian and its pages crafted of flexible lead. Its\neldritch pages feature strange, alien writing illuminated with drawings both fantastic and grotesque. No matter how many pages are turned, another always remains. Anyone opening the Codex for the first time is utterly annihilated, as with a destruction spell (Fortitude DC 30 for only 10d6 damage). Those who survive can peruse its pages and learn its powers, though not without risk. Each day spent studying the Codex allows the reader to make a Spellcraft check (DC 50) to learn one of its powers (choose the power learned randomly; add a +1 circumstance bonus on the check per additional day spent reading until a power is learned). However, each day of study also forces the reader to make a Will save (DC 30 +1 per day of study) to avoid being driven insane (as the inanity spell). The powers of the Codex of the Infinite Planes are as follows: astral projection, banishment, elemental swarm, gate, greater planar ally, greater planar binding, plane shift, and soul bind. Each is usable at will the owner of the Codex (assuming that he has learned how to access the power). The Codex of the Infinite Planes has a caster level of 30th for the purposes of all powers and catastrophes, and all saving throw DCs are 20 + spell level. Activating any power requires both a Concentration check and a Spellcraft check (DC 40 + twice the spell level of the power; you can't take 10 on this check). Any failure on either check indicates a catastrophe befalls the user (roll on the table below for the effect). You can only incur one catastrophe per power use, even if you fail both checks.\nd%\tCatastrophe\n01–25\tNatural Fury: An earthquake spell centered on the reader strikes every round for 1 minute, and an intensified storm of vengeance spell is centered and targeted on the reader.\n26–50\tFiendish Vengeance: A gate opens and 1d3+1 balor demons, pit fiends, or similar evil outsiders immediately step through and attempt to destroy the owner of the Codex.\n51–75\tUltimate Imprisonment: Reader's soul is captured (as trap the soul; no save allowed) in a random gem somewhere on the plane while his body is entombed beneath the earth (as imprisonment).\n76–100\tDeath: The reader utters a wail of the banshee and then is subject to a destruction spell. This repeats every round for 10 rounds until the reader is dead.",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1511
+        },
+        "tier": "major",
+        "resolution": "reference-only",
+        "itemId": "artifact:codex-of-the-infinite-planes"
+      },
+      "cup-and-talisman-of-alakbar": {
+        "id": "cup-and-talisman-of-alakbar",
+        "name": "Cup and Talisman of Al'Akbar",
+        "description": "These holy relics were carried by the demigod Al'Akbar during his mortal days. To this day, the followers of that deity search the lands to recover these relics, hoping that their recovery will unite and empower the faithful. The Cup of Al'Akbar is a large gem-set golden chalice requiring two hands to lift. It emits light (as the daylight spell) at all times and automatically dispels any darkness-based spells whose area it enters. If the cup is filled with holy water (requiring a full gallon), that substance will act as a potion of cure critical wounds or a potion of neutralize poison (owner's choice) if drunk. This liquid\ncan't be saved or stored in any way. The Talisman of Al'Akbar is a small eight-pointed platinum star hanging from a chain of gold and pearls. The wearer gains a +6\nenhancement bonus to Charisma and may cast remove blindness/deafness, remove curse, and remove disease at will. Furthermore, if the Talisman is placed within the Cup and the Cup filled with holy water, that liquid acts as a special elixir of resurrection (as the spell). This effect will function only once per month. Any evil or chaotic creature that touches the Cup or Talisman is struck with a holy word (if evil) or dictum (if chaotic) spell (or both if the creature is chaotic evil).",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1519
+        },
+        "tier": "major",
+        "resolution": "reference-only",
+        "itemId": "artifact:cup-and-talisman-of-alakbar"
+      },
+      "eye-of-gruumsh": {
+        "id": "eye-of-gruumsh",
+        "name": "Eye of Gruumsh",
+        "description": "This lump of rock has a marquis-cut black sapphire set in its center, making it appear similar to a large eye. Ore legends claim that the rock is actually the petrified eye of Gruumsh himself, put out ages ago by the elf deity Corellon Larethian. Elven sages scoff at this story, insisting that Corellon destroyed Gruumsh's eye completely. Nevertheless, the Eye of Gruumsh has great power, particularly in the hands of one of ore blood. If possessed by an ore, it grants a +6 enhancement bonus to Strength and Charisma, and the ore's darkvision range is doubled. Nonorcs who possess the Eye gain a +2 enhancement bonus to Strength but take a –2 penalty to Intelligence and Charisma. Regardless of the owner's race, any weapon wielded by the owner of the Eye is considered an elf bane weapon. Furthermore, by holding the Eye before you, you can perceive things as if you had true seeing cast upon you. This can be activated only once per day but lasts as long as you concentrate on it (requiring a standard action each round).",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1523
+        },
+        "tier": "major",
+        "resolution": "reference-only",
+        "itemId": "artifact:eye-of-gruumsh"
+      },
+      "golem-armor": {
+        "id": "golem-armor",
+        "name": "Golem Armor",
+        "description": "This enormous suit of black iron +10 full plate armor increases the wearer's size by one category (to a maximum of Colossal). The wearer gains a +10 enhancement bonus to Strength and is rendered immune to mind-affecting effects, poison, disease, and similar effects. He is not subject to critical hits, subdual damage, ability damage, energy drain, or death from massive damage. Unlike the iron golem after which the armor is modeled, Golem Armor is immune to rust attacks. The wearer of Golem Armor gains damage reduction 50/+3. He also cannot regain hit points by any means (mundane or magical) while the armor is worn. It requires 1 hour to don or extract oneself from Golem Armor.",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1525
+        },
+        "tier": "major",
+        "resolution": "reference-only",
+        "itemId": "artifact:golem-armor"
+      },
+      "invulnerable-coat-of-arnd": {
+        "id": "invulnerable-coat-of-arnd",
+        "name": "Invulnerable Coat of Arnd",
+        "description": "When humanity was young, a nation in the distant west found itself under the foot of a tyrannical wizard-king, one of the first to master the arcane arts. Seeing the nation's plight, a humble cleric named Arnd prayed to his gods for mercy and was provided a vest of shimmering chain that would stand against the mightiest foe. Though Arnd has long since passed away, the Coat remains. Rumors persist that it continually seeks out new owners to wear it into battle.\n\nThe Invulnerable Coat of Arnd is a +5 chain shirt of heavy fortification. It grants its wearer damage reduction 10/+5 and resistance 20 against acid, cold, electricity, fire, and sonic energy. If the wearer can turn undead, treat the wearer as having +4 class levels for purposes of caster level, turning undead, smiting evil, and laying on hands. For instance, a 21st-level cleric would have an effective caster level of 25th, while a 21st-level paladin could lay on hands for 25 x her Charisma modifier in points of damage healed.",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1527
+        },
+        "tier": "major",
+        "resolution": "reference-only",
+        "itemId": "artifact:invulnerable-coat-of-arnd"
+      },
+      "iron-gauntlet-of-hextor": {
+        "id": "iron-gauntlet-of-hextor",
+        "name": "Iron Gauntlet of Hextor",
+        "description": "This right-handed gauntlet of black iron was worn by Hextor in his first battle against his half-brother Heironeous and was imbued with a fraction of his power and intellect. Since that day, the Gauntlet has been passed down to various lieutenants and high priests of the faith of Hextor, always seeking to find the right vessel to further its destructive urges. The Gauntlet grants a +8 enhancement bonus to Strength. The wearer doubles the damage bonus on any smite attacks he makes. If the wearer has the Leadership feat, the wearer's Leadership score increases by +4, but the wearer can never attract or keep followers or cohorts who are good or chaotic. Once per day, the wielder can use implosion as a 20th-level caster (DC 23).  The Iron Gauntlet of Hextor is intelligent (Int 13, Wis 18, Cha 24, Ego 26) and lawful evil. It can communicate telepathically with its wearer, though it cannot speak. It will always seek to dominate any wearer who isn't lawful evil, forcing such an owner to commit lawful evil deeds (or else find a more suitable wearer).",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1531
+        },
+        "tier": "major",
+        "resolution": "reference-only",
+        "itemId": "artifact:iron-gauntlet-of-hextor"
+      },
+      "ring-of-gaxx": {
+        "id": "ring-of-gaxx",
+        "name": "Ring of Gaxx",
+        "description": "This strangely crafted platinum ring of unknown origin is set with a gem of nine facets, each one inscribed with a different incomprehensible rune. Each day at sunrise, the gem turns to display a different facet (with no apparent pattern, though some wearers have reported the ability to control the active facet to some extent). The active facet determines the Ring's power for that day. Each day, roll 1d10 to determine which facet (and thus which power) is active.\n\n1d10\tActive Facet Power\n1\tWearer is immune to disease\n2\tWearer needs no air to survive\n3\tWearer gains +5 natural armor bonus\n4\tWearer gains low-light vision\n5\tWearer gains fast healing 1\n6\tWearer can fIy at will\n7\tWearer gains cold resistance 30\n8\tWearer gains freedom of movement\n9\tWearer gains +5 resistance bonus on saving throws\n10\tWearer may select which facet is active\n\nThe wearer of the Ring of Gaxx can, with a great deal of mental exertion, attempt to change the active facet away from one he does not desire. This requires a full-round action and a Concentration check (DC 50), and deals 2d6 points of subdual damage regardless of success. If the save is successful, the new facet is determined randomly. If the Ring of Gaxx is removed, the former wearer takes 2d6 points of subdual damage each minute until it is replaced or until his subdual damage exceeds his current hit points (though the subdual damage resumes again immediately when the former wearer regains consciousness).",
+        "source": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 1533
+        },
+        "tier": "major",
+        "resolution": "reference-only",
+        "itemId": "artifact:ring-of-gaxx"
+      },
       "book-of-infinite-spells": {
         "id": "book-of-infinite-spells",
         "name": "Book of Infinite Spells",
@@ -396619,8 +397006,8 @@
               "line": 262
             }
           },
-          "specific-armor-shapeshifter-s-armor": {
-            "id": "specific-armor-shapeshifter-s-armor",
+          "specific-armor-shapeshifters-armor": {
+            "id": "specific-armor-shapeshifters-armor",
             "name": "Shapeshifter's Armor",
             "description": "This suit of +6 hide armor grants its full Armor Class bonus regardless of any form the wearer takes (with polymorph self, shapechange, wild shape, or similar abilities).",
             "casterLevel": "21st",
@@ -396632,8 +397019,8 @@
               "line": 278
             }
           },
-          "specific-armor-warlord-s-breastplate": {
-            "id": "specific-armor-warlord-s-breastplate",
+          "specific-armor-warlords-breastplate": {
+            "id": "specific-armor-warlords-breastplate",
             "name": "Warlord's Breastplate",
             "description": "This +6 mithral breastplate has an armor check penalty of –1, a maximum Dexterity bonus of +5, and an arcane spell failure chance of 10%. It is considered light armor and weighs 15 pounds. It grants the wearer a +4 enhancement bonus to Charisma and allows the wearer to attract and lead a number of followers as if he had the Leadership feat (though this power doesn't allow the wearer to attract a cohort). If the wearer already has the Leadership feat, this armor has no cumulative effect on his followers.",
             "casterLevel": "21st",
@@ -401727,8 +402114,8 @@
               "line": 1072
             }
           },
-          "epic-staff-nature-s-fury": {
-            "id": "epic-staff-nature-s-fury",
+          "epic-staff-natures-fury": {
+            "id": "epic-staff-natures-fury",
             "name": "Nature's Fury",
             "description": "This +5 aberration bane quarterstaff is made from a single gnarled piece of oak that has been struck by lightning. It allows use of the following spells.\n• Earthquake (1 charge)\n• Whirlwind (heightened to 10th level, 1 charge, DC 25)\n• Fire storm (heightened to 10th level, 1 charge, DC 25)\nAfter all charges are used up from a staff of nature's fury, it remains a +5 quarterstaff with no special abilities.",
             "casterLevel": "21st",
@@ -740211,6 +740598,96 @@
         "kind": "reference",
         "corePath": "/inventory/itemsById/magic:cursed:scarab-of-death/curseProfile/safeStorage"
       },
+      "inventory.itemsById/artifact:everfull-purse": {
+        "title": "Everfull Purse",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:everfull-purse",
+        "sourcePath": "/inventory/itemsById/artifact:everfull-purse/source"
+      },
+      "inventory.itemsById/artifact:libram-of-gainful-conjuration": {
+        "title": "Libram of Gainful Conjuration",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:libram-of-gainful-conjuration",
+        "sourcePath": "/inventory/itemsById/artifact:libram-of-gainful-conjuration/source"
+      },
+      "inventory.itemsById/artifact:libram-of-ineffable-damnation": {
+        "title": "Libram of Ineffable Damnation",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:libram-of-ineffable-damnation",
+        "sourcePath": "/inventory/itemsById/artifact:libram-of-ineffable-damnation/source"
+      },
+      "inventory.itemsById/artifact:libram-of-silver-magic": {
+        "title": "Libram of Silver Magic",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:libram-of-silver-magic",
+        "sourcePath": "/inventory/itemsById/artifact:libram-of-silver-magic/source"
+      },
+      "inventory.itemsById/artifact:manual-of-puissant-skill-at-arms": {
+        "title": "Manual of Puissant Skill at Arms",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:manual-of-puissant-skill-at-arms",
+        "sourcePath": "/inventory/itemsById/artifact:manual-of-puissant-skill-at-arms/source"
+      },
+      "inventory.itemsById/artifact:manual-of-stealthy-pilfering": {
+        "title": "Manual of Stealthy Pilfering",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:manual-of-stealthy-pilfering",
+        "sourcePath": "/inventory/itemsById/artifact:manual-of-stealthy-pilfering/source"
+      },
+      "inventory.itemsById/artifact:olidammaras-dice": {
+        "title": "Olidammara's Dice",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:olidammaras-dice",
+        "sourcePath": "/inventory/itemsById/artifact:olidammaras-dice/source"
+      },
+      "inventory.itemsById/artifact:axe-of-the-dwarvish-lords": {
+        "title": "Axe of the Dwarvish Lords",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:axe-of-the-dwarvish-lords",
+        "sourcePath": "/inventory/itemsById/artifact:axe-of-the-dwarvish-lords/source"
+      },
+      "inventory.itemsById/artifact:codex-of-the-infinite-planes": {
+        "title": "Codex of the Infinite Planes",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:codex-of-the-infinite-planes",
+        "sourcePath": "/inventory/itemsById/artifact:codex-of-the-infinite-planes/source"
+      },
+      "inventory.itemsById/artifact:cup-and-talisman-of-alakbar": {
+        "title": "Cup and Talisman of Al'Akbar",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:cup-and-talisman-of-alakbar",
+        "sourcePath": "/inventory/itemsById/artifact:cup-and-talisman-of-alakbar/source"
+      },
+      "inventory.itemsById/artifact:eye-of-gruumsh": {
+        "title": "Eye of Gruumsh",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:eye-of-gruumsh",
+        "sourcePath": "/inventory/itemsById/artifact:eye-of-gruumsh/source"
+      },
+      "inventory.itemsById/artifact:golem-armor": {
+        "title": "Golem Armor",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:golem-armor",
+        "sourcePath": "/inventory/itemsById/artifact:golem-armor/source"
+      },
+      "inventory.itemsById/artifact:invulnerable-coat-of-arnd": {
+        "title": "Invulnerable Coat of Arnd",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:invulnerable-coat-of-arnd",
+        "sourcePath": "/inventory/itemsById/artifact:invulnerable-coat-of-arnd/source"
+      },
+      "inventory.itemsById/artifact:iron-gauntlet-of-hextor": {
+        "title": "Iron Gauntlet of Hextor",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:iron-gauntlet-of-hextor",
+        "sourcePath": "/inventory/itemsById/artifact:iron-gauntlet-of-hextor/source"
+      },
+      "inventory.itemsById/artifact:ring-of-gaxx": {
+        "title": "Ring of Gaxx",
+        "kind": "reference",
+        "corePath": "/inventory/itemsById/artifact:ring-of-gaxx",
+        "sourcePath": "/inventory/itemsById/artifact:ring-of-gaxx/source"
+      },
       "inventory.itemsById/artifact:book-of-infinite-spells": {
         "title": "Book of Infinite Spells",
         "kind": "reference",
@@ -767782,6 +768259,111 @@
         "kind": "reference",
         "corePath": "/inventory/artifactsById"
       },
+      "inventory.artifactsById/everfull-purse": {
+        "title": "Everfull Purse",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/everfull-purse",
+        "textPath": "/inventory/artifactsById/everfull-purse/description",
+        "sourcePath": "/inventory/artifactsById/everfull-purse/source"
+      },
+      "inventory.artifactsById/libram-of-gainful-conjuration": {
+        "title": "Libram of Gainful Conjuration",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/libram-of-gainful-conjuration",
+        "textPath": "/inventory/artifactsById/libram-of-gainful-conjuration/description",
+        "sourcePath": "/inventory/artifactsById/libram-of-gainful-conjuration/source"
+      },
+      "inventory.artifactsById/libram-of-ineffable-damnation": {
+        "title": "Libram of Ineffable Damnation",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/libram-of-ineffable-damnation",
+        "textPath": "/inventory/artifactsById/libram-of-ineffable-damnation/description",
+        "sourcePath": "/inventory/artifactsById/libram-of-ineffable-damnation/source"
+      },
+      "inventory.artifactsById/libram-of-silver-magic": {
+        "title": "Libram of Silver Magic",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/libram-of-silver-magic",
+        "textPath": "/inventory/artifactsById/libram-of-silver-magic/description",
+        "sourcePath": "/inventory/artifactsById/libram-of-silver-magic/source"
+      },
+      "inventory.artifactsById/manual-of-puissant-skill-at-arms": {
+        "title": "Manual of Puissant Skill at Arms",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/manual-of-puissant-skill-at-arms",
+        "textPath": "/inventory/artifactsById/manual-of-puissant-skill-at-arms/description",
+        "sourcePath": "/inventory/artifactsById/manual-of-puissant-skill-at-arms/source"
+      },
+      "inventory.artifactsById/manual-of-stealthy-pilfering": {
+        "title": "Manual of Stealthy Pilfering",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/manual-of-stealthy-pilfering",
+        "textPath": "/inventory/artifactsById/manual-of-stealthy-pilfering/description",
+        "sourcePath": "/inventory/artifactsById/manual-of-stealthy-pilfering/source"
+      },
+      "inventory.artifactsById/olidammaras-dice": {
+        "title": "Olidammara's Dice",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/olidammaras-dice",
+        "textPath": "/inventory/artifactsById/olidammaras-dice/description",
+        "sourcePath": "/inventory/artifactsById/olidammaras-dice/source"
+      },
+      "inventory.artifactsById/axe-of-the-dwarvish-lords": {
+        "title": "Axe of the Dwarvish Lords",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/axe-of-the-dwarvish-lords",
+        "textPath": "/inventory/artifactsById/axe-of-the-dwarvish-lords/description",
+        "sourcePath": "/inventory/artifactsById/axe-of-the-dwarvish-lords/source"
+      },
+      "inventory.artifactsById/codex-of-the-infinite-planes": {
+        "title": "Codex of the Infinite Planes",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/codex-of-the-infinite-planes",
+        "textPath": "/inventory/artifactsById/codex-of-the-infinite-planes/description",
+        "sourcePath": "/inventory/artifactsById/codex-of-the-infinite-planes/source"
+      },
+      "inventory.artifactsById/cup-and-talisman-of-alakbar": {
+        "title": "Cup and Talisman of Al'Akbar",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/cup-and-talisman-of-alakbar",
+        "textPath": "/inventory/artifactsById/cup-and-talisman-of-alakbar/description",
+        "sourcePath": "/inventory/artifactsById/cup-and-talisman-of-alakbar/source"
+      },
+      "inventory.artifactsById/eye-of-gruumsh": {
+        "title": "Eye of Gruumsh",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/eye-of-gruumsh",
+        "textPath": "/inventory/artifactsById/eye-of-gruumsh/description",
+        "sourcePath": "/inventory/artifactsById/eye-of-gruumsh/source"
+      },
+      "inventory.artifactsById/golem-armor": {
+        "title": "Golem Armor",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/golem-armor",
+        "textPath": "/inventory/artifactsById/golem-armor/description",
+        "sourcePath": "/inventory/artifactsById/golem-armor/source"
+      },
+      "inventory.artifactsById/invulnerable-coat-of-arnd": {
+        "title": "Invulnerable Coat of Arnd",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/invulnerable-coat-of-arnd",
+        "textPath": "/inventory/artifactsById/invulnerable-coat-of-arnd/description",
+        "sourcePath": "/inventory/artifactsById/invulnerable-coat-of-arnd/source"
+      },
+      "inventory.artifactsById/iron-gauntlet-of-hextor": {
+        "title": "Iron Gauntlet of Hextor",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/iron-gauntlet-of-hextor",
+        "textPath": "/inventory/artifactsById/iron-gauntlet-of-hextor/description",
+        "sourcePath": "/inventory/artifactsById/iron-gauntlet-of-hextor/source"
+      },
+      "inventory.artifactsById/ring-of-gaxx": {
+        "title": "Ring of Gaxx",
+        "kind": "reference",
+        "corePath": "/inventory/artifactsById/ring-of-gaxx",
+        "textPath": "/inventory/artifactsById/ring-of-gaxx/description",
+        "sourcePath": "/inventory/artifactsById/ring-of-gaxx/source"
+      },
       "inventory.artifactsById/book-of-infinite-spells": {
         "title": "Book of Infinite Spells",
         "kind": "reference",
@@ -776288,19 +776870,19 @@
         "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-dragonskin-armor/description",
         "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-dragonskin-armor/source"
       },
-      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-shapeshifter-s-armor": {
+      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-shapeshifters-armor": {
         "title": "Shapeshifter's Armor",
         "kind": "reference",
-        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-shapeshifter-s-armor",
-        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-shapeshifter-s-armor/description",
-        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-shapeshifter-s-armor/source"
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-shapeshifters-armor",
+        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-shapeshifters-armor/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-shapeshifters-armor/source"
       },
-      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate": {
+      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-warlords-breastplate": {
         "title": "Warlord's Breastplate",
         "kind": "reference",
-        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate",
-        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate/description",
-        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate/source"
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlords-breastplate",
+        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlords-breastplate/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlords-breastplate/source"
       },
       "inventory.epicMagicItems/weapon": {
         "title": "Weapon",
@@ -776857,12 +777439,12 @@
         "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-mighty-force/description",
         "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-mighty-force/source"
       },
-      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-nature-s-fury": {
+      "inventory.epicMagicItems/slotItems/staffsById/epic-staff-natures-fury": {
         "title": "Nature's Fury",
         "kind": "reference",
-        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-nature-s-fury",
-        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-nature-s-fury/description",
-        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-nature-s-fury/source"
+        "corePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-natures-fury",
+        "textPath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-natures-fury/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/staffsById/epic-staff-natures-fury/source"
       },
       "inventory.epicMagicItems/slotItems/staffsById/epic-staff-necromancy": {
         "title": "Necromancy",

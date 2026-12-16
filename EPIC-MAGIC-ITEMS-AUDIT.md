@@ -27,6 +27,17 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 | 6     | INTELLIGENT ITEMS (:1223): price modifier, alignment, communication, abilities tables, special purposes, ego                            | `inventory.intelligentItemRules`           | pending             |
 | 7     | ARTIFACTS (:1459): MINOR (:1462), MAJOR (:1504)                                                                                         | `inventory.artifactsById`                  | pending             |
 
+## Slice 7 — typed facts (`inventory.artifactsById`)
+
+- Fifteen ELH artifacts merged into the existing artifact home (7 minor: the Everfull Purse, three
+  Librams, two Manuals, Olidammara's Dice; 8 major: Axe of the Dwarvish Lords, Codex of the Infinite
+  Planes, Cup and Talisman of Al'Akbar, Eye of Gruumsh, Golem Armor, Invulnerable Coat of Arnd, Iron
+  Gauntlet of Hextor, Ring of Gaxx), each with `tier`, `itemId`, and `resolution: reference-only`,
+  matching the DMG entries' shape. DMG entries stay authoritative on id collisions. Artifact
+  trailers use the unpriced `Caster Level: …; Weight: …` form (the Iron Gauntlet of Hextor carries
+  no stat line at all — canon as transcribed). Apostrophe slugs follow the DMG style
+  (`olidammaras-dice`, `cup-and-talisman-of-alakbar`).
+
 ## Slice 6 — typed facts (`inventory.intelligentItemRules.epic`)
 
 - Tables 4–26…4–35 typed under the existing intelligent-item home: the 1d4 mental-ability assignment
