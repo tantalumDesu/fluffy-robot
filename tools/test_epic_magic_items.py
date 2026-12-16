@@ -83,11 +83,10 @@ class EpicArmorSliceTest(unittest.TestCase):
         self.assertEqual(acid['casterLevel'], '21st')
         self.assertEqual(acid['marketPrice'], '+6 bonus')
         self.assertIn('first 50 points of acid damage', acid['description'])
-        # The tiered trailer's missing space ("21st(20/+4)") is held verbatim;
-        # EPIC-MAGIC-ITEMS-AUDIT.md logs the transcription anomaly.
+        # The tiered trailer's missing space was adjudicated 2026-12-16.
         great = abilities['armor-ability-great-invulnerability']
         self.assertEqual(great['casterLevel'],
-                         '19th (10/+2), 20th (15/+3), 21st(20/+4), 22nd (25/+5)')
+                         '19th (10/+2), 20th (15/+3), 21st (20/+4), 22nd (25/+5)')
         self.assertEqual(great['marketPrice'],
                          '+4 bonus (10/+2), +5 bonus (15/+3), +6 bonus (20/+4), +7 bonus (25/+5)')
 
@@ -127,12 +126,12 @@ class EpicWeaponSliceTest(unittest.TestCase):
         self.assertEqual([sub['cells'][0] for sub in ammunition['subRows']],
                          ['Arrows (50)', 'Bolts, crossbow (50)', 'Bullets, sling (50)'])
 
-    def test_held_reversed_range_in_specific_weapons_is_pinned_not_fixed(self):
+    def test_adjudicated_finaldeath_range(self):
         rows = self.weapon['tablesById']['4–17']['rows']
         finaldeath, = [row for row in rows if row['cells'][0] == 'Finaldeath']
-        # The transcription prints 79-64 (reversed); the ladder implies 79-84.
+        # The transcription printed 79-64 (reversed); adjudicated to 79-84 on 2026-12-16.
         # Held verbatim until adjudicated; EPIC-MAGIC-ITEMS-AUDIT.md logs it.
-        self.assertEqual((finaldeath['low'], finaldeath['high']), (79, 64))
+        self.assertEqual((finaldeath['low'], finaldeath['high']), (79, 84))
 
     def test_base_price_and_type_determination(self):
         self.assertEqual(self.weapon['tablesById']['4–9']['rows'][0],
@@ -141,11 +140,11 @@ class EpicWeaponSliceTest(unittest.TestCase):
         kind = self.weapon['tablesById']['4–11']['rows'][0]
         self.assertIn('Common melee weapon (roll on Table 4–12)', kind['cells'])
 
-    def test_held_space_separated_row_is_flagged_not_fixed(self):
+    def test_adjudicated_98_100_row_parses_normally(self):
         row = self.weapon['tablesById']['4–15']['rows'][-1]
-        self.assertEqual(row['low'], 98)
+        self.assertEqual((row['low'], row['high']), (98, 100))
         self.assertEqual(row['cells'], ['Roll twice again 2'])
-        self.assertEqual(row['heldTranscription'], 'space-separated row')
+        self.assertNotIn('heldTranscription', row)  # re-tabbed per ruling 2026-12-16
 
     def test_ability_and_specific_weapon_trailers(self):
         abilities = self.weapon['abilitiesById']
@@ -184,15 +183,17 @@ class EpicSlotItemsSliceTest(unittest.TestCase):
         self.assertEqual([section['title'] for section in meta],
                          [f'Metamagic ({n})' for n in range(1, 11)])
 
-    def test_held_range_garbles_are_pinned_not_fixed(self):
+    def test_adjudicated_ranges_are_complete(self):
+        # 4-18's `14-15` became `14-18` and 4-19's `05-16` became `09-16`
+        # per ruling 2026-12-16; both ladders now cover 1-100 cleanly.
         rings = self.slots['tablesById']['4–18']
-        covered = set(n for row in rings['rows'] for n in range(row['low'], row['high'] + 1))
-        # The transcription skips 16-18 between Elemental immunity (cold)
-        # and (electricity); held until adjudicated.
-        self.assertEqual([n for n in range(1, 101) if n not in covered], [16, 17, 18])
+        covered = [n for row in rings['rows'] for n in range(row['low'], row['high'] + 1)]
+        self.assertEqual(covered, list(range(1, 101)))
         rods = self.slots['tablesById']['4–19']
         self.assertEqual((rods['rows'][0]['low'], rods['rows'][0]['high']), (1, 8))
-        self.assertEqual((rods['rows'][1]['low'], rods['rows'][1]['high']), (5, 16))
+        self.assertEqual((rods['rows'][1]['low'], rods['rows'][1]['high']), (9, 16))
+        covered = [n for row in rods['rows'] for n in range(row['low'], row['high'] + 1)]
+        self.assertEqual(covered, list(range(1, 101)))
 
     def test_named_item_collections(self):
         self.assertEqual(len(self.slots['ringsById']), 12)
@@ -202,11 +203,11 @@ class EpicSlotItemsSliceTest(unittest.TestCase):
         self.assertNotIn('epic-rod-the-following-weapon-uses-of-the-rod-have-no-limits-on-their-use',
                          self.slots['rodsById'])
 
-    def test_epic_protection_trailer_holds_its_transcription(self):
+    def test_epic_protection_trailer_adjudicated(self):
         ring = self.slots['ringsById']['epic-ring-epic-protection']
-        self.assertEqual(ring['casterLevel'], '20th')  # printed "20th:" tolerated
-        self.assertIn('1,280,000 gp (+3)', ring['marketPrice'])  # reads as +8
-        self.assertIn('1,620.000 gp', ring['marketPrice'])  # printed with a period
+        self.assertEqual(ring['casterLevel'], '20th')  # printed "20th:" -> "20th;"
+        self.assertIn('1,280,000 gp (+8)', ring['marketPrice'])  # was (+3)
+        self.assertIn('1,620,000 gp', ring['marketPrice'])  # was 1,620.000
 
 
 class EpicIntelligentItemsSliceTest(unittest.TestCase):

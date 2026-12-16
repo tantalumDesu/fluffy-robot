@@ -8,7 +8,7 @@ PREREQUISITES
 In addition to the materials and tools noted in Chapter 8: Magic Items in the DUNGEON MASTER's Guide, any epic magic item requires at least two item creation feats: the epic and nonepic version. For instance, an epic staff requires the creator to have both Craft Staff and Craft Epic Staff.
 
 MARKET PRICE
-Use the guidelines in the DUNGEON MASTER's Guide to determine the market price of an epic magic item, with one addition: If your item gives a bonus beyond the limit allowed in the DUNGEON MASTER's Guide, multiply the portion of the market price derived from that characteristic by 10. Some epic characteristics, such as caster level, don't trigger this multiplier. For example, an ability-boosting item (such as a belt of giant strength) normally costs a number of gold pieces equal to the bonus squared x 1,000. Thus, a belt of giant strength (+6) costs 1,000 x (6 x 6), or 36,000 gp. However, a similar epic belt that granted a +8 enhancement bonus to Strength would cost 1,000 x (8 x 8) x 10, or 640,000 gp. A belt that granted a +8 enhancement bonus to Strength and a +6 enhancement bonus to Constitution, would cost 640,000 gp for the Strength enhancement (as calculated above), plus 72,000 gp for the Constitution enhancement (doubled from 36,000 gp because it's a second, dissimilar power), for a total of 712,000 gp, Only multiply the epic quality of the item by 10; the nonepic quality (the Constitution enhancement) remains the same. Of course, if you determine the market price for a new epic magic item by comparing it to other epic magic items in this book, you don't need to multiply the new cost by 10. It's already been done for the existing epic magic items.
+Use the guidelines in the DUNGEON MASTER's Guide to determine the market price of an epic magic item, with one addition: If your item gives a bonus beyond the limit allowed in the DUNGEON MASTER's Guide, multiply the portion of the market price derived from that characteristic by 10. Some epic characteristics, such as caster level, don't trigger this multiplier. For example, an ability-boosting item (such as a belt of giant strength) normally costs a number of gold pieces equal to the bonus squared x 1,000. Thus, a belt of giant strength (+6) costs 1,000 x (6 x 6), or 36,000 gp. However, a similar epic belt that granted a +8 enhancement bonus to Strength would cost 1,000 x (8 x 8) x 10, or 640,000 gp. A belt that granted a +8 enhancement bonus to Strength and a +6 enhancement bonus to Constitution would cost 640,000 gp for the Strength enhancement (as calculated above), plus 72,000 gp for the Constitution enhancement (doubled from 36,000 gp because it's a second, dissimilar power), for a total of 712,000 gp. Only multiply the epic quality of the item by 10; the nonepic quality (the Constitution enhancement) remains the same. Of course, if you determine the market price for a new epic magic item by comparing it to other epic magic items in this book, you don't need to multiply the new cost by 10. It's already been done for the existing epic magic items.
 
 EXPERIENCE POINT COST
 The experience point cost to create an epic magic item is determined differently than for a normal magic item. For all epic magic items other than scrolls, divide the market price by 100, then add 10,000 XP to the result. The final number is the experience point cost to create the item. For epic scrolls, divide the market price by 25 (as normal for creating a nonepic scroll), then add 1,000 XP to the result. The final number is the experience point cost to create the epic scroll. Example: A ring of epic protection +10 has a market price of 2,000,000 gp. The experience point cost to create this item would be 2,000,000 / 100 (which is 20,000 XP) + 10,000 XP, for a total of 30,000 XP. Example: An epic scroll with a 10th-level spell on it, such as a quickened antimagic field, has a market price of 5,250 gp. The experience point cost to create this scroll would be 5,250 / 25 (which is 210 XP) + 1,000 XP, for a total of 1,210 XP.
@@ -22,7 +22,7 @@ By the time your campaign reaches the point of including epic magic items as tre
 2. Refer to the table that corresponds to the type of item indicated in step 1. These tables produce an appropriate item for each type.
 3. Once the item has been determined, roll d% for its special qualities. The result depends on the type of item.
 
-Armor, Shields. Rings, Rods, Staffs, Wondrous Items:
+Armor, Shields, Rings, Rods, Staffs, Wondrous Items:
 01	The object is intelligent
 02–61	Something (a design, inscription, or the like) provides a clue to the object's function.
 62–100	The object has no special qualities.
@@ -39,7 +39,7 @@ Melee Weapons:
 36–75	Something (a design, inscription, or the like) provides a clue to the weapon's function.
 76–100	The weapon has no special qualities.
 
-4. If the item has charges or uses, roll randomly to determine how many charges or uses it has (as described in Charges, Doses, and Multiple Charges and Uses in Chapter 8 of the DUNGEON MASTER's Guide.
+4. If the item has charges or uses, roll randomly to determine how many charges or uses it has (as described in Charges, Doses, and Multiple Charges and Uses in Chapter 8 of the DUNGEON MASTER's Guide).
 
 TABLE 4–1: RANDOM EPIC MAGIC ITEM GENERATION
 d%	Item
@@ -204,7 +204,7 @@ Fire Warding: A suit of armor or shield with this special ability normally has a
 Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from elements; Market Price; +6 bonus.
 
 Great Invulnerability: This suit of armor or shield grants the wearer damage reduction. The damage reduction can be 10/+2, 15/+3, 20/+4, or 25/+5, depending on the armor.
-Caster Level: 19th (10/+2), 20th (15/+3), 21st(20/+4), 22nd (25/+5); Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, stoneskin, wish, or miracle; Market Price: +4 bonus (10/+2), +5 bonus (15/+3), +6 bonus (20/+4), +7 bonus (25/+5).
+Caster Level: 19th (10/+2), 20th (15/+3), 21st (20/+4), 22nd (25/+5); Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, stoneskin, wish, or miracle; Market Price: +4 bonus (10/+2), +5 bonus (15/+3), +6 bonus (20/+4), +7 bonus (25/+5).
 
 Great Reflection: This mirrorlike shield is completely reflective. Any time its bearer is targeted with a spell, it automatically reflects the spell back at the caster (as the spell turning spell). The wearer can lower or raise this effect as a free action (thus allowing beneficial spells in as desired).
 Caster Level: 25th; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, spell turning; Market Price: +10 bonus.
@@ -239,7 +239,7 @@ The following specific suits of armor and shields usually are preconstructed wit
 Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, greater dispelling, stoneskin, wish or miracle; Market Price: 871,500 gp; Cost to Create: 436,500 gp + 18,700 XP.
 
 Armor of the Abyssal Horde:
-This crimson and black suit of +6 full plate armor is fashioned to make the wearer appear demonic, The helmet is shaped to look like a horned demon head, and its wearer looks out of the open, tooth-filled mouth. The armor's clawed gauntlets are effectively +4 keen weapons (1d10/19–20) that afflict the target as if she had been struck by an energy drain spell (Fortitude negates DC 23). The armor bestows two negative levels on any nonevil creature wearing it. These negative levels persist as long as the armor is worn and disappear when the armor is removed. The negative levels never result in actual level loss, but they cannot be overcome in any way while the armor is worn (including restoration spells).
+This crimson and black suit of +6 full plate armor is fashioned to make the wearer appear demonic. The helmet is shaped to look like a horned demon head, and its wearer looks out of the open, tooth-filled mouth. The armor's clawed gauntlets are effectively +4 keen weapons (1d10/19–20) that afflict the target as if she had been struck by an energy drain spell (Fortitude negates DC 23). The armor bestows two negative levels on any nonevil creature wearing it. These negative levels persist as long as the armor is worn and disappear when the armor is removed. The negative levels never result in actual level loss, but they cannot be overcome in any way while the armor is worn (including restoration spells).
 Caster Level: 20th; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, creator must be evil, energy drain; Market Price: 768,260 gp; Cost to Create: 385,260 gp + 17,660 XP.
 
 Armor of the Celestial Battalion: This bright silver or gold +7 chainmail is so fine and light that it can be worn under normal clothing without revealing its presence, though most owners wear it openly and with pride. It has a maximum Dexterity bonus of +10, no armor check penalty, and an arcane spell failure chance of 10%. It is considered light armor, and it allows the wearer to fly at will (as the fly spell). Furthermore, the wearer is at all times surrounded by a magic circle against evil effect (as the spell) which, if dispelled, can be created again as a free action.
@@ -253,7 +253,7 @@ d%	Color	Breath
 41–50	Copper	Line of acid
 51–60	Gold	Cone of fire
 61–70	Green	Cone of corrosive (acid) gas
-11–80	Red	Cone of fire
+71–80	Red	Cone of fire
 81–90	Silver	Cone of cold
 91–100	White	Cone of cold
 
@@ -354,7 +354,7 @@ All magic weapons are masterwork weapons.
 
 TABLE 4–13: UNCOMMON MELEE WEAPONS
 d%	Weapon 1	Weapon Cost 2
-01–03	Axe, ore double 3	+660 gp
+01–03	Axe, orc double 3	+660 gp
 04–07	Battleaxe	+310 gp
 08–10	Chain, spiked	+325 gp
 11–12	Club	+300 gp
@@ -437,9 +437,9 @@ d%	Special Ability	Market Price Modifier 1
 67–71	Holy power	+8 bonus
 72–76	Lawful power	+8 bonus
 77–81	Unholy power	+8 bonus
-82–89	Roll on Table 8–15 in the DUNGEON MASTER'S Guide, then rol1 again on this table
+82–89	Roll on Table 8–15 in the DUNGEON MASTER'S Guide, then roll again on this table
 90–97	Roll twice on Table 8–15 in the DUNGEON MASTER'S Guide
-98–100 Roll twice again 2
+98–100	Roll twice again 2
 1 Add to enhancement bonus on Table 4–9: Epic Weapons to determine total market price.
 2 If you roll a special ability twice, only one counts. If you roll two versions of the same special ability, use the better.
 
@@ -473,7 +473,7 @@ d%	Specific Weapon	Market Price
 61–68	Mace of ruin	1,000,312 gp
 69–72	Gripsoul	1,856,500 gp
 73–78	Elven greatbow	2,900,400 gp
-79–64	Finaldeath	3,580,308 gp
+79–84	Finaldeath	3,580,308 gp
 85–90	Chaosbringer	4,025,350 gp
 91–94	Holy devastator	4,620,315 gp
 95–98	Unholy despoiler	4,620,315 gp
@@ -611,7 +611,7 @@ TABLE 4–18: EPIC RINGS
 d%	Ring	Market Price
 01–08	Universal elemental resistance, major	216,000 gp
 09–13	Elemental immunity (acid)	240,000 gp
-14–15	Elemental immunity (cold)	240,000 gp
+14–18	Elemental immunity (cold)	240,000 gp
 19–23	Elemental immunity (electricity)	240,000 gp
 24–28	Elemental immunity (fire)	240,000 gp
 29–33	Elemental immunity (sonic)	240,000 gp
@@ -648,7 +648,7 @@ Elemental Immunity: This plain adamantine band continually provides the wearer w
 Caster Level: 20th; Prerequisites: Forge Ring, Forge Epic Ring, protection from elements; Market Price: 240,000 gp.
 
 Epic Protection: This ring offers continual magical protection in the form of a deflection bonus to Armor Class of +6 or higher.
-Caster Level: 20th: Prerequisites: Forge Ring, Forge Epic Ring, shield of faith, creator's caster level must be three times the ring's bonus; Market Price: 720,000 gp (+6), 980,000 gp (+7), 1,280,000 gp (+3), 1,620.000 gp (+9), 2,000,000 gp (+10).
+Caster Level: 20th; Prerequisites: Forge Ring, Forge Epic Ring, shield of faith, creator's caster level must be three times the ring's bonus; Market Price: 720,000 gp (+6), 980,000 gp (+7), 1,280,000 gp (+8), 1,620,000 gp (+9), 2,000,000 gp (+10).
 
 Epic Wizardry: Like the ring of wizardry, this special ring comes in a variety of types useful only to arcane spellcasters. The wearer's arcane spells per day are doubled for one particular spell level. An epic ring of wizardry V doubles 5th-level spells, an epic ring of wizardry VI doubles 6th-level spells, an epic ring of wizardry VII doubles 7th-level
 spells, an epic ring of wizardry VIII doubles 8th-level spells, and an epic ring of wizardry IX doubles 9th-level spells. Bonus spells from high ability scores, school specialization, or any other source are not doubled.
@@ -683,7 +683,7 @@ Much like their nonepic counterparts, epic rods run the gamut of magical configu
 TABLE 4–19: EPIC RODS
 d%	Rod	Market Price
 01–08	Epic spellcaster	245,000 gp
-05–16	Nightmares	284,000 gp
+09–16	Nightmares	284,000 gp
 17–24	Epic splendour	297,000 gp
 25–31	The path	306,870 gp
 32–38	Epic cancellation	330,000 gp
@@ -766,7 +766,7 @@ Invulnerability: When held, this stout adamantine rod grants its wielder the fol
 • Spell resistance 32.
 Caster Level: 20th; Prerequisites: Craft Rod, Craft Epic Rod, iron body, resistance, spell resistance; Market Price: 600,000 gp.
 
-Nightmares: This rod is constructed of an ebony material and takes the form of a horrible, writhing form with a skull-like unearthly head that is unsettling to behold. Anyone who comes within 20 feet of the wielder feels a grave sense of unease. Each person so affected must make a Will save (DC 17) or At the effects of a nightmare spell the next time he falls asleep. The wielder is immune to this effect. Three times per day, the wielder can utter a command word that causes the rod to emit a horrid, inhuman scream. Up to twenty of the closest creatures within a 30-foot radius who hear this terrible wail believe that their worst nightmares have become reality and suffer the effects of a wail of the banshee spell (DC 23).
+Nightmares: This rod is constructed of an ebony material and takes the form of a horrible, writhing form with a skull-like unearthly head that is unsettling to behold. Anyone who comes within 20 feet of the wielder feels a grave sense of unease. Each person so affected must make a Will save (DC 17) or suffer the effects of a nightmare spell the next time he falls asleep. The wielder is immune to this effect. Three times per day, the wielder can utter a command word that causes the rod to emit a horrid, inhuman scream. Up to twenty of the closest creatures within a 30-foot radius who hear this terrible wail believe that their worst nightmares have become reality and suffer the effects of a wail of the banshee spell (DC 23).
 Caster Level: 21st; Prerequisites: Craft Rod, Craft Epic Rod, nightmare, permanency, wail of the banshee; Market Price: 284,000 gp.
 
 Paradise: This item creates a nondimensional space, similar in effect to a rod of security. However, the rod's possessor and up to 999 other creatures can stay in complete safety for up to 1,000 days divided by the number of creatures affected. Natural healing takes place at five times the normal pace. The rod functions like its nonepic counterpart in all other ways (see the DUNGEON MASTER's Guide).
@@ -786,7 +786,7 @@ Wyrm: Any of the various rods in this series functions as a +5 quarterstaff. Upo
 Caster Level: 34th (white or brass), 35th (black or copper), 36th (green or bronze), 37th (blue or silver), 38th (red or gold; Prerequisites: Craft Rod, Craft Epic Rod, Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, Improved Heighten Spell, improved heightened polymorph other, creator must be same alignment as dragon type; Market Price: 1,458,200 gp (brass or white), 1,562,600 gp (black or copper), 1,670,600 gp (bronze or green), 1,782,200 gp (blue or silver), 1,897,400 gp (gold or red); Cost to Create: 729,400 gp + 24,576 XP (brass or white), 781,600 gp + 25,620 XP (black or copper), 835,600 gp + 26,700 XP (bronze or green), 891,400 gp + 27,816 XP (blue or silver), 949,000 gp + 28,968 XP (gold or red).
 
 SCROLLS
-To generate an epic scroll randomly, first roll on Table 4–20 to determine whether the spells are arcane or divine. An epic scroll contains ids spells. For each spell, roll on Table 4–21 to determine its level and then on the appropriate section of Table 4–22 to determine the spell's actual level and total metamagic level adjustments. To determine the specific metamagic level adjustments, roll on the appropriate section of Table 4–23. To determine the spell, use the appropriate section of Table 8–24 or Table 8–25, as found in Chapter 8 of the DUNGEON MASTER's Guide.
+To generate an epic scroll randomly, first roll on Table 4–20 to determine whether the spells are arcane or divine. An epic scroll contains 1d8 spells. For each spell, roll on Table 4–21 to determine its level and then on the appropriate section of Table 4–22 to determine the spell's actual level and total metamagic level adjustments. To determine the specific metamagic level adjustments, roll on the appropriate section of Table 4–23. To determine the spell, use the appropriate section of Table 8–24 or Table 8–25, as found in Chapter 8 of the DUNGEON MASTER's Guide.
 
 TABLE 4–20: SCROLL TYPES
 d%	Type
@@ -1176,7 +1176,7 @@ Epic Wondrous Item Descriptions
 Standard epic wondrous items are described below.
 
 Amulet of Epic Natural Armor: This amulet, usually crafted from dragon scales, toughens the wearer's body and flesh, giving him a natural armor bonus to his AC of +6 or higher, depending on the type of amulet.
-Caster Level: 20th; Prerequisites: Craft Wondrous Item. Craft Epic Wondrous Item, barkskin, creator's caster level must be three times the amulet's bonus; Market Price: 720,000 gp (+6), 980,000 gp (+7), 1,280,000 gp (+8), 1,620,000 gp (+9), 2,000,000 gp (+10); Weight: —.
+Caster Level: 20th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, barkskin, creator's caster level must be three times the amulet's bonus; Market Price: 720,000 gp (+6), 980,000 gp (+7), 1,280,000 gp (+8), 1,620,000 gp (+9), 2,000,000 gp (+10); Weight: —.
 
 Belt of Epic Strength: This wide belt is made of thick hide and studded with adamantine. The belt adds an enhancement bonus of +8 or higher to the wearer's Strength score.
 Caster Level: 20th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, bull's strength; Market Price: 640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: 1 lb.
@@ -1204,7 +1204,7 @@ Cloak of Epic Resistance: These garments offer magic protection in the form of a
 
 Gate Key: This small tube has a series of rotating rings and small buttons along its length. When properly operated, it can be used to attune any bounded space, such as a doorway or a cave opening, to another bounded space on another plane of existence previously visited by the wielder. When two bounded spaces are attuned, an interdimensional portal springs up at each location, and the two portals are connected. When the wielder creates a pair of portals, he also establishes the necessary key that travelers must have to access the portal. Possible keys include nothing, a pearl, a particular hair color, or even the gate key itself. Up to sixty different pairs of portals can be attuned in this manner. Once all sixty pairs of portals are created, the key cannot create additional gates, though it may still be the necessary key to access some or all of the portals. To any creature without the proper key, the interdimensional portals are not visible (through true seeing or similar magic reveals their presence).
 Caster Level: 21st; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, gate; Market Price: 378,000 gp; Weight: 1 lb. Gloves of Epic Dexterity: These tight-fitting, thin leather gloves are very flexible and allow for delicate manipulation. They add an enhancement bonus of +8 or higher to the wearer's Dexterity score.
-Caster Level: 20th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, cat's grace; Market Price: 640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12);  Weight: —.
+Caster Level: 20th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, cat's grace; Market Price: 640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: —.
 
 Headband of Epic Intellect: This device is a light cord with a small diamond set so that it rests upon the forehead of the wearer. The headband adds an enhancement bonus of +8 or higher to the wearer's Intelligence score.
 Caster Level: 20th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item, commune or legend lore; Market Price: 640,000 gp (+8), 1,000,000 gp (+10), 1,440,000 gp (+12); Weight: —.
@@ -1528,7 +1528,7 @@ Invulnerable Coat of Arnd: When humanity was young, a nation in the distant west
 
 The Invulnerable Coat of Arnd is a +5 chain shirt of heavy fortification. It grants its wearer damage reduction 10/+5 and resistance 20 against acid, cold, electricity, fire, and sonic energy. If the wearer can turn undead, treat the wearer as having +4 class levels for purposes of caster level, turning undead, smiting evil, and laying on hands. For instance, a 21st-level cleric would have an effective caster level of 25th, while a 21st-level paladin could lay on hands for 25 x her Charisma modifier in points of damage healed.
 
-Iron Gauntlet of Hextor: This right-handed gauntlet of black iron was worn by Hextor in his first battle against his half-brother Heironeous and was imbued with a fraction of his power and intellect. Since that day, the Gauntlet has been passed down to various lieutenants and high priests of the faith of Hextor, always seeking to find the right vessel to further its destructive urges. The Gauntlet grants a +8 enhancement bonus to Strength. The wearer doubles the damage bonus on any smite attacks he makes. If the wearer has the Leadership feat, the wearer's Leadership score increases by +4, but the wearer can never attract or keep followers or cohorts who are good or chaotic. Once per day, the wielder can use implosion as a 20th-level caster (DC 23).  The Iron Gauntlet of Hextor is intelligent (Int 13, Wis 18, Cha 24, Ego 26) and lawful evil. It can communicate telepathically with its wearer, though it cannot speak. It will always seek to dominate any wearer who isn't lawful evil, forcing such an owner to commit lawful evil deeds (or else find a more suitable wearer).
+Iron Gauntlet of Hextor: This right-handed gauntlet of black iron was worn by Hextor in his first battle against his half-brother Heironeous and was imbued with a fraction of his power and intellect. Since that day, the Gauntlet has been passed down to various lieutenants and high priests of the faith of Hextor, always seeking to find the right vessel to further its destructive urges. The Gauntlet grants a +8 enhancement bonus to Strength. The wearer doubles the damage bonus on any smite attacks he makes. If the wearer has the Leadership feat, the wearer's Leadership score increases by +4, but the wearer can never attract or keep followers or cohorts who are good or chaotic. Once per day, the wielder can use implosion as a 20th-level caster (DC 23). The Iron Gauntlet of Hextor is intelligent (Int 13, Wis 18, Cha 24, Ego 26) and lawful evil. It can communicate telepathically with its wearer, though it cannot speak. It will always seek to dominate any wearer who isn't lawful evil, forcing such an owner to commit lawful evil deeds (or else find a more suitable wearer).
 
 Ring of Gaxx: This strangely crafted platinum ring of unknown origin is set with a gem of nine facets, each one inscribed with a different incomprehensible rune. Each day at sunrise, the gem turns to display a different facet (with no apparent pattern, though some wearers have reported the ability to control the active facet to some extent). The active facet determines the Ring's power for that day. Each day, roll 1d10 to determine which facet (and thus which power) is active.
 

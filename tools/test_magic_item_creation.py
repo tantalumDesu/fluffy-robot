@@ -189,6 +189,13 @@ class EpicCraftingRulesTest(unittest.TestCase):
     def setUp(self):
         self.epic = load_core()['inventory']['magicItemCreation']['epicCrafting']
 
+    def test_epic_weapon_definition(self):
+        weapon = self.epic['epicWeapon']
+        self.assertEqual(weapon['definition'],
+                         'Epic weapons are any weapon with >+10 effective enhancement bonus.')
+        self.assertEqual(weapon['rule'], {'effectiveEnhancementBonusMoreThan': 10})
+        self.assertIn('user adjudication 2026-12-16', weapon['provenance'])
+
     def test_minimum_caster_level_for_epic_spells(self):
         caster = self.epic['minimumCasterLevel']
         self.assertEqual(caster['appliesToSpellLevelAtLeast'], 10)

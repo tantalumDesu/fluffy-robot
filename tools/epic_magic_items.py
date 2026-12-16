@@ -34,7 +34,7 @@ def catalog(lines, source):
     step2_source, _ = anchor(r'^2\. Refer to the table that corresponds to the type of item')
     step3_source, _ = anchor(r'^3\. Once the item has been determined, roll d% for its special qualities')
     step4_source, _ = anchor(r'^4\. If the item has charges or uses, roll randomly to determine how many charges')
-    quality_source, _ = anchor(r'^Armor, Shields\. Rings, Rods, Staffs, Wondrous Items:$')
+    quality_source, _ = anchor(r'^Armor, Shields, Rings, Rods, Staffs, Wondrous Items:$')
     ranged_source, _ = anchor(r'^Ranged Weapons:$')
     melee_source, _ = anchor(r'^Melee Weapons:$')
     table41_source, table41_head = anchor(r'^TABLE 4\u20131: (RANDOM EPIC MAGIC ITEM GENERATION)$')
@@ -52,7 +52,7 @@ def catalog(lines, source):
                                  referencedTable=f'Table {m[4].strip()}'))
 
     quality_groups = {}
-    for key, pattern in (('armor-shields-rings-rods-staffs-wondrous', r'^Armor, Shields\. '),
+    for key, pattern in (('armor-shields-rings-rods-staffs-wondrous', r'^Armor, Shields, '),
                          ('ranged-weapons', r'^Ranged Weapons:$'),
                          ('melee-weapons', r'^Melee Weapons:$')):
         source_row, rows = rows_between(pattern, r'^(Ranged Weapons:|Melee Weapons:|4\. )')

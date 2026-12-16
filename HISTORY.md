@@ -8,6 +8,18 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — epic magic items adjudication: held anomalies resolved, epic weapon defined
+
+Owner rulings cleared the anomaly backlog in one pass: all eighteen held transcription garbles in
+CREATING EPIC MAGIC ITEMS.txt fixed and pinned (punctuation and spacing typos; the four table ladder
+repairs - 71-80 in the Celestial Battalion color table, 79-84 for Finaldeath, 14-18 in Table 4-18,
+09-16 in Table 4-19; the step-4 parenthesis; the re-tabbed 98-100 row; the Epic Protection trailer's
+20th; / (+8) / 1,620,000; and the ruled texts 'An epic scroll contains 1d8 spells' and 'or suffer
+the effects of a nightmare spell'). The corpus gap closed too: epic weapons are any weapon with >+10
+effective enhancement bonus, typed as `magicItemCreation.epicCrafting.epicWeapon` with its
+adjudication provenance. The ledger marks every row resolved 2026-12-16. All 3,008 tests green.
+Next: the Epic Level Handbook update document.
+
 ## 2026-12-15 — epic magic items intake, slice 7 of 7: artifacts typed
 
 `inventory.artifactsById` extended with the chapter's fifteen artifacts (7 minor, 8 major), merged
