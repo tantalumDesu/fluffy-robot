@@ -8,6 +8,23 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — epic magic items intake, slice 1 of 7: creation process typed
+
+The uploaded ELH chapter `CREATING EPIC MAGIC ITEMS.txt` (1,547 lines) is intaken as canon verbatim
+modulo normalization (CRLF → LF, `’` → `'` ×226, trailing whitespace ×11 — ledgered in
+`EPIC-MAGIC-ITEMS-AUDIT.md`, which also carries the 7-slice plan and the held transcription
+anomalies: "ids spells" at :789, "Table 4–1 9" at :45, the `712,000 gp, Only multiply` comma splice,
+and two double spaces). Slice 1 types the creation process into
+`inventory.magicItemCreation.epicCrafting`, every value anchored to the canon: minimum caster level
+for 10th+-level spells = 11 + spell level (CL 21st at 10th, CL 28th at 17th); the prerequisite pair
+rule (Craft Staff + Craft Epic Staff → `craft-staff` + `craft-epic-staff`, both in `feats.byId`);
+the ×10 market-price multiplier on the beyond-limit characteristic's portion only (belt +6 = 36,000
+gp; +8 Str = 640,000 gp; +8 Str & +6 Con = 712,000 gp with the Con portion doubled, not ×10); and
+the XP formulas (÷100 + 10,000 XP for items, ÷25 + 1,000 XP for epic scrolls — ring of epic
+protection +10 → 30,000 XP, quickened antimagic field scroll 5,250 gp → 1,210 XP). Four pins in
+`test_magic_item_creation.py`. Slices 2–7 (random tables, armor, weapons, slot items, intelligent
+items, artifacts) pending.
+
 ## 2026-12-15 — errata application: the 14 divergent items reach the errata'd state
 
 Per the batch ruling ("apply all errata — everything ledgered in ERRATA-AUDIT.md"), the 5

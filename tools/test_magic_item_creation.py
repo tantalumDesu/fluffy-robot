@@ -181,3 +181,44 @@ class MagicItemCreationTest(unittest.TestCase):
                                       effect_ids=['weapon-enhancement-1'])
             self.assertFalse(result['canRegisterLoot'])
             self.assertIn(blocker, result['blockerIds'])
+
+
+class EpicCraftingRulesTest(unittest.TestCase):
+    """ELH Creating Epic Magic Items — the process rules pinned from the canon."""
+
+    def setUp(self):
+        self.epic = load_core()['inventory']['magicItemCreation']['epicCrafting']
+
+    def test_minimum_caster_level_for_epic_spells(self):
+        caster = self.epic['minimumCasterLevel']
+        self.assertEqual(caster['appliesToSpellLevelAtLeast'], 10)
+        self.assertEqual(caster['formula'], '11 + spell level')
+        self.assertEqual(caster['examples'], [{'spellLevel': 10, 'minimumCasterLevel': 21},
+                                              {'spellLevel': 17, 'minimumCasterLevel': 28}])
+
+    def test_prerequisites_require_both_feat_versions(self):
+        prereq = self.epic['prerequisites']
+        self.assertIn('epic and nonepic version', prereq['rule'])
+        self.assertEqual(prereq['exampleFeatIds'], ['craft-staff', 'craft-epic-staff'])
+
+    def test_beyond_limit_multiplier_applies_to_the_epic_portion_only(self):
+        market = self.epic['marketPrice']
+        self.assertEqual(market['beyondLimitMultiplier'], 10)
+        base, strength_only, combo = market['examples']
+        self.assertEqual(base['priceGp'], 36000)  # 6^2 x 1,000, nonepic
+        self.assertEqual(strength_only['priceGp'], 640000)  # 8^2 x 1,000 x 10
+        self.assertEqual(combo['strengthPriceGp'], 640000)
+        self.assertEqual(combo['constitutionPriceGp'], 72000)  # doubled, not multiplied
+        self.assertEqual(combo['constitutionBasisGp'], 36000)
+        self.assertEqual(combo['priceGp'], 712000)
+
+    def test_xp_cost_formulas_and_worked_examples(self):
+        xp = self.epic['xpCost']
+        self.assertEqual(xp['item'], {'marketPriceDivisor': 100, 'flatXp': 10000})
+        self.assertEqual(xp['scroll'], {'marketPriceDivisor': 25, 'flatXp': 1000})
+        ring, scroll = xp['examples']
+        self.assertEqual(ring['xpCost'], 30000)  # 2,000,000 / 100 + 10,000
+        self.assertEqual(scroll['xpCost'], 1210)  # 5,250 / 25 + 1,000
+        for example in (ring, scroll):
+            self.assertEqual(example['xpCost'],
+                             example['marketPriceGp'] // example['divisor'] + example['flatXp'])

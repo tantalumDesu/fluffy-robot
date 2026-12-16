@@ -387289,6 +387289,159 @@
           }
         ]
       },
+      "epicCrafting": {
+        "status": "typed",
+        "minimumCasterLevel": {
+          "appliesToSpellLevelAtLeast": 10,
+          "formula": "11 + spell level",
+          "examples": [
+            {
+              "spellLevel": 10,
+              "minimumCasterLevel": 21
+            },
+            {
+              "spellLevel": 17,
+              "minimumCasterLevel": 28
+            }
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 5
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 5
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 5
+            }
+          ]
+        },
+        "prerequisites": {
+          "rule": "requires at least two item creation feats: the epic and nonepic version",
+          "exampleFeatIds": [
+            "craft-staff",
+            "craft-epic-staff"
+          ],
+          "exampleNames": [
+            "Craft Staff",
+            "Craft Epic Staff"
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 8
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 8
+            }
+          ]
+        },
+        "marketPrice": {
+          "beyondLimitMultiplier": 10,
+          "multiplierScope": "only the epic characteristic's portion of the price",
+          "examples": [
+            {
+              "item": "belt of giant strength +6",
+              "priceGp": 36000,
+              "beyondLimit": false
+            },
+            {
+              "item": "epic belt +8 Strength",
+              "priceGp": 640000,
+              "multiplierApplied": 10,
+              "beyondLimit": true
+            },
+            {
+              "item": "epic belt +8 Strength and +6 Constitution",
+              "strengthPriceGp": 640000,
+              "constitutionPriceGp": 72000,
+              "constitutionBasisGp": 36000,
+              "priceGp": 712000,
+              "beyondLimit": true
+            }
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 11
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 11
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 11
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 11
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 11
+            }
+          ]
+        },
+        "xpCost": {
+          "item": {
+            "marketPriceDivisor": 100,
+            "flatXp": 10000
+          },
+          "scroll": {
+            "marketPriceDivisor": 25,
+            "flatXp": 1000
+          },
+          "examples": [
+            {
+              "item": "ring of epic protection +10",
+              "marketPriceGp": 2000000,
+              "divisor": 100,
+              "quotientXp": 20000,
+              "flatXp": 10000,
+              "xpCost": 30000
+            },
+            {
+              "item": "epic scroll (quickened antimagic field)",
+              "marketPriceGp": 5250,
+              "divisor": 25,
+              "quotientXp": 210,
+              "flatXp": 1000,
+              "xpCost": 1210
+            }
+          ],
+          "sources": [
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 14
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 14
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 14
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 14
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 14
+            },
+            {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 14
+            }
+          ]
+        }
+      },
       "featsById": {
         "brew-potion": {
           "id": "brew-potion",
@@ -602599,6 +602752,9 @@
     "CONDITIONS.txt": {
       "file": "CONDITIONS.txt"
     },
+    "CREATING EPIC MAGIC ITEMS.txt": {
+      "file": "CREATING EPIC MAGIC ITEMS.txt"
+    },
     "CREATURE ADVANCEMENT.txt": {
       "file": "CREATURE ADVANCEMENT.txt"
     },
@@ -764601,6 +764757,41 @@
         "kind": "reference",
         "corePath": "/inventory/magicItemCreation/crafting"
       },
+      "inventory.magicItemCreation/epicCrafting": {
+        "title": "Epic crafting",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/epicCrafting"
+      },
+      "inventory.magicItemCreation/epicCrafting/minimumCasterLevel": {
+        "title": "Minimum caster level",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/epicCrafting/minimumCasterLevel"
+      },
+      "inventory.magicItemCreation/epicCrafting/prerequisites": {
+        "title": "Prerequisites",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/epicCrafting/prerequisites"
+      },
+      "inventory.magicItemCreation/epicCrafting/marketPrice": {
+        "title": "Market price",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/epicCrafting/marketPrice"
+      },
+      "inventory.magicItemCreation/epicCrafting/xpCost": {
+        "title": "Xp cost",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/epicCrafting/xpCost"
+      },
+      "inventory.magicItemCreation/epicCrafting/xpCost/item": {
+        "title": "Item",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/epicCrafting/xpCost/item"
+      },
+      "inventory.magicItemCreation/epicCrafting/xpCost/scroll": {
+        "title": "Scroll",
+        "kind": "reference",
+        "corePath": "/inventory/magicItemCreation/epicCrafting/xpCost/scroll"
+      },
       "inventory.magicItemCreation/featsById": {
         "title": "Feats by id",
         "kind": "reference",
@@ -809895,6 +810086,12 @@
         "kind": "reference",
         "corePath": "/sources/CONDITIONS.txt",
         "sourcePath": "/sources/CONDITIONS.txt/file"
+      },
+      "canon/CREATING EPIC MAGIC ITEMS.txt": {
+        "title": "CREATING EPIC MAGIC ITEMS.txt",
+        "kind": "reference",
+        "corePath": "/sources/CREATING EPIC MAGIC ITEMS.txt",
+        "sourcePath": "/sources/CREATING EPIC MAGIC ITEMS.txt/file"
       },
       "canon/CREATURE ADVANCEMENT.txt": {
         "title": "CREATURE ADVANCEMENT.txt",

@@ -16,6 +16,7 @@ def catalog(lines, source, slug, items):
         return source(file, line=row), match
 
     creation = 'MAGIC ITEM CREATION.txt'
+    epic_file = 'CREATING EPIC MAGIC ITEMS.txt'
     weapon = 'MAGICAL WEAPONS.txt'
     armor = 'MAGICAL ARMOR.txt'
     materials_file = 'SPECIAL MATERIALS.txt'
@@ -142,6 +143,59 @@ def catalog(lines, source, slug, items):
                 baseItemIds=['armor:' + key for key in ('hide','banded-mail','half-plate','breastplate',
                 'full-plate','shield-light-wooden','shield-light-steel','shield-heavy-wooden','shield-heavy-steel')
                 if 'armor:' + key in items])
+    cl_source, cl = find(epic_file, r'minimum caster level for any spell of (\d+)th level or higher is set at (\d+) \+ spell level')
+    cl_ex1_source, cl_ex1 = find(epic_file, r'casts a (\d+)th-level spell must have a caster level of at least (\d+)')
+    cl_ex2_source, cl_ex2 = find(epic_file, r'a (\d+)(?:st|nd|rd|th)-level spell would have a minimum caster level of (\d+)')
+    prereq_source, _ = find(epic_file, r'requires at least two item creation feats: the epic and nonepic version')
+    prereq_example_source, prereq_example = find(epic_file, r'an epic staff requires the creator to have both (Craft Staff) and (Craft Epic Staff)')
+    price_source, price_mult = find(epic_file, r'multiply the portion of the market price derived from that characteristic by (\d+)')
+    belt_base_source, belt_base = find(epic_file, r'a belt of giant strength \(\+6\) costs 1,000 x \(6 x 6\), or ([\d,]+) gp')
+    belt_epic_source, belt_epic = find(epic_file, r'1,000 x \(8 x 8\) x (\d+), or ([\d,]+) gp')
+    belt_combo_source, belt_combo = find(epic_file, r'plus ([\d,]+) gp for the Constitution enhancement \(doubled from ([\d,]+) gp because')
+    belt_total_source, belt_total = find(epic_file, r'for a total of ([\d,]+) gp, Only multiply')
+    xp_item_source, xp_item = find(epic_file, r'other than scrolls, divide the market price by (\d+), then add ([\d,]+) XP')
+    xp_scroll_source, xp_scroll = find(epic_file, r'For epic scrolls, divide the market price by (\d+) \(as normal for creating a nonepic scroll\), then add ([\d,]+) XP')
+    ring_source, ring = find(epic_file, r'ring of epic protection \+(\d+) has a market price of ([\d,]+) gp')
+    ring_xp_source, ring_xp = find(epic_file, r'create this item would be ([\d,]+) / (\d+) \(which is ([\d,]+) XP\) \+ ([\d,]+) XP, for a total of ([\d,]+) XP')
+    scroll_price_source, scroll_price = find(epic_file, r'such as a quickened antimagic field, has a market price of ([\d,]+) gp')
+    scroll_xp_source, scroll_xp = find(epic_file, r'create this scroll would be ([\d,]+) / (\d+) \(which is ([\d,]+) XP\) \+ ([\d,]+) XP, for a total of ([\d,]+) XP')
+
+    def gp(value):
+        return int(value.replace(',', ''))
+
+    epic_crafting = dict(
+        status='typed',
+        minimumCasterLevel=dict(
+            appliesToSpellLevelAtLeast=int(cl[1]), formula=f'{int(cl[2])} + spell level',
+            examples=[dict(spellLevel=int(cl_ex1[1]), minimumCasterLevel=int(cl_ex1[2])),
+                      dict(spellLevel=int(cl_ex2[1]), minimumCasterLevel=int(cl_ex2[2]))],
+            sources=[cl_source, cl_ex1_source, cl_ex2_source]),
+        prerequisites=dict(
+            rule='requires at least two item creation feats: the epic and nonepic version',
+            exampleFeatIds=['craft-staff', 'craft-epic-staff'],
+            exampleNames=[prereq_example[1], prereq_example[2]],
+            sources=[prereq_source, prereq_example_source]),
+        marketPrice=dict(
+            beyondLimitMultiplier=int(price_mult[1]),
+            multiplierScope="only the epic characteristic's portion of the price",
+            examples=[dict(item='belt of giant strength +6', priceGp=gp(belt_base[1]), beyondLimit=False),
+                      dict(item='epic belt +8 Strength', priceGp=gp(belt_epic[2]),
+                           multiplierApplied=int(belt_epic[1]), beyondLimit=True),
+                      dict(item='epic belt +8 Strength and +6 Constitution',
+                           strengthPriceGp=gp(belt_epic[2]), constitutionPriceGp=gp(belt_combo[1]),
+                           constitutionBasisGp=gp(belt_combo[2]), priceGp=gp(belt_total[1]), beyondLimit=True)],
+            sources=[price_source, belt_base_source, belt_epic_source, belt_combo_source, belt_total_source]),
+        xpCost=dict(
+            item=dict(marketPriceDivisor=int(xp_item[1]), flatXp=gp(xp_item[2])),
+            scroll=dict(marketPriceDivisor=int(xp_scroll[1]), flatXp=gp(xp_scroll[2])),
+            examples=[dict(item=f'ring of epic protection +{ring[1]}', marketPriceGp=gp(ring[2]),
+                           divisor=int(ring_xp[2]), quotientXp=gp(ring_xp[3]), flatXp=gp(ring_xp[4]),
+                           xpCost=gp(ring_xp[5])),
+                      dict(item='epic scroll (quickened antimagic field)', marketPriceGp=gp(scroll_price[1]),
+                           divisor=int(scroll_xp[2]), quotientXp=gp(scroll_xp[3]), flatXp=gp(scroll_xp[4]),
+                           xpCost=gp(scroll_xp[5]))],
+            sources=[xp_item_source, xp_scroll_source, ring_source, ring_xp_source,
+                     scroll_price_source, scroll_xp_source]))
     bind_traits(effects, slug)
     pricing = price_catalog(lines, source, slug, items, effects, caps)
     creation = dict(status='partial-canon', pricing=pricing, recipesById=recipes, materialsById=materials, effectsById=effects,
@@ -156,6 +210,7 @@ def catalog(lines, source, slug, items):
                               xpComponentMarketGpPerXp=int(xp_component[1]), potionBrewingDays=1,
                               spendTiming='at-start', oneItemAtATime=True, switchWastesMaterials=True,
                               sources=[economy_source, time_source, days_source, double_source,
-                                       xp_component_source, potion_source, spend_source, one_item_source]))
+                                       xp_component_source, potion_source, spend_source, one_item_source]),
+                epicCrafting=epic_crafting)
     bind_specific_compositions(creation, items, lines, source)
     return creation
