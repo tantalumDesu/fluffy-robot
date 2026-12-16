@@ -61651,7 +61651,814 @@
       "multiclassing-progression",
       "multiclass-feature-stacking",
       "multiclass-xp-penalty"
-    ]
+    ],
+    "epicPrestigeProgressionsById": {
+      "epic-arcane-trickster": {
+        "name": "Epic Arcane Trickster",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 6
+        },
+        "rules": [
+          {
+            "rule": "Spells",
+            "text": "The epic arcane trickster's caster level increases by 1 per level gained above 10th. The epic arcane trickster continues to gain new spells per day (and spells known, if applicable) at each new level, up to the maximum spells per day and spells known of the arcane spellcasting class to which the arcane trickster belonged before adding the prestige class."
+          },
+          {
+            "rule": "Sneak Attack",
+            "text": "The epic arcane trickster's sneak attack damage increases by +1d6 every 2 levels above 10th."
+          },
+          {
+            "rule": "Impromptu Sneak Attack",
+            "text": "The arcane trickster may use this ability one additional time per day for every 4 levels above 7th."
+          },
+          {
+            "rule": "Ranged Legerdemain",
+            "text": "The arcane trickster may use this ability one additional time per day for every 4 levels above 9th."
+          },
+          {
+            "rule": "Bonus Feats",
+            "text": "The epic arcane trickster gains a bonus feat (selected from the list of epic arcane trickster feats) every 4 levels after 10th."
+          }
+        ],
+        "notes": [
+          "Epic Arcane Trickster"
+        ],
+        "hitDie": "d4",
+        "skillPointsAtEachAdditionalLevel": "4 + Int modifier",
+        "bonusFeatList": [
+          "Automatic Silent Spell",
+          "Automatic Still Spell",
+          "Blinding Speed",
+          "Epic Skill Focus",
+          "Improved Combat Casting",
+          "Improved Sneak Attack",
+          "Improved Spell Capacity",
+          "Lingering Damage",
+          "Self-Concealment",
+          "Sneak Attack of Opportunity",
+          "Spell Knowledge",
+          "Spell Opportunity",
+          "Spell Stowaway"
+        ],
+        "table": {
+          "name": "EPIC ARCANE TRICKSTER",
+          "header": [
+            "Level",
+            "Special"
+          ],
+          "rows": [
+            {
+              "level": "11th",
+              "special": "Impromptu sneak attack 3/day"
+            },
+            {
+              "level": "12th",
+              "special": "Sneak attack +8d6"
+            },
+            {
+              "level": "13th",
+              "special": "Ranged legerdemain 4/day"
+            },
+            {
+              "level": "14th",
+              "special": "Sneak attack +9d6"
+            },
+            {
+              "level": "15th",
+              "special": "Impromptu sneak attack 4/day"
+            },
+            {
+              "level": "16th",
+              "special": "Sneak attack +10d6"
+            },
+            {
+              "level": "17th",
+              "special": "Ranged legerdemain 5/day"
+            },
+            {
+              "level": "18th",
+              "special": "Sneak attack +11d6"
+            },
+            {
+              "level": "19th",
+              "special": "Impromptu sneak attack 5/day"
+            },
+            {
+              "level": "20th",
+              "special": "Sneak attack +12d6"
+            }
+          ],
+          "sources": [
+            {
+              "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+              "line": 16
+            }
+          ]
+        }
+      },
+      "epic-assassin": {
+        "name": "Epic Assassin",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 29
+        },
+        "rules": [
+          {
+            "rule": "Spells",
+            "text": "The epic assassin gains no new spells known after 10th level."
+          }
+        ],
+        "notes": [
+          "Epic Assassin"
+        ]
+      },
+      "epic-blackguard": {
+        "name": "Epic Blackguard",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 32
+        },
+        "rules": [],
+        "notes": [
+          "Epic Blackguard",
+          "Gain one additional daily use of smite good every 5 levels after 10th."
+        ],
+        "table": {
+          "name": "EPIC BLACKGUARD",
+          "header": [
+            "Level",
+            "Special"
+          ],
+          "rows": [
+            {
+              "level": "11th",
+              "special": "—"
+            },
+            {
+              "level": "12th",
+              "special": "—"
+            },
+            {
+              "level": "13th",
+              "special": "Sneak attack +4d6, bonus feat"
+            },
+            {
+              "level": "14th",
+              "special": "—"
+            },
+            {
+              "level": "15th",
+              "special": "Smite good 4/day"
+            },
+            {
+              "level": "16th",
+              "special": "Sneak attack +5d6, bonus feat"
+            },
+            {
+              "level": "17th",
+              "special": "—"
+            },
+            {
+              "level": "18th",
+              "special": "—"
+            },
+            {
+              "level": "19th",
+              "special": "Sneak attack +6d6, bonus feat"
+            },
+            {
+              "level": "20th",
+              "special": "Smite good 5/day"
+            }
+          ],
+          "sources": [
+            {
+              "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+              "line": 35
+            }
+          ]
+        }
+      },
+      "epic-dragon-disciple": {
+        "name": "Epic Dragon Disciple",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 48
+        },
+        "rules": [
+          {
+            "rule": "Natural Armor",
+            "text": "At 13th level, and every 3 levels thereafter, the dragon disciple's natural armor bonus increases by +1 (to +5 at 13th, +6 at 16th, and so on)."
+          },
+          {
+            "rule": "Breath Weapon",
+            "text": "At 13th level, and every 4 levels thereafter, the damage dealt by the epic dragon disciple's breath weapon increases by 2d8."
+          },
+          {
+            "rule": "Bonus Feats",
+            "text": "The epic dragon disciple gains a bonus feat (selected from the list of epic dragon disciple feats) every 4 levels after 10th."
+          }
+        ],
+        "notes": [
+          "Epic Dragon Disciple",
+          "†Non-epic feat. Treat the dragon disciple's age category as one-half his class level for the purpose of the Hover feat."
+        ],
+        "hitDie": "d12",
+        "skillPointsAtEachAdditionalLevel": "2 + Int modifier",
+        "bonusFeatList": [
+          "Armor Skin",
+          "Damage Reduction",
+          "Epic Prowess",
+          "Epic Skill Focus (Knowledge [arcana])",
+          "Epic Toughness",
+          "Extended Life Span",
+          "Flyby Attack†",
+          "Great Charisma",
+          "Great Constitution",
+          "Great Strength",
+          "Hover†",
+          "Improved Combat Casting",
+          "Improved Darkvision",
+          "Improved Spell Capacity",
+          "Improved Spell Resistance",
+          "Snatch†",
+          "Spell Knowledge",
+          "Wingover†"
+        ],
+        "table": {
+          "name": "EPIC DRAGON DISCIPLE",
+          "header": [
+            "Level",
+            "Special"
+          ],
+          "rows": [
+            {
+              "level": "11th",
+              "special": "—"
+            },
+            {
+              "level": "12th",
+              "special": "—"
+            },
+            {
+              "level": "13th",
+              "special": "Breath weapon (8d8), natural armor +5"
+            },
+            {
+              "level": "14th",
+              "special": "Bonus feat"
+            },
+            {
+              "level": "15th",
+              "special": "—"
+            },
+            {
+              "level": "16th",
+              "special": "Natural armor +6"
+            },
+            {
+              "level": "17th",
+              "special": "Breath weapon (10d8)"
+            },
+            {
+              "level": "18th",
+              "special": "Bonus feat"
+            },
+            {
+              "level": "19th",
+              "special": "Natural armor +7"
+            },
+            {
+              "level": "20th",
+              "special": "—"
+            }
+          ],
+          "sources": [
+            {
+              "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+              "line": 57
+            }
+          ]
+        }
+      },
+      "epic-duelist": {
+        "name": "Epic Duelist",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 70
+        },
+        "rules": [
+          {
+            "rule": "Precise Strike",
+            "text": "Every five levels above 10th, the extra damage inflicted by the epic duelist's precise strike increases by +1d6."
+          },
+          {
+            "rule": "Bonus Feats",
+            "text": "The epic duelist gains a bonus feat (selected from the list of epic duelist feats) every 3 levels after 10th."
+          }
+        ],
+        "notes": [
+          "Epic Duelist",
+          "*The epic duelist need not have Improved Unarmed Strike to qualify for these feats, but in that case must be using a light or one-handed piercing weapon."
+        ],
+        "hitDie": "d10",
+        "skillPointsAtEachAdditionalLevel": "4 + Int modifier",
+        "bonusFeatList": [
+          "Blinding Speed",
+          "Epic Prowess",
+          "Epic Reputation",
+          "Epic Skill Focus",
+          "Epic Speed",
+          "Epic Weapon Focus (rapier)",
+          "Exceptional Deflection*",
+          "Improved Combat Reflexes",
+          "Improved Whirlwind Attack",
+          "Infinite Deflection*",
+          "Perfect Two-Weapon Fighting",
+          "Superior Initiative",
+          "Two-Weapon Rend"
+        ],
+        "table": {
+          "name": "EPIC DUELIST",
+          "header": [
+            "Level",
+            "Special"
+          ],
+          "rows": [
+            {
+              "level": "11th",
+              "special": "—"
+            },
+            {
+              "level": "12th",
+              "special": "—"
+            },
+            {
+              "level": "13th",
+              "special": "Bonus feat"
+            },
+            {
+              "level": "14th",
+              "special": "—"
+            },
+            {
+              "level": "15th",
+              "special": "Precise strike +3d6"
+            },
+            {
+              "level": "16th",
+              "special": "Bonus feat"
+            },
+            {
+              "level": "17th",
+              "special": "—"
+            },
+            {
+              "level": "18th",
+              "special": "—"
+            },
+            {
+              "level": "19th",
+              "special": "Bonus feat"
+            },
+            {
+              "level": "20th",
+              "special": "Precise strike +4d6"
+            }
+          ],
+          "sources": [
+            {
+              "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+              "line": 78
+            }
+          ]
+        }
+      },
+      "epic-dwarven-defender": {
+        "name": "Epic Dwarven Defender",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 91
+        },
+        "rules": [],
+        "notes": [
+          "Epic Dwarven Defender",
+          "Trap sense increases by +1 every four levels above 8th. Gain a bonus feat selected from the list of epic dwarven defender feats every five levels after 10th."
+        ],
+        "table": {
+          "name": "EPIC DWARVEN DEFENDER",
+          "header": [
+            "Level",
+            "Special"
+          ],
+          "rows": [
+            {
+              "level": "11th",
+              "special": "Defensive stance 6/day"
+            },
+            {
+              "level": "12th",
+              "special": "Trap sense +3"
+            },
+            {
+              "level": "13th",
+              "special": "Defensive stance 7/day"
+            },
+            {
+              "level": "14th",
+              "special": "Damage reduction 9/—"
+            },
+            {
+              "level": "15th",
+              "special": "Bonus feat, defensive stance 8/day"
+            },
+            {
+              "level": "16th",
+              "special": "Trap sense +4"
+            },
+            {
+              "level": "17th",
+              "special": "Defensive stance 9/day"
+            },
+            {
+              "level": "18th",
+              "special": "Damage reduction 12/—"
+            },
+            {
+              "level": "19th",
+              "special": "Defensive stance 10/day"
+            },
+            {
+              "level": "20th",
+              "special": "Bonus feat, trap sense +5"
+            }
+          ],
+          "sources": [
+            {
+              "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+              "line": 94
+            }
+          ]
+        }
+      },
+      "epic-eldritch-knight": {
+        "name": "Epic Eldritch Knight",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 107
+        },
+        "rules": [
+          {
+            "rule": "Spells",
+            "text": "The epic eldritch knight's caster level increases by 1 per level gained above 10th. The epic eldritch knight continues to gain new spells per day (and spells known, if applicable) at each new level, up to the maximum spells per day and spells known of the arcane spellcasting class to which the eldritch knight belonged before adding the prestige class."
+          },
+          {
+            "rule": "Bonus Feats",
+            "text": "The epic eldritch knight gains a bonus feat (selected from the list of epic eldritch knight feats) every 4 levels after 10th."
+          }
+        ],
+        "notes": [
+          "Epic Eldritch Knight"
+        ],
+        "hitDie": "d6",
+        "skillPointsAtEachAdditionalLevel": "2 + Int modifier",
+        "bonusFeatList": [
+          "Armor Skin",
+          "Automatic Still Spell",
+          "Combat Archery",
+          "Damage Reduction",
+          "Devastating Critical",
+          "Dire Charge",
+          "Distant Shot",
+          "Enhance Spell",
+          "Epic Prowess",
+          "Epic Spell Focus",
+          "Epic Spell Penetration",
+          "Epic Spellcasting",
+          "Epic Toughness",
+          "Epic Weapon Focus",
+          "Ignore Material Components",
+          "Improved Combat Casting",
+          "Improved Combat Reflexes",
+          "Improved Manyshot",
+          "Improved Spell Capacity",
+          "Improved Whirlwind Attack",
+          "Instant Reload",
+          "Legendary Rider",
+          "Overwhelming Critical",
+          "Penetrate Damage Reduction",
+          "Perfect Two-Weapon Fighting",
+          "Permanent Emanation",
+          "Spell Knowledge",
+          "Spell Opportunity",
+          "Spell Stowaway",
+          "Spellcasting Harrier",
+          "Spontaneous Spell",
+          "Storm of Throws",
+          "Superior Initiative",
+          "Swarm of Arrows",
+          "Tenacious Magic",
+          "Two-Weapon Rend",
+          "Uncanny Accuracy"
+        ],
+        "table": {
+          "name": "EPIC ELDRITCH KNIGHT",
+          "header": [
+            "Level",
+            "Special"
+          ],
+          "rows": [
+            {
+              "level": "11th",
+              "special": "—"
+            },
+            {
+              "level": "12th",
+              "special": "—"
+            },
+            {
+              "level": "13th",
+              "special": "—"
+            },
+            {
+              "level": "14th",
+              "special": "Bonus feat"
+            },
+            {
+              "level": "15th",
+              "special": "—"
+            },
+            {
+              "level": "16th",
+              "special": "—"
+            },
+            {
+              "level": "17th",
+              "special": "—"
+            },
+            {
+              "level": "18th",
+              "special": "Bonus feat"
+            },
+            {
+              "level": "19th",
+              "special": "—"
+            },
+            {
+              "level": "20th",
+              "special": "—"
+            }
+          ],
+          "sources": [
+            {
+              "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+              "line": 114
+            }
+          ]
+        }
+      },
+      "epic-loremaster": {
+        "name": "Epic Loremaster",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 127
+        },
+        "rules": [],
+        "notes": [
+          "Epic Loremaster",
+          "The epic loremaster's caster level increases by 1 per level gained above 10th. The epic loremaster continues to gain new spells per day (and spells known, if applicable) at each new level, up to the maximum spells per day and spells known of the spellcasting class to which the loremaster belonged before adding the prestige class."
+        ]
+      },
+      "epic-mystic-theurge": {
+        "name": "Epic Mystic Theurge",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 130
+        },
+        "rules": [
+          {
+            "rule": "Spells",
+            "text": "When an odd-numbered mystic theurge level above 10th is gained (11th, 13th, 15th, and so on), she gains new spells per day (and spells known, if applicable), as if she had gained a level in an arcane spellcasting class she belonged to previously, up to the maximum spells per day and spells known by that class. Her caster level in that class also increases by +1. When an even-numbered mystic theurge level above 10th is gained (12th, 14th, 16th, and so on), she gains new spells per day (and spells known, if applicable), as if she had gained a level in a divine spellcasting class she belonged to previously, up to the maximum spells per day and spells known by that class. Her caster level in that class also increases by +1."
+          },
+          {
+            "rule": "Bonus Feats",
+            "text": "The epic mystic theurge gains a bonus feat (selected from the list of epic mystic theurge feats) every 6 levels after 10th."
+          }
+        ],
+        "notes": [
+          "Epic Mystic Theurge"
+        ],
+        "hitDie": "d4",
+        "skillPointsAtEachAdditionalLevel": "2 + Int modifier",
+        "bonusFeatList": [
+          "Automatic Quicken Spell",
+          "Automatic Silent Spell",
+          "Automatic Still Spell",
+          "Bonus Domain",
+          "Enhance Spell",
+          "Epic Spell Focus",
+          "Epic Spell Penetration",
+          "Epic Spellcasting",
+          "Ignore Material Components",
+          "Improved Alignment-Based Casting",
+          "Improved Combat Casting",
+          "Improved Heighten Spell",
+          "Improved Metamagic",
+          "Improved Spell Capacity",
+          "Intensify Spell",
+          "Multispell",
+          "Permanent Emanation",
+          "Spell Knowledge",
+          "Spell Opportunity",
+          "Spell Stowaway",
+          "Spontaneous Domain Access",
+          "Spontaneous Spell",
+          "Tenacious Magic"
+        ],
+        "table": {
+          "name": "EPIC MYSTIC THEURGE",
+          "header": [
+            "Level",
+            "Special"
+          ],
+          "rows": [
+            {
+              "level": "11th",
+              "special": "—"
+            },
+            {
+              "level": "12th",
+              "special": "—"
+            },
+            {
+              "level": "13th",
+              "special": "—"
+            },
+            {
+              "level": "14th",
+              "special": "—"
+            },
+            {
+              "level": "15th",
+              "special": "—"
+            },
+            {
+              "level": "16th",
+              "special": "Bonus feat"
+            },
+            {
+              "level": "17th",
+              "special": "—"
+            },
+            {
+              "level": "18th",
+              "special": "—"
+            },
+            {
+              "level": "19th",
+              "special": "—"
+            },
+            {
+              "level": "20th",
+              "special": "—"
+            }
+          ],
+          "sources": [
+            {
+              "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+              "line": 137
+            }
+          ]
+        }
+      },
+      "epic-red-wizard": {
+        "name": "Epic Red Wizard",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 150
+        },
+        "rules": [
+          {
+            "rule": "Spells",
+            "text": "The epic Red Wizard's caster level increases by 1 per level gained above 10th. The epic Red Wizard continues to gain new spells per day (and spells known, if applicable) at each new level, up to the maximum spells per day and spells known of the arcane spellcasting class to which the Red Wizard belonged before adding the prestige class."
+          },
+          {
+            "rule": "Specialist Defense",
+            "text": "The bonus to the epic Red Wizard's saves against spells from his specialist school increases by +1 for every 2 levels after 9th."
+          },
+          {
+            "rule": "Spell Power",
+            "text": "Every 2 levels above 10th, the bonus to the red wizard's caster level for purposes of determining level-dependent spell variables and for caster level checks increases by +1."
+          },
+          {
+            "rule": "Bonus Feats",
+            "text": "The epic Red Wizard gains a bonus feat (selected from the list of epic Red Wizard feats) every 5 levels after 10th."
+          }
+        ],
+        "notes": [
+          "Epic Red Wizard"
+        ],
+        "hitDie": "d4",
+        "skillPointsAtEachAdditionalLevel": "2 + Int modifier",
+        "bonusFeatList": [
+          "Augmented Alchemy",
+          "Automatic Quicken Spell",
+          "Automatic Silent Spell",
+          "Automatic Still Spell",
+          "Craft Epic Magic Arms and Armor",
+          "Craft Epic Staff",
+          "Craft Epic Wondrous Item",
+          "Enhance Spell",
+          "Epic Leadership",
+          "Epic Spell Focus",
+          "Epic Spell Penetration",
+          "Epic Spellcasting",
+          "Familiar Spell",
+          "Forge Epic Ring",
+          "Ignore Material Components",
+          "Improved Combat Casting",
+          "Improved Heighten Spell",
+          "Improved Metamagic",
+          "Improved Spell Capacity",
+          "Intensify Spell",
+          "Multispell",
+          "Permanent Emanation",
+          "Scribe Epic Scroll",
+          "Spell Opportunity",
+          "Spell Stowaway",
+          "Spontaneous Spell",
+          "Tenacious Magic"
+        ],
+        "table": {
+          "name": "EPIC RED WIZARD",
+          "header": [
+            "Level",
+            "Special"
+          ],
+          "rows": [
+            {
+              "level": "11th",
+              "special": "Specialist defense +5"
+            },
+            {
+              "level": "12th",
+              "special": "Spell power +6"
+            },
+            {
+              "level": "13th",
+              "special": "Specialist defense +6"
+            },
+            {
+              "level": "14th",
+              "special": "Spell power +7"
+            },
+            {
+              "level": "15th",
+              "special": "Specialist defense +7, bonus feat"
+            },
+            {
+              "level": "16th",
+              "special": "Spell power +8"
+            },
+            {
+              "level": "17th",
+              "special": "Specialist defense +8"
+            },
+            {
+              "level": "18th",
+              "special": "Spell power +9"
+            },
+            {
+              "level": "19th",
+              "special": "Specialist defense +9"
+            },
+            {
+              "level": "20th",
+              "special": "Spell power +10, bonus feat"
+            }
+          ],
+          "sources": [
+            {
+              "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+              "line": 159
+            }
+          ]
+        }
+      },
+      "epic-shadowdancer": {
+        "name": "Epic Shadowdancer",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 172
+        },
+        "rules": [],
+        "notes": [
+          "Epic Shadowdancer",
+          "Every third level gained after 9th (12th, 15th, and so on) adds +2 HD (and the requisite base attack and base save bonus increases) to the shadowdancer's shadow companion."
+        ]
+      }
+    }
   },
   "skills": {
     "skills": [
@@ -71624,7 +72431,114 @@
         "file": "SKILLS.txt",
         "line": 538
       }
-    }
+    },
+    "epicUpdate": {
+      "source": {
+        "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+        "line": 175
+      },
+      "reassignments": [
+        {
+          "skill": "Alchemy",
+          "change": "Quick creation and create augmented substance are now Craft (Alchemy) checks."
+        },
+        {
+          "skill": "Alchemy",
+          "change": "Quick identification is now a Spellcraft check."
+        },
+        {
+          "skill": "Intuit Direction",
+          "change": "All Intuit Direction tasks listed here now require Survival checks."
+        },
+        {
+          "skill": "Read Lips",
+          "change": "All Read Lips tasks listed here now require Spot checks."
+        }
+      ],
+      "scry": {
+        "intro": "The epic usages of Scry are no longer based on Scry checks (since the Scry skill no longer exists). Instead, each task is based on a caster level check, as described below. To attempt any of these tasks, the scrying spell must be on your class spell list (though it need not be among your spells known). If you have any bonuses that would apply to the caster level of your scrying spell, add these to your caster level check. For example, a cleric with the Knowledge domain would add +1 to his caster level check to achieve any of these tasks, since he casts all divination spells at +1 caster level.",
+        "tasks": [
+          {
+            "name": "Learn Scryer",
+            "text": "If you determine that you're being scried upon, you can learn the identity of the scryer with a DC 30 caster level check.",
+            "dc": 30
+          },
+          {
+            "name": "Return Scrying",
+            "text": "If you determine that you're being scried upon, you can look back through the sensor at the scryer with a DC 50 caster level check. This allows you to spy on the scrying being as if you had cast a scrying spell upon that person. This return scrying can be detected by your target as normal.",
+            "dc": 50
+          },
+          {
+            "name": "Break Scrying",
+            "text": "If you determine that you're being scried, you can make an opposed caster level check with the scryer. (Your caster level must be at least 21st to attempt this task.) If you are successful, the scrying ends, and the scryer may not target you with a Divination (Scrying) spell or effect for a number of hours equal to your Intelligence modifier (minimum 1).",
+            "check": "opposed caster level check",
+            "minimumCasterLevel": 21
+          }
+        ]
+      }
+    },
+    "conversion30to35": [
+      {
+        "oldName": "Alchemy",
+        "newName": "Craft (alchemy)",
+        "foldedInto": "n/a",
+        "notes": "Requires 1 spellcaster level to make alchemical items"
+      },
+      {
+        "oldName": "Animal Empathy",
+        "newName": "[wild empathy]",
+        "foldedInto": "n/a",
+        "notes": "Not a skill; class feature of druid, ranger"
+      },
+      {
+        "oldName": "Innuendo",
+        "newName": "n/a",
+        "foldedInto": "Bluff",
+        "notes": ""
+      },
+      {
+        "oldName": "Intuit Direction",
+        "newName": "n/a",
+        "foldedInto": "Survival",
+        "notes": "Automatic with 5 ranks of Survival"
+      },
+      {
+        "oldName": "Perform (type, type, type)",
+        "newName": "Perform (category)",
+        "foldedInto": "n/a",
+        "notes": "Perform works like Craft or Profession"
+      },
+      {
+        "oldName": "Read Lips",
+        "newName": "n/a",
+        "foldedInto": "Spot",
+        "notes": ""
+      },
+      {
+        "oldName": "Ride (mount)",
+        "newName": "Ride",
+        "foldedInto": "n/a",
+        "notes": "Doesn't indicate a particular type of mount"
+      },
+      {
+        "oldName": "Pick Pocket",
+        "newName": "Sleight of Hand",
+        "foldedInto": "n/a",
+        "notes": ""
+      },
+      {
+        "oldName": "Scry",
+        "newName": "n/a",
+        "foldedInto": "n/a",
+        "notes": "Spells now require Will saves"
+      },
+      {
+        "oldName": "Wilderness Lore",
+        "newName": "Survival",
+        "foldedInto": "n/a",
+        "notes": ""
+      }
+    ]
   },
   "magic": {
     "spells": [
@@ -310432,7 +311346,505 @@
         "file": "RULES.txt",
         "heading": "CAMPAIGN RULINGS: COMBAT AND ADVANCEMENT"
       }
-    }
+    },
+    "epicUpdate": {
+      "source": {
+        "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+        "line": 193
+      },
+      "table": {
+        "name": "NEW OR REVISED EPIC FEATS",
+        "header": [
+          "Feat Name",
+          "Changes"
+        ],
+        "rows": [
+          {
+            "featname": "Epic Inspiration",
+            "changes": [
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Holy Strike",
+            "changes": [
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Improved Combat Reflexes",
+            "changes": [
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Improved Ki Strike",
+            "changes": [
+              "prerequisites",
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Improved Whirlwind Attack",
+            "changes": [
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Keen Strike",
+            "changes": [
+              "prerequisites",
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Legendary Leaper",
+            "changes": [
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Legendary Rider",
+            "changes": [
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Magical Beast Companion",
+            "changes": [
+              "new feat"
+            ]
+          },
+          {
+            "featname": "Mighty Rage",
+            "changes": [
+              "prerequisites"
+            ]
+          },
+          {
+            "featname": "Mobile Defense",
+            "changes": [
+              "prerequisites"
+            ]
+          },
+          {
+            "featname": "Penetrate Damage Reduction",
+            "changes": [
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Plant Wild Shape",
+            "changes": [
+              "prerequisites"
+            ]
+          },
+          {
+            "featname": "Righteous Strike",
+            "changes": [
+              "prerequisites",
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Self-Concealment",
+            "changes": [
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Uncanny Accuracy",
+            "changes": [
+              "prerequisites",
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Unholy Strike",
+            "changes": [
+              "benefit"
+            ]
+          },
+          {
+            "featname": "Vorpal Strike",
+            "changes": [
+              "prerequisites"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 196
+          }
+        ]
+      },
+      "renames": [
+        {
+          "fromName": "Beast Companion",
+          "toName": "Magical Beast Companion"
+        },
+        {
+          "fromName": "Trap Sense",
+          "toName": "Epic Trapfinding"
+        }
+      ],
+      "eliminatedFeat": "Beast Wild Shape",
+      "intro": "Many epic feats from the Epic Level Handbook have undergone revision to their prerequisites or benefits. These feats are listed in Table: New or Revised Epic Feats. Two epic feats have received name changes. Beast Companion is now called Magical Beast Companion (see below), and Trap Sense is now called Epic Trapfinding. A single epic feat, Beast Wild Shape, has been eliminated from the game, since the beast type no longer exists. Beast Wild Shape is no longer a prerequisite for any feat, including the following epic feats from Epic Level Handbook: Beast Companion (now known as Magical Beast Companion, see below), Dragon Wild Shape, Magical Beast Wild Shape, Plant Wild Shape, Vermin Wild Shape.",
+      "nonepicIntro": "All non-epic feats that appeared in the Epic Level Handbook now appear either in the Player's Handbook or the Monster Manual, with the exception of Improved Flyby Attack (see below). Consult those books for the revised versions of those feats.",
+      "revisedById": {
+        "epic-inspiration": {
+          "name": "Epic Inspiration",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 217
+          },
+          "benefit": "All competence bonuses, dodge bonuses, and morale bonuses granted by your bardic music ability increase by +1. If you have the inspire greatness bardic music ability, it grants one additional bonus HD.",
+          "special": "A character can gain this feat multiple times. Its effects stack."
+        },
+        "epic-leadership": {
+          "name": "Epic Leadership",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 221
+          },
+          "description": "Use the information on effective character level given in the Monster Manual and Savage Species to determine level equivalents for cohorts not included on this table of examples.\nTABLE: EXAMPLE SPECIAL EPIC COHORTS\nCreature\tAlignment\tLevel Equivalent\nAngel, astral deva\tAny good\t20th\nCouatl\tLawful good\t16th\nDragon, ancient silver\tLawful good\t42nd\nGiant, cloud\tNeutral good\t24th\nEladrin, ghaele\tChaotic good\t20th\nDragon, wyrm brass\tChaotic good\t42nd\nGiant, storm\tChaotic good\t28th\nDragon turtle\tNeutral\t21st\nHydra, 12-headed\tNeutral\t19th\nRoc\tNeutral\t23rd\nDevil, ice (gelugon)\tLawful evil\t21st\nDragon, ancient green\tLawful evil\t40th\nGiant, cloud\tNeutral evil\t24th\nDemon, glabrezu\tChaotic evil\t23rd\nDemon, succubus\tChaotic evil\t12th\nDragon, wyrm white\tChaotic evil\t41st"
+        },
+        "holy-strike": {
+          "name": "Holy Strike",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 243
+          },
+          "benefit": "Any weapon you wield is treated as a holy weapon (it is good-aligned and deals an extra 2d6 points of damage against creatures of evil alignment). If the weapon already has an alignment, this feat has no effect on the weapon."
+        },
+        "improved-combat-reflexes": {
+          "name": "Improved Combat Reflexes",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 246
+          },
+          "benefit": "There is no limit to the number of attacks of opportunity you can make in one round. (You still can't make more than one attack of opportunity for a given opportunity.)"
+        },
+        "improved-ki-strike": {
+          "name": "Improved Ki Strike",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 249
+          },
+          "prerequisites": "Wis 25, ki strike (adamantine).",
+          "benefit": "Your unarmed strikes are treated as epic magic weapons for the purpose of bypassing damage reduction.",
+          "epicWeaponCrossReference": "inventory.magicItemCreation.epicCrafting.epicWeapon"
+        },
+        "improved-whirlwind-attack": {
+          "name": "Improved Whirlwind Attack",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 253
+          },
+          "benefit": "As a standard action, you can make one melee attack for every five points of your base attack bonus (including your epic attack bonus; round fractions down). For example, if your base attack bonus plus epic attack bonus were +24, you could make four separate melee attacks as a single standard action. You can't attack any one opponent more than once as part of this action. These attacks (as well as all other attacks made until the start of your next turn) suffer a –4 penalty. When you use the Improved Whirlwind Attack feat, you also forfeit any bonus or extra attacks granted by other feats or abilities (such as Cleave or the haste spell). Since these attacks are made as part of a standard action, you can't take a 5-foot step between them.",
+          "normal": "Without this feat, using the Whirlwind Attack feat requires a full attack action, and you can take a 5-foot step between any two of the attacks."
+        },
+        "keen-strike": {
+          "name": "Keen Strike",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 257
+          },
+          "prerequisites": "Str 23, Wis 23, Improved Critical (unarmed strike), Improved Unarmed Strike, Stunning Fist, ki strike (adamantine).",
+          "benefit": "Your unarmed strike has a critical threat range of 18–20 and deals slashing damage. (At your option, any unarmed strike can deal bludgeoning damage instead, but cannot then take advantage of the enhanced threat range.) This ability doesn't stack with other abilities that expand your unarmed strike's threat range."
+        },
+        "legendary-leaper": {
+          "name": "Legendary Leaper",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 261
+          },
+          "benefit": "You need only move 5 feet in a straight line to make a running jump.",
+          "normal": "Without this feat, you must move at least 20 feet in a straight line before attempting a running jump."
+        },
+        "legendary-rider": {
+          "name": "Legendary Rider",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 265
+          },
+          "benefit": "You don't take a penalty on Ride checks when riding a mount without a saddle (bareback). You never need to make a Ride check to guide a mount with your knees to use both hands in combat, to direct a war-trained mount to attack in battle, or to control an untrained mount in battle. Controlling an untrained mount in battle is a free action. Normal: Without this feat, you must make a Ride check to guide a mount with your knees or to direct or control a mount in battle, and controlling an untrained mount in battle is a move action."
+        },
+        "magical-beast-companion": {
+          "name": "Magical Beast Companion",
+          "tags": [
+            "Wild",
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 268
+          },
+          "description": "You can befriend a magical beast with limited Intelligence.",
+          "prerequisites": "Knowledge (nature) 24 ranks, wild shape 6/day.",
+          "benefit": "The following magical beasts are added to the lists of animal companions from which you can select:",
+          "companionLists": [
+            {
+              "levelLabel": "1st Level (no adjustment)",
+              "creatures": [
+                {
+                  "name": "stirge"
+                },
+                {
+                  "name": "darkmantle"
+                }
+              ]
+            },
+            {
+              "levelLabel": "4th Level (–3)",
+              "creatures": [
+                {
+                  "name": "hippogriff"
+                },
+                {
+                  "name": "shocker lizard"
+                }
+              ]
+            },
+            {
+              "levelLabel": "7th Level (–6)",
+              "creatures": [
+                {
+                  "name": "cockatrice"
+                },
+                {
+                  "name": "ankheg"
+                },
+                {
+                  "name": "displacer beast"
+                },
+                {
+                  "name": "griffon"
+                },
+                {
+                  "name": "owlbear"
+                },
+                {
+                  "name": "sea cat",
+                  "aquaticOnly": true
+                }
+              ]
+            },
+            {
+              "levelLabel": "10th Level (–9)",
+              "creatures": [
+                {
+                  "name": "basilisk"
+                },
+                {
+                  "name": "digester"
+                },
+                {
+                  "name": "girallon"
+                },
+                {
+                  "name": "spider eater"
+                }
+              ]
+            },
+            {
+              "levelLabel": "13th Level (–12)",
+              "creatures": [
+                {
+                  "name": "bulette"
+                },
+                {
+                  "name": "chimera"
+                },
+                {
+                  "name": "remorhaz"
+                }
+              ]
+            },
+            {
+              "levelLabel": "16th Level (–15)",
+              "creatures": [
+                {
+                  "name": "gorgon"
+                },
+                {
+                  "name": "gray render"
+                }
+              ]
+            }
+          ],
+          "special": "Creatures marked with an asterisk are available only in an aquatic environment (see Animal Companion in the Player's Handbook)."
+        },
+        "mighty-rage": {
+          "name": "Mighty Rage",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 300
+          },
+          "prerequisites": "add rage 5/day."
+        },
+        "mobile-defense": {
+          "name": "Mobile Defense",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 303
+          },
+          "prerequisites": "change defensive stance 5/day to defensive stance 3/day.",
+          "description": "Penetrate Damage Reduction\nSelect a special material, such as adamantine. Your melee attacks can bypass a creature's damage reduction as if your weapon was crafted from that material.",
+          "benefit": "Your melee weapons (including natural weapons) are treated as being crafted from the chosen special material for purposes of bypassing the damage reduction of any creature you strike. None of the other special properties of special materials (such as adamantine's ability to ignore hardness, or the –1 penalty to damage for silver weapons) are gained by your melee weapons.",
+          "special": "You can gain this feat multiple times. Each time you select the feat, you select a different special material. Your melee attacks are treated as being crafted of all chosen materials for purposes of bypassing damage reduction."
+        },
+        "plant-wild-shape": {
+          "name": "Plant Wild Shape",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 311
+          },
+          "prerequisites": "Eliminate Beast Wild Shape; change wild shape 6/day to wild shape 4/day"
+        },
+        "righteous-strike": {
+          "name": "Righteous Strike",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 314
+          },
+          "prerequisites": "add ki strike (lawful) class feature.",
+          "benefit": "Your unarmed strike is treated as an axiomatic weapon (it is lawfully aligned and deals an extra 2d6 points of damage against creatures of chaotic alignment). This ability doesn't stack with similar abilities (for instance, if some other effect has granted the axiomatic property to your unarmed strike)."
+        },
+        "self-concealment": {
+          "name": "Self-Concealment",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 318
+          },
+          "benefit": "Attacks against you have a 10% miss chance, similar to the effect of concealment. You lose this benefit whenever you would lose your Dexterity bonus to AC."
+        },
+        "uncanny-accuracy": {
+          "name": "Uncanny Accuracy",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 321
+          },
+          "prerequisites": "add base attack bonus +11, Improved Precise Shot.",
+          "benefit": "Your ranged attacks ignore the miss chance granted to targets by total concealment. You must aim your attacks at the correct square to gain the advantage of this feat.",
+          "normal": "Without this feat, you suffer a 50% miss chance when making a ranged attack against a target with total concealment.",
+          "special": "A character with at least 11 levels of ranger can qualify for this feat even if he does not have the prerequisites for it, but can only use it when wearing light armor or no armor."
+        },
+        "unholy-strike": {
+          "name": "Unholy Strike",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 327
+          },
+          "benefit": "Any weapon you wield is treated as an unholy weapon (it is evil-aligned and deals an extra 2d6 points of damage against creatures of good alignment). This ability doesn't stack with similar abilities (for instance, if the weapon is already unholy). If the weapon already has an alignment, this feat has no effect on the weapon."
+        },
+        "vorpal-strike": {
+          "name": "Vorpal Strike",
+          "tags": [
+            "Epic"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 330
+          },
+          "prerequisites": "Str 25, Wis 25, Improved Critical (unarmed strike), Improved Unarmed Strike, Keen Strike, Stunning Fist, ki strike (adamantine)."
+        },
+        "improved-flyby-attack": {
+          "name": "Improved Flyby Attack",
+          "tags": [
+            "General"
+          ],
+          "source": {
+            "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+            "line": 336
+          },
+          "description": "The creature can attack on the wing with increased mobility. Prerequisites: Fly speed, Dodge, Flyby Attack, Mobility.",
+          "benefit": "If the standard action taken by a creature during a round in which it uses Flyby Attack is a melee attack, the creature provokes no attacks of opportunity from moving out of squares threatened by its target.",
+          "normal": "Without this feat, a creature making an attack as part of a Flyby Attack maneuver provokes attacks of opportunity as normal from moving out of squares threatened by its target."
+        }
+      }
+    },
+    "conversion30to35": [
+      {
+        "oldName": "Ambidexterity",
+        "newName": "n/a",
+        "foldedInto": "Two-Weapon Fighting",
+        "notes": "Two-Weapon Fighting includes all benefits"
+      },
+      {
+        "oldName": "Expertise",
+        "newName": "Combat Expertise",
+        "foldedInto": "",
+        "notes": ""
+      },
+      {
+        "oldName": "Weapon Finesse (weapon)",
+        "newName": "Weapon Finesse",
+        "foldedInto": "",
+        "notes": "Grants benefit with all qualified weapons"
+      },
+      {
+        "oldName": "Sunder",
+        "newName": "Improved Sunder",
+        "foldedInto": "",
+        "notes": "Sunder now name of the special attack"
+      },
+      {
+        "oldName": "Shield Expert",
+        "newName": "Improved Shield Bash",
+        "foldedInto": "",
+        "notes": "Originally appeared in Sword & Fist"
+      }
+    ]
   },
   "inventory": {
     "itemsById": {
@@ -335974,7 +337386,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1464
+          "line": 1465
         },
         "resolution": "reference-only"
       },
@@ -335987,7 +337399,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1467
+          "line": 1468
         },
         "resolution": "reference-only"
       },
@@ -336000,7 +337412,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1471
+          "line": 1472
         },
         "resolution": "reference-only"
       },
@@ -336013,7 +337425,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1474
+          "line": 1475
         },
         "resolution": "reference-only"
       },
@@ -336026,7 +337438,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1477
+          "line": 1478
         },
         "resolution": "reference-only"
       },
@@ -336039,7 +337451,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1483
+          "line": 1484
         },
         "resolution": "reference-only"
       },
@@ -336052,7 +337464,7 @@
         "tier": "minor",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1486
+          "line": 1487
         },
         "resolution": "reference-only"
       },
@@ -336065,7 +337477,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1507
+          "line": 1508
         },
         "resolution": "reference-only"
       },
@@ -336078,7 +337490,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1511
+          "line": 1512
         },
         "resolution": "reference-only"
       },
@@ -336091,7 +337503,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1519
+          "line": 1520
         },
         "resolution": "reference-only"
       },
@@ -336104,7 +337516,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1523
+          "line": 1524
         },
         "resolution": "reference-only"
       },
@@ -336117,7 +337529,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1525
+          "line": 1526
         },
         "resolution": "reference-only"
       },
@@ -336130,7 +337542,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1527
+          "line": 1528
         },
         "resolution": "reference-only"
       },
@@ -336143,7 +337555,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1531
+          "line": 1532
         },
         "resolution": "reference-only"
       },
@@ -336156,7 +337568,7 @@
         "tier": "major",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1533
+          "line": 1534
         },
         "resolution": "reference-only"
       },
@@ -379910,7 +381322,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1227
+              "line": 1228
             }
           ]
         },
@@ -380013,13 +381425,13 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1236
+              "line": 1237
             }
           ]
         },
         "marketPriceModifierSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1249
+          "line": 1250
         },
         "alignmentRoll": {
           "name": "ITEM ALIGNMENT",
@@ -380092,13 +381504,13 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1254
+              "line": 1255
             }
           ]
         },
         "alignmentSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1252
+          "line": 1253
         },
         "communicationRoll": {
           "name": "EPIC ITEM COMMUNICATION",
@@ -380158,13 +381570,13 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1270
+              "line": 1271
             }
           ]
         },
         "communicationSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1268
+          "line": 1269
         },
         "primaryAbilitiesRoll": {
           "name": "INTELLIGENT ITEM PRIMARY ABILITIES",
@@ -380346,7 +381758,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1285
+              "line": 1286
             }
           ]
         },
@@ -380581,7 +381993,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1315
+              "line": 1316
             }
           ]
         },
@@ -380770,7 +382182,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1348
+              "line": 1349
             }
           ]
         },
@@ -380865,17 +382277,17 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1384
+              "line": 1385
             }
           ]
         },
         "purposeSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1379
+          "line": 1380
         },
         "purposeRuleSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1382
+          "line": 1383
         },
         "specialPurposePowersRoll": {
           "name": "INTELLIGENT ITEM SPECIAL PURPOSE POWERS",
@@ -380948,7 +382360,7 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1403
+              "line": 1404
             }
           ]
         },
@@ -381015,13 +382427,13 @@
           "sources": [
             {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
-              "line": 1419
+              "line": 1420
             }
           ]
         },
         "egoRuleSource": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1417
+          "line": 1418
         }
       }
     },
@@ -381034,7 +382446,7 @@
         "weight": "1/2 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1464
+          "line": 1465
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -381046,7 +382458,7 @@
         "description": "This mystic book is of great value to arcane spellcasters of good alignment (LG, NG, CG). Study of the work requires one week. Upon completion, the good arcane caster gains a +1 inherent bonus to the ability score controlling his arcane spellcasting ability (for example, Intelligence for wizards\nor Charisma for bards and sorcerers) and experience points sufficient to place him halfway into the next level experience. (If the reader has levels in more than one\narcane spellcasting class, he must choose one of the classes to be affected.) Nongood arcane spellcasters (LN, N, CN, LE, NE, or CE) are permanently drained of 1d4+1 points of Constitution and must atone (see the atonement spell) in order to gain any further experience. Anyone incapable of casting arcane spells who reads even a single word of the work must make a Will save (DC 20) or suffer insanity (see the insanity spell). Except as indicated above, the writing in a libram of gainful conjuration can't be distinguished from any other book, libram, tome, or so on until perused. Once read, the book vanishes, never to be seen again, nor can the same character ever benefit from reading a similar tome a second time. Caster Level: 19th; Weight: 3 lb.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1467
+          "line": 1468
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -381060,7 +382472,7 @@
         "weight": "3 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1471
+          "line": 1472
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -381074,7 +382486,7 @@
         "weight": "3 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1474
+          "line": 1475
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -381088,7 +382500,7 @@
         "weight": "3 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1477
+          "line": 1478
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -381102,7 +382514,7 @@
         "weight": "3 lb",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1483
+          "line": 1484
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -381116,7 +382528,7 @@
         "weight": "—",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1486
+          "line": 1487
         },
         "tier": "minor",
         "resolution": "reference-only",
@@ -381128,7 +382540,7 @@
         "description": "According to dwarven legend, this axe is the last survivor of the Five Great Tools forged by the First King of the Dwarves. Over the generations, the Axe of the Dwarfish Lords has appeared and disappeared dozens of times, its reappearance always anguring great change and upheaval among the dwarves.\nThis +6 keen throwing goblinoid bane dwarven waraxe is crafted so that the back end of the axe head resembles an erupting volcano, with the flames forming the head's\njigged prongs. Any dwarf who holds it doubles the range of his darkvision. Any nondwarf who grasps the Axe takes 2 points of temporary Charisma damage; these points cannot be healed or restored in any way while the Axe is held. The current owner of the Axe gains a +10 bonus on Craft (armorsmithing, blacksmithing, gemcutting, stonemasonry, and weaponsmithing) checks. The wielder of the Axe can summon an elder earth elemental (as summon monster IX; duration 20 rounds) once per week.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1507
+          "line": 1508
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -381140,7 +382552,7 @@
         "description": "The origin of this mighty tome supposedly predates the development of written language among humans. Also known as Yagrax's Tome, the Codex of the Infinite Planes has survived cataclysm, wars, and the fires of the City of Brass, though its current whereabouts are (perhaps fortunately) unknown. The Codex itself is enormous—supposedly, it requires two strong men to lift it. The covers are fashioned from pure obsidian and its pages crafted of flexible lead. Its\neldritch pages feature strange, alien writing illuminated with drawings both fantastic and grotesque. No matter how many pages are turned, another always remains. Anyone opening the Codex for the first time is utterly annihilated, as with a destruction spell (Fortitude DC 30 for only 10d6 damage). Those who survive can peruse its pages and learn its powers, though not without risk. Each day spent studying the Codex allows the reader to make a Spellcraft check (DC 50) to learn one of its powers (choose the power learned randomly; add a +1 circumstance bonus on the check per additional day spent reading until a power is learned). However, each day of study also forces the reader to make a Will save (DC 30 +1 per day of study) to avoid being driven insane (as the inanity spell). The powers of the Codex of the Infinite Planes are as follows: astral projection, banishment, elemental swarm, gate, greater planar ally, greater planar binding, plane shift, and soul bind. Each is usable at will the owner of the Codex (assuming that he has learned how to access the power). The Codex of the Infinite Planes has a caster level of 30th for the purposes of all powers and catastrophes, and all saving throw DCs are 20 + spell level. Activating any power requires both a Concentration check and a Spellcraft check (DC 40 + twice the spell level of the power; you can't take 10 on this check). Any failure on either check indicates a catastrophe befalls the user (roll on the table below for the effect). You can only incur one catastrophe per power use, even if you fail both checks.\nd%\tCatastrophe\n01–25\tNatural Fury: An earthquake spell centered on the reader strikes every round for 1 minute, and an intensified storm of vengeance spell is centered and targeted on the reader.\n26–50\tFiendish Vengeance: A gate opens and 1d3+1 balor demons, pit fiends, or similar evil outsiders immediately step through and attempt to destroy the owner of the Codex.\n51–75\tUltimate Imprisonment: Reader's soul is captured (as trap the soul; no save allowed) in a random gem somewhere on the plane while his body is entombed beneath the earth (as imprisonment).\n76–100\tDeath: The reader utters a wail of the banshee and then is subject to a destruction spell. This repeats every round for 10 rounds until the reader is dead.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1511
+          "line": 1512
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -381152,7 +382564,7 @@
         "description": "These holy relics were carried by the demigod Al'Akbar during his mortal days. To this day, the followers of that deity search the lands to recover these relics, hoping that their recovery will unite and empower the faithful. The Cup of Al'Akbar is a large gem-set golden chalice requiring two hands to lift. It emits light (as the daylight spell) at all times and automatically dispels any darkness-based spells whose area it enters. If the cup is filled with holy water (requiring a full gallon), that substance will act as a potion of cure critical wounds or a potion of neutralize poison (owner's choice) if drunk. This liquid\ncan't be saved or stored in any way. The Talisman of Al'Akbar is a small eight-pointed platinum star hanging from a chain of gold and pearls. The wearer gains a +6\nenhancement bonus to Charisma and may cast remove blindness/deafness, remove curse, and remove disease at will. Furthermore, if the Talisman is placed within the Cup and the Cup filled with holy water, that liquid acts as a special elixir of resurrection (as the spell). This effect will function only once per month. Any evil or chaotic creature that touches the Cup or Talisman is struck with a holy word (if evil) or dictum (if chaotic) spell (or both if the creature is chaotic evil).",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1519
+          "line": 1520
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -381164,7 +382576,7 @@
         "description": "This lump of rock has a marquis-cut black sapphire set in its center, making it appear similar to a large eye. Ore legends claim that the rock is actually the petrified eye of Gruumsh himself, put out ages ago by the elf deity Corellon Larethian. Elven sages scoff at this story, insisting that Corellon destroyed Gruumsh's eye completely. Nevertheless, the Eye of Gruumsh has great power, particularly in the hands of one of ore blood. If possessed by an ore, it grants a +6 enhancement bonus to Strength and Charisma, and the ore's darkvision range is doubled. Nonorcs who possess the Eye gain a +2 enhancement bonus to Strength but take a –2 penalty to Intelligence and Charisma. Regardless of the owner's race, any weapon wielded by the owner of the Eye is considered an elf bane weapon. Furthermore, by holding the Eye before you, you can perceive things as if you had true seeing cast upon you. This can be activated only once per day but lasts as long as you concentrate on it (requiring a standard action each round).",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1523
+          "line": 1524
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -381173,10 +382585,10 @@
       "golem-armor": {
         "id": "golem-armor",
         "name": "Golem Armor",
-        "description": "This enormous suit of black iron +10 full plate armor increases the wearer's size by one category (to a maximum of Colossal). The wearer gains a +10 enhancement bonus to Strength and is rendered immune to mind-affecting effects, poison, disease, and similar effects. He is not subject to critical hits, subdual damage, ability damage, energy drain, or death from massive damage. Unlike the iron golem after which the armor is modeled, Golem Armor is immune to rust attacks. The wearer of Golem Armor gains damage reduction 50/+3. He also cannot regain hit points by any means (mundane or magical) while the armor is worn. It requires 1 hour to don or extract oneself from Golem Armor.",
+        "description": "This enormous suit of black iron +10 full plate armor increases the wearer's size by one category (to a maximum of Colossal). The wearer gains a +10 enhancement bonus to Strength and is rendered immune to mind-affecting effects, poison, disease, and similar effects. He is not subject to critical hits, subdual damage, ability damage, energy drain, or death from massive damage. Unlike the iron golem after which the armor is modeled, Golem Armor is immune to rust attacks. The wearer of Golem Armor gains damage reduction 15/adamantine. He also cannot regain hit points by any means (mundane or magical) while the armor is worn. It requires 1 hour to don or extract oneself from Golem Armor.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1525
+          "line": 1526
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -381185,10 +382597,10 @@
       "invulnerable-coat-of-arnd": {
         "id": "invulnerable-coat-of-arnd",
         "name": "Invulnerable Coat of Arnd",
-        "description": "When humanity was young, a nation in the distant west found itself under the foot of a tyrannical wizard-king, one of the first to master the arcane arts. Seeing the nation's plight, a humble cleric named Arnd prayed to his gods for mercy and was provided a vest of shimmering chain that would stand against the mightiest foe. Though Arnd has long since passed away, the Coat remains. Rumors persist that it continually seeks out new owners to wear it into battle.\n\nThe Invulnerable Coat of Arnd is a +5 chain shirt of heavy fortification. It grants its wearer damage reduction 10/+5 and resistance 20 against acid, cold, electricity, fire, and sonic energy. If the wearer can turn undead, treat the wearer as having +4 class levels for purposes of caster level, turning undead, smiting evil, and laying on hands. For instance, a 21st-level cleric would have an effective caster level of 25th, while a 21st-level paladin could lay on hands for 25 x her Charisma modifier in points of damage healed.",
+        "description": "When humanity was young, a nation in the distant west found itself under the foot of a tyrannical wizard-king, one of the first to master the arcane arts. Seeing the nation's plight, a humble cleric named Arnd prayed to his gods for mercy and was provided a vest of shimmering chain that would stand against the mightiest foe. Though Arnd has long since passed away, the Coat remains. Rumors persist that it continually seeks out new owners to wear it into battle.\n\nThe Invulnerable Coat of Arnd is a +5 chain shirt of heavy fortification. It grants its wearer damage reduction 10/epic and resistance 20 against acid, cold, electricity, fire, and sonic energy. If the wearer can turn undead, treat the wearer as having +4 class levels for purposes of caster level, turning undead, smiting evil, and laying on hands. For instance, a 21st-level cleric would have an effective caster level of 25th, while a 21st-level paladin could lay on hands for 25 x her Charisma modifier in points of damage healed.",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1527
+          "line": 1528
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -381200,7 +382612,7 @@
         "description": "This right-handed gauntlet of black iron was worn by Hextor in his first battle against his half-brother Heironeous and was imbued with a fraction of his power and intellect. Since that day, the Gauntlet has been passed down to various lieutenants and high priests of the faith of Hextor, always seeking to find the right vessel to further its destructive urges. The Gauntlet grants a +8 enhancement bonus to Strength. The wearer doubles the damage bonus on any smite attacks he makes. If the wearer has the Leadership feat, the wearer's Leadership score increases by +4, but the wearer can never attract or keep followers or cohorts who are good or chaotic. Once per day, the wielder can use implosion as a 20th-level caster (DC 23). The Iron Gauntlet of Hextor is intelligent (Int 13, Wis 18, Cha 24, Ego 26) and lawful evil. It can communicate telepathically with its wearer, though it cannot speak. It will always seek to dominate any wearer who isn't lawful evil, forcing such an owner to commit lawful evil deeds (or else find a more suitable wearer).",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1531
+          "line": 1532
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -381212,7 +382624,7 @@
         "description": "This strangely crafted platinum ring of unknown origin is set with a gem of nine facets, each one inscribed with a different incomprehensible rune. Each day at sunrise, the gem turns to display a different facet (with no apparent pattern, though some wearers have reported the ability to control the active facet to some extent). The active facet determines the Ring's power for that day. Each day, roll 1d10 to determine which facet (and thus which power) is active.\n\n1d10\tActive Facet Power\n1\tWearer is immune to disease\n2\tWearer needs no air to survive\n3\tWearer gains +5 natural armor bonus\n4\tWearer gains low-light vision\n5\tWearer gains fast healing 1\n6\tWearer can fIy at will\n7\tWearer gains cold resistance 30\n8\tWearer gains freedom of movement\n9\tWearer gains +5 resistance bonus on saving throws\n10\tWearer may select which facet is active\n\nThe wearer of the Ring of Gaxx can, with a great deal of mental exertion, attempt to change the active facet away from one he does not desire. This requires a full-round action and a Concentration check (DC 50), and deals 2d6 points of subdual damage regardless of success. If the save is successful, the new facet is determined randomly. If the Ring of Gaxx is removed, the former wearer takes 2d6 points of subdual damage each minute until it is replaced or until his subdual damage exceeds his current hit points (though the subdual damage resumes again immediately when the former wearer regains consciousness).",
         "source": {
           "file": "CREATING EPIC MAGIC ITEMS.txt",
-          "line": 1533
+          "line": 1534
         },
         "tier": "major",
         "resolution": "reference-only",
@@ -396329,7 +397741,7 @@
                 "low": 1,
                 "high": 6,
                 "cells": [
-                  "Great invulnerability (10/+2)",
+                  "Great invulnerability (10/magic)",
                   "+4 bonus"
                 ],
                 "value": {
@@ -396340,7 +397752,7 @@
                 "low": 7,
                 "high": 11,
                 "cells": [
-                  "Great invulnerability (15/+3)",
+                  "Great invulnerability (15/magic)",
                   "+5 bonus"
                 ],
                 "value": {
@@ -396395,7 +397807,7 @@
                 "low": 41,
                 "high": 44,
                 "cells": [
-                  "Great invulnerability (20/+4)",
+                  "Great invulnerability (5/epic)",
                   "+6 bonus"
                 ],
                 "value": {
@@ -396439,7 +397851,7 @@
                 "low": 65,
                 "high": 67,
                 "cells": [
-                  "Great invulnerability (25/+5)",
+                  "Great invulnerability (10/epic)",
                   "+7 bonus"
                 ],
                 "value": {
@@ -396524,7 +397936,7 @@
                 "low": 1,
                 "high": 6,
                 "cells": [
-                  "Great invulnerability (10/+2)",
+                  "Great invulnerability (10/magic)",
                   "+4 bonus"
                 ],
                 "value": {
@@ -396535,7 +397947,7 @@
                 "low": 7,
                 "high": 12,
                 "cells": [
-                  "Great invulnerability (15/+3)",
+                  "Great invulnerability (15/magic)",
                   "+5 bonus"
                 ],
                 "value": {
@@ -396579,7 +397991,7 @@
                 "low": 34,
                 "high": 37,
                 "cells": [
-                  "Great invulnerability (20/+4)",
+                  "Great invulnerability (5/epic)",
                   "+6 bonus"
                 ],
                 "value": {
@@ -396634,7 +398046,7 @@
                 "low": 61,
                 "high": 63,
                 "cells": [
-                  "Great invulnerability (25/+5)",
+                  "Great invulnerability (10/epic)",
                   "+7 bonus"
                 ],
                 "value": {
@@ -396873,10 +398285,10 @@
           "armor-ability-great-invulnerability": {
             "id": "armor-ability-great-invulnerability",
             "name": "Great Invulnerability",
-            "description": "This suit of armor or shield grants the wearer damage reduction. The damage reduction can be 10/+2, 15/+3, 20/+4, or 25/+5, depending on the armor.",
-            "casterLevel": "19th (10/+2), 20th (15/+3), 21st (20/+4), 22nd (25/+5)",
+            "description": "This suit of armor or shield grants the wearer damage reduction. The damage reduction can be 10/magic, 15/magic, 5/epic, or 10/epic, depending on the armor.",
+            "casterLevel": "19th (10/magic), 20th (15/magic), 21st (5/epic), 22nd (10/epic)",
             "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, stoneskin, wish, or miracle",
-            "marketPrice": "+4 bonus (10/+2), +5 bonus (15/+3), +6 bonus (20/+4), +7 bonus (25/+5)",
+            "marketPrice": "+4 bonus (10/magic), +5 bonus (15/magic), +6 bonus (5/epic), +7 bonus (10/epic)",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
               "line": 206
@@ -398343,7 +399755,7 @@
                 "low": 57,
                 "high": 61,
                 "cells": [
-                  "Chaotic power",
+                  "Anarchic power",
                   "+8 bonus"
                 ],
                 "value": {
@@ -398376,7 +399788,7 @@
                 "low": 72,
                 "high": 76,
                 "cells": [
-                  "Lawful power",
+                  "Axiomatic power",
                   "+8 bonus"
                 ],
                 "value": {
@@ -398538,7 +399950,7 @@
                 "low": 61,
                 "high": 65,
                 "cells": [
-                  "Chaotic power",
+                  "Anarchic power",
                   "+8 bonus"
                 ],
                 "value": {
@@ -398560,7 +399972,7 @@
                 "low": 71,
                 "high": 75,
                 "cells": [
-                  "Lawful power",
+                  "Axiomatic power",
                   "+8 bonus"
                 ],
                 "value": {
@@ -398774,10 +400186,10 @@
               "line": 485
             }
           },
-          "weapon-ability-chaotic-power": {
-            "id": "weapon-ability-chaotic-power",
-            "name": "Chaotic Power",
-            "description": "A weapon of chaotic power is chaotically aligned and infused with the power of chaos. When it strikes a lawful target, this power erupts forth and deals +3d6 points of bonus chaotic damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of chaotic damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any lawful creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the chaotic power upon their ammunition. This special ability does not stack with the chaotic special ability described in the DUNGEON MASTER's Guide.",
+          "weapon-ability-anarchic-power": {
+            "id": "weapon-ability-anarchic-power",
+            "name": "Anarchic Power",
+            "description": "A weapon of anarchic power is chaotically aligned and infused with the power of chaos. When it strikes a lawful target, this power erupts forth and deals +3d6 points of bonus chaotic damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of chaotic damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any lawful creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the anarchic power upon their ammunition. This special ability does not stack with the chaotic special ability described in the DUNGEON MASTER's Guide. This weapon is chaos-aligned and thus bypasses the corresponding damage reduction.",
             "casterLevel": "21st",
             "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, word of chaos",
             "marketPrice": "+8 bonus",
@@ -398837,7 +400249,7 @@
           "weapon-ability-holy-power": {
             "id": "weapon-ability-holy-power",
             "name": "Holy Power",
-            "description": "A weapon of holy power is good aligned and blessed with holy power. When it strikes an evil target, this power erupts forth and deals +3d6 points of bonus holy (good) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of holy (good) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any evil creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the holy power upon their ammunition. This special ability does not stack with the holy special ability described in the DUNGEON MASTER's Guide.",
+            "description": "A weapon of holy power is good aligned and blessed with holy power. When it strikes an evil target, this power erupts forth and deals +3d6 points of bonus holy (good) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of holy (good) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any evil creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the holy power upon their ammunition. This special ability does not stack with the holy special ability described in the DUNGEON MASTER's Guide. This weapon is good-aligned and thus bypasses the corresponding damage reduction.",
             "casterLevel": "23rd",
             "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, holy word",
             "marketPrice": "+8 bonus",
@@ -398858,10 +400270,10 @@
               "line": 542
             }
           },
-          "weapon-ability-lawful-power": {
-            "id": "weapon-ability-lawful-power",
-            "name": "Lawful Power",
-            "description": "A weapon of lawful power is lawfully aligned and infused with the power of law. When it strikes a chaotic target, this power erupts forth and deals +3d6 points of bonus lawful damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of lawful damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any chaotic creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, hut they cannot he overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the lawful power upon their ammunition. This special ability does not stack with the lawful special ability described in the DUNGEON MASTER's Guide.",
+          "weapon-ability-axiomatic-power": {
+            "id": "weapon-ability-axiomatic-power",
+            "name": "Axiomatic Power",
+            "description": "A weapon of axiomatic power is lawfully aligned and infused with the power of law. When it strikes a chaotic target, this power erupts forth and deals +3d6 points of bonus lawful damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of lawful damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any chaotic creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, hut they cannot he overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the axiomatic power upon their ammunition. This special ability does not stack with the lawful special ability described in the DUNGEON MASTER's Guide. This weapon is lawful-aligned and thus bypasses the corresponding damage reduction.",
             "casterLevel": "23rd",
             "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, dictum",
             "marketPrice": "+8 bonus",
@@ -398921,7 +400333,7 @@
           "weapon-ability-unerring-accuracy": {
             "id": "weapon-ability-unerring-accuracy",
             "name": "Unerring Accuracy",
-            "description": "A weapon of unerring accuracy negates any cover or concealment bonuses (short of total cover or total concealment) of its target.",
+            "description": "Ranged attacks made with this weapon negate the AC bonus granted by any cover short of total cover. The weapon's ranged attacks also ignore any miss chance from concealment (including total concealment, but you must still aim your attacks at the correct square).",
             "casterLevel": "21st",
             "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, true seeing",
             "marketPrice": "+6 bonus",
@@ -398933,7 +400345,7 @@
           "weapon-ability-unholy-power": {
             "id": "weapon-ability-unholy-power",
             "name": "Unholy Power",
-            "description": "A weapon of unholy power is evilly aligned and blessed with unholy power. When it strikes a good target, this power erupts forth and deals + 3d6 points of bonus unholy (evil) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of unholy (evil) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any good creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the unholy power upon their ammunition. This special ability does not stack with the unholy special ability described in the DUNGEON MASTER's Guide.",
+            "description": "A weapon of unholy power is evilly aligned and blessed with unholy power. When it strikes a good target, this power erupts forth and deals + 3d6 points of bonus unholy (evil) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of unholy (evil) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any good creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the unholy power upon their ammunition. This special ability does not stack with the unholy special ability described in the DUNGEON MASTER's Guide. This weapon is evil-aligned and thus bypasses the corresponding damage reduction.",
             "casterLevel": "23rd",
             "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, unholy word",
             "marketPrice": "+8 bonus",
@@ -399122,11 +400534,11 @@
                 "low": 1,
                 "high": 8,
                 "cells": [
-                  "Universal elemental resistance, major",
-                  "216,000 gp"
+                  "universal energy resistance, greater",
+                  "308,000 gp"
                 ],
                 "value": {
-                  "gp": 216000
+                  "gp": 308000
                 }
               },
               {
@@ -399386,7 +400798,7 @@
                 "low": 100,
                 "high": 100,
                 "cells": [
-                  "Universal elemental immunity",
+                  "universal energy immunity",
                   "2,160,000 gp"
                 ],
                 "value": {
@@ -401808,7 +403220,7 @@
           "epic-ring-ironskin": {
             "id": "epic-ring-ironskin",
             "name": "Ironskin",
-            "description": "This plain band of black iron grants its wearer damage reduction 10/+5.",
+            "description": "This plain band of black iron grants its wearer damage reduction 15/adamantine.",
             "casterLevel": "20th",
             "prerequisites": "Forge Ring, Forge Epic Ring, regenerate",
             "marketPrice": "300,000 gp",
@@ -401829,9 +403241,9 @@
               "line": 664
             }
           },
-          "epic-ring-universal-elemental-immunity": {
-            "id": "epic-ring-universal-elemental-immunity",
-            "name": "Universal Elemental Immunity",
+          "epic-ring-universal-energy-immunity": {
+            "id": "epic-ring-universal-energy-immunity",
+            "name": "Universal Energy Immunity",
             "description": "This ring appears to be fashioned from four lengths of pure element: acid, fire, cold, electricity. The stone set in the band emits a rumble like distant thunder once every day. When worn, it functions as a ring of elemental immunity for all types of energy—fire, cold, electricity, acid, and sonic. The wearer takes no damage\nfrom energy of any of these types.",
             "casterLevel": "20th",
             "prerequisites": "Forge Ring, Forge Epic Ring, protection from elements",
@@ -401841,14 +403253,14 @@
               "line": 667
             }
           },
-          "epic-ring-universal-elemental-resistance-major": {
-            "id": "epic-ring-universal-elemental-resistance-major",
-            "name": "Universal Elemental Resistance, Major",
+          "epic-ring-universal-energy-resistance-greater": {
+            "id": "epic-ring-universal-energy-resistance-greater",
+            "name": "Universal Energy Resistance, Greater",
             "description": "This ring functions as a ring of major elemental resistance for all types of energy—fire, cold, electricity, acid, and sonic. When the wearer would normally take such damage, subtract 30 points of damage per round from the amount before applying.",
             "casterLevel": "20th",
             "prerequisites": "Forge Ring, Forge Epic Ring, protection from elements",
-            "marketPrice": "216,000 gp",
-            "costToCreate": "108,000 gp + 12,160 XP",
+            "marketPrice": "308,000 gp",
+            "costToCreate": "154,000 gp + 13,080 XP",
             "source": {
               "file": "CREATING EPIC MAGIC ITEMS.txt",
               "line": 671
@@ -401991,7 +403403,7 @@
           "epic-rod-invulnerability": {
             "id": "epic-rod-invulnerability",
             "name": "Invulnerability",
-            "description": "When held, this stout adamantine rod grants its wielder the following powers:\n• +5 natural armor bonus.\n• +5 resistance bonus on saving throws.\n• Damage reduction 50/+3.\n• Immunity to critical hits.\n• Spell resistance 32.",
+            "description": "When held, this stout adamantine rod grants its wielder the following powers:\n• +5 enhancement bonus to natural armor.\n• +5 resistance bonus on saving throws.\n• Damage reduction 15/adamantine.\n• Immunity to critical hits.\n• Spell resistance 32.",
             "casterLevel": "20th",
             "prerequisites": "Craft Rod, Craft Epic Rod, iron body, resistance, spell resistance",
             "marketPrice": "600,000 gp",
@@ -402394,6 +403806,68 @@
             }
           }
         }
+      },
+      "updateApplied": {
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 341
+        },
+        "appliedTo": "CREATING EPIC MAGIC ITEMS.txt",
+        "dispositions": [
+          {
+            "item": "Great Invulnerability",
+            "disposition": "applied"
+          },
+          {
+            "item": "Chaotic Power",
+            "disposition": "applied"
+          },
+          {
+            "item": "Holy Power",
+            "disposition": "applied"
+          },
+          {
+            "item": "Lawful Power",
+            "disposition": "applied"
+          },
+          {
+            "item": "Unholy Power",
+            "disposition": "applied"
+          },
+          {
+            "item": "Unerring Accuracy",
+            "disposition": "applied"
+          },
+          {
+            "item": "Ironskin",
+            "disposition": "applied"
+          },
+          {
+            "item": "Universal Elemental Resistance, Major",
+            "disposition": "applied"
+          },
+          {
+            "item": "Universal Elemental Resistance, Minor",
+            "disposition": "not-held",
+            "reason": "the chapter carries no such entry or table row; the update item could not be applied (held for adjudication)"
+          },
+          {
+            "item": "Universal Elemental Immunity",
+            "disposition": "applied"
+          },
+          {
+            "item": "Invulnerability",
+            "disposition": "applied"
+          },
+          {
+            "item": "Golem Armor",
+            "disposition": "applied"
+          },
+          {
+            "item": "Invulnerable Coat of Arnd",
+            "disposition": "applied"
+          }
+        ]
       }
     },
     "equipmentSlots": {
@@ -611169,6 +612643,194 @@
         "file": "EPIC PALADIN.txt",
         "line": 15
       }
+    },
+    "epicMonsterUpdate": {
+      "source": {
+        "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+        "line": 386
+      },
+      "coldSubtype": {
+        "rule": "cold",
+        "text": "Creatures with the cold subtype now have cold immunity and fire vulnerability (as described in the Monster Manual). This includes the xixecal abomination, hoary hunter, hoary steed, shadow of the void, and winterwight.",
+        "includes": [
+          "xixecal abomination",
+          "hoary hunter",
+          "hoary steed",
+          "shadow of the void",
+          "winterwight"
+        ]
+      },
+      "fireSubtype": {
+        "rule": "fire",
+        "text": "Creatures with the fire subtype now have fire immunity and cold vulnerability (as described in the Monster Manual). This includes the phaethon abomination, advanced red great wyrm dragon, primal fire elemental, lavawight, and shape of fire.",
+        "includes": [
+          "phaethon abomination",
+          "advanced red great wyrm dragon",
+          "primal fire elemental",
+          "lavawight",
+          "shape of fire"
+        ]
+      },
+      "overcomingDamageReduction": {
+        "table": {
+          "name": "OVERCOMING DAMAGE REDUCTION",
+          "rows": [
+            {
+              "creature": "abomination, anaxim",
+              "alignments": "lawful"
+            },
+            {
+              "creature": "abomination, atropal",
+              "alignments": "evil and lawful"
+            },
+            {
+              "creature": "abomination, Chichimec",
+              "alignments": "evil"
+            },
+            {
+              "creature": "abomination, dream larva",
+              "alignments": "chaotic and evil"
+            },
+            {
+              "creature": "abomination, hecatoncheires",
+              "alignments": "chaotic and evil"
+            },
+            {
+              "creature": "abomination, infernal (chaotic)",
+              "alignments": "chaotic and evil"
+            },
+            {
+              "creature": "abomination, infernal (lawful)",
+              "alignments": "lawful and evil"
+            },
+            {
+              "creature": "abomination, phaethon",
+              "alignments": "evil"
+            },
+            {
+              "creature": "abomination, phane",
+              "alignments": "chaotic and evil"
+            },
+            {
+              "creature": "abomination, xixecal",
+              "alignments": "chaotic and evil"
+            },
+            {
+              "creature": "slaad, white",
+              "alignments": "chaotic"
+            },
+            {
+              "creature": "slaad, black",
+              "alignments": "chaotic"
+            },
+            {
+              "creature": "uvuudaum",
+              "alignments": "evil"
+            }
+          ],
+          "sources": [
+            {
+              "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+              "line": 394
+            }
+          ]
+        },
+        "naturalWeaponsRule": "Creatures with damage reduction overcome by magic or epic weapons deal damage with natural weapons as if those weapons were magic or epic, respectively. The following creatures' natural weapons are treated as epic weapons for the purpose of overcoming damage reduction: abominations (all), colossi (all), demilich, advanced dragons, force dragon (young adult and older), prismatic dragon (young adult and older), gibbering orb, gloom, mithral golem, adamantine golem, ha-naga, hagunemnon, hoary hunter, leshay, living vault, mu spore, nehthalggu, paragon creatures, pseudonatural creatures, shadow of the void, shape of fire, sirrush, three-headed sirrush, slaadi (black and white), tayellah, thorciasid, elder titan, uvuudaum, vermiurge, and winterwight.",
+        "epicTreated": [
+          "abominations (all)",
+          "colossi (all)",
+          "demilich",
+          "advanced dragons",
+          "force dragon (young adult and older)",
+          "prismatic dragon (young adult and older)",
+          "gibbering orb",
+          "gloom",
+          "mithral golem",
+          "adamantine golem",
+          "ha-naga",
+          "hagunemnon",
+          "hoary hunter",
+          "leshay",
+          "living vault",
+          "mu spore",
+          "nehthalggu",
+          "paragon creatures",
+          "pseudonatural creatures",
+          "shadow of the void",
+          "shape of fire",
+          "sirrush",
+          "three-headed sirrush",
+          "slaadi (black and white)",
+          "tayellah",
+          "thorciasid",
+          "elder titan",
+          "uvuudaum",
+          "vermiurge",
+          "and winterwight"
+        ],
+        "magicTreated": [
+          {
+            "creature": "hoary steed",
+            "text": "The hoary steed's natural weapons are treated as magic weapons for purposes of overcoming damage reduction."
+          }
+        ]
+      },
+      "ruinSwarm": {
+        "name": "Ruin Swarm",
+        "sizeType": "Tiny Vermin (Swarm)",
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 413
+        },
+        "combat": [
+          {
+            "name": "tactic",
+            "text": "A ruin swarm has only one tactic: swoop in and engulf a creature within its space, in order to feed its never-ending hunger."
+          },
+          {
+            "name": "Blinding",
+            "type": "Ex",
+            "text": "Any living creature that begins its turn with a ruin swarm in its space must make a Fortitude save (DC 51) or be blinded for one round. The save DC is Dexterity-based."
+          },
+          {
+            "name": "Blindsense",
+            "type": "Ex",
+            "text": "The ruin swarm notices and locates creatures within 200 ft. Opponents still have 100% concealment against the swarm (but swarm attacks ignore concealment)."
+          },
+          {
+            "name": "Distraction",
+            "type": "Ex",
+            "text": "Any living creature vulnerable to the swarm's damage that begins its turn with a swarm in its square is nauseated for 1 round; a DC 45 Fortitude save negates the effect. Even with a successful save, spellcasting or concentrating on spells within the area of a swarm requires a Concentration check (DC 20 + spell level). Using skills requiring patience and concentration requires a Concentration check (DC 20). The save DC is Constitution-based."
+          },
+          {
+            "text": "Swarm Traits: A swarm has no clear front or back and no discernable anatomy, so it is not subject to critical hits or flanking. A swarm made up of Tiny creatures takes half damage from slashing and piercing weapons. Reducing a swarm to 0 hit points or fewer causes the swarm to break up, though damage taken until that point does not degrade its ability to attack or resist attack. Swarms are never staggered or reduced to a dying state by damage. Also, they cannot be tripped, grappled, or bull rushed, and they cannot grapple another. A swarm is immune to any spell or effect that targets a specific number of creatures (including single-target spells such as disintegrate), with the exception of mind-affecting effects if the swarm has an intelligence score and a hive mind. A swarm takes a –10 penalty on saving throws against spells or effects that affect an area, such as many evocation spells or grenadelike weapons. If the area effect attack does not allow a saving throw, the swarm takes double damage instead. A swarm rendered unconscious by means of subdual damage becomes disorganized and dispersed, and does not re-form until its hit points exceed its subdual damage."
+          },
+          {
+            "text": "Vermin Traits: A ruin swarm is immune to all mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects). It also has darkvision (60-foot range)."
+          }
+        ],
+        "Hit Dice": "50d8+500 (725 hp)",
+        "Initiative": "+16",
+        "Speed": "20 ft., climb 20 ft., fly 90 ft. (perfect)",
+        "Armor Class": "30 (+2 size, +16 Dex, +2 natural), touch 28, flat-footed 14",
+        "Base Attack/Grapple": "+37/—",
+        "Attack": "Swarm (5d6)",
+        "Full Attack": "Swarm (5d6)",
+        "Space/Reach": "10 ft./0 ft.",
+        "Special Attacks": "Blinding, distraction (DC 45)",
+        "Special Qualities": "Blindsense, fast healing 15, swarm traits, vermin traits",
+        "Saves": "Fort +37, Ref +34, Will +22",
+        "Abilities": "Str 3, Dex 42, Con 30, Int—, Wis 23, Cha 32",
+        "Skills": "—",
+        "Feats": "—",
+        "Environment": "Any",
+        "Organization": "Solitary, cloud (2–4 swarms), or plague (5–8 swarms)",
+        "Challenge Rating": "23",
+        "Treasure": "None",
+        "Alignment": "Always neutral",
+        "Advancement": "None",
+        "combatHeading": true
+      }
     }
   },
   "positioning": {
@@ -611308,6 +612970,9 @@
     },
     "EPIC FIGHTER.txt": {
       "file": "EPIC FIGHTER.txt"
+    },
+    "EPIC LEVEL HANDBOOK UPDATE.txt": {
+      "file": "EPIC LEVEL HANDBOOK UPDATE.txt"
     },
     "EPIC MONK.txt": {
       "file": "EPIC MONK.txt"
@@ -622041,6 +623706,77 @@
         "kind": "reference",
         "corePath": "/progression/ruleIds"
       },
+      "progression.epicPrestigeProgressionsById": {
+        "title": "Progression.epic prestige progressions by id",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById"
+      },
+      "progression.epicPrestigeProgressionsById/epic-arcane-trickster": {
+        "title": "Epic Arcane Trickster",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-arcane-trickster",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-arcane-trickster/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-assassin": {
+        "title": "Epic Assassin",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-assassin",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-assassin/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-blackguard": {
+        "title": "Epic Blackguard",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-blackguard",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-blackguard/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-dragon-disciple": {
+        "title": "Epic Dragon Disciple",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-dragon-disciple",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-dragon-disciple/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-duelist": {
+        "title": "Epic Duelist",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-duelist",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-duelist/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-dwarven-defender": {
+        "title": "Epic Dwarven Defender",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-dwarven-defender",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-dwarven-defender/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-eldritch-knight": {
+        "title": "Epic Eldritch Knight",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-eldritch-knight",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-eldritch-knight/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-loremaster": {
+        "title": "Epic Loremaster",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-loremaster",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-loremaster/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-mystic-theurge": {
+        "title": "Epic Mystic Theurge",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-mystic-theurge",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-mystic-theurge/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-red-wizard": {
+        "title": "Epic Red Wizard",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-red-wizard",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-red-wizard/source"
+      },
+      "progression.epicPrestigeProgressionsById/epic-shadowdancer": {
+        "title": "Epic Shadowdancer",
+        "kind": "reference",
+        "corePath": "/progression/epicPrestigeProgressionsById/epic-shadowdancer",
+        "sourcePath": "/progression/epicPrestigeProgressionsById/epic-shadowdancer/source"
+      },
       "skills.skills": {
         "title": "Skills",
         "kind": "reference",
@@ -623106,6 +624842,22 @@
         "title": "Normal trick slots by int",
         "kind": "reference",
         "corePath": "/skills/animalTraining/normalTrickSlotsByInt"
+      },
+      "skills.epicUpdate": {
+        "title": "Skills.epic update",
+        "kind": "reference",
+        "corePath": "/skills/epicUpdate",
+        "sourcePath": "/skills/epicUpdate/source"
+      },
+      "skills.epicUpdate/scry": {
+        "title": "Scry",
+        "kind": "reference",
+        "corePath": "/skills/epicUpdate/scry"
+      },
+      "skills.conversion30to35": {
+        "title": "Conversion30to35",
+        "kind": "reference",
+        "corePath": "/skills/conversion30to35"
       },
       "magic.spells": {
         "title": "Spells",
@@ -776973,12 +778725,12 @@
         "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-acidic-blast/description",
         "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-acidic-blast/source"
       },
-      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-chaotic-power": {
-        "title": "Chaotic Power",
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-anarchic-power": {
+        "title": "Anarchic Power",
         "kind": "reference",
-        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-chaotic-power",
-        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-chaotic-power/description",
-        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-chaotic-power/source"
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-anarchic-power",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-anarchic-power/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-anarchic-power/source"
       },
       "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-distant-shot": {
         "title": "Distant Shot",
@@ -777022,12 +778774,12 @@
         "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-icy-blast/description",
         "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-icy-blast/source"
       },
-      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-lawful-power": {
-        "title": "Lawful Power",
+      "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-axiomatic-power": {
+        "title": "Axiomatic Power",
         "kind": "reference",
-        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-lawful-power",
-        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-lawful-power/description",
-        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-lawful-power/source"
+        "corePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-axiomatic-power",
+        "textPath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-axiomatic-power/description",
+        "sourcePath": "/inventory/epicMagicItems/weapon/abilitiesById/weapon-ability-axiomatic-power/source"
       },
       "inventory.epicMagicItems/weapon/abilitiesById/weapon-ability-lightning-blast": {
         "title": "Lightning Blast",
@@ -777277,19 +779029,19 @@
         "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-sequestering/description",
         "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-sequestering/source"
       },
-      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-immunity": {
-        "title": "Universal Elemental Immunity",
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-universal-energy-immunity": {
+        "title": "Universal Energy Immunity",
         "kind": "reference",
-        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-immunity",
-        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-immunity/description",
-        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-immunity/source"
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-energy-immunity",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-energy-immunity/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-energy-immunity/source"
       },
-      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-resistance-major": {
-        "title": "Universal Elemental Resistance, Major",
+      "inventory.epicMagicItems/slotItems/ringsById/epic-ring-universal-energy-resistance-greater": {
+        "title": "Universal Energy Resistance, Greater",
         "kind": "reference",
-        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-resistance-major",
-        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-resistance-major/description",
-        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-elemental-resistance-major/source"
+        "corePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-energy-resistance-greater",
+        "textPath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-energy-resistance-greater/description",
+        "sourcePath": "/inventory/epicMagicItems/slotItems/ringsById/epic-ring-universal-energy-resistance-greater/source"
       },
       "inventory.epicMagicItems/slotItems/ringsById/epic-ring-virtuous-good": {
         "title": "Virtuous Good",
@@ -819954,6 +821706,12 @@
         "kind": "reference",
         "corePath": "/sources/EPIC FIGHTER.txt",
         "sourcePath": "/sources/EPIC FIGHTER.txt/file"
+      },
+      "canon/EPIC LEVEL HANDBOOK UPDATE.txt": {
+        "title": "EPIC LEVEL HANDBOOK UPDATE.txt",
+        "kind": "reference",
+        "corePath": "/sources/EPIC LEVEL HANDBOOK UPDATE.txt",
+        "sourcePath": "/sources/EPIC LEVEL HANDBOOK UPDATE.txt/file"
       },
       "canon/EPIC MONK.txt": {
         "title": "EPIC MONK.txt",

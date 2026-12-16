@@ -73,7 +73,7 @@ class EpicArmorSliceTest(unittest.TestCase):
 
     def test_special_ability_modifiers_are_typed(self):
         table = self.armor['tablesById']['4–6']
-        self.assertEqual(table['rows'][0]['cells'][0], 'Great invulnerability (10/+2)')
+        self.assertEqual(table['rows'][0]['cells'][0], 'Great invulnerability (10/magic)')
         self.assertEqual(table['rows'][0]['value'], {'bonus': 4})
 
     def test_ability_descriptions_carry_their_trailers(self):
@@ -86,9 +86,9 @@ class EpicArmorSliceTest(unittest.TestCase):
         # The tiered trailer's missing space was adjudicated 2026-12-16.
         great = abilities['armor-ability-great-invulnerability']
         self.assertEqual(great['casterLevel'],
-                         '19th (10/+2), 20th (15/+3), 21st (20/+4), 22nd (25/+5)')
+                         '19th (10/magic), 20th (15/magic), 21st (5/epic), 22nd (10/epic)')
         self.assertEqual(great['marketPrice'],
-                         '+4 bonus (10/+2), +5 bonus (15/+3), +6 bonus (20/+4), +7 bonus (25/+5)')
+                         '+4 bonus (10/magic), +5 bonus (15/magic), +6 bonus (5/epic), +7 bonus (10/epic)')
 
     def test_specific_items_carry_creation_trailers(self):
         items = self.armor['specificItemsById']

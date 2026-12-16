@@ -144,17 +144,17 @@ All magic shields are masterwork shields (with an armor	check penalty 1 lower th
 
 TABLE 4–6: ARMOR SPECIAL ABILITIES
 d%	Special Ability	Market Price Modifier 1
-01–06	Great invulnerability (10/+2)	+4 bonus
-07–11	Great invulnerability (15/+3)	+5 bonus
+01–06	Great invulnerability (10/magic)	+4 bonus
+07–11	Great invulnerability (15/magic)	+5 bonus
 12–19	Negating	+5 bonus
 20–26	Acid warding	+6 bonus
 27–33	Cold warding	+6 bonus
 34–40	Fire warding	+6 bonus
-41–44	Great invulnerability (20/+4)	+6 bonus
+41–44	Great invulnerability (5/epic)	+6 bonus
 45–50	Great spell resistance (SR 21)	+6 bonus
 51–57	Lightning warding	+6 bonus
 58–64	Sonic warding	+6 bonus
-65–67	Great invulnerability (25/+5)	+7 bonus
+65–67	Great invulnerability (10/epic)	+7 bonus
 68–72	Great spell resistance (SR 23)	+7 bonus
 73–76	Great spell resistance (SR 25)	+8 bonus
 77–79	Great spell resistance (SR 27)	+9 bonus
@@ -166,17 +166,17 @@ d%	Special Ability	Market Price Modifier 1
 
 TABLE 4–7: SHIELD SPECIAL ABILITIES
 d%	Shield Special Ability	Market Price Modifier 1
-01–06	Great invulnerability (10/+2)	+4 bonus
-07–12	Great invulnerability (15/+3)	+5 bonus
+01–06	Great invulnerability (10/magic)	+4 bonus
+07–12	Great invulnerability (15/magic)	+5 bonus
 13–19	Acid warding	+6 bonus
 20–26	Cold warding	+6 bonus
 27–33	Fire warding	+6 bonus
-34–37	Great invulnerability (20/+4)	+6 bonus
+34–37	Great invulnerability (5/epic)	+6 bonus
 38–43	Great spell resistance (SR 21)	+6 bonus
 44–46	Infinite arrow deflection	+6 bonus
 47–53	Lightning warding	+6 bonus
 54–60	Sonic warding	+6 bonus
-61–63	Great invulnerability (25/+5)	+7 bonus
+61–63	Great invulnerability (10/epic)	+7 bonus
 64–68	Great spell resistance (SR 23)	+7 bonus
 69–71	Exceptional arrow deflection	+8 bonus
 72–75	Great spell resistance (SR 25)	+8 bonus
@@ -203,8 +203,8 @@ Caster Level: 23rd; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic 
 Fire Warding: A suit of armor or shield with this special ability normally has a reddish hue and often is decorated with a draconic or fiery motif. The armor absorbs the first 50 points of fire damage per round that the wearer would normally take (similar to the resist elements spell).
 Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from elements; Market Price; +6 bonus.
 
-Great Invulnerability: This suit of armor or shield grants the wearer damage reduction. The damage reduction can be 10/+2, 15/+3, 20/+4, or 25/+5, depending on the armor.
-Caster Level: 19th (10/+2), 20th (15/+3), 21st (20/+4), 22nd (25/+5); Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, stoneskin, wish, or miracle; Market Price: +4 bonus (10/+2), +5 bonus (15/+3), +6 bonus (20/+4), +7 bonus (25/+5).
+Great Invulnerability: This suit of armor or shield grants the wearer damage reduction. The damage reduction can be 10/magic, 15/magic, 5/epic, or 10/epic, depending on the armor.
+Caster Level: 19th (10/magic), 20th (15/magic), 21st (5/epic), 22nd (10/epic); Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, stoneskin, wish, or miracle; Market Price: +4 bonus (10/magic), +5 bonus (15/magic), +6 bonus (5/epic), +7 bonus (10/epic).
 
 Great Reflection: This mirrorlike shield is completely reflective. Any time its bearer is targeted with a spell, it automatically reflects the spell back at the caster (as the spell turning spell). The wearer can lower or raise this effect as a free action (thus allowing beneficial spells in as desired).
 Caster Level: 25th; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, spell turning; Market Price: +10 bonus.
@@ -432,10 +432,10 @@ d%	Special Ability	Market Price Modifier 1
 33–40	Mighty disruption	+6 bonus
 41–48	Sonic blast	+6 bonus
 49–56	Dread	+7 bonus
-57–61	Chaotic power	+8 bonus
+57–61	Anarchic power	+8 bonus
 62–66	Everdancing	+8 bonus
 67–71	Holy power	+8 bonus
-72–76	Lawful power	+8 bonus
+72–76	Axiomatic power	+8 bonus
 77–81	Unholy power	+8 bonus
 82–89	Roll on Table 8–15 in the DUNGEON MASTER'S Guide, then roll again on this table
 90–97	Roll twice on Table 8–15 in the DUNGEON MASTER'S Guide
@@ -454,9 +454,9 @@ d%	Special Ability	Market Price Modifier 1
 42–48	Triple-throw	+6 bonus
 49–53	Unerring accuracy	+6 bonus
 54–60	Dread	+7 bonus
-61–65	Chaotic power	+8 bonus
+61–65	Anarchic power	+8 bonus
 66–70	Holy power	+8 bonus
-71–75	Lawful power	+8 bonus
+71–75	Axiomatic power	+8 bonus
 76–80	Unholy power	+8 bonus
 81–88	Roll on Table 8–16 in DUNGEON MASTER'S Guide, then roll again on this table
 89–96	Roll twice on Table 8–16 in the DUNGEON MASTER'S Guide
@@ -485,7 +485,7 @@ Most magic weapons only have enhancement bonuses. They can also have special abi
 Acidic Blast: On command, an acidic blast weapon drips a potent acid (though this deals no damage to the wielder). On any hit, this acid splashes the creature struck, dealing +3d6 points of bonus acid damage. On a successful critical hit it instead deals +6d6 points of acid damage (or +9d6 if the critical multiplier is x3, or +12d6 if the critical multiplier is x4). Bows, crossbows, and slings with this special ability bestow the bonus acid damage upon their ammunition.
 Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, acid fog; Market Price: +6 bonus.
 
-Chaotic Power: A weapon of chaotic power is chaotically aligned and infused with the power of chaos. When it strikes a lawful target, this power erupts forth and deals +3d6 points of bonus chaotic damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of chaotic damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any lawful creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the chaotic power upon their ammunition. This special ability does not stack with the chaotic special ability described in the DUNGEON MASTER's Guide.
+Anarchic Power: A weapon of anarchic power is chaotically aligned and infused with the power of chaos. When it strikes a lawful target, this power erupts forth and deals +3d6 points of bonus chaotic damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of chaotic damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any lawful creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the anarchic power upon their ammunition. This special ability does not stack with the chaotic special ability described in the DUNGEON MASTER's Guide. This weapon is chaos-aligned and thus bypasses the corresponding damage reduction.
 Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, word of chaos; Market Price: +8 bonus.
 
 Distant Shot: A distant shot weapon can be used against any target within line of sight at no penalty for range.
@@ -536,13 +536,13 @@ Caster Level: 23rd; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic 
 Fiery Blast: On command, a fiery blast weapon is sheathed in fire (though this deals no damage to the welder;. On any hit, this fire engulfs the creature struck, dealing +3d6 points of bonus fire damage. On a successful critical hit it instead deals +6d6 points of fire damage (or +9d6 it the critical multiplier is x3, or +12d6 if the critical multiplier is x4). Bows, crossbows, and slings with this special ability bestow the bonus fire damage upon their ammunition.
 Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, fireball; Market Price: +6 bonus.
 
-Holy Power: A weapon of holy power is good aligned and blessed with holy power. When it strikes an evil target, this power erupts forth and deals +3d6 points of bonus holy (good) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of holy (good) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any evil creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the holy power upon their ammunition. This special ability does not stack with the holy special ability described in the DUNGEON MASTER's Guide.
+Holy Power: A weapon of holy power is good aligned and blessed with holy power. When it strikes an evil target, this power erupts forth and deals +3d6 points of bonus holy (good) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of holy (good) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any evil creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the holy power upon their ammunition. This special ability does not stack with the holy special ability described in the DUNGEON MASTER's Guide. This weapon is good-aligned and thus bypasses the corresponding damage reduction.
 Caster Level: 23rd; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, holy word; Market Price: +8 bonus.
 
 Icy Blast: On command, an icy blast weapon is sheathed in icy cold (though this deals no damage to the wielder). On any hit, this cold washes over the creature struck, dealing +3d6 points of bonus cold damage. On a successful critical hit it instead deals +6d6 points of cold damage (or +9d6 if the critical multiplier is x3, or +12d6 if the critical multiplier is x4). Bows, crossbows, and slings with this special ability bestow the bonus cold damage upon their ammunition.
 Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, cone of cold; Market Price: +6 bonus.
 
-Lawful Power: A weapon of lawful power is lawfully aligned and infused with the power of law. When it strikes a chaotic target, this power erupts forth and deals +3d6 points of bonus lawful damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of lawful damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any chaotic creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, hut they cannot he overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the lawful power upon their ammunition. This special ability does not stack with the lawful special ability described in the DUNGEON MASTER's Guide.
+Axiomatic Power: A weapon of axiomatic power is lawfully aligned and infused with the power of law. When it strikes a chaotic target, this power erupts forth and deals +3d6 points of bonus lawful damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of lawful damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any chaotic creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, hut they cannot he overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the axiomatic power upon their ammunition. This special ability does not stack with the lawful special ability described in the DUNGEON MASTER's Guide. This weapon is lawful-aligned and thus bypasses the corresponding damage reduction.
 Caster Level: 23rd; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, dictum; Market Price: +8 bonus.
 
 Lightning Blast: On command, a lightning blast weapon crackles with electrical energy (though this deals no damage to the wielder). On any hit, lightning coruscates around the creature struck, dealing +3d6 points of bonus electricity damage. On a successful critical hit it instead deals +6d6 points of electricity damage (or +9d6 if the critical multiplier is x3, or +12d6 if the critical multiplier is x4). Bows, crossbows, and slings with this special ability bestow the bonus electricity damage upon their ammunition.
@@ -557,10 +557,10 @@ Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic 
 Triple-Throw: This special ability can only be placed on a weapon that can be thrown. (If you roll this property randomly for a weapon that cannot be thrown, reroll.) A triple-throw weapon creates two duplicates of itself when thrown. Both the original and the duplicate weapons attack separately (at the same attack bonus). Regardless of the success of any of the attacks, the duplicates immediately disappear after the attack is completed. Any bonuses on damage due to accuracy or precision including those from sneak attacks, the Precise Shot feat the ranger's favored enemy bonus) apply only to the original weapon's damage, not to the duplicates.
 Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, shades; Market Price: +6 bonus.
 
-Unerring Accuracy: A weapon of unerring accuracy negates any cover or concealment bonuses (short of total cover or total concealment) of its target.
+Unerring Accuracy: Ranged attacks made with this weapon negate the AC bonus granted by any cover short of total cover. The weapon's ranged attacks also ignore any miss chance from concealment (including total concealment, but you must still aim your attacks at the correct square).
 Caster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, true seeing; Market Price: +6 bonus.
 
-Unholy Power: A weapon of unholy power is evilly aligned and blessed with unholy power. When it strikes a good target, this power erupts forth and deals + 3d6 points of bonus unholy (evil) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of unholy (evil) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any good creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the unholy power upon their ammunition. This special ability does not stack with the unholy special ability described in the DUNGEON MASTER's Guide.
+Unholy Power: A weapon of unholy power is evilly aligned and blessed with unholy power. When it strikes a good target, this power erupts forth and deals + 3d6 points of bonus unholy (evil) damage to the target, and the target gains one negative level (Fortitude DC 23 to remove 24 hours later). On a successful critical hit it instead deals +6d6 points of unholy (evil) damage and bestows two negative levels (or +9d6 and three negative levels if the critical multiplier is x3, or +12d6 and four negative levels if the critical multiplier is x4). The weapon bestows three negative levels on any good creature attempting to wield it. These negative levels remain as long as the weapon is in hand and disappear when the weapon is no longer wielded. These negative levels never result in actual level loss, but they cannot be overcome in any way (including restoration spells) while the weapon is wielded. Bows, crossbows, and slings with this special ability bestow the unholy power upon their ammunition. This special ability does not stack with the unholy special ability described in the DUNGEON MASTER's Guide. This weapon is evil-aligned and thus bypasses the corresponding damage reduction.
 Caster Level: 23rd; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, unholy word; Market Price: +8 bonus.
 
 Specific Weapons
@@ -609,7 +609,7 @@ Epic rings bestow vast powers on their wearer, usually automatically. Few rings 
 
 TABLE 4–18: EPIC RINGS
 d%	Ring	Market Price
-01–08	Universal elemental resistance, major	216,000 gp
+01–08	universal energy resistance, greater	308,000 gp
 09–13	Elemental immunity (acid)	240,000 gp
 14–18	Elemental immunity (cold)	240,000 gp
 19–23	Elemental immunity (electricity)	240,000 gp
@@ -633,7 +633,7 @@ d%	Ring	Market Price
 96–97	Epic protection +8	1,280,000 gp
 98	Epic protection +9	1,620,000 gp
 99	Epic protection +10	2,000,000 gp
-100	Universal elemental immunity	2,160,000 gp
+100	universal energy immunity	2,160,000 gp
 
 Epic Ring Descriptions
 Standard epic rings are described below.
@@ -657,19 +657,19 @@ Caster Level: 23rd (epic wizardry V), 26th (epic wizardry VI), 29th (epic wizard
 Ineffable Evil: The wearer of this crimson ring is constantly sheathed in an unholy aura effect. It bestows one negative level on any good creature that puts it on. The negative level remains as long as the ring is worn and disappears when the ring is removed. This negative level never results in actual level loss, but it cannot be overcome in any way (including restoration spells) while the ring is worn.
 Caster Level: 15th; Prerequisites: Forge Ring, Forge Epic Ring, unholy aura, creator must be evil; Market Price: 250,000 gp.
 
-Ironskin: This plain band of black iron grants its wearer damage reduction 10/+5.
+Ironskin: This plain band of black iron grants its wearer damage reduction 15/adamantine.
 Caster Level: 20th; Prerequisites: Forge Ring, Forge Epic Ring, iron body; Market Price: 400,000 gp. Rapid Healing: The wearer of this ring of bone grants a living wearer fast healing 3. It must be worn for 24 hours before its powers activate, and if removed it will not function again until it has been worn for 24 hours by the same individual.
 Caster Level: 20th; Prerequisites: Forge Ring, Forge Epic Ring, regenerate; Market Price: 300,000 gp.
 
 Sequestering: This crystalline ring becomes invisible when worn. Upon command, the wearer gains the benefits of a sequester spell (though she does not become comatose as normal for the spell).
 Caster Level: 20th; Prerequisites: Forge Ring, Forge Epic Ring, sequester; Market Price: 300,000 gp.
 
-Universal Elemental Immunity: This ring appears to be fashioned from four lengths of pure element: acid, fire, cold, electricity. The stone set in the band emits a rumble like distant thunder once every day. When worn, it functions as a ring of elemental immunity for all types of energy—fire, cold, electricity, acid, and sonic. The wearer takes no damage
+Universal Energy Immunity: This ring appears to be fashioned from four lengths of pure element: acid, fire, cold, electricity. The stone set in the band emits a rumble like distant thunder once every day. When worn, it functions as a ring of elemental immunity for all types of energy—fire, cold, electricity, acid, and sonic. The wearer takes no damage
 from energy of any of these types.
 Caster Level: 20th; Prerequisites: Forge Ring, Forge Epic Ring, protection from elements; Market Price: 2,160,000 gp.
 
-Universal Elemental Resistance, Major: This ring functions as a ring of major elemental resistance for all types of energy—fire, cold, electricity, acid, and sonic. When the wearer would normally take such damage, subtract 30 points of damage per round from the amount before applying.
-Caster Level: 20th; Prerequisites: Forge Ring, Forge Epic Ring, protection from elements; Market Price: 216,000 gp; Cost to Create: 108,000 gp + 12,160 XP.
+Universal Energy Resistance, Greater: This ring functions as a ring of major elemental resistance for all types of energy—fire, cold, electricity, acid, and sonic. When the wearer would normally take such damage, subtract 30 points of damage per round from the amount before applying.
+Caster Level: 20th; Prerequisites: Forge Ring, Forge Epic Ring, protection from elements; Market Price: 308,000 gp; Cost to Create: 154,000 gp + 13,080 XP.
 
 Virtuous Good: The wearer of this pure golden ring is constantly sheathed in a holy aura effect. It bestows one negative level on any evil creature that puts it on. The negative level remains as long as the ring is worn and disappears when the ring is removed. This negative level never results in actual level loss, but it cannot be overcome in any way (including restoration spells) while the ring is worn.
 Caster level: 15th; Prerequisites: Forge Ring, Forge Epic Ring, holy aura, creator must be good; Market Price: 250,000 gp; Cost to Create: 125,000 gp + 12,500 XP.
@@ -759,9 +759,9 @@ Fortification: This rod functions as a +3 light mace. In addition, it is useful 
 Caster Level: 24th; Prerequisites: Craft Rod, Craft Epic Rod, Craft Magic Arms and Armor, Bigby's interposing hand, create food and water, major creation, wall of iron, wall of stone; Market Price: 465,665 gp; Cost to Create: 231,985 gp + 14,634 XP.
 
 Invulnerability: When held, this stout adamantine rod grants its wielder the following powers:
-• +5 natural armor bonus.
+• +5 enhancement bonus to natural armor.
 • +5 resistance bonus on saving throws.
-• Damage reduction 50/+3.
+• Damage reduction 15/adamantine.
 • Immunity to critical hits.
 • Spell resistance 32.
 Caster Level: 20th; Prerequisites: Craft Rod, Craft Epic Rod, iron body, resistance, spell resistance; Market Price: 600,000 gp.
@@ -1020,7 +1020,7 @@ d%	Metamagic Effects
 96–100	Roll on Metamagic (9) and add Silent Spell
 
 STAFFS
-There are no epic wands; staffs are the preferred spell-storage item for epic casters. Staffs have 50 charges when created, and they can't be recharged.
+There are no epic wands; staffs are the preferred spell-storage item for epic casters. Staffs have 50 charges when created, and they can't be recharged. Epic staffs use the rules in the DUNGEON MASTER's Guide to set save DCs and caster levels for their effects, in such cases where those values would be higher than the listed values for the staffs.
 
 TABLE 4–24: EPIC STAFFS
 d%	Staff	Market Price
@@ -1223,6 +1223,7 @@ Caster Level: 20th; Prerequisites: Craft Wondrous Item, Craft Epic Wondrous Item
 INTELLIGENT ITEMS
 Just like nonepic magic items, epic magic items sometimes possess intelligence of their own. Such items are fully sentient and should be treated as NPCs. The Random Epic
 Magic Items section earlier in this chapter details the chances that epic armor, shields, rings, rods, staffs, wondrous items, and weapons might be intelligent. In short, a ring, rod, staff, wondrous item, armor, or shield has a 1% chance to he intelligent, a ranged weapon has a 5% chance to be intelligent, and a melee weapon has a 15% chance to he intelligent. Rather than using the tables in the DUNGEON MASTER's Guide, use the tables below to determine the properties of an intelligent item: the number of powers, unusual properties, alignment, and special purpose of the item (if any). Of the three mental ability scores, two scores are favored (2d6 + some number) and one is completely random (3d6). Choose which scores get assigned which number, or roll 1d4 and determine randomly according to the following table:
+The rules for intelligent epic magic items don't work exactly like the rules for intelligent magic items in the DUNGEON MASTER's Guide. Use whichever method you prefer, or combine them to create a hybrid system.
 
 TABLE 4–26: MENTAL ABILITY SCORES FOR INTELLIGENT ITEMS
 1d4	High Score	Medium Score	Low Score
@@ -1522,11 +1523,11 @@ enhancement bonus to Charisma and may cast remove blindness/deafness, remove cur
 
 Eye of Gruumsh: This lump of rock has a marquis-cut black sapphire set in its center, making it appear similar to a large eye. Ore legends claim that the rock is actually the petrified eye of Gruumsh himself, put out ages ago by the elf deity Corellon Larethian. Elven sages scoff at this story, insisting that Corellon destroyed Gruumsh's eye completely. Nevertheless, the Eye of Gruumsh has great power, particularly in the hands of one of ore blood. If possessed by an ore, it grants a +6 enhancement bonus to Strength and Charisma, and the ore's darkvision range is doubled. Nonorcs who possess the Eye gain a +2 enhancement bonus to Strength but take a –2 penalty to Intelligence and Charisma. Regardless of the owner's race, any weapon wielded by the owner of the Eye is considered an elf bane weapon. Furthermore, by holding the Eye before you, you can perceive things as if you had true seeing cast upon you. This can be activated only once per day but lasts as long as you concentrate on it (requiring a standard action each round).
 
-Golem Armor: This enormous suit of black iron +10 full plate armor increases the wearer's size by one category (to a maximum of Colossal). The wearer gains a +10 enhancement bonus to Strength and is rendered immune to mind-affecting effects, poison, disease, and similar effects. He is not subject to critical hits, subdual damage, ability damage, energy drain, or death from massive damage. Unlike the iron golem after which the armor is modeled, Golem Armor is immune to rust attacks. The wearer of Golem Armor gains damage reduction 50/+3. He also cannot regain hit points by any means (mundane or magical) while the armor is worn. It requires 1 hour to don or extract oneself from Golem Armor.
+Golem Armor: This enormous suit of black iron +10 full plate armor increases the wearer's size by one category (to a maximum of Colossal). The wearer gains a +10 enhancement bonus to Strength and is rendered immune to mind-affecting effects, poison, disease, and similar effects. He is not subject to critical hits, subdual damage, ability damage, energy drain, or death from massive damage. Unlike the iron golem after which the armor is modeled, Golem Armor is immune to rust attacks. The wearer of Golem Armor gains damage reduction 15/adamantine. He also cannot regain hit points by any means (mundane or magical) while the armor is worn. It requires 1 hour to don or extract oneself from Golem Armor.
 
 Invulnerable Coat of Arnd: When humanity was young, a nation in the distant west found itself under the foot of a tyrannical wizard-king, one of the first to master the arcane arts. Seeing the nation's plight, a humble cleric named Arnd prayed to his gods for mercy and was provided a vest of shimmering chain that would stand against the mightiest foe. Though Arnd has long since passed away, the Coat remains. Rumors persist that it continually seeks out new owners to wear it into battle.
 
-The Invulnerable Coat of Arnd is a +5 chain shirt of heavy fortification. It grants its wearer damage reduction 10/+5 and resistance 20 against acid, cold, electricity, fire, and sonic energy. If the wearer can turn undead, treat the wearer as having +4 class levels for purposes of caster level, turning undead, smiting evil, and laying on hands. For instance, a 21st-level cleric would have an effective caster level of 25th, while a 21st-level paladin could lay on hands for 25 x her Charisma modifier in points of damage healed.
+The Invulnerable Coat of Arnd is a +5 chain shirt of heavy fortification. It grants its wearer damage reduction 10/epic and resistance 20 against acid, cold, electricity, fire, and sonic energy. If the wearer can turn undead, treat the wearer as having +4 class levels for purposes of caster level, turning undead, smiting evil, and laying on hands. For instance, a 21st-level cleric would have an effective caster level of 25th, while a 21st-level paladin could lay on hands for 25 x her Charisma modifier in points of damage healed.
 
 Iron Gauntlet of Hextor: This right-handed gauntlet of black iron was worn by Hextor in his first battle against his half-brother Heironeous and was imbued with a fraction of his power and intellect. Since that day, the Gauntlet has been passed down to various lieutenants and high priests of the faith of Hextor, always seeking to find the right vessel to further its destructive urges. The Gauntlet grants a +8 enhancement bonus to Strength. The wearer doubles the damage bonus on any smite attacks he makes. If the wearer has the Leadership feat, the wearer's Leadership score increases by +4, but the wearer can never attract or keep followers or cohorts who are good or chaotic. Once per day, the wielder can use implosion as a 20th-level caster (DC 23). The Iron Gauntlet of Hextor is intelligent (Int 13, Wis 18, Cha 24, Ego 26) and lawful evil. It can communicate telepathically with its wearer, though it cannot speak. It will always seek to dominate any wearer who isn't lawful evil, forcing such an owner to commit lawful evil deeds (or else find a more suitable wearer).
 
