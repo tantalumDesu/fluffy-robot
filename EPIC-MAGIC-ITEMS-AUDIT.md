@@ -27,6 +27,19 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 | 6     | INTELLIGENT ITEMS (:1223): price modifier, alignment, communication, abilities tables, special purposes, ego                            | `inventory.intelligentItemRules`           | pending             |
 | 7     | ARTIFACTS (:1459): MINOR (:1462), MAJOR (:1504)                                                                                         | `inventory.artifactsById`                  | pending             |
 
+## Slice 3 — typed facts (`inventory.epicMagicItems.armor`)
+
+- Tables 4–2…4–8 typed range-complete over d% 1–100 each (base prices, epic bonus prices, random
+  armor/shield types, armor/shield special abilities, specific items) with typed `value` columns (gp
+  amounts and +N bonus modifiers) and the tables' footnote lines held verbatim.
+- 11 epic armor/shield special abilities typed from the descriptions block: name, verbatim
+  description, and the trailer's caster level / prerequisites / market price (tiered trailers kept
+  as printed, including the `21st(20/+4)` missing-space anomaly at :207).
+- 6 specific armors and shields typed with their creation trailers (Antimagic Armor through
+  Warlord's Breastplate), including Cost to Create where printed. The inline dragon color tables
+  stay in the description text; the Celestial Battalion table's `11–80` Red row is held (anomaly
+  table above).
+
 ## Slice 2 — typed facts (`inventory.epicMagicItems.randomGeneration`)
 
 - Table 4–1 (random epic magic item generation) typed range-complete over d% 1–100: armor and
@@ -55,18 +68,20 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 
 ## Transcription anomalies (held, never silently fixed)
 
-| Line    | Anomaly                                                | Note                                                                 |
-| ------- | ------------------------------------------------------ | -------------------------------------------------------------------- |
-| `:11`   | `for a total of 712,000 gp, Only multiply`             | comma where a sentence break belongs                                 |
-| `:11`   | `Constitution, would cost`                             | extra comma                                                          |
-| `:242`  | `appear demonic, The helmet`                           | comma where a sentence break belongs                                 |
-| `:49`   | `Rods (Table 4–1 9)` (space inside the number 4–19)    | **resolved 2026-12-15** — user ruling: it is Table 4–19; canon fixed |
-| `:789`  | `An epic scroll contains ids spells.`                  | garbled spell count; unresolvable from the corpus — held             |
-| `:1179` | `Craft Wondrous Item. Craft Epic Wondrous Item`        | period where the list comma belongs (other rows use a comma)         |
-| `:1207` | `gp (+12);` + two spaces + `Weight: —.`                | double space                                                         |
-| `:1531` | `(DC 23).` + two spaces + `The Iron Gauntlet`          | double space                                                         |
-| `:25`   | `Armor, Shields. Rings, Rods, Staffs, Wondrous Items:` | period where the list comma belongs                                  |
-| `:42`   | `…in Chapter 8 of the DUNGEON MASTER's Guide.`         | step 4's opening parenthesis is never closed                         |
+| Line    | Anomaly                                                           | Note                                                                                                                             |
+| ------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `:11`   | `for a total of 712,000 gp, Only multiply`                        | comma where a sentence break belongs                                                                                             |
+| `:11`   | `Constitution, would cost`                                        | extra comma                                                                                                                      |
+| `:242`  | `appear demonic, The helmet`                                      | comma where a sentence break belongs                                                                                             |
+| `:49`   | `Rods (Table 4–1 9)` (space inside the number 4–19)               | **resolved 2026-12-15** — user ruling: it is Table 4–19; canon fixed                                                             |
+| `:789`  | `An epic scroll contains ids spells.`                             | garbled spell count; unresolvable from the corpus — held                                                                         |
+| `:1179` | `Craft Wondrous Item. Craft Epic Wondrous Item`                   | period where the list comma belongs (other rows use a comma)                                                                     |
+| `:1207` | `gp (+12);` + two spaces + `Weight: —.`                           | double space                                                                                                                     |
+| `:1531` | `(DC 23).` + two spaces + `The Iron Gauntlet`                     | double space                                                                                                                     |
+| `:25`   | `Armor, Shields. Rings, Rods, Staffs, Wondrous Items:`            | period where the list comma belongs                                                                                              |
+| `:42`   | `…in Chapter 8 of the DUNGEON MASTER's Guide.`                    | step 4's opening parenthesis is never closed                                                                                     |
+| `:207`  | `21st(20/+4)` in the Great Invulnerability trailer                | missing space after `21st`                                                                                                       |
+| `:256`  | `11–80\tRed\tCone of fire` in the Celestial Battalion color table | range garble — overlaps 61–70 and duplicates 71–80's slot (the Dragonskin table's `71–80` row confirms the intended range); held |
 
 The slice-1 typed facts read the held-verbatim text; the `712,000 gp, Only multiply` anchor asserts
 the anomaly is still present (a silent fix would fail the build's expectations loudly only through

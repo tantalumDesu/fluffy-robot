@@ -8,6 +8,18 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-15 — epic magic items intake, slice 3 of 7: armor and shields typed
+
+`inventory.epicMagicItems.armor` typed from the ARMOR section: Tables 4-2 through 4-8 each
+range-complete over d% 1-100 with typed value columns (gp prices, +N modifiers) and the footnote
+lines held; 11 epic armor/shield special abilities with name, verbatim description, and trailer
+fields (tiered caster levels kept as printed); and the 6 specific armors and shields with their
+creation trailers (Antimagic Armor through Warlord's Breastplate, Cost to Create included where
+printed). Two more transcription anomalies held and ledgered (the `21st(20/+4)` missing space at
+:207; the Celestial Battalion color table's `11-80` Red range garble at :256 — the Dragonskin
+table's 71-80 row shows the intended range). Five pins in tools/test_epic_magic_items.py (9 total).
+Slices 4-7 pending.
+
 ## 2026-12-15 — epic magic items intake, slice 2 of 7: random generation typed
 
 The RANDOM EPIC MAGIC ITEMS procedure and tables are typed into

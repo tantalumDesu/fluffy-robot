@@ -47,3 +47,58 @@ class EpicRandomGenerationTest(unittest.TestCase):
     def test_step_four_cross_references_the_dmg_charges_rules(self):
         self.assertIn('Charges, Doses, and Multiple Charges and Uses',
                       self.rg['steps']['rollCharges']['crossReference'])
+
+
+class EpicArmorSliceTest(unittest.TestCase):
+    """ELH slice 3: armor and shields (Tables 4-2..4-8, abilities, specific items)."""
+
+    def setUp(self):
+        self.armor = load_core()['inventory']['epicMagicItems']['armor']
+
+    def test_seven_tables_are_range_complete(self):
+        self.assertEqual(sorted(self.armor['tablesById']),
+                         ['4–2', '4–3', '4–4', '4–5', '4–6', '4–7', '4–8'])
+        for number, table in self.armor['tablesById'].items():
+            covered = [n for row in table['rows']
+                       for n in range(row['low'], row['high'] + 1)]
+            self.assertEqual(covered, list(range(1, 101)), number)
+
+    def test_base_price_rows_and_footnote(self):
+        table = self.armor['tablesById']['4–2']
+        self.assertEqual(table['rows'][0], {'low': 1, 'high': 1,
+                                            'cells': ['+1 shield 1', '+1,000 gp'],
+                                            'value': {'gp': 1000}})
+        self.assertEqual(table['footnotes'],
+                         ["1 Roll also on DUNGEON MASTER's Guide Table 8–7: Shield"])
+
+    def test_special_ability_modifiers_are_typed(self):
+        table = self.armor['tablesById']['4–6']
+        self.assertEqual(table['rows'][0]['cells'][0], 'Great invulnerability (10/+2)')
+        self.assertEqual(table['rows'][0]['value'], {'bonus': 4})
+
+    def test_ability_descriptions_carry_their_trailers(self):
+        abilities = self.armor['abilitiesById']
+        self.assertEqual(len(abilities), 11)
+        acid = abilities['armor-ability-acid-warding']
+        self.assertEqual(acid['casterLevel'], '21st')
+        self.assertEqual(acid['marketPrice'], '+6 bonus')
+        self.assertIn('first 50 points of acid damage', acid['description'])
+        # The tiered trailer's missing space ("21st(20/+4)") is held verbatim;
+        # EPIC-MAGIC-ITEMS-AUDIT.md logs the transcription anomaly.
+        great = abilities['armor-ability-great-invulnerability']
+        self.assertEqual(great['casterLevel'],
+                         '19th (10/+2), 20th (15/+3), 21st(20/+4), 22nd (25/+5)')
+        self.assertEqual(great['marketPrice'],
+                         '+4 bonus (10/+2), +5 bonus (15/+3), +6 bonus (20/+4), +7 bonus (25/+5)')
+
+    def test_specific_items_carry_creation_trailers(self):
+        items = self.armor['specificItemsById']
+        self.assertEqual(len(items), 6)
+        antimagic = items['specific-armor-antimagic-armor']
+        self.assertEqual(antimagic['casterLevel'], '21st')
+        self.assertEqual(antimagic['marketPrice'], '871,500 gp')
+        self.assertEqual(antimagic['costToCreate'], '436,500 gp + 18,700 XP')
+        self.assertIn('crafted of adamantine', antimagic['description'])
+        celestial = items['specific-armor-armor-of-the-celestial-battalion']
+        self.assertIn('Line of acid', celestial['description'])
+        self.assertEqual(celestial['casterLevel'], '20th')

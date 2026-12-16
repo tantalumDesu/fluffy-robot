@@ -394088,6 +394088,1382 @@
             "line": 35
           }
         ]
+      },
+      "armor": {
+        "status": "typed",
+        "intro": "Most magic armor and shields only have enhancement bonuses",
+        "introSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 192
+        },
+        "tablesById": {
+          "4–2": {
+            "name": "ARMOR AND SHIELDS",
+            "header": [
+              "d%",
+              "Enhancement Bonus",
+              "Market Price"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 1,
+                "cells": [
+                  "+1 shield 1",
+                  "+1,000 gp"
+                ],
+                "value": {
+                  "gp": 1000
+                }
+              },
+              {
+                "low": 2,
+                "high": 2,
+                "cells": [
+                  "+1 armor 2",
+                  "+1,000 gp"
+                ],
+                "value": {
+                  "gp": 1000
+                }
+              },
+              {
+                "low": 3,
+                "high": 3,
+                "cells": [
+                  "+2 shield 1",
+                  "+4,000 gp"
+                ],
+                "value": {
+                  "gp": 4000
+                }
+              },
+              {
+                "low": 4,
+                "high": 4,
+                "cells": [
+                  "+2 armor 2",
+                  "+4,000 gp"
+                ],
+                "value": {
+                  "gp": 4000
+                }
+              },
+              {
+                "low": 5,
+                "high": 6,
+                "cells": [
+                  "+3 shield 1",
+                  "+9,000 gp"
+                ],
+                "value": {
+                  "gp": 9000
+                }
+              },
+              {
+                "low": 7,
+                "high": 8,
+                "cells": [
+                  "+3 armor 2",
+                  "+9,000 gp"
+                ],
+                "value": {
+                  "gp": 9000
+                }
+              },
+              {
+                "low": 9,
+                "high": 12,
+                "cells": [
+                  "+4 shield 1",
+                  "+16,000 gp"
+                ],
+                "value": {
+                  "gp": 16000
+                }
+              },
+              {
+                "low": 13,
+                "high": 16,
+                "cells": [
+                  "+4 armor 2",
+                  "+16,000 gp"
+                ],
+                "value": {
+                  "gp": 16000
+                }
+              },
+              {
+                "low": 17,
+                "high": 21,
+                "cells": [
+                  "+5 shield 1",
+                  "+25,000 gp"
+                ],
+                "value": {
+                  "gp": 25000
+                }
+              },
+              {
+                "low": 22,
+                "high": 26,
+                "cells": [
+                  "+5 armor 2",
+                  "+25,000 gp"
+                ],
+                "value": {
+                  "gp": 25000
+                }
+              },
+              {
+                "low": 27,
+                "high": 30,
+                "cells": [
+                  "+6 shield",
+                  "+360,000 gp"
+                ],
+                "value": {
+                  "gp": 360000
+                }
+              },
+              {
+                "low": 31,
+                "high": 34,
+                "cells": [
+                  "+6 armor",
+                  "+360,000 gp"
+                ],
+                "value": {
+                  "gp": 360000
+                }
+              },
+              {
+                "low": 35,
+                "high": 38,
+                "cells": [
+                  "+7 shield",
+                  "+490,000 gp"
+                ],
+                "value": {
+                  "gp": 490000
+                }
+              },
+              {
+                "low": 39,
+                "high": 42,
+                "cells": [
+                  "+7 armor",
+                  "+490,000 gp"
+                ],
+                "value": {
+                  "gp": 490000
+                }
+              },
+              {
+                "low": 43,
+                "high": 45,
+                "cells": [
+                  "+8 shield",
+                  "+640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 46,
+                "high": 48,
+                "cells": [
+                  "+8 armor",
+                  "+640,000 gp"
+                ],
+                "value": {
+                  "gp": 640000
+                }
+              },
+              {
+                "low": 49,
+                "high": 50,
+                "cells": [
+                  "+9 shield",
+                  "+810,000 gp"
+                ],
+                "value": {
+                  "gp": 810000
+                }
+              },
+              {
+                "low": 51,
+                "high": 52,
+                "cells": [
+                  "+ 9 armor",
+                  "+810,000 gp"
+                ],
+                "value": {
+                  "gp": 810000
+                }
+              },
+              {
+                "low": 53,
+                "high": 54,
+                "cells": [
+                  "+10 shield",
+                  "+1,000,000 gp"
+                ],
+                "value": {
+                  "gp": 1000000
+                }
+              },
+              {
+                "low": 55,
+                "high": 56,
+                "cells": [
+                  "+10 armor",
+                  "+1,000,000 gp"
+                ],
+                "value": {
+                  "gp": 1000000
+                }
+              },
+              {
+                "low": 57,
+                "high": 62,
+                "cells": [
+                  "Specific armor or shield 3"
+                ]
+              },
+              {
+                "low": 63,
+                "high": 75,
+                "cells": [
+                  "Armor with special ability and roll again 4"
+                ]
+              },
+              {
+                "low": 76,
+                "high": 98,
+                "cells": [
+                  "Shield with special ability and roll again 4"
+                ]
+              },
+              {
+                "low": 99,
+                "high": 99,
+                "cells": [
+                  "Epic shield 5"
+                ]
+              },
+              {
+                "low": 100,
+                "high": 100,
+                "cells": [
+                  "Epic armor 5"
+                ]
+              }
+            ],
+            "footnotes": [
+              "1 Roll also on DUNGEON MASTER's Guide Table 8–7: Shield"
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 59
+              }
+            ]
+          },
+          "4–3": {
+            "name": "EPIC ARMOR AND SHIELDS",
+            "header": [
+              "d%",
+              "Enhancement Bonus",
+              "Market Price"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 21,
+                "cells": [
+                  "+11",
+                  "+1,210,000 gp"
+                ],
+                "value": {
+                  "gp": 1210000
+                }
+              },
+              {
+                "low": 22,
+                "high": 39,
+                "cells": [
+                  "+12",
+                  "+1,440,000 gp"
+                ],
+                "value": {
+                  "gp": 1440000
+                }
+              },
+              {
+                "low": 40,
+                "high": 54,
+                "cells": [
+                  "+13",
+                  "+1,690,000 gp"
+                ],
+                "value": {
+                  "gp": 1690000
+                }
+              },
+              {
+                "low": 55,
+                "high": 66,
+                "cells": [
+                  "+14",
+                  "+1,960,000 gp"
+                ],
+                "value": {
+                  "gp": 1960000
+                }
+              },
+              {
+                "low": 67,
+                "high": 76,
+                "cells": [
+                  "+15",
+                  "+2,250,000 gp"
+                ],
+                "value": {
+                  "gp": 2250000
+                }
+              },
+              {
+                "low": 77,
+                "high": 84,
+                "cells": [
+                  "+16",
+                  "+2,560,000 gp"
+                ],
+                "value": {
+                  "gp": 2560000
+                }
+              },
+              {
+                "low": 85,
+                "high": 90,
+                "cells": [
+                  "+17",
+                  "+2,890,000 gp"
+                ],
+                "value": {
+                  "gp": 2890000
+                }
+              },
+              {
+                "low": 91,
+                "high": 94,
+                "cells": [
+                  "+18",
+                  "+3,240,000 gp"
+                ],
+                "value": {
+                  "gp": 3240000
+                }
+              },
+              {
+                "low": 95,
+                "high": 97,
+                "cells": [
+                  "+19",
+                  "+3,610,000 gp"
+                ],
+                "value": {
+                  "gp": 3610000
+                }
+              },
+              {
+                "low": 98,
+                "high": 99,
+                "cells": [
+                  "+20",
+                  "+4,000,000 gp"
+                ],
+                "value": {
+                  "gp": 4000000
+                }
+              },
+              {
+                "low": 100,
+                "high": 100,
+                "cells": [
+                  "Roll again and add +10 to bonus 1",
+                  "2"
+                ]
+              }
+            ],
+            "footnotes": [
+              "1 This is cumulative if rolled multiple times.",
+              "2 For enhancement bonuses higher than +20, the market price"
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 95
+              }
+            ]
+          },
+          "4–4": {
+            "name": "RANDOM ARMOR TYPE",
+            "header": [
+              "d%",
+              "Armor",
+              "Armor Cost 1"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 1,
+                "cells": [
+                  "Padded",
+                  "+155 gp"
+                ],
+                "value": {
+                  "gp": 155
+                }
+              },
+              {
+                "low": 2,
+                "high": 2,
+                "cells": [
+                  "Leather",
+                  "+160 gp"
+                ],
+                "value": {
+                  "gp": 160
+                }
+              },
+              {
+                "low": 3,
+                "high": 12,
+                "cells": [
+                  "Hide",
+                  "+165 gp"
+                ],
+                "value": {
+                  "gp": 165
+                }
+              },
+              {
+                "low": 13,
+                "high": 27,
+                "cells": [
+                  "Studded leather",
+                  "+175 gp"
+                ],
+                "value": {
+                  "gp": 175
+                }
+              },
+              {
+                "low": 28,
+                "high": 42,
+                "cells": [
+                  "Chain shirt 2",
+                  "+250 gp"
+                ],
+                "value": {
+                  "gp": 250
+                }
+              },
+              {
+                "low": 43,
+                "high": 43,
+                "cells": [
+                  "Scale mail 2",
+                  "+200 gp"
+                ],
+                "value": {
+                  "gp": 200
+                }
+              },
+              {
+                "low": 44,
+                "high": 44,
+                "cells": [
+                  "Chainmail 2",
+                  "+300 gp"
+                ],
+                "value": {
+                  "gp": 300
+                }
+              },
+              {
+                "low": 45,
+                "high": 57,
+                "cells": [
+                  "Breastplate 2",
+                  "+350 gp"
+                ],
+                "value": {
+                  "gp": 350
+                }
+              },
+              {
+                "low": 58,
+                "high": 58,
+                "cells": [
+                  "Splint mail 2",
+                  "+350 gp"
+                ],
+                "value": {
+                  "gp": 350
+                }
+              },
+              {
+                "low": 59,
+                "high": 59,
+                "cells": [
+                  "Banded mail 2",
+                  "+400 gp"
+                ],
+                "value": {
+                  "gp": 400
+                }
+              },
+              {
+                "low": 60,
+                "high": 60,
+                "cells": [
+                  "Half-plate 2",
+                  "+750 gp"
+                ],
+                "value": {
+                  "gp": 750
+                }
+              },
+              {
+                "low": 61,
+                "high": 100,
+                "cells": [
+                  "Full plate 2",
+                  "+1,650 gp"
+                ],
+                "value": {
+                  "gp": 1650
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 112
+              }
+            ]
+          },
+          "4–5": {
+            "name": "RANDOM SHIELD TYPE",
+            "header": [
+              "d%",
+              "Shield",
+              "Shield Cost 1"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 10,
+                "cells": [
+                  "Buckler",
+                  "+165 gp"
+                ],
+                "value": {
+                  "gp": 165
+                }
+              },
+              {
+                "low": 11,
+                "high": 15,
+                "cells": [
+                  "Shield, small, wooden 2",
+                  "+153 gp"
+                ],
+                "value": {
+                  "gp": 153
+                }
+              },
+              {
+                "low": 16,
+                "high": 20,
+                "cells": [
+                  "Shield, small, steel 3",
+                  "+159 gp"
+                ],
+                "value": {
+                  "gp": 159
+                }
+              },
+              {
+                "low": 21,
+                "high": 30,
+                "cells": [
+                  "Shield, large, wooden 2",
+                  "+157 gp"
+                ],
+                "value": {
+                  "gp": 157
+                }
+              },
+              {
+                "low": 31,
+                "high": 95,
+                "cells": [
+                  "Shield, large, steel 3",
+                  "+170 gp"
+                ],
+                "value": {
+                  "gp": 170
+                }
+              },
+              {
+                "low": 96,
+                "high": 100,
+                "cells": [
+                  "Shield, tower 2",
+                  "+180 gp"
+                ],
+                "value": {
+                  "gp": 180
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 131
+              }
+            ]
+          },
+          "4–6": {
+            "name": "ARMOR SPECIAL ABILITIES",
+            "header": [
+              "d%",
+              "Special Ability",
+              "Market Price Modifier 1"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 6,
+                "cells": [
+                  "Great invulnerability (10/+2)",
+                  "+4 bonus"
+                ],
+                "value": {
+                  "bonus": 4
+                }
+              },
+              {
+                "low": 7,
+                "high": 11,
+                "cells": [
+                  "Great invulnerability (15/+3)",
+                  "+5 bonus"
+                ],
+                "value": {
+                  "bonus": 5
+                }
+              },
+              {
+                "low": 12,
+                "high": 19,
+                "cells": [
+                  "Negating",
+                  "+5 bonus"
+                ],
+                "value": {
+                  "bonus": 5
+                }
+              },
+              {
+                "low": 20,
+                "high": 26,
+                "cells": [
+                  "Acid warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 27,
+                "high": 33,
+                "cells": [
+                  "Cold warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 34,
+                "high": 40,
+                "cells": [
+                  "Fire warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 41,
+                "high": 44,
+                "cells": [
+                  "Great invulnerability (20/+4)",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 45,
+                "high": 50,
+                "cells": [
+                  "Great spell resistance (SR 21)",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 51,
+                "high": 57,
+                "cells": [
+                  "Lightning warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 58,
+                "high": 64,
+                "cells": [
+                  "Sonic warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 65,
+                "high": 67,
+                "cells": [
+                  "Great invulnerability (25/+5)",
+                  "+7 bonus"
+                ],
+                "value": {
+                  "bonus": 7
+                }
+              },
+              {
+                "low": 68,
+                "high": 72,
+                "cells": [
+                  "Great spell resistance (SR 23)",
+                  "+7 bonus"
+                ],
+                "value": {
+                  "bonus": 7
+                }
+              },
+              {
+                "low": 73,
+                "high": 76,
+                "cells": [
+                  "Great spell resistance (SR 25)",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 77,
+                "high": 79,
+                "cells": [
+                  "Great spell resistance (SR 27)",
+                  "+9 bonus"
+                ],
+                "value": {
+                  "bonus": 9
+                }
+              },
+              {
+                "low": 80,
+                "high": 87,
+                "cells": [
+                  "Roll on Table 8–6 in the DUNGEON MASTER's Guide, then roll again on this table"
+                ]
+              },
+              {
+                "low": 88,
+                "high": 95,
+                "cells": [
+                  "Roll twice on Table 8–6 in the DUNGEON MASTER's Guide"
+                ]
+              },
+              {
+                "low": 96,
+                "high": 100,
+                "cells": [
+                  "Roll twice again 2"
+                ]
+              }
+            ],
+            "footnotes": [
+              "1 Add to enhancement bonus on Table 4–2: Epic Armor and Shields to determine total market price.",
+              "2 If you roll a special ability twice, only one counts. If you roll two versions of the same special ability, use the better."
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 145
+              }
+            ]
+          },
+          "4–7": {
+            "name": "SHIELD SPECIAL ABILITIES",
+            "header": [
+              "d%",
+              "Shield Special Ability",
+              "Market Price Modifier 1"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 6,
+                "cells": [
+                  "Great invulnerability (10/+2)",
+                  "+4 bonus"
+                ],
+                "value": {
+                  "bonus": 4
+                }
+              },
+              {
+                "low": 7,
+                "high": 12,
+                "cells": [
+                  "Great invulnerability (15/+3)",
+                  "+5 bonus"
+                ],
+                "value": {
+                  "bonus": 5
+                }
+              },
+              {
+                "low": 13,
+                "high": 19,
+                "cells": [
+                  "Acid warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 20,
+                "high": 26,
+                "cells": [
+                  "Cold warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 27,
+                "high": 33,
+                "cells": [
+                  "Fire warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 34,
+                "high": 37,
+                "cells": [
+                  "Great invulnerability (20/+4)",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 38,
+                "high": 43,
+                "cells": [
+                  "Great spell resistance (SR 21)",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 44,
+                "high": 46,
+                "cells": [
+                  "Infinite arrow deflection",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 47,
+                "high": 53,
+                "cells": [
+                  "Lightning warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 54,
+                "high": 60,
+                "cells": [
+                  "Sonic warding",
+                  "+6 bonus"
+                ],
+                "value": {
+                  "bonus": 6
+                }
+              },
+              {
+                "low": 61,
+                "high": 63,
+                "cells": [
+                  "Great invulnerability (25/+5)",
+                  "+7 bonus"
+                ],
+                "value": {
+                  "bonus": 7
+                }
+              },
+              {
+                "low": 64,
+                "high": 68,
+                "cells": [
+                  "Great spell resistance (SR 23)",
+                  "+7 bonus"
+                ],
+                "value": {
+                  "bonus": 7
+                }
+              },
+              {
+                "low": 69,
+                "high": 71,
+                "cells": [
+                  "Exceptional arrow deflection",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 72,
+                "high": 75,
+                "cells": [
+                  "Great spell resistance (SR 25)",
+                  "+8 bonus"
+                ],
+                "value": {
+                  "bonus": 8
+                }
+              },
+              {
+                "low": 76,
+                "high": 78,
+                "cells": [
+                  "Great spell resistance (SR 27)",
+                  "+9 bonus"
+                ],
+                "value": {
+                  "bonus": 9
+                }
+              },
+              {
+                "low": 79,
+                "high": 79,
+                "cells": [
+                  "Great reflection",
+                  "+10 bonus"
+                ],
+                "value": {
+                  "bonus": 10
+                }
+              },
+              {
+                "low": 80,
+                "high": 87,
+                "cells": [
+                  "Roll on Table 8–6 in the DUNGEON MASTER's Guide, then roll again on this table"
+                ]
+              },
+              {
+                "low": 88,
+                "high": 95,
+                "cells": [
+                  "Roll twice on Table 8–6 in the DUNGEON MASTER's Guide"
+                ]
+              },
+              {
+                "low": 96,
+                "high": 100,
+                "cells": [
+                  "Roll twice again 2"
+                ]
+              }
+            ],
+            "footnotes": [
+              "1 Add to enhancement bonus on Table 4–2: Epic Armor and Shields to determine total market price.",
+              "2 If you roll a special ability twice, only one counts. If you roll two versions of the same special ability, use the better."
+            ],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 167
+              }
+            ]
+          },
+          "4–8": {
+            "name": "SPECIFIC EPIC MAGIC ARMOR AND SHIELDS",
+            "header": [
+              "d%",
+              "Specific Armor or Shield",
+              "Market Price"
+            ],
+            "rows": [
+              {
+                "low": 1,
+                "high": 20,
+                "cells": [
+                  "Shapeshifter's armor",
+                  "400,165 gp"
+                ],
+                "value": {
+                  "gp": 400165
+                }
+              },
+              {
+                "low": 21,
+                "high": 40,
+                "cells": [
+                  "Warlord's breastplate",
+                  "416,200 gp"
+                ],
+                "value": {
+                  "gp": 416200
+                }
+              },
+              {
+                "low": 41,
+                "high": 57,
+                "cells": [
+                  "Dragonskin armor",
+                  "564,550 gp"
+                ],
+                "value": {
+                  "gp": 564550
+                }
+              },
+              {
+                "low": 58,
+                "high": 71,
+                "cells": [
+                  "Armor of the celestial battalion",
+                  "616,300 gp"
+                ],
+                "value": {
+                  "gp": 616300
+                }
+              },
+              {
+                "low": 72,
+                "high": 82,
+                "cells": [
+                  "Armor of the abyssal horde",
+                  "768,260 gp"
+                ],
+                "value": {
+                  "gp": 768260
+                }
+              },
+              {
+                "low": 83,
+                "high": 93,
+                "cells": [
+                  "Antimagic armor",
+                  "871,500 gp"
+                ],
+                "value": {
+                  "gp": 871500
+                }
+              },
+              {
+                "low": 94,
+                "high": 100,
+                "cells": [
+                  "Bulwark of the great dragon",
+                  "1,612,980 gp"
+                ],
+                "value": {
+                  "gp": 1612980
+                }
+              }
+            ],
+            "footnotes": [],
+            "sources": [
+              {
+                "file": "CREATING EPIC MAGIC ITEMS.txt",
+                "line": 227
+              }
+            ]
+          }
+        },
+        "abilitiesById": {
+          "armor-ability-acid-warding": {
+            "id": "armor-ability-acid-warding",
+            "name": "Acid Warding",
+            "description": "A suit of armor or shield with this special ability normally has a dull gray appearance. The armor absorbs the first 50 points of acid damage per round that the wearer would normally take (similar to the resist elements spell).",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from elements",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 194
+            }
+          },
+          "armor-ability-cold-warding": {
+            "id": "armor-ability-cold-warding",
+            "name": "Cold Warding",
+            "description": "A suit of armor or shield with this special ability normally has a bluish, icy hue or is adorned with furs and shaggy pelts. The armor absorbs the first 50 points of cold damage per round that the wearer would normally take (similar to the resist elements spell).",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from elements",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 197
+            }
+          },
+          "armor-ability-exceptional-arrow-deflection": {
+            "id": "armor-ability-exceptional-arrow-deflection",
+            "name": "Exceptional Arrow Deflection",
+            "description": "This shield functions like a shield of arrow deflection (see the DUNGEON MASTER's Guide), except that it can deflect any type of ranged attack (including spells that require a ranged touch attack) as if it were an arrow. Any time the bearer would normally be struck by a ranged attack, he can make a Reflex saving throw (DC 20). If the ranged attack has an enhancement bonus (or a spell level), the DC increases by that amount. If he succeeds, the shield deflects the attack. The bearer must be aware of the attack and not flat-footed. Attempting to deflect a ranged attack doesn't count as an action.",
+            "casterLevel": "23rd",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, shield, wall of force",
+            "marketPrice": "+8 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 200
+            }
+          },
+          "armor-ability-fire-warding": {
+            "id": "armor-ability-fire-warding",
+            "name": "Fire Warding",
+            "description": "A suit of armor or shield with this special ability normally has a reddish hue and often is decorated with a draconic or fiery motif. The armor absorbs the first 50 points of fire damage per round that the wearer would normally take (similar to the resist elements spell).\nCaster Level: 21st; Prerequisites: Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from elements; Market Price; +6 bonus.",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 203
+            }
+          },
+          "armor-ability-great-invulnerability": {
+            "id": "armor-ability-great-invulnerability",
+            "name": "Great Invulnerability",
+            "description": "This suit of armor or shield grants the wearer damage reduction. The damage reduction can be 10/+2, 15/+3, 20/+4, or 25/+5, depending on the armor.",
+            "casterLevel": "19th (10/+2), 20th (15/+3), 21st(20/+4), 22nd (25/+5)",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, stoneskin, wish, or miracle",
+            "marketPrice": "+4 bonus (10/+2), +5 bonus (15/+3), +6 bonus (20/+4), +7 bonus (25/+5)",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 206
+            }
+          },
+          "armor-ability-great-reflection": {
+            "id": "armor-ability-great-reflection",
+            "name": "Great Reflection",
+            "description": "This mirrorlike shield is completely reflective. Any time its bearer is targeted with a spell, it automatically reflects the spell back at the caster (as the spell turning spell). The wearer can lower or raise this effect as a free action (thus allowing beneficial spells in as desired).",
+            "casterLevel": "25th",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, spell turning",
+            "marketPrice": "+10 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 209
+            }
+          },
+          "armor-ability-great-spell-resistance": {
+            "id": "armor-ability-great-spell-resistance",
+            "name": "Great Spell Resistance",
+            "description": "This suit of armor or shield grants the wearer spell resistance. The spell resistance can be 21, 23, 25, or 27, depending on the armor.",
+            "casterLevel": "21st (SR 21), 22nd (SR 23), 23rd (SR 25), 24th (SR 27)",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, spell resistance",
+            "marketPrice": "+6 bonus (SR 21), +7 bonus (SR 23), +8 bonus (SR 25), +9 bonus (SR 27)",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 212
+            }
+          },
+          "armor-ability-infinite-arrow-deflection": {
+            "id": "armor-ability-infinite-arrow-deflection",
+            "name": "Infinite Arrow Deflection",
+            "description": "This shield functions like a shield of arrow deflection (see the DUNGEON MASTER's Guide), though it can deflect any number of projectiles or thrown weapons each round. Any time the bearer would normally be struck by a ranged weapon, he can make a Reflex saving throw (DC 20). If the ranged weapon has an enhancement bonus, the DC increases by that amount. If he succeeds, the shield deflects the weapon. He must he aware of the attack and not flat-footed. Attempting to deflect a ranged weapon doesn't count as an action. Exceptional ranged weapons, such as boulders hurled by giants or Melf's acid arrow, can't be deflected.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from arrows, shield",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 215
+            }
+          },
+          "armor-ability-lightning-warding": {
+            "id": "armor-ability-lightning-warding",
+            "name": "Lightning Warding",
+            "description": "A suit of armor or shield with this special ability normally has a bluish hue and often is decorated with a storm or lightning motif. The armor absorbs the first 50 points of lightning damage per round that the wearer would normally take (similar to the resist elements spell).",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from elements",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 218
+            }
+          },
+          "armor-ability-negating": {
+            "id": "armor-ability-negating",
+            "name": "Negating",
+            "description": "Immediately after the wearer of this armor is hit with a magic weapon, the armor casts greater dispelling on the weapon. (In the case of projectile weapons, the armor casts greater dispelling on the weapon that fired the projectile if it is in range. If it is out of range, the armor does nothing.) No weapon can be affected by the armor more than once per day (regardless of the success of the dispel check).",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, greater dispelling",
+            "marketPrice": "+5 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 221
+            }
+          },
+          "armor-ability-sonic-warding": {
+            "id": "armor-ability-sonic-warding",
+            "name": "Sonic Warding",
+            "description": "A suit of armor or shield with this special ability normally has a glistening appearance. The armor absorbs the first 50 points of sonic damage per round that the wearer would normally take (similar to the resist elements spell).",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from elements",
+            "marketPrice": "+6 bonus",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 224
+            }
+          }
+        },
+        "specificItemsIntro": "The following specific suits of armor and shields",
+        "specificItemsIntroSource": {
+          "file": "CREATING EPIC MAGIC ITEMS.txt",
+          "line": 238
+        },
+        "specificItemsById": {
+          "specific-armor-antimagic-armor": {
+            "id": "specific-armor-antimagic-armor",
+            "name": "Antimagic Armor",
+            "description": "This +1 negating full plate armor of invulnerability is crafted of adamantine (and thus has a natural enhancement bonus of +3). The armor provides a –5 penalty on dispel checks made against it or its wearer.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, greater dispelling, stoneskin, wish or miracle",
+            "marketPrice": "871,500 gp",
+            "costToCreate": "436,500 gp + 18,700 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 238
+            }
+          },
+          "specific-armor-armor-of-the-abyssal-horde": {
+            "id": "specific-armor-armor-of-the-abyssal-horde",
+            "name": "Armor of the Abyssal Horde",
+            "description": "This crimson and black suit of +6 full plate armor is fashioned to make the wearer appear demonic, The helmet is shaped to look like a horned demon head, and its wearer looks out of the open, tooth-filled mouth. The armor's clawed gauntlets are effectively +4 keen weapons (1d10/19–20) that afflict the target as if she had been struck by an energy drain spell (Fortitude negates DC 23). The armor bestows two negative levels on any nonevil creature wearing it. These negative levels persist as long as the armor is worn and disappear when the armor is removed. The negative levels never result in actual level loss, but they cannot be overcome in any way while the armor is worn (including restoration spells).",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, creator must be evil, energy drain",
+            "marketPrice": "768,260 gp",
+            "costToCreate": "385,260 gp + 17,660 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 241
+            }
+          },
+          "specific-armor-armor-of-the-celestial-battalion": {
+            "id": "specific-armor-armor-of-the-celestial-battalion",
+            "name": "Armor of the Celestial Battalion",
+            "description": "This bright silver or gold +7 chainmail is so fine and light that it can be worn under normal clothing without revealing its presence, though most owners wear it openly and with pride. It has a maximum Dexterity bonus of +10, no armor check penalty, and an arcane spell failure chance of 10%. It is considered light armor, and it allows the wearer to fly at will (as the fly spell). Furthermore, the wearer is at all times surrounded by a magic circle against evil effect (as the spell) which, if dispelled, can be created again as a free action.\n\nd%\tColor\tBreath\n01–10\tBlack\tLine of acid\n11–20\tBlue\tLine of lightning\n21–30\tBrass\tLine of fire\n31–40\tBronze\tLine of lightning\n41–50\tCopper\tLine of acid\n51–60\tGold\tCone of fire\n61–70\tGreen\tCone of corrosive (acid) gas\n11–80\tRed\tCone of fire\n81–90\tSilver\tCone of cold\n91–100\tWhite\tCone of cold",
+            "casterLevel": "20th",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from elements",
+            "marketPrice": "1,612,970 gp",
+            "costToCreate": "806,570 gp + 26,128 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 245
+            }
+          },
+          "specific-armor-dragonskin-armor": {
+            "id": "specific-armor-dragonskin-armor",
+            "name": "Dragonskin Armor",
+            "description": "This +5 full plate armor is crafted from the hide of a great wyrm dragon. At the wearer's command, the armor sprouts enormous dragon wings, slowing the wearer to fly at a speed of 90 feet (clumsy) for a total of 4 hours each day. The armor also grants immunity to a specific type of energy, based on the color of dragon that supplied the armor. Roll d% on the following table to determine the color and immunity.\n\nd%\tColor\tImmunity\n01–10\tBlack\tAcid\n11–20\tBlue\tLightning\n21–30\tBrass\tFire\n31–40\tBronze\tLightning\n41–50\tCopper\tAcid\n51–60\tGold\tFire\n61–70\tGreen\tAcid\n71–80\tRed\tFire\n81–90\tSilver\tCold\n91–100\tWhite\tCold\nThe wearer of the armor takes a –4 circumstance penalty on Diplomacy checks with dragons, but gains a +4 circumstance bonus on Intimidate checks against dragons.",
+            "casterLevel": "24th",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, protection from elements, shapechange",
+            "marketPrice": "564,550 gp",
+            "costToCreate": "283,250 gp + 15,629 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 262
+            }
+          },
+          "specific-armor-shapeshifter-s-armor": {
+            "id": "specific-armor-shapeshifter-s-armor",
+            "name": "Shapeshifter's Armor",
+            "description": "This suit of +6 hide armor grants its full Armor Class bonus regardless of any form the wearer takes (with polymorph self, shapechange, wild shape, or similar abilities).",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, shapechange or wild shape ability",
+            "marketPrice": "400,165 gp",
+            "costToCreate": "200,165 gp + 14,000 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 278
+            }
+          },
+          "specific-armor-warlord-s-breastplate": {
+            "id": "specific-armor-warlord-s-breastplate",
+            "name": "Warlord's Breastplate",
+            "description": "This +6 mithral breastplate has an armor check penalty of –1, a maximum Dexterity bonus of +5, and an arcane spell failure chance of 10%. It is considered light armor and weighs 15 pounds. It grants the wearer a +4 enhancement bonus to Charisma and allows the wearer to attract and lead a number of followers as if he had the Leadership feat (though this power doesn't allow the wearer to attract a cohort). If the wearer already has the Leadership feat, this armor has no cumulative effect on his followers.",
+            "casterLevel": "21st",
+            "prerequisites": "Craft Magic Arms and Armor, Craft Epic Magic Arms and Armor, charm monster, sympathy",
+            "marketPrice": "416,200 gp",
+            "costToCreate": "210,200 gp + 14,120 XP",
+            "source": {
+              "file": "CREATING EPIC MAGIC ITEMS.txt",
+              "line": 281
+            }
+          }
+        }
       }
     },
     "equipmentSlots": {
@@ -768110,6 +769486,192 @@
         "title": "RANDOM EPIC MAGIC ITEM GENERATION",
         "kind": "reference",
         "corePath": "/inventory/epicMagicItems/randomGeneration/table41"
+      },
+      "inventory.epicMagicItems/armor": {
+        "title": "Armor",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor"
+      },
+      "inventory.epicMagicItems/armor/introSource": {
+        "title": "Intro source",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/introSource",
+        "sourcePath": "/inventory/epicMagicItems/armor/introSource/file"
+      },
+      "inventory.epicMagicItems/armor/tablesById": {
+        "title": "Tables by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/tablesById"
+      },
+      "inventory.epicMagicItems/armor/tablesById/4–2": {
+        "title": "ARMOR AND SHIELDS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/tablesById/4–2"
+      },
+      "inventory.epicMagicItems/armor/tablesById/4–3": {
+        "title": "EPIC ARMOR AND SHIELDS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/tablesById/4–3"
+      },
+      "inventory.epicMagicItems/armor/tablesById/4–4": {
+        "title": "RANDOM ARMOR TYPE",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/tablesById/4–4"
+      },
+      "inventory.epicMagicItems/armor/tablesById/4–5": {
+        "title": "RANDOM SHIELD TYPE",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/tablesById/4–5"
+      },
+      "inventory.epicMagicItems/armor/tablesById/4–6": {
+        "title": "ARMOR SPECIAL ABILITIES",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/tablesById/4–6"
+      },
+      "inventory.epicMagicItems/armor/tablesById/4–7": {
+        "title": "SHIELD SPECIAL ABILITIES",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/tablesById/4–7"
+      },
+      "inventory.epicMagicItems/armor/tablesById/4–8": {
+        "title": "SPECIFIC EPIC MAGIC ARMOR AND SHIELDS",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/tablesById/4–8"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById": {
+        "title": "Abilities by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-acid-warding": {
+        "title": "Acid Warding",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-acid-warding",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-acid-warding/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-acid-warding/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-cold-warding": {
+        "title": "Cold Warding",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-cold-warding",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-cold-warding/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-cold-warding/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-exceptional-arrow-deflection": {
+        "title": "Exceptional Arrow Deflection",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-exceptional-arrow-deflection",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-exceptional-arrow-deflection/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-exceptional-arrow-deflection/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-fire-warding": {
+        "title": "Fire Warding",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-fire-warding",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-fire-warding/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-fire-warding/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-great-invulnerability": {
+        "title": "Great Invulnerability",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-great-invulnerability",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-great-invulnerability/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-great-invulnerability/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-great-reflection": {
+        "title": "Great Reflection",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-great-reflection",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-great-reflection/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-great-reflection/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-great-spell-resistance": {
+        "title": "Great Spell Resistance",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-great-spell-resistance",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-great-spell-resistance/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-great-spell-resistance/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-infinite-arrow-deflection": {
+        "title": "Infinite Arrow Deflection",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-infinite-arrow-deflection",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-infinite-arrow-deflection/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-infinite-arrow-deflection/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-lightning-warding": {
+        "title": "Lightning Warding",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-lightning-warding",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-lightning-warding/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-lightning-warding/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-negating": {
+        "title": "Negating",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-negating",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-negating/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-negating/source"
+      },
+      "inventory.epicMagicItems/armor/abilitiesById/armor-ability-sonic-warding": {
+        "title": "Sonic Warding",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-sonic-warding",
+        "textPath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-sonic-warding/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/abilitiesById/armor-ability-sonic-warding/source"
+      },
+      "inventory.epicMagicItems/armor/specificItemsIntroSource": {
+        "title": "Specific items intro source",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsIntroSource",
+        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsIntroSource/file"
+      },
+      "inventory.epicMagicItems/armor/specificItemsById": {
+        "title": "Specific items by id",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsById"
+      },
+      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-antimagic-armor": {
+        "title": "Antimagic Armor",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-antimagic-armor",
+        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-antimagic-armor/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-antimagic-armor/source"
+      },
+      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-armor-of-the-abyssal-horde": {
+        "title": "Armor of the Abyssal Horde",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-armor-of-the-abyssal-horde",
+        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-armor-of-the-abyssal-horde/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-armor-of-the-abyssal-horde/source"
+      },
+      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-armor-of-the-celestial-battalion": {
+        "title": "Armor of the Celestial Battalion",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-armor-of-the-celestial-battalion",
+        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-armor-of-the-celestial-battalion/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-armor-of-the-celestial-battalion/source"
+      },
+      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-dragonskin-armor": {
+        "title": "Dragonskin Armor",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-dragonskin-armor",
+        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-dragonskin-armor/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-dragonskin-armor/source"
+      },
+      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-shapeshifter-s-armor": {
+        "title": "Shapeshifter's Armor",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-shapeshifter-s-armor",
+        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-shapeshifter-s-armor/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-shapeshifter-s-armor/source"
+      },
+      "inventory.epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate": {
+        "title": "Warlord's Breastplate",
+        "kind": "reference",
+        "corePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate",
+        "textPath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate/description",
+        "sourcePath": "/inventory/epicMagicItems/armor/specificItemsById/specific-armor-warlord-s-breastplate/source"
       },
       "inventory.equipmentSlots": {
         "title": "Inventory.equipment slots",

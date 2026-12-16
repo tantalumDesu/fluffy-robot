@@ -58,6 +58,104 @@ def catalog(lines, source):
         source_row, rows = rows_between(pattern, r'^(Ranged Weapons:|Melee Weapons:|4\. )')
         quality_groups[key] = dict(rows=rows, sources=source_row)
 
+    def table_block(number, heading):
+        head_pattern = f'^TABLE {number}: {heading}$'
+        head_row, match = None, None
+        for i, row in enumerate(text):
+            if re.match(head_pattern, row):
+                head_row, match = i, row
+                break
+        if head_row is None:
+            raise ValueError(f'table {number} not found')
+        header = text[head_row + 1].split('\t')
+        rows, footnotes = [], []
+        for i in range(head_row + 2, len(text)):
+            if not re.match(r'^\d', text[i]):
+                break
+            m = re.match(r'(\d+)(?:\u2013(\d+))?\t(.+)', text[i])
+            if not m:
+                note = re.match(r'^(\d+) (.+)', text[i])
+                if note:
+                    footnotes.append(text[i])
+                    continue
+                raise ValueError(f'table {number} row not typed: {text[i]!r}')
+            cells = [cell.strip() for cell in m[3].split('\t')]
+            row = dict(low=int(m[1]), high=int(m[2] or m[1]), cells=cells)
+            value = cells[-1]
+            gp = re.fullmatch(r'\+?([\d,]+) gp', value)
+            bonus = re.fullmatch(r'\+(\d+) bonus', value)
+            if gp:
+                row['value'] = dict(gp=int(gp[1].replace(',', '')))
+            elif bonus:
+                row['value'] = dict(bonus=int(bonus[1]))
+            rows.append(row)
+        return dict(name=match.split(': ', 1)[1], header=header, rows=rows,
+                    footnotes=footnotes, sources=[source(file, line=head_row + 1)])
+
+    def parse_entries(first_heading_pattern, stop_pattern, kind_prefix):
+        entries = []
+        for i, row in enumerate(text):
+            first = re.search(first_heading_pattern, row)
+            if first:
+                start = i
+                break
+        else:
+            raise ValueError(f'entry block not found: {first_heading_pattern}')
+        if first.start():
+            work = text[:start] + [text[start][first.start():]] + text[start + 1:]
+        else:
+            work = list(text)
+        for i in range(start, len(work)):
+            if i > start and re.match(stop_pattern, work[i]):
+                stop = i
+                break
+        else:
+            stop = len(work)
+        i = start
+        while i < stop:
+            m = re.match(r'^([A-Z][\w\'\u2019,\- ]+?)(?:: |:\s*$)', work[i])
+            if not m or work[i].startswith('Caster '):
+                i += 1
+                continue
+            name = m[1].strip()
+            body = []
+            j = i
+            trailer = {}
+            while j < stop and not (j > i and re.match(r'^([A-Z][\w\'\u2019,\- ]+?)(?:: |:\s*$)', work[j])
+                                    and not work[j].startswith('Caster ')):
+                line = work[j]
+                t = re.match(r'^Caster [Ll]evel: (.+?); Prerequisites: (.+?); Market Price: (.+?)(?:; Cost to Create: (.+?))?\.?$', line)
+                if t:
+                    trailer = dict(casterLevel=t[1].rstrip('.'), prerequisites=t[2],
+                                   marketPrice=t[3])
+                    if t[4]:
+                        trailer['costToCreate'] = t[4]
+                else:
+                    body.append(line)
+                j += 1
+            head_line = body[0] if body else ''
+            rest = head_line[len(name) + 1:].strip() if head_line.startswith(name + ':') else head_line
+            description = '\n'.join(([rest] if rest else []) + body[1:])
+            entry_id = kind_prefix + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+            entries.append(dict(id=entry_id, name=name, description=description.strip(),
+                                **trailer, source=source(file, line=i + 1)))
+            i = j
+        return entries
+
+    armor_table_headings = (('4–2', 'ARMOR AND SHIELDS'),
+                            ('4–3', 'EPIC ARMOR AND SHIELDS'),
+                            ('4–4', 'RANDOM ARMOR TYPE'),
+                            ('4–5', 'RANDOM SHIELD TYPE'),
+                            ('4–6', 'ARMOR SPECIAL ABILITIES'),
+                            ('4–7', 'SHIELD SPECIAL ABILITIES'),
+                            ('4–8', 'SPECIFIC EPIC MAGIC ARMOR AND SHIELDS'))
+    armor_tables = {number: table_block(number, heading)
+                    for number, heading in armor_table_headings}
+    intro_source, intro = anchor(r'^Most magic armor and shields only have enhancement bonuses')
+    armor_abilities = parse_entries(r'^Acid Warding:', r'^TABLE 4\u20138:', 'armor-ability-')
+    specific_intro_source, specific_intro = anchor(r'^The following specific suits of armor and shields')
+    armor_specific = parse_entries(r'Antimagic Armor:', r'^WEAPONS$', 'specific-armor-')
+
     return dict(
         status='partial-canon',
         source=source(file, line=1),
@@ -76,5 +174,13 @@ def catalog(lines, source):
             specialQualityTables=quality_groups,
             table41=dict(name=table41_head[1], rows=table41_rows, sources=[table41_source]),
             sources=[procedure_source, quality_source, ranged_source, melee_source],
+        ),
+        armor=dict(
+            status='typed',
+            intro=intro[0], introSource=intro_source,
+            tablesById=armor_tables,
+            abilitiesById={entry['id']: entry for entry in armor_abilities},
+            specificItemsIntro=specific_intro[0], specificItemsIntroSource=specific_intro_source,
+            specificItemsById={entry['id']: entry for entry in armor_specific},
         ),
     )
