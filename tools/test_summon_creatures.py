@@ -22,6 +22,7 @@ import unittest
 from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.summon_creatures import resolve_summon_entry, resolve_summon_list
+from tools.summon_templates import catalog
 
 CORE = load_core()
 COMPANIONS = CORE['companions']
@@ -414,3 +415,19 @@ class CelestialFiendishOverlayTest(unittest.TestCase):
         applied = resolution['options'][0]['applied']['applied']
         self.assertTrue(applied['fractionalHitDice'])
         self.assertEqual(applied['spellResistance'], 6)
+
+
+class ResistanceBandCanonTest(unittest.TestCase):
+    """The fiendish bands mirror the MM celestial table (5/5/10/10). An
+    earlier pass typed 5/10/15/20; the canon text in monsterFamiliesById
+    (creating-a-fiendish-creature, MONSTER MANUAL DEF.txt:941) wins."""
+
+    def test_fiendish_resistance_bands_match_the_template_text(self):
+        record = catalog()['fiendish-creature']
+        self.assertEqual([band['resistance'] for band in record['resistanceBands']],
+                         [5, 5, 10, 10])
+        self.assertEqual([band['resistance'] for band in catalog()['celestial-creature']
+                          ['resistanceBands']], [5, 5, 10, 10])
+        drs = [band['damageReduction'] for band in record['resistanceBands']]
+        self.assertIsNone(drs[0])
+        self.assertEqual([d['amount'] for d in drs[1:]], [5, 5, 10])

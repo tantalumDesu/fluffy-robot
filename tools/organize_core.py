@@ -3987,6 +3987,23 @@ def build(old):
     result['feats']['conversion30to35'] = update['conversion30to35']['feats']
     result['companions']['epicMonsterUpdate'] = update['epicMonsters']
     result['inventory']['epicMagicItems']['updateApplied'] = update['magicItems']
+    # Templates as a creature-generation layer: the typed derivation rules for
+    # every 'creating a ...' template ship in the core so the character and
+    # encounter engines derive fiendish/celestial/zombie/... versions at will
+    # (tools/creature_templates.py derive_creature / derive_creature_from_race,
+    # or the CLI); nothing is pre-generated. Each rule record carries its MM
+    # template-chapter ruleSource and, where the MM has one, the 'X Characters'
+    # player-race block.
+    try:
+        from .creature_templates import templateDerivationCatalog
+    except ImportError:
+        from creature_templates import templateDerivationCatalog
+    result['companions']['templateDerivationById'] = templateDerivationCatalog()
+    try:
+        from tools.ss_character_rules import SS_RULES as _savage_species_rules
+    except ImportError:
+        from ss_character_rules import SS_RULES as _savage_species_rules
+    result['companions']['savageSpeciesCharacterRules'] = _savage_species_rules
     return result
 
 

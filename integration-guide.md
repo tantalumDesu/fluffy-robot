@@ -379,6 +379,42 @@ separate magical armor weight table; resized armor reports its manufactured weig
 leaves current weight unspecified. The caller adjudicates constrained growth and what equipment
 remains affected, including thrown weapons and projectiles.
 
+## Template creature derivation
+
+The character and encounter engines derive templated creatures at will; nothing is pre-generated and
+no templated stat blocks ship in the core. `tools/creature_templates.py` exposes
+`derive_creature(base, template_id, ...)` for any corpus creature record and
+`derive_creature_from_race(base, template_id, ...)` for a `progression.races` build. All eleven
+"Creating a ..." templates apply mechanically: `zombie`, `skeleton`, `fiendish-creature`,
+`celestial-creature`, `half-dragon` (requires `dragonVariety`, such as `gold`), `half-celestial`,
+`half-fiend`, `ghost`, `lich`, `vampire`, and `lycanthrope-common` (requires `base_animal`, a
+creature record, plus `variant='natural'` or `'afflicted'`). Missing required parameters and
+positively-known eligibility misfits fail closed with an explanatory error; unverifiable facts ride
+along as notes. The base record is never mutated, and each derived record is itself a valid base, so
+derivations stack (celestial then gold half-dragon lammasu reproduces the CR-ranked-list row
+exactly).
+
+`companions.templateDerivationById` (built by `templateDerivationCatalog()`) carries the typed rule
+fields for every template — `baseCreatureRequirements`, `typeSubtypeAfter`, `hitDice`,
+`challengeRatingRule`, `levelAdjustment`, ability score changes, damage reduction, energy
+resistances, spell resistance, special attacks and qualities, and the lycanthrope size tables —
+along with `ruleSource` (canon file and line) and the five template-based character sets as
+`asCharacters` blocks (half-celestial, half-fiend, lich, vampire, lycanthropes-as-characters). Call
+the derivers rather than copying those fields into state. On demand:
+`python tools/creature_templates.py derive <template> <base-id> [--variety gold] [--race] [--base-animal wolf] [--variant natural]`.
+
+## Monster characters without printed racial traits
+
+`companions.savageSpeciesCharacterRules` (from `MONSTER CHARACTERS.txt`, Savage Species ch. 2) is
+the framework behind the nine bestiary races whose character sections print no racial-trait bullets.
+Their `progression.races` records carry a derived baseline: racial Hit Dice, skill points
+`(2 + Int mod) x (HD + 3)`, feats `1 + floor(HD / 3)`, natural armor, ability modifiers (score − 10
+or 11), and effective character level HD + LA - each flagged `racialTraitsDerivedFromSavageSpecies`
+(and `racialTraitsAbsentFromTranscription`). Consume the race record like any other; the flags say
+the values are derived, not printed, so presenters may mark them provisional. Racial-trait bullet
+blocks that do exist in canon always take precedence.
+`python tools/ss_character_rules.py [derive <monster-id>]` reprints the derivation.
+
 ## Alignment
 
 `mechanics.alignmentsById` stores both axes. `source_alignment_context` supplies alignment tags to

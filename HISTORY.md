@@ -8,6 +8,60 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — Savage Species baseline derives the nine canon-gap race stat blocks
+
+Asked to turn the transcribed Savage Species chapter 2 rules (MONSTER CHARACTERS.txt) into a script,
+run it on the monsters with "... as characters" prose, and implement the baseline wherever canon
+holds no stats - exceptions left for adjudication. `tools/ss_character_rules.py` types the framework
+(subtract-10-or-11 ability rule with the below-6 floor, Table 2-1 skill points, 1 + floor(HD/3)
+feats, Table 2-4 keep/lose/change) and derives character stat blocks from the bestiary stat blocks.
+`_race_option`'s prose-only path now fills the nine canon-gap races (kuo-toa, locathah, sahuagin,
+xill, cloud/fire/frost/storm giant, merfolk) from that derivation - racial Hit Dice, skill points,
+feats, natural armor, ability modifiers, ECL - each flagged `racialTraitsDerivedFromSavageSpecies`;
+explicit printed examples are never overwritten. The rules ship in the core as
+`companions.savageSpeciesCharacterRules` with the canon file normalized to house style. Validation
+against the printed sibling blocks reproduces them exactly (hill giant, troll, troglodyte, bugbear,
+...); divergent printed examples (kobold, goblin, orc, ...) stay printed, per the exceptions ruling.
+3,046 tests green (PR #105).
+
+## 2026-12-16 — template derivation engine-first; character sections typed as races
+
+Asked for the templates revision: derive the fiendish/celestial/zombie versions at will for the
+character and encounter engines instead of hardcoding them, type all eleven "Creating a ..."
+templates, and type the "X characters" sections as player races. `tools/creature_templates.py` grew
+the missing rules — ghost (MONSTER MANUAL G.txt:221), lich (JKL.txt:296), vampire (TUVWXYZ.txt:597),
+lycanthrope (JKL.txt:809) with the natural/afflicted level adjustment split, hybrid attacks by size,
+and animal-form ability modifiers — for eleven mechanical appliers total (half-dragon and
+lycanthrope stay fail-closed on `dragonVariety` and `base_animal` + `variant`). The baked
+`companions.templatedCreaturesById` set is gone: `templateDerivationCatalog()` now ships
+`companions.templateDerivationById` with typed rule fields, `ruleSource` citations, the five
+template-based "as characters" sets as `asCharacters` blocks, and JSON-safe fractions. Stacked
+derivations reproduce the CR-ranked list exactly (ghost + fighter 5 = 7, lich + wizard 11 = 13,
+vampire + fighter 5 = 7 and Mnk 9/Shd 4 = 15, warrior 1/2 + wolf = 5/2).
+
+The nine prose-only bestiary character sections — kuo-toa, locathah, sahuagin, xill,
+cloud/fire/frost/storm giant, and merfolk (MONSTER MANUAL MN.txt) — join `progression.races` (45
+total) with `racialTraitsAbsentFromTranscription` and stat-block fallbacks for level adjustment,
+size, and speed; the dash-printed level adjustments (cloud giant, storm giant, xill) type as 0
+behind `statBlockLevelAdjustmentIsDash`. A bulleted sibling keeps its prose-only twin out (GNOLL
+CHARACTERS vs GNOLLS AS CHARACTERS); SLAADI and YUAN-TI CHARACTERS remain family prose. Held for
+adjudication: the missing racial-trait bullets (also absent from `RACES.txt`) and the dash
+level-adjustment reading (CANON-AUDIT.md's held-anomaly ledger). 3,046 tests green (PR #105).
+
+## 2026-12-16 — templates implemented as a creature-generation layer
+
+Asked whether the fiendish, celestial, and zombie templates were already in the corpus (they were —
+`companions.dmTemplatesById` holds all eleven with rule text in `monsterFamiliesById.creating-a-*`,
+and fiendish/celestial carry typed mechanics in `summonTemplatesById`), the applier was built on
+top: `derive_creature` / `derive_creature_from_race` in `tools/creature_templates.py` generate
+derived creature entries from monster/animal/vermin records or PC/NPC race records (the actor engine
+gains `base_facts_from_race`). Seven templates fully mechanical (zombie, skeleton, fiendish,
+celestial, half-dragon, half-celestial, half-fiend), stackable outputs, fail-closed gates, on-demand
+CLI. `companions.templatedCreaturesById` closes four CR-ranked-list rows: fiendish dire rat (1/2),
+celestial lion (4), zombie umber hulk (5), half-dragon celestial lammasu (11 — gold variety per the
+golden protector's parentage). Also corrected the fiendish `resistanceBands` transcription
+(5/10/15/20 → canon 5/5/10/10). 3,033 tests.
+
 ## 2026-12-16 — update-document follow-up rulings applied
 
 The four chapter anomalies surfaced during the ELH update ingest are ruled and applied: the

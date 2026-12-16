@@ -18,7 +18,7 @@ class BestiaryCatalogTest(unittest.TestCase):
         self.assertEqual(sorted(self.families),
                          ['angel', 'archon', 'beholder-society', 'bugbear-society',
                           'celestial-creature', 'centaur-society', 'chromatic-dragons',
-                          'cloud-giant-characters', 'cloud-giant-society', 'control-shape-wis',
+                          'cloud-giant-society', 'control-shape-wis',
                           'creating-a-celestial-creature', 'creating-a-fiendish-creature',
                           'creating-a-ghost', 'creating-a-half-celestial',
                           'creating-a-half-dragon', 'creating-a-half-fiend', 'creating-a-lich',
@@ -26,8 +26,8 @@ class BestiaryCatalogTest(unittest.TestCase):
                           'creating-a-zombie', 'cryohydra', 'demon', 'devil', 'dragon-true',
                           'dragonhide', 'dwarf-society', 'dwarf-subraces', 'eladrin', 'elemental',
                           'elf-society', 'elf-subraces', 'ettin-society', 'fiendish-creature',
-                          'fire-giant-characters', 'fire-giant-society', 'formian-society',
-                          'frost-giant-characters', 'frost-giant-society', 'genie', 'ghost',
+                          'fire-giant-society', 'formian-society',
+                          'frost-giant-society', 'genie', 'ghost',
                           'ghostly-equipment', 'giant', 'giant-society', 'giants-bags',
                           'githyanki-silver-sword', 'githyanki-society', 'githzerai-society',
                           'gnoll-characters', 'gnoll-society', 'gnome-society', 'gnome-subraces',
@@ -37,21 +37,21 @@ class BestiaryCatalogTest(unittest.TestCase):
                           'halfblood-variants', 'halfling-society', 'halfling-subraces',
                           'heartstone', 'hill-giant-society', 'hobgoblin-characters',
                           'hobgoblin-society', 'inevitable', 'kapoacinth', 'kobold-society',
-                          'kuo-toa-characters', 'kuo-toa-society', 'lacedon', 'lich',
-                          'lich-characters', 'lizardfolk-society', 'locathah-characters',
+                          'kuo-toa-society', 'lacedon', 'lich',
+                          'lich-characters', 'lizardfolk-society',
                           'locathah-society', 'lycanthrope', 'lycanthropes-as-characters',
-                          'lycanthropy-as-an-affliction', 'mephit', 'merfolk-characters',
+                          'lycanthropy-as-an-affliction', 'mephit',
                           'merfolk-society', 'merrow', 'metallic-dragons', 'mind-flayer-society',
                           'naga', 'nightshade', 'noble-djinn', 'ooze', 'orc-society',
                           'planetouched', 'pseudodragon-companions', 'pyrohydra',
-                          'sahuagin-characters', 'sahuagin-mutants', 'sahuagin-society', 'scrag',
+                          'sahuagin-mutants', 'sahuagin-society', 'scrag',
                           'skeleton', 'slaad', 'slaadi-characters', 'sphinx', 'sprite',
-                          'stone-giant-elders', 'stone-giant-society', 'storm-giant-characters',
+                          'stone-giant-elders', 'stone-giant-society',
                           'storm-giant-society', 'swarm', 'the-lichs-phylactery',
                           'training-a-giant-eagle', 'training-a-giant-owl', 'training-a-griffon',
                           'training-a-hippogriff', 'training-a-howler', 'training-a-pegasus',
                           'training-a-spider-eater', 'troglodyte-society', 'vampire-characters',
-                          'vampire-spawn-weaknesses', 'vampire-weaknesses', 'xill-characters',
+                          'vampire-spawn-weaknesses', 'vampire-weaknesses',
                           'yuan-ti', 'yuan-ti-characters', 'yuan-ti-society', 'zombie'])
         for expected in ('aboleth', 'allip', 'angel-astral-deva', 'animated-object-tiny',
                          'animated-object-colossal', 'juvenile-arrowhawk', 'elder-arrowhawk',
@@ -318,11 +318,70 @@ class MonsterRaceOptionTest(unittest.TestCase):
         cls.races = {race['id']: race for race in CORE['progression']['races']}
 
     def test_the_bestiary_race_options_join_the_catalog(self):
-        self.assertEqual(len(self.races), 36)
+        self.assertEqual(len(self.races), 45)
         self.assertEqual([self.races[race_id]['levelAdjustment']
                           for race_id in ('azer', 'bugbear', 'centaur')], [4, 1, 2])
         self.assertEqual(self.races['azer']['source'], 'MONSTER MANUAL A.txt')
         self.assertEqual(self.races['centaur']['source'], 'MONSTER MANUAL B.txt')
+
+    def test_prose_only_character_sections_join_flagged(self):
+        # The MM sections the transcription carries as class advice only (the
+        # racial-trait bullets are absent from the files): the transcribed
+        # Savage Species framework derives a baseline stat block from the stat
+        # block, flagged as derived - an explicit printed example wins over it.
+        expected = {'kuo-toa': 3, 'locathah': 1, 'sahuagin': 2, 'xill': 4,
+                    'cloud-giant': 0, 'fire-giant': 4, 'frost-giant': 4,
+                    'storm-giant': 0, 'merfolk': 1}
+        for race_id, level_adjustment in expected.items():
+            race = self.races[race_id]
+            self.assertEqual(race['levelAdjustment'], level_adjustment, race_id)
+            self.assertIn('racialTraitsAbsentFromTranscription', race['reviewFlags'])
+            self.assertIn('racialTraitsDerivedFromSavageSpecies', race['reviewFlags'])
+        kuo_toa = self.races['kuo-toa']['own']
+        self.assertEqual(kuo_toa['abilityAdjustments'],
+                         [dict(type='abilityAdjustment', ability='Strength', abbr='Str', amount=2),
+                          dict(type='abilityAdjustment', ability='Constitution', abbr='Con', amount=2),
+                          dict(type='abilityAdjustment', ability='Intelligence', abbr='Int', amount=2),
+                          dict(type='abilityAdjustment', ability='Wisdom', abbr='Wis', amount=4),
+                          dict(type='abilityAdjustment', ability='Charisma', abbr='Cha', amount=-2)])
+        self.assertEqual((kuo_toa['racialHitDice']['levels'], kuo_toa['racialHitDice']['hitDice'],
+                          kuo_toa['effectiveCharacterLevel']), (2, '2d8', 5))
+        self.assertEqual(kuo_toa['racialSkillPoints']['multiplier'], 5)  # 2 HD + 3
+        self.assertEqual(kuo_toa['racialFeats'], dict(count=1))  # 1 + floor(2/3)
+        self.assertEqual(kuo_toa['naturalArmor'], dict(bonus=6))
+        giant = self.races['cloud-giant']['own']
+        self.assertEqual(giant['racialHitDice']['levels'], 17)
+        self.assertEqual(giant['racialSkillPoints']['multiplier'], 20)  # 17 HD + 3
+        self.assertEqual(giant['racialFeats'], dict(count=6))  # 1 + floor(17/3)
+        self.assertEqual(next(m['amount'] for m in giant['abilityAdjustments']
+                              if m['abbr'] == 'Str'), 24)  # Str 34 - 10
+        # An explicit printed example is never overwritten by the derivation.
+        self.assertNotIn('racialTraitsDerivedFromSavageSpecies',
+                         self.races['kobold']['reviewFlags'])
+        self.assertEqual(
+            self.races['kuo-toa']['own']['favoredClass'],
+            dict(any=False, classes=[dict(classId='rogue', condition=None)]))
+        self.assertEqual(
+            self.races['locathah']['own']['favoredClass'],
+            dict(any=False, classes=[dict(classId='barbarian', condition=None)]))
+        self.assertEqual(
+            self.races['sahuagin']['own']['favoredClass'],
+            dict(any=False, classes=[dict(classId='ranger', condition=None)]))
+
+    def test_dash_stat_block_level_adjustments_type_as_zero(self):
+        # Cloud and storm giant print 'Level Adjustment: -'; the value as
+        # printed types as +0 with its own flag.
+        for race_id in ('cloud-giant', 'storm-giant'):
+            race = self.races[race_id]
+            self.assertEqual(race['levelAdjustment'], 0)
+            self.assertIn('statBlockLevelAdjustmentIsDash', race['reviewFlags'])
+
+    def test_a_bulleted_sibling_keeps_its_prose_twin_out(self):
+        # GNOLL CHARACTERS (class advice) beside GNOLLS AS CHARACTERS (the
+        # bullets): the bullets section owns the race record.
+        gnoll = self.races['gnoll']
+        self.assertNotIn('racialTraitsAbsentFromTranscription', gnoll['reviewFlags'])
+        self.assertTrue(gnoll['own']['abilityAdjustments'])
 
     def test_the_azer_record_types_its_bullets(self):
         azer = self.races['azer']
@@ -1013,8 +1072,9 @@ class MonsterManualGTest(unittest.TestCase):
     def test_the_new_race_options_join_the_catalog(self):
         added = [race['id'] for race in CORE['progression']['races']
                  if race['source'] == 'MONSTER MANUAL G.txt']
-        self.assertEqual(added, ['gargoyle', 'janni', 'hill-giant', 'stone-giant', 'githyanki',
-                                 'githzerai', 'gnoll', 'grimlock'])
+        self.assertEqual(added, ['gargoyle', 'janni', 'cloud-giant', 'fire-giant',
+                                 'frost-giant', 'hill-giant', 'stone-giant', 'storm-giant',
+                                 'githyanki', 'githzerai', 'gnoll', 'grimlock'])
         # The goblin's AS CHARACTERS section defers to the RACES.txt record.
         self.assertEqual(self.races['goblin']['source'], 'RACES.txt')
         hill = self.races['hill-giant']['own']
@@ -1231,7 +1291,7 @@ class MonsterManualJKLTest(unittest.TestCase):
     def test_the_kobold_and_lizardfolk_join_the_races(self):
         self.assertEqual(sorted(race_id for race_id, race in self.races.items()
                                 if race['source'] == 'MONSTER MANUAL JKL.txt'),
-                         ['kobold', 'lizardfolk'])
+                         ['kobold', 'kuo-toa', 'lizardfolk', 'locathah'])
         kobold, lizardfolk = self.races['kobold'], self.races['lizardfolk']
         self.assertEqual((kobold['levelAdjustment'], kobold['sizeId'],
                           kobold['own']['racialHitDice']), (0, 'small', None))
@@ -1360,13 +1420,13 @@ class MonsterManualMNTest(unittest.TestCase):
                          'nightmare', 'nightmare-cauchemar', 'nightcrawler', 'nightwalker',
                          'nightwing', 'nymph'):
             self.assertIn(expected, self.monsters)
-        for family in ('mephit', 'merfolk-society', 'merfolk-characters',
+        for family in ('mephit', 'merfolk-society',
                        'mind-flayer-society', 'naga', 'heartstone', 'nightshade'):
             self.assertIn(family, self.families)
 
     def test_the_mind_flayer_joins_the_races(self):
         self.assertEqual(sorted(race_id for race_id, race in self.races.items()
-                                if race['source'] == 'MONSTER MANUAL MN.txt'), ['mind-flayer'])
+                                if race['source'] == 'MONSTER MANUAL MN.txt'), ['merfolk', 'mind-flayer'])
         flayer = self.races['mind-flayer']
         self.assertEqual((flayer['levelAdjustment'], flayer['sizeId'], flayer['reviewFlags'],
                           flayer['own']['effectiveCharacterLevel']),
@@ -1571,7 +1631,7 @@ class MonsterManualSTest(unittest.TestCase):
                          'pixie', 'stirge', 'bat-swarm', 'centipede-swarm', 'hellwasp-swarm',
                          'locust-swarm', 'rat-swarm', 'spider-swarm'):
             self.assertIn(expected, self.monsters)
-        for family in ('sahuagin-mutants', 'sahuagin-society', 'sahuagin-characters',
+        for family in ('sahuagin-mutants', 'sahuagin-society',
                        'skeleton', 'creating-a-skeleton', 'slaad', 'slaadi-characters',
                        'sphinx', 'training-a-spider-eater', 'sprite', 'swarm'):
             self.assertIn(family, self.families)
@@ -1618,7 +1678,7 @@ class MonsterManualSTest(unittest.TestCase):
     def test_the_satyr_and_pixie_join_the_races(self):
         self.assertEqual(sorted(race_id for race_id, race in self.races.items()
                                 if race['source'] == 'MONSTER MANUAL S.txt'),
-                         ['pixie', 'satyr'])
+                         ['pixie', 'sahuagin', 'satyr'])
         satyr, pixie = self.races['satyr'], self.races['pixie']
         self.assertEqual([(race['levelAdjustment'], race['sizeId'],
                            race['own']['effectiveCharacterLevel'], race['reviewFlags'])
@@ -1637,8 +1697,16 @@ class MonsterManualSTest(unittest.TestCase):
                            qualifier=None, sizeModifier=False,
                            raw='+2 racial bonus on Listen, Search, and Spot checks'),
                       pixie['own']['skillBonuses'])
-        # The sahuagin's CHARACTERS section is prose, not a race.
-        self.assertNotIn('sahuagin', self.races)
+        # The sahuagin's CHARACTERS section is prose-only: it joins as a race,
+        # its unprinted racial traits flagged until adjudicated.
+        sahuagin = self.races['sahuagin']
+        self.assertEqual(sahuagin['reviewFlags'],
+                         ['racialTraitsAbsentFromTranscription',
+                          'racialTraitsDerivedFromSavageSpecies',
+                          'levelAdjustmentFromStatBlock', 'sizeFromStatBlock',
+                          'speedFromStatBlock'])
+        self.assertEqual((sahuagin['levelAdjustment'], sahuagin['own']['favoredClass']),
+                         (2, dict(any=False, classes=[dict(classId='ranger', condition=None)])))
 
     def test_the_variant_ratings_and_notes_type(self):
         satyr = self.monsters['satyr']
@@ -1734,7 +1802,7 @@ class MonsterManualTUVWXYZTest(unittest.TestCase):
                          'yuan-ti-pureblood', 'yuan-ti-halfblood', 'yuan-ti-abomination'):
             self.assertIn(expected, self.monsters)
         for family in ('troglodyte-society', 'scrag', 'creating-a-vampire', 'vampire-weaknesses',
-                       'vampire-characters', 'vampire-spawn-weaknesses', 'xill-characters',
+                       'vampire-characters', 'vampire-spawn-weaknesses',
                        'yuan-ti', 'yuan-ti-characters', 'yuan-ti-society', 'halfblood-variants',
                        'zombie', 'creating-a-zombie'):
             self.assertIn(family, self.families)
@@ -1777,7 +1845,7 @@ class MonsterManualTUVWXYZTest(unittest.TestCase):
     def test_the_troglodyte_troll_and_pureblood_join_the_races(self):
         self.assertEqual(sorted(race_id for race_id, race in self.races.items()
                                 if race['source'] == 'MONSTER MANUAL TUVWXYZ.txt'),
-                         ['troglodyte', 'troll', 'yuan-ti-pureblood'])
+                         ['troglodyte', 'troll', 'xill', 'yuan-ti-pureblood'])
         troglodyte, troll, pureblood = (self.races[race_id] for race_id in (
             'troglodyte', 'troll', 'yuan-ti-pureblood'))
         self.assertEqual([(race['levelAdjustment'], race['sizeId'],
