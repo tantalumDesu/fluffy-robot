@@ -12,7 +12,8 @@ from tools.core_cache import load_core
 from tools.creature_templates import (acquire_template, base_facts_from_race, catalogue,
                                       clear_active_form, derive_creature,
                                       derive_creature_from_race, remove_template,
-                                      set_active_form, template_contributions)
+                                      set_active_form, template_contributions,
+                                      templateDerivationCatalog)
 
 CORE = load_core()
 HUMANOID = dict(creatureType='humanoid', sizeId='medium', corporeal=True,
@@ -377,6 +378,134 @@ class DerivationTest(unittest.TestCase):
             derive_creature(weak, 'half-celestial')
         with self.assertRaisesRegex(ValueError, 'No derivation rules'):
             derive_creature(self.rat_dire, 'not-a-template')
+
+
+class UndeadAndLycanthropeDerivationTest(unittest.TestCase):
+    """The remaining 'creating a ...' templates fully typed. Cross-checks: the
+    CR-ranked list rows 'Ghost, 5th-level human fighter 7', 'Vampire, 5th-level
+    human fighter 7', 'Lich, 11th-level human wizard 13', 'Vampire, half-elf
+    Mnk 9/Shd 4 15', 'Wererat (lycanthrope) 2'."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fighter5 = dict(id='human-fighter-5', name='5th-level human fighter',
+                            sizeId='medium', classification='Medium Humanoid',
+                            hitDiceText='5d10+5 (32 hp)', challengeRating=5,
+                            abilityScores=dict(str=15, dex=13, con=12, int=10,
+                                               wis=12, cha=14))
+        cls.monk9shd4 = dict(id='half-elf-mnk9-shd4',
+                             name='half-elf Mnk 9/Shd 4', sizeId='medium',
+                             classification='Medium Humanoid',
+                             hitDiceText='13d8+13 (71 hp)', challengeRating=13,
+                             abilityScores=dict(str=12, dex=16, con=12, int=10,
+                                                wis=14, cha=10))
+        cls.wizard11 = dict(id='human-wizard-11', name='11th-level human wizard',
+                            sizeId='medium', classification='Medium Humanoid',
+                            hitDiceText='11d4+11 (38 hp)', challengeRating=11,
+                            abilityScores=dict(str=10, dex=12, con=12, int=16,
+                                               wis=12, cha=10))
+
+    def test_ghost_matches_list_cr(self):
+        record = derive_creature(self.fighter5, 'ghost')
+        self.assertEqual(record['challengeRating'], '7')  # 5 +2
+        self.assertEqual(record['hitDiceText'], '5d12+5')  # d12s, class levels kept
+        self.assertEqual(record['abilityScoresAfter']['cha'], 18)  # +4
+        self.assertNotIn('con', record['abilityScoresAfter'])
+        self.assertEqual(record['typeSubtypeAfter'], 'incorporeal')
+        self.assertEqual(record['levelAdjustment'], 5)
+        self.assertIn('Rejuvenation (Su)', ' '.join(record['addedSpecialQualities']))
+
+    def test_lich_matches_list_cr(self):
+        record = derive_creature(self.wizard11, 'lich')
+        self.assertEqual(record['challengeRating'], '13')  # 11 +2
+        self.assertEqual(record['levelAdjustment'], 4)
+        self.assertEqual(record['naturalArmorAfter'], 5)  # +5 or base, better
+        self.assertIn('Paralyzing Touch (Su)',
+                      ' '.join(record['addedSpecialAttacks']))
+        self.assertIn('15/bludgeoning and magic',
+                      ' '.join(record['addedSpecialQualities']))
+
+    def test_vampire_matches_list_crs(self):
+        record = derive_creature(self.fighter5, 'vampire')
+        self.assertEqual(record['challengeRating'], '7')  # 5 +2
+        self.assertEqual(record['levelAdjustment'], 8)
+        self.assertEqual(record['abilityScoresAfter']['str'], 21)  # 15 +6
+        self.assertEqual(record['addedAttacks'],
+                         [dict(name='Slam', damageDice='1d6')])  # Medium
+        elite = derive_creature(self.monk9shd4, 'vampire')
+        self.assertEqual(elite['challengeRating'], '15')  # 13 +2 (Mnk9/Shd4 row)
+        self.assertIn('Energy Drain (Su)', ' '.join(elite['addedSpecialAttacks']))
+
+    def test_lycanthrope_variants_and_animal_hd(self):
+        core = load_core()
+        wolf = core['companions']['creaturesById']['wolf']
+        base = dict(id='human-warrior-1', name='Human warrior', sizeId='medium',
+                    classification='Medium Humanoid', hitDiceText='1d8+2 (6 hp)',
+                    challengeRating='1/2',
+                    abilityScores=dict(str=13, dex=12, con=12, int=10, wis=10, cha=8))
+        natural = derive_creature(base, 'lycanthrope-common', base_animal=wolf,
+                                  variant='natural')
+        self.assertEqual(natural['hitDiceText'], '3d8+2')  # 1 +2 animal HD
+        self.assertEqual(natural['challengeRating'], '5/2')  # 1/2 +2 (1 HD animal)
+        self.assertEqual(natural['levelAdjustment'], 3)
+        self.assertEqual(natural['addedAttacks'][0]['damageDice'], '1d4')  # Medium claw
+        self.assertEqual(natural['addedAttacks'][1]['damageDice'], '1d6')  # Medium bite
+        self.assertEqual(natural['animalFormAbilityModifiers'],
+                         dict(str=1, dex=2, con=2))
+        afflicted = derive_creature(base, 'lycanthrope-common', base_animal=wolf,
+                                    variant='afflicted')
+        self.assertEqual(afflicted['levelAdjustment'], 2)
+
+    def test_lycanthrope_gates_fail_closed(self):
+        with self.assertRaisesRegex(ValueError, 'base animal'):
+            derive_creature(self.fighter5, 'lycanthrope-common')
+        core = load_core()
+        wolf = core['companions']['creaturesById']['wolf']
+        with self.assertRaisesRegex(ValueError, 'variant'):
+            derive_creature(self.fighter5, 'lycanthrope-common', base_animal=wolf)
+
+    def test_the_vampire_keeps_the_list_row_names_addressable(self):
+        # The derivation naming is the pattern output; list-form aliases are
+        # the caller's choice (name=), never baked into the engine.
+        record = derive_creature(self.fighter5, 'vampire',
+                                 name='Vampire, 5th-level human fighter')
+        self.assertEqual(record['id'], 'vampire-5th-level-human-fighter')
+
+
+class TemplateDerivationCatalogTest(unittest.TestCase):
+    """companions.templateDerivationById ships the typed rules for every
+    'creating a ...' template so character and encounter engines derive at
+    will - nothing is pre-generated (engine-first)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = CORE['companions']['templateDerivationById']
+
+    def test_all_eleven_templates_are_typed(self):
+        self.assertEqual(sorted(self.catalog), [
+            'celestial-creature', 'fiendish-creature', 'ghost', 'half-celestial',
+            'half-dragon', 'half-fiend', 'lich', 'lycanthrope-common', 'skeleton',
+            'vampire', 'zombie'])
+        for record in self.catalog.values():
+            self.assertIn('ruleSource', record, record['id'])
+            self.assertIn('crRule', record, record['id'])
+
+    def test_nothing_is_pre_generated(self):
+        self.assertNotIn('templatedCreaturesById', CORE['companions'])
+
+    def test_character_side_blocks_are_typed(self):
+        expected = {'half-celestial', 'half-fiend', 'lich', 'vampire',
+                    'lycanthrope-common'}
+        carried = {key for key, record in self.catalog.items()
+                   if 'asCharacters' in record}
+        self.assertEqual(carried, expected)
+        self.assertIn('+2 (afflicted) or +3',
+                      self.catalog['lycanthrope-common']['asCharacters']
+                      ['levelAdjustmentRule'])
+
+    def test_derivation_rules_are_json_safe(self):
+        import json
+        json.dumps(self.catalog)  # no tuples or Fractions leak into the core
 
 
 if __name__ == '__main__':

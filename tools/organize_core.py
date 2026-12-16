@@ -3987,34 +3987,18 @@ def build(old):
     result['feats']['conversion30to35'] = update['conversion30to35']['feats']
     result['companions']['epicMonsterUpdate'] = update['epicMonsters']
     result['inventory']['epicMagicItems']['updateApplied'] = update['magicItems']
-    # Templates as a creature-generation layer: derived entries covering the
-    # template-applied rows of the CR-ranked monster list ("Fiendish dire rat
-    # 1/2", "Celestial lion 4", "Zombie, umber hulk 5", "Half-dragon celestial
-    # lammasu 11"). Each record carries its base creature and the MM
-    # template-chapter ruleSource; derivation is stackable (the celestial
-    # lammasu feeds the half-dragon step). Imported here (not at module scope)
-    # because creature_templates reads the core through core_cache.
+    # Templates as a creature-generation layer: the typed derivation rules for
+    # every 'creating a ...' template ship in the core so the character and
+    # encounter engines derive fiendish/celestial/zombie/... versions at will
+    # (tools/creature_templates.py derive_creature / derive_creature_from_race,
+    # or the CLI); nothing is pre-generated. Each rule record carries its MM
+    # template-chapter ruleSource and, where the MM has one, the 'X Characters'
+    # player-race block.
     try:
-        from .creature_templates import derive_creature
+        from .creature_templates import templateDerivationCatalog
     except ImportError:
-        from creature_templates import derive_creature
-    celestial_lammasu = derive_creature(
-        result['companions']['monstersById']['lammasu'], 'celestial-creature')
-    celestial_lammasu['eligibilityNotes'].append(
-        'Dragon variety for the half-dragon step: gold — the golden protector '
-        '(MONSTER MANUAL JKL.txt:229) is the child of a celestial lammasu and '
-        'a gold dragon; the list row itself states no variety.')
-    result['companions']['templatedCreaturesById'] = {
-        record['id']: record for record in (
-            derive_creature(result['companions']['creaturesById']['rat-dire'],
-                            'fiendish-creature', name='Fiendish Dire Rat'),
-            derive_creature(result['companions']['creaturesById']['lion'],
-                            'celestial-creature'),
-            derive_creature(result['companions']['monstersById']['umber-hulk'],
-                            'zombie'),
-            derive_creature(celestial_lammasu, 'half-dragon',
-                            dragonVariety='gold'),
-        )}
+        from creature_templates import templateDerivationCatalog
+    result['companions']['templateDerivationById'] = templateDerivationCatalog()
     return result
 
 

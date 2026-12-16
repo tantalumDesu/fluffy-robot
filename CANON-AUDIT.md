@@ -140,32 +140,75 @@ exception or policy change requires a new decision.
 
 ## Templated creature derivation
 
-Templates are now a creature-generation layer, both for PC/NPC race bases and for
+Templates are a creature-generation layer, both for PC/NPC race bases and for
 monster/animal/vermin entries. Two halves share `tools/creature_templates.py`:
 
 - **Actor overlay engine** (pre-existing): `acquire_template` / `template_contributions` compose
   template layers into the race `effective` shape for a character build; `base_facts_from_race`
   adapts a `progression.races` record to those gates, so PC/NPC races flow through the same
   eligibility checks.
-- **Creature-entry derivation** (new): `derive_creature(base, template_id, …)` generates a derived
-  creature entry from any corpus creature record, and `derive_creature_from_race` does the same for
-  PC/NPC race bases. Outputs are stackable (the derived record is itself a valid base), the base
-  record is never mutated, and every delta is typed from the MM template-chapter rule text carried
-  in `companions.monsterFamiliesById` (`creating-a-zombie` MONSTER MANUAL TUVWXYZ.txt:1165,
-  `creating-a-skeleton` MONSTER MANUAL S.txt:361, `creating-a-fiendish-creature` MONSTER MANUAL
-  DEF.txt:941, `creating-a-celestial-creature` MONSTER MANUAL B.txt:367, `creating-a-half-dragon`
-  MONSTER MANUAL HI.txt:231, `creating-a-half-celestial` :153, `creating-a-half-fiend` :338). Fully
-  mechanical appliers: zombie, skeleton, fiendish, celestial, half-dragon (needs `dragonVariety` —
-  fail-closed), half-celestial, half-fiend. Gates refuse positively-known misfits and carry
+- **Creature-entry derivation**: `derive_creature(base, template_id, …)` generates a derived
+  creature entry from any corpus creature record (any of the eleven "Creating a ... " templates),
+  and `derive_creature_from_race` does the same for PC/NPC race bases. Outputs are stackable (the
+  derived record is itself a valid base), the base record is never mutated, and every delta is
+  typed from the MM template-chapter rule text carried in `companions.monsterFamiliesById`:
+  zombie (`creating-a-zombie` MONSTER MANUAL TUVWXYZ.txt:1165), skeleton (MONSTER MANUAL
+  S.txt:361), fiendish (MONSTER MANUAL DEF.txt:941), celestial (MONSTER MANUAL B.txt:367),
+  half-dragon (MONSTER MANUAL HI.txt:231), half-celestial (HI.txt:153), half-fiend (HI.txt:338),
+  ghost (MONSTER MANUAL G.txt:221), lich (MONSTER MANUAL JKL.txt:296), vampire (MONSTER MANUAL
+  TUVWXYZ.txt:597), lycanthrope (MONSTER MANUAL JKL.txt:809). Fully mechanical appliers: all
+  eleven (lycanthrope needs `base_animal` plus `variant` natural/afflicted; half-dragon needs
+  `dragonVariety`; all three fail closed). Gates refuse positively-known misfits and carry
   unverifiable facts as notes. On-demand CLI:
-  `python tools/creature_templates.py derive <template> <base-id> [--variety gold] [--race]`.
+  `python tools/creature_templates.py derive <template> <base-id> [--variety gold] [--race] [--base-animal wolf] [--variant natural]`.
 
-`companions.templatedCreaturesById` materializes the four template-applied rows of the CR-ranked
-monster list: `fiendish-dire-rat` (1/2), `celestial-lion` (4), `zombie-umber-hulk` (5),
-`half-dragon-celestial-lammasu` (11). The stacked lammasu derivation reproduces the list CR exactly
-(8 base +1 celestial +2 half-dragon); the half-dragon step uses **gold** because the golden
-protector (MONSTER MANUAL JKL.txt:229) is "Child of a celestial lammasu and a gold dragon" — the
-list row itself states no variety (noted on the record).
+**Engine-first derivation (2026-12-16 revision):** the character and encounter engines derive
+fiendish/celestial/zombie/any-template versions at will; **nothing is pre-generated**. The former
+baked `companions.templatedCreaturesById` set (fiendish dire rat, celestial lion, zombie umber
+hulk, half-dragon celestial lammasu) is removed. In its place `companions.templateDerivationById`
+ships a `templateDerivationCatalog()`: one record per template carrying the typed derivation rule
+fields (`baseCreatureRequirements`, `typeSubtypeAfter`, `hitDice`, `challengeRatingRule`,
+`levelAdjustment`, `abilityScoreChanges`, `damageReduction`, `energyResistances`,
+`spellResistance`, special attacks/qualities, spell-like abilities where the template has them),
+plus `ruleSource` (file + line of the canon rule text), `eligibilityNotes`, and the lycanthrope
+size tables (`hybridAttacksBySize`, `animalFormAbilityModifiers`, `levelAdjustmentByVariant`)
+and the half-dragon `dragonVarieties`. Stacked examples reproduce the CR-ranked list exactly:
+ghost + 5th-level human fighter CR 7, vampire + 5th-level human fighter CR 7 (elite half-elf
+Mnk 9/Shd 4 CR 15), lich + 11th-level human wizard CR 13, human warrior 1/2 + wolf werewolf
+CR 5/2 (LA +3 natural / +2 afflicted), zombie umber hulk CR 5, fiendish dire rat 1/2, celestial
+lion 4, stacked celestial + gold half-dragon lammasu 11 (gold per the golden protector, MONSTER
+MANUAL JKL.txt:229 — the list row itself states no variety).
+
+**Character-side template sets:** the five "X as characters" write-ups (half-celestial,
+half-fiend, lich, vampire, lycanthropes-as-characters — MONSTER MANUAL JKL.txt:917) type as
+`asCharacters` blocks on their `templateDerivationById` records rather than `progression.races`
+rows: a lich or vampire character is its base race/class build plus the template, so the block
+carries the level adjustment rule (`+4`, `+8`, `+2 afflicted / +3 natural` plus animal racial
+Hit Dice), note, and rule source for the deriver to consume.
+
+**Bestiary character sections as races:** every "*X* CHARACTERS" section with a 1:1 monster
+creature types as a `progression.races` record (45 total). The nine prose-only sections —
+kuo-toa, locathah, sahuagin, xill, cloud/fire/frost/storm giant (MONSTER MANUAL G.txt), and
+merfolk (MONSTER MANUAL MN.txt) — join with `racialTraitsAbsentFromTranscription` plus
+`levelAdjustmentFromStatBlock`, `sizeFromStatBlock`, `speedFromStatBlock` fallback flags. The
+bulleted sections (gnoll via GNOLLS AS CHARACTERS, mind flayer, kobold, lizardfolk, githyanki,
+githzerai, grimlock, satyr, pixie, troglodyte, troll, yuan-ti pureblood, ogre, etc.) type as
+before; a bulleted sibling keeps its prose-only twin (bare GNOLL CHARACTERS) out of the race
+catalog. SLAADI CHARACTERS and YUAN-TI CHARACTERS remain `monsterFamiliesById` prose: their
+subjects are color-prefixed or variant ids with no 1:1 creature record.
+
+### Held anomalies (2026-12-16, awaiting adjudication)
+
+1. **Racial-trait bullets absent from the transcription.** The nine prose-only character
+   sections print no racial-trait bullets in the scanned volumes (`RACES.txt` holds none of
+   them), so the nine race records carry the favored class typed from prose and every other
+   trait field left empty with `racialTraitsAbsentFromTranscription` set. Either adjudicate the
+   flags as final (partial records are the deliverable) or supply the missing bullets and the
+   parser will type them like the bulleted sections.
+2. **Dash level adjustments in stat blocks.** The cloud giant, storm giant, and xill stat
+   blocks print `Level Adjustment: -`. Typed as level adjustment 0 with
+   `statBlockLevelAdjustmentIsDash` on the race record. Confirm that reading, or state the
+   intended value.
 
 **Typed-data correction (2026-12-16):** the fiendish `resistanceBands` in
 `tools/summon_templates.py` read 5/10/15/20; the MM fiendish table mirrors the celestial one

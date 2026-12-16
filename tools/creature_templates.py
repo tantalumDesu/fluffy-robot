@@ -413,6 +413,21 @@ HALF_DRAGON_BITE_BY_SIZE = {'fine': '1', 'diminutive': '1d2', 'tiny': '1d3',
 HALF_DRAGON_CLAW_BY_SIZE = {'fine': None, 'diminutive': '1', 'tiny': '1d2',
                             'small': '1d3', 'medium': '1d4', 'large': '1d6',
                             'huge': '1d8', 'gargantuan': '2d6', 'colossal': '3d6'}
+# The hybrid form's natural weapons (MM lycanthrope template table).
+LYCANTHROPE_HYBRID_BY_SIZE = {'small': ('1d3', '1d4'), 'medium': ('1d4', '1d6'),
+                              'large': ('1d6', '1d8'), 'huge': ('2d4', '2d6')}
+# Common lycanthrope physical modifiers (animal or hybrid form).
+LYCANTHROPE_ANIMAL_MODIFIERS = {
+    'werebear': dict(str=16, dex=2, con=8),
+    'wereboar': dict(str=4, con=6),
+    'wererat': dict(dex=6, con=2),
+    'weretiger': dict(str=12, dex=4, con=6),
+    'werewolf': dict(str=2, dex=4, con=4),
+    'dire werewolf': dict(str=14, dex=4, con=6),
+    'dire wereboar': dict(str=16, con=6),
+}
+# CR by the base animal's Hit Dice (MM lycanthrope template).
+_LYCANTHROPE_CR_BANDS = ((1, 2), (3, 3), (6, 4), (11, 5), (21, 6))
 
 # The MM zombie CR table lists band starts (2 covers 2-3, 4 covers 4-5, 6
 # covers 6-7); the source leaves HD 11 and 17 unlisted and the fall-through
@@ -672,6 +687,158 @@ _DERIVATION_RULES = {
                     'Has bat wings and can fly at the base land speed (average '
                     'maneuverability) unless the base creature has a better fly '
                     'speed.']),
+    'ghost': dict(
+        name='Ghost', templateType='acquired',
+        ruleSource=dict(file='MONSTER MANUAL G.txt', line=221),
+        namePattern='Ghost ({base})',
+        eligibility='Any aberration, animal, dragon, giant, humanoid, magical beast, '
+                    'monstrous humanoid, or plant with a Charisma score of at least 6.',
+        eligibleTypes=['aberration', 'animal', 'dragon', 'giant', 'humanoid',
+                       'magical-beast', 'monstrous-humanoid', 'plant'],
+        requiresCharisma=6,
+        typeAfter='undead',
+        typeSubtypeAfter='incorporeal',
+        hitDice=dict(operation='raise-d12'),
+        baseAttack='Do not recalculate base attack bonus, saves, or skill points.',
+        naturalArmor=dict(operation='none'),
+        addedSpecialAttacks=['Manifestation (Su) (every ghost); plus one to three of: '
+                             'Corrupting Gaze, Corrupting Touch, Draining Touch, '
+                             'Frightful Moan, Horrific Appearance, Malevolence, '
+                             'Telekinesis.'],
+        addedSpecialQualities=['Rejuvenation (Su): returns after destruction with a '
+                               'successful level check (1d20 + HD) against DC 16.',
+                               'Turn Resistance (Ex): +4.',
+                               'Fly speed 30 feet (perfect) unless the base creature '
+                               'has a higher fly speed.',
+                               'Natural armor applies only to ethereal encounters; '
+                               'manifested, a deflection bonus equal to the Charisma '
+                               'modifier or +1, whichever is higher.'],
+        abilityChanges=dict(add=dict(cha=4), remove=('con',)),
+        crRule=dict(operation='plus-flat', value=2,
+                    verbatim='Challenge Rating: Same as the base creature + 2.'),
+        levelAdjustment=5,
+        alignment='Any.',
+        skills='+8 racial bonus on Hide, Listen, Search, and Spot checks.',
+        otherNotes=['Hit Dice: all current and future Hit Dice become d12s.',
+                    'Physical-contact attacks do not affect nonethereal creatures '
+                    'while manifested.']),
+    'lich': dict(
+        name='Lich', templateType='acquired',
+        ruleSource=dict(file='MONSTER MANUAL JKL.txt', line=296),
+        namePattern='Lich ({base})',
+        eligibility='Any humanoid creature that can create the required phylactery '
+                    '(liches of other kinds of creatures use different templates).',
+        eligibleTypes=['humanoid'],
+        typeAfter='undead',
+        hitDice=dict(operation='raise-d12'),
+        baseAttack='Do not recalculate base attack bonus, saves, or skill points.',
+        naturalArmor=dict(operation='at-least', value=5),
+        addedSpecialAttacks=['Touch attack (negative energy, 1d8+5 damage to living '
+                             'creatures; Will save, DC 10 + 1/2 HD + Cha modifier, '
+                             'halves).',
+                             'Fear Aura (Su): creatures of less than 5 HD within '
+                             '60 feet must save or be affected as by a fear spell.',
+                             'Paralyzing Touch (Su): living creatures hit must save '
+                             '(Fortitude) or be permanently paralyzed.',
+                             'Spells: casts any spells it could cast while alive.'],
+        addedSpecialQualities=['Turn Resistance (Ex): +4.',
+                               'Damage Reduction (Su): 15/bludgeoning and magic; '
+                               'natural weapons count as magic weapons.',
+                               'Immunities (Ex): cold, electricity, polymorph, and '
+                               'mind-affecting attacks.'],
+        abilityChanges=dict(add=dict(int=2, wis=2, cha=2), remove=('con',)),
+        crRule=dict(operation='plus-flat', value=2,
+                    verbatim='Challenge Rating: Same as the base creature + 2.'),
+        levelAdjustment=4,
+        alignment='Any evil.',
+        skills='+8 racial bonus on Hide, Listen, Move Silently, Search, Sense Motive, '
+               'and Spot checks.',
+        otherNotes=['Requires a phylactery (The Lich\'s Phylactery).',
+                    'Save DCs: 10 + 1/2 HD + Cha modifier unless otherwise noted.']),
+    'vampire': dict(
+        name='Vampire', templateType='acquired',
+        ruleSource=dict(file='MONSTER MANUAL TUVWXYZ.txt', line=597),
+        namePattern='Vampire ({base})',
+        eligibility='Any humanoid or monstrous humanoid creature.',
+        eligibleTypes=['humanoid', 'monstrous-humanoid'],
+        typeAfter='undead',
+        typeSubtypeAfter='augmented humanoid or monstrous humanoid',
+        hitDice=dict(operation='raise-d12'),
+        baseAttack='Do not recalculate base attack bonus, saves, or skill points.',
+        naturalArmor=dict(operation='plus', value=6),
+        addedAttacks=dict(operation='slam-by-size', table=ZOMBIE_SLAM_BY_SIZE),
+        addedSpecialAttacks=['Blood Drain (Ex): 1d4 Constitution drain per round on a '
+                             'pin; +5 temporary hit points per attack.',
+                             'Children of the Night (Su): 1/day, 1d6+1 rat swarms, '
+                             '1d4+1 bat swarms, or 3d6 wolves (arrive in 2d6 rounds, '
+                             'serve 1 hour).',
+                             'Dominate (Su): gaze-like, standard action, range 30 feet, '
+                             'as dominate person (caster level 12th).',
+                             'Create Spawn (Su): humanoids or monstrous humanoids slain '
+                             'by energy drain rise as vampire spawn 1d4 days after '
+                             'burial; Con-drained victims return as spawn (4 HD or less) '
+                             'or vampires (5+ HD); enslaved spawn max twice the '
+                             'vampire\'s Hit Dice.',
+                             'Energy Drain (Su): slam (or any natural weapon) bestows '
+                             'two negative levels; +5 temporary hit points each.'],
+        addedSpecialQualities=['Alternate Form (Su): bat, dire bat, wolf, or dire wolf.',
+                               'Damage Reduction (Su): 10/silver and magic; natural '
+                               'weapons count as magic weapons.',
+                               'Fast Healing (Ex): 5 (at least 1 hp; 0 hp forces '
+                               'gaseous form and a return to the coffin within 2 hours).',
+                               'Gaseous Form (Su) at will (caster level 5th), fly 20 feet '
+                               '(perfect).',
+                               'Resistances (Ex): cold 10, electricity 10.',
+                               'Spider Climb (Ex).',
+                               'Turn Resistance (Ex): +4.'],
+        abilityChanges=dict(add=dict(str=6, dex=4, int=2, wis=2, cha=4), remove=('con',)),
+        crRule=dict(operation='plus-flat', value=2,
+                    verbatim='Challenge Rating: Same as the base creature +2.'),
+        levelAdjustment=8,
+        alignment='Always evil (any).',
+        skills='+8 racial bonus on Bluff, Hide, Listen, Move Silently, Search, Sense '
+               'Motive, and Spot checks.',
+        feats='Gains Alertness, Combat Reflexes, Dodge, Improved Initiative, and '
+              'Lightning Reflexes (if prerequisites are met and not already held).',
+        otherNotes=['Slam damage: use the size table or the base creature\'s, '
+                    'whichever is better.']),
+    'lycanthrope-common': dict(
+        name='Lycanthrope', templateType='inherited-or-acquired',
+        ruleSource=dict(file='MONSTER MANUAL JKL.txt', line=809),
+        namePattern='Lycanthrope ({base})',
+        eligibility='Any humanoid or giant, with a base animal within one size category.',
+        eligibleTypes=['humanoid', 'giant'],
+        requiresBaseAnimal=True,
+        typeAfter=None,  # unchanged; gains the shapechanger subtype
+        typeSubtypeAfter='shapechanger',
+        hitDice=dict(operation='add-animal-hd'),
+        baseAttack='Add the base animal\'s base attack bonus to the base creature\'s.',
+        naturalArmor=dict(operation='plus', value=2),
+        addedAttacks=dict(operation='hybrid-claw-bite'),
+        addedSpecialAttacks=['Curse of Lycanthropy (Su): natural lycanthropes only; '
+                             'DC 15 Fortitude save on a bite in animal or hybrid form '
+                             '(victim must be within one size category).'],
+        addedSpecialQualities=['Alternate Form (Su): specific animal and a hybrid form; '
+                               'adds the animal\'s physical ability modifiers in animal '
+                               'or hybrid form.',
+                               'Lycanthropic Empathy (Ex): +4 racial bonus influencing '
+                               'the base animal\'s attitude.',
+                               'Low-Light Vision (Ex) and Scent (Ex) in any form.',
+                               'Damage Reduction (Ex, animal or hybrid form only): '
+                               '5/silver (afflicted) or 10/silver (natural).'],
+        abilityChanges=dict(add=dict(wis=2)),
+        crRule=dict(operation='by-animal-hd-bands', table=_LYCANTHROPE_CR_BANDS,
+                    verbatim='Challenge Rating: by class level or base creature, '
+                             'modified by the base animal HD: 1-2 HD, +2; 3-5 HD, +3; '
+                             '6-10 HD, +4; 11-20 HD, +5; 21+ HD, +6.'),
+        levelAdjustment=None,  # variant-dependent: +2 afflicted, +3 natural
+        alignment='Any.',
+        feats='Adds the base animal\'s feats; gains Iron Will as a bonus feat.',
+        otherNotes=['Hit Dice and saving throws: base creature plus base animal '
+                    '(Con modifiers per form).',
+                    'A lycanthrope spellcaster cannot cast spells with verbal, '
+                    'somatic, or material components in animal form, or with verbal '
+                    'components in hybrid form.']),
 }
 
 
@@ -856,14 +1023,15 @@ def _gate(rules, type_id, size, scores, base_alignment_axis, rec):
 
 
 def derive_creature(base, template_id, *, name=None, dragonVariety=None,
-                    baseAlignmentAxis=None):
+                    baseAlignmentAxis=None, base_animal=None, variant=None):
     """Generate a derived creature entry from a base record plus one template.
 
     `base` is any corpus creature record (monstersById, creaturesById,
-    animalsById, verminById, ...) or a previous derivation output — the result
+    animalsById, verminById, ...) or a previous derivation output - the result
     is itself a valid base, so templates stack in order. The base record is
     never mutated. `dragonVariety` is required by the half-dragon template
-    (breath weapon and immunity depend on it).
+    (breath weapon and immunity depend on it); `base_animal` and `variant`
+    ('natural' or 'afflicted') by the lycanthrope template.
     """
     rules = derivation_rules(template_id)
     if rules.get('requiresChoice') == 'dragonVariety':
@@ -873,6 +1041,14 @@ def derive_creature(base, template_id, *, name=None, dragonVariety=None,
         if dragonVariety not in DRAGON_VARIETIES:
             raise ValueError(f'Unknown dragon variety {dragonVariety!r}; '
                              f'{sorted(DRAGON_VARIETIES)}')
+    if rules.get('requiresBaseAnimal'):
+        if base_animal is None:
+            raise ValueError('The lycanthrope template needs the base animal record '
+                             '(form, Hit Dice, and physical scores come from it)')
+        if variant not in ('natural', 'afflicted'):
+            raise ValueError("The lycanthrope template needs variant='natural' or "
+                             "'afflicted' (damage reduction and level adjustment "
+                             'depend on it)')
     variety = DRAGON_VARIETIES.get(dragonVariety or '')
     base_name = base.get('name') or base.get('id') or 'unnamed creature'
     type_id = _creature_type_of(base)
@@ -901,11 +1077,23 @@ def derive_creature(base, template_id, *, name=None, dragonVariety=None,
         hd_after['hitPoints'] = None
         notes.append('Racial Hit Dice raised one die size (class HD unchanged); '
                      'hit points are not recalculated.')
+    elif operation == 'raise-d12':
+        # Ghost, lich, vampire: all current and future Hit Dice become d12s
+        # (class levels are kept - unlike the zombie's class drop).
+        hd_after.update(sides=12, hitPoints=None)
+        notes.append('All Hit Dice raised to d12s (class levels kept); hit-point '
+                     'bonus dropped - undead have no Constitution.')
+    elif operation == 'add-animal-hd':
+        animal_count, _, _, _, animal_text = _hit_dice_of(base_animal)
+        hd_after['count'] = count + animal_count
+        hd_after['hitPoints'] = None
+        notes.append(f'Hit Dice: base creature plus the base animal ({animal_text}); '
+                     'Con modifiers apply per form.')
 
     # Type
     type_change = rules.get('typeChange') or {}
     type_after = type_change.get(type_id, type_id) if type_change \
-        else rules.get('typeAfter', type_id)
+        else (rules.get('typeAfter') or type_id)
     classification_after = (f'{size.title()} {type_after.replace("-", " ").title()}'
                             f' — derived from {base_name}')
 
@@ -925,6 +1113,10 @@ def derive_creature(base, template_id, *, name=None, dragonVariety=None,
     elif armor_rule['operation'] == 'plus':
         armor_change = armor_rule['value']
         armor_after = (base_armor + armor_change) if base_armor is not None else None
+    elif armor_rule['operation'] == 'at-least':
+        floor = armor_rule['value']
+        armor_after = max(base_armor, floor) if base_armor is not None else floor
+        armor_change = (armor_after - base_armor) if base_armor is not None else None
 
     # Added attacks
     added_attacks = []
@@ -935,6 +1127,16 @@ def derive_creature(base, template_id, *, name=None, dragonVariety=None,
         added_attacks.append(dict(name='Claw', count=1,
                                   damageDice=attack_rule['table'][size],
                                   note='One claw per hand; full attack uses each.'))
+    elif attack_rule and attack_rule['operation'] == 'hybrid-claw-bite':
+        animal_size = _size_of(base_animal)
+        hybrid_size = size if _SIZE_RANKS.get(size, 4) >= _SIZE_RANKS.get(animal_size, 4) \
+            else animal_size
+        claw, bite = LYCANTHROPE_HYBRID_BY_SIZE.get(
+            hybrid_size, LYCANTHROPE_HYBRID_BY_SIZE['medium'])
+        added_attacks.append(dict(name='Claw', count=2, damageDice=claw,
+                                  note=f'Hybrid form ({hybrid_size}).'))
+        added_attacks.append(dict(name='Bite', damageDice=bite,
+                                  note='Secondary attack; hybrid form.'))
     elif attack_rule and attack_rule['operation'] == 'bite-claw-by-size':
         added_attacks.append(dict(name='Bite', damageDice=HALF_DRAGON_BITE_BY_SIZE[size]))
         claw = HALF_DRAGON_CLAW_BY_SIZE[size]
@@ -956,6 +1158,12 @@ def derive_creature(base, template_id, *, name=None, dragonVariety=None,
         _, adjustment = _band(cr_rule['table'], count)
         cr_after = (base_cr + adjustment) if base_cr is not None else None
         cr_note = f'CR {"" if base_cr is None else _fmt_cr(base_cr)} + {adjustment} by HD.'
+    elif cr_rule.get('operation') == 'by-animal-hd-bands':
+        animal_count = _hit_dice_of(base_animal)[0]
+        adjustment = next(value for start, value in reversed(cr_rule['table'])
+                          if animal_count >= start)
+        cr_after = (base_cr + adjustment) if base_cr is not None else None
+        cr_note = f'CR +{adjustment} (base animal {animal_count} HD).'
     elif cr_rule.get('operation') == 'plus-flat':
         if base_cr is not None:
             cr_after = max(base_cr + cr_rule['value'], Fraction(cr_rule.get('minimum', 0)))
@@ -1007,13 +1215,39 @@ def derive_creature(base, template_id, *, name=None, dragonVariety=None,
         feats=rules.get('feats'),
         grantsSuppressed=(['all skills', 'all feats'] if template_id in ('zombie', 'skeleton')
                           else []),
-        recheckRules=([rules['baseAttack'], rules['saves']] if rules.get('baseAttack')
-                      else []),
+        recheckRules=[entry for entry in (rules.get('baseAttack'), rules.get('saves'))
+                      if entry],
         eligibility=rules['eligibility'],
         eligibilityNotes=notes,
     )
     if dragonVariety:
         record['dragonVariety'] = dragonVariety
+    if rules.get('typeSubtypeAfter'):
+        record['typeSubtypeAfter'] = rules['typeSubtypeAfter']
+    if template_id == 'lycanthrope-common':
+        record['variant'] = variant
+        record['levelAdjustment'] = 3 if variant == 'natural' else 2
+        record['levelAdjustmentNote'] = (
+            'Level adjustment: same as the base creature +2 (afflicted) or +3 '
+            '(natural); in addition, character level increases by the base '
+            "animal's racial Hit Dice.")
+        record['baseAnimal'] = dict(id=base_animal.get('id'),
+                                    name=base_animal.get('name'),
+                                    source=base_animal.get('source'))
+        modifiers = (LYCANTHROPE_ANIMAL_MODIFIERS.get((base_animal.get('name') or '').lower())
+                     or {})
+        if modifiers:
+            record['animalFormAbilityModifiers'] = dict(modifiers)
+        elif _ability_scores_of(base_animal):
+            # The animal's ability score minus 10 or 11, i.e. its standard
+            # ability modifier.
+            record['animalFormAbilityModifiers'] = {
+                ability: (score - 10) // 2
+                for ability, score in _ability_scores_of(base_animal).items()
+                if ability in ('str', 'dex', 'con')}
+            record['eligibilityNotes'].append(
+                'Animal-form physical modifiers computed as the animal ability '
+                'score minus 10 or 11 (standard ability modifiers).')
     return record
 
 
@@ -1152,3 +1386,101 @@ if __name__ == '__main__':
         record = derive_creature(base, args.template_id, name=args.name,
                                  dragonVariety=args.variety)
     print(json.dumps(record, indent=2, ensure_ascii=False))
+
+
+# The 'X Characters' player-facing rules per template (MM sections), typed for
+# the character engine: what changes when the template is a PC/NPC race layer.
+_AS_CHARACTERS = {
+    'half-celestial': dict(
+        familyId='half-celestial-characters',
+        ruleSource=dict(file='MONSTER MANUAL HI.txt', line=209),
+        summary='Half-celestial humanoids often have a character class, preferring '
+                'bard, cleric, fighter, and paladin; nonhumanoids are sometimes '
+                'clerics or paladins. Half-celestial clerics serve good deities.',
+        levelAdjustmentRule='Same as the base creature +4.'),
+    'half-fiend': dict(
+        familyId='half-fiend-characters',
+        ruleSource=dict(file='MONSTER MANUAL HI.txt', line=278),
+        summary='Half-fiends often have a character class, preferring barbarian, '
+                'fighter, and rogue; half-fiend clerics serve evil deities.',
+        levelAdjustmentRule='+4.'),
+    'lich': dict(
+        familyId='lich-characters',
+        ruleSource=dict(file='MONSTER MANUAL JKL.txt', line=345),
+        summary='The process of becoming a lich is unspeakably evil and can be '
+                'undertaken only by a willing character. A lich retains all class '
+                'abilities it had in life.',
+        levelAdjustmentRule='Same as the base creature +4.'),
+    'vampire': dict(
+        familyId='vampire-characters',
+        ruleSource=dict(file='MONSTER MANUAL TUVWXYZ.txt', line=689),
+        summary='Vampires are always evil, which causes characters of certain '
+                'classes to lose some class abilities. Cleric vampires lose the '
+                'ability to turn undead but can rebuke undead; monk and paladin '
+                'vampires lose their class abilities.',
+        levelAdjustmentRule='Same as the base creature +8.'),
+    'lycanthrope-common': dict(
+        familyId='lycanthropes-as-characters',
+        ruleSource=dict(file='MONSTER MANUAL JKL.txt', line=917),
+        summary='Becoming a lycanthrope does not change a character\'s favored '
+                'class but usually changes alignment. Lycanthrope characters '
+                'possess the following racial traits: +2 Wisdom (physical scores '
+                'gain the animal form\'s modifiers in hybrid or animal form); '
+                'low-light vision and scent in any form; animal Hit Dice added for '
+                'race, level, and class; animal skill points (2 + Int mod, minimum '
+                '1, per animal Hit Die); animal feats plus Iron Will; +2 natural '
+                'armor in any form; alternate form, lycanthropic empathy, curse of '
+                'lycanthropy (animal or hybrid form only); damage reduction '
+                '5/silver (afflicted) or 10/silver (natural) in animal or hybrid '
+                'form only; automatic languages as base creature; favored class '
+                'same as base creature.',
+        levelAdjustmentRule='Same as the base creature +2 (afflicted) or +3 '
+                            '(natural), plus the base animal\'s racial Hit Dice to '
+                            'character level.'),
+}
+
+
+def templateDerivationCatalog():
+    """Every 'creating a ...' template as a serializable typed record for
+    dnd-core.json (companions.templateDerivationById): character and encounter
+    engines read these rules and derive templated creatures at will - nothing
+    is pre-generated. Each record carries its ruleSource (the MM template
+    chapter) and, where the MM has one, the 'X Characters' player-race block.
+    """
+    catalog = {}
+    for template_id, rules in sorted(_DERIVATION_RULES.items()):
+        record = dict(id=template_id, name=rules['name'],
+                      templateType=rules['templateType'],
+                      ruleSource=rules['ruleSource'],
+                      eligibility=rules['eligibility'],
+                      namePattern=rules['namePattern'])
+        for key in ('eligibleTypes', 'refusesTypes', 'refusesAlignment',
+                    'requiresIntelligence', 'requiresCharisma', 'requiresBaseAnimal',
+                    'requiresChoice', 'typeAfter', 'typeSubtypeAfter', 'typeChange',
+                    'extraplanarOnMaterial', 'hitDice', 'baseAttack', 'saves',
+                    'naturalArmor', 'addedAttacks', 'addedSpecialAttacks',
+                    'addedSpecialQualities', 'abilityChanges', 'crRule',
+                    'levelAdjustment', 'alignment', 'skills', 'feats',
+                    'otherNotes'):
+            if key in rules and rules[key] is not None:
+                record[key] = rules[key]
+        if template_id in ('half-dragon',):
+            record['dragonVarieties'] = DRAGON_VARIETIES
+        if template_id == 'lycanthrope-common':
+            record['hybridAttacksBySize'] = LYCANTHROPE_HYBRID_BY_SIZE
+            record['animalFormAbilityModifiers'] = LYCANTHROPE_ANIMAL_MODIFIERS
+            record['levelAdjustmentByVariant'] = dict(natural=3, afflicted=2)
+        if template_id in _AS_CHARACTERS:
+            record['asCharacters'] = _AS_CHARACTERS[template_id]
+        catalog[template_id] = _serializable(record)
+    return catalog
+
+
+def _serializable(node):
+    if isinstance(node, Fraction):
+        return f'{node.numerator}/{node.denominator}'
+    if isinstance(node, dict):
+        return {key: _serializable(value) for key, value in node.items()}
+    if isinstance(node, (list, tuple)):
+        return [_serializable(value) for value in node]
+    return node

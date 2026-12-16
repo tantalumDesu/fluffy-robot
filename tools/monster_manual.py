@@ -2011,13 +2011,32 @@ def _race_option(race_id, body, creature, file_name, entry_tail):
                                index=len(traits) + 1, label=parsed['label'], text=text,
                                mechanics=parsed['mechanics'], conditions=[]))
     review_flags = []
+    if not traits:
+        # A characters section the transcription carries as class advice only
+        # (KUO-TOA, LOCATHAH, SAHUAGIN, XILL, and the cloud/fire/frost/storm
+        # giant sections): the MM's racial-trait bullets are absent from the
+        # file. The available facts type; the missing list stays flagged.
+        review_flags.append('racialTraitsAbsentFromTranscription')
+        favored = re.search(r'[Ff]avored class is ([A-Za-z]+)', '\n'.join(body))
+        if favored:
+            name = favored.group(1)
+            state.favored_class = dict(any=False,
+                                       classes=[dict(classId=_slug(name), condition=None)])
     if state.level_adjustment is None:
         # The githyanki and goblin sections print no level-adjustment bullet;
-        # the stat block's Level Adjustment line stands in, flagged.
+        # the stat block's Level Adjustment line stands in, flagged. A dash in
+        # the stat block (cloud giant, storm giant, xill) types as +0 with its
+        # own flag - the value as printed, pending the section's missing
+        # trait bullets.
         if creature.get('levelAdjustment') is None:
-            raise ValueError(f'{race_id}: race option missing a level adjustment')
-        state.level_adjustment = creature['levelAdjustment']
-        review_flags.append('levelAdjustmentFromStatBlock')
+            if (creature.get('levelAdjustmentText') or '') not in _DASH_NONE:
+                raise ValueError(f'{race_id}: race option missing a level adjustment')
+            state.level_adjustment = 0
+            review_flags.append('levelAdjustmentFromStatBlock')
+            review_flags.append('statBlockLevelAdjustmentIsDash')
+        else:
+            state.level_adjustment = creature['levelAdjustment']
+            review_flags.append('levelAdjustmentFromStatBlock')
     if state.racial_hit_dice is None and state.creature_type is None:
         # A race with no racial Hit Dice (the 1st-level-warrior humanoids)
         # takes its creature type from the stat block.
@@ -2036,6 +2055,11 @@ def _race_option(race_id, body, creature, file_name, entry_tail):
         darkvision_trait['specialAbilityRefs'] = [dict(specialAbilityId='darkvision',
                                                        relation='mentions', source='text')]
     levels = state.racial_hit_dice['levels'] if state.racial_hit_dice else 0
+    if state.land_speed is None:
+        speed_match = re.search(r'(\d+) ft\.', creature.get('speedText') or '')
+        if speed_match:
+            state.land_speed = int(speed_match.group(1))
+            review_flags.append('speedFromStatBlock')
     speed = dict(landFeet=state.land_speed, exceptions=[])
     if state.fly is not None:
         speed.update(flyFeet=state.fly['feet'], flyManeuverability=state.fly['maneuverability'])
@@ -2112,13 +2136,27 @@ def catalog(lines, file_name):
     # 'X CHARACTERS' sections stay prose, never a second race option.
     core_races = {_slug(line) for line in lines('RACES.txt')
                   if line.strip() and line.strip().isupper()}
-    for heading, entry_line, body in _entries(text):
+    entries = list(_entries(text))
+    # Stems whose race section carries the racial-trait bullets; a prose-only
+    # sibling (GNOLL CHARACTERS beside GNOLLS AS CHARACTERS) never overrides
+    # them, and prose-only sections never override each other.
+    bulleted_stems = set()
+    for heading, _, body in entries:
+        match = _RACE_SECTION.match(heading) or _BARE_RACE_SECTION.match(heading)
+        if match and any('possess the following racial traits' in line for line in body):
+            stem = match.group(1)
+            bulleted_stems.add(_slug(stem))
+            if stem.endswith('S'):
+                bulleted_stems.add(_slug(stem[:-1]))
+    for heading, entry_line, body in entries:
         race_match = _RACE_SECTION.match(heading)
         bare_match = _BARE_RACE_SECTION.match(heading)
+        has_bullets = any('possess the following racial traits' in line for line in body)
         if (race_match is None and bare_match is not None
                 and _slug(bare_match.group(1)) in creatures
                 and _slug(bare_match.group(1)) not in core_races
-                and any('possess the following racial traits' in line for line in body)):
+                and (has_bullets
+                     or _slug(bare_match.group(1)) not in bulleted_stems)):
             race_match = bare_match
         if race_match:
             stem = race_match.group(1)
