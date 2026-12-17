@@ -126,6 +126,15 @@ owner picks this up.
   party; they do not generate or run wilderness encounters. The owner has supplementary source
   material in hand (2026-12-16); intake candidates are listed under Later source intake.
 
+### Player-to-player aid for skill checks and spells (SPECIAL ATTACKS.txt:23)
+
+The corpus's Aid Another prose lets the standard action "help a friend in other ways, such as when
+he is affected by a spell, or to assist another character's skill check" but states **no bonus** for
+those uses (the combat use prints +2 attack or +2 AC). The published SRD text gives a +2
+circumstance bonus on the assisted skill check. `tools/player_interactions.aid_skill_check` records
+the assist with the bonus the DM sets (None by default). If the owner rules the printed +2 applies
+to skill assists, the helper can default it — until then nothing is invented.
+
 ### Later source intake
 
 Epic magic-item rules and tables are delivered (CREATING EPIC MAGIC ITEMS.txt is typed and audited;

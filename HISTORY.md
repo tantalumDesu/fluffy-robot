@@ -8,6 +8,28 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — Game saves and player-to-player interaction
+
+- **DM campaign file** (`campaign_save.py`): `save_campaign_file`/`load_campaign_file` at the file
+  boundary, indented key-stable JSON for hand editing, schema bumped to 2 with the registered 1→2
+  migration (the DM-prep records) in `CAMPAIGN_MIGRATIONS`; caller migration steps compose over the
+  registered ones. The composed ledger — prep, custom definitions, campaign setup, named NPCs,
+  rulings, clock, custody — is the DM game save.
+- **Player files** (`tools/player_save.py`): the portable player half per the integration guide's
+  save-format note — build (race, ability scores, ordered level choices, rule variants, languages),
+  actors (character + animal companion, familiar, mount, beast of burden with master links and
+  mutable state), and the inventory custody slice (containers, equipment, purses, mount links;
+  vehicles are items with `vehicleAssignments`). Fail-closed validation against the core;
+  `save_players_json`/`load_players_json` round-trip the editable envelope;
+  `apply_players_to_ledger` imports authored players without overwriting play.
+- **Player-to-player interaction** (`tools/player_interactions.py`): `aid_another` types the printed
+  combat rule (SPECIAL ATTACKS.txt — attack vs AC 10, +2 attack or +2 AC vs that opponent, window to
+  the helper's next turn, similar bonuses stack); `aid_skill_check` records skill assists with the
+  DM-set bonus (the corpus states none — source question logged); `cast_on_ally` resolves buffs on
+  the recipient's sheet; `swap_items` exchanges ownership in one custody transition. The DM-screen
+  policy governs all of it: player-rolled actions resolve directly, receipts stay DM-vetoable.
+- 18 new tests (campaign save migration/file, player save, player interactions); full suite green.
+
 ## 2026-12-16 — DM prep foundations: setup, named NPCs, custom definitions, encounter prep
 
 - Two owner rulings recorded (pending-rules, README): the project is **TotM-only** — no grid or map

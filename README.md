@@ -53,7 +53,10 @@ machine inventory across one ledger, clock, effects pipeline, and receipt space 
 naming only what the repository has. DM-prep layers build on the ledger: the session-zero campaign
 setup with its content allowlists (`campaign_setup.py`), the named NPC roster, DM-authored custom
 item, spell, and effect definitions (`custom_definitions.py`), and printed-table encounter prep
-(`encounter_prep.py`).
+(`encounter_prep.py`). Both halves of the game persist as editable JSON with fail-closed
+schema-versioned envelopes: the DM campaign file (`campaign_save.py`) and the portable player files
+(`player_save.py`) — builds, entourage actors, and inventory — and player sheets interact directly
+through typed receipts (`player_interactions.py`): aid another, allies' buffs, and item swaps.
 
 ## Treasure generation
 

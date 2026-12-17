@@ -1707,6 +1707,46 @@ player boundary.
   the pair rule). `record_encounter_prep(ledger, plan, reason=...)` stores the plan DM-side. Prep is
   not a result: no roll happens until the DM runs the encounter.
 
+## Game saves: the DM campaign file and the player files
+
+Both halves of the game save to editable JSON — save, edit, load, play — with fail-closed
+schema-versioned envelopes.
+
+- **The DM campaign file** (`campaign_save.py`) snapshots the composed ledger — party roster,
+  custody, clock, XP and purchase records, encounters, rulings, and all the DM-prep records (setup,
+  named NPCs, custom definitions, encounter preps). `save_campaign_file(ledger, path)` /
+  `load_campaign_file(path)` are the file boundary; `save_campaign_json` writes indented, key-stable
+  JSON so hand edits load back. The schema is versioned and migrations are registered steps
+  (`CAMPAIGN_MIGRATIONS`); caller steps compose over them and any unregistered version refuses.
+  Mid-fight saves ride along in the envelope's `openEncounters` slot.
+- **The player files** (`player_save.py`) are the portable player half, recording inputs not cached
+  totals (the save-format note above): a build (race, ability scores, ordered level choices, enabled
+  rule variants, languages), the actors (the character plus linked animal companion, familiar,
+  mount, and beast of burden, each with role, master link, and mutable state), and the inventory
+  custody slice (items, carriers, containers, equipment assignments, purses, mount links; vehicles
+  are items whose pullers ride in `vehicleAssignments`). `player_record` validates fail-closed
+  against the core (unknown races, variants, or roles refuse; entourage actors must name their
+  master; exactly one character lead per player); `save_players_json` / `load_players_json`
+  round-trip the editable envelope; `apply_players_to_ledger(core, ledger, players)` imports
+  authored players into a campaign (party roster and custody merge; nothing existing is
+  overwritten).
+
+## Player-to-player interaction
+
+Sheets interact directly through typed receipts (`player_interactions.py`); the DM-screen policy
+holds — these rolls are the players' own, so they may resolve directly, but a receipt is a confirmed
+record the DM can veto or fudge before anything is applied.
+
+- **Aid another** (`aid_another`, SPECIAL ATTACKS.txt): the helper's attack roll against AC 10; on
+  success the ally gains a +2 bonus on the ally's next attack roll against that opponent or a +2
+  bonus to AC against that opponent's next attack (the helper's choice), until the beginning of the
+  helper's next turn; similar bonuses stack (`stacked_aid_bonus`). Skill assists (`aid_skill_check`)
+  record the printed action with the DM-set bonus — the corpus states no number for that use.
+- **Spell buffs on allies** (`cast_on_ally`): the casting resolves on the _recipient's_ actor state,
+  the ordinary `apply_cast` path — the typed effect lands on the ally's sheet.
+- **Item swaps** (`swap_items`): two `transfer_item` moves in one custody transition — carrier and
+  owner change, the stack is never duplicated, and a refused swap changes nothing.
+
 ## Cleric domains
 
 `DOMAINS.txt` states an alignment prerequisite line for the seventeen gated domains; every other

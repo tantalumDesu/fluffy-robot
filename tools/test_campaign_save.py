@@ -214,3 +214,46 @@ class MigrationHookTest(TestCase):
         two_back = dict(campaignSaveSchema=-1, campaign=self.campaign)
         with self.assertRaisesRegex(ValueError, 'No migration path from campaign save schema 0'):
             load_campaign(two_back, migrations={-1: lambda campaign: campaign, 0: None})
+
+
+class RegisteredStepAndFileTest(TestCase):
+    """The registered 1-to-2 step and the file helpers."""
+
+    def setUp(self):
+        from tools.campaign_ledger import new_campaign_ledger
+
+        self.campaign = new_campaign_ledger(day_id=3)
+
+    def test_a_schema_one_save_migrates_with_the_registered_step(self):
+        legacy = save_campaign(self.campaign)
+        for key in ('npcsById', 'encounterPreps', 'customSpellsById', 'customEffects', 'setup'):
+            del legacy['campaign'][key]
+        legacy['campaignSaveSchema'] = 1
+        loaded, encounters = load_campaign(legacy)
+        self.assertEqual(loaded['npcsById'], {})
+        self.assertIsNone(loaded['setup'])
+        self.assertEqual(loaded['customEffects'], [])
+        self.assertEqual(encounters, [])
+
+    def test_the_json_document_is_editable(self):
+        document = save_campaign_json(self.campaign)
+        self.assertIn('\n', document)
+        edited = document.replace('"day_id"', '"day_id"')
+        loaded, _ = load_campaign_json(edited)
+        self.assertEqual(loaded['clock'], self.campaign['clock'])
+
+    def test_the_file_helpers_round_trip(self):
+        import os
+        import tempfile
+
+        from tools.campaign_save import load_campaign_file, save_campaign_file
+
+        handle, path = tempfile.mkstemp(suffix='.json')
+        os.close(handle)
+        try:
+            save_campaign_file(self.campaign, path)
+            loaded, encounters = load_campaign_file(path)
+            self.assertEqual(loaded, self.campaign)
+            self.assertEqual(encounters, [])
+        finally:
+            os.remove(path)
