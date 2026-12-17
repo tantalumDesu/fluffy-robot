@@ -8,6 +8,32 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — DM prep foundations: setup, named NPCs, custom definitions, encounter prep
+
+- Two owner rulings recorded (pending-rules, README): the project is **TotM-only** — no grid or map
+  geometry will be modeled — and every roll or effect the player did not explicitly roll is **pushed
+  to the DM before any result reaches a player**, so the DM can fudge behind the digital DM screen.
+  The combat-engine boundary task is now bounded by these.
+- **Campaign setup** (`tools/campaign_setup.py`): the session-zero profile — allowed canon sources,
+  playable races/classes, rules variants, the pantheon (campaign deities and alignments), and the
+  starting location/environment — with fail-closed allowlists (`check_allowed`/`assert_allowed`).
+  Stored DM-side via `set_campaign_setup`.
+- **Named NPC ledger** (`campaign_ledger.add_named_npc`/`update_named_npc`): the DM's roster of
+  campaign characters with canon race/class/alignment references validated, CR as the DM states it
+  (number or printed label), role/attitude/location/status/notes. DM-side only.
+- **Custom definitions** (`tools/custom_definitions.py`): DM-authored items (text properties,
+  resolving through `effective_item_core` like catalogue items), spells (definition records for
+  table adjudication), and effects (DM-confirmed numeric adjustments per actor plus adjudicated
+  text). `custom:` keys cannot shadow canon; nothing enters the shared catalogue.
+- **Encounter prep** (`tools/encounter_prep.py`): printed-table encounter plans from a monster
+  roster — Table 3-1 encounter levels, Table 3-2 difficulty, the six-step XP preview — with explicit
+  `adHoc` flags for every roster the printed tables do not support. `record_encounter_prep` stores
+  plans DM-side; prep makes no rolls.
+- Ledgers refreshed: pending-rules.md stale entries corrected (EL/XP tables and epic magic items are
+  delivered), hirelings explicitly parked per the owner, SS derivations deferred with the automation
+  note, and candidate supplementary intakes listed under the standing scope rule. 27 new tests; full
+  suite green.
+
 ## 2026-12-16 — Epic rules: full ingestion audit and the cohort table typed
 
 - Audited every EPIC `*.txt` ingestion end to end: all 18 canon files map to typed homes (154 epic

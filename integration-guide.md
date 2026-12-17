@@ -1671,6 +1671,42 @@ authority, and its receipts pass through verbatim with the operation and attempt
   carrying a crafting job, the boots of speed's timed power, and the boundary holding at the end —
   using nothing but fixtures each slice test already pins.
 
+## DM prep: campaign setup, named NPCs, custom definitions, and encounter prep
+
+These layers are campaign state the DM authors — never canon — and every record stays DM-side of the
+player boundary.
+
+- **Campaign setup** (`campaign_setup.py`) is the session-zero profile: `new_campaign_setup` records
+  the campaign name, the allowed canon sources, playable races and classes, rules variants (ids from
+  `rulesets.optionsById` or `characterOptions.variantsById`), the pantheon (campaign deities and
+  their alignments), and the starting location and environment. `check_allowed` / `assert_allowed`
+  validate character or table choices against the allowlists — fail-closed, so an unknown race,
+  class, variant, source, or alignment is a violation, never a silent pass. An allowlist of `None`
+  allows the full core; an empty allowlist allows nothing.
+  `campaign_ledger.set_campaign_setup(core, ledger, setup)` validates and stores it.
+- **Named NPCs** (`campaign_ledger.add_named_npc` / `update_named_npc`) are the DM's roster of
+  campaign characters: name, optional canon race/class levels, CR as the DM states it (a number or a
+  printed label such as `'1/2'`), alignment, role, attitude, location, status, and notes. Race,
+  class, and alignment references validate against the core; invented names are the DM's own.
+- **Custom definitions** (`custom_definitions.py`) hold DM-authored content outside the shared
+  catalogue. `define_custom_item` records an item's name, description, and text properties (its
+  numeric effects reach a sheet only as DM-confirmed adjustments — the standing policy) and resolves
+  through `composed_items.effective_item_core` like any catalogue item, so custody, equip, and grant
+  flows accept it. `define_custom_spell` records a spell definition (school, level, and the ordinary
+  text fields) for table adjudication. `record_custom_effect` records a DM-confirmed effect: the
+  adjudicated text, its targets and duration, and the confirmed numeric adjustments per actor
+  ({`statId`, `amount`, `stacking`}); recording them is the DM confirming the numbers, so the caller
+  may apply them through the ordinary effect machinery. Keys are `custom:` ids that cannot shadow
+  canon.
+- **Encounter prep** (`encounter_prep.py`) composes printed-table plans before play.
+  `prep_encounter(core, partyLevel=..., roster=[{monsterId, count}])` resolves the roster against
+  `companions.monstersById`, computes the printed encounter levels (uniform groups through Table 3-1
+  cells, a lone mixed pair through the printed Mixed Pair rule), the Table 3-2 difficulty per EL,
+  and the printed six-step XP preview — and flags `adHoc` with a reason for every roster the printed
+  tables do not support (groups of thirteen or more, pairs more than two CRs apart, groups beyond
+  the pair rule). `record_encounter_prep(ledger, plan, reason=...)` stores the plan DM-side. Prep is
+  not a result: no roll happens until the DM runs the encounter.
+
 ## Cleric domains
 
 `DOMAINS.txt` states an alignment prerequisite line for the seventeen gated domains; every other

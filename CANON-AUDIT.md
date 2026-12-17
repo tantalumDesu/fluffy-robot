@@ -215,7 +215,9 @@ owner adjudication.
    Species framework baseline now derives the stats (flagged `racialTraitsDerivedFromSavageSpecies`,
    favored class typed from prose); the flag records that the values are derived, not printed.
    Adjudicate the derived values as the working baseline (or call out the oddities), or supply the
-   missing bullets - a printed example replaces the derivation.
+   missing bullets - a printed example replaces the derivation. **Owner note 2026-12-16:** deferred
+   — the owner will return to this later; the decision-making process could probably be automated to
+   an extent, but not with the current implementation.
 2. **Dash level adjustments in stat blocks.** The cloud giant, storm giant, and xill stat blocks
    print `Level Adjustment: -`. Typed as level adjustment 0 with `statBlockLevelAdjustmentIsDash` on
    the race record. Confirm that reading, or state the intended value.

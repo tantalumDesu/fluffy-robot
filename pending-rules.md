@@ -93,31 +93,56 @@ ledger, at which point it takes effect. See [item lifecycle](item-lifecycle.md).
 ### Hireling and follower economy
 
 The cohort XP rules and the HIRELINGS daily-wage table are transcribed. The owner has deliberately
-left the economy open until a design settles. Still undecided: danger pay; the distinction between
+left the economy open until a design settles (owner note 2026-12-16: no system in mind yet — the
+topic is parked until the owner returns to it). Still undecided: danger pay; the distinction between
 followers and hirelings; and which NPC classes qualify for hireling roles. Do not extend the wage
 table or build the economy until these decisions land. Existing cohort rounding, roster, custody,
 purchase, and award rulings are recorded in [HISTORY.md](HISTORY.md).
 
+### Savage Species derivation adjudication — deferred 2026-12-16
+
+The owner will return to the nine derived racial baselines and the held stat-block questions later:
+the decision-making process could probably be automated to an extent, but not with the current
+implementation. The derived values stay in place flagged as derived; nothing new derives until the
+owner picks this up.
+
 ### Encounter and combat scope
 
-- **Encounter difficulty, selection, and XP awards:** the Monster Manual corpus has 479 creature
-  records with typed challenge ratings, and `TREASURE TABLES.txt` now supplies encounter treasure
-  values and loot tables. The separate DMG Encounter Levels and Experience Point Awards tables are
-  still not transcribed, so the encounter generator/manager must wait for those sources; do not
-  invent the scaling or award formula.
+- **Encounter difficulty, selection, and XP awards (DELIVERED):** the DMG Experience Point Awards
+  (2–6), Encounter Numbers (3–1), and Encounter Difficulty (3–2) tables, plus the epic ELH Tables
+  3–8/3–9, are transcribed and typed (`mechanics.experienceAwards`, `mechanics.encounterLevels`,
+  `mechanics.epicExperienceAwards`, `mechanics.epicEncounterNumbers`); `tools/experience.py` runs
+  them and `tools/encounter_prep.py` builds prep plans from them. Random encounter tables by
+  terrain, hazard resolution, and journey pacing still have no supporting source tables.
 - **Unified turn-driven combat engine:** initiative, action budgets, attack resolution, maneuvers,
   encounter membership, and condition machinery exist, but there is no single turn-by-turn resolver.
-  Whether to build that wider engine, and what decisions stay DM-mediated, remains a design choice.
+  Two owner rulings now bound the choice (2026-12-16): the project is **TotM-only — no grid or map
+  geometry will ever be modeled** (the owner DMs purely theater-of-the-mind), and **any roll or
+  effect the player did not explicitly roll is pushed to the DM before any result reaches a player,
+  so the DM can fudge behind the digital DM screen**. What remains open is which reactions and world
+  facts a future resolver computes versus what stays DM-mediated.
 - **Overland encounter and travel pacing:** random encounter tables, hazard resolution, and journey
   pacing have no supporting source tables or settled design. Current movement helpers move the
-  party; they do not generate or run wilderness encounters.
+  party; they do not generate or run wilderness encounters. The owner has supplementary source
+  material in hand (2026-12-16); intake candidates are listed under Later source intake.
 
 ### Later source intake
 
-Epic magic-item rules and tables remain untranscribed. Until the owner supplies the canon text, keep
-unsupported mechanics reference-only rather than inferring them from ordinary magic-item rules.
-Cursed-item and artifact creation are ruled out of scope; their existing descriptions and workflows
-remain in the core. See [HISTORY.md](HISTORY.md) for that scope ruling.
+Epic magic-item rules and tables are delivered (CREATING EPIC MAGIC ITEMS.txt is typed and audited;
+see EPIC-MAGIC-ITEMS-AUDIT.md). Cursed-item and artifact creation are ruled out of scope; their
+existing descriptions and workflows remain in the core. See [HISTORY.md](HISTORY.md) for that scope
+ruling.
+
+Candidate supplementary intake (owner has material in hand, 2026-12-16). The standing scope rule
+governs every candidate: no firm campaign identity — named settings, nations, deities,
+organisations, and setting-proprietary nouns stay out, and core-rulebook concepts remain the
+vocabulary. Strongest candidates for the DM-side gaps (traps, obstacles, overland encounters,
+weather, campaign setup): Dungeonscape (dungeon traps and hazards), Frostburn/Sandstorm/Stormwrack
+(environment, weather, terrain hazards), the Dungeon Master's Guide II (traps, NPC and adventure
+tools), the Rules Compendium (consolidated rulings — as a clarification layer beside the transcribed
+core printings, not a replacement), Unearthed Arcana (rules variants for the campaign-setup
+allowlists), and Deities & Demigods (deity-building mechanics only; named pantheons are campaign
+state, never canon). Every intake is task-authorized and DM-verified like the earlier ones.
 
 ## Bestiary decisions awaiting adjudication or source confirmation
 
