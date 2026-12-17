@@ -8,6 +8,19 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — Epic rules: full ingestion audit and the cohort table typed
+
+- Audited every EPIC `*.txt` ingestion end to end: all 18 canon files map to typed homes (154 epic
+  feats + the 154-row epic feat table; 46 epic spells; 24 epic seeds; 11 core-class epic
+  progressions; 11 epic prestige progressions with joined bonus feat lists; epic skills, monsters,
+  encounters, experience awards, save/attack bonuses, and the full epic magic item catalog).
+- Typed the one remaining raw table: `feats.epicUpdate.exampleSpecialEpicCohorts` (Example Special
+  Epic Cohorts, 16 rows) now sits beside Epic Leadership as a structured table; the feat description
+  keeps its prose only. Pinned in `test_epic_handbook_update`.
+- Corrected the stale EPIC-MAGIC-ITEMS-AUDIT slice-plan state column (slices 2–7 all typed; the plan
+  still said `pending`) and recorded the cohort-table typing in EPIC-HANDBOOK-UPDATE-AUDIT. Gates:
+  3,048 tests, canon format, docs format all green.
+
 ## 2026-12-16 — Savage Species baseline derives the nine canon-gap race stat blocks
 
 Asked to turn the transcribed Savage Species chapter 2 rules (MONSTER CHARACTERS.txt) into a script,

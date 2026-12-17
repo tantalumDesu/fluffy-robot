@@ -313499,6 +313499,99 @@
       "eliminatedFeat": "Beast Wild Shape",
       "intro": "Many epic feats from the Epic Level Handbook have undergone revision to their prerequisites or benefits. These feats are listed in Table: New or Revised Epic Feats. Two epic feats have received name changes. Beast Companion is now called Magical Beast Companion (see below), and Trap Sense is now called Epic Trapfinding. A single epic feat, Beast Wild Shape, has been eliminated from the game, since the beast type no longer exists. Beast Wild Shape is no longer a prerequisite for any feat, including the following epic feats from Epic Level Handbook: Beast Companion (now known as Magical Beast Companion, see below), Dragon Wild Shape, Magical Beast Wild Shape, Plant Wild Shape, Vermin Wild Shape.",
       "nonepicIntro": "All non-epic feats that appeared in the Epic Level Handbook now appear either in the Player's Handbook or the Monster Manual, with the exception of Improved Flyby Attack (see below). Consult those books for the revised versions of those feats.",
+      "exampleSpecialEpicCohorts": {
+        "source": {
+          "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+          "line": 224
+        },
+        "columns": [
+          "Creature",
+          "Alignment",
+          "Level Equivalent"
+        ],
+        "rows": [
+          {
+            "creature": "Angel, astral deva",
+            "alignment": "Any good",
+            "levelEquivalent": "20th"
+          },
+          {
+            "creature": "Couatl",
+            "alignment": "Lawful good",
+            "levelEquivalent": "16th"
+          },
+          {
+            "creature": "Dragon, ancient silver",
+            "alignment": "Lawful good",
+            "levelEquivalent": "42nd"
+          },
+          {
+            "creature": "Giant, cloud",
+            "alignment": "Neutral good",
+            "levelEquivalent": "24th"
+          },
+          {
+            "creature": "Eladrin, ghaele",
+            "alignment": "Chaotic good",
+            "levelEquivalent": "20th"
+          },
+          {
+            "creature": "Dragon, wyrm brass",
+            "alignment": "Chaotic good",
+            "levelEquivalent": "42nd"
+          },
+          {
+            "creature": "Giant, storm",
+            "alignment": "Chaotic good",
+            "levelEquivalent": "28th"
+          },
+          {
+            "creature": "Dragon turtle",
+            "alignment": "Neutral",
+            "levelEquivalent": "21st"
+          },
+          {
+            "creature": "Hydra, 12-headed",
+            "alignment": "Neutral",
+            "levelEquivalent": "19th"
+          },
+          {
+            "creature": "Roc",
+            "alignment": "Neutral",
+            "levelEquivalent": "23rd"
+          },
+          {
+            "creature": "Devil, ice (gelugon)",
+            "alignment": "Lawful evil",
+            "levelEquivalent": "21st"
+          },
+          {
+            "creature": "Dragon, ancient green",
+            "alignment": "Lawful evil",
+            "levelEquivalent": "40th"
+          },
+          {
+            "creature": "Giant, cloud",
+            "alignment": "Neutral evil",
+            "levelEquivalent": "24th"
+          },
+          {
+            "creature": "Demon, glabrezu",
+            "alignment": "Chaotic evil",
+            "levelEquivalent": "23rd"
+          },
+          {
+            "creature": "Demon, succubus",
+            "alignment": "Chaotic evil",
+            "levelEquivalent": "12th"
+          },
+          {
+            "creature": "Dragon, wyrm white",
+            "alignment": "Chaotic evil",
+            "levelEquivalent": "41st"
+          }
+        ]
+      },
       "revisedById": {
         "epic-inspiration": {
           "name": "Epic Inspiration",
@@ -313521,7 +313614,7 @@
             "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
             "line": 221
           },
-          "description": "Use the information on effective character level given in the Monster Manual and Savage Species to determine level equivalents for cohorts not included on this table of examples.\nTABLE: EXAMPLE SPECIAL EPIC COHORTS\nCreature\tAlignment\tLevel Equivalent\nAngel, astral deva\tAny good\t20th\nCouatl\tLawful good\t16th\nDragon, ancient silver\tLawful good\t42nd\nGiant, cloud\tNeutral good\t24th\nEladrin, ghaele\tChaotic good\t20th\nDragon, wyrm brass\tChaotic good\t42nd\nGiant, storm\tChaotic good\t28th\nDragon turtle\tNeutral\t21st\nHydra, 12-headed\tNeutral\t19th\nRoc\tNeutral\t23rd\nDevil, ice (gelugon)\tLawful evil\t21st\nDragon, ancient green\tLawful evil\t40th\nGiant, cloud\tNeutral evil\t24th\nDemon, glabrezu\tChaotic evil\t23rd\nDemon, succubus\tChaotic evil\t12th\nDragon, wyrm white\tChaotic evil\t41st"
+          "description": "Use the information on effective character level given in the Monster Manual and Savage Species to determine level equivalents for cohorts not included on this table of examples."
         },
         "holy-strike": {
           "name": "Holy Strike",

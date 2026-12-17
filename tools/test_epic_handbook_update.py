@@ -141,5 +141,35 @@ class ConversionTableTest(unittest.TestCase):
         self.assertEqual(ambidexterity['foldedInto'], 'Two-Weapon Fighting')
 
 
+class ExampleSpecialEpicCohortsTest(unittest.TestCase):
+    """The printed cohort example table types beside Epic Leadership."""
+
+    def setUp(self):
+        self.cohorts = CORE['feats']['epicUpdate']['exampleSpecialEpicCohorts']
+
+    def test_the_table_types_with_printed_rows(self):
+        self.assertEqual(self.cohorts['columns'],
+                         ['Creature', 'Alignment', 'Level Equivalent'])
+        rows = self.cohorts['rows']
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(rows[0], dict(creature='Angel, astral deva', alignment='Any good',
+                                       levelEquivalent='20th'))
+        self.assertEqual(rows[-1], dict(creature='Dragon, wyrm white', alignment='Chaotic evil',
+                                        levelEquivalent='41st'))
+        self.assertEqual([row for row in rows if row['creature'] == 'Giant, cloud'],
+                         [dict(creature='Giant, cloud', alignment='Neutral good',
+                               levelEquivalent='24th'),
+                          dict(creature='Giant, cloud', alignment='Neutral evil',
+                               levelEquivalent='24th')])
+        self.assertEqual([row['levelEquivalent'] for row in rows
+                          if row['creature'] == 'Dragon, wyrm brass'], ['42nd'])
+
+    def test_the_feat_text_keeps_only_its_prose(self):
+        leadership = CORE['feats']['epicUpdate']['revisedById']['epic-leadership']
+        self.assertNotIn('TABLE:', leadership['description'])
+        self.assertIn('effective character level', leadership['description'])
+        self.assertTrue(leadership['description'].startswith('Use the information'))
+
+
 if __name__ == '__main__':
     unittest.main()

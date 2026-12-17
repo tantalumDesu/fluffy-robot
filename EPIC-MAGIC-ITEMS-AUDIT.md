@@ -20,12 +20,15 @@ markers carried into table cells (e.g. `+1 shield 1`, `Market Price 1`).
 | Slice | Content (line ranges into the canon file)                                                                                               | Typed home                                 | State               |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------- |
 | 1     | Creation process: CASTER LEVEL (:4), PREREQUISITES (:7), MARKET PRICE (:10), EXPERIENCE POINT COST (:13), MAGIC ITEM DESCRIPTIONS (:16) | `inventory.magicItemCreation.epicCrafting` | **done 2026-12-15** |
-| 2     | RANDOM EPIC MAGIC ITEMS (:19): procedure, special-quality d% tables, Table 4–1                                                          | typed tables                               | pending             |
-| 3     | ARMOR (:54): Tables 4–2…4–8, epic armor/shield abilities                                                                                | item tables/abilities                      | pending             |
-| 4     | WEAPONS (:284): Tables 4–9…4–17, weapon properties                                                                                      | item tables/abilities                      | pending             |
-| 5     | RINGS (:607), RODS (:680), SCROLLS (:788), STAFFS (:1022), WONDROUS ITEMS (:1129): Tables 4–18…4–25 + named items                       | creation pricing/items                     | pending             |
-| 6     | INTELLIGENT ITEMS (:1223): price modifier, alignment, communication, abilities tables, special purposes, ego                            | `inventory.intelligentItemRules`           | pending             |
-| 7     | ARTIFACTS (:1459): MINOR (:1462), MAJOR (:1504)                                                                                         | `inventory.artifactsById`                  | pending             |
+| 2     | RANDOM EPIC MAGIC ITEMS (:19): procedure, special-quality d% tables, Table 4–1                                                          | typed tables                               | done                |
+| 3     | ARMOR (:54): Tables 4–2…4–8, epic armor/shield abilities                                                                                | item tables/abilities                      | done                |
+| 4     | WEAPONS (:284): Tables 4–9…4–17, weapon properties                                                                                      | item tables/abilities                      | done                |
+| 5     | RINGS (:607), RODS (:680), SCROLLS (:788), STAFFS (:1022), WONDROUS ITEMS (:1129): Tables 4–18…4–25 + named items                       | creation pricing/items                     | done                |
+| 6     | INTELLIGENT ITEMS (:1223): price modifier, alignment, communication, abilities tables, special purposes, ego                            | `inventory.intelligentItemRules`           | done                |
+| 7     | ARTIFACTS (:1459): MINOR (:1462), MAJOR (:1504)                                                                                         | `inventory.artifactsById`                  | done                |
+
+State column updated 2026-12-16 in the epic audit: every slice is typed (each slice section below
+records its typed facts); the stale `pending` markers were corrected here, not in the core.
 
 ## Slice 7 — typed facts (`inventory.artifactsById`)
 
