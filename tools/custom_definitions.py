@@ -98,6 +98,7 @@ def custom_spell_record(*, name, description, spellLevel=None, **fields):
 def define_custom_spell(ledger, **spec):
     """Record one DM-authored spell on the ledger; returns ``(ledger, key)``."""
     from .campaign_ledger import _require_ledger
+    from .content_provenance import record_content
 
     _require_ledger(ledger)
     record = custom_spell_record(**spec)
@@ -105,6 +106,9 @@ def define_custom_spell(ledger, **spec):
     spells = out.setdefault('customSpellsById', {})
     key = _custom_key()
     spells[key] = record
+    out = record_content(out, subjects=[
+        dict(kind='spell', id=key, name=record['name'], origin='campaign', sources=())],
+        how='definition')
     return out, key
 
 

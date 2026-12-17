@@ -160,3 +160,42 @@ def assert_allowed(core, setup, **choices):
     if violations:
         raise ValueError('; '.join(violations))
     return setup
+
+
+def check_content_allowed(core, setup, *, content, inventory=None):
+    """Violations for content whose provenance the table's setup does not allow.
+
+    ``content`` is an iterable of ``(kind, id)`` pairs or resolved subject
+    dicts (the content log's shape). Campaign-authored content is the DM's
+    own and always passes; canon content whose source files fall outside
+    ``allowedSourceFiles`` — or whose provenance cannot be resolved at all —
+    is a violation. An empty list means every subject passes.
+    """
+    from .content_provenance import content_provenance
+
+    validate_campaign_setup(core, setup)
+    allowed = setup.get('allowedSourceFiles')
+    violations = []
+    for subject in content:
+        try:
+            if isinstance(subject, dict) and 'kind' in subject and 'id' in subject:
+                entry = dict(subject)
+                entry.setdefault('origin', 'canon')
+                entry.setdefault('sources', ())
+            else:
+                kind, content_id = subject
+                entry = content_provenance(core, kind, content_id, inventory=inventory)
+        except ValueError as error:
+            violations.append(str(error))
+            continue
+        if entry.get('origin') != 'canon' or allowed is None:
+            continue
+        files = sorted({s['file'] for s in entry.get('sources') or () if 'file' in s})
+        if not files:
+            violations.append(f"Provenance unknown for {entry['kind']} {entry['id']!r}")
+        for file in files:
+            if file not in allowed:
+                violations.append(
+                    f"Content not allowed at this table: {entry['kind']} {entry['id']!r} "
+                    f'({file})')
+    return violations

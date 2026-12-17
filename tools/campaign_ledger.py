@@ -48,7 +48,7 @@ def new_campaign_ledger(*, day_id=0, clock=None):
                 reveals=[], xpLedger=[], purchases=[], sales=[], treasure=[],
                 activations=[], timePassage=[], encounters=[], rulings=[], leftBehind=[],
                 npcsById={}, encounterPreps=[], customSpellsById={}, customEffects=[],
-                setup=None, nextEntryId=1)
+                setup=None, contentLog=[], nextEntryId=1)
 
 
 def campaign_day(ledger):
@@ -175,6 +175,9 @@ def grant_item(core, ledger, item_id, location, *, owner_id=None, apparent_name=
         else:
             presented = 'Unidentified item'
         updated['inventory'] = set_loot_appearance(updated['inventory'], key, presented)
+    from .content_provenance import record_content
+    updated = record_content(updated, core, subjects=[('item', item_id)], how='grant',
+                             inventory=updated['inventory'])
     return updated, key
 
 

@@ -8,6 +8,24 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — Content provenance: the campaign content log
+
+- Because the DM can disinclude content (the campaign setup's source allowlists), content now logs
+  where it came from as it enters play. `tools/content_provenance.py` resolves any item, feat,
+  spell, monster, race, or class to its printed provenance (file and line where the record carries
+  one; the bare `file` on spells/classes; the string `source` on races) — campaign-authored
+  definitions resolve with origin `campaign`.
+- The DM-side `ledger['contentLog']` records one entry per event, and the ordinary entry points log
+  themselves: `grant_item` (grants), `apply_players_to_ledger` (imported races/classes, deduped),
+  `record_encounter_prep` (each monster — the prep roster carries provenance resolved at prep time),
+  `define_custom_spell` (definitions). `record_content` logs anything else; `logged_subjects` is the
+  audit read.
+- `campaign_setup.check_content_allowed` cross-checks content against the source allowlist:
+  campaign-authored content passes; canon content from a disallowed source — or with no resolvable
+  provenance — is a violation.
+- Campaign save schema 3 with the registered 2→3 migration (the content log). 12 new tests; full
+  suite green.
+
 ## 2026-12-16 — Game saves and player-to-player interaction
 
 - **DM campaign file** (`campaign_save.py`): `save_campaign_file`/`load_campaign_file` at the file
