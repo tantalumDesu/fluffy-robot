@@ -8,6 +8,54 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — Game saves and player-to-player interaction
+
+- **DM campaign file** (`campaign_save.py`): `save_campaign_file`/`load_campaign_file` at the file
+  boundary, indented key-stable JSON for hand editing, schema bumped to 2 with the registered 1→2
+  migration (the DM-prep records) in `CAMPAIGN_MIGRATIONS`; caller migration steps compose over the
+  registered ones. The composed ledger — prep, custom definitions, campaign setup, named NPCs,
+  rulings, clock, custody — is the DM game save.
+- **Player files** (`tools/player_save.py`): the portable player half per the integration guide's
+  save-format note — build (race, ability scores, ordered level choices, rule variants, languages),
+  actors (character + animal companion, familiar, mount, beast of burden with master links and
+  mutable state), and the inventory custody slice (containers, equipment, purses, mount links;
+  vehicles are items with `vehicleAssignments`). Fail-closed validation against the core;
+  `save_players_json`/`load_players_json` round-trip the editable envelope;
+  `apply_players_to_ledger` imports authored players without overwriting play.
+- **Player-to-player interaction** (`tools/player_interactions.py`): `aid_another` types the printed
+  combat rule (SPECIAL ATTACKS.txt — attack vs AC 10, +2 attack or +2 AC vs that opponent, window to
+  the helper's next turn, similar bonuses stack); `aid_skill_check` records skill assists with the
+  DM-set bonus (the corpus states none — source question logged); `cast_on_ally` resolves buffs on
+  the recipient's sheet; `swap_items` exchanges ownership in one custody transition. The DM-screen
+  policy governs all of it: player-rolled actions resolve directly, receipts stay DM-vetoable.
+- 18 new tests (campaign save migration/file, player save, player interactions); full suite green.
+
+## 2026-12-16 — DM prep foundations: setup, named NPCs, custom definitions, encounter prep
+
+- Two owner rulings recorded (pending-rules, README): the project is **TotM-only** — no grid or map
+  geometry will be modeled — and every roll or effect the player did not explicitly roll is **pushed
+  to the DM before any result reaches a player**, so the DM can fudge behind the digital DM screen.
+  The combat-engine boundary task is now bounded by these.
+- **Campaign setup** (`tools/campaign_setup.py`): the session-zero profile — allowed canon sources,
+  playable races/classes, rules variants, the pantheon (campaign deities and alignments), and the
+  starting location/environment — with fail-closed allowlists (`check_allowed`/`assert_allowed`).
+  Stored DM-side via `set_campaign_setup`.
+- **Named NPC ledger** (`campaign_ledger.add_named_npc`/`update_named_npc`): the DM's roster of
+  campaign characters with canon race/class/alignment references validated, CR as the DM states it
+  (number or printed label), role/attitude/location/status/notes. DM-side only.
+- **Custom definitions** (`tools/custom_definitions.py`): DM-authored items (text properties,
+  resolving through `effective_item_core` like catalogue items), spells (definition records for
+  table adjudication), and effects (DM-confirmed numeric adjustments per actor plus adjudicated
+  text). `custom:` keys cannot shadow canon; nothing enters the shared catalogue.
+- **Encounter prep** (`tools/encounter_prep.py`): printed-table encounter plans from a monster
+  roster — Table 3-1 encounter levels, Table 3-2 difficulty, the six-step XP preview — with explicit
+  `adHoc` flags for every roster the printed tables do not support. `record_encounter_prep` stores
+  plans DM-side; prep makes no rolls.
+- Ledgers refreshed: pending-rules.md stale entries corrected (EL/XP tables and epic magic items are
+  delivered), hirelings explicitly parked per the owner, SS derivations deferred with the automation
+  note, and candidate supplementary intakes listed under the standing scope rule. 27 new tests; full
+  suite green.
+
 ## 2026-12-16 — Epic rules: full ingestion audit and the cohort table typed
 
 - Audited every EPIC `*.txt` ingestion end to end: all 18 canon files map to typed homes (154 epic

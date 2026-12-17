@@ -1671,6 +1671,82 @@ authority, and its receipts pass through verbatim with the operation and attempt
   carrying a crafting job, the boots of speed's timed power, and the boundary holding at the end —
   using nothing but fixtures each slice test already pins.
 
+## DM prep: campaign setup, named NPCs, custom definitions, and encounter prep
+
+These layers are campaign state the DM authors — never canon — and every record stays DM-side of the
+player boundary.
+
+- **Campaign setup** (`campaign_setup.py`) is the session-zero profile: `new_campaign_setup` records
+  the campaign name, the allowed canon sources, playable races and classes, rules variants (ids from
+  `rulesets.optionsById` or `characterOptions.variantsById`), the pantheon (campaign deities and
+  their alignments), and the starting location and environment. `check_allowed` / `assert_allowed`
+  validate character or table choices against the allowlists — fail-closed, so an unknown race,
+  class, variant, source, or alignment is a violation, never a silent pass. An allowlist of `None`
+  allows the full core; an empty allowlist allows nothing.
+  `campaign_ledger.set_campaign_setup(core, ledger, setup)` validates and stores it.
+- **Named NPCs** (`campaign_ledger.add_named_npc` / `update_named_npc`) are the DM's roster of
+  campaign characters: name, optional canon race/class levels, CR as the DM states it (a number or a
+  printed label such as `'1/2'`), alignment, role, attitude, location, status, and notes. Race,
+  class, and alignment references validate against the core; invented names are the DM's own.
+- **Custom definitions** (`custom_definitions.py`) hold DM-authored content outside the shared
+  catalogue. `define_custom_item` records an item's name, description, and text properties (its
+  numeric effects reach a sheet only as DM-confirmed adjustments — the standing policy) and resolves
+  through `composed_items.effective_item_core` like any catalogue item, so custody, equip, and grant
+  flows accept it. `define_custom_spell` records a spell definition (school, level, and the ordinary
+  text fields) for table adjudication. `record_custom_effect` records a DM-confirmed effect: the
+  adjudicated text, its targets and duration, and the confirmed numeric adjustments per actor
+  ({`statId`, `amount`, `stacking`}); recording them is the DM confirming the numbers, so the caller
+  may apply them through the ordinary effect machinery. Keys are `custom:` ids that cannot shadow
+  canon.
+- **Encounter prep** (`encounter_prep.py`) composes printed-table plans before play.
+  `prep_encounter(core, partyLevel=..., roster=[{monsterId, count}])` resolves the roster against
+  `companions.monstersById`, computes the printed encounter levels (uniform groups through Table 3-1
+  cells, a lone mixed pair through the printed Mixed Pair rule), the Table 3-2 difficulty per EL,
+  and the printed six-step XP preview — and flags `adHoc` with a reason for every roster the printed
+  tables do not support (groups of thirteen or more, pairs more than two CRs apart, groups beyond
+  the pair rule). `record_encounter_prep(ledger, plan, reason=...)` stores the plan DM-side. Prep is
+  not a result: no roll happens until the DM runs the encounter.
+
+## Game saves: the DM campaign file and the player files
+
+Both halves of the game save to editable JSON — save, edit, load, play — with fail-closed
+schema-versioned envelopes.
+
+- **The DM campaign file** (`campaign_save.py`) snapshots the composed ledger — party roster,
+  custody, clock, XP and purchase records, encounters, rulings, and all the DM-prep records (setup,
+  named NPCs, custom definitions, encounter preps). `save_campaign_file(ledger, path)` /
+  `load_campaign_file(path)` are the file boundary; `save_campaign_json` writes indented, key-stable
+  JSON so hand edits load back. The schema is versioned and migrations are registered steps
+  (`CAMPAIGN_MIGRATIONS`); caller steps compose over them and any unregistered version refuses.
+  Mid-fight saves ride along in the envelope's `openEncounters` slot.
+- **The player files** (`player_save.py`) are the portable player half, recording inputs not cached
+  totals (the save-format note above): a build (race, ability scores, ordered level choices, enabled
+  rule variants, languages), the actors (the character plus linked animal companion, familiar,
+  mount, and beast of burden, each with role, master link, and mutable state), and the inventory
+  custody slice (items, carriers, containers, equipment assignments, purses, mount links; vehicles
+  are items whose pullers ride in `vehicleAssignments`). `player_record` validates fail-closed
+  against the core (unknown races, variants, or roles refuse; entourage actors must name their
+  master; exactly one character lead per player); `save_players_json` / `load_players_json`
+  round-trip the editable envelope; `apply_players_to_ledger(core, ledger, players)` imports
+  authored players into a campaign (party roster and custody merge; nothing existing is
+  overwritten).
+
+## Player-to-player interaction
+
+Sheets interact directly through typed receipts (`player_interactions.py`); the DM-screen policy
+holds — these rolls are the players' own, so they may resolve directly, but a receipt is a confirmed
+record the DM can veto or fudge before anything is applied.
+
+- **Aid another** (`aid_another`, SPECIAL ATTACKS.txt): the helper's attack roll against AC 10; on
+  success the ally gains a +2 bonus on the ally's next attack roll against that opponent or a +2
+  bonus to AC against that opponent's next attack (the helper's choice), until the beginning of the
+  helper's next turn; similar bonuses stack (`stacked_aid_bonus`). Skill assists (`aid_skill_check`)
+  record the printed action with the DM-set bonus — the corpus states no number for that use.
+- **Spell buffs on allies** (`cast_on_ally`): the casting resolves on the _recipient's_ actor state,
+  the ordinary `apply_cast` path — the typed effect lands on the ally's sheet.
+- **Item swaps** (`swap_items`): two `transfer_item` moves in one custody transition — carrier and
+  owner change, the stack is never duplicated, and a refused swap changes nothing.
+
 ## Cleric domains
 
 `DOMAINS.txt` states an alignment prerequisite line for the seventeen gated domains; every other

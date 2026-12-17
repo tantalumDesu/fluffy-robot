@@ -23,9 +23,23 @@ import json
 
 from .campaign_ledger import _require_ledger, campaign_day, new_campaign_ledger
 
-CAMPAIGN_SAVE_SCHEMA = 1
+CAMPAIGN_SAVE_SCHEMA = 2
 
 _ENVELOPE_KEYS = frozenset(('campaignSaveSchema', 'campaign', 'openEncounters'))
+
+
+def _migrate_1_to_2(campaign):
+    """Schema 1 predates the DM-prep records; supply them at empty defaults."""
+    updated = deepcopy(campaign)
+    fresh = new_campaign_ledger()
+    for key in ('npcsById', 'encounterPreps', 'customSpellsById', 'customEffects', 'setup'):
+        updated.setdefault(key, deepcopy(fresh[key]))
+    return updated
+
+
+#: The registered migration steps. Older saves carry forward one step at a
+#: time; a version without a registered step refuses (fail-closed).
+CAMPAIGN_MIGRATIONS = {1: _migrate_1_to_2}
 
 
 def save_campaign(ledger, *, open_encounters=()):
@@ -50,11 +64,12 @@ def load_campaign(saved, *, migrations=None):
     """Load a snapshot, refusing anything the engine did not mint.
 
     Returns the loaded ledger and the saved open encounters as the engine
-    threads them: (ledger, encounters). `migrations` optionally maps an older
-    schema version to a callable that upgrades the campaign dict one step
-    toward the current schema; the walk refuses at the first version without a
-    registered step. The loaded state is a deep copy, independent of the
-    envelope it came from.
+    threads them: (ledger, encounters). `migrations` maps an older schema
+    version to a callable that upgrades the campaign dict one step toward the
+    current schema; caller steps compose over the engine's registered
+    `CAMPAIGN_MIGRATIONS` (a caller step wins its version), and the walk
+    refuses at the first version without a registered step. The loaded state
+    is a deep copy, independent of the envelope it came from.
     """
     if not isinstance(saved, dict) or not _ENVELOPE_KEYS.issuperset(saved.keys()) \
             or 'campaignSaveSchema' not in saved or 'campaign' not in saved:
@@ -63,8 +78,9 @@ def load_campaign(saved, *, migrations=None):
     if type(version) is not int:
         raise ValueError('The campaign save schema is a version number')
     campaign = deepcopy(saved['campaign'])
+    extra = migrations or {}
     while version < CAMPAIGN_SAVE_SCHEMA:
-        step = (migrations or {}).get(version)
+        step = extra.get(version, CAMPAIGN_MIGRATIONS.get(version))
         if not callable(step):
             raise ValueError(f'No migration path from campaign save schema {version}')
         campaign = step(campaign)
@@ -82,11 +98,15 @@ def load_campaign(saved, *, migrations=None):
 
 
 def save_campaign_json(ledger, *, open_encounters=()):
-    """The save envelope as a JSON document (the file-format boundary)."""
-    return json.dumps(save_campaign(ledger, open_encounters=open_encounters))
+    """The save envelope as an indented JSON document (the file-format boundary).
+
+    Indented and key-stable so a DM can open the file, edit values, and load
+    it back — editing is a supported workflow, not an accident.
+    """
+    return json.dumps(save_campaign(ledger, open_encounters=open_encounters), indent=2)
 
 
-def load_campaign_json(document, *, migrations=None):
+def load_campaign_json(document, *, migrations=CAMPAIGN_MIGRATIONS):
     """Load a JSON document produced by `save_campaign_json`.
 
     Returns (ledger, open_encounters), like `load_campaign`.
@@ -99,6 +119,21 @@ def load_campaign_json(document, *, migrations=None):
     else:
         raise ValueError('Not a campaign save')
     return load_campaign(saved, migrations=migrations)
+
+
+def save_campaign_file(ledger, path, *, open_encounters=()):
+    """Write the campaign save to a JSON file; returns the document written."""
+    document = save_campaign_json(ledger, open_encounters=open_encounters)
+    with open(path, 'w', encoding='utf-8') as handle:
+        handle.write(document)
+        handle.write('\n')
+    return document
+
+
+def load_campaign_file(path, *, migrations=CAMPAIGN_MIGRATIONS):
+    """Load a campaign save from a JSON file; returns (ledger, open_encounters)."""
+    with open(path, encoding='utf-8') as handle:
+        return load_campaign_json(handle.read(), migrations=migrations)
 
 
 def _validate(campaign):

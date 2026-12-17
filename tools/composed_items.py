@@ -7,12 +7,26 @@ from .magic_item_creation import preview_creation
 
 def effective_item_core(core, state):
     definitions = state.get('composedItemsById', {})
-    if not definitions:
+    custom = state.get('customItemsById') or {}
+    if not definitions and not custom:
         return core
     inventory = core['inventory']
     catalog = inventory['magicItemCreation']
     bases = inventory['itemsById']
     items = dict(bases)
+    for key, definition in custom.items():
+        if key in bases:
+            raise ValueError('Campaign item definition conflicts with canon')
+        record = dict(id=key, name=definition['name'], kind='custom',
+                      descriptionText=definition['description'],
+                      properties=list(definition.get('properties') or ()))
+        if definition.get('marketPriceCp') is not None:
+            record['marketPriceCp'] = definition['marketPriceCp']
+        if definition.get('weightLb') is not None:
+            record['weightLb'] = definition['weightLb']
+        if definition.get('allowedSlotIds') is not None:
+            record['allowedSlotIds'] = sorted(definition['allowedSlotIds'])
+        items[key] = record
     for key, definition in definitions.items():
         if key in bases:
             raise ValueError('Campaign item definition conflicts with canon')

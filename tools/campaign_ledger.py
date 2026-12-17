@@ -17,6 +17,7 @@ dweomer reveals unless the attended object saves (the caller confirms the save
 outcome; unattended objects never save).
 """
 from copy import deepcopy
+from fractions import Fraction
 
 from .item_custody import (add_item, adjust_purse, equipment_for, inventory_for, leave_behind,
                            move_item, new_inventory, preview_leave_behind, purchase_location_for,
@@ -45,7 +46,9 @@ def new_campaign_ledger(*, day_id=0, clock=None):
         clock = new_campaign_clock(game_seconds=day_id * 86400)
     return dict(clock=clock, party=[], inventory=new_inventory(), identifications=[],
                 reveals=[], xpLedger=[], purchases=[], sales=[], treasure=[],
-                activations=[], timePassage=[], encounters=[], rulings=[], leftBehind=[], nextEntryId=1)
+                activations=[], timePassage=[], encounters=[], rulings=[], leftBehind=[],
+                npcsById={}, encounterPreps=[], customSpellsById={}, customEffects=[],
+                setup=None, nextEntryId=1)
 
 
 def campaign_day(ledger):
@@ -564,6 +567,117 @@ def confirm_leave_behind(core, ledger, instance_id):
     updated['leftBehind'].append(_entry(updated, dict(
         instanceId=instance_id, removedInstanceIds=removed)))
     return updated
+
+
+def set_campaign_setup(core, ledger, setup):
+    """Attach the session-zero campaign setup to the ledger (DM-side).
+
+    The setup names allowed content, rules variants, races and classes, the
+    pantheon, and the starting location; it validates fail-closed against
+    the core's real IDs before it is stored.
+    """
+    from .campaign_setup import validate_campaign_setup
+
+    _require_ledger(ledger)
+    validate_campaign_setup(core, setup)
+    updated = deepcopy(ledger)
+    updated['setup'] = deepcopy(setup)
+    return updated
+
+
+def add_named_npc(core, ledger, npc_id, *, name, raceId=None, classLevels=(),
+                  cr=None, alignment=None, role=None, attitude=None,
+                  location=None, status='active', notes=None):
+    """Record one named NPC in the DM's roster of campaign characters.
+
+    Named NPCs live DM-side like every ledger record: they never cross into a
+    player view. ``classLevels`` entries are ``{classId, levels}``; ``cr`` is
+    kept as the DM states it (a number or a printed label such as ``'1/2'``).
+    """
+    _require_ledger(ledger)
+    if not isinstance(npc_id, str) or not npc_id.strip():
+        raise ValueError('An NPC needs a stable id')
+    npc_id = npc_id.strip()
+    updated = deepcopy(ledger)
+    if npc_id in updated['npcsById']:
+        raise ValueError(f'NPC already recorded: {npc_id!r}')
+    record = _npc_record(core, npcId=npc_id, name=name, raceId=raceId,
+                         classLevels=classLevels, cr=cr, alignment=alignment,
+                         role=role, attitude=attitude, location=location,
+                         status=status, notes=notes)
+    record['recordedDayId'] = campaign_day(updated)
+    updated['npcsById'][npc_id] = record
+    return updated
+
+
+def update_named_npc(core, ledger, npc_id, **fields):
+    """Update one recorded NPC's editable fields; returns the next ledger."""
+    _require_ledger(ledger)
+    updated = deepcopy(ledger)
+    record = updated['npcsById'].get(npc_id)
+    if record is None:
+        raise ValueError(f'No recorded NPC: {npc_id!r}')
+    editable = {'name', 'raceId', 'classLevels', 'cr', 'alignment', 'role',
+                'attitude', 'location', 'status', 'notes'}
+    unknown = set(fields) - editable
+    if unknown:
+        raise ValueError(f'Not editable NPC fields: {sorted(unknown)}')
+    merged = dict(record, **fields)
+    updated['npcsById'][npc_id] = _npc_record(
+        core, npcId=npc_id, **{key: merged.get(key) for key in editable},
+        recordedDayId=record['recordedDayId'])
+    return updated
+
+
+def _npc_record(core, *, npcId, name, raceId=None, classLevels=(), cr=None,
+                alignment=None, role=None, attitude=None, location=None,
+                status='active', notes=None, recordedDayId=None):
+    def text(value, label, *, required=False):
+        if value is None:
+            if required:
+                raise ValueError(f'{label} is required')
+            return None
+        if not isinstance(value, str) or (required and not value.strip()):
+            raise ValueError(f'{label} must be text')
+        value = value.strip()
+        return value or None
+
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError('An NPC needs a name')
+    if core is not None and raceId is not None:
+        races = core['progression']['races']
+        known = set(races) if isinstance(races, dict) else {r['id'] for r in races}
+        if raceId not in known:
+            raise ValueError(f'Unknown race id: {raceId!r}')
+    levels = []
+    for entry in classLevels or ():
+        if not isinstance(entry, dict) or not isinstance(entry.get('classId'), str) \
+                or type(entry.get('levels')) is not int or entry['levels'] < 1:
+            raise ValueError('classLevels entries need classId and positive levels')
+        if core is not None:
+            classes = core['progression']['classes']
+            known = set(classes) if isinstance(classes, dict) else {c['id'] for c in classes}
+            if entry['classId'] not in known:
+                raise ValueError(f"Unknown class id: {entry['classId']!r}")
+        levels.append(dict(classId=entry['classId'], levels=entry['levels']))
+    if cr is not None:
+        if isinstance(cr, bool) or not isinstance(cr, (int, float, str, Fraction)):
+            raise ValueError('cr must be a number or a printed label')
+        if isinstance(cr, str) and not cr.strip():
+            raise ValueError('cr must be a number or a printed label')
+    if alignment is not None:
+        if core is not None and alignment not in core['mechanics']['alignmentsById']:
+            raise ValueError(f'Unknown alignment: {alignment!r}')
+        alignment = text(alignment, 'alignment')
+    record = dict(npcId=npcId, name=name.strip(), raceId=raceId, classLevels=levels,
+                  cr=cr, alignment=alignment, role=text(role, 'role'),
+                  attitude=text(attitude, 'attitude'),
+                  location=text(location, 'location'),
+                  status=text(status, 'status') or 'active',
+                  notes=text(notes, 'notes'))
+    if recordedDayId is not None:
+        record['recordedDayId'] = recordedDayId
+    return record
 
 
 def record_ruling(ledger, text, *, context=None):
