@@ -223,9 +223,20 @@ def apply_players_to_ledger(core, ledger, players):
     _require_ledger(ledger)
     out = deepcopy(ledger)
     inventory = out['inventory']
+    subjects = []
+    seen = set()
     for player in players:
         record = player_record(core, **player)
         actor_id = record['actorId']
+        picks = [('race', record['build']['raceId'])]
+        for choice in record['build']['classChoices']:
+            class_id = choice if isinstance(choice, str) else choice.get('classId')
+            if isinstance(class_id, str):
+                picks.append(('class', class_id))
+        for pick in picks:
+            if pick not in seen:
+                seen.add(pick)
+                subjects.append(pick)
         if actor_id in out['party']:
             raise ValueError(f'{actor_id} is already in the party')
         out['party'].append(actor_id)
@@ -251,4 +262,8 @@ def apply_players_to_ledger(core, ledger, players):
                 if instance_id in inventory['mountCreatureIdByInstanceId']:
                     raise ValueError(f'Mount link already recorded for {instance_id!r}')
                 inventory['mountCreatureIdByInstanceId'][instance_id] = creature_id
+    if subjects:
+        from .content_provenance import record_content
+
+        out = record_content(out, core, subjects=subjects, how='player-import')
     return out

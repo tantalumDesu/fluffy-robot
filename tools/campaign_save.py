@@ -23,7 +23,7 @@ import json
 
 from .campaign_ledger import _require_ledger, campaign_day, new_campaign_ledger
 
-CAMPAIGN_SAVE_SCHEMA = 2
+CAMPAIGN_SAVE_SCHEMA = 3
 
 _ENVELOPE_KEYS = frozenset(('campaignSaveSchema', 'campaign', 'openEncounters'))
 
@@ -37,9 +37,16 @@ def _migrate_1_to_2(campaign):
     return updated
 
 
+def _migrate_2_to_3(campaign):
+    """Schema 2 predates the content provenance log; supply it empty."""
+    updated = deepcopy(campaign)
+    updated.setdefault('contentLog', [])
+    return updated
+
+
 #: The registered migration steps. Older saves carry forward one step at a
 #: time; a version without a registered step refuses (fail-closed).
-CAMPAIGN_MIGRATIONS = {1: _migrate_1_to_2}
+CAMPAIGN_MIGRATIONS = {1: _migrate_1_to_2, 2: _migrate_2_to_3}
 
 
 def save_campaign(ledger, *, open_encounters=()):
@@ -166,7 +173,8 @@ def _validate(campaign):
     if type(campaign['nextEntryId']) is not int or campaign['nextEntryId'] < 1:
         raise ValueError('The ledger entry counter in the save is malformed')
     for name in ('identifications', 'reveals', 'xpLedger', 'purchases', 'sales',
-                 'treasure', 'activations', 'timePassage', 'encounters', 'rulings'):
+                 'treasure', 'activations', 'timePassage', 'encounters', 'rulings',
+                 'encounterPreps', 'customEffects', 'contentLog'):
         if not isinstance(campaign[name], list):
             raise ValueError(f'The {name} records in the save are malformed')
     campaign_day(campaign)

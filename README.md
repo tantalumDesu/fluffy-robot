@@ -57,6 +57,9 @@ item, spell, and effect definitions (`custom_definitions.py`), and printed-table
 schema-versioned envelopes: the DM campaign file (`campaign_save.py`) and the portable player files
 (`player_save.py`) — builds, entourage actors, and inventory — and player sheets interact directly
 through typed receipts (`player_interactions.py`): aid another, allies' buffs, and item swaps.
+Content provenance is logged as it enters play (`content_provenance.py`): the DM-side content log
+records where every item, race, class, and monster came from, and
+`campaign_setup.check_content_allowed` cross-checks it against the setup's source allowlists.
 
 ## Treasure generation
 

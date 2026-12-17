@@ -1731,6 +1731,25 @@ schema-versioned envelopes.
   authored players into a campaign (party roster and custody merge; nothing existing is
   overwritten).
 
+## Content provenance and the content log
+
+Because the DM can disinclude content (the campaign setup's source allowlists say which canon is in
+play), the campaign logs where content has come from as it enters play (`content_provenance.py`).
+Typed catalogue records carry their provenance (`source` with a file and line, `sources`, or a bare
+`file`); `content_provenance(core, kind, id)` resolves any item, feat, spell, monster, race, or
+class to `{kind, id, name, origin, sources}` — campaign-authored definitions resolve with
+`origin: 'campaign'`, the DM's own.
+
+The DM-side `ledger['contentLog']` records one entry per event. The ordinary entry points log
+themselves: `grant_item` (how `'grant'`), `apply_players_to_ledger` (how `'player-import'`, the
+imported races and classes), `record_encounter_prep` (how `'encounter-prep'`, each monster with its
+source line — the prep roster carries provenance resolved at prep time), and `define_custom_spell`
+(how `'definition'`, origin campaign). `record_content` logs anything else the caller brings.
+`campaign_setup.check_content_allowed(core, setup, content=...)` cross-checks subjects against the
+source allowlist: campaign-authored content always passes, canon content from a disallowed source —
+or with no resolvable provenance at all — is a violation. `logged_subjects(ledger)` is the audit
+read: what is in this campaign, and where did it come from.
+
 ## Player-to-player interaction
 
 Sheets interact directly through typed receipts (`player_interactions.py`); the DM-screen policy

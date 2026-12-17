@@ -14,6 +14,7 @@ roll is made until the DM runs the encounter.
 """
 from copy import deepcopy
 
+from .content_provenance import _sources
 from .experience import (encounter_difficulty, encounter_level_by_doubling,
                          encounter_levels_for_group, experience_awards)
 from .experience_rules import parse_cr
@@ -40,7 +41,8 @@ def _resolved_roster(core, roster):
         resolved.append(dict(
             monsterId=monster_id, name=record['name'], count=count,
             challengeRating=record['challengeRating'],
-            challengeRatingText=record['challengeRatingText']))
+            challengeRatingText=record['challengeRatingText'],
+            sources=_sources(record)))
     if not resolved:
         raise ValueError('An encounter needs at least one monster')
     return resolved
@@ -109,8 +111,14 @@ def prep_encounter(core, *, partyLevel, roster, partyLevels=None, notes=None):
 
 
 def record_encounter_prep(ledger, plan, *, reason=None):
-    """Store a prep plan DM-side on the ledger; returns the next ledger state."""
+    """Store a prep plan DM-side on the ledger; returns the next ledger state.
+
+    The plan's roster carries each monster's provenance (resolved at prep
+    time), so recording a prep also logs where the encounter's content came
+    from in the campaign content log.
+    """
     from .campaign_ledger import _entry, _require_ledger
+    from .content_provenance import record_content
 
     _require_ledger(ledger)
     if not isinstance(plan, dict) or 'roster' not in plan or 'adHoc' not in plan:
@@ -119,4 +127,7 @@ def record_encounter_prep(ledger, plan, *, reason=None):
     payload = dict(plan)
     payload['reason'] = reason.strip() if isinstance(reason, str) and reason.strip() else None
     updated['encounterPreps'].append(_entry(updated, payload))
-    return updated
+    subjects = [dict(kind='monster', id=entry['monsterId'], name=entry['name'],
+                     origin='canon', sources=entry.get('sources') or ())
+                for entry in plan['roster']]
+    return record_content(updated, subjects=subjects, how='encounter-prep')

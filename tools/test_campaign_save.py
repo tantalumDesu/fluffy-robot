@@ -257,3 +257,16 @@ class RegisteredStepAndFileTest(TestCase):
             self.assertEqual(encounters, [])
         finally:
             os.remove(path)
+
+
+class ContentLogMigrationTest(TestCase):
+    """Schema 2 saves gain the content provenance log through the registered step."""
+
+    def test_a_schema_two_save_migrates(self):
+        from tools.campaign_ledger import new_campaign_ledger
+
+        legacy = save_campaign(new_campaign_ledger(day_id=1))
+        del legacy['campaign']['contentLog']
+        legacy['campaignSaveSchema'] = 2
+        loaded, _ = load_campaign(legacy)
+        self.assertEqual(loaded['contentLog'], [])
