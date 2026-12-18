@@ -8,6 +8,17 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-17 — House material and the psionics quarantine
+
+- Owner attribution: the eleven files that typed no book are all the owner's own material —
+  extensions of explicit rules or house tweaks for core rules. They now type as book `HOUSE`, tier
+  `core`: a core-tier table runs them, an exact book list excludes them. Every canon file carries a
+  book.
+- Owner ruling: **psionics is quarantined entirely** — an optional, tacked-on system this project
+  does not run. The one psionic feat (`improved-manifestation`) is no longer typed (no feat record,
+  no sheet effect, no curated category). Printed feat tables keep every printed row; the quarantine
+  is exactly the rows without typed feats (pinned in `test_epic_feats.py`).
+
 ## 2026-12-16 — Source taxonomy: what constitutes core
 
 - The owner's scope decision, typed and enforced: **PHB, DMG, and MM are the core rules** (tier

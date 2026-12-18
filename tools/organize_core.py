@@ -158,7 +158,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # closed: a new canon file without an attribution here refuses to compile
 # until its book is declared (or its uncertainty admitted in
 # _UNATTRIBUTED_SOURCES).
-BOOK_TIERS = {'PHB': 'core', 'DMG': 'core', 'MM': 'core',
+BOOK_TIERS = {'PHB': 'core', 'DMG': 'core', 'MM': 'core', 'HOUSE': 'core',
               'ELH': 'extension', 'SS': 'extension', 'UA': 'variant'}
 
 _SOURCE_BOOKS = {
@@ -217,18 +217,19 @@ _SOURCE_BOOKS = {
     'MONSTER CHARACTERS.txt': 'SS',
     # UA — Unearthed Arcana-derived variant options (opt-in rule changes).
     'FLAWS.txt': 'UA', 'REPUTATION.txt': 'UA', 'TRAITS.txt': 'UA',
+    # HOUSE — the owner's own material: extensions of explicit rules and house
+    # tweaks for core rules (owner attribution 2026-12-17). Core scope: these
+    # are part of how core runs at this table.
+    'ALTERNATIVE ANIMAL COMPANIONS.txt': 'HOUSE', 'ANIMALS.txt': 'HOUSE',
+    'BEASTS OF BURDEN.txt': 'HOUSE', 'CREATURE ADVANCEMENT.txt': 'HOUSE',
+    'CREATURE ROLES.txt': 'HOUSE', 'ITEM SHEET RULES.txt': 'HOUSE',
+    'NPC MAGEWRIGHT.txt': 'HOUSE', 'PULLED VEHICLES.txt': 'HOUSE',
+    'RULES.txt': 'HOUSE', 'UNUSUAL MOUNTS.txt': 'HOUSE', 'WAR MOUNTS.txt': 'HOUSE',
 }
 
-# Files whose source book the transcription does not settle. They type no
-# book and no tier; a book- or tier-limited table refuses them fail-closed
-# until the owner confirms their attribution.
-_UNATTRIBUTED_SOURCES = {
-    'ALTERNATIVE ANIMAL COMPANIONS.txt', 'ANIMALS.txt', 'BEASTS OF BURDEN.txt',
-    'CREATURE ADVANCEMENT.txt', 'CREATURE ROLES.txt', 'ITEM SHEET RULES.txt',
-    'NPC MAGEWRIGHT.txt', 'PULLED VEHICLES.txt', 'RULES.txt',
-    'UNUSUAL MOUNTS.txt', 'WAR MOUNTS.txt',
-}
-
+# Quarantined (owner ruling 2026-12-17): psionics is an optional, tacked-on
+# system that this project does not run. Psionic feats are not typed at all;
+# the printed feat tables keep every printed row (they are printed canon).
 _PSIONIC_FEAT_IDS = {'improved-manifestation'}
 
 
@@ -236,7 +237,7 @@ def _source_registry():
     """Every root canon file with its book and tier; fail closed on drift."""
     files = {path.name for path in ROOT.glob('*.txt')}
     prestige = {name for name in files if name.startswith('Prestige Class ')}
-    declared = set(_SOURCE_BOOKS) | _UNATTRIBUTED_SOURCES | prestige
+    declared = set(_SOURCE_BOOKS) | prestige
     unknown = files - declared
     if unknown:
         raise ValueError(f'Canon files without a book attribution: {sorted(unknown)}')
@@ -245,9 +246,7 @@ def _source_registry():
         raise ValueError(f'Book attributions without a canon file: {sorted(stale)}')
     registry = {}
     for name in sorted(files):
-        if name in _UNATTRIBUTED_SOURCES:
-            registry[name] = dict(file=name, book=None, tier=None)
-        elif name in prestige:
+        if name in prestige:
             registry[name] = dict(file=name, book='DMG', tier=BOOK_TIERS['DMG'])
         else:
             book = _SOURCE_BOOKS[name]
@@ -582,18 +581,14 @@ def feats():
             tags = re.findall(r'\[([^\]]+)\]', brackets)
             # Printed type first (WILD, METAMAGIC, ITEM CREATION, DIVINE); the
             # [EPIC] marker is redundant with the file the block came from.
+            if slug(name) in _PSIONIC_FEAT_IDS:
+                continue
             category = next((tag for tag in tags if tag != 'EPIC'), 'EPIC')
             end = headers[j + 1][0] if j + 1 < len(headers) else len(text)
-            record = dict(id=slug(name), name=name.strip(), category=category,
-                          epic=file.startswith('EPIC'), printedTags=tags,
-                          text='\n'.join(text[i + 1:end]).strip(), automation='reference',
-                          source=source(file, line=i + 1))
-            if record['id'] in _PSIONIC_FEAT_IDS:
-                # The owner's scope decision keeps psionics out of the project;
-                # this ELH epic-psionics feat is tagged so a table can exclude
-                # it (owner ruling 2026-12-16; disposition still open).
-                record['rulesScope'] = 'psionic'
-            yield record
+            yield dict(id=slug(name), name=name.strip(), category=category,
+                       epic=file.startswith('EPIC'), printedTags=tags,
+                       text='\n'.join(text[i + 1:end]).strip(), automation='reference',
+                       source=source(file, line=i + 1))
 
 
 def epic_feat_table(lines, source):

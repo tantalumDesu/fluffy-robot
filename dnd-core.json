@@ -236963,20 +236963,6 @@
           "applicationMode": "adjudicate"
         }
       ],
-      "improved-manifestation": [
-        {
-          "operation": "metapsionic-power-point-limit",
-          "increase": 2,
-          "powerPointsGained": 19,
-          "keyAbilityMustCover": "total power point cost minus 2",
-          "id": "improved-manifestation:1",
-          "source": {
-            "file": "EPIC FEATS.txt",
-            "line": 807
-          },
-          "applicationMode": "adjudicate"
-        }
-      ],
       "beast-companion": [
         {
           "operation": "companion-scope",
@@ -305386,55 +305372,6 @@
         },
         "categoryIds": [
           "creature",
-          "class-feature",
-          "epic"
-        ]
-      },
-      "improved-manifestation": {
-        "id": "improved-manifestation",
-        "name": "IMPROVED MANIFESTATION",
-        "category": "EPIC",
-        "epic": true,
-        "printedTags": [
-          "EPIC"
-        ],
-        "text": "You can manifest psionic powers more powerful than the normal limits of manifestation.\n\nPrerequisite: Ability to manifest powers of the normal maximum level in at least one psionic class.\n\nBenefit: When you select this feat, your metapsionic power point cost limit is increased by +2. For example, if you select this feat at 21st level, you could use metapsionic feats in conjunction with other powers so that you could spend a total of 22 power points on any single power. However, in order to manifest the power, your key ability score must be equal to or higher than the total power point cost minus 2. You must use this feat as a member of the class in which you can already manifest powers of the normal maximum level. For instance, a 5th-level psychic warrior/22nd-level psion couldn't advance her power point cost limit in psychic warrior, because she can't manifest powers of the normal maximum level for a psychic warrior. But she could advance her power cost limit for her psion powers. Additionally, you gain 19 power point when first taking this feat.\n\nNormal: Without this feat, a power altered by meta- | psionic feats cannot cost more power points than the manifester's level minus 1 (minimum 1).\n\nSpecial: You can gain this feat multiple times. Each time this feat is gained, your power point cost limit is increased by an additional +2 and you gain a number of power points equal to you previous benefit + 2. The Psionics Handbook has information on creating and playing psionic characters.",
-        "automation": "partial",
-        "source": {
-          "file": "EPIC FEATS.txt",
-          "line": 807
-        },
-        "rulesScope": "psionic",
-        "benefitText": "When you select this feat, your metapsionic power point cost limit is increased by +2. For example, if you select this feat at 21st level, you could use metapsionic feats in conjunction with other powers so that you could spend a total of 22 power points on any single power. However, in order to manifest the power, your key ability score must be equal to or higher than the total power point cost minus 2. You must use this feat as a member of the class in which you can already manifest powers of the normal maximum level. For instance, a 5th-level psychic warrior/22nd-level psion couldn't advance her power point cost limit in psychic warrior, because she can't manifest powers of the normal maximum level for a psychic warrior. But she could advance her power cost limit for her psion powers. Additionally, you gain 19 power point when first taking this feat.",
-        "prerequisites": {
-          "text": "Ability to manifest powers of the normal maximum level in at least one psionic class.",
-          "allOf": [
-            {
-              "kind": "feature",
-              "key": "psionic-maximum-manifestation"
-            },
-            {
-              "kind": "level",
-              "key": "character",
-              "minimum": 21,
-              "source": {
-                "file": "EPIC FEATS.txt",
-                "line": 3
-              }
-            }
-          ]
-        },
-        "selection": {
-          "repeatable": true,
-          "maxTakes": null,
-          "stacksWithSelf": null,
-          "distinctChoice": false,
-          "choiceKey": null,
-          "evidence": "Special: You can gain this feat multiple times. Each time this feat is gained, your power point cost limit is increased by an additional +2 and you gain a number of power points equal to you previous benefit + 2. The Psionics Handbook has information on creating and playing psionic characters.",
-          "choiceNeedsReview": false
-        },
-        "categoryIds": [
-          "spellcasting",
           "class-feature",
           "epic"
         ]
@@ -615988,8 +615925,8 @@
     },
     "ALTERNATIVE ANIMAL COMPANIONS.txt": {
       "file": "ALTERNATIVE ANIMAL COMPANIONS.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "ANIMAL COMPANIONS.txt": {
       "file": "ANIMAL COMPANIONS.txt",
@@ -615998,8 +615935,8 @@
     },
     "ANIMALS.txt": {
       "file": "ANIMALS.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "ARMOR.txt": {
       "file": "ARMOR.txt",
@@ -616023,8 +615960,8 @@
     },
     "BEASTS OF BURDEN.txt": {
       "file": "BEASTS OF BURDEN.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "CLERIC.txt": {
       "file": "CLERIC.txt",
@@ -616068,13 +616005,13 @@
     },
     "CREATURE ADVANCEMENT.txt": {
       "file": "CREATURE ADVANCEMENT.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "CREATURE ROLES.txt": {
       "file": "CREATURE ROLES.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "DOMAINS.txt": {
       "file": "DOMAINS.txt",
@@ -616243,8 +616180,8 @@
     },
     "ITEM SHEET RULES.txt": {
       "file": "ITEM SHEET RULES.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "MAGIC ITEM CREATION.txt": {
       "file": "MAGIC ITEM CREATION.txt",
@@ -616383,8 +616320,8 @@
     },
     "NPC MAGEWRIGHT.txt": {
       "file": "NPC MAGEWRIGHT.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "NPC WARRIOR.txt": {
       "file": "NPC WARRIOR.txt",
@@ -616413,8 +616350,8 @@
     },
     "PULLED VEHICLES.txt": {
       "file": "PULLED VEHICLES.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "Prestige Class ARCANE ARCHER.txt": {
       "file": "Prestige Class ARCANE ARCHER.txt",
@@ -616508,8 +616445,8 @@
     },
     "RULES.txt": {
       "file": "RULES.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "SCROLLS STAVES AND WANDS TABLES.txt": {
       "file": "SCROLLS STAVES AND WANDS TABLES.txt",
@@ -616598,8 +616535,8 @@
     },
     "UNUSUAL MOUNTS.txt": {
       "file": "UNUSUAL MOUNTS.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "VERMIN.txt": {
       "file": "VERMIN.txt",
@@ -616613,8 +616550,8 @@
     },
     "WAR MOUNTS.txt": {
       "file": "WAR MOUNTS.txt",
-      "book": null,
-      "tier": null
+      "book": "HOUSE",
+      "tier": "core"
     },
     "WEAPONS.txt": {
       "file": "WEAPONS.txt",
@@ -723116,12 +723053,6 @@
         "corePath": "/effects/featEffectsByFeatId/spellcasting-harrier/0",
         "sourcePath": "/effects/featEffectsByFeatId/spellcasting-harrier/0/source"
       },
-      "effects.featEffectsByFeatId/improved-manifestation/improved-manifestation:1": {
-        "title": "Improved manifestation:1",
-        "kind": "reference",
-        "corePath": "/effects/featEffectsByFeatId/improved-manifestation/0",
-        "sourcePath": "/effects/featEffectsByFeatId/improved-manifestation/0/source"
-      },
       "effects.featEffectsByFeatId/beast-companion/beast-companion:1": {
         "title": "Beast companion:1",
         "kind": "reference",
@@ -732282,24 +732213,6 @@
         "title": "Selection",
         "kind": "reference",
         "corePath": "/feats/byId/improved-low-light-vision/selection"
-      },
-      "feats.byId/improved-manifestation": {
-        "title": "IMPROVED MANIFESTATION",
-        "kind": "reference",
-        "corePath": "/feats/byId/improved-manifestation",
-        "textPath": "/feats/byId/improved-manifestation/benefitText",
-        "sourcePath": "/feats/byId/improved-manifestation/source"
-      },
-      "feats.byId/improved-manifestation/prerequisites": {
-        "title": "Prerequisites",
-        "kind": "reference",
-        "corePath": "/feats/byId/improved-manifestation/prerequisites",
-        "textPath": "/feats/byId/improved-manifestation/prerequisites/text"
-      },
-      "feats.byId/improved-manifestation/selection": {
-        "title": "Selection",
-        "kind": "reference",
-        "corePath": "/feats/byId/improved-manifestation/selection"
       },
       "feats.byId/improved-manyshot": {
         "title": "IMPROVED MANYSHOT",

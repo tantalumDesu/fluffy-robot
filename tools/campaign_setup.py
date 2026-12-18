@@ -144,9 +144,6 @@ def _source_violation(core, setup, file):
         return None
     record = core['sources'][file]
     book, tier = record.get('book'), record.get('tier')
-    if book is None:
-        return (f'Source book unknown for {file!r}; a book- or tier-limited '
-                'table refuses it until the owner attributes it')
     if allowed_books is not None and book not in allowed_books:
         return f'Book not allowed at this table: {book} ({file})'
     if allowed_tiers is not None and tier not in allowed_tiers:

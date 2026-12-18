@@ -15,6 +15,7 @@ import unittest
 from pathlib import Path
 
 from tools.core_cache import load_core
+from tools.organize_core import _PSIONIC_FEAT_IDS
 
 CORE = load_core()
 FEATS = CORE['feats']['byId']
@@ -69,10 +70,15 @@ class IntakeCountsTest(unittest.TestCase):
     """The paste's 154 table rows are 154 prose blocks: 13 keeps and 141 new."""
 
     def test_counts_and_table_join(self):
-        self.assertEqual(len(FEATS), 283)
-        self.assertEqual(sum(1 for feat in FEATS.values() if feat.get('epic')), 154)
+        self.assertEqual(len(FEATS), 282)
+        self.assertEqual(sum(1 for feat in FEATS.values() if feat.get('epic')), 153)
         self.assertEqual(len(TABLE['rows']), 154)
-        self.assertEqual(set(TABLE['rowsById']), {key for key, feat in FEATS.items() if feat.get('epic')})
+        # The printed table keeps every printed row; the psionic quarantine
+        # (owner ruling 2026-12-17 — psionics is an optional tacked-on system,
+        # run at no table) is exactly the printed rows without typed feats.
+        self.assertEqual(set(TABLE['rowsById'])
+                         - {key for key, feat in FEATS.items() if feat.get('epic')},
+                         _PSIONIC_FEAT_IDS)
 
 
     def test_printed_type_census(self):
@@ -95,7 +101,9 @@ class TableProseAgreementTest(unittest.TestCase):
 
     def test_names_join_one_to_one(self):
         prose = {key for key, feat in FEATS.items() if feat.get('epic')}
-        self.assertEqual(set(TABLE['rowsById']), prose)
+        # The quarantined psionic feats are printed table rows with no typed
+        # prose block — the only permitted gap in the join.
+        self.assertEqual(set(TABLE['rowsById']) - _PSIONIC_FEAT_IDS, prose)
 
     def test_substantive_differences_are_ledgered(self):
         rows = {row['name'].casefold(): row['prerequisites'] for row in TABLE['rows']}

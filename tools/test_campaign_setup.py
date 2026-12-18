@@ -107,14 +107,16 @@ class BookAndTierAllowlistsTest(unittest.TestCase):
         self.assertEqual(check_allowed(CORE, setup, sourceFiles=['TRAITS.txt']),
                          ["Tier not allowed at this table: variant (TRAITS.txt)"])
 
-    def test_book_limits_refuse_other_books_and_unattributed_files(self):
+    def test_book_limits_refuse_other_books_but_house_is_core(self):
         setup = new_campaign_setup(name='Core books', allowedBooks=['PHB', 'DMG', 'MM'])
         self.assertEqual(check_allowed(CORE, setup, sourceFiles=['MONSTER MANUAL A.txt']), [])
         self.assertEqual(check_allowed(CORE, setup, sourceFiles=['MONSTER CHARACTERS.txt']),
                          ["Book not allowed at this table: SS (MONSTER CHARACTERS.txt)"])
         self.assertEqual(check_allowed(CORE, setup, sourceFiles=['RULES.txt']),
-                         ["Source book unknown for 'RULES.txt'; a book- or tier-limited "
-                          "table refuses it until the owner attributes it"])
+                         ["Book not allowed at this table: HOUSE (RULES.txt)"])
+        # House material is core scope: a core-tier table runs it.
+        core_only = new_campaign_setup(name='Core only', allowedTiers=['core'])
+        self.assertEqual(check_allowed(CORE, core_only, sourceFiles=['RULES.txt']), [])
 
     def test_content_checks_compose_the_limits(self):
         from tools.campaign_setup import check_content_allowed
@@ -124,8 +126,9 @@ class BookAndTierAllowlistsTest(unittest.TestCase):
             check_content_allowed(CORE, setup, content=[('feat', 'power-attack')]), [])
         self.assertEqual(
             check_content_allowed(CORE, setup, content=[('monster', 'orc')]), [])
-        violations = check_content_allowed(CORE, setup, content=[('feat', 'improved-manifestation')])
+        violations = check_content_allowed(
+            CORE, setup, content=[('feat', 'improved-combat-casting')])
         # The feat's source is the ELH extension — refused by the core-only tier.
         self.assertEqual(violations, [
-            "Content not allowed at this table: feat 'improved-manifestation' — "
+            "Content not allowed at this table: feat 'improved-combat-casting' — "
             "Tier not allowed at this table: extension (EPIC FEATS.txt)"])

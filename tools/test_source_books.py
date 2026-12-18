@@ -13,10 +13,8 @@ class SourceBookTest(unittest.TestCase):
         self.assertEqual(len(SOURCES), 132)
         for name, record in SOURCES.items():
             self.assertEqual(record['file'], name)
-            if record['book'] is None:
-                self.assertIsNone(record['tier'], name)
-            else:
-                self.assertIn(record['tier'], ('core', 'extension', 'variant'), name)
+            self.assertIsNotNone(record['book'], name)
+            self.assertIn(record['tier'], ('core', 'extension', 'variant'), name)
 
     def test_the_scope_decision_pins(self):
         self.assertEqual(SOURCES['FEATS.txt'], dict(file='FEATS.txt', book='PHB', tier='core'))
@@ -28,16 +26,18 @@ class SourceBookTest(unittest.TestCase):
         self.assertEqual(SOURCES['TRAITS.txt'], dict(file='TRAITS.txt', book='UA',
                                                      tier='variant'))
 
-    def test_unattributed_files_type_no_book(self):
-        self.assertEqual(SOURCES['RULES.txt'], dict(file='RULES.txt', book=None, tier=None))
-        self.assertEqual(SOURCES['NPC MAGEWRIGHT.txt']['book'], None)
+    def test_house_material_is_the_owners_own_core(self):
+        # Owner attribution 2026-12-17: these are extensions of explicit rules
+        # or house tweaks for core rules — book HOUSE, tier core.
         self.assertEqual(sorted(name for name, record in SOURCES.items()
-                                if record['book'] is None),
+                                if record['book'] == 'HOUSE'),
                          ['ALTERNATIVE ANIMAL COMPANIONS.txt', 'ANIMALS.txt',
                           'BEASTS OF BURDEN.txt', 'CREATURE ADVANCEMENT.txt',
                           'CREATURE ROLES.txt', 'ITEM SHEET RULES.txt',
                           'NPC MAGEWRIGHT.txt', 'PULLED VEHICLES.txt', 'RULES.txt',
                           'UNUSUAL MOUNTS.txt', 'WAR MOUNTS.txt'])
+        self.assertTrue(all(SOURCES[name]['tier'] == 'core' for name
+                            in SOURCES if SOURCES[name]['book'] == 'HOUSE'))
 
     def test_the_prestige_classes_are_the_dmgs(self):
         prestige = [name for name in SOURCES if name.startswith('Prestige Class ')]
@@ -45,12 +45,23 @@ class SourceBookTest(unittest.TestCase):
         self.assertTrue(all(SOURCES[name]['book'] == 'DMG' for name in prestige))
 
 
-class PsionicScopeTest(unittest.TestCase):
-    def test_the_one_psionic_feat_is_tagged_out_of_scope(self):
-        feat = CORE['feats']['byId']['improved-manifestation']
-        self.assertEqual(feat['rulesScope'], 'psionic')
-        self.assertEqual(feat['source']['file'], 'EPIC FEATS.txt')
-        self.assertNotIn('rulesScope', CORE['feats']['byId']['power-attack'])
+class PsionicQuarantineTest(unittest.TestCase):
+    """Psionics is an optional tacked-on system, quarantined entirely."""
+
+    def test_the_psionic_feat_is_not_typed(self):
+        self.assertNotIn('improved-manifestation', CORE['feats']['byId'])
+        self.assertNotIn('improved-manifestation',
+                         CORE['effects']['featEffectsByFeatId'])
+
+    def test_printed_tables_keep_their_printed_rows(self):
+        row = CORE['feats']['epicFeatTable']['rowsById']['improved-manifestation']
+        self.assertEqual(row['name'], 'Improved Manifestation')
+
+    def test_no_curated_category_carries_the_quarantine(self):
+        from tools.feat_categories import CURATED
+
+        members = {key for values in CURATED.values() for key in values}
+        self.assertNotIn('improved-manifestation', members)
 
 
 if __name__ == '__main__':

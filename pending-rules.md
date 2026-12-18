@@ -19,17 +19,18 @@ enforced by the campaign setup's `allowedBooks`/`allowedTiers` allowlists:
   Savage Species is the corresponding character-type extension.
 - **Variant material** (tier `variant`): Unearthed Arcana-derived options (TRAITS, FLAWS,
   REPUTATION) — opt-in rule changes that do affect core rules when enabled.
-- **Psionics is out of scope entirely** (the owner has deliberately avoided it). One ELH
-  epic-psionics feat slipped into the intake: `improved-manifestation` (Improved Manifestation, EPIC
-  FEATS.txt:809), now tagged `rulesScope: 'psionic'` on its record. Its disposition — strip it from
-  the typed set, or keep it reference-only and excluded — awaits the owner's word.
+- **Psionics is quarantined entirely** (owner ruling 2026-12-17: it is an optional, tacked-on system
+  that this project does not run). The one ELH epic-psionics feat, `improved-manifestation`
+  (Improved Manifestation, EPIC FEATS.txt:809), is **not typed at all** — no feat record, no sheet
+  effect, no curated category. The printed feat tables keep every printed row (printed canon), and
+  the quarantine is exactly the rows without typed feats.
 
-Open attribution questions (2026-12-16): eleven canon files type no book yet (`book: null`), and a
-book- or tier-limited table refuses them fail-closed until the owner confirms what they were
-transcribed from: ALTERNATIVE ANIMAL COMPANIONS, ANIMALS, BEASTS OF BURDEN, CREATURE ADVANCEMENT,
-CREATURE ROLES, ITEM SHEET RULES, NPC MAGEWRIGHT (the magewright looks like campaign-specific
-material — worth a scope check), PULLED VEHICLES, RULES (the cross-book index), UNUSUAL MOUNTS, WAR
-MOUNTS.
+Attribution resolved (owner 2026-12-17): the eleven files that typed no book are all **the owner's
+own material** — extensions of explicit rules or house tweaks for core rules. They type as book
+`HOUSE`, tier `core`: ALTERNATIVE ANIMAL COMPANIONS, ANIMALS, BEASTS OF BURDEN, CREATURE
+ADVANCEMENT, CREATURE ROLES, ITEM SHEET RULES, NPC MAGEWRIGHT, PULLED VEHICLES, RULES (the
+cross-book index), UNUSUAL MOUNTS, WAR MOUNTS. A core-tier table runs them; an exact book list (like
+`['PHB']`) excludes them.
 
 ### Two-weapon fighting penalty table (COMBAT MODIFIERS.txt:32–46) — RESOLVED 2026-12-15
 

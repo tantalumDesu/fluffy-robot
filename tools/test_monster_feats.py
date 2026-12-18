@@ -34,7 +34,7 @@ class IntakeCountTest(unittest.TestCase):
     """283 feats total; the 13 new records join and the skill catalog grows."""
 
     def test_counts(self):
-        self.assertEqual(len(FEATS), 283)
+        self.assertEqual(len(FEATS), 282)
         for key in NEW_FEATS:
             self.assertIn(key, FEATS)
         self.assertEqual(len(SKILLS), 37)

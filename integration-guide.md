@@ -1677,16 +1677,17 @@ These layers are campaign state the DM authors — never canon — and every rec
 player boundary.
 
 - **Campaign setup** (`campaign_setup.py`) is the session-zero profile: `new_campaign_setup` records
-  the campaign name, the allowed canon sources, source books (`PHB`/`DMG`/`MM`/`ELH`/`SS`/`UA`) and
-  book tiers (`core`/`extension`/`variant` — the scope decision: PHB/DMG/MM are the core rules, ELH
-  and Savage Species are core-preserving extensions, UA-derived material is variant), playable races
-  and classes, rules variants (ids from `rulesets.optionsById` or `characterOptions.variantsById`),
-  the pantheon (campaign deities and their alignments), and the starting location and environment.
-  The allowlists compose — a source must pass every limit that is set — and `check_allowed` /
-  `assert_allowed` validate character or table choices against them, fail-closed: an unknown race,
-  class, variant, source, or alignment is a violation, never a silent pass, and unattributed sources
-  (`sources[file].book` is null) fail a book- or tier-limited table until the owner attributes them.
-  An allowlist of `None` allows the full core; an empty allowlist allows nothing.
+  the campaign name, the allowed canon sources, source books (`PHB`/`DMG`/`MM`/`HOUSE`/`ELH`/`SS`/
+  `UA`) and book tiers (`core`/`extension`/`variant` — the scope decision: PHB/DMG/MM are the core
+  rules, ELH and Savage Species are core-preserving extensions, UA-derived material is variant),
+  playable races and classes, rules variants (ids from `rulesets.optionsById` or
+  `characterOptions.variantsById`), the pantheon (campaign deities and their alignments), and the
+  starting location and environment. The allowlists compose — a source must pass every limit that is
+  set — and `check_allowed` / `assert_allowed` validate character or table choices against them,
+  fail-closed: an unknown race, class, variant, source, or alignment is a violation, never a silent
+  pass. House material (book `HOUSE`, tier `core` — the owner's own extensions and tweaks of core
+  rules) runs at any core-tier table and is excluded only by exact book lists. An allowlist of
+  `None` allows the full core; an empty allowlist allows nothing.
   `campaign_ledger.set_campaign_setup(core, ledger, setup)` validates and stores it.
 - **Named NPCs** (`campaign_ledger.add_named_npc` / `update_named_npc`) are the DM's roster of
   campaign characters: name, optional canon race/class levels, CR as the DM states it (a number or a
