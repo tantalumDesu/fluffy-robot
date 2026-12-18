@@ -8,6 +8,17 @@ source-backed audit and manual boundaries are in [CANON-AUDIT.md](CANON-AUDIT.md
 
 ## Decisions requiring the DM or project owner
 
+### Rules Compendium — "Core+", with precedence — RESOLVED 2026-12-18
+
+The Rules Compendium enters the corpus as **"Core+" like the ELH** (book `RC`, tier `extension`): a
+core-preserving layer, not new play content. Its ruling weight is the point — **RC always takes
+precedence**: the Compendium is the most authoritative statement of any rule and wins every rule
+ambiguity or contention by default (`core['books']` carries the precedence rank, RC = 2 against
+every other book's 1; the RC's typed topic prose lives in `core['rulesDigest']`). The DM's
+adjudication and house material still outrank every book at the table. Topic files enter as
+`RC *.txt` (first intake: RC ABILITY SCORE LOSS.txt, transcription checked against the printed page
+2026-12-18 — "long-term" reading confirmed by the owner).
+
 ### What constitutes "core" rules — RESOLVED 2026-12-16
 
 The owner's scope decision, now typed into `sources` (each canon file carries `book` and `tier`) and

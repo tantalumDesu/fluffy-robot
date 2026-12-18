@@ -159,7 +159,14 @@ ROOT = Path(__file__).resolve().parents[1]
 # until its book is declared (or its uncertainty admitted in
 # _UNATTRIBUTED_SOURCES).
 BOOK_TIERS = {'PHB': 'core', 'DMG': 'core', 'MM': 'core', 'HOUSE': 'core',
-              'ELH': 'extension', 'SS': 'extension', 'UA': 'variant'}
+              'ELH': 'extension', 'SS': 'extension', 'UA': 'variant',
+              'RC': 'extension'}
+
+# Book precedence for rule ambiguity or contention (owner ruling 2026-12-18:
+# "RC always takes precedence"). Among books the Rules Compendium is the most
+# authoritative statement of a rule; the DM's adjudication and house material
+# outrank every book at the table. Higher rank wins.
+BOOK_PRECEDENCE = {'RC': 2}
 
 _SOURCE_BOOKS = {
     # PHB — player-side core rules.
@@ -237,7 +244,8 @@ def _source_registry():
     """Every root canon file with its book and tier; fail closed on drift."""
     files = {path.name for path in ROOT.glob('*.txt')}
     prestige = {name for name in files if name.startswith('Prestige Class ')}
-    declared = set(_SOURCE_BOOKS) | prestige
+    rc = {name for name in files if name.startswith('RC ')}
+    declared = set(_SOURCE_BOOKS) | prestige | rc
     unknown = files - declared
     if unknown:
         raise ValueError(f'Canon files without a book attribution: {sorted(unknown)}')
@@ -248,10 +256,33 @@ def _source_registry():
     for name in sorted(files):
         if name in prestige:
             registry[name] = dict(file=name, book='DMG', tier=BOOK_TIERS['DMG'])
+        elif name in rc:
+            registry[name] = dict(file=name, book='RC', tier=BOOK_TIERS['RC'])
         else:
             book = _SOURCE_BOOKS[name]
             registry[name] = dict(file=name, book=book, tier=BOOK_TIERS[book])
     return registry
+
+
+def rules_digest_catalog(source):
+    """The Rules Compendium's topic digest: authoritative rules prose.
+
+    One entry per ``RC *.txt`` topic file. The Compendium is the most
+    authoritative statement of a rule (``books`` carries the precedence rank),
+    so these entries win any rule ambiguity or contention by default; the DM's
+    adjudication outranks every book.
+    """
+    entries = {}
+    for path in sorted(ROOT.glob('RC *.txt')):
+        text = lines(path.name)
+        name = next(line for line in text if line.strip())
+        entry = dict(id=slug(name), name=name.strip(), book='RC',
+                     precedence=BOOK_PRECEDENCE['RC'],
+                     text='\n'.join(text).strip(), source=source(path.name))
+        if entry['id'] in entries:
+            raise ValueError(f'Duplicate rules digest entry: {entry["id"]!r}')
+        entries[entry['id']] = entry
+    return {'entriesById': entries}
 PATH = ROOT / 'dnd-core.json'
 GROUPS = {
     'progression': ('classes', 'races', 'vitalStatisticsByRaceId'),
@@ -4011,6 +4042,9 @@ def build(old):
     groups['skills']['epicUpdate'] = update['epicSkills']
     groups['skills']['conversion30to35'] = update['conversion30to35']['skills']
     result = dict(schemaVersion=2, meta=meta, **groups,
+                books={book: dict(tier=tier, precedence=BOOK_PRECEDENCE.get(book, 1))
+                       for book, tier in sorted(BOOK_TIERS.items())},
+                rulesDigest=rules_digest_catalog(source),
                 treasure=treasure_table_catalog(lines('TREASURE TABLES.txt'), source,
                                                 items=items, wondrous_rows=wondrous_tables['rowsById'],
                                                 accessory_tables=accessory_tables['tablesById'],

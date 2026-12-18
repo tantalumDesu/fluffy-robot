@@ -10,7 +10,7 @@ SOURCES = CORE['sources']
 
 class SourceBookTest(unittest.TestCase):
     def test_every_canon_file_carries_its_book_and_tier(self):
-        self.assertEqual(len(SOURCES), 132)
+        self.assertEqual(len(SOURCES), 133)
         for name, record in SOURCES.items():
             self.assertEqual(record['file'], name)
             self.assertIsNotNone(record['book'], name)
@@ -43,6 +43,34 @@ class SourceBookTest(unittest.TestCase):
         prestige = [name for name in SOURCES if name.startswith('Prestige Class ')]
         self.assertEqual(len(prestige), 14)
         self.assertTrue(all(SOURCES[name]['book'] == 'DMG' for name in prestige))
+
+    def test_the_rules_compendium_is_core_plus_with_precedence(self):
+        # Owner rulings 2026-12-18: the RC is "Core+" like the ELH, and it is
+        # the most authoritative statement of any rule ("RC always takes
+        # precedence"); the DM's adjudication outranks every book.
+        self.assertEqual(SOURCES['RC ABILITY SCORE LOSS.txt'],
+                         dict(file='RC ABILITY SCORE LOSS.txt', book='RC',
+                              tier='extension'))
+        books = CORE['books']
+        self.assertEqual(books['RC'], dict(tier='extension', precedence=2))
+        self.assertEqual(books['PHB'], dict(tier='core', precedence=1))
+        self.assertEqual(books['HOUSE'], dict(tier='core', precedence=1))
+        self.assertTrue(all(record['precedence'] == 2 for record in books.values()
+                            if record['precedence'] > 1))  # only the RC outranks
+
+
+class RulesDigestTest(unittest.TestCase):
+    """The RC's typed topic prose carries the winning text of any contention."""
+
+    def test_ability_score_loss_is_typed_with_the_fixed_reading(self):
+        entry = CORE['rulesDigest']['entriesById']['ability-score-loss']
+        self.assertEqual(entry['name'], 'Ability Score Loss')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC ABILITY SCORE LOSS.txt'})
+        self.assertIn('long-term care to yourself', entry['text'])
+        self.assertNotIn('longterm', entry['text'])
+        self.assertIn('comalike stupor', entry['text'])
+        self.assertIn('ABILITY DRAIN', entry['text'])
 
 
 class PsionicQuarantineTest(unittest.TestCase):

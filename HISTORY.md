@@ -8,6 +8,18 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-18 — Rules Compendium: "Core+" with precedence
+
+- The owner has the Rules Compendium enter the corpus as "Core+" like the ELH: book `RC`, tier
+  `extension`, topic files `RC *.txt`. It adds no play content — its weight is ruling authority:
+  **RC always takes precedence**, the most authoritative statement of any rule where rule texts are
+  ambiguous or contend. `core['books']` carries each book's precedence rank (RC = 2; all others 1),
+  and the RC's typed topic prose lives in `core['rulesDigest']['entriesById']`. The DM's
+  adjudication and house material outrank every book at the table.
+- First topic intake: `RC ABILITY SCORE LOSS.txt` — transcription checked against the printed page
+  (the "long-term" reading confirmed; "comalike stupor" is the book's own wording). Full suite
+  green.
+
 ## 2026-12-17 — House material and the psionics quarantine
 
 - Owner attribution: the eleven files that typed no book are all the owner's own material —

@@ -1449,6 +1449,12 @@ triggers and identification are wired.
 player helpers receive explicit views and never the ledger. The ledger composes the ordinary helpers
 — item custody, concealment, the game clock — rather than duplicating them.
 
+Where rule texts are ambiguous or contend, the **Rules Compendium is the most authoritative source**
+(owner ruling 2026-12-18: "RC always takes precedence") — `core['books']` carries each book's
+precedence rank (RC = 2, every other book = 1), and the RC's typed topic prose lives in
+`core['rulesDigest']['entriesById']`. The DM's adjudication and house material outrank every book at
+the table.
+
 Calling code that would rather not import every family module dispatches through the operations
 facade ([`tools/operations.py`](tools/operations.py)): one registry naming each operation family's
 plan and commit handlers. `plan_item_use` / `commit_item_use` thread the custody inventory and the
@@ -1678,17 +1684,18 @@ player boundary.
 
 - **Campaign setup** (`campaign_setup.py`) is the session-zero profile: `new_campaign_setup` records
   the campaign name, the allowed canon sources, source books (`PHB`/`DMG`/`MM`/`HOUSE`/`ELH`/`SS`/
-  `UA`) and book tiers (`core`/`extension`/`variant` — the scope decision: PHB/DMG/MM are the core
-  rules, ELH and Savage Species are core-preserving extensions, UA-derived material is variant),
-  playable races and classes, rules variants (ids from `rulesets.optionsById` or
-  `characterOptions.variantsById`), the pantheon (campaign deities and their alignments), and the
-  starting location and environment. The allowlists compose — a source must pass every limit that is
-  set — and `check_allowed` / `assert_allowed` validate character or table choices against them,
-  fail-closed: an unknown race, class, variant, source, or alignment is a violation, never a silent
-  pass. House material (book `HOUSE`, tier `core` — the owner's own extensions and tweaks of core
-  rules) runs at any core-tier table and is excluded only by exact book lists. An allowlist of
-  `None` allows the full core; an empty allowlist allows nothing.
-  `campaign_ledger.set_campaign_setup(core, ledger, setup)` validates and stores it.
+  `RC`/`UA`) and book tiers (`core`/`extension`/`variant` — the scope decision: PHB/DMG/MM are the
+  core rules, ELH and Savage Species are core-preserving extensions, the Rules Compendium is "Core+"
+  (the core rules' authoritative restatement), UA-derived material is variant), playable races and
+  classes, rules variants (ids from `rulesets.optionsById` or `characterOptions.variantsById`), the
+  pantheon (campaign deities and their alignments), and the starting location and environment. The
+  allowlists compose — a source must pass every limit that is set — and `check_allowed` /
+  `assert_allowed` validate character or table choices against them, fail-closed: an unknown race,
+  class, variant, source, or alignment is a violation, never a silent pass. House material (book
+  `HOUSE`, tier `core` — the owner's own extensions and tweaks of core rules) runs at any core-tier
+  table and is excluded only by exact book lists. An allowlist of `None` allows the full core; an
+  empty allowlist allows nothing. `campaign_ledger.set_campaign_setup(core, ledger, setup)`
+  validates and stores it.
 - **Named NPCs** (`campaign_ledger.add_named_npc` / `update_named_npc`) are the DM's roster of
   campaign characters: name, optional canon race/class levels, CR as the DM states it (a number or a
   printed label such as `'1/2'`), alignment, role, attitude, location, status, and notes. Race,

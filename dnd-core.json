@@ -264989,6 +264989,54 @@
       }
     ]
   },
+  "books": {
+    "DMG": {
+      "tier": "core",
+      "precedence": 1
+    },
+    "ELH": {
+      "tier": "extension",
+      "precedence": 1
+    },
+    "HOUSE": {
+      "tier": "core",
+      "precedence": 1
+    },
+    "MM": {
+      "tier": "core",
+      "precedence": 1
+    },
+    "PHB": {
+      "tier": "core",
+      "precedence": 1
+    },
+    "RC": {
+      "tier": "extension",
+      "precedence": 2
+    },
+    "SS": {
+      "tier": "extension",
+      "precedence": 1
+    },
+    "UA": {
+      "tier": "variant",
+      "precedence": 1
+    }
+  },
+  "rulesDigest": {
+    "entriesById": {
+      "ability-score-loss": {
+        "id": "ability-score-loss",
+        "name": "Ability Score Loss",
+        "book": "RC",
+        "precedence": 2,
+        "text": "Ability Score Loss\n\nSome attacks deal damage to an ability score in the form of ability damage or ability drain. Ability damage must be healed naturally or magically, and ability drain must be restored by magic.\nA few effects impose an effective ability score reduction, which is different from ability score loss. Any such reduction disappears at the end of the effect's duration, and the ability score immediately returns to its former value.\nThe capacity that some creatures have to damage or drain ability scores is a supernatural one, requiring some sort of attack. Such creatures don't damage or drain passively, such as when enemies strike them, even if an enemy attacks using unarmed attacks or natural weapons.\n\nABILITY DAMAGE\nWhen an attack damages an ability score, it temporarily reduces that score in a living creature (any creature not of the construct, deathless, or undead type). If a creature can damage an ability score, that creature's descriptive text describes how it does so and which ability is damaged, as well as the amount of that damage. On a critical hit, an attack that deals ability damage deals twice the indicated amount of damage—if the damage is expressed as a die range, roll twice as many dice.\n\nHEALING ABILITY DAMAGE\nIf, during a 24-hour period, a creature gets a full 8 hours of sleep or equivalent rest (depending on the creature's race), that creature recovers 1 ability score point per damaged ability score. Any significant interruption, such as combat, during the rest prevents healing. Complete bed rest for the entire 24 hours doubles this rate. Undertaking even light activity during a 24-hour period prevents this additional healing.\n\nLong-Term Care\nSomeone who has the Heal skill can help another creature double its recovery of ability score points by succeeding on a DC 15 Heal check. A healer can tend up to six patients. Providing this sort of care is light activity and requires medical supplies. You can't give long-term care to yourself.\n\nABILITY DRAIN\nWhen an attack drains an ability score, it permanently reduces that score in a living creature (any creature not of the construct, deathless, or undead type). If a creature can drain an ability score, that creature's descriptive text describes how it does so and which ability is drained, as well as the amount of that drain.\nOn a critical hit, an attack that causes ability drain deals twice the indicated amount of drain—if the drain is expressed as a die range, roll twice as many dice.\nUnless otherwise noted in the creature's description, a creature gains 5 temporary hit points (10 on a critical hit) whenever it drains an ability score, no matter how many points it drains.\nTemporary hit points gained in this fashion last for up to 1 hour. (See Temporary Hit Points, page 72.)\nSome ability drain attacks allow a Fortitude save (DC 10 + 1/2 draining creature's racial HD + draining creature's Cha modifier; the exact DC is given in the creature's descriptive text). If no saving throw is mentioned, none is allowed.\nA restoration spell can restore drained ability score points.\n\nLOSING ALL POINTS\nKeeping track of negative ability score points is never necessary. A creature's ability score can't drop below 0. While any loss is debilitating, losing all points in an ability score can be devastating.\n\n• Strength 0 means that a creature can't move at all. It lies helpless on the ground.\n• Dexterity 0 means that a creature can't move at all. It stands motionless, rigid, and helpless.\n• Constitution 0 means that a creature is dead.\n• Intelligence 0 means that a creature can't think and is unconscious in a comalike stupor, helpless.\n• Wisdom 0 means that a creature is lapsed into a deep sleep filled with nightmares, helpless.\n• Charisma 0 means that a creature is lapsed into a catatonic, comalike stupor, helpless.\n\nHaving a score of 0 in an ability is different from having no ability score whatsoever. A creature that has no score in a certain ability treats that attribute as a nonability (see page 105).",
+        "source": {
+          "file": "RC ABILITY SCORE LOSS.txt"
+        }
+      }
+    }
+  },
   "treasure": {
     "source": {
       "file": "TREASURE TABLES.txt",
@@ -616433,6 +616481,11 @@
       "book": "PHB",
       "tier": "core"
     },
+    "RC ABILITY SCORE LOSS.txt": {
+      "file": "RC ABILITY SCORE LOSS.txt",
+      "book": "RC",
+      "tier": "extension"
+    },
     "REPUTATION.txt": {
       "file": "REPUTATION.txt",
       "book": "UA",
@@ -826319,6 +826372,12 @@
         "kind": "reference",
         "corePath": "/sources/RANGER.txt",
         "sourcePath": "/sources/RANGER.txt/file"
+      },
+      "canon/RC ABILITY SCORE LOSS.txt": {
+        "title": "RC ABILITY SCORE LOSS.txt",
+        "kind": "reference",
+        "corePath": "/sources/RC ABILITY SCORE LOSS.txt",
+        "sourcePath": "/sources/RC ABILITY SCORE LOSS.txt/file"
       },
       "canon/REPUTATION.txt": {
         "title": "REPUTATION.txt",
