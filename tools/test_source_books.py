@@ -10,7 +10,7 @@ SOURCES = CORE['sources']
 
 class SourceBookTest(unittest.TestCase):
     def test_every_canon_file_carries_its_book_and_tier(self):
-        self.assertEqual(len(SOURCES), 133)
+        self.assertEqual(len(SOURCES), 135)
         for name, record in SOURCES.items():
             self.assertEqual(record['file'], name)
             self.assertIsNotNone(record['book'], name)
@@ -71,6 +71,25 @@ class RulesDigestTest(unittest.TestCase):
         self.assertNotIn('longterm', entry['text'])
         self.assertIn('comalike stupor', entry['text'])
         self.assertIn('ABILITY DRAIN', entry['text'])
+
+    def test_the_action_chapters_are_typed(self):
+        digest = CORE['rulesDigest']['entriesById']
+        self.assertEqual(sorted(digest), ['ability-score-loss', 'action-types',
+                                          'actions-in-combat'])
+        table = digest['actions-in-combat']['text']
+        # The one paste-glued table cell was restored to its columns; the
+        # printed footnote 1 typo ("indicates an that") stays verbatim.
+        self.assertIn('Administer potion to unconscious creature\tYes\t84', table)
+        self.assertIn('indicates an that', table)
+        self.assertIn('Long speeches aren\'t free actions.', table)
+        self.assertNotIn('defi nes', table)
+        types = digest['action-types']['text']
+        self.assertEqual(digest['action-types']['source'],
+                         {'file': 'RC ACTION TYPES.txt'})
+        for heading in ('STANDARD ACTION', 'MOVE ACTION', 'FULL-ROUND ACTION',
+                        'FREE ACTION', 'SWIFT ACTION', 'IMMEDIATE ACTION',
+                        'NOT AN ACTION', 'RESTRICTED ACTIVITY'):
+            self.assertIn(heading, types)
 
 
 class PsionicQuarantineTest(unittest.TestCase):

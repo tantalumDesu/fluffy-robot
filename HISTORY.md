@@ -8,6 +8,15 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-18 — Rules Compendium: Actions in Combat and Action Types
+
+- The action economy chapters enter the digest: `RC ACTIONS IN COMBAT.txt` (the full act/AoO/page
+  table with its 31 footnotes) and `RC ACTION TYPES.txt` (standard, move, full-round, free, swift,
+  immediate, not-an-action, restricted activity). The owner's corrected re-send replaced the first
+  paste (broken "fi" ligatures fixed); one paste-glued table cell was restored to its columns, and
+  the printed footnote 1 typo ("indicates an that") stays verbatim. The typed entries live in
+  `core['rulesDigest']` with precedence 2 — the winning text of any rule contention.
+
 ## 2026-12-18 — Rules Compendium: "Core+" with precedence
 
 - The owner has the Rules Compendium enter the corpus as "Core+" like the ELH: book `RC`, tier
