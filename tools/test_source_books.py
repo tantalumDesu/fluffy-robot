@@ -10,7 +10,7 @@ SOURCES = CORE['sources']
 
 class SourceBookTest(unittest.TestCase):
     def test_every_canon_file_carries_its_book_and_tier(self):
-        self.assertEqual(len(SOURCES), 136)
+        self.assertEqual(len(SOURCES), 137)
         for name, record in SOURCES.items():
             self.assertEqual(record['file'], name)
             self.assertIsNotNone(record['book'], name)
@@ -75,7 +75,8 @@ class RulesDigestTest(unittest.TestCase):
     def test_the_action_chapters_are_typed(self):
         digest = CORE['rulesDigest']['entriesById']
         self.assertEqual(sorted(digest), ['ability-score-loss', 'action-types',
-                                          'actions-in-combat', 'aid-another'])
+                                          'actions-in-combat', 'aid-another',
+                                          'appraise'])
         table = digest['actions-in-combat']['text']
         # The one paste-glued table cell was restored to its columns; the
         # printed footnote 1 typo ("indicates an that") stays verbatim.
@@ -99,6 +100,25 @@ class RulesDigestTest(unittest.TestCase):
         self.assertIn('receives a +2 bonus on the skill check', text)
         self.assertIn('Expert Assistance', text)
         self.assertIn('the bonuses they provide stack', text)
+
+    def test_appraise_is_typed_with_the_item_quality_ladder(self):
+        entry = CORE['rulesDigest']['entriesById']['appraise']
+        self.assertEqual(entry['name'], 'Appraise')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC APPRAISE.txt'})
+        text = entry['text']
+        # The quality ladder and its condition modifier, as printed.
+        for row in ('Tell which race made an item\t10',
+                    'Appraise common item or work\t12',
+                    'Appraise good item or work\t15',
+                    'Appraise rare item or work\t20',
+                    'Appraise exotic item or work\t25',
+                    'Appraise unique item or work\t30',
+                    'Appraise in 1 round\t+5'):
+            self.assertIn(row, text)
+        self.assertIn('2d6+3 x 10% of actual value', text)
+        # The printed no-retry wording stays verbatim.
+        self.assertIn('regardless of success', text)
 
 
 class PsionicQuarantineTest(unittest.TestCase):

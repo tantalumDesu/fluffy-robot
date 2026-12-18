@@ -7,7 +7,11 @@ combat engine.
 
 ## Capabilities and implementation
 
-- **Canon:** The TXT files preserve the rules and explicit campaign rulings.
+- **Canon:** The TXT files preserve the rules and explicit campaign rulings. Each canon file lives
+  in its book's folder — `PHB/`, `DMG/`, `MM/`, `ELH/`, `HOUSE/`, `RC/`, `UA/`, `SS/` — and the
+  folder is the attribution: `sources[file].book` derives from it. Living documents are in `docs/`
+  and the audit ledgers in `audits/`; the Rules Compendium's topic files sit in `RC/` and populate
+  the precedence-ranked `rulesDigest`.
 - **Campaign-agnostic scope:** Rules content, treasure and prose may borrow ideas from campaign
   settings, but nothing with a firm campaign identity. Named settings, nations, deities,
   organisations and setting-proprietary nouns (such as dragonshards) stay out; core-rulebook

@@ -8,6 +8,22 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-18 — Documentation refresh; RC Appraise
+
+- Documentation refreshed after the folder reorganisation merged: the README's canon section names
+  the book-folder layout and the folder-as-attribution rule, the pending register's RC intake list
+  is current, and its sourcebook-candidate draft now carries the full coverage plan (Dungeonscape,
+  Frostburn/Sandstorm/Stormwrack, DMG II, UA surfaced as `rulesVariantIds`, Deities & Demigods
+  mechanics-only, Planar Handbook, MM III–V; settings and magazines stay out). A
+  `player_interactions.aid_skill_check` reference typo is fixed.
+- `RC APPRAISE.txt` enters the digest: the one-minute appraisal (hasty in 1 round at DC +5), the
+  failure misjudgment of 2d6+3 x 10% of actual value, the no-retry rules, the "tell which race made
+  an item" DC 10 task, and the item-quality ladder (common 12 through unique 30). Interventions for
+  adjudication: CRLF line endings normalised, curly apostrophes straightened to the corpus style,
+  one paste-glued comma ("foodstuffs,raw") re-spaced, two extraction line-wraps rejoined, and
+  `format_canon`'s ASCII pass turned the printed "×" into "x"; the printed no-retry wording
+  ("regardless of success") stays verbatim.
+
 ## 2026-12-18 — Repo folders; Aid Another settles the skill-aid bonus
 
 - The repository is organised into folders: canon transcriptions live in their book folders (`PHB/`,

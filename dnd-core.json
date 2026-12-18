@@ -265064,6 +265064,16 @@
         "source": {
           "file": "RC AID ANOTHER.txt"
         }
+      },
+      "appraise": {
+        "id": "appraise",
+        "name": "Appraise",
+        "book": "RC",
+        "precedence": 2,
+        "text": "Appraise\nUse this skill to tell a fancy show sword from an elf heirloom, high-quality jewelry from costume junk, and a fine work of art from a common one.\n\nAPPRAISE (INT)\nBy taking 1 minute you can appraise the value of an object, predict what a performer might expect to receive as compensation, and even estimate the quality of craftsmanship before work is complete. You can try to appraise quickly in just 1 round, increasing the DC by 5. To evaluate a work, such as an entire poem, you must take whatever time is required to read or otherwise observe that work—this can't be done quickly.\nFailure on a normal Appraise check for common items or works means a misjudgment of 2d6+3 x 10% of actual value.\nFailure for more valuable items or when using Appraise quickly means you can't estimate the item's value.\nYou can't try a normal Appraise check again on the same object, regardless of success. If you tried to appraise an item quickly and failed, you can then try to appraise that item normally, but you can't try to appraise the item quickly again.\nYou can try to appraise an item normally whether or not you successfully appraise that item quickly.\nThe skill modifiers mentioned in the text following the table assume the skill's user was taking 10 on the relevant skill check.\n\nAppraise\nTask\tDC\nTell which race made an item\t10\nAppraise common item or work\t12\nAppraise good item or work\t15\nAppraise rare item or work\t20\nAppraise exotic item or work\t25\nAppraise unique item or work\t30\n\nConditions\tDC Modifier\nAppraise in 1 round\t+5\n\nCommon Items and Works\nItems in this category include trade goods, spices, foodstuffs, raw materials, mundane items, livestock, and so on. Items and works of this sort are usually made or performed by those who have a relevant skill modifier lower than +5.\n\nGood Items and Works\nItems in this category include good cloth, rare spices, folk art, and valuable materials such as pure gold bars. Items and works of this sort are usually made or performed by those who have a relevant skill modifier of +5 to +9.\n\nRare Items and Works\nItems in this category include fine clothing, raw ore of precious metals, gems, and fine artwork. Items and works of this sort are usually made or performed by those who have a relevant skill modifier of +10 to +14.\n\nExotic Items and Works\nItems in this category include unusual gems (strange colorings, unusual to the region, unusually large or pure), spell components, jewelry, jewels, exotic fine art, and obscure religious items. Items and works of this sort are usually made or performed by those who have a relevant skill modifier of +15 to +19.\n\nUnique Items and Works\nItems in this category include masterpiece artwork, extremely rare jewels, and lavish and complex religious items or jewelry. Items and works of this sort are usually made or performed by those who have a relevant skill modifier of +20 or higher.",
+        "source": {
+          "file": "RC APPRAISE.txt"
+        }
       }
     }
   },
@@ -616531,6 +616541,11 @@
       "book": "RC",
       "tier": "extension"
     },
+    "RC APPRAISE.txt": {
+      "file": "RC APPRAISE.txt",
+      "book": "RC",
+      "tier": "extension"
+    },
     "REPUTATION.txt": {
       "file": "REPUTATION.txt",
       "book": "UA",
@@ -826441,6 +826456,12 @@
         "kind": "reference",
         "corePath": "/sources/RC AID ANOTHER.txt",
         "sourcePath": "/sources/RC AID ANOTHER.txt/file"
+      },
+      "canon/RC APPRAISE.txt": {
+        "title": "RC APPRAISE.txt",
+        "kind": "reference",
+        "corePath": "/sources/RC APPRAISE.txt",
+        "sourcePath": "/sources/RC APPRAISE.txt/file"
       },
       "canon/REPUTATION.txt": {
         "title": "REPUTATION.txt",
