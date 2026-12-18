@@ -19,6 +19,19 @@ import re
 import sys
 from pathlib import Path
 
+if __package__:
+    from .organize_core import canon_paths
+else:
+    from organize_core import canon_paths
+
+
+def canon_lines(file_name):
+    """A canon file's lines: a real path as given, else the book folders."""
+    path = Path(file_name)
+    if path.exists():
+        return path.read_text(encoding='utf-8').splitlines()
+    return canon_paths()[file_name].read_text(encoding='utf-8').splitlines()
+
 try:
     from . import statblock_fields
     from . import statblock_file
@@ -83,7 +96,7 @@ def mount_sheet_blocks(file_name):
     mount-sheet format: a heading line, a `Size — CR n` classification line,
     then label lines with indented values, and name-list sections
     (Special Abilities, Feats) of unindented lines."""
-    lines = Path(file_name).read_text(encoding='utf-8').splitlines()
+    lines = canon_lines(file_name)
     names = MOUNT_SHEET_NAMES[file_name]
     headings = [lines.index(name) for name in names]
     blocks = {}
@@ -146,8 +159,7 @@ def mount_sheet_blocks(file_name):
 def corpus_blocks(file_name):
     """{block id: {'name': ..., 'alternateName': ..., 'fields': {label: value}}}
     straight from a transcribed file, through the shared parser."""
-    shared, sections, creatures = statblock_file.catalog(
-        file_name, lambda name: Path(name).read_text(encoding='utf-8').splitlines())
+    shared, sections, creatures = statblock_file.catalog(file_name, canon_lines)
     blocks = {}
     for creature_id, record in creatures.items():
         lines = record['statBlockText'].splitlines()

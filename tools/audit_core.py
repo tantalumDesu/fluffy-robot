@@ -9,10 +9,10 @@ except ImportError:  # direct run: python tools/<script>.py
 
 if __package__:
     from .effect_policy import POLICY, application_mode
-    from .organize_core import PATH, lines
+    from .organize_core import PATH, canon_paths, lines
 else:
     from effect_policy import POLICY, application_mode
-    from organize_core import PATH, lines
+    from organize_core import PATH, canon_paths, lines
 
 
 if __package__:
@@ -280,7 +280,8 @@ def audit(core):
         'duplicateRecordIds': {key: ids for key, ids in duplicates_by_domain.items() if ids},
         'mismatchedRecordKeys': sorted(key for records in maps for key, record in records.items()
                                        if key != record.get('id')),
-        'missingCanonFiles': sorted({name for name in _source_files(core) if not PATH.with_name(name).is_file()}),
+        'missingCanonFiles': sorted({name for name in _source_files(core)
+                                if name not in canon_paths()}),
         'invalidCreatureDefinitionIds': sorted(key for key in base_ids if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', key)),
         'danglingCreatureDefinitionIds': sorted({entry['creatureId'] for entry in creature_links
                                                   if 'creatureId' in entry and entry['creatureId'] not in base_ids}),

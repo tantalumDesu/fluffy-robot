@@ -19,6 +19,9 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Canon book folders (see organize_core.BOOK_TIERS).
+BOOKS = ('DMG', 'ELH', 'HOUSE', 'MM', 'PHB', 'RC', 'SS', 'UA')
+
 # Typographic character -> house-style text.
 STYLE_MAP = str.maketrans({'\u2019': "'", '\u2018': "'", '\u201c': '"', '\u201d': '"',
                            '\u00d7': 'x', '\u00b4': "'", '\u00f7': '/', '\u202f': ' ',
@@ -64,7 +67,7 @@ def main():
     parser.add_argument('--check', action='store_true', help='Report files that need formatting')
     args = parser.parse_args()
     changed = []
-    for path in sorted(ROOT.glob('*.txt')):
+    for path in sorted(p for book in BOOKS for p in (ROOT / book).glob('*.txt')):
         raw = path.read_bytes()
         formatted = format_text(raw.decode('utf-8')).encode('utf-8')
         if raw != formatted:

@@ -63,8 +63,8 @@ of damage each round" and the stat line "fast healing 2").
 
 ## Recorded source questions
 
-Registered in [pending-rules.md](pending-rules.md): the two breath-DC figures above; the fire
-mephit's "includes a +1 racial **adjustment**" where its nine siblings say "bonus"
+Registered in [pending-rules.md](../docs/pending-rules.md): the two breath-DC figures above; the
+fire mephit's "includes a +1 racial **adjustment**" where its nine siblings say "bonus"
 (`IMPROVED FAMILIARS.txt`, canon wording, typed faithfully); and the earth mephit's spell-like entry
 omitting the Charisma basis sentence its family formula needs. None is edited.
 

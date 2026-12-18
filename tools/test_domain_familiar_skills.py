@@ -10,6 +10,7 @@ from tools.level_choices import record_level_choices
 from tools.drain_history import derive_level_loss_sheet, apply_permanent_level_loss, projected_level_grants, restore_character_drain
 from tools.companion_sheet import project_companion
 from tools.negative_levels import create_drain_levels
+from tools.organize_core import canon_path
 
 
 class DomainFamiliarSkillsTest(unittest.TestCase):
@@ -37,14 +38,14 @@ class DomainFamiliarSkillsTest(unittest.TestCase):
         rules = {k: v['skillRules'] for k, v in domains.items() if v.get('skillRules')}
         self.assertEqual(set(rules), {'animal', 'plant', 'knowledge', 'travel', 'trickery', 'community', 'wealth', 'planning', 'undeath'})
         for rule in rules.values():
-            lines = (ROOT / rule['source']['file']).read_text().splitlines()
+            lines = canon_path(rule['source']['file']).read_text().splitlines()
             self.assertEqual(lines[rule['source']['line']-1].strip(), rule['excerpt'])
         for record in self.core['companions']['familiarMasterBonusesById'].values():
-            lines = (ROOT / record['source']['file']).read_text().splitlines()
+            lines = canon_path(record['source']['file']).read_text().splitlines()
             self.assertIn(record['excerpt'], lines[record['source']['line'] - 1])
         for key in ('familiarMasterRange', 'familiarAlertness'):
             src = self.core['companions'][key]['source']
-            self.assertTrue((ROOT / src['file']).read_text().splitlines()[src['line'] - 1])
+            self.assertTrue(canon_path(src['file']).read_text().splitlines()[src['line'] - 1])
 
     def test_domain_feats_own_same_level_no_slots_and_no_duplicates(self):
         actor = self.cleric(['wealth', 'planning'])

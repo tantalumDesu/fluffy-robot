@@ -7,7 +7,7 @@ docs alone. Verdict up front: **the item system is thorough for what it claims, 
 everywhere it should, and extends through clean per-class recipes; the one leg this audit found
 unfinished — the crafting-job engine — has since landed honoring every source-anchored parameter,
 completing the creation→inventory process end to end (the dated record is
-[HISTORY.md](HISTORY.md)).**
+[HISTORY.md](../HISTORY.md)).**
 
 ## 1. System map (what exists)
 
@@ -112,7 +112,7 @@ inferred from bases or names. Adding item _kinds_ (a fourth kind beyond weapon/a
 magic-accessory) is the one extension that does require touching `allocate_slots`, `inventory_for`,
 and `effective_item_core` together — acceptable, but worth knowing before designing any new kind.
 
-## 5. Gap dispositions (current state; the dated slice record lives in [HISTORY.md](HISTORY.md))
+## 5. Gap dispositions (current state; the dated slice record lives in [HISTORY.md](../HISTORY.md))
 
 1. ~~**Crafting-job engine**~~ — **implemented** (`tools/crafting_jobs.py`, pinned by
    `tools/test_crafting_jobs.py`): one job per creator, supplies debited at start, XP paid at start

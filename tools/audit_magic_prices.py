@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .core_cache import load_core
 from .item_creation_jobs import quote_creation
-from .organize_core import slug
+from .organize_core import canon_paths, slug
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'MAGIC-CREATION-COSTS.csv'
@@ -28,9 +28,10 @@ def number(text):
 
 
 def source_rows():
+    paths = canon_paths()
     for file in FILES:
         heading = None
-        for line, text in enumerate((ROOT / file).read_text().splitlines(), 1):
+        for line, text in enumerate(paths[file].read_text().splitlines(), 1):
             if re.match(r'^[A-Z][^:;.]{2,55}:', text):
                 heading = text
                 name = heading.split(':')[0]

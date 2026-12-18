@@ -3,8 +3,8 @@
 This register contains only decisions or source inputs that are still open. It is not canon or an
 implementation backlog: do not change `dnd-core.json` or a helper from an entry here without the
 required ruling or source. Resolved decisions and the history of delivered changes are in
-[HISTORY.md](HISTORY.md); current implementation priorities are in the [README](README.md); the
-source-backed audit and manual boundaries are in [CANON-AUDIT.md](CANON-AUDIT.md).
+[HISTORY.md](../HISTORY.md); current implementation priorities are in the [README](../README.md);
+the source-backed audit and manual boundaries are in [CANON-AUDIT.md](../audits/CANON-AUDIT.md).
 
 ## Decisions requiring the DM or project owner
 
@@ -135,7 +135,7 @@ left the economy open until a design settles (owner note 2026-12-16: no system i
 topic is parked until the owner returns to it). Still undecided: danger pay; the distinction between
 followers and hirelings; and which NPC classes qualify for hireling roles. Do not extend the wage
 table or build the economy until these decisions land. Existing cohort rounding, roster, custody,
-purchase, and award rulings are recorded in [HISTORY.md](HISTORY.md).
+purchase, and award rulings are recorded in [HISTORY.md](../HISTORY.md).
 
 ### Savage Species derivation adjudication — deferred 2026-12-16
 
@@ -164,21 +164,24 @@ owner picks this up.
   party; they do not generate or run wilderness encounters. The owner has supplementary source
   material in hand (2026-12-16); intake candidates are listed under Later source intake.
 
-### Player-to-player aid for skill checks and spells (SPECIAL ATTACKS.txt:23)
+### Player-to-player aid for skill checks and spells (SPECIAL ATTACKS.txt:23) — RESOLVED 2026-12-18
 
 The corpus's Aid Another prose lets the standard action "help a friend in other ways, such as when
 he is affected by a spell, or to assist another character's skill check" but states **no bonus** for
-those uses (the combat use prints +2 attack or +2 AC). The published SRD text gives a +2
-circumstance bonus on the assisted skill check. `tools/player_interactions.aid_skill_check` records
-the assist with the bonus the DM sets (None by default). If the owner rules the printed +2 applies
-to skill assists, the helper can default it — until then nothing is invented.
+those uses (the combat use prints +2 attack or +2 AC). The Rules Compendium's Aid Another entry —
+now the winning text ("RC always takes precedence") — settles it: the helper rolls (no taking 10 or
+20), a check of **10 or higher grants +2**, with 5 or more ranks **Expert Assistance** scales the
+bonus to check // 10 + 1, and multiple helpers' bonuses stack.
+`tools/player_interactions. aid_skill_check` derives the bonus from its recorded inputs
+(`checkResult`, `helperRanks`) with `bonus` kept as the DM's explicit override; a recorded roll
+below 10 fails the aid.
 
 ### Later source intake
 
 Epic magic-item rules and tables are delivered (CREATING EPIC MAGIC ITEMS.txt is typed and audited;
 see EPIC-MAGIC-ITEMS-AUDIT.md). Cursed-item and artifact creation are ruled out of scope; their
-existing descriptions and workflows remain in the core. See [HISTORY.md](HISTORY.md) for that scope
-ruling.
+existing descriptions and workflows remain in the core. See [HISTORY.md](../HISTORY.md) for that
+scope ruling.
 
 Candidate supplementary intake (owner has material in hand, 2026-12-16). The standing scope rule
 governs every candidate: no firm campaign identity — named settings, nations, deities,
@@ -237,17 +240,17 @@ implies.
 ### Stat-line arithmetic anomalies
 
 Several stat lines print figures that disagree with the derived arithmetic while their typed records
-faithfully carry them; the full table with derivations is in [BESTIARY-AUDIT.md](BESTIARY-AUDIT.md).
-Source confirmation welcome; do not reconstruct. The groups: breath-weapon save DCs above the
-Constitution formula (the sample half-dragon's `DC 14`, which fits a 1/2-racial-HD scope on a
-template creature, and the nessian warhound's `DC 13`, which contradicts its own Con 20 and 12 Hit
-Dice); grapple lines above formula (choker's +4 racial is documented and "already included in the
-statistics block"; hamatula and black pudding match that +4 pattern; the nightshades +2, iron golem
-+1, and werewolf lord −2 do not); touch lines below the components (ghast 12, bat swarm 14,
-vargouille 11); flat-footed lines that keep the Dexterity bonus (nine entries, listed in the audit);
-hit-point parentheticals above or below the dice average (ten entries, including the gorgon's 85 hp
-against the corpus's own 84 for the same dice and the rat swarm's `4d8 (13 hp)`); and the mohrg's +9
-initiative.
+faithfully carry them; the full table with derivations is in
+[BESTIARY-AUDIT.md](../audits/BESTIARY-AUDIT.md). Source confirmation welcome; do not reconstruct.
+The groups: breath-weapon save DCs above the Constitution formula (the sample half-dragon's `DC 14`,
+which fits a 1/2-racial-HD scope on a template creature, and the nessian warhound's `DC 13`, which
+contradicts its own Con 20 and 12 Hit Dice); grapple lines above formula (choker's +4 racial is
+documented and "already included in the statistics block"; hamatula and black pudding match that +4
+pattern; the nightshades +2, iron golem +1, and werewolf lord −2 do not); touch lines below the
+components (ghast 12, bat swarm 14, vargouille 11); flat-footed lines that keep the Dexterity bonus
+(nine entries, listed in the audit); hit-point parentheticals above or below the dice average (ten
+entries, including the gorgon's 85 hp against the corpus's own 84 for the same dice and the rat
+swarm's `4d8 (13 hp)`); and the mohrg's +9 initiative.
 
 ### Source omissions — not invitations to infer
 

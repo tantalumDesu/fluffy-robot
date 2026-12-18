@@ -2167,9 +2167,9 @@ class SpellEffectProseFreezeTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        from tools.organize_core import ROOT
+        from tools.organize_core import canon_paths
         cls.corpus = normalized('\n'.join(
-            sorted(p.read_text(encoding='utf-8') for p in ROOT.glob('*.txt'))))
+            sorted(path.read_text(encoding='utf-8') for path in canon_paths().values())))
 
     @staticmethod
     def prose_like(value):

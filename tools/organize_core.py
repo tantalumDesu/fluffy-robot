@@ -149,15 +149,16 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Book attribution for every root canon file — the owner's scope decision
-# (2026-12-16): PHB, DMG, and MM are the core rules. The Epic Level Handbook
-# is a level extension of core that changes no core rules (its psionic
-# material is out of scope), and Savage Species is the same kind of
-# character-type extension. Unearthed Arcana-derived material is variant —
-# opt-in rule options that do change core rules when enabled. The build fails
-# closed: a new canon file without an attribution here refuses to compile
-# until its book is declared (or its uncertainty admitted in
-# _UNATTRIBUTED_SOURCES).
+# Book folders hold the canon transcriptions — the folder IS the book
+# attribution (owner's scope decision, 2026-12-16): PHB, DMG, and MM are the
+# core rules. The Epic Level Handbook is a level extension of core that
+# changes no core rules (its psionic material is out of scope), and Savage
+# Species is the same kind of character-type extension. Unearthed
+# Arcana-derived material is variant — opt-in rule options that do change core
+# rules when enabled. HOUSE is the owner's own material: extensions of
+# explicit rules and house tweaks for core rules (2026-12-17). RC is "Core+"
+# like the ELH (2026-12-18). The build fails closed: a canon file outside a
+# book folder, or in a folder with no tier, refuses to compile.
 BOOK_TIERS = {'PHB': 'core', 'DMG': 'core', 'MM': 'core', 'HOUSE': 'core',
               'ELH': 'extension', 'SS': 'extension', 'UA': 'variant',
               'RC': 'extension'}
@@ -168,100 +169,49 @@ BOOK_TIERS = {'PHB': 'core', 'DMG': 'core', 'MM': 'core', 'HOUSE': 'core',
 # outrank every book at the table. Higher rank wins.
 BOOK_PRECEDENCE = {'RC': 2}
 
-_SOURCE_BOOKS = {
-    # PHB — player-side core rules.
-    'ACTIONS IN COMBAT.txt': 'PHB', 'ALIGNMENT.txt': 'PHB',
-    'ANIMAL COMPANIONS.txt': 'PHB', 'ARMOR.txt': 'PHB',
-    'ATTACKS OF OPPORTUNITY.txt': 'PHB', 'BARBARIAN.txt': 'PHB', 'BARD.txt': 'PHB',
-    'CLERIC.txt': 'PHB', 'COMBAT BASICS.txt': 'PHB',
-    'COMBAT INITIATIVE & SURPRISE.txt': 'PHB', 'COMBAT MODIFIERS.txt': 'PHB',
-    'COMBAT STATISTICS.txt': 'PHB', 'CONDITIONS.txt': 'PHB', 'DOMAINS.txt': 'PHB',
-    'DRUID.txt': 'PHB', 'EXPERIENCE AND LEVELS.txt': 'PHB', 'FAMILIARS.txt': 'PHB',
-    'FEATS.txt': 'PHB', 'FIGHTER.txt': 'PHB', 'HIRELINGS.txt': 'PHB',
-    'INJURY AND DEATH.txt': 'PHB', 'INITIATIVE.txt': 'PHB', 'MONK.txt': 'PHB',
-    'MOVEMENT & TRAVEL.txt': 'PHB', 'MULTICLASS CHARACTERS.txt': 'PHB',
-    'MULTICLASSING.txt': 'PHB', 'PALADIN.txt': 'PHB', 'RACES.txt': 'PHB',
-    'RANGER.txt': 'PHB', 'ROGUE.txt': 'PHB', 'SKILLS.txt': 'PHB',
-    'SORCERER.txt': 'PHB', 'SPELLBOOK.txt': 'PHB', 'STARTING EQUIPMENT.txt': 'PHB',
-    'SPECIAL INITIATIVE ACTIONS.txt': 'PHB', 'TACTICAL MOVEMENT.txt': 'PHB',
-    'TIMING.txt': 'PHB', 'VITAL STATISTICS.txt': 'PHB', 'WEAPONS.txt': 'PHB',
-    'WIZARD.txt': 'PHB',
-    # DMG — DM-side core rules, magic items, treasure, NPC classes, prestige
-    # classes.
-    'COIN AND TRADE.txt': 'DMG', 'ENCOUNTER LEVELS.txt': 'DMG',
-    'EXPERIENCE AWARDS.txt': 'DMG', 'IMPROVED FAMILIARS.txt': 'DMG',
-    'INTELLIGENT & ARTIFACTS.txt': 'DMG', 'MAGIC ITEM CREATION.txt': 'DMG',
-    'MAGICAL ARMOR TABLES.txt': 'DMG', 'MAGICAL ARMOR.txt': 'DMG',
-    'MAGICAL WEAPON TABLES.txt': 'DMG', 'MAGICAL WEAPONS.txt': 'DMG',
-    'MUNDANE ITEMS.txt': 'DMG', 'NPC ADEPT.txt': 'DMG', 'NPC ARISTOCRAT.txt': 'DMG',
-    'NPC COMMONER.txt': 'DMG', 'NPC EXPERT.txt': 'DMG', 'NPC WARRIOR.txt': 'DMG',
-    'POTIONS RINGS AND RODS TABLES.txt': 'DMG', 'POTIONS RINGS AND RODS.txt': 'DMG',
-    'SCROLLS STAVES AND WANDS TABLES.txt': 'DMG',
-    'SCROLLS STAVES AND WANDS.txt': 'DMG', 'SPECIFIC CURSED ITEMS.txt': 'DMG',
-    'SPECIAL MATERIALS.txt': 'DMG', 'TREASURE TABLES.txt': 'DMG',
-    'WONDROUS ITEM TABLES.txt': 'DMG', 'WONDROUS ITEMS.txt': 'DMG',
-    # MM — the bestiary.
-    'ELEMENTALS.txt': 'MM', 'FEY.txt': 'MM', 'MONSTER MANUAL A.txt': 'MM',
-    'MONSTER MANUAL B.txt': 'MM', 'MONSTER MANUAL CD.txt': 'MM',
-    'MONSTER MANUAL DEF.txt': 'MM', 'MONSTER MANUAL DRAGONS.txt': 'MM',
-    'MONSTER MANUAL G.txt': 'MM', 'MONSTER MANUAL HI.txt': 'MM',
-    'MONSTER MANUAL JKL.txt': 'MM', 'MONSTER MANUAL MN.txt': 'MM',
-    'MONSTER MANUAL OPQR.txt': 'MM', 'MONSTER MANUAL S.txt': 'MM',
-    'MONSTER MANUAL TUVWXYZ.txt': 'MM', 'OUTSIDERS.txt': 'MM',
-    'SPECIAL ABILITIES.txt': 'MM', 'SPECIAL ATTACKS.txt': 'MM', 'UNDEAD.txt': 'MM',
-    'VERMIN.txt': 'MM',
-    # ELH — the epic level extension (core-preserving).
-    'CREATING EPIC MAGIC ITEMS.txt': 'ELH', 'EPIC BARBARIAN.txt': 'ELH',
-    'EPIC BARD.txt': 'ELH', 'EPIC CLERIC.txt': 'ELH', 'EPIC DRUID.txt': 'ELH',
-    'EPIC ENCOUNTERS.txt': 'ELH', 'EPIC EXPERIENCE AWARDS.txt': 'ELH',
-    'EPIC FEATS.txt': 'ELH', 'EPIC FIGHTER.txt': 'ELH',
-    'EPIC LEVEL HANDBOOK UPDATE.txt': 'ELH', 'EPIC MONK.txt': 'ELH',
-    'EPIC PALADIN.txt': 'ELH', 'EPIC RANGER.txt': 'ELH', 'EPIC ROGUE.txt': 'ELH',
-    'EPIC SAVE AND ATTACK BONUSES.txt': 'ELH', 'EPIC SORCERER.txt': 'ELH',
-    'EPIC SPELL DESCRIPTIONS.txt': 'ELH', 'EPIC WIZARD.txt': 'ELH',
-    'SEED DESCRIPTIONS.txt': 'ELH',
-    # SS — Savage Species, the monster-character extension (core-preserving).
-    'MONSTER CHARACTERS.txt': 'SS',
-    # UA — Unearthed Arcana-derived variant options (opt-in rule changes).
-    'FLAWS.txt': 'UA', 'REPUTATION.txt': 'UA', 'TRAITS.txt': 'UA',
-    # HOUSE — the owner's own material: extensions of explicit rules and house
-    # tweaks for core rules (owner attribution 2026-12-17). Core scope: these
-    # are part of how core runs at this table.
-    'ALTERNATIVE ANIMAL COMPANIONS.txt': 'HOUSE', 'ANIMALS.txt': 'HOUSE',
-    'BEASTS OF BURDEN.txt': 'HOUSE', 'CREATURE ADVANCEMENT.txt': 'HOUSE',
-    'CREATURE ROLES.txt': 'HOUSE', 'ITEM SHEET RULES.txt': 'HOUSE',
-    'NPC MAGEWRIGHT.txt': 'HOUSE', 'PULLED VEHICLES.txt': 'HOUSE',
-    'RULES.txt': 'HOUSE', 'UNUSUAL MOUNTS.txt': 'HOUSE', 'WAR MOUNTS.txt': 'HOUSE',
-}
-
 # Quarantined (owner ruling 2026-12-17): psionics is an optional, tacked-on
 # system that this project does not run. Psionic feats are not typed at all;
 # the printed feat tables keep every printed row (they are printed canon).
 _PSIONIC_FEAT_IDS = {'improved-manifestation'}
 
 
+def canon_paths():
+    """Every canon file's path by unique basename; fail closed on drift."""
+    paths = {}
+    for book in sorted(BOOK_TIERS):
+        folder = ROOT / book
+        if not folder.is_dir():
+            raise ValueError(f'Missing canon book folder: {book}')
+        for path in sorted(folder.glob('*.txt')):
+            if path.name in paths:
+                raise ValueError(f'Duplicate canon file name: {path.name}')
+            paths[path.name] = path
+    stray = sorted(p.name for p in ROOT.glob('*.txt'))
+    if stray:
+        raise ValueError(f'Canon files must live in a book folder: {stray}')
+    for folder in sorted(ROOT.iterdir()):
+        if folder.is_dir() and folder.name not in BOOK_TIERS \
+                and folder.name not in ('tools', 'docs', 'audits', 'node_modules') \
+                and any(folder.glob('*.txt')):
+            raise ValueError(f'Canon files in an unknown book folder: {folder.name}')
+    return paths
+
+
+_CANON_PATHS = None
+
+
+def _canon_paths():
+    global _CANON_PATHS
+    if _CANON_PATHS is None:
+        _CANON_PATHS = canon_paths()
+    return _CANON_PATHS
+
+
 def _source_registry():
-    """Every root canon file with its book and tier; fail closed on drift."""
-    files = {path.name for path in ROOT.glob('*.txt')}
-    prestige = {name for name in files if name.startswith('Prestige Class ')}
-    rc = {name for name in files if name.startswith('RC ')}
-    declared = set(_SOURCE_BOOKS) | prestige | rc
-    unknown = files - declared
-    if unknown:
-        raise ValueError(f'Canon files without a book attribution: {sorted(unknown)}')
-    stale = declared - files
-    if stale:
-        raise ValueError(f'Book attributions without a canon file: {sorted(stale)}')
-    registry = {}
-    for name in sorted(files):
-        if name in prestige:
-            registry[name] = dict(file=name, book='DMG', tier=BOOK_TIERS['DMG'])
-        elif name in rc:
-            registry[name] = dict(file=name, book='RC', tier=BOOK_TIERS['RC'])
-        else:
-            book = _SOURCE_BOOKS[name]
-            registry[name] = dict(file=name, book=book, tier=BOOK_TIERS[book])
-    return registry
+    """Every canon file with its book and tier (the folder is the book)."""
+    return {name: dict(file=name, book=path.parent.name,
+                       tier=BOOK_TIERS[path.parent.name])
+            for name, path in sorted(_canon_paths().items())}
 
 
 def rules_digest_catalog(source):
@@ -273,7 +223,7 @@ def rules_digest_catalog(source):
     adjudication outranks every book.
     """
     entries = {}
-    for path in sorted(ROOT.glob('RC *.txt')):
+    for path in sorted((ROOT / 'RC').glob('*.txt')):
         text = lines(path.name)
         name = next(line for line in text if line.strip())
         entry = dict(id=slug(name), name=name.strip(), book='RC',
@@ -304,8 +254,16 @@ def signed_int(text):
     return int(text.strip().replace('\u2013', '-').replace('\u2212', '-'))
 
 
+def canon_path(name):
+    """One canon file's path by basename, resolved through the book folders."""
+    paths = _canon_paths()
+    if name not in paths:
+        raise ValueError(f'Unknown canon file: {name}')
+    return paths[name]
+
+
 def lines(file):
-    return (ROOT / file).read_text(encoding='utf-8').splitlines()
+    return canon_path(file).read_text(encoding='utf-8').splitlines()
 
 
 def source(file, **anchor):
@@ -3945,7 +3903,7 @@ def build(old):
     vermin_shared, vermin_sections, vermin_creatures = vermin.catalog(lines)
     monster_families, monster_creatures = {}, {}
     monster_race_options = []
-    for bestiary_file in sorted(path.name for path in ROOT.glob('MONSTER MANUAL*.txt')):
+    for bestiary_file in sorted(path.name for path in (ROOT / 'MM').glob('MONSTER MANUAL*.txt')):
         volume_families, volume_creatures, volume_race_options = monster_manual.catalog(
             lines, bestiary_file)
         for record_id, record in volume_creatures.items():

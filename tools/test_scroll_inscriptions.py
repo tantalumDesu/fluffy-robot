@@ -7,9 +7,10 @@ from tools.scroll_inscriptions import (register_scroll, scroll_entry_plan, scrol
                                        use_scroll_inscription)
 from tools.core_cache import load_core
 from tools.organize_core import PATH
+from tools.organize_core import canon_path
 
 CORE = load_core()
-SCROLL_SOURCE = PATH.parent / 'SCROLLS STAVES AND WANDS.txt'
+SCROLL_SOURCE = canon_path('SCROLLS STAVES AND WANDS.txt')
 
 
 def turn(actor='hero'):

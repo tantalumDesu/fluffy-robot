@@ -19,8 +19,9 @@ from tools.treasure_materials import (CATEGORY_LABELS, EXOTIC_MATERIALS, MATERIA
                                       expected_material_percent, material_categories,
                                       material_options, material_value_percent, weighted_material)
 from tools.treasure_weights import estimate_good_weight
+from tools.organize_core import canon_path
 
-SOURCE = Path(__file__).resolve().parent.parent / 'TREASURE TABLES.txt'
+SOURCE = canon_path('TREASURE TABLES.txt')
 
 
 def _half_up_cp(base_gp, *percent_factors):

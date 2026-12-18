@@ -10,7 +10,7 @@ SOURCES = CORE['sources']
 
 class SourceBookTest(unittest.TestCase):
     def test_every_canon_file_carries_its_book_and_tier(self):
-        self.assertEqual(len(SOURCES), 135)
+        self.assertEqual(len(SOURCES), 136)
         for name, record in SOURCES.items():
             self.assertEqual(record['file'], name)
             self.assertIsNotNone(record['book'], name)
@@ -75,7 +75,7 @@ class RulesDigestTest(unittest.TestCase):
     def test_the_action_chapters_are_typed(self):
         digest = CORE['rulesDigest']['entriesById']
         self.assertEqual(sorted(digest), ['ability-score-loss', 'action-types',
-                                          'actions-in-combat'])
+                                          'actions-in-combat', 'aid-another'])
         table = digest['actions-in-combat']['text']
         # The one paste-glued table cell was restored to its columns; the
         # printed footnote 1 typo ("indicates an that") stays verbatim.
@@ -90,6 +90,15 @@ class RulesDigestTest(unittest.TestCase):
                         'FREE ACTION', 'SWIFT ACTION', 'IMMEDIATE ACTION',
                         'NOT AN ACTION', 'RESTRICTED ACTIVITY'):
             self.assertIn(heading, types)
+
+    def test_aid_another_settles_the_skill_bonus(self):
+        # The RC's winning text for the skill-aid question the DMG left open.
+        entry = CORE['rulesDigest']['entriesById']['aid-another']
+        self.assertEqual(entry['source'], {'file': 'RC AID ANOTHER.txt'})
+        text = entry['text']
+        self.assertIn('receives a +2 bonus on the skill check', text)
+        self.assertIn('Expert Assistance', text)
+        self.assertIn('the bonuses they provide stack', text)
 
 
 class PsionicQuarantineTest(unittest.TestCase):

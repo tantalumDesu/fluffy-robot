@@ -1,7 +1,7 @@
 # Rules core integration guide
 
 Implementation notes for the Python prototypes and future application. See the
-[project overview](README.md) and [canon audit](CANON-AUDIT.md).
+[project overview](../README.md) and [canon audit](../audits/CANON-AUDIT.md).
 
 ## DM authority and source rules
 
@@ -206,7 +206,8 @@ is DC 10. These commands are independent of the vehicle capacity check. Training
 shared stat block or creates attacks for draft animals: combat tricks require a separate
 attack-capable profile and are not a conversion into a war-trained creature.
 
-For current source discrepancies and the coverage check, see [the canon audit](CANON-AUDIT.md).
+For current source discrepancies and the coverage check, see
+[the canon audit](../audits/CANON-AUDIT.md).
 
 ## Feat selection
 

@@ -11,6 +11,7 @@ import unittest
 
 from tools.core_cache import load_core
 from tools.organize_core import PATH, ROOT
+from tools.organize_core import canon_path
 
 MULT = {'pp': 1000, 'gp': 100, 'sp': 10, 'cp': 1}
 
@@ -21,7 +22,7 @@ def coins_to_cp(text):
 
 
 def source_lines(name):
-    return (ROOT / name).read_text(encoding='utf-8').splitlines()
+    return canon_path(name).read_text(encoding='utf-8').splitlines()
 
 
 class CreationEconomyFidelityTest(unittest.TestCase):

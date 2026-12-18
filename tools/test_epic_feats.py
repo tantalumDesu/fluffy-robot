@@ -16,6 +16,7 @@ from pathlib import Path
 
 from tools.core_cache import load_core
 from tools.organize_core import _PSIONIC_FEAT_IDS
+from tools.organize_core import canon_path
 
 CORE = load_core()
 FEATS = CORE['feats']['byId']
@@ -60,7 +61,7 @@ CLASS_LISTS = (('EPIC FIGHTER.txt', 'Epic Fighter Bonus Feat List:', 33),
 
 
 def _class_list_names(file, label):
-    line = next(text for text in (ROOT / file).read_text(encoding='utf-8').splitlines()
+    line = next(text for text in canon_path(file).read_text(encoding='utf-8').splitlines()
                 if text.startswith(label))
     payload = re.split(r'\.\s', line.split(':', 1)[1], maxsplit=1)[0]
     return [segment.strip().rstrip('.') for segment in payload.split(',') if segment.strip()]

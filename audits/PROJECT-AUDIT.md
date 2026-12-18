@@ -1,8 +1,8 @@
 # Project audit snapshot — 2026-12-07
 
 > Historical point-in-time audit. This report is not refreshed for the current branch; consult
-> [README.md](README.md) for current capabilities and ranked work,
-> [pending-rules.md](pending-rules.md) for decisions still open, and
+> [README.md](../README.md) for current capabilities and ranked work,
+> [pending-rules.md](../docs/pending-rules.md) for decisions still open, and
 > [CANON-AUDIT.md](CANON-AUDIT.md) for current source-backed boundaries. The original audit findings
 > below are retained as a dated record.
 
@@ -67,14 +67,14 @@ existing corpus for overlap before landing):
 ## 4. Engine and tests
 
 149 engine modules and 187 test modules in `tools/`, 2,390 tests in the battery. The combat system
-landed in five slices plus a hardening pass ([composition design](combat-composition-design.md)):
-the round ledger (swift, five-foot-step, immediate, once-per-round claims), machine routing
-(Manyshot/Rapid Shot/Whirlwind/Cleave/deflect), the attack-of-opportunity spend ledger, encounter
-membership (the immutable initiative roster gating custody fail-closed across the generic and
-artifact activation machines), and the hardening pass that closed the ledger's three non-member
-holes. Campaign state composes end to end in recorded scenarios (`test_session_scenario.py`,
-`test_campaign_scenario.py`): advancement, XP ledgers, crafting, sales, combat on the clock, drain
-and restoration.
+landed in five slices plus a hardening pass
+([composition design](../docs/combat-composition-design.md)): the round ledger (swift,
+five-foot-step, immediate, once-per-round claims), machine routing (Manyshot/Rapid
+Shot/Whirlwind/Cleave/deflect), the attack-of-opportunity spend ledger, encounter membership (the
+immutable initiative roster gating custody fail-closed across the generic and artifact activation
+machines), and the hardening pass that closed the ledger's three non-member holes. Campaign state
+composes end to end in recorded scenarios (`test_session_scenario.py`, `test_campaign_scenario.py`):
+advancement, XP ledgers, crafting, sales, combat on the clock, drain and restoration.
 
 ## 5. Economy state
 
@@ -85,7 +85,7 @@ follower economy is deferred on the owner's decision**: the corpus carries the c
 dedicated cohort resolver), and the remaining design decisions — danger pay, the
 follower-versus-hireling line, qualifying NPC classes — **wait on the owner's ruleset, which is not
 available at present**. Nothing further builds until the ruleset arrives; the pinned state is
-recorded in [pending rules](pending-rules.md).
+recorded in [pending rules](../docs/pending-rules.md).
 
 ## 6. Open threads
 

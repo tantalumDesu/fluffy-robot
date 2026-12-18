@@ -7,6 +7,7 @@ from tools.level_history import replay_level_history
 from tools.derived_stats import derive_sheet
 from tools.feat_selection import check_feat_selection
 from tools.skill_rules import class_skill, skill_definition, synergies
+from tools.organize_core import canon_path
 
 
 class SkillRulesTest(unittest.TestCase):
@@ -164,16 +165,16 @@ class SkillRulesTest(unittest.TestCase):
 
     def test_source_anchors_for_specific_grants(self):
         from tools.organize_core import ROOT
-        text = (ROOT / 'RACES.txt').read_text(encoding='utf-8')
+        text = canon_path('RACES.txt').read_text(encoding='utf-8')
         race = next(row for row in self.core['progression']['races'] if row['id'] == 'minotaur')
         trait = next(row for row in race['traits'] if row['id'] == 'minotaur-trait-02')
         self.assertIn(trait['text'], text)
         self.assertIn('Large size', trait['text'])
         druid = next(row for row in self.core['progression']['classes'] if row['id'] == 'druid')
         sense = next(row for row in druid['abilities'] if row['id'] == 'nature-sense')
-        self.assertIn(sense['description'], (ROOT / 'DRUID.txt').read_text(encoding='utf-8'))
+        self.assertIn(sense['description'], canon_path('DRUID.txt').read_text(encoding='utf-8'))
         from tools.skill_rules import UNVERIFIED_SYNERGIES, UNVERIFIED_SYNERGY_TEXTS
-        canon = (ROOT / 'SKILLS.txt').read_text(encoding='utf-8').replace('\'', "'").replace('–', '-')
+        canon = canon_path('SKILLS.txt').read_text(encoding='utf-8').replace('\'', "'").replace('–', '-')
         missing = {rule['id'] for rule in self.core['skills']['synergies']
                    if rule['text'].replace('\'', "'").replace('–', '-') not in canon}
         self.assertEqual(missing, set())

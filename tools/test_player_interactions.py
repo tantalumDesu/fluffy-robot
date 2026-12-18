@@ -52,13 +52,28 @@ class AidAnotherTest(unittest.TestCase):
             aid_another(helperId='ben', recipientId='aria', opponentId='ogre-1',
                         attackRoll='12', choice='attack')
 
-    def test_skill_assists_record_the_action_and_leave_the_bonus_to_the_dm(self):
+    def test_skill_assists_take_the_rules_compendium_bonus(self):
         receipt = aid_skill_check(helperId='ben', recipientId='aria', skillId='climb')
         self.assertEqual(receipt['effectId'], 'aid-skill-check')
-        self.assertIsNone(receipt['bonus'])
-        self.assertIn('the DM sets it', receipt['note'])
+        self.assertEqual(receipt['source'], dict(file='RC AID ANOTHER.txt'))
+        self.assertEqual(receipt['bonus'], 2)
+        self.assertTrue(receipt['succeeded'])
+        # The DM's screen can still override the number.
         self.assertEqual(aid_skill_check(helperId='ben', recipientId='aria',
-                                         skillId='climb', bonus=2)['bonus'], 2)
+                                         skillId='climb', bonus=5)['bonus'], 5)
+
+    def test_expert_assistance_scales_and_a_low_roll_fails_the_aid(self):
+        expert = aid_skill_check(helperId='ben', recipientId='aria', skillId='climb',
+                                 checkResult=23, helperRanks=8)
+        self.assertEqual(expert['bonus'], 3)          # 23 // 10 + 1
+        self.assertEqual((expert['checkResult'], expert['helperRanks']), (23, 8))
+        flat = aid_skill_check(helperId='ben', recipientId='aria', skillId='climb',
+                               checkResult=23)
+        self.assertEqual(flat['bonus'], 2)            # fewer than 5 ranks
+        missed = aid_skill_check(helperId='ben', recipientId='aria', skillId='climb',
+                                 checkResult=7, helperRanks=8)
+        self.assertFalse(missed['succeeded'])
+        self.assertIsNone(missed['bonus'])
 
 
 class AllyBuffTest(unittest.TestCase):

@@ -12,12 +12,13 @@ import unittest
 
 from tools.core_cache import load_core
 from tools.organize_core import PATH
+from tools.organize_core import canon_path
 
 CORE = load_core()
 
 
 def source_lines(name):
-    return (PATH.with_name(name)).read_text(encoding='utf-8').splitlines()
+    return canon_path(name).read_text(encoding='utf-8').splitlines()
 
 
 def norm(text):

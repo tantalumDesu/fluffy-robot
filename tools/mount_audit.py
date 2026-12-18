@@ -34,12 +34,16 @@ except ImportError:  # bare-import fallback
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+
 try:
     from . import pack_animals
+    from . import srd_audit
     from .core_cache import load_core
     from .mounted import mount_candidates
 except ImportError:  # bare-import fallback
     import pack_animals
+    import srd_audit
     from core_cache import load_core
     from mounted import mount_candidates
 
@@ -106,7 +110,7 @@ def _hit_dice_total(hit_dice_text):
 def _sheet_records():
     records = {}
     for file_name in SHEET_FILES:
-        lines = Path(file_name).read_text(encoding='utf-8').splitlines()
+        lines = srd_audit.canon_lines(file_name)
         for record in pack_animals.beasts(
                 lambda _file: lines,
                 unusual_mounts=file_name == 'UNUSUAL MOUNTS.txt',
@@ -215,7 +219,7 @@ def check_ruling_deferral(core):
     """Sheet creatures without mount eligibility are exactly the ruling-
     deferred giant wasp, named in the campaign ruling and marked no/no."""
     findings = []
-    roles = Path('CREATURE ROLES.txt').read_text(encoding='utf-8')
+    roles = ROOT.joinpath('HOUSE', 'CREATURE ROLES.txt').read_text(encoding='utf-8')
     ruling = next((line for line in roles.splitlines()
                    if line.startswith('Campaign ruling: Any creature flagged as a mount')),
                   None)
@@ -380,7 +384,7 @@ def check_paladin_service(core):
             findings.append(('contradiction',
                              f'paladin mount service {key} is {service.get(key)!r}, '
                              f'expected {value!r}'))
-    roles = Path('CREATURE ROLES.txt').read_text(encoding='utf-8').splitlines()
+    roles = ROOT.joinpath('HOUSE', 'CREATURE ROLES.txt').read_text(encoding='utf-8').splitlines()
     for creature_id, record in sorted(core['companions']['creaturesById'].items()):
         if 'paladin-mount' not in record.get('roleFlags', ()):
             continue
