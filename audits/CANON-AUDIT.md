@@ -7,11 +7,11 @@ distinguishes source retention, structured data, and executable behavior. None i
 
 This document records current source-backed coverage, the remaining manual boundaries, and dated
 technical audit findings. It is not the decision register. Owner/DM decisions still open are
-centralized in [pending-rules.md](pending-rules.md); resolved rulings and implementation history are
-in [HISTORY.md](HISTORY.md). Do not treat a reference-only record or an unautomated effect as an
-invitation to invent a rule.
+centralized in [pending-rules.md](../docs/pending-rules.md); resolved rulings and implementation
+history are in [HISTORY.md](../HISTORY.md). Do not treat a reference-only record or an unautomated
+effect as an invitation to invent a rule.
 
-Current implementation priorities are summarized in the [README](README.md#ranked-next-tasks):
+Current implementation priorities are summarized in the [README](../README.md#ranked-next-tasks):
 source-backed encounter difficulty and XP awards; a deliberate boundary for a unified combat
 resolver; hireling/follower policy; overland encounters and travel; and a properly authorized
 multi-user service boundary. These are proposals and source/policy prerequisites, not permission to
@@ -25,11 +25,11 @@ workflow documentation before adding automation.
 
 ## What to tackle next
 
-The current ranked project proposals live in the [README](README.md#ranked-next-tasks), so they have
-one maintained home. Open rules, source questions, and explicit deferrals live in
-[pending-rules.md](pending-rules.md). This audit's role is to document current coverage and the
-manual boundaries that prevent unsupported automation; dated delivery details remain in
-[HISTORY.md](HISTORY.md).
+The current ranked project proposals live in the [README](../README.md#ranked-next-tasks), so they
+have one maintained home. Open rules, source questions, and explicit deferrals live in
+[pending-rules.md](../docs/pending-rules.md). This audit's role is to document current coverage and
+the manual boundaries that prevent unsupported automation; dated delivery details remain in
+[HISTORY.md](../HISTORY.md).
 
 ## Core data consolidation before expanding creature sheets
 
@@ -318,8 +318,8 @@ band pin that asserted 15 updated to the canon value) and `test_summon_creatures
 ## Open findings
 
 These findings record manual implementation boundaries, not unresolved owner decisions. Open choices
-are listed in [pending-rules.md](pending-rules.md); project priorities are in the
-[README](README.md#ranked-next-tasks).
+are listed in [pending-rules.md](../docs/pending-rules.md); project priorities are in the
+[README](../README.md#ranked-next-tasks).
 
 | Area                | What remains                                                                                                                                                                                                                                                                                                                                                                |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -550,7 +550,7 @@ opportunity triggers are not automated.
 | Stale references            | Replaced the obsolete creature-sheet recommendation. The structural audit now checks referenced TXT files, repeated IDs in core lists, and map keys that disagree with record IDs. The existing tooltip tests verify generated pointers.                                                                                                                                                                                                                                                                                                                  |
 | Canon drift                 | Restored the tower-shield exception to five class descriptions and their proficiency display text; the typed proficiency flags already excluded tower shields. Refreshed nine other class ability passages from canon, including the Dragon Disciple attack damage table and Hierophant opposed-alignment table. All 301 class ability descriptions are now checked in the local suite.                                                                                                                                                                   |
 | Duplicated rules            | The vehicle heavy-load multiplier is now parsed from its source rather than restated in the generator. Separate creature definitions, item variants, class exceptions, and explanatory prose are not duplicates merely because their effects overlap.                                                                                                                                                                                                                                                                                                     |
-| Ambiguity and precedence    | Mixed terrain and carried draft weight require a defined order: the helper applies the terrain multiplier before subtracting each puller's carried weight. That order is now explicit in the vehicle canon. Dropped items now have a manual Leave behind design rather than timed expiry; see [item lifecycle](item-lifecycle.md).                                                                                                                                                                                                                        |
+| Ambiguity and precedence    | Mixed terrain and carried draft weight require a defined order: the helper applies the terrain multiplier before subtracting each puller's carried weight. That order is now explicit in the vehicle canon. Dropped items now have a manual Leave behind design rather than timed expiry; see [item lifecycle](../docs/item-lifecycle.md).                                                                                                                                                                                                                |
 | Theme versus eligibility    | Paladin candidate status is not the same as actual alignment or a complete advancement profile. Unusual candidates can be flagged eligible for review even when the helper cannot project their special-mount advancement. Do not infer a Celestial template or rewrite an ordinary creature's stat block to bridge that gap.                                                                                                                                                                                                                             |
 | Missing state and mechanics | Paladin mount service now checks the caller's fallen-class state and separates absence, death, and recovery. The caller still supplies world placement and resolves consequences of the mount disappearing mid-action. Other gaps include map/reaction resolution, complete spell targeting and effects, and magical item activation. Mundane custody is implemented; exact container capacities, access, and vehicle payload resolution remain partly caller-adjudicated. No new mechanics were inferred from missing fields or prose-only descriptions. |
 
@@ -1025,7 +1025,7 @@ Corrections, each anchored to its source sentence:
 
 Recorded, not changed: the typed `allowedWhileFlatFooted` on Combat Reflexes is a play reading, not
 a corpus fact — the corpus's Combat Reflexes rule and flat-footed condition never mention the feat
-opening attacks of opportunity (open question in [pending rules](pending-rules.md)); haste's
+opening attacks of opportunity (open question in [pending rules](../docs/pending-rules.md)); haste's
 "multiple haste effects don't stack" is enforced by `apply_spell` refusing a second active casting
 of the same spell ID; divine power's BAB-equals-character-level and turning-as-twice-level stay
 reference-only beside its typed Strength and temporary-HP rows; the condition spells' outcome
@@ -1130,9 +1130,9 @@ be exchanged for a move action" was missing from `regularTurn` — typed as `sta
 with prose anchors added to the turn records.
 
 Recorded, not changed: the corpus has no Table: Actions in Combat, so spell-casting provocation
-itself is untyped (open question in [pending rules](pending-rules.md)); combatActionsById stays
-sourced to the transcribed combat files; the cadence candidates and manual casting/duration spell
-indices remain extraction tooling, not canon claims.
+itself is untyped (open question in [pending rules](../docs/pending-rules.md)); combatActionsById
+stays sourced to the transcribed combat files; the cadence candidates and manual casting/duration
+spell indices remain extraction tooling, not canon claims.
 
 ### Whole-core structural audit (2026-12-04)
 
@@ -1905,8 +1905,8 @@ standalone acquisition gate (play-by-post acquisition is caller-driven), now rea
 
 > **Dated technical record:** Sections below preserve point-in-time audit and delivery notes. They
 > are useful for provenance and implementation rationale, but are not the current status or decision
-> queue; use [README.md](README.md) for priorities, [pending-rules.md](pending-rules.md) for open
-> decisions, and [HISTORY.md](HISTORY.md) for the chronological change log.
+> queue; use [README.md](../README.md) for priorities, [pending-rules.md](../docs/pending-rules.md)
+> for open decisions, and [HISTORY.md](../HISTORY.md) for the chronological change log.
 
 ## Domains: alignment prerequisites and cleric selection (2026-12-01)
 
@@ -2152,7 +2152,7 @@ Verified at the code level (the helpers refuse, not just the docs claiming):
    checks). Separately, `item_combat.py` provides fortification profiles and a percentage check for
    critical-hit and sneak-attack extra damage.
 5. ~~219 wondrous items beyond the 81 typed families.~~ **Landed across seven slices and a
-   correction, 2026-12-03/04 — the dated slice record is [HISTORY.md](HISTORY.md):** the worn/
+   correction, 2026-12-03/04 — the dated slice record is [HISTORY.md](../HISTORY.md):** the worn/
    possessed grants, all ten pearls of power, all five amulets of mighty fists, the named single
    items (gauntlets of ogre power, circlet of persuasion, lens of detection, robe of eyes, mantle of
    faith, pale green ioun stone), goggles of night, restorative ointment, all seven necklaces of
@@ -4460,8 +4460,9 @@ the attack-of-opportunity column; the six rows whose full mechanics prose still 
 SPECIAL ATTACKS.txt (mounted combat, sunder, the splash-weapon throw, trip, turn or rebuke,
 two-weapon fighting) keep their honest reference-only pointers. `five-foot-step` and `withdraw`
 leave the untyped pin with their prose rules typed. Movement distance, speed gates, and
-reaction-moment awareness stay caller facts; [the composition design](combat-composition-design.md)
-records the ledger, the anchors, and the slice order. Suite 2346 OK. All --checks 0.
+reaction-moment awareness stay caller facts;
+[the composition design](../docs/combat-composition-design.md) records the ledger, the anchors, and
+the slice order. Suite 2346 OK. All --checks 0.
 
 ## The plan machines route through the composition layer (2026-12-07)
 

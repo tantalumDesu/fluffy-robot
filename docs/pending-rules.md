@@ -3,10 +3,48 @@
 This register contains only decisions or source inputs that are still open. It is not canon or an
 implementation backlog: do not change `dnd-core.json` or a helper from an entry here without the
 required ruling or source. Resolved decisions and the history of delivered changes are in
-[HISTORY.md](HISTORY.md); current implementation priorities are in the [README](README.md); the
-source-backed audit and manual boundaries are in [CANON-AUDIT.md](CANON-AUDIT.md).
+[HISTORY.md](../HISTORY.md); current implementation priorities are in the [README](../README.md);
+the source-backed audit and manual boundaries are in [CANON-AUDIT.md](../audits/CANON-AUDIT.md).
 
 ## Decisions requiring the DM or project owner
+
+### Rules Compendium — "Core+", with precedence — RESOLVED 2026-12-18
+
+The Rules Compendium enters the corpus as **"Core+" like the ELH** (book `RC`, tier `extension`): a
+core-preserving layer, not new play content. Its ruling weight is the point — **RC always takes
+precedence**: the Compendium is the most authoritative statement of any rule and wins every rule
+ambiguity or contention by default (`core['books']` carries the precedence rank, RC = 2 against
+every other book's 1; the RC's typed topic prose lives in `core['rulesDigest']`). The DM's
+adjudication and house material still outrank every book at the table. Topic files enter as
+`RC *.txt` (first intake: RC ABILITY SCORE LOSS.txt, transcription checked against the printed page
+2026-12-18 — "long-term" reading confirmed by the owner). Transcription convention: PDF extraction
+artifacts (broken "fi" ligatures, paste-glued table cells) are corrected to the printed reading;
+printed quirks stay verbatim — the Actions in Combat table's footnote 1 really does print "indicates
+an that", and it is kept.
+
+### What constitutes "core" rules — RESOLVED 2026-12-16
+
+The owner's scope decision, now typed into `sources` (each canon file carries `book` and `tier`) and
+enforced by the campaign setup's `allowedBooks`/`allowedTiers` allowlists:
+
+- **Core rules** (tier `core`): the PHB, DMG, and MM — the rules of ordinary play.
+- **Core-preserving extensions** (tier `extension`): the Epic Level Handbook is a level extension of
+  core that introduces nothing affecting the core rules (its psionic material is out of scope), and
+  Savage Species is the corresponding character-type extension.
+- **Variant material** (tier `variant`): Unearthed Arcana-derived options (TRAITS, FLAWS,
+  REPUTATION) — opt-in rule changes that do affect core rules when enabled.
+- **Psionics is quarantined entirely** (owner ruling 2026-12-17: it is an optional, tacked-on system
+  that this project does not run). The one ELH epic-psionics feat, `improved-manifestation`
+  (Improved Manifestation, EPIC FEATS.txt:809), is **not typed at all** — no feat record, no sheet
+  effect, no curated category. The printed feat tables keep every printed row (printed canon), and
+  the quarantine is exactly the rows without typed feats.
+
+Attribution resolved (owner 2026-12-17): the eleven files that typed no book are all **the owner's
+own material** — extensions of explicit rules or house tweaks for core rules. They type as book
+`HOUSE`, tier `core`: ALTERNATIVE ANIMAL COMPANIONS, ANIMALS, BEASTS OF BURDEN, CREATURE
+ADVANCEMENT, CREATURE ROLES, ITEM SHEET RULES, NPC MAGEWRIGHT, PULLED VEHICLES, RULES (the
+cross-book index), UNUSUAL MOUNTS, WAR MOUNTS. A core-tier table runs them; an exact book list (like
+`['PHB']`) excludes them.
 
 ### Two-weapon fighting penalty table (COMBAT MODIFIERS.txt:32–46) — RESOLVED 2026-12-15
 
@@ -97,7 +135,7 @@ left the economy open until a design settles (owner note 2026-12-16: no system i
 topic is parked until the owner returns to it). Still undecided: danger pay; the distinction between
 followers and hirelings; and which NPC classes qualify for hireling roles. Do not extend the wage
 table or build the economy until these decisions land. Existing cohort rounding, roster, custody,
-purchase, and award rulings are recorded in [HISTORY.md](HISTORY.md).
+purchase, and award rulings are recorded in [HISTORY.md](../HISTORY.md).
 
 ### Savage Species derivation adjudication — deferred 2026-12-16
 
@@ -126,21 +164,24 @@ owner picks this up.
   party; they do not generate or run wilderness encounters. The owner has supplementary source
   material in hand (2026-12-16); intake candidates are listed under Later source intake.
 
-### Player-to-player aid for skill checks and spells (SPECIAL ATTACKS.txt:23)
+### Player-to-player aid for skill checks and spells (SPECIAL ATTACKS.txt:23) — RESOLVED 2026-12-18
 
 The corpus's Aid Another prose lets the standard action "help a friend in other ways, such as when
 he is affected by a spell, or to assist another character's skill check" but states **no bonus** for
-those uses (the combat use prints +2 attack or +2 AC). The published SRD text gives a +2
-circumstance bonus on the assisted skill check. `tools/player_interactions.aid_skill_check` records
-the assist with the bonus the DM sets (None by default). If the owner rules the printed +2 applies
-to skill assists, the helper can default it — until then nothing is invented.
+those uses (the combat use prints +2 attack or +2 AC). The Rules Compendium's Aid Another entry —
+now the winning text ("RC always takes precedence") — settles it: the helper rolls (no taking 10 or
+20), a check of **10 or higher grants +2**, with 5 or more ranks **Expert Assistance** scales the
+bonus to check // 10 + 1, and multiple helpers' bonuses stack.
+`tools/player_interactions. aid_skill_check` derives the bonus from its recorded inputs
+(`checkResult`, `helperRanks`) with `bonus` kept as the DM's explicit override; a recorded roll
+below 10 fails the aid.
 
 ### Later source intake
 
 Epic magic-item rules and tables are delivered (CREATING EPIC MAGIC ITEMS.txt is typed and audited;
 see EPIC-MAGIC-ITEMS-AUDIT.md). Cursed-item and artifact creation are ruled out of scope; their
-existing descriptions and workflows remain in the core. See [HISTORY.md](HISTORY.md) for that scope
-ruling.
+existing descriptions and workflows remain in the core. See [HISTORY.md](../HISTORY.md) for that
+scope ruling.
 
 Candidate supplementary intake (owner has material in hand, 2026-12-16). The standing scope rule
 governs every candidate: no firm campaign identity — named settings, nations, deities,
@@ -199,17 +240,17 @@ implies.
 ### Stat-line arithmetic anomalies
 
 Several stat lines print figures that disagree with the derived arithmetic while their typed records
-faithfully carry them; the full table with derivations is in [BESTIARY-AUDIT.md](BESTIARY-AUDIT.md).
-Source confirmation welcome; do not reconstruct. The groups: breath-weapon save DCs above the
-Constitution formula (the sample half-dragon's `DC 14`, which fits a 1/2-racial-HD scope on a
-template creature, and the nessian warhound's `DC 13`, which contradicts its own Con 20 and 12 Hit
-Dice); grapple lines above formula (choker's +4 racial is documented and "already included in the
-statistics block"; hamatula and black pudding match that +4 pattern; the nightshades +2, iron golem
-+1, and werewolf lord −2 do not); touch lines below the components (ghast 12, bat swarm 14,
-vargouille 11); flat-footed lines that keep the Dexterity bonus (nine entries, listed in the audit);
-hit-point parentheticals above or below the dice average (ten entries, including the gorgon's 85 hp
-against the corpus's own 84 for the same dice and the rat swarm's `4d8 (13 hp)`); and the mohrg's +9
-initiative.
+faithfully carry them; the full table with derivations is in
+[BESTIARY-AUDIT.md](../audits/BESTIARY-AUDIT.md). Source confirmation welcome; do not reconstruct.
+The groups: breath-weapon save DCs above the Constitution formula (the sample half-dragon's `DC 14`,
+which fits a 1/2-racial-HD scope on a template creature, and the nessian warhound's `DC 13`, which
+contradicts its own Con 20 and 12 Hit Dice); grapple lines above formula (choker's +4 racial is
+documented and "already included in the statistics block"; hamatula and black pudding match that +4
+pattern; the nightshades +2, iron golem +1, and werewolf lord −2 do not); touch lines below the
+components (ghast 12, bat swarm 14, vargouille 11); flat-footed lines that keep the Dexterity bonus
+(nine entries, listed in the audit); hit-point parentheticals above or below the dice average (ten
+entries, including the gorgon's 85 hp against the corpus's own 84 for the same dice and the rat
+swarm's `4d8 (13 hp)`); and the mohrg's +9 initiative.
 
 ### Source omissions — not invitations to infer
 

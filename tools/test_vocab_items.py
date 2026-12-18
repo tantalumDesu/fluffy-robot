@@ -9,6 +9,7 @@ from tools.game_time import new_encounter, start_next_turn
 from tools.level_history import replay_level_history
 from tools.vocab_items import link_vocab_items
 from tools.core_cache import load_core
+from tools.organize_core import canon_path
 
 CORE = load_core()
 ITEMS = CORE['inventory']['itemsById']
@@ -51,7 +52,7 @@ def relink(definitions, text_override=None):
     if text_override is not None:
         text = text_override
     else:
-        with open('WONDROUS ITEMS.txt', encoding='utf-8') as handle:
+        with open(canon_path('WONDROUS ITEMS.txt'), encoding='utf-8') as handle:
             text = handle.read().splitlines()
     link_vocab_items(definitions, lambda file: text, lambda file, **anchor: {'file': file, **anchor})
 
@@ -91,7 +92,7 @@ class VocabLinkingTest(unittest.TestCase):
         )
         for needle in cases:
             with self.assertRaises(ValueError, msg=needle):
-                with open('WONDROUS ITEMS.txt', encoding='utf-8') as handle:
+                with open(canon_path('WONDROUS ITEMS.txt'), encoding='utf-8') as handle:
                     text = handle.read().splitlines()
                 text = [row.replace(needle, 'the wording changed entirely') for row in text]
                 relink(unlinked_definitions(), text)

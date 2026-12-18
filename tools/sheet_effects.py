@@ -10994,8 +10994,6 @@ def catalogs(spells, feats, skills, traits=(), flaws=()):
                                    provokesAsIfCastNormally=True))
     epic('spellcasting-harrier', dict(operation='concentration-penalty', on='casting defensively',
                                       penalty='1/2 your level', target='spellcasters you threaten in melee'))
-    epic('improved-manifestation', dict(operation='metapsionic-power-point-limit', increase=2,
-                                        powerPointsGained=19, keyAbilityMustCover='total power point cost minus 2'))
     epic('beast-companion', dict(operation='companion-scope', adds='beasts to animal friendship and companions',
                                  combinedHdLimit='not more than twice your caster level'))
     epic('beast-wild-shape', dict(operation='wild-shape-form', creatureType='beast',

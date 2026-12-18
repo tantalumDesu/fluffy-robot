@@ -47,9 +47,10 @@ class DocsAuditTest(unittest.TestCase):
         from tools.organize_core import PATH
         docs = _default_docs(PATH.parent)
         self.assertIn('AGENTS.md', docs)
-        self.assertIn('template-design.md', docs)
-        self.assertIn('pending-rules.md', docs)
-        self.assertIn('UNTYPED-ENTRIES.md', docs)
+        self.assertIn('docs/template-design.md', docs)
+        self.assertIn('docs/pending-rules.md', docs)
+        self.assertIn('audits/UNTYPED-ENTRIES.md', docs)
+        self.assertIn('audits/CANON-AUDIT.md', docs)
         self.assertNotIn('HISTORY.md', docs)
 
 

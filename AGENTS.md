@@ -22,7 +22,7 @@ in the same change. This applies across all rule areas, not just creature and ve
   `python tools/normalize_templates.py --check`, `python tools/untyped_entries.py --check`, and
   `python -m unittest discover -s tools`.
 
-See [Rule dialogues and dynamic tooltips](rule-dialogues.md) for the format.
+See [Rule dialogues and dynamic tooltips](docs/rule-dialogues.md) for the format.
 
 ## Project boundaries and verification
 

@@ -1,0 +1,169 @@
+Actions in Combat
+The following table summarizes acts that can be undertaken during combat. It also shows the action type required and whether an activity provokes attacks of opportunity (AoO).
+The page of this book where a related entry contains further details is also noted. If no page is indicated, the act is defined in the notes following the table or is self-explanatory.
+
+Actions in Combat
+Standard Action	AoO1	Page
+Activate magic item	
+	Command2	No	84
+	Manipulation3	Yes	84
+		Apply oil	Yes	84
+		Drink potion	Yes	84
+	Mental2	No	84
+	Scroll2	Yes	87
+	Spell trigger (such as a wand or staff)2	No	85
+Aid another in combat4	Maybe	10
+Assess opponent (Sense Motive)	No	68
+Attack (melee)	No	16
+Attack (ranged)	Yes	16
+Attack (unarmed)	Yes*	16
+Bull rush5	Yes	23
+Cast spell (1 standard action casting time)	Yes	133
+Cast touch spell (1 standard action casting time) and touch one target	Yes	126
+Concentrate to maintain active spell	No	132
+Demoralize opponent (Intimidate)	No	68
+Dismiss spell	No	127
+Draw hidden weapon	No	117
+Escape grapple or pin (Escape Artist)	No	61
+Feint	No	54
+Free another from fascinated condition	No	35
+Light torch with tindertwig	Yes	—
+Lower spell resistance	No	130
+Make dying friend stable (DC 15 Heal check)	Yes	73
+Move grapple6	Yes	61
+Overrun5,7	Yes	108
+Ready (triggers standard action)	No	110
+Start or complete full-round action8	Maybe	—
+Throw grappling hook (Use Rope)	Yes	50
+Total defense	No	55
+Turning check	No	146
+Use spell-like ability9	Yes	118
+Use supernatural ability9	No	119
+Use whip	Yes	—
+
+Move Action	AoO1	Page
+Control nonwar mount (DC 20 Ride check)	Yes	88
+Crawl 5 feet10	Yes	91
+Direct or redirect active spell	No	134
+Draw light weapon while grappling11	No	61
+Draw weapon12	No	—
+Hide after sniping	No	92
+Load hand crossbow, light crossbow, or sling13	Yes	—
+Make active Listen check or Spot check	No	114
+Mount or dismount	No	88
+Move14	Yes	90
+Note the direction of scent	No	115
+Open or close door	No	—
+Pick up item	Yes	—
+Push or pull heavy object	Yes	47
+Ready or loose shield15	No	—
+Retrieve stored item	Yes	—
+Sheathe weapon	Yes	—
+Spur mount	No	89
+Stand from prone	Yes	35
+Switch hands with an item	No	—
+
+Full-Round Action	AoO1	Page
+Activate magic item
+	Administer potion to unconscious creature	Yes	84
+	Apply oil to unconscious creature	Yes	84
+	Cast metamagic spell spontaneously	Yes	139
+Cast spell (1 round casting time)16	Yes	133
+Cast touch spell (1 standard action casting time) and touch two to six allies	Yes	126
+Charge17	No	27
+Control nonwar mount (on failed DC 20 Ride check)	Yes	89
+Coup de grace	Yes	62
+Escape from net or entangling spell (DC 20 Escape Artist check)	Yes	—
+Extinguish flames	No	48
+Full attack	No	17
+Light torch	Yes	—
+Load heavy crossbow bolt or repeating crossbow bolt case18	Yes	—
+Lock or unlock weapon in locked gauntlet19	Yes	—
+Open lock	Yes	44
+Plug ears with soundproof material	No	48
+Prepare oil with fuse20	Yes	—
+Retrieve spell component while grappling21	No	61
+Run	Yes	93
+Search 5 cubic feet	Yes	114
+Secure grappling hook (DC 10 Use Rope check)	Yes	50
+Trample	Yes	101
+Withdraw17	No	94
+
+Swift Action	AoO1	Page
+Cast quickened spell	No	125
+Cast spell (1 swift action casting time)	No	125
+Use quickened spell-like ability	No	118
+
+Immediate Action	AoO1	Page
+Cast spell (1 immediate action casting time)	No	124
+
+Free Action	AoO1	Page
+Cease concentration on spell	No	133
+Draw ammunition	No	—
+Drop item22	No	—
+Drop prone23	No	—
+Fast mount or dismount (DC 20 Ride check)	No	—
+Fight while war mount also attacks (DC 10 Ride check)	No	89
+Load repeating crossbow bolt from case18	No	—
+Prepare spell components24	No	124
+Release grappled or pinned opponent	No	61
+Speak25	No	—
+Stand from prone (DC 35 Tumble check)	Yes	94
+Use extraordinary ability9	No	118
+
+No Action	AoO1	Page
+5-foot step	No	90
+Attack of opportunity26	Maybe	18
+Cover from mount (DC 15 Ride check)	No	88
+Delay	No	43
+Duel of wills (Intimidate)	No	68
+Fight defensively27	No	55
+Guide mount with knees (DC 5 Ride check)	No	88
+Identify spell being cast (Spellcraft check, DC 15 + spell level)	No	138
+Make Concentration check	No	33
+Make passive Listen check or Spot check	No	114
+Stay in saddle (DC 5 Ride check)	No	88
+
+Action Type Varies	AoO1	Page
+Aid another on a check4	Maybe	31
+Disarm28	Yes*	45
+Grapple28	Yes*	60
+Sunder weapon28	Yes*	142
+Sunder object28,29	Maybe*	142
+Trip28	Yes*	145
+Use feat30	Maybe	—
+Use skill31	Maybe	—
+
+1 This column indicates whether an act provokes attacks of opportunity when it is performed in a threatened square. An asterisk (*) after a "Yes" or "Maybe" entry in this column indicates an that the action provokes an attack of opportunity only from the target of the action. Even if this column reads "No," you usually provoke an attack of opportunity if you move out of a threatened square. You usually provoke an attack of opportunity from an opponent when you enter that foe's space.
+2 Activating this sort of magic item takes the same amount of time as casting the spell the item's power duplicates. If the power doesn't duplicate a spell, activating the item is a standard action unless its description says otherwise. See note 16 for spells that have 1-round casting times.
+3 The item's description might dictate another type of action, in which case the description takes precedence.
+4 If you aid someone who is performing an action that would normally provoke attacks of opportunity, then aid another provokes attacks of opportunity.
+5 This special attack provokes attacks of opportunity as normal for the movement involved. The attacker also provokes an attack of opportunity from the defender upon entering the defender's space.
+6 Provokes attacks of opportunity as normal for movement, not for the required grapple check.
+7 You can attempt an overrun as a standard action taken during your movement. This is an exception to the rule that you can't take a standard action during movement.
+If your target moves out of your way, you don't use a standard action. You can choose another target to overrun if you have enough movement to make it to that target and end your movement in a legal space.
+8 This standard action lets you start a full-round action, which you complete in the following round by using another standard action. If you undertake an act that would normally provoke attacks of opportunity, then this standard action provokes attacks of opportunity.
+You can't use this standard action to start or complete a full attack, charge, run, or withdraw.
+9 A special ability takes the indicated action to perform unless the ability's description says otherwise. A spell-like ability that duplicates a spell with a casting time of less than 1 standard action has the same casting time as the duplicated spell.
+10 A limbless creature, such as a snake, that crawls as its normal movement can crawl at its normal speed.
+11 Requires a successful grapple check.
+12 If you have a base attack bonus of +1 or higher, you can combine this action with moving your speed. Drawing a weapon applies to any weaponlike item, such as a wand, rod, or staff, within easy reach. An item that is stored or out of easy reach must be retrieved as a stored item. If you have the Two-Weapon Fighting feat, you can draw two light or one-handed weapons in the time it normally takes to draw one. Wands are light, and rods are one-handed.
+13 Loading requires two hands.
+14 Moving can include using skills such as Balance, Climb, Hide, Jump, Move Silently, Swim, and Tumble.
+15 If you have a base attack bonus of +1 or higher, you can combine this act with moving your speed. Readying a shield means strapping it to an arm to use it. Loosing a shield means taking it off your arm and dropping it.
+16 Unlike with a normal full-round action, which resolves during the same turn it's taken, a spell that has a casting time of 1 round resolves just before the beginning of its caster's next turn.
+17 If you're unable to take a full round's worth of actions on your turn, such as during a surprise round, you can charge or withdraw as a standard action. In this case, you can move only up to your speed rather than up to double your speed.
+18 Loading requires two hands. A full-round action is required only to load a new case of bolts onto a repeating crossbow. Loading a bolt from a case already attached to a repeating crossbow is a free action.
+19 While the gauntlet is locked, you can't use the hand wearing it. You can still cast spells that have somatic components if your other hand is free.
+20 This includes putting a fuse in the oil. Lighting that fuse works like lighting a torch. Oil so lit has only a 50% chance of igniting once thrown but otherwise functions as alchemist's fire (PH 128).
+21 Doesn't require a successful grapple check.
+22 You can drop any carried item, including a shield you're carrying (not wearing and gaining the shield bonus from), in your space or an adjacent square.
+23 You drop prone in your space.
+24 Unless the component is an extremely large or awkward item. Such an item must be retrieved as a stored item.
+25 You can speak even when it isn't your turn. Long speeches aren't free actions.
+26 If you make an attack that would normally provoke attacks of opportunity, then the attack of opportunity provokes attacks of opportunity.
+27 You can fight defensively as part of an attack or full attack.
+28 This attack form substitutes for a melee attack. As such, it can be used once in an attack or charge, or one or more times during a full attack. It can even be used as an attack of opportunity.
+29 If the object is being held, carried, or worn by a creature, yes, but only from that creature. If not, no.
+30 A feat's description defines the action required and the effect. Using a feat provokes attacks of opportunity if the action involved does, or if the feat's description indicates that using it provokes attacks of opportunity.
+31 The skill's description defines the action required and the effect. Disable Device, Heal, Open Lock, Search, and Use Rope provoke attacks of opportunity. Skills that involve movement provoke attacks of opportunity as appropriate for the movement involved in using the skill.

@@ -35,8 +35,8 @@ class UntypedEntriesDocTest(unittest.TestCase):
         self.assertIn('with its canon text, for adjudication outside the engine.',
                       ' '.join(document.split()))
 
-    def test_document_lives_at_repo_root(self):
-        self.assertEqual(UNTYPED_ENTRIES_DOC, ROOT / 'UNTYPED-ENTRIES.md')
+    def test_document_lives_in_the_audits_folder(self):
+        self.assertEqual(UNTYPED_ENTRIES_DOC, ROOT / 'audits' / 'UNTYPED-ENTRIES.md')
 
 
 if __name__ == '__main__':

@@ -11,6 +11,7 @@ from tools.level_choices import record_level_choices
 from tools.core_cache import load_core
 from tools.organize_core import PATH, ROOT
 from tools.test_level_drain_lifecycle import fail_drain
+from tools.organize_core import canon_path
 
 GATED = {
     'chaos': ('chaos', 'neutral'), 'community': ('neutral', 'good'), 'death': ('law', 'neutral'),
@@ -41,7 +42,7 @@ class DomainPrerequisitesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.core = load_core()
-        cls.parsed = prerequisites((ROOT / 'DOMAINS.txt').read_text(encoding='utf-8').splitlines())
+        cls.parsed = prerequisites(canon_path('DOMAINS.txt').read_text(encoding='utf-8').splitlines())
 
     def test_every_domain_parsed_with_expected_axes(self):
         core_domains = {record['name'].casefold(): record['id'] for record in self.core['magic']['domains']}

@@ -8,12 +8,13 @@ from tools.elementals import catalog, FILE
 from tools.core_cache import load_core
 from tools.organize_core import PATH
 from tools.summon_creatures import resolve_summon_entry, resolve_summon_list
+from tools.organize_core import canon_path
 
 CORE = load_core()
 
 
 def corpus_lines(_file=FILE):
-    return PATH.parent.joinpath(FILE).read_text(encoding='utf-8').splitlines()
+    return canon_path(FILE).read_text(encoding='utf-8').splitlines()
 
 
 def load_catalog():
@@ -125,7 +126,7 @@ class ElementalCatalogTest(unittest.TestCase):
         # block's own Attack line reads "Slam +12 melee"; large elementals
         # have two slams). Fixed in the corpus per the transcription-fix
         # rule and recorded in CANON-AUDIT.md.
-        text = PATH.parent.joinpath(FILE).read_text(encoding='utf-8')
+        text = canon_path(FILE).read_text(encoding='utf-8')
         self.assertNotIn('+2 slams', text)
         self.assertIn('Full Attack:\t2 slams +12 melee (2d6+2)', text)
         rec = self.creatures['air-elemental-large']

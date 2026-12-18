@@ -7,6 +7,7 @@ from tools.game_time import new_encounter, start_next_turn
 from tools.item_custody import add_item, new_inventory
 from tools.level_history import replay_level_history
 from tools.prayer_beads import link_strand_profiles, use_bead
+from tools.organize_core import canon_path
 
 CORE = load_core()
 ITEMS = CORE['inventory']['itemsById']
@@ -37,7 +38,7 @@ def relink(definitions, text_override=None):
     if text_override is not None:
         text = text_override
     else:
-        with open('WONDROUS ITEMS.txt', encoding='utf-8') as handle:
+        with open(canon_path('WONDROUS ITEMS.txt'), encoding='utf-8') as handle:
             text = handle.read().splitlines()
     link_strand_profiles(definitions, lambda file: text,
                          lambda file, **anchor: {'file': file, **anchor})
@@ -94,7 +95,7 @@ class StrandLinkingTest(unittest.TestCase):
                  'bead of wind walking \u201346,800 gp.')
         for needle in cases:
             with self.assertRaises(ValueError, msg=needle[:44]):
-                with open('WONDROUS ITEMS.txt', encoding='utf-8') as handle:
+                with open(canon_path('WONDROUS ITEMS.txt'), encoding='utf-8') as handle:
                     text = handle.read().splitlines()
                 text = [row.replace(needle, 'the wording changed entirely') for row in text]
                 relink(unlinked_definitions(), text)

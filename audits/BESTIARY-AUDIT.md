@@ -89,8 +89,8 @@ own sectional summaries.
 ## Open source questions
 
 The pinned stat-line anomalies are listed in
-[pending-rules.md](pending-rules.md#stat-line-arithmetic-anomalies) for source confirmation. None is
-edited: the corpus preserves what the source prints.
+[pending-rules.md](../docs/pending-rules.md#stat-line-arithmetic-anomalies) for source confirmation.
+None is edited: the corpus preserves what the source prints.
 
 ## Limits
 

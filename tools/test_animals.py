@@ -11,6 +11,7 @@ animal entries (`summon_creatures`).
 """
 import math
 import unittest
+from tools.organize_core import canon_path
 
 try:
     from . import animals
@@ -26,7 +27,7 @@ except ImportError:
 
 CORE = load_core()
 SHARED, SECTIONS, CREATURES = animals.catalog(lambda file: (CORE['meta'] and
-                                                            __import__('pathlib').Path(file)
+                                                            canon_path(file)
                                                             .read_text(encoding='utf-8').splitlines()))
 COMPANIONS = CORE['companions']
 ANIMALS = COMPANIONS['animalsById']

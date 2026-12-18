@@ -1,0 +1,124 @@
+"""Source book attribution: the core/extension/variant taxonomy and its pins."""
+import unittest
+
+from tools.core_cache import load_core
+
+CORE = load_core()
+
+SOURCES = CORE['sources']
+
+
+class SourceBookTest(unittest.TestCase):
+    def test_every_canon_file_carries_its_book_and_tier(self):
+        self.assertEqual(len(SOURCES), 136)
+        for name, record in SOURCES.items():
+            self.assertEqual(record['file'], name)
+            self.assertIsNotNone(record['book'], name)
+            self.assertIn(record['tier'], ('core', 'extension', 'variant'), name)
+
+    def test_the_scope_decision_pins(self):
+        self.assertEqual(SOURCES['FEATS.txt'], dict(file='FEATS.txt', book='PHB', tier='core'))
+        self.assertEqual(SOURCES['TREASURE TABLES.txt']['book'], 'DMG')
+        self.assertEqual(SOURCES['MONSTER MANUAL A.txt']['tier'], 'core')
+        self.assertEqual(SOURCES['EPIC FEATS.txt'], dict(file='EPIC FEATS.txt', book='ELH',
+                                                         tier='extension'))
+        self.assertEqual(SOURCES['MONSTER CHARACTERS.txt']['tier'], 'extension')
+        self.assertEqual(SOURCES['TRAITS.txt'], dict(file='TRAITS.txt', book='UA',
+                                                     tier='variant'))
+
+    def test_house_material_is_the_owners_own_core(self):
+        # Owner attribution 2026-12-17: these are extensions of explicit rules
+        # or house tweaks for core rules — book HOUSE, tier core.
+        self.assertEqual(sorted(name for name, record in SOURCES.items()
+                                if record['book'] == 'HOUSE'),
+                         ['ALTERNATIVE ANIMAL COMPANIONS.txt', 'ANIMALS.txt',
+                          'BEASTS OF BURDEN.txt', 'CREATURE ADVANCEMENT.txt',
+                          'CREATURE ROLES.txt', 'ITEM SHEET RULES.txt',
+                          'NPC MAGEWRIGHT.txt', 'PULLED VEHICLES.txt', 'RULES.txt',
+                          'UNUSUAL MOUNTS.txt', 'WAR MOUNTS.txt'])
+        self.assertTrue(all(SOURCES[name]['tier'] == 'core' for name
+                            in SOURCES if SOURCES[name]['book'] == 'HOUSE'))
+
+    def test_the_prestige_classes_are_the_dmgs(self):
+        prestige = [name for name in SOURCES if name.startswith('Prestige Class ')]
+        self.assertEqual(len(prestige), 14)
+        self.assertTrue(all(SOURCES[name]['book'] == 'DMG' for name in prestige))
+
+    def test_the_rules_compendium_is_core_plus_with_precedence(self):
+        # Owner rulings 2026-12-18: the RC is "Core+" like the ELH, and it is
+        # the most authoritative statement of any rule ("RC always takes
+        # precedence"); the DM's adjudication outranks every book.
+        self.assertEqual(SOURCES['RC ABILITY SCORE LOSS.txt'],
+                         dict(file='RC ABILITY SCORE LOSS.txt', book='RC',
+                              tier='extension'))
+        books = CORE['books']
+        self.assertEqual(books['RC'], dict(tier='extension', precedence=2))
+        self.assertEqual(books['PHB'], dict(tier='core', precedence=1))
+        self.assertEqual(books['HOUSE'], dict(tier='core', precedence=1))
+        self.assertTrue(all(record['precedence'] == 2 for record in books.values()
+                            if record['precedence'] > 1))  # only the RC outranks
+
+
+class RulesDigestTest(unittest.TestCase):
+    """The RC's typed topic prose carries the winning text of any contention."""
+
+    def test_ability_score_loss_is_typed_with_the_fixed_reading(self):
+        entry = CORE['rulesDigest']['entriesById']['ability-score-loss']
+        self.assertEqual(entry['name'], 'Ability Score Loss')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC ABILITY SCORE LOSS.txt'})
+        self.assertIn('long-term care to yourself', entry['text'])
+        self.assertNotIn('longterm', entry['text'])
+        self.assertIn('comalike stupor', entry['text'])
+        self.assertIn('ABILITY DRAIN', entry['text'])
+
+    def test_the_action_chapters_are_typed(self):
+        digest = CORE['rulesDigest']['entriesById']
+        self.assertEqual(sorted(digest), ['ability-score-loss', 'action-types',
+                                          'actions-in-combat', 'aid-another'])
+        table = digest['actions-in-combat']['text']
+        # The one paste-glued table cell was restored to its columns; the
+        # printed footnote 1 typo ("indicates an that") stays verbatim.
+        self.assertIn('Administer potion to unconscious creature\tYes\t84', table)
+        self.assertIn('indicates an that', table)
+        self.assertIn('Long speeches aren\'t free actions.', table)
+        self.assertNotIn('defi nes', table)
+        types = digest['action-types']['text']
+        self.assertEqual(digest['action-types']['source'],
+                         {'file': 'RC ACTION TYPES.txt'})
+        for heading in ('STANDARD ACTION', 'MOVE ACTION', 'FULL-ROUND ACTION',
+                        'FREE ACTION', 'SWIFT ACTION', 'IMMEDIATE ACTION',
+                        'NOT AN ACTION', 'RESTRICTED ACTIVITY'):
+            self.assertIn(heading, types)
+
+    def test_aid_another_settles_the_skill_bonus(self):
+        # The RC's winning text for the skill-aid question the DMG left open.
+        entry = CORE['rulesDigest']['entriesById']['aid-another']
+        self.assertEqual(entry['source'], {'file': 'RC AID ANOTHER.txt'})
+        text = entry['text']
+        self.assertIn('receives a +2 bonus on the skill check', text)
+        self.assertIn('Expert Assistance', text)
+        self.assertIn('the bonuses they provide stack', text)
+
+
+class PsionicQuarantineTest(unittest.TestCase):
+    """Psionics is an optional tacked-on system, quarantined entirely."""
+
+    def test_the_psionic_feat_is_not_typed(self):
+        self.assertNotIn('improved-manifestation', CORE['feats']['byId'])
+        self.assertNotIn('improved-manifestation',
+                         CORE['effects']['featEffectsByFeatId'])
+
+    def test_printed_tables_keep_their_printed_rows(self):
+        row = CORE['feats']['epicFeatTable']['rowsById']['improved-manifestation']
+        self.assertEqual(row['name'], 'Improved Manifestation')
+
+    def test_no_curated_category_carries_the_quarantine(self):
+        from tools.feat_categories import CURATED
+
+        members = {key for values in CURATED.values() for key in values}
+        self.assertNotIn('improved-manifestation', members)
+
+
+if __name__ == '__main__':
+    unittest.main()

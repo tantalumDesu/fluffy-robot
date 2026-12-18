@@ -104,8 +104,10 @@ class ContentAllowlistTest(unittest.TestCase):
         violations = check_content_allowed(CORE, setup, content=[
             ('item', 'weapon:longsword'), ('monster', 'orc')])
         self.assertEqual(violations, [
-            "Content not allowed at this table: item 'weapon:longsword' (WEAPONS.txt)",
-            "Content not allowed at this table: monster 'orc' (MONSTER MANUAL OPQR.txt)"])
+            "Content not allowed at this table: item 'weapon:longsword' — "
+            "Source not allowed at this table: 'WEAPONS.txt'",
+            "Content not allowed at this table: monster 'orc' — "
+            "Source not allowed at this table: 'MONSTER MANUAL OPQR.txt'"])
 
     def test_campaign_content_passes_and_unknown_provenance_fails_closed(self):
         setup = new_campaign_setup(name='Core only', allowedSourceFiles=['RACES.txt'])

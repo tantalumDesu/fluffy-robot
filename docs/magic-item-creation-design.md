@@ -10,7 +10,7 @@ finished named items. Legal choices come from the transcribed canon, not test fi
 material rules and their price tables. It includes weapon and armor/shield recipes, enhancement
 tiers, crafting economy parameters, and special-ability and material references. Entries marked
 `reference` are not selectable until their behavior is wired. The creation-policy parameters the
-crafting-job engine (implemented; see [HISTORY.md](HISTORY.md)) honors are typed and
+crafting-job engine (implemented; see [HISTORY.md](../HISTORY.md)) honors are typed and
 source-anchored: component/XP pricing of prerequisite spells (armor pays, weapons subsume), the
 potion one-day exception, spend-at-start, one item at a time with wasted materials, the binding
 weapon glow decision, the +5 actual bonus cap distinct from the +10 pricing cap, and creation

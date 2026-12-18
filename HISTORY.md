@@ -2,11 +2,72 @@
 
 This is the repository's historical class of file: an append-only record of what landed, when, and
 in which commits, carrying the slice-by-slice narrative verbatim. The living documents — the
-[README](README.md) (current state and direction), [CANON-AUDIT.md](CANON-AUDIT.md) (canon
-ownership), [ITEM-SYSTEM-AUDIT.md](ITEM-SYSTEM-AUDIT.md) (item-system verdict and gap dispositions),
-and the [integration guide](integration-guide.md) (callable APIs) — are kept declarative about the
-present; when they point to "the dated slice record", it lives here. New work appends a dated
-section with its commit anchors; existing entries are not rewritten.
+[README](README.md) (current state and direction), [CANON-AUDIT.md](audits/CANON-AUDIT.md) (canon
+ownership), [ITEM-SYSTEM-AUDIT.md](audits/ITEM-SYSTEM-AUDIT.md) (item-system verdict and gap
+dispositions), and the [integration guide](docs/integration-guide.md) (callable APIs) — are kept
+declarative about the present; when they point to "the dated slice record", it lives here. New work
+appends a dated section with its commit anchors; existing entries are not rewritten.
+
+## 2026-12-18 — Repo folders; Aid Another settles the skill-aid bonus
+
+- The repository is organised into folders: canon transcriptions live in their book folders (`PHB/`,
+  `DMG/`, `MM/`, `ELH/`, `SS/`, `UA/`, `RC/`, `HOUSE/` — the folder is the book attribution), the
+  living design docs in `docs/`, and the audit ledgers in `audits/`. The typed data is unchanged
+  (files are still named by basename in every `source`); the generator fails closed on a canon file
+  outside a book folder. Markdown links must resolve from their document (`tools/audit_docs.py` now
+  checks that).
+- `RC AID ANOTHER.txt` enters the digest and settles the open skill-aid question: +2 on a check of
+  10 or higher, Expert Assistance (5+ ranks) scaling to check // 10 + 1, helpers' bonuses stack.
+  `player_interactions.aid_skill_check` now derives the bonus from recorded inputs with the DM's
+  override kept. One "fi"-ligature paste artifact ("fi t") corrected per the convention.
+
+## 2026-12-18 — Rules Compendium: Actions in Combat and Action Types
+
+- The action economy chapters enter the digest: `RC ACTIONS IN COMBAT.txt` (the full act/AoO/page
+  table with its 31 footnotes) and `RC ACTION TYPES.txt` (standard, move, full-round, free, swift,
+  immediate, not-an-action, restricted activity). The owner's corrected re-send replaced the first
+  paste (broken "fi" ligatures fixed); one paste-glued table cell was restored to its columns, and
+  the printed footnote 1 typo ("indicates an that") stays verbatim. The typed entries live in
+  `core['rulesDigest']` with precedence 2 — the winning text of any rule contention.
+
+## 2026-12-18 — Rules Compendium: "Core+" with precedence
+
+- The owner has the Rules Compendium enter the corpus as "Core+" like the ELH: book `RC`, tier
+  `extension`, topic files `RC *.txt`. It adds no play content — its weight is ruling authority:
+  **RC always takes precedence**, the most authoritative statement of any rule where rule texts are
+  ambiguous or contend. `core['books']` carries each book's precedence rank (RC = 2; all others 1),
+  and the RC's typed topic prose lives in `core['rulesDigest']['entriesById']`. The DM's
+  adjudication and house material outrank every book at the table.
+- First topic intake: `RC ABILITY SCORE LOSS.txt` — transcription checked against the printed page
+  (the "long-term" reading confirmed; "comalike stupor" is the book's own wording). Full suite
+  green.
+
+## 2026-12-17 — House material and the psionics quarantine
+
+- Owner attribution: the eleven files that typed no book are all the owner's own material —
+  extensions of explicit rules or house tweaks for core rules. They now type as book `HOUSE`, tier
+  `core`: a core-tier table runs them, an exact book list excludes them. Every canon file carries a
+  book.
+- Owner ruling: **psionics is quarantined entirely** — an optional, tacked-on system this project
+  does not run. The one psionic feat (`improved-manifestation`) is no longer typed (no feat record,
+  no sheet effect, no curated category). Printed feat tables keep every printed row; the quarantine
+  is exactly the rows without typed feats (pinned in `test_epic_feats.py`).
+
+## 2026-12-16 — Source taxonomy: what constitutes core
+
+- The owner's scope decision, typed and enforced: **PHB, DMG, and MM are the core rules** (tier
+  `core`); the **Epic Level Handbook is a level extension of core** that changes no core rules, and
+  Savage Species is the matching character-type extension (tier `extension`); **Unearthed
+  Arcana-derived material** (TRAITS, FLAWS, REPUTATION) is `variant` — opt-in rule changes; and
+  **psionics is out of scope entirely**.
+- Every canon file carries `book` and `tier` in `sources`; the generator fails closed on drift (a
+  new canon file without an attribution refuses to compile). Eleven files type no book yet — the
+  transcription does not settle their origin — and a book- or tier-limited table refuses them until
+  the owner attributes them (list in pending-rules).
+- Campaign setup gains `allowedBooks`/`allowedTiers` allowlists that compose with the file list;
+  `check_allowed` and `check_content_allowed` enforce all three.
+- One ELH epic-psionics feat (`improved-manifestation`) is tagged `rulesScope: 'psionic'`; its
+  disposition awaits the owner's word. 9 new tests; full suite green.
 
 ## 2026-12-16 — Content provenance: the campaign content log
 
@@ -3079,7 +3140,7 @@ Commit: `5a24927`. An audit of all 479 monster records, run before the owner's p
   - The DWARF/ELF SOCIETY combat prose on the warrior columns.
   - The vampire's languages sentence.
   - Every bestiary source line is now carried, pinned by test. The gaps the source cannot fill are
-    listed in [pending-rules.md](pending-rules.md).
+    listed in [pending-rules.md](docs/pending-rules.md).
 - **Role columns** on every record (`roles`), derived from the corpus lists only. `null` means not
   listed.
 
@@ -3280,8 +3341,8 @@ on success. The receipt carries the resulting attitude's behavior text. Suite 25
 The owner delegated the major scroll boundary. The 6th–9th level bands now cover 20, 15, 10 and 5
 percent respectively, with 9th starting at 96. The owner confirmed 28,500 gp for the staff of fire
 and 9,600/25,800/95,800 gp for lesser/standard/greater prayer beads. The vestment's prose and medium
-treasure row agree on 10,000 gp. See the [treasure audit](TREASURE-AUDIT.md) for the catalogue links
-and remaining DM decisions.
+treasure row agree on 10,000 gp. See the [treasure audit](audits/TREASURE-AUDIT.md) for the
+catalogue links and remaining DM decisions.
 
 ## 2026-12-13 — Ring of Meld into Stone
 
@@ -3293,8 +3354,8 @@ spell's adjudication profile, not the Earth elemental command ring's powers or a
 
 The DM confirmed the standard Scroll of Reincarnate at 1,700 gp (700 base plus 1,000 for oils) and
 Scroll of Forcecage at 3,775 gp (2,275 base plus 1,500 for ruby dust). The dedicated market rows now
-match the treasure table. The seven [price audit](MAGIC-ITEM-PRICE-AUDIT.md) excerpts confirm the
-recorded values without changing the underlying arithmetic checks.
+match the treasure table. The seven [price audit](audits/MAGIC-ITEM-PRICE-AUDIT.md) excerpts confirm
+the recorded values without changing the underlying arithmetic checks.
 
 The DM confirmed 375 gp for the standard scroll of Daylight (spell level 3, caster level 5). The
 arcane row now agrees with the divine row and both treasure tables.
@@ -3304,14 +3365,15 @@ arcane row now agrees with the divine row and both treasure tables.
 Set masterwork thieves' tools to 100 gp and the everburning torch to 110 gp in random treasure.
 Aligned the common shortspear (301 gp) and uncommon spear (302 gp) with their base costs plus
 masterwork in both weapon tables, replacing the unmatched Halfspear label. The
-[price audit](OTHER-PRICE-AUDIT.md) records the original values and the unchanged resale policy.
+[price audit](audits/OTHER-PRICE-AUDIT.md) records the original values and the unchanged resale
+policy.
 
 ## 2026-12-13 — Individual treasure goods and appraisals
 
 Expanded all six gem and twelve art brackets for the generator. Each find has its own name, quality
 or compatible material, and exact copper appraisal. The additional draws preserve the original base
 dice and expected values. Added the DM appraisal tooltip and tests for every entry, percentile, and
-mixed-quality hoards. See [goods appraisal](TREASURE-AUDIT.md#goods-appraisal).
+mixed-quality hoards. See [goods appraisal](audits/TREASURE-AUDIT.md#goods-appraisal).
 
 ## 2026-12-13 — Independent gem size and quality
 
@@ -3324,7 +3386,7 @@ a single material roll specific to the selected design.
 Expanded the generator from 96 to 240 designs across the same 12 brackets. Added design-specific
 embellishments, craftsmanship and condition to material valuation, with single rounding to copper.
 The DM preview reports each factor, and intrinsic traits such as a named masterpiece are not rolled
-or charged twice. See [art appraisal](TREASURE-AUDIT.md#art-appraisal).
+or charged twice. See [art appraisal](audits/TREASURE-AUDIT.md#art-appraisal).
 
 ## 2026-12-13 — Describe appraised goods in prose
 
@@ -3348,27 +3410,27 @@ for object material. Commit `f22b334` (pull request #87).
 
 ## 2026-12-13 — Treasure-hoard audit fixes
 
-Landed the non-material findings of the [treasure audit](TREASURE-AUDIT.md): duplicate and ambiguous
-table resolution now fails closed, the staged stock lookup resolves mundane names to canonical
-catalogue entries with honest follow-up flags, every price carries `priceCp` with a market display,
-and hoard values separate `baseValueGp` from additional major items at the canon 40,000 gp
+Landed the non-material findings of the [treasure audit](audits/TREASURE-AUDIT.md): duplicate and
+ambiguous table resolution now fails closed, the staged stock lookup resolves mundane names to
+canonical catalogue entries with honest follow-up flags, every price carries `priceCp` with a market
+display, and hoard values separate `baseValueGp` from additional major items at the canon 40,000 gp
 major-item average so EL 1–30 hoard means match DMG expectations. Exhaustive mundane and weapon
 name-resolution tests pin the surface. Commit `f9dd07b`.
 
 ## 2026-12-13 — Mechanics wiring audit and F1–F6 consolidations
 
-The [mechanics audit](MECHANICS-AUDIT.md) surveyed how typed records wire canonical facts through
-machinery. Six consolidations landed: one canonical price parser (`price_to_cp`) with delegating
-call sites; shared canon-table readers in `tools/canon_tables.py`; typed brew-potion, scribe-scroll
-and craft-wand price coefficients; exhaustive treasure-versus-pricing cross-checks with four
-recorded ammunition stays; one shared `ability_modifier`; and the AGENTS name-normalization and
-price-routing notes. Commit `5a8752f`.
+The [mechanics audit](audits/MECHANICS-AUDIT.md) surveyed how typed records wire canonical facts
+through machinery. Six consolidations landed: one canonical price parser (`price_to_cp`) with
+delegating call sites; shared canon-table readers in `tools/canon_tables.py`; typed brew-potion,
+scribe-scroll and craft-wand price coefficients; exhaustive treasure-versus-pricing cross-checks
+with four recorded ammunition stays; one shared `ability_modifier`; and the AGENTS
+name-normalization and price-routing notes. Commit `5a8752f`.
 
 ## 2026-12-13 — Drift-proofing audit and freeze guards
 
-The [drift audit](DRIFT-AUDIT.md) mapped every typed record family to its verification and found
-three unfrozen value surfaces plus a sparsely pinned policy tail, all verified correct at audit
-time. Fifteen guards landed: gear prices, weapon/armor costs and weights, and every class
+The [drift audit](audits/DRIFT-AUDIT.md) mapped every typed record family to its verification and
+found three unfrozen value surfaces plus a sparsely pinned policy tail, all verified correct at
+audit time. Fifteen guards landed: gear prices, weapon/armor costs and weights, and every class
 spell-per-day grid are re-derived from canon; condition payloads are pinned with coverage
 enforcement and bridged to their audited prose; size categories, metamagic slot costs, epic slot
 caps, spell-recovery profiles, synergies, animal training and vital statistics each gained a
@@ -3383,7 +3445,7 @@ typed dice string is bridged to its spell's own `SPELLBOOK.txt` block through th
 reader. The pre-landing sweep found and fixed two genuine payload errors against canon: sympathetic
 vibration dealt `2d6` per round where the text says 2d10, and glitterdust's blinding carried a stray
 1d4-round duration where the block says the spell's duration (1 round/level). See the
-[drift audit](DRIFT-AUDIT.md).
+[drift audit](audits/DRIFT-AUDIT.md).
 
 ## 2026-12-13 — Stock-lookup closure and label-string freeze
 
@@ -3435,9 +3497,9 @@ owner review. New guard: tools/test_magic_item_arithmetic.py; see MAGIC-ITEM-AUD
 
 ## 2026-12-14 — Core-first treasure tables and the runtime corpus boundary (24b76f5)
 
-- [core-first-design.md](core-first-design.md) records the direction: `dnd-core.json` is the single
-  runtime information source and the `*.txt` corpus is build-time intake and archival record only.
-  The survey found `tools/treasure.py` as the last gameplay code parsing canon at runtime,
+- [core-first-design.md](docs/core-first-design.md) records the direction: `dnd-core.json` is the
+  single runtime information source and the `*.txt` corpus is build-time intake and archival record
+  only. The survey found `tools/treasure.py` as the last gameplay code parsing canon at runtime,
   re-reading `TREASURE TABLES.txt` every session.
 - The new `tools/treasure_tables.py` builder types the corpus into a `treasure` core section: 35
   roll-table blocks (duplicate headings preserved), 20 spell d100 subtables keyed by type and level,

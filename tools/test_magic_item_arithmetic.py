@@ -18,6 +18,7 @@ deliberately.
 import unittest
 
 from tools.core_cache import load_core
+from tools.organize_core import canon_path
 
 CORE = load_core()
 CREATION = CORE['inventory']['magicItemCreation']
@@ -72,7 +73,7 @@ class MagicItemArithmeticTest(unittest.TestCase):
     def test_effect_prices_appear_in_their_cited_table_cells(self):
         for effect_id, effect in CREATION['effectsById'].items():
             for table, citation in (effect.get('pricingSourcesByTable') or {}).items():
-                line = (ROOT / citation['file']).read_text(encoding='utf-8').splitlines()[
+                line = canon_path(citation['file']).read_text(encoding='utf-8').splitlines()[
                     citation['line'] - 1]
                 if 'bonusEquivalent' in effect:
                     bonus = effect['bonusEquivalent']

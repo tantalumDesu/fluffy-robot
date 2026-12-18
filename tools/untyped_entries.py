@@ -17,12 +17,12 @@ except ImportError:  # direct run: python tools/<script>.py
 from pathlib import Path
 
 if __package__:
-    from .organize_core import PATH
+    from .organize_core import PATH, canon_paths
 else:
-    from organize_core import PATH
+    from organize_core import PATH, canon_paths
 
 ROOT = Path(__file__).resolve().parent.parent
-DOC = ROOT / 'UNTYPED-ENTRIES.md'
+DOC = ROOT / 'audits' / 'UNTYPED-ENTRIES.md'
 # Same heading heuristic the item linkers use: a short capitalised lead before
 # a colon, with no sentence punctuation in between.
 HEADING = re.compile(r'^[A-Z][^:.]{2,95}:')
@@ -58,7 +58,7 @@ FLIGHT_NOTES = {
 
 def canon_paragraphs(source):
     """The canon text for one entry: prose paragraphs or table rows."""
-    lines = Path(source['file']).read_text(encoding='utf-8').splitlines()
+    lines = canon_paths()[source['file']].read_text(encoding='utf-8').splitlines()
     start = source['line'] - 1
     line = lines[start]
     if '\t' in line:

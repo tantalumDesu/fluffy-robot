@@ -4,6 +4,7 @@ import unittest
 
 from tools.core_cache import load_core
 from tools.artifacts import catalog as build_artifacts
+from tools.organize_core import canon_path
 
 CORE = load_core()
 ARTIFACTS = CORE['inventory']['artifactsById']
@@ -14,7 +15,7 @@ SOURCE_FILE = 'INTELLIGENT & ARTIFACTS.txt'
 
 
 def source_lines():
-    with open(SOURCE_FILE, encoding='utf-8') as handle:
+    with open(canon_path(SOURCE_FILE), encoding='utf-8') as handle:
         return handle.read().splitlines()
 
 

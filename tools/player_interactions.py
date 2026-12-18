@@ -62,23 +62,42 @@ def aid_another(*, helperId, recipientId, opponentId, attackRoll, choice):
         stacking='similar bonuses stack')
 
 
-def aid_skill_check(*, helperId, recipientId, skillId, bonus=None, note=None):
+def aid_skill_check(*, helperId, recipientId, skillId, checkResult=None,
+                    helperRanks=0, bonus=None, note=None):
     """The printed action's other-helping use (a skill check).
 
-    The corpus permits the assist (SPECIAL ATTACKS.txt:23) but states no
-    bonus for it, so ``bonus`` is the DM's to set; None records the assist
-    without numbers.
+    The Rules Compendium is the winning text (owner ruling 2026-12-18, "RC
+    always takes precedence"; RC AID ANOTHER.txt): the helper rolls — no
+    taking 10 or 20 — and a check of 10 or higher grants a +2 bonus. With 5
+    or more ranks, Expert Assistance scales the bonus to check // 10 + 1.
+    A recorded roll below 10 fails the aid. The receipt records the inputs
+    (``checkResult``, ``helperRanks``); ``bonus`` stays the DM's explicit
+    override, so the screen can still fudge.
     """
     if not isinstance(skillId, str) or not skillId.strip():
         raise ValueError('Name the skill being assisted')
     if bonus is not None and type(bonus) is not int:
         raise ValueError('bonus is the DM-set integer modifier, if any')
+    if checkResult is not None and (type(checkResult) is not int or checkResult < 0):
+        raise ValueError("checkResult is the helper's rolled check total")
+    if type(helperRanks) is not int or helperRanks < 0:
+        raise ValueError("helperRanks is the helper's ranks in the skill")
+    succeeded = checkResult is None or checkResult >= 10
+    if bonus is None:
+        if not succeeded:
+            bonus = None
+        elif checkResult is not None and helperRanks >= 5:
+            bonus = checkResult // 10 + 1                 # Expert Assistance
+        else:
+            bonus = 2                                     # the printed +2
     return dict(
-        effectId='aid-skill-check', source=dict(AID_SOURCE),
+        effectId='aid-skill-check', source=dict(file='RC AID ANOTHER.txt'),
         helperId=helperId, recipientId=recipientId, skillId=skillId.strip(),
-        bonus=bonus, succeeded=True,
-        note=note or 'The corpus states no bonus for this use; the DM sets it',
-        stacking='similar bonuses stack')
+        checkResult=checkResult, helperRanks=helperRanks,
+        bonus=bonus, succeeded=succeeded,
+        note=note or 'Rules Compendium aid another: +2 on a check of 10 or '
+             'higher; Expert Assistance scales with 5 or more ranks',
+        stacking='the bonuses they provide stack')
 
 
 def stacked_aid_bonus(receipts, *, opponentId=None, choice=None):

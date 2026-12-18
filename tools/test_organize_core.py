@@ -5,6 +5,7 @@ from tools.character_advancement import apply_xp_award, character_level_grants, 
 from tools.core_cache import load_core
 from tools.magic_item_prices import price_to_cp
 from tools.organize_core import GROUPS, PATH, ROOT, build, lines
+from tools.organize_core import canon_path
 
 
 class CoreTest(unittest.TestCase):
@@ -107,14 +108,14 @@ class CoreTest(unittest.TestCase):
         rules = {r['id']: r for r in core['mechanics']['rules']}
         for rule_id in core['progression']['ruleIds']:
             anchor = rules[rule_id]['source']
-            text = (ROOT / anchor['file']).read_text(encoding='utf-8').splitlines()
+            text = canon_path(anchor['file']).read_text(encoding='utf-8').splitlines()
             self.assertTrue(text[anchor['line'] - 1].startswith(anchor['headingOrLead']))
         wealth = rules['starting-wealth-by-class']['mechanic']['byClassId']
         self.assertEqual(len(wealth), 11)
         for class_id, entry in wealth.items():
             anchor = entry['source']
             self.assertEqual(anchor['file'], class_id.upper() + '.txt')
-            text = (ROOT / anchor['file']).read_text(encoding='utf-8').splitlines()
+            text = canon_path(anchor['file']).read_text(encoding='utf-8').splitlines()
             self.assertTrue(text[anchor['line'] - 1].startswith('Starting Wealth: ' + entry['roll'] + ' gp'))
         self.assertEqual(wealth['monk']['averageCp'], 1250)
         xp = rules['character-advancement']['mechanic']
@@ -144,7 +145,7 @@ class CoreTest(unittest.TestCase):
 
     def test_mundane_weights_match_source(self):
         items = self.core['inventory']['itemsById']
-        text = (ROOT / 'MUNDANE ITEMS.txt').read_text(encoding='utf-8').splitlines()
+        text = canon_path('MUNDANE ITEMS.txt').read_text(encoding='utf-8').splitlines()
         gear = [item for item in items.values() if item['kind'] == 'gear']
         self.assertEqual(sum(1 + len(item.get('aliases', [])) for item in gear), len(text) - 2)
         for item in gear:
@@ -159,7 +160,7 @@ class CoreTest(unittest.TestCase):
         # pieces ("Price (GP)"), so a bare cell parses through the canonical price
         # parser with its unit appended.
         items = self.core['inventory']['itemsById']
-        text = (ROOT / 'MUNDANE ITEMS.txt').read_text(encoding='utf-8').splitlines()
+        text = canon_path('MUNDANE ITEMS.txt').read_text(encoding='utf-8').splitlines()
         gear = [item for item in items.values() if item['kind'] == 'gear']
         for item in gear:
             for entry in [item, *item.get('aliases', [])]:
@@ -177,7 +178,7 @@ class CoreTest(unittest.TestCase):
         # priceless cases as 'special' (shields and spiked armor are priced as
         # armor) and '—' (unarmed strike); those entries carry no price.
         items = self.core['inventory']['itemsById']
-        sources = {name: (ROOT / name).read_text(encoding='utf-8').splitlines()
+        sources = {name: canon_path(name).read_text(encoding='utf-8').splitlines()
                    for name in ('WEAPONS.txt', 'ARMOR.txt')}
         checked = 0
         for item in items.values():
@@ -244,7 +245,7 @@ class CoreTest(unittest.TestCase):
         self.assertEqual((ape['minimumEffectiveDruidLevel'], ape['effectiveLevelAdjustment']), (4, -3))
         for creature in creatures.values():
             anchor = creature['source']
-            text = (ROOT / anchor['file']).read_text(encoding='utf-8').splitlines()
+            text = canon_path(anchor['file']).read_text(encoding='utf-8').splitlines()
             self.assertEqual(text[anchor['line'] - 1], creature['name'])
             self.assertEqual(set(creature['abilityScores']), set(('str', 'dex', 'con', 'int', 'wis', 'cha')))
 
