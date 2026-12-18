@@ -17,11 +17,11 @@ ambiguity or contention by default (`core['books']` carries the precedence rank,
 every other book's 1; the RC's typed topic prose lives in `core['rulesDigest']`). The DM's
 adjudication and house material still outrank every book at the table. Topic files enter as
 `RC *.txt` (intakes 2026-12-18: RC ABILITY SCORE LOSS.txt — the "long-term" reading confirmed by the
-owner — RC ACTIONS IN COMBAT.txt, RC ACTION TYPES.txt, RC AID ANOTHER.txt, and RC APPRAISE.txt, each
-transcription checked against the printed page). Transcription convention: PDF extraction artifacts
-(broken "fi" ligatures, paste-glued table cells) are corrected to the printed reading; printed
-quirks stay verbatim — the Actions in Combat table's footnote 1 really does print "indicates an
-that", and it is kept.
+owner — RC ACTIONS IN COMBAT.txt, RC ACTION TYPES.txt, RC AID ANOTHER.txt, RC APPRAISE.txt, and RC
+ARMOR CLASS.txt, each transcription checked against the printed page). Transcription convention: PDF
+extraction artifacts (broken "fi" ligatures, paste-glued table cells) are corrected to the printed
+reading; printed quirks stay verbatim — the Actions in Combat table's footnote 1 really does print
+"indicates an that", and it is kept.
 
 ### What constitutes "core" rules — RESOLVED 2026-12-16
 

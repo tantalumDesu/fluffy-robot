@@ -265074,6 +265074,16 @@
         "source": {
           "file": "RC APPRAISE.txt"
         }
+      },
+      "armor-class": {
+        "id": "armor-class",
+        "name": "Armor Class",
+        "book": "RC",
+        "precedence": 2,
+        "text": "Armor Class\nYour Armor Class (AC) represents how hard it is for opponents to land a damaging blow on you. It's the attack roll result that an opponent needs to achieve to hit you.\nAC = 10 + size modifier + Dex modifier + armor bonus + shield bonus + deflection bonus + insight bonus + natural armor bonus + dodge bonuses + other modifiers\n\nSize Modifier\nThe bigger a creature is, the easier it is to hit. The smaller it is, the harder it is to hit. Since this same modifier applies on attack rolls, a Small creature doesn't have a hard time hitting another Small creature. See Size, page 116.\n\nDexterity Modifier\nIf your Dexterity is high, you're adept at dodging blows.\nIf your Dexterity is low, you're inept at this task. That's why you apply your Dexterity modifier to your AC. Armor limits your Dexterity bonus, so if you're wearing armor, you might not be able to apply your whole Dexterity bonus to your AC.\nSometimes you can't react to a blow, so you're denied your Dexterity bonus to AC, but any Dexterity penalty still applies.\nYou lose your Dexterity bonus when, for example, an invisible opponent attacks you, you're climbing, or you're stunned.\nBeing caught flat-footed at the beginning of combat is also this sort of situation—see Flat-Footed, below.\n\nArmor and Shield Bonuses\nYour armor and shield each provide a bonus to AC. This bonus represents their ability to protect you from blows.\n\nEnhancement Bonuses\nAn enhancement bonus makes an armor bonus, natural armor bonus, or a shield bonus better. The enhancement bonus stacks as if it were part of the bonus to which it applies—armor, natural armor, or shield—so it's not included in the AC formula above.\n\nDeflection Bonus\nMagical deflection effects ward off attacks, improving AC.\n\nInsight Bonus\nAn uncanny knack to sense danger and react to it improves AC. Some creatures have insight bonuses to AC, and a number of magical effects provides such bonuses.\n\nNatural Armor Bonus\nNatural armor represents an inborn or magical resistance to attacks that improves AC.\n\nDodge Bonuses\nDodge bonuses represent actively avoiding blows. Any situation that denies you your Dexterity bonus to AC also denies you dodge bonuses.\n\nWearing armor doesn't limit these bonuses the way it limits a Dexterity bonus to AC. Unlike most other bonuses, dodge bonuses stack with each other.\n\nOther Modifiers\nCircumstances can modify your Armor Class.\n\nArmor Class Modifiers\nDefender is...\tMelee\tRanged\nBalancing (4 or fewer ranks in Balance)1,2\t+0\t+0\nBehind cover3\t+4\t+4\nBehind improved cover4\t+8\t+8\nBehind limited cover5\t+2\t+2\nBlinded1\t–2\t–2\nClimbing (without a climb speed)1,6\t+0\t+0\nCowering1\t–2\t–2\nEntangled7\t+0\t+0\nFighting defensively\t+2\t+2\nFlat-footed1\t+0\t+0\nGrappling (but attacker isn't)1\t+0\t+0 8\nHelpless9\t–4\t+0\nKneeling or sitting\t–2\t+2\nOff balance due to failing a Swim check1\t+0\t+0\nPinned9, 10\t–4\t+0\nProne\t–4\t+4\nRunning (full-round action)1\t+0\t+0\nSqueezing\t–4\t–4\nSqueezing (space less than half normal; DC 30 Escape Artist check)1\t–4\t–4\nStunned1\t–2\t–2\nSuccessfully feinted by a foe1\t+0\t+0\nUsing total defense\t+4\t+4\n1 Defender is denied its Dexterity bonus to AC.\n2 If defender takes damage while balancing, it must make another Balance check against the same DC or fall prone.\n3 Defender also receives a +2 bonus on Reflex saves.\n4 Defender also receives a +4 bonus on Reflex saves and a +10 bonus on Hide checks, and benefits of evasion.\n5 Defender also receives a +1 bonus on Reflex saves.\n6 If defender succeeded on a Climb check after adding 20 to the Climb DC, it isn't denied its Dexterity bonus to AC. If defender takes damage while climbing, it must make another Climb check against the same DC or fall.\n7 Defender takes a –4 penalty to Dexterity, which results in a modifier 2 lower than normal.\n8 Roll randomly to see which grappler you strike.\n9 Treat defender's Dexterity as 0 (–5 modifier), but only for determining AC. Defender subject to attacks, such as sneak attack, that rely on a target being denied its Dexterity bonus to AC.\n10 AC penalty doesn't apply against the pinning creature.\n\nTOUCH\nSome attacks disregard your armor, shield, and natural armor.\nIn these cases, the attacker makes a touch attack roll against your touch AC.\nTouch AC = AC – armor bonus – shield bonus – natural armor bonus\n\nFLAT-FOOTED\nYou can't react well to danger at the beginning of combat until you've taken your first turn. In such cases, you use flat-footed AC.\nFlat-footed AC = AC – Dex bonus – dodge bonuses",
+        "source": {
+          "file": "RC ARMOR CLASS.txt"
+        }
       }
     }
   },
@@ -616546,6 +616556,11 @@
       "book": "RC",
       "tier": "extension"
     },
+    "RC ARMOR CLASS.txt": {
+      "file": "RC ARMOR CLASS.txt",
+      "book": "RC",
+      "tier": "extension"
+    },
     "REPUTATION.txt": {
       "file": "REPUTATION.txt",
       "book": "UA",
@@ -826462,6 +826477,12 @@
         "kind": "reference",
         "corePath": "/sources/RC APPRAISE.txt",
         "sourcePath": "/sources/RC APPRAISE.txt/file"
+      },
+      "canon/RC ARMOR CLASS.txt": {
+        "title": "RC ARMOR CLASS.txt",
+        "kind": "reference",
+        "corePath": "/sources/RC ARMOR CLASS.txt",
+        "sourcePath": "/sources/RC ARMOR CLASS.txt/file"
       },
       "canon/REPUTATION.txt": {
         "title": "REPUTATION.txt",

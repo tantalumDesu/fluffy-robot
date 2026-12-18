@@ -8,6 +8,22 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-18 — Rules Compendium: Armor Class
+
+- `RC ARMOR CLASS.txt` enters the digest: the AC formula (10 + size + Dex + armor + shield +
+  deflection + insight + natural armor + dodge + other), each bonus type's treatment (enhancement
+  stacks into the bonus it improves; any situation denying Dex also denies dodge), the Armor Class
+  Modifiers table with its ten footnotes, and the touch and flat-footed formulas. Interventions for
+  adjudication: 18 curly apostrophes straightened to the corpus style and two extraction line-wraps
+  rejoined; everything else is the uploaded baseline. Kept verbatim and flagged: the grappler row's
+  ranged cell extracts as "+0 8" (footnote marker space-separated where other markers glue tight),
+  "Pinned9, 10" vs "Balance)1,2" marker spacing, and "a number of magical effects provides such
+  bonuses" — the last confirmed as the printed wording against the book's own text. A homebrew wiki
+  expands the touch and flat-footed formulas into additive form and drops size from touch; the
+  printed subtraction form stands. Correction to the Appraise record below: the uploads are clean LF
+  — its "CRLF line endings normalised" note was a preview display artifact; the other listed
+  interventions stand.
+
 ## 2026-12-18 — Documentation refresh; RC Appraise
 
 - Documentation refreshed after the folder reorganisation merged: the README's canon section names

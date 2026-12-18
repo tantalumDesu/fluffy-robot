@@ -10,7 +10,7 @@ SOURCES = CORE['sources']
 
 class SourceBookTest(unittest.TestCase):
     def test_every_canon_file_carries_its_book_and_tier(self):
-        self.assertEqual(len(SOURCES), 137)
+        self.assertEqual(len(SOURCES), 138)
         for name, record in SOURCES.items():
             self.assertEqual(record['file'], name)
             self.assertIsNotNone(record['book'], name)
@@ -76,7 +76,7 @@ class RulesDigestTest(unittest.TestCase):
         digest = CORE['rulesDigest']['entriesById']
         self.assertEqual(sorted(digest), ['ability-score-loss', 'action-types',
                                           'actions-in-combat', 'aid-another',
-                                          'appraise'])
+                                          'appraise', 'armor-class'])
         table = digest['actions-in-combat']['text']
         # The one paste-glued table cell was restored to its columns; the
         # printed footnote 1 typo ("indicates an that") stays verbatim.
@@ -119,6 +119,24 @@ class RulesDigestTest(unittest.TestCase):
         self.assertIn('2d6+3 x 10% of actual value', text)
         # The printed no-retry wording stays verbatim.
         self.assertIn('regardless of success', text)
+
+    def test_armor_class_is_typed_with_the_modifiers_table(self):
+        entry = CORE['rulesDigest']['entriesById']['armor-class']
+        self.assertEqual(entry['name'], 'Armor Class')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC ARMOR CLASS.txt'})
+        text = entry['text']
+        # The three AC formulas, as printed.
+        self.assertIn('AC = 10 + size modifier + Dex modifier + armor bonus', text)
+        self.assertIn('Touch AC = AC – armor bonus – shield bonus – natural armor'
+                      ' bonus', text)
+        self.assertIn('Flat-footed AC = AC – Dex bonus – dodge bonuses', text)
+        # Selected modifiers table rows and footnotes.
+        self.assertIn('Helpless9\t–4\t+0', text)
+        self.assertIn('Using total defense\t+4\t+4', text)
+        self.assertIn('Roll randomly to see which grappler you strike.', text)
+        # The RC's own subject-verb quirk, confirmed against the printed page.
+        self.assertIn('a number of magical effects provides such bonuses', text)
 
 
 class PsionicQuarantineTest(unittest.TestCase):
