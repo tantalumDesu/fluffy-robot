@@ -305404,6 +305404,7 @@
           "file": "EPIC FEATS.txt",
           "line": 807
         },
+        "rulesScope": "psionic",
         "benefitText": "When you select this feat, your metapsionic power point cost limit is increased by +2. For example, if you select this feat at 21st level, you could use metapsionic feats in conjunction with other powers so that you could spend a total of 22 power points on any single power. However, in order to manifest the power, your key ability score must be equal to or higher than the total power point cost minus 2. You must use this feat as a member of the class in which you can already manifest powers of the normal maximum level. For instance, a 5th-level psychic warrior/22nd-level psion couldn't advance her power point cost limit in psychic warrior, because she can't manifest powers of the normal maximum level for a psychic warrior. But she could advance her power cost limit for her psion powers. Additionally, you gain 19 power point when first taking this feat.",
         "prerequisites": {
           "text": "Ability to manifest powers of the normal maximum level in at least one psionic class.",
@@ -615976,400 +615977,664 @@
   },
   "sources": {
     "ACTIONS IN COMBAT.txt": {
-      "file": "ACTIONS IN COMBAT.txt"
+      "file": "ACTIONS IN COMBAT.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "ALIGNMENT.txt": {
-      "file": "ALIGNMENT.txt"
+      "file": "ALIGNMENT.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "ALTERNATIVE ANIMAL COMPANIONS.txt": {
-      "file": "ALTERNATIVE ANIMAL COMPANIONS.txt"
+      "file": "ALTERNATIVE ANIMAL COMPANIONS.txt",
+      "book": null,
+      "tier": null
     },
     "ANIMAL COMPANIONS.txt": {
-      "file": "ANIMAL COMPANIONS.txt"
+      "file": "ANIMAL COMPANIONS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "ANIMALS.txt": {
-      "file": "ANIMALS.txt"
+      "file": "ANIMALS.txt",
+      "book": null,
+      "tier": null
     },
     "ARMOR.txt": {
-      "file": "ARMOR.txt"
+      "file": "ARMOR.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "ATTACKS OF OPPORTUNITY.txt": {
-      "file": "ATTACKS OF OPPORTUNITY.txt"
+      "file": "ATTACKS OF OPPORTUNITY.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "BARBARIAN.txt": {
-      "file": "BARBARIAN.txt"
+      "file": "BARBARIAN.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "BARD.txt": {
-      "file": "BARD.txt"
+      "file": "BARD.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "BEASTS OF BURDEN.txt": {
-      "file": "BEASTS OF BURDEN.txt"
+      "file": "BEASTS OF BURDEN.txt",
+      "book": null,
+      "tier": null
     },
     "CLERIC.txt": {
-      "file": "CLERIC.txt"
+      "file": "CLERIC.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "COIN AND TRADE.txt": {
-      "file": "COIN AND TRADE.txt"
+      "file": "COIN AND TRADE.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "COMBAT BASICS.txt": {
-      "file": "COMBAT BASICS.txt"
+      "file": "COMBAT BASICS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "COMBAT INITIATIVE & SURPRISE.txt": {
-      "file": "COMBAT INITIATIVE & SURPRISE.txt"
+      "file": "COMBAT INITIATIVE & SURPRISE.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "COMBAT MODIFIERS.txt": {
-      "file": "COMBAT MODIFIERS.txt"
+      "file": "COMBAT MODIFIERS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "COMBAT STATISTICS.txt": {
-      "file": "COMBAT STATISTICS.txt"
+      "file": "COMBAT STATISTICS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "CONDITIONS.txt": {
-      "file": "CONDITIONS.txt"
+      "file": "CONDITIONS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "CREATING EPIC MAGIC ITEMS.txt": {
-      "file": "CREATING EPIC MAGIC ITEMS.txt"
+      "file": "CREATING EPIC MAGIC ITEMS.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "CREATURE ADVANCEMENT.txt": {
-      "file": "CREATURE ADVANCEMENT.txt"
+      "file": "CREATURE ADVANCEMENT.txt",
+      "book": null,
+      "tier": null
     },
     "CREATURE ROLES.txt": {
-      "file": "CREATURE ROLES.txt"
+      "file": "CREATURE ROLES.txt",
+      "book": null,
+      "tier": null
     },
     "DOMAINS.txt": {
-      "file": "DOMAINS.txt"
+      "file": "DOMAINS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "DRUID.txt": {
-      "file": "DRUID.txt"
+      "file": "DRUID.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "ELEMENTALS.txt": {
-      "file": "ELEMENTALS.txt"
+      "file": "ELEMENTALS.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "ENCOUNTER LEVELS.txt": {
-      "file": "ENCOUNTER LEVELS.txt"
+      "file": "ENCOUNTER LEVELS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "EPIC BARBARIAN.txt": {
-      "file": "EPIC BARBARIAN.txt"
+      "file": "EPIC BARBARIAN.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC BARD.txt": {
-      "file": "EPIC BARD.txt"
+      "file": "EPIC BARD.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC CLERIC.txt": {
-      "file": "EPIC CLERIC.txt"
+      "file": "EPIC CLERIC.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC DRUID.txt": {
-      "file": "EPIC DRUID.txt"
+      "file": "EPIC DRUID.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC ENCOUNTERS.txt": {
-      "file": "EPIC ENCOUNTERS.txt"
+      "file": "EPIC ENCOUNTERS.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC EXPERIENCE AWARDS.txt": {
-      "file": "EPIC EXPERIENCE AWARDS.txt"
+      "file": "EPIC EXPERIENCE AWARDS.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC FEATS.txt": {
-      "file": "EPIC FEATS.txt"
+      "file": "EPIC FEATS.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC FIGHTER.txt": {
-      "file": "EPIC FIGHTER.txt"
+      "file": "EPIC FIGHTER.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC LEVEL HANDBOOK UPDATE.txt": {
-      "file": "EPIC LEVEL HANDBOOK UPDATE.txt"
+      "file": "EPIC LEVEL HANDBOOK UPDATE.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC MONK.txt": {
-      "file": "EPIC MONK.txt"
+      "file": "EPIC MONK.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC PALADIN.txt": {
-      "file": "EPIC PALADIN.txt"
+      "file": "EPIC PALADIN.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC RANGER.txt": {
-      "file": "EPIC RANGER.txt"
+      "file": "EPIC RANGER.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC ROGUE.txt": {
-      "file": "EPIC ROGUE.txt"
+      "file": "EPIC ROGUE.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC SAVE AND ATTACK BONUSES.txt": {
-      "file": "EPIC SAVE AND ATTACK BONUSES.txt"
+      "file": "EPIC SAVE AND ATTACK BONUSES.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC SORCERER.txt": {
-      "file": "EPIC SORCERER.txt"
+      "file": "EPIC SORCERER.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC SPELL DESCRIPTIONS.txt": {
-      "file": "EPIC SPELL DESCRIPTIONS.txt"
+      "file": "EPIC SPELL DESCRIPTIONS.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EPIC WIZARD.txt": {
-      "file": "EPIC WIZARD.txt"
+      "file": "EPIC WIZARD.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "EXPERIENCE AND LEVELS.txt": {
-      "file": "EXPERIENCE AND LEVELS.txt"
+      "file": "EXPERIENCE AND LEVELS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "EXPERIENCE AWARDS.txt": {
-      "file": "EXPERIENCE AWARDS.txt"
+      "file": "EXPERIENCE AWARDS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "FAMILIARS.txt": {
-      "file": "FAMILIARS.txt"
+      "file": "FAMILIARS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "FEATS.txt": {
-      "file": "FEATS.txt"
+      "file": "FEATS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "FEY.txt": {
-      "file": "FEY.txt"
+      "file": "FEY.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "FIGHTER.txt": {
-      "file": "FIGHTER.txt"
+      "file": "FIGHTER.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "FLAWS.txt": {
-      "file": "FLAWS.txt"
+      "file": "FLAWS.txt",
+      "book": "UA",
+      "tier": "variant"
     },
     "HIRELINGS.txt": {
-      "file": "HIRELINGS.txt"
+      "file": "HIRELINGS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "IMPROVED FAMILIARS.txt": {
-      "file": "IMPROVED FAMILIARS.txt"
+      "file": "IMPROVED FAMILIARS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "INITIATIVE.txt": {
-      "file": "INITIATIVE.txt"
+      "file": "INITIATIVE.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "INJURY AND DEATH.txt": {
-      "file": "INJURY AND DEATH.txt"
+      "file": "INJURY AND DEATH.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "INTELLIGENT & ARTIFACTS.txt": {
-      "file": "INTELLIGENT & ARTIFACTS.txt"
+      "file": "INTELLIGENT & ARTIFACTS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "ITEM SHEET RULES.txt": {
-      "file": "ITEM SHEET RULES.txt"
+      "file": "ITEM SHEET RULES.txt",
+      "book": null,
+      "tier": null
     },
     "MAGIC ITEM CREATION.txt": {
-      "file": "MAGIC ITEM CREATION.txt"
+      "file": "MAGIC ITEM CREATION.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "MAGICAL ARMOR TABLES.txt": {
-      "file": "MAGICAL ARMOR TABLES.txt"
+      "file": "MAGICAL ARMOR TABLES.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "MAGICAL ARMOR.txt": {
-      "file": "MAGICAL ARMOR.txt"
+      "file": "MAGICAL ARMOR.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "MAGICAL WEAPON TABLES.txt": {
-      "file": "MAGICAL WEAPON TABLES.txt"
+      "file": "MAGICAL WEAPON TABLES.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "MAGICAL WEAPONS.txt": {
-      "file": "MAGICAL WEAPONS.txt"
+      "file": "MAGICAL WEAPONS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "MONK.txt": {
-      "file": "MONK.txt"
+      "file": "MONK.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "MONSTER CHARACTERS.txt": {
-      "file": "MONSTER CHARACTERS.txt"
+      "file": "MONSTER CHARACTERS.txt",
+      "book": "SS",
+      "tier": "extension"
     },
     "MONSTER MANUAL A.txt": {
-      "file": "MONSTER MANUAL A.txt"
+      "file": "MONSTER MANUAL A.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL B.txt": {
-      "file": "MONSTER MANUAL B.txt"
+      "file": "MONSTER MANUAL B.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL CD.txt": {
-      "file": "MONSTER MANUAL CD.txt"
+      "file": "MONSTER MANUAL CD.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL DEF.txt": {
-      "file": "MONSTER MANUAL DEF.txt"
+      "file": "MONSTER MANUAL DEF.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL DRAGONS.txt": {
-      "file": "MONSTER MANUAL DRAGONS.txt"
+      "file": "MONSTER MANUAL DRAGONS.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL G.txt": {
-      "file": "MONSTER MANUAL G.txt"
+      "file": "MONSTER MANUAL G.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL HI.txt": {
-      "file": "MONSTER MANUAL HI.txt"
+      "file": "MONSTER MANUAL HI.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL JKL.txt": {
-      "file": "MONSTER MANUAL JKL.txt"
+      "file": "MONSTER MANUAL JKL.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL MN.txt": {
-      "file": "MONSTER MANUAL MN.txt"
+      "file": "MONSTER MANUAL MN.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL OPQR.txt": {
-      "file": "MONSTER MANUAL OPQR.txt"
+      "file": "MONSTER MANUAL OPQR.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL S.txt": {
-      "file": "MONSTER MANUAL S.txt"
+      "file": "MONSTER MANUAL S.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MONSTER MANUAL TUVWXYZ.txt": {
-      "file": "MONSTER MANUAL TUVWXYZ.txt"
+      "file": "MONSTER MANUAL TUVWXYZ.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "MOVEMENT & TRAVEL.txt": {
-      "file": "MOVEMENT & TRAVEL.txt"
+      "file": "MOVEMENT & TRAVEL.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "MULTICLASS CHARACTERS.txt": {
-      "file": "MULTICLASS CHARACTERS.txt"
+      "file": "MULTICLASS CHARACTERS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "MULTICLASSING.txt": {
-      "file": "MULTICLASSING.txt"
+      "file": "MULTICLASSING.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "MUNDANE ITEMS.txt": {
-      "file": "MUNDANE ITEMS.txt"
+      "file": "MUNDANE ITEMS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "NPC ADEPT.txt": {
-      "file": "NPC ADEPT.txt"
+      "file": "NPC ADEPT.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "NPC ARISTOCRAT.txt": {
-      "file": "NPC ARISTOCRAT.txt"
+      "file": "NPC ARISTOCRAT.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "NPC COMMONER.txt": {
-      "file": "NPC COMMONER.txt"
+      "file": "NPC COMMONER.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "NPC EXPERT.txt": {
-      "file": "NPC EXPERT.txt"
+      "file": "NPC EXPERT.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "NPC MAGEWRIGHT.txt": {
-      "file": "NPC MAGEWRIGHT.txt"
+      "file": "NPC MAGEWRIGHT.txt",
+      "book": null,
+      "tier": null
     },
     "NPC WARRIOR.txt": {
-      "file": "NPC WARRIOR.txt"
+      "file": "NPC WARRIOR.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "OUTSIDERS.txt": {
-      "file": "OUTSIDERS.txt"
+      "file": "OUTSIDERS.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "PALADIN.txt": {
-      "file": "PALADIN.txt"
+      "file": "PALADIN.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "POTIONS RINGS AND RODS TABLES.txt": {
-      "file": "POTIONS RINGS AND RODS TABLES.txt"
+      "file": "POTIONS RINGS AND RODS TABLES.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "POTIONS RINGS AND RODS.txt": {
-      "file": "POTIONS RINGS AND RODS.txt"
+      "file": "POTIONS RINGS AND RODS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "PULLED VEHICLES.txt": {
-      "file": "PULLED VEHICLES.txt"
+      "file": "PULLED VEHICLES.txt",
+      "book": null,
+      "tier": null
     },
     "Prestige Class ARCANE ARCHER.txt": {
-      "file": "Prestige Class ARCANE ARCHER.txt"
+      "file": "Prestige Class ARCANE ARCHER.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class ARCANE TRICKSTER.txt": {
-      "file": "Prestige Class ARCANE TRICKSTER.txt"
+      "file": "Prestige Class ARCANE TRICKSTER.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class ARCHMAGE.txt": {
-      "file": "Prestige Class ARCHMAGE.txt"
+      "file": "Prestige Class ARCHMAGE.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class ASSASSIN.txt": {
-      "file": "Prestige Class ASSASSIN.txt"
+      "file": "Prestige Class ASSASSIN.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class BLACKGUARD.txt": {
-      "file": "Prestige Class BLACKGUARD.txt"
+      "file": "Prestige Class BLACKGUARD.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class DRAGON DISCIPLE.txt": {
-      "file": "Prestige Class DRAGON DISCIPLE.txt"
+      "file": "Prestige Class DRAGON DISCIPLE.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class DUELIST.txt": {
-      "file": "Prestige Class DUELIST.txt"
+      "file": "Prestige Class DUELIST.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class DWARVEN DEFENDER.txt": {
-      "file": "Prestige Class DWARVEN DEFENDER.txt"
+      "file": "Prestige Class DWARVEN DEFENDER.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class ELDRITCH KNIGHT.txt": {
-      "file": "Prestige Class ELDRITCH KNIGHT.txt"
+      "file": "Prestige Class ELDRITCH KNIGHT.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class HIEROPHANT.txt": {
-      "file": "Prestige Class HIEROPHANT.txt"
+      "file": "Prestige Class HIEROPHANT.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class LOREMASTER.txt": {
-      "file": "Prestige Class LOREMASTER.txt"
+      "file": "Prestige Class LOREMASTER.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class MYSTIC THEURGE.txt": {
-      "file": "Prestige Class MYSTIC THEURGE.txt"
+      "file": "Prestige Class MYSTIC THEURGE.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class SHADOWDANCER.txt": {
-      "file": "Prestige Class SHADOWDANCER.txt"
+      "file": "Prestige Class SHADOWDANCER.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "Prestige Class THAUMATURGIST.txt": {
-      "file": "Prestige Class THAUMATURGIST.txt"
+      "file": "Prestige Class THAUMATURGIST.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "RACES.txt": {
-      "file": "RACES.txt"
+      "file": "RACES.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "RANGER.txt": {
-      "file": "RANGER.txt"
+      "file": "RANGER.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "REPUTATION.txt": {
-      "file": "REPUTATION.txt"
+      "file": "REPUTATION.txt",
+      "book": "UA",
+      "tier": "variant"
     },
     "ROGUE.txt": {
-      "file": "ROGUE.txt"
+      "file": "ROGUE.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "RULES.txt": {
-      "file": "RULES.txt"
+      "file": "RULES.txt",
+      "book": null,
+      "tier": null
     },
     "SCROLLS STAVES AND WANDS TABLES.txt": {
-      "file": "SCROLLS STAVES AND WANDS TABLES.txt"
+      "file": "SCROLLS STAVES AND WANDS TABLES.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "SCROLLS STAVES AND WANDS.txt": {
-      "file": "SCROLLS STAVES AND WANDS.txt"
+      "file": "SCROLLS STAVES AND WANDS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "SEED DESCRIPTIONS.txt": {
-      "file": "SEED DESCRIPTIONS.txt"
+      "file": "SEED DESCRIPTIONS.txt",
+      "book": "ELH",
+      "tier": "extension"
     },
     "SKILLS.txt": {
-      "file": "SKILLS.txt"
+      "file": "SKILLS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "SORCERER.txt": {
-      "file": "SORCERER.txt"
+      "file": "SORCERER.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "SPECIAL ABILITIES.txt": {
-      "file": "SPECIAL ABILITIES.txt"
+      "file": "SPECIAL ABILITIES.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "SPECIAL ATTACKS.txt": {
-      "file": "SPECIAL ATTACKS.txt"
+      "file": "SPECIAL ATTACKS.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "SPECIAL INITIATIVE ACTIONS.txt": {
-      "file": "SPECIAL INITIATIVE ACTIONS.txt"
+      "file": "SPECIAL INITIATIVE ACTIONS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "SPECIAL MATERIALS.txt": {
-      "file": "SPECIAL MATERIALS.txt"
+      "file": "SPECIAL MATERIALS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "SPECIFIC CURSED ITEMS.txt": {
-      "file": "SPECIFIC CURSED ITEMS.txt"
+      "file": "SPECIFIC CURSED ITEMS.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "SPELLBOOK.txt": {
-      "file": "SPELLBOOK.txt"
+      "file": "SPELLBOOK.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "STARTING EQUIPMENT.txt": {
-      "file": "STARTING EQUIPMENT.txt"
+      "file": "STARTING EQUIPMENT.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "TACTICAL MOVEMENT.txt": {
-      "file": "TACTICAL MOVEMENT.txt"
+      "file": "TACTICAL MOVEMENT.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "TIMING.txt": {
-      "file": "TIMING.txt"
+      "file": "TIMING.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "TRAITS.txt": {
-      "file": "TRAITS.txt"
+      "file": "TRAITS.txt",
+      "book": "UA",
+      "tier": "variant"
     },
     "TREASURE TABLES.txt": {
-      "file": "TREASURE TABLES.txt"
+      "file": "TREASURE TABLES.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "UNDEAD.txt": {
-      "file": "UNDEAD.txt"
+      "file": "UNDEAD.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "UNUSUAL MOUNTS.txt": {
-      "file": "UNUSUAL MOUNTS.txt"
+      "file": "UNUSUAL MOUNTS.txt",
+      "book": null,
+      "tier": null
     },
     "VERMIN.txt": {
-      "file": "VERMIN.txt"
+      "file": "VERMIN.txt",
+      "book": "MM",
+      "tier": "core"
     },
     "VITAL STATISTICS.txt": {
-      "file": "VITAL STATISTICS.txt"
+      "file": "VITAL STATISTICS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "WAR MOUNTS.txt": {
-      "file": "WAR MOUNTS.txt"
+      "file": "WAR MOUNTS.txt",
+      "book": null,
+      "tier": null
     },
     "WEAPONS.txt": {
-      "file": "WEAPONS.txt"
+      "file": "WEAPONS.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "WIZARD.txt": {
-      "file": "WIZARD.txt"
+      "file": "WIZARD.txt",
+      "book": "PHB",
+      "tier": "core"
     },
     "WONDROUS ITEM TABLES.txt": {
-      "file": "WONDROUS ITEM TABLES.txt"
+      "file": "WONDROUS ITEM TABLES.txt",
+      "book": "DMG",
+      "tier": "core"
     },
     "WONDROUS ITEMS.txt": {
-      "file": "WONDROUS ITEMS.txt"
+      "file": "WONDROUS ITEMS.txt",
+      "book": "DMG",
+      "tier": "core"
     }
   },
   "ruleTooltips": {

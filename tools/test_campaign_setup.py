@@ -83,3 +83,49 @@ class CampaignSetupTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BookAndTierAllowlistsTest(unittest.TestCase):
+    """The scope decision's knobs: books and tiers compose with the file list."""
+
+    def test_the_setup_validates_books_and_tiers(self):
+        setup = new_campaign_setup(name='Core only', allowedBooks=['PHB', 'DMG', 'MM'],
+                                   allowedTiers=['core'])
+        validate_campaign_setup(CORE, setup)
+        with self.assertRaisesRegex(ValueError, 'Unknown source book'):
+            validate_campaign_setup(
+                CORE, new_campaign_setup(name='Bad', allowedBooks=['Forgotten Realms']))
+        with self.assertRaisesRegex(ValueError, 'Unknown book tier'):
+            validate_campaign_setup(
+                CORE, new_campaign_setup(name='Bad', allowedTiers=['homebrew']))
+
+    def test_tier_limited_tables_refuse_extension_and_variant_content(self):
+        setup = new_campaign_setup(name='Core only', allowedTiers=['core'])
+        self.assertEqual(check_allowed(CORE, setup, sourceFiles=['FEATS.txt']), [])
+        self.assertEqual(check_allowed(CORE, setup, sourceFiles=['EPIC FEATS.txt']),
+                         ["Tier not allowed at this table: extension (EPIC FEATS.txt)"])
+        self.assertEqual(check_allowed(CORE, setup, sourceFiles=['TRAITS.txt']),
+                         ["Tier not allowed at this table: variant (TRAITS.txt)"])
+
+    def test_book_limits_refuse_other_books_and_unattributed_files(self):
+        setup = new_campaign_setup(name='Core books', allowedBooks=['PHB', 'DMG', 'MM'])
+        self.assertEqual(check_allowed(CORE, setup, sourceFiles=['MONSTER MANUAL A.txt']), [])
+        self.assertEqual(check_allowed(CORE, setup, sourceFiles=['MONSTER CHARACTERS.txt']),
+                         ["Book not allowed at this table: SS (MONSTER CHARACTERS.txt)"])
+        self.assertEqual(check_allowed(CORE, setup, sourceFiles=['RULES.txt']),
+                         ["Source book unknown for 'RULES.txt'; a book- or tier-limited "
+                          "table refuses it until the owner attributes it"])
+
+    def test_content_checks_compose_the_limits(self):
+        from tools.campaign_setup import check_content_allowed
+
+        setup = new_campaign_setup(name='Core only', allowedTiers=['core'])
+        self.assertEqual(
+            check_content_allowed(CORE, setup, content=[('feat', 'power-attack')]), [])
+        self.assertEqual(
+            check_content_allowed(CORE, setup, content=[('monster', 'orc')]), [])
+        violations = check_content_allowed(CORE, setup, content=[('feat', 'improved-manifestation')])
+        # The feat's source is the ELH extension — refused by the core-only tier.
+        self.assertEqual(violations, [
+            "Content not allowed at this table: feat 'improved-manifestation' — "
+            "Tier not allowed at this table: extension (EPIC FEATS.txt)"])

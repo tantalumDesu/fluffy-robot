@@ -8,6 +8,22 @@ and the [integration guide](integration-guide.md) (callable APIs) — are kept d
 present; when they point to "the dated slice record", it lives here. New work appends a dated
 section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-16 — Source taxonomy: what constitutes core
+
+- The owner's scope decision, typed and enforced: **PHB, DMG, and MM are the core rules** (tier
+  `core`); the **Epic Level Handbook is a level extension of core** that changes no core rules, and
+  Savage Species is the matching character-type extension (tier `extension`); **Unearthed
+  Arcana-derived material** (TRAITS, FLAWS, REPUTATION) is `variant` — opt-in rule changes; and
+  **psionics is out of scope entirely**.
+- Every canon file carries `book` and `tier` in `sources`; the generator fails closed on drift (a
+  new canon file without an attribution refuses to compile). Eleven files type no book yet — the
+  transcription does not settle their origin — and a book- or tier-limited table refuses them until
+  the owner attributes them (list in pending-rules).
+- Campaign setup gains `allowedBooks`/`allowedTiers` allowlists that compose with the file list;
+  `check_allowed` and `check_content_allowed` enforce all three.
+- One ELH epic-psionics feat (`improved-manifestation`) is tagged `rulesScope: 'psionic'`; its
+  disposition awaits the owner's word. 9 new tests; full suite green.
+
 ## 2026-12-16 — Content provenance: the campaign content log
 
 - Because the DM can disinclude content (the campaign setup's source allowlists), content now logs

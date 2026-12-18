@@ -148,6 +148,111 @@ else:
     from sheet_effects import BONUS_TYPES as bonus_types, catalogs
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Book attribution for every root canon file — the owner's scope decision
+# (2026-12-16): PHB, DMG, and MM are the core rules. The Epic Level Handbook
+# is a level extension of core that changes no core rules (its psionic
+# material is out of scope), and Savage Species is the same kind of
+# character-type extension. Unearthed Arcana-derived material is variant —
+# opt-in rule options that do change core rules when enabled. The build fails
+# closed: a new canon file without an attribution here refuses to compile
+# until its book is declared (or its uncertainty admitted in
+# _UNATTRIBUTED_SOURCES).
+BOOK_TIERS = {'PHB': 'core', 'DMG': 'core', 'MM': 'core',
+              'ELH': 'extension', 'SS': 'extension', 'UA': 'variant'}
+
+_SOURCE_BOOKS = {
+    # PHB — player-side core rules.
+    'ACTIONS IN COMBAT.txt': 'PHB', 'ALIGNMENT.txt': 'PHB',
+    'ANIMAL COMPANIONS.txt': 'PHB', 'ARMOR.txt': 'PHB',
+    'ATTACKS OF OPPORTUNITY.txt': 'PHB', 'BARBARIAN.txt': 'PHB', 'BARD.txt': 'PHB',
+    'CLERIC.txt': 'PHB', 'COMBAT BASICS.txt': 'PHB',
+    'COMBAT INITIATIVE & SURPRISE.txt': 'PHB', 'COMBAT MODIFIERS.txt': 'PHB',
+    'COMBAT STATISTICS.txt': 'PHB', 'CONDITIONS.txt': 'PHB', 'DOMAINS.txt': 'PHB',
+    'DRUID.txt': 'PHB', 'EXPERIENCE AND LEVELS.txt': 'PHB', 'FAMILIARS.txt': 'PHB',
+    'FEATS.txt': 'PHB', 'FIGHTER.txt': 'PHB', 'HIRELINGS.txt': 'PHB',
+    'INJURY AND DEATH.txt': 'PHB', 'INITIATIVE.txt': 'PHB', 'MONK.txt': 'PHB',
+    'MOVEMENT & TRAVEL.txt': 'PHB', 'MULTICLASS CHARACTERS.txt': 'PHB',
+    'MULTICLASSING.txt': 'PHB', 'PALADIN.txt': 'PHB', 'RACES.txt': 'PHB',
+    'RANGER.txt': 'PHB', 'ROGUE.txt': 'PHB', 'SKILLS.txt': 'PHB',
+    'SORCERER.txt': 'PHB', 'SPELLBOOK.txt': 'PHB', 'STARTING EQUIPMENT.txt': 'PHB',
+    'SPECIAL INITIATIVE ACTIONS.txt': 'PHB', 'TACTICAL MOVEMENT.txt': 'PHB',
+    'TIMING.txt': 'PHB', 'VITAL STATISTICS.txt': 'PHB', 'WEAPONS.txt': 'PHB',
+    'WIZARD.txt': 'PHB',
+    # DMG — DM-side core rules, magic items, treasure, NPC classes, prestige
+    # classes.
+    'COIN AND TRADE.txt': 'DMG', 'ENCOUNTER LEVELS.txt': 'DMG',
+    'EXPERIENCE AWARDS.txt': 'DMG', 'IMPROVED FAMILIARS.txt': 'DMG',
+    'INTELLIGENT & ARTIFACTS.txt': 'DMG', 'MAGIC ITEM CREATION.txt': 'DMG',
+    'MAGICAL ARMOR TABLES.txt': 'DMG', 'MAGICAL ARMOR.txt': 'DMG',
+    'MAGICAL WEAPON TABLES.txt': 'DMG', 'MAGICAL WEAPONS.txt': 'DMG',
+    'MUNDANE ITEMS.txt': 'DMG', 'NPC ADEPT.txt': 'DMG', 'NPC ARISTOCRAT.txt': 'DMG',
+    'NPC COMMONER.txt': 'DMG', 'NPC EXPERT.txt': 'DMG', 'NPC WARRIOR.txt': 'DMG',
+    'POTIONS RINGS AND RODS TABLES.txt': 'DMG', 'POTIONS RINGS AND RODS.txt': 'DMG',
+    'SCROLLS STAVES AND WANDS TABLES.txt': 'DMG',
+    'SCROLLS STAVES AND WANDS.txt': 'DMG', 'SPECIFIC CURSED ITEMS.txt': 'DMG',
+    'SPECIAL MATERIALS.txt': 'DMG', 'TREASURE TABLES.txt': 'DMG',
+    'WONDROUS ITEM TABLES.txt': 'DMG', 'WONDROUS ITEMS.txt': 'DMG',
+    # MM — the bestiary.
+    'ELEMENTALS.txt': 'MM', 'FEY.txt': 'MM', 'MONSTER MANUAL A.txt': 'MM',
+    'MONSTER MANUAL B.txt': 'MM', 'MONSTER MANUAL CD.txt': 'MM',
+    'MONSTER MANUAL DEF.txt': 'MM', 'MONSTER MANUAL DRAGONS.txt': 'MM',
+    'MONSTER MANUAL G.txt': 'MM', 'MONSTER MANUAL HI.txt': 'MM',
+    'MONSTER MANUAL JKL.txt': 'MM', 'MONSTER MANUAL MN.txt': 'MM',
+    'MONSTER MANUAL OPQR.txt': 'MM', 'MONSTER MANUAL S.txt': 'MM',
+    'MONSTER MANUAL TUVWXYZ.txt': 'MM', 'OUTSIDERS.txt': 'MM',
+    'SPECIAL ABILITIES.txt': 'MM', 'SPECIAL ATTACKS.txt': 'MM', 'UNDEAD.txt': 'MM',
+    'VERMIN.txt': 'MM',
+    # ELH — the epic level extension (core-preserving).
+    'CREATING EPIC MAGIC ITEMS.txt': 'ELH', 'EPIC BARBARIAN.txt': 'ELH',
+    'EPIC BARD.txt': 'ELH', 'EPIC CLERIC.txt': 'ELH', 'EPIC DRUID.txt': 'ELH',
+    'EPIC ENCOUNTERS.txt': 'ELH', 'EPIC EXPERIENCE AWARDS.txt': 'ELH',
+    'EPIC FEATS.txt': 'ELH', 'EPIC FIGHTER.txt': 'ELH',
+    'EPIC LEVEL HANDBOOK UPDATE.txt': 'ELH', 'EPIC MONK.txt': 'ELH',
+    'EPIC PALADIN.txt': 'ELH', 'EPIC RANGER.txt': 'ELH', 'EPIC ROGUE.txt': 'ELH',
+    'EPIC SAVE AND ATTACK BONUSES.txt': 'ELH', 'EPIC SORCERER.txt': 'ELH',
+    'EPIC SPELL DESCRIPTIONS.txt': 'ELH', 'EPIC WIZARD.txt': 'ELH',
+    'SEED DESCRIPTIONS.txt': 'ELH',
+    # SS — Savage Species, the monster-character extension (core-preserving).
+    'MONSTER CHARACTERS.txt': 'SS',
+    # UA — Unearthed Arcana-derived variant options (opt-in rule changes).
+    'FLAWS.txt': 'UA', 'REPUTATION.txt': 'UA', 'TRAITS.txt': 'UA',
+}
+
+# Files whose source book the transcription does not settle. They type no
+# book and no tier; a book- or tier-limited table refuses them fail-closed
+# until the owner confirms their attribution.
+_UNATTRIBUTED_SOURCES = {
+    'ALTERNATIVE ANIMAL COMPANIONS.txt', 'ANIMALS.txt', 'BEASTS OF BURDEN.txt',
+    'CREATURE ADVANCEMENT.txt', 'CREATURE ROLES.txt', 'ITEM SHEET RULES.txt',
+    'NPC MAGEWRIGHT.txt', 'PULLED VEHICLES.txt', 'RULES.txt',
+    'UNUSUAL MOUNTS.txt', 'WAR MOUNTS.txt',
+}
+
+_PSIONIC_FEAT_IDS = {'improved-manifestation'}
+
+
+def _source_registry():
+    """Every root canon file with its book and tier; fail closed on drift."""
+    files = {path.name for path in ROOT.glob('*.txt')}
+    prestige = {name for name in files if name.startswith('Prestige Class ')}
+    declared = set(_SOURCE_BOOKS) | _UNATTRIBUTED_SOURCES | prestige
+    unknown = files - declared
+    if unknown:
+        raise ValueError(f'Canon files without a book attribution: {sorted(unknown)}')
+    stale = declared - files
+    if stale:
+        raise ValueError(f'Book attributions without a canon file: {sorted(stale)}')
+    registry = {}
+    for name in sorted(files):
+        if name in _UNATTRIBUTED_SOURCES:
+            registry[name] = dict(file=name, book=None, tier=None)
+        elif name in prestige:
+            registry[name] = dict(file=name, book='DMG', tier=BOOK_TIERS['DMG'])
+        else:
+            book = _SOURCE_BOOKS[name]
+            registry[name] = dict(file=name, book=book, tier=BOOK_TIERS[book])
+    return registry
 PATH = ROOT / 'dnd-core.json'
 GROUPS = {
     'progression': ('classes', 'races', 'vitalStatisticsByRaceId'),
@@ -479,9 +584,16 @@ def feats():
             # [EPIC] marker is redundant with the file the block came from.
             category = next((tag for tag in tags if tag != 'EPIC'), 'EPIC')
             end = headers[j + 1][0] if j + 1 < len(headers) else len(text)
-            yield dict(id=slug(name), name=name.strip(), category=category, epic=file.startswith('EPIC'),
-                       printedTags=tags,
-                       text='\n'.join(text[i + 1:end]).strip(), automation='reference', source=source(file, line=i + 1))
+            record = dict(id=slug(name), name=name.strip(), category=category,
+                          epic=file.startswith('EPIC'), printedTags=tags,
+                          text='\n'.join(text[i + 1:end]).strip(), automation='reference',
+                          source=source(file, line=i + 1))
+            if record['id'] in _PSIONIC_FEAT_IDS:
+                # The owner's scope decision keeps psionics out of the project;
+                # this ELH epic-psionics feat is tagged so a table can exclude
+                # it (owner ruling 2026-12-16; disposition still open).
+                record['rulesScope'] = 'psionic'
+            yield record
 
 
 def epic_feat_table(lines, source):
@@ -3979,7 +4091,7 @@ def build(old):
                           'optionsById': {'multiclass-xp-penalty': {'id': 'multiclass-xp-penalty', 'defaultEnabled': True,
                           'automation': 'structured', 'ruleId': 'multiclass-xp-penalty',
                           'source': source('MULTICLASS CHARACTERS.txt', heading='XP FOR MULTICLASS CHARACTERS')}}},
-                sources={path.name: {'file': path.name} for path in sorted(ROOT.glob('*.txt'))})
+                sources=_source_registry())
 
     result['ruleTooltips'] = build_tooltips(result)
     stamp_damage_reduction_kinds(result)

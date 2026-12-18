@@ -36,22 +36,31 @@ def _optional_allowlist(values, label):
 
 
 def new_campaign_setup(*, name, allowedSourceFiles=None, allowedRaceIds=None,
-                       allowedClassIds=None, rulesVariantIds=(), pantheon=(),
-                       startingLocation=None, notes=None):
+                       allowedClassIds=None, allowedBooks=None, allowedTiers=None,
+                       rulesVariantIds=(), pantheon=(), startingLocation=None,
+                       notes=None):
     """Build one campaign setup record (see the module docstring).
 
-    ``allowedSourceFiles`` names root canon TXT files; ``rulesVariantIds``
-    names entries of ``rulesets.optionsById`` or ``characterOptions.variantsById``.
+    ``allowedSourceFiles`` names root canon TXT files; ``allowedBooks`` names
+    source books (``'PHB'``, ``'DMG'``, ``'MM'``, ``'ELH'``, ``'SS'``, ``'UA'``);
+    ``allowedTiers`` names book tiers (``'core'``, ``'extension'``,
+    ``'variant'``) — the owner's scope decision: PHB/DMG/MM are the core
+    rules, ELH and Savage Species are core-preserving extensions, and
+    Unearthed Arcana-derived material is variant. ``rulesVariantIds`` names
+    entries of ``rulesets.optionsById`` or ``characterOptions.variantsById``.
+    The allowlists compose: a source must pass every limit that is set.
     ``pantheon`` entries are ``name`` (required), ``alignment`` (an alignment
     id such as ``'LG'``), and optional ``portfolio`` and ``notes``.
-  ``startingLocation`` is ``name`` (required) plus optional free-text
-  ``terrain``, ``climate``, ``environment``, and ``notes`` fields.
+    ``startingLocation`` is ``name`` (required) plus optional free-text
+    ``terrain``, ``climate``, ``environment``, and ``notes`` fields.
     """
     if not isinstance(name, str) or not name.strip():
         raise ValueError('A campaign setup needs a name')
     setup = dict(
         name=name.strip(),
         allowedSourceFiles=_optional_allowlist(allowedSourceFiles, 'Source allowlist'),
+        allowedBooks=_optional_allowlist(allowedBooks, 'Book allowlist'),
+        allowedTiers=_optional_allowlist(allowedTiers, 'Tier allowlist'),
         allowedRaceIds=_optional_allowlist(allowedRaceIds, 'Race allowlist'),
         allowedClassIds=_optional_allowlist(allowedClassIds, 'Class allowlist'),
         rulesVariantIds=_string_list(rulesVariantIds, 'Rules variants'),
@@ -94,6 +103,14 @@ def validate_campaign_setup(core, setup):
     for file in setup.get('allowedSourceFiles') or ():
         if file not in sources:
             raise ValueError(f'Unknown canon source file: {file!r}')
+    books = {record.get('book') for record in core['sources'].values()}
+    for book in setup.get('allowedBooks') or ():
+        if book not in books:
+            raise ValueError(f'Unknown source book: {book!r}')
+    tiers = {record.get('tier') for record in core['sources'].values()}
+    for tier in setup.get('allowedTiers') or ():
+        if tier not in tiers:
+            raise ValueError(f'Unknown book tier: {tier!r}')
     races = _record_ids(core['progression']['races'])
     for race_id in setup.get('allowedRaceIds') or ():
         if race_id not in races:
@@ -112,6 +129,29 @@ def validate_campaign_setup(core, setup):
                 and deity['alignment'] not in core['mechanics']['alignmentsById']:
             raise ValueError(f"Unknown deity alignment: {deity['alignment']!r}")
     return setup
+
+
+def _source_violation(core, setup, file):
+    """The allowlist verdict for one canon source file, or None if it passes."""
+    if file not in core['sources']:
+        return f'Unknown canon source file: {file!r}'
+    allowed_sources = setup.get('allowedSourceFiles')
+    if allowed_sources is not None and file not in allowed_sources:
+        return f'Source not allowed at this table: {file!r}'
+    allowed_books = setup.get('allowedBooks')
+    allowed_tiers = setup.get('allowedTiers')
+    if allowed_books is None and allowed_tiers is None:
+        return None
+    record = core['sources'][file]
+    book, tier = record.get('book'), record.get('tier')
+    if book is None:
+        return (f'Source book unknown for {file!r}; a book- or tier-limited '
+                'table refuses it until the owner attributes it')
+    if allowed_books is not None and book not in allowed_books:
+        return f'Book not allowed at this table: {book} ({file})'
+    if allowed_tiers is not None and tier not in allowed_tiers:
+        return f'Tier not allowed at this table: {tier} ({file})'
+    return None
 
 
 def check_allowed(core, setup, *, raceId=None, classIds=(), variantIds=(), sourceFiles=()):
@@ -144,13 +184,10 @@ def check_allowed(core, setup, *, raceId=None, classIds=(), variantIds=(), sourc
             violations.append(f'Unknown rules variant: {variant_id!r}')
         elif variant_id not in allowed_variants:
             violations.append(f'Rules variant not allowed at this table: {variant_id!r}')
-    sources = set(core['sources'])
-    allowed_sources = setup.get('allowedSourceFiles')
     for file in sourceFiles:
-        if file not in sources:
-            violations.append(f'Unknown canon source file: {file!r}')
-        elif allowed_sources is not None and file not in allowed_sources:
-            violations.append(f'Source not allowed at this table: {file!r}')
+        violation = _source_violation(core, setup, file)
+        if violation is not None:
+            violations.append(violation)
     return violations
 
 
@@ -174,7 +211,6 @@ def check_content_allowed(core, setup, *, content, inventory=None):
     from .content_provenance import content_provenance
 
     validate_campaign_setup(core, setup)
-    allowed = setup.get('allowedSourceFiles')
     violations = []
     for subject in content:
         try:
@@ -188,14 +224,15 @@ def check_content_allowed(core, setup, *, content, inventory=None):
         except ValueError as error:
             violations.append(str(error))
             continue
-        if entry.get('origin') != 'canon' or allowed is None:
+        if entry.get('origin') != 'canon':
             continue
         files = sorted({s['file'] for s in entry.get('sources') or () if 'file' in s})
         if not files:
             violations.append(f"Provenance unknown for {entry['kind']} {entry['id']!r}")
         for file in files:
-            if file not in allowed:
+            violation = _source_violation(core, setup, file)
+            if violation is not None:
                 violations.append(
                     f"Content not allowed at this table: {entry['kind']} {entry['id']!r} "
-                    f'({file})')
+                    f'— {violation}')
     return violations

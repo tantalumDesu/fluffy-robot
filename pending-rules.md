@@ -8,6 +8,29 @@ source-backed audit and manual boundaries are in [CANON-AUDIT.md](CANON-AUDIT.md
 
 ## Decisions requiring the DM or project owner
 
+### What constitutes "core" rules — RESOLVED 2026-12-16
+
+The owner's scope decision, now typed into `sources` (each canon file carries `book` and `tier`) and
+enforced by the campaign setup's `allowedBooks`/`allowedTiers` allowlists:
+
+- **Core rules** (tier `core`): the PHB, DMG, and MM — the rules of ordinary play.
+- **Core-preserving extensions** (tier `extension`): the Epic Level Handbook is a level extension of
+  core that introduces nothing affecting the core rules (its psionic material is out of scope), and
+  Savage Species is the corresponding character-type extension.
+- **Variant material** (tier `variant`): Unearthed Arcana-derived options (TRAITS, FLAWS,
+  REPUTATION) — opt-in rule changes that do affect core rules when enabled.
+- **Psionics is out of scope entirely** (the owner has deliberately avoided it). One ELH
+  epic-psionics feat slipped into the intake: `improved-manifestation` (Improved Manifestation, EPIC
+  FEATS.txt:809), now tagged `rulesScope: 'psionic'` on its record. Its disposition — strip it from
+  the typed set, or keep it reference-only and excluded — awaits the owner's word.
+
+Open attribution questions (2026-12-16): eleven canon files type no book yet (`book: null`), and a
+book- or tier-limited table refuses them fail-closed until the owner confirms what they were
+transcribed from: ALTERNATIVE ANIMAL COMPANIONS, ANIMALS, BEASTS OF BURDEN, CREATURE ADVANCEMENT,
+CREATURE ROLES, ITEM SHEET RULES, NPC MAGEWRIGHT (the magewright looks like campaign-specific
+material — worth a scope check), PULLED VEHICLES, RULES (the cross-book index), UNUSUAL MOUNTS, WAR
+MOUNTS.
+
 ### Two-weapon fighting penalty table (COMBAT MODIFIERS.txt:32–46) — RESOLVED 2026-12-15
 
 The attack-and-damage pipeline audit (2026-12-15, `ATTACK-DAMAGE-AUDIT.md`) verified that the engine
