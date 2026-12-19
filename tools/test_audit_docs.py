@@ -37,6 +37,28 @@ class DocsAuditTest(unittest.TestCase):
                          ['NOWHERE.md'])
         self.assertEqual(findings_exit_code(report), 1)
 
+    def test_parent_relative_links_are_checked_too(self):
+        # The folder reorganisation rewrote links as ../docs/... style. A
+        # checker that silently skips parent-relative links would call rot
+        # clean, so both directions must be exercised. Code links count too:
+        # the reorg's rewrite missed .py targets and 21 rotted silently.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs').mkdir()
+            (root / 'tools').mkdir()
+            (root / 'tools' / 'helper.py').write_text('def helper():\n    pass\n',
+                                                      encoding='utf-8')
+            (root / 'TARGET.md').write_text('# target\n', encoding='utf-8')
+            (root / 'docs' / 'NESTED.md').write_text(
+                'Lives beside [the target](../TARGET.md) but not\n'
+                '[the ghost](../GHOST.md), and names\n'
+                '[the helper](../tools/helper.py) next to\n'
+                '[a phantom](../tools/phantom.py).\n', encoding='utf-8')
+            report = audit_docs(root=root, docs=('docs/NESTED.md',))
+        self.assertEqual(report['checked']['documentLinks'], 4)
+        self.assertEqual([f['reference'] for f in report['findings']['missingFile']],
+                         ['../GHOST.md', '../tools/phantom.py'])
+
     def test_findings_exit_code(self):
         self.assertEqual(findings_exit_code({'findings': {'missingFunction': [], 'missingFile': []}}), 0)
         self.assertEqual(findings_exit_code({'findings': {'missingFunction': [{'name': 'x'}], 'missingFile': []}}), 1)

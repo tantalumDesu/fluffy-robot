@@ -83,7 +83,7 @@ beyond level 20; epic class progression and eligibility, racial Hit Dice and lev
 class-specific choices, and derived combat totals still require separate handling.
 
 The traits-and-flaws variant (optional, the owner's 1st-level feature) selects through
-[`tools/traits_flaws.py`](tools/traits_flaws.py): `traits_and_flaws_plan` returns the up-to-two
+[`tools/traits_flaws.py`](../tools/traits_flaws.py): `traits_and_flaws_plan` returns the up-to-two
 traits and up-to-two flaws with the Special-line gates as plan blockers (never raising);
 `selected_traits_and_flaws` is the commit and raises on any standing blocker (including an
 unregistered `campaign_variants` token — the registry is `characterOptions.variantsById`); each flaw
@@ -96,7 +96,7 @@ context holds. The per-level hit-point adjustment, the speed changes, the Pathet
 reduction, Murky-Eyed's doubled concealment miss roll, and Spellgifted's caster-level shift are the
 module's helpers — the corpus states each number, no sheet stat carries it.
 
-The reputation variant (optional) runs through [`tools/reputation.py`](tools/reputation.py):
+The reputation variant (optional) runs through [`tools/reputation.py`](../tools/reputation.py):
 `reputation_plan` derives the bonus from Table: Reputation Scores read per class level in each class
 (`class_levels` maps class id to that class's level; multiclass sums per class — the canon's
 8th-barbarian/6th-cleric = +3 example is a test), blocks classes off the table until the caller
@@ -1457,10 +1457,10 @@ precedence rank (RC = 2, every other book = 1), and the RC's typed topic prose l
 the table.
 
 Calling code that would rather not import every family module dispatches through the operations
-facade ([`tools/operations.py`](tools/operations.py)): one registry naming each operation family's
-plan and commit handlers. `plan_item_use` / `commit_item_use` thread the custody inventory and the
-encounter (the commit demands an attempt id; the engine's idempotency ledger still refuses replays);
-`perform_ledger_operation` runs the campaign operations (`purchase`, `sale`, `xp-award`,
+facade ([`tools/operations.py`](../tools/operations.py)): one registry naming each operation
+family's plan and commit handlers. `plan_item_use` / `commit_item_use` thread the custody inventory
+and the encounter (the commit demands an attempt id; the engine's idempotency ledger still refuses
+replays); `perform_ledger_operation` runs the campaign operations (`purchase`, `sale`, `xp-award`,
 `purse-adjustment`, `grant-item`, `identify-item`); `describe_operations()` derives every
 operation's argument names from the handler signatures themselves. The facade adds no rules —
 confirmations and caller facts pass through untouched, the engine's guards stay the single
@@ -1469,14 +1469,15 @@ authority, and its receipts pass through verbatim with the operation and attempt
 - `new_campaign_ledger(day_id=0)` starts a campaign: party roster, the item-custody ledger,
   identification records, XP awards, the rulings log, and one monotonic entry counter shared by
   every record kind.
-- `save_campaign(ledger, open_encounters=())` ([`tools/campaign_save.py`](tools/campaign_save.py))
-  snapshots the whole composed campaign into a schema-versioned envelope; a fight saved mid-round
-  rides in the envelope's `openEncounters` slot (the live encounter dicts are caller-held between
-  turns). `load_campaign` returns `(ledger, open_encounters)` and fails closed: a newer schema
-  refuses outright, a missing or extra ledger key refuses against the keys `new_campaign_ledger`
-  mints today, malformed records refuse, and older saves load only through a registered migration
-  step per schema version. `save_campaign_json` / `load_campaign_json` are the file-format boundary.
-  Saves are DM-side like the ledger itself — a player view refuses to save.
+- `save_campaign(ledger, open_encounters=())`
+  ([`tools/campaign_save.py`](../tools/campaign_save.py)) snapshots the whole composed campaign into
+  a schema-versioned envelope; a fight saved mid-round rides in the envelope's `openEncounters` slot
+  (the live encounter dicts are caller-held between turns). `load_campaign` returns
+  `(ledger, open_encounters)` and fails closed: a newer schema refuses outright, a missing or extra
+  ledger key refuses against the keys `new_campaign_ledger` mints today, malformed records refuse,
+  and older saves load only through a registered migration step per schema version.
+  `save_campaign_json` / `load_campaign_json` are the file-format boundary. Saves are DM-side like
+  the ledger itself — a player view refuses to save.
 - `add_party_member` / `remove_party_member` manage the roster. Leaving drops everything directly
   carried or worn into generic tracked world custody (a moved container keeps its nested contents);
   `drop_location` is an optional descriptive location. Owned items in tracked storage stay owned —
@@ -1497,7 +1498,7 @@ authority, and its receipts pass through verbatim with the operation and attempt
   chance, recorded failed or not. Analyze dweomer reveals unless the attended object saves: confirm
   with `save_failed=True` (failed, or unattended — unattended objects never save) or
   `save_failed=False` (the save succeeded, nothing learned).- The player layer runs through
-  [`tools/player_layer.py`](tools/player_layer.py): a party member **proposes**
+  [`tools/player_layer.py`](../tools/player_layer.py): a party member **proposes**
   (`propose_player_action` — item activations through the facade's plan surface, or a purchase
   previewed against their own purse; no mutation, no ruling) and the DM **adjudicates**
   (`adjudicate_player_action` — approval commits through the existing machinery, refusal changes
@@ -1505,7 +1506,7 @@ authority, and its receipts pass through verbatim with the operation and attempt
   families and purchases (`describe_player_actions` lists them); a proposal is always the player's
   own action — the actor is the proposer. The returned encounter threads back caller-held, as
   everywhere else. Character facts never cross the seam: the player view stays day, party, their own
-- The DM's hand ([`tools/dm_hand.py`](tools/dm_hand.py)) changes characters with the canon's own
+- The DM's hand ([`tools/dm_hand.py`](../tools/dm_hand.py)) changes characters with the canon's own
   guards: `grant_trait` enforces the post-creation rules TRAITS.txt states (the cap of two, no
   repeats, the once-every-five-levels cadence measured from the last grant's character level, and
   the Special-line gates against the character's current facts); `grant_flaw` is the game master's
@@ -1514,7 +1515,7 @@ authority, and its receipts pass through verbatim with the operation and attempt
   routes through the alignment machinery (falls, atonement locks, cleric domain conflicts) and
   `atone` confirms the restoration once the live alignment supports the class. Every function
   returns (updated_character, ruling) with a mandatory reason, ready for `record_ruling`.
-- Actors exit through [`tools/encounter_exits.py`](tools/encounter_exits.py):
+- Actors exit through [`tools/encounter_exits.py`](../tools/encounter_exits.py):
   `remove_encounter_actor(core, encounter, inventory, actor_id, *, outcome, reason, location_id)`
   ends one combatant's part in the fight — `flees`, `submits`, `dies`, `unconscious` — with the
   reason recorded on the encounter's exit log. The initiative order shrinks (the clock skips the
@@ -1525,10 +1526,11 @@ authority, and its receipts pass through verbatim with the operation and attempt
   their location** — looting afterwards is ordinary custody. The receipt's `ruling` block feeds
   `record_ruling`. A shrunken encounter still reaches its end-state and closes.
 
-- The TotM scene kit ([`tools/scene_kit.py`](tools/scene_kit.py)) composes \*\*one receipt for the
+- The TotM scene kit ([`tools/scene_kit.py`](../tools/scene_kit.py)) composes \*\*one receipt for
+  the
 - The interaction sweep (the owner's 2026-12-08 "sweep away") propagates the mediation envelope to
   the areas its audit found: first, in-encounter Handle Animal —
-  [`tools/animal_training.py`](tools/animal_training.py)
+  [`tools/animal_training.py`](../tools/animal_training.py)
   `command_animal(rules, state, *, trick_id, handler_ranks, check_total=None, wounded=False, animal_companion_of=None, capable=None)`
   composes the canon's handle-or-push tasks (known trick = handle, DC 10, a move action; unknown but
   capable = push, DC 25, a full-round action — the kind follows from what the animal knows), the
@@ -1537,7 +1539,7 @@ authority, and its receipts pass through verbatim with the operation and attempt
   a move action, and on a success the receipt names `performsOnNextAction` for the caller to thread
   to the animal's own initiative slot. The receipt's `ruling` block feeds `record_ruling`.
 
-- The conversation envelope (sweep area 2 — [`tools/conversations.py`](tools/conversations.py)):
+- The conversation envelope (sweep area 2 — [`tools/conversations.py`](../tools/conversations.py)):
   `propose_conversation` composes one exchange's scene — the attitude-shift matrix cell when the
   speaker names a desired attitude, the reputation modifiers when recognition is named; the sections
   are independent, nothing rolls, nothing commits. `adjudicate_conversation` is the DM's door: the
@@ -1548,7 +1550,7 @@ authority, and its receipts pass through verbatim with the operation and attempt
   `npc_attitudes` mapping updated in place on success. The receipt carries the behavior text of the
   resulting attitude.
 
-- The downtime envelope (sweep area 3 — [`tools/downtime.py`](tools/downtime.py)):
+- The downtime envelope (sweep area 3 — [`tools/downtime.py`](../tools/downtime.py)):
   `propose_downtime` surfaces the existing plan surfaces without committing — `craft-item`'s
   composition verdict and price quote (the same surface an approval consumes), `train-animal`'s
   program DC and hours or the training machine's blocked/needs-review verdict, `learn-language`'s
@@ -2193,7 +2195,7 @@ total or future import is correct.
     sign. A caller parsing a signed figure out of any text field must accept "–" (U+2013) as well as
     "-"; the typed numeric fields are plain integers.
   - The sheet passes all of these fields through.
-- [`tools/monster_manual.py`](tools/monster_manual.py) reads them back:
+- [`tools/monster_manual.py`](../tools/monster_manual.py) reads them back:
   `monster_record(core, monster_id)` (validated copy), `monster_records(core)` (name-ordered), and
   `monster_sheet(core, monster_id)` — the miniature character sheet: ability mods beside the scores,
   the attack rows, skills, feats, defenses, the merged ability list (own combat prose plus the
@@ -2240,21 +2242,21 @@ formula value (2026-12-14), so the typed grid is formula-consistent and the prin
 The scene-facing tables run through dedicated machines, every number source-true from the bake; the
 caller rolls, the machines compose.
 
-**Influencing NPC attitudes** ([`tools/attitudes.py`](tools/attitudes.py)): SKILLS.txt's Influencing
-NPC Attitudes table bakes as the full DC matrix (`skills.influencingAttitudes`) with the behavior
-rows and the rushed-check –10. `improve_attitude(core, current=..., check_result=...)` attempts one
-step up the ladder — the DC comes from the canon row, success moves the NPC, failure leaves the
-attitude as it is (the canon states no worsening rule, and the machine invents none);
+**Influencing NPC attitudes** ([`tools/attitudes.py`](../tools/attitudes.py)): SKILLS.txt's
+Influencing NPC Attitudes table bakes as the full DC matrix (`skills.influencingAttitudes`) with the
+behavior rows and the rushed-check –10. `improve_attitude(core, current=..., check_result=...)`
+attempts one step up the ladder — the DC comes from the canon row, success moves the NPC, failure
+leaves the attitude as it is (the canon states no worsening rule, and the machine invents none);
 `improve_attitude` refuses to lower an attitude the matrix marks unreachable. `attitude_actions`
 returns what an attitude means and what the NPC might do at it. Wild empathy rides the same table
 per the canon's own sentence.
 
-**Knowledge identifies monsters** ([`tools/knowledge.py`](tools/knowledge.py)):
+**Knowledge identifies monsters** ([`tools/knowledge.py`](../tools/knowledge.py)):
 `identify_monster(core, hit_dice=..., check_result=...)` — DC 10 + Hit Dice, one bit of useful
 information on a success plus one more per 5 full points over the DC. Where a future combat engine
 grows, it composes with this.
 
-**Overland travel** ([`tools/overland.py`](tools/overland.py)):
+**Overland travel** ([`tools/overland.py`](../tools/overland.py)):
 `travel_day(core, terrain=..., path=..., speed_ft=...|mount=..., hampered=...)` — the
 movement-and-distance table's day and hour rates, terrain multipliers, and hampered costs (a
 multiplied cost covers _less_ ground: x2 difficult terrain is half the miles; impassable ends the
@@ -2263,7 +2265,7 @@ the rowed boats it names (+42 miles, the canon's own arithmetic). Off-table spee
 than interpolate. Overland encounters and travel pacing are **deferred** — the corpus carries no
 encounter tables; see the pending-rules note.
 
-**Illumination** ([`tools/illumination.py`](tools/illumination.py)):
+**Illumination** ([`tools/illumination.py`](../tools/illumination.py)):
 `illumination_at(core, sources=..., distance_ft=...)` is context-aware by design — the caller
 describes the scene (which sources are lit, each one's distance from the point being queried,
 whether the point stands within a cone source's spread) and the machine answers the band there:
@@ -2271,12 +2273,12 @@ bright over shadowy over darkness, the candle shadowy-only per its own special t
 lantern a cone. `visibility` composes the viewer's darkvision reach as scene facts; what concealment
 a shadowy or darkened target grants is the combat machines' ruling.
 
-**Vital statistics** ([`tools/vital_statistics.py`](tools/vital_statistics.py)): `starting_age_plan`
-reads Table: Random Starting Ages with the columns parsed from the table's own header (the owner
-plugged the Wizard into the third column, 2026-12-07); a class on no column — the NPC classes —
-refuses rather than guess; `aging_effect` applies the cumulative step deltas (old age totals –3
-physical/+2 mental, venerable –6/+3) with the canon's never-below-1 note; `maximum_age` takes the
-DM's secret roll; `height_and_weight` follows the canon's multiplication rule (extra weight = height
-roll x multiplier roll) and **the player overrides win**: pass
+**Vital statistics** ([`tools/vital_statistics.py`](../tools/vital_statistics.py)):
+`starting_age_plan` reads Table: Random Starting Ages with the columns parsed from the table's own
+header (the owner plugged the Wizard into the third column, 2026-12-07); a class on no column — the
+NPC classes — refuses rather than guess; `aging_effect` applies the cumulative step deltas (old age
+totals –3 physical/+2 mental, venerable –6/+3) with the canon's never-below-1 note; `maximum_age`
+takes the DM's secret roll; `height_and_weight` follows the canon's multiplication rule (extra
+weight = height roll x multiplier roll) and **the player overrides win**: pass
 `overrides=dict(heightInches=..., weightLb=...)` for the canon's choose-first posture, and with
 neither rolls nor overrides the call refuses — the engine never invents a body.

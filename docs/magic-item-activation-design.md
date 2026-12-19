@@ -9,7 +9,7 @@ adjudication list is [`UNTYPED-ENTRIES.md`](../audits/UNTYPED-ENTRIES.md). Delay
 inscriptions per scroll (automated with the transcribed natural-1 and DC 5 Wisdom mishap rules),
 staff UMD without a confirmed casting track, delayed activation on the campaign clock, and item
 checkout have landed; identification and the campaign clock live in the DM layer
-([`campaign_ledger.py`](tools/campaign_ledger.py)), with reveals tracked per observer.
+([`campaign_ledger.py`](../tools/campaign_ledger.py)), with reveals tracked per observer.
 Blind-activation mishaps (Activate Blindly, DC 25) remain design targets. See the
 [integration guide](integration-guide.md#magic-accessory-workflows) for callable APIs and current
 boundaries.

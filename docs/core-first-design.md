@@ -22,7 +22,7 @@ may stay reference-only (`untyped-entries --check`, UNTYPED-ENTRIES.md).
 | Layer   | Reads                | Examples                                                                                                                               |
 | ------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Build   | `*.txt` corpus       | `organize_core.py` and its builders (`treasure_tables.py`, `magic_accessory_tables.py`, `monster_manual.py`, `wondrous_items.py`, ...) |
-| Runtime | `dnd-core.json` only | `treasure.py` and its helpers, [`tools/loot_visibility.py`](tools/loot_visibility.py), the NPC factory                                 |
+| Runtime | `dnd-core.json` only | `treasure.py` and its helpers, [`tools/loot_visibility.py`](../tools/loot_visibility.py), the NPC factory                              |
 | Audit   | both                 | `source_audit.py`, `srd_audit.py`, `audit_docs.py`, `untyped_entries.py`, and the bridge tests                                         |
 
 ## The treasure migration (2026-12-14)

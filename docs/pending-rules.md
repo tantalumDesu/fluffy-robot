@@ -16,11 +16,17 @@ precedence**: the Compendium is the most authoritative statement of any rule and
 ambiguity or contention by default (`core['books']` carries the precedence rank, RC = 2 against
 every other book's 1; the RC's typed topic prose lives in `core['rulesDigest']`). The DM's
 adjudication and house material still outrank every book at the table. Topic files enter as
-`RC *.txt` (first intake: RC ABILITY SCORE LOSS.txt, transcription checked against the printed page
-2026-12-18 — "long-term" reading confirmed by the owner). Transcription convention: PDF extraction
-artifacts (broken "fi" ligatures, paste-glued table cells) are corrected to the printed reading;
-printed quirks stay verbatim — the Actions in Combat table's footnote 1 really does print "indicates
-an that", and it is kept.
+`RC *.txt` (intakes 2026-12-18: RC ABILITY SCORE LOSS.txt — the "long-term" reading confirmed by the
+owner — RC ACTIONS IN COMBAT.txt, RC ACTION TYPES.txt, RC AID ANOTHER.txt, RC APPRAISE.txt, and RC
+ARMOR CLASS.txt, each transcription checked against the printed page). Transcription convention: PDF
+extraction artifacts (broken "fi" ligatures, paste-glued table cells) are corrected to the printed
+reading; printed quirks stay verbatim — the Actions in Combat table's footnote 1 really does print
+"indicates an that", and it is kept. Two owner-evidenced rules sharpen this (2026-12-18): a footnote
+marker following a numeric table value keeps the owner's deliberate separating space (the Armor
+Class table's grappler row reads "+0 8" so the marker can never parse as part of the value), while
+markers on row labels stay glued as printed; and the RC's own loose editing (for instance "a number
+of magical effects provides such bonuses") never gets polished — the text stands as printed, editing
+quality and all.
 
 ### What constitutes "core" rules — RESOLVED 2026-12-16
 
@@ -172,7 +178,7 @@ those uses (the combat use prints +2 attack or +2 AC). The Rules Compendium's Ai
 now the winning text ("RC always takes precedence") — settles it: the helper rolls (no taking 10 or
 20), a check of **10 or higher grants +2**, with 5 or more ranks **Expert Assistance** scales the
 bonus to check // 10 + 1, and multiple helpers' bonuses stack.
-`tools/player_interactions. aid_skill_check` derives the bonus from its recorded inputs
+`tools/player_interactions.aid_skill_check` derives the bonus from its recorded inputs
 (`checkResult`, `helperRanks`) with `bonus` kept as the DM's explicit override; a recorded roll
 below 10 fails the aid.
 
@@ -189,10 +195,13 @@ organisations, and setting-proprietary nouns stay out, and core-rulebook concept
 vocabulary. Strongest candidates for the DM-side gaps (traps, obstacles, overland encounters,
 weather, campaign setup): Dungeonscape (dungeon traps and hazards), Frostburn/Sandstorm/Stormwrack
 (environment, weather, terrain hazards), the Dungeon Master's Guide II (traps, NPC and adventure
-tools), the Rules Compendium (consolidated rulings — as a clarification layer beside the transcribed
-core printings, not a replacement), Unearthed Arcana (rules variants for the campaign-setup
-allowlists), and Deities & Demigods (deity-building mechanics only; named pantheons are campaign
-state, never canon). Every intake is task-authorized and DM-verified like the earlier ones.
+tools), Unearthed Arcana (rules variants for the campaign-setup allowlists, surfaced as
+`rulesVariantIds`), Deities & Demigods (deity-building mechanics only; named pantheons are campaign
+state, never canon), the Planar Handbook (planar domains and prestige mechanics), and Monster
+Manuals III–V (bestiary additions). The Rules Compendium is already in the corpus as "Core+" with
+precedence; its topic files continue to enter `RC/` and the `rulesDigest` as they are ingested.
+Settings and magazines stay out entirely. Every intake is task-authorized and DM-verified like the
+earlier ones.
 
 ## Bestiary decisions awaiting adjudication or source confirmation
 

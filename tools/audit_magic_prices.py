@@ -1,9 +1,10 @@
 """Compare explicit Price/Cost pairs, not purchase prices against bare supplies.
 
-Run from the root with python -m tools.audit_magic_prices [--check].
+Run from the root with python -m tools.audit_magic_prices.
+Writes MAGIC-CREATION-COSTS.csv locally as a disposable diagnostic;
+the file is gitignored and must never be committed.
 This is a diagnostic, not a price resolver or a change to crafting rules.
 """
-import argparse
 import csv
 import re
 from collections import Counter
@@ -126,19 +127,12 @@ def audit(core):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true', help='Verify the report, not absence of findings')
-    args = parser.parse_args()
     rows = sorted(audit(load_core()), key=lambda r: r['Item'])
     buffer = StringIO()
     writer = csv.DictWriter(buffer, fieldnames=rows[0], lineterminator='\n')
     writer.writeheader()
     writer.writerows(rows)
-    if args.check:
-        if OUTPUT.read_text() != buffer.getvalue():
-            raise SystemExit(f'{OUTPUT.name} is stale')
-    else:
-        OUTPUT.write_text(buffer.getvalue())
+    OUTPUT.write_text(buffer.getvalue())
     for field in ('Source arithmetic', 'Engine vs cost', 'Catalogue vs prose'):
         print(field, dict(Counter(row[field] for row in rows)))
 

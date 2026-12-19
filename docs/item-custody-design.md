@@ -50,10 +50,10 @@ player re-proposes over the new contents.
 
 ## Verified lifecycle and current limits
 
-[Custody tests](tools/test_item_custody.py) move nested gear from a character to an ordinary puller
-and then a Paladin mount. They check that dismissal hides the mount's gear, recall restores access,
-and death leaves the container and its contents at a confirmed world location. The ledger also
-handles mundane purchases and sales, a copper-valued purse, tracked storage, and explicit
+[Custody tests](../tools/test_item_custody.py) move nested gear from a character to an ordinary
+puller and then a Paladin mount. They check that dismissal hides the mount's gear, recall restores
+access, and death leaves the container and its contents at a confirmed world location. The ledger
+also handles mundane purchases and sales, a copper-valued purse, tracked storage, and explicit
 leave-behind requests the DM confirms. All 14 pulled vehicle catalogue entries can be purchased and
 sold: purchase requires a generic world-held custody record with no campaign-specific location ID,
 and that record remains unchanged through sale while ownership changes. World location IDs remain
