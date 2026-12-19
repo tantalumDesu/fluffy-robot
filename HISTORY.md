@@ -8,6 +8,15 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-18 — RC digest audit
+
+- Pre-merge audit of the digest stream ([RC-DIGEST-AUDIT.md](audits/RC-DIGEST-AUDIT.md)): both new
+  transcriptions reproduce their uploads exactly at the declared interventions (no undeclared
+  changes), the Armor Class footnotes are complete (1–10 defined and used, shared markers 1 and 9
+  deliberate), every digest entry equals its canon file minus the generator's trailing newline, and
+  the RC-vs-PHB divergences the new entries outrank are recorded without reconciliation (Appraise
+  failure phrasing, the fuller AC formula, the denied-Dexterity clause). No blocking findings.
+
 ## 2026-12-18 — Rules Compendium: Armor Class
 
 - `RC ARMOR CLASS.txt` enters the digest: the AC formula (10 + size + Dex + armor + shield +
