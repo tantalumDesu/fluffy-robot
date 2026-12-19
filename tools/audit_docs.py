@@ -43,7 +43,7 @@ _CALL_RE = re.compile(r'`([a-z][A-Za-z0-9_]*)\(([^`)`]*)\)?')
 _DIRS = r'(?:tools/|docs/|audits/)?'
 _FILE_RE = re.compile(rf'`(?P<py>{_DIRS}[A-Za-z0-9_-]+\.py)`|'
                       rf'`(?P<md>{_DIRS}[A-Za-z0-9_.-]+\.md)`|'
-                      rf'\]\((?P<link>(?:\.\./)*{_DIRS}[A-Za-z0-9_.-]+\.md)(?:#[^)]*)?\)')
+                      rf'\]\((?P<link>(?:\.\./)*{_DIRS}[A-Za-z0-9_.-]+\.(?:md|py))(?:#[^)]*)?\)')
 
 
 def _defined_names(root):

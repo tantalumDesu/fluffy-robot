@@ -7,8 +7,9 @@ engine quotes disagreeing with the prose. Of those 39, **37 balance exactly** in
 balances if its physical item is supplied separately, and one (Maul of the Titans) fails the check.
 Correcting all 39 market prices would introduce new errors.
 
-[Full 80-row comparison](MAGIC-CREATION-COSTS.csv) ·
-[Reproducible audit](tools/audit_magic_prices.py)
+Full 80-row comparison: regenerate `MAGIC-CREATION-COSTS.csv` with the
+[reproducible audit](../tools/audit_magic_prices.py) (the CSV is a local diagnostic, kept out of
+git)
 
 ## Flagged source arithmetic
 
@@ -65,9 +66,8 @@ agrees with the prose market price, and whether the engine quotes the explicit c
 **not compared**, never free. Items without explicit price/cost pairs, including the staff of fire,
 cannot be settled with this calculation.
 
-Run `python -m tools.audit_magic_prices` to regenerate the CSV, or add `--check` to verify that it
-is current. A passing freshness check does not clear the findings. The scope is the four prose files
-named in the CSV, not creature construction or formula-only items.
+Run `python -m tools.audit_magic_prices` to regenerate the local CSV. The scope is the four prose
+files named in the CSV, not creature construction or formula-only items.
 
 The original audit compared `git show 3f81a2b8:<file>` with the working files, generated catalogue
 and live helpers. Prior suggestions and generated records are not independent evidence. This
@@ -135,11 +135,11 @@ includes both. Verify the original row before repricing or deleting Daylight; it
 
 ### 1. Explicit costs are ignored for at least 39 variants
 
-Filter [the CSV](MAGIC-CREATION-COSTS.csv) to `Engine vs cost = differs` for the 39 comparisons. The
-CSV compares total prose cost with the **automatic** supplies and XP quote. It does not treat the
-market price itself as a crafting cost. For items with a separately supplied physical base or a
-special prerequisite, the difference is not necessarily the net amount owed; the engine must account
-for that separately.
+Filter the regenerated `MAGIC-CREATION-COSTS.csv` to `Engine vs cost = differs` for the 39
+comparisons. The CSV compares total prose cost with the **automatic** supplies and XP quote. It does
+not treat the market price itself as a crafting cost. For items with a separately supplied physical
+base or a special prerequisite, the difference is not necessarily the net amount owed; the engine
+must account for that separately.
 
 | Example                          | Prose cost (gp / XP) | Engine quote (gp / XP) | Prose source                     |
 | -------------------------------- | -------------------: | ---------------------: | -------------------------------- |

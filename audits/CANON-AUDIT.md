@@ -1171,7 +1171,7 @@ conventions; `ownerId` fields on class-derived index rows hold class ids by esta
 The five record families whose numbers no per-run check re-derived were swept with independent
 re-parsers (the `test_magic_item_fidelity` pattern: parse the canon tables fresh, diff against the
 stored records, and leave the checks in as drift guards in
-[`tools/test_source_rederivation.py`](tools/test_source_rederivation.py)). Every family came back
+[`tools/test_source_rederivation.py`](../tools/test_source_rederivation.py)). Every family came back
 faithful, with zero corrections:
 
 - **Class progression ladders (42 classes, 575 rows).** Every stored row — BAB and iterated attacks,

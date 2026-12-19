@@ -8,6 +8,19 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-18 — The extraneous CSV: diagnostics are not deliverables
+
+- `MAGIC-CREATION-COSTS.csv` is removed from the repository and gitignored. Owner ruling: it seems
+  extraneous — correct the original file. The original is `tools/audit_magic_prices.py`, which now
+  writes the comparison as a disposable local diagnostic with no tracked-freshness (`--check`)
+  contract; the audit ledgers name the regeneration command instead of linking the file. The data is
+  unchanged and fully reproducible (`python3 -m tools.audit_magic_prices`); its own columns confirm
+  the catalogue matches the prose on all 80 rows, so no original data file needed correcting.
+- The audit link matcher is extended to markdown links to code (`*.py`): the reorg's link rewrite
+  had only fixed `*.md` targets, leaving 21 silently broken code links in five documents. All 203
+  document links now resolve, and the synthetic-repo regression test pins both link kinds and both
+  directions.
+
 ## 2026-12-18 — RC digest audit
 
 - Pre-merge audit of the digest stream ([RC-DIGEST-AUDIT.md](audits/RC-DIGEST-AUDIT.md)): both new
