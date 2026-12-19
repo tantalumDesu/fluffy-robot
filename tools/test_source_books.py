@@ -134,6 +134,11 @@ class RulesDigestTest(unittest.TestCase):
         # Selected modifiers table rows and footnotes.
         self.assertIn('Helpless9\t–4\t+0', text)
         self.assertIn('Using total defense\t+4\t+4', text)
+        # The space between the grappler row's ranged value and its footnote
+        # marker is the owner's deliberate disambiguation, not extraction
+        # noise (a glued "+08" would parse as a different value). Keep it.
+        self.assertIn('Grappling (but attacker isn\'t)1', text)
+        self.assertIn('+0 8', text)
         self.assertIn('Roll randomly to see which grappler you strike.', text)
         # The RC's own subject-verb quirk, confirmed against the printed page.
         self.assertIn('a number of magical effects provides such bonuses', text)
