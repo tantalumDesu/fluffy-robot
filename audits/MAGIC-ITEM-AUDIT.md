@@ -81,8 +81,8 @@ The golem-manual, tome, and stored-wish rows carry their own special XP semantic
 book", "XP above ordinary supplies"); the diagnostic models those classes and the model labels are
 guarded, but the underlying book figures remain source values. Random magic-item generation never
 prices unvalidated ability combinations (above), so no formula claim is made there.
-`MAGIC-CREATION-COSTS.csv` is a generated diagnostic artifact, refreshed by
-`python3 -m tools.audit_magic_prices`.
+`MAGIC-CREATION-COSTS.csv` is generated locally by `python3 -m tools.audit_magic_prices` and kept
+out of git — a disposable diagnostic, not a deliverable.
 
 ## Verification
 

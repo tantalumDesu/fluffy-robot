@@ -8,6 +8,60 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-18 — The extraneous CSV: diagnostics are not deliverables
+
+- `MAGIC-CREATION-COSTS.csv` is removed from the repository and gitignored. Owner ruling: it seems
+  extraneous — correct the original file. The original is `tools/audit_magic_prices.py`, which now
+  writes the comparison as a disposable local diagnostic with no tracked-freshness (`--check`)
+  contract; the audit ledgers name the regeneration command instead of linking the file. The data is
+  unchanged and fully reproducible (`python3 -m tools.audit_magic_prices`); its own columns confirm
+  the catalogue matches the prose on all 80 rows, so no original data file needed correcting.
+- The audit link matcher is extended to markdown links to code (`*.py`): the reorg's link rewrite
+  had only fixed `*.md` targets, leaving 21 silently broken code links in five documents. All 203
+  document links now resolve, and the synthetic-repo regression test pins both link kinds and both
+  directions.
+
+## 2026-12-18 — RC digest audit
+
+- Pre-merge audit of the digest stream ([RC-DIGEST-AUDIT.md](audits/RC-DIGEST-AUDIT.md)): both new
+  transcriptions reproduce their uploads exactly at the declared interventions (no undeclared
+  changes), the Armor Class footnotes are complete (1–10 defined and used, shared markers 1 and 9
+  deliberate), every digest entry equals its canon file minus the generator's trailing newline, and
+  the RC-vs-PHB divergences the new entries outrank are recorded without reconciliation (Appraise
+  failure phrasing, the fuller AC formula, the denied-Dexterity clause). No blocking findings.
+
+## 2026-12-18 — Rules Compendium: Armor Class
+
+- `RC ARMOR CLASS.txt` enters the digest: the AC formula (10 + size + Dex + armor + shield +
+  deflection + insight + natural armor + dodge + other), each bonus type's treatment (enhancement
+  stacks into the bonus it improves; any situation denying Dex also denies dodge), the Armor Class
+  Modifiers table with its ten footnotes, and the touch and flat-footed formulas. Interventions for
+  adjudication: 18 curly apostrophes straightened to the corpus style and two extraction line-wraps
+  rejoined; everything else is the uploaded baseline. Kept verbatim and flagged: the grappler row's
+  ranged cell extracts as "+0 8" (footnote marker space-separated where other markers glue tight),
+  "Pinned9, 10" vs "Balance)1,2" marker spacing, and "a number of magical effects provides such
+  bonuses" — the last confirmed as the printed wording against the book's own text. A homebrew wiki
+  expands the touch and flat-footed formulas into additive form and drops size from touch; the
+  printed subtraction form stands. Correction to the Appraise record below: the uploads are clean LF
+  — its "CRLF line endings normalised" note was a preview display artifact; the other listed
+  interventions stand.
+
+## 2026-12-18 — Documentation refresh; RC Appraise
+
+- Documentation refreshed after the folder reorganisation merged: the README's canon section names
+  the book-folder layout and the folder-as-attribution rule, the pending register's RC intake list
+  is current, and its sourcebook-candidate draft now carries the full coverage plan (Dungeonscape,
+  Frostburn/Sandstorm/Stormwrack, DMG II, UA surfaced as `rulesVariantIds`, Deities & Demigods
+  mechanics-only, Planar Handbook, MM III–V; settings and magazines stay out). A
+  `player_interactions.aid_skill_check` reference typo is fixed.
+- `RC APPRAISE.txt` enters the digest: the one-minute appraisal (hasty in 1 round at DC +5), the
+  failure misjudgment of 2d6+3 x 10% of actual value, the no-retry rules, the "tell which race made
+  an item" DC 10 task, and the item-quality ladder (common 12 through unique 30). Interventions for
+  adjudication: CRLF line endings normalised, curly apostrophes straightened to the corpus style,
+  one paste-glued comma ("foodstuffs,raw") re-spaced, two extraction line-wraps rejoined, and
+  `format_canon`'s ASCII pass turned the printed "×" into "x"; the printed no-retry wording
+  ("regardless of success") stays verbatim.
+
 ## 2026-12-18 — Repo folders; Aid Another settles the skill-aid bonus
 
 - The repository is organised into folders: canon transcriptions live in their book folders (`PHB/`,
