@@ -8,6 +8,20 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-19 — Rules Compendium: Attacks of Opportunity, Bonuses, Breath Weapon
+
+- Three topic files enter the digest: `RC ATTACKS OF OPPORTUNITY.txt` (threatened squares and reach,
+  the provocation rules, the interrupt resolution, and one-per-round with the multiple-opportunity
+  rules), `RC BONUSES.txt` (the stacking rules — types stack, identical types don't except dodge and
+  some circumstance, untyped stacks unless same-effect, penalties take the worst — and all sixteen
+  bonus types), and `RC BREATH WEAPON.txt` (standard action, no attack roll, the breath save DC 10 +
+  1/2 racial HD + Con, and immunity to your own breath). Interventions for adjudication: 32 curly
+  apostrophes straightened to the corpus style (17 + 9 + 6) and nothing else — no wraps, no glue, no
+  ligature breaks. Kept as supplied and flagged: the Attacks of Opportunity file's two tab-indented
+  lines under "Two methods of movement" — the printed page sets "Moving out of more than one
+  square..." as its own paragraph after "See Movement, page 90", and the supplied indentation was
+  kept exactly.
+
 ## 2026-12-18 — The extraneous CSV: diagnostics are not deliverables
 
 - `MAGIC-CREATION-COSTS.csv` is removed from the repository and gitignored. Owner ruling: it seems

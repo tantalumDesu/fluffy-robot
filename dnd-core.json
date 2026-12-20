@@ -265084,6 +265084,36 @@
         "source": {
           "file": "RC ARMOR CLASS.txt"
         }
+      },
+      "attacks-of-opportunity": {
+        "id": "attacks-of-opportunity",
+        "name": "Attacks of Opportunity",
+        "book": "RC",
+        "precedence": 2,
+        "text": "Attacks of Opportunity\nThe melee combat rules assume that combatants are actively avoiding attacks. Sometimes combatants in a melee let their guard down. In such cases, other combatants nearby can take advantage of the lapse in defense to attack for free. These free attacks are called attacks of opportunity.\n\nTHREATENED SQUARES\nIf you're considered armed, you threaten all squares into which you can make a melee attack, even when it isn't your turn. That usually means everything in all squares adjacent to your space, including diagonally. An enemy that undertakes certain activities while in a threatened square provokes attacks of opportunity. If you're considered unarmed, you don't normally threaten any squares and thus can't make attacks of opportunity. Certain conditions in combat, such as concealment and cover, also affect your ability to make attacks of opportunity.\n\nReach\nMost creatures of Medium or smaller size have a reach of only 5 feet. This means that they can make melee attacks only against creatures up to 5 feet (1 square) away. However, Small and Medium creatures wielding reach weapons might threaten more squares than a typical creature. Creatures larger than Medium have a natural reach of 10 feet or more, so they threaten all squares within that reach, including diagonal ones.\nCreatures smaller than Small typically have a natural reach of 0 feet, meaning they can't reach into adjacent squares. Since they have no natural reach, such creatures don't threaten the squares around them at all. See Size, page 116.\n\nPROVOKING ATTACKS OF OPPORTUNITY\nMoving out of a threatened square can provoke attacks of opportunity, as can being in a threatened square while performing an act that requires focused attention.\n\nMoving\nMoving out of a threatened square usually provokes an attack of opportunity from any opponent who threatens that square.\nTwo methods of movement allow you to avoid such an attack:\n\t5-foot step and withdraw. See Movement, page 90.\n\tMoving out of more than one square threatened by the same opponent in the same round doesn't count as more than one opportunity for that opponent.\n\nFocused Act\nWhen you focus your attention on what you're doing, you divert your attention from the battle. The Actions in Combat table, page 8, notes many activities that provoke attacks of opportunity for this reason. Some such actions allow you to make a Concentration check to avoid provoking (see Concentration, page 33). Even actions that normally provoke attacks of opportunity can have exceptions.\n\nMAKING ATTACKS OF OPPORTUNITY\nAn attack of opportunity is a single melee attack you can make when you're active in combat and an opportunity presents itself. If you're flat-footed, you can't make attacks of opportunity, and you don't ever have to make an attack of opportunity if you don't want to. Making an attack of opportunity isn't considered an action, but you can make only one attack of opportunity per round unless you have an attribute that allows you to make more (see below). If you have multiple attacks for some reason, you use your highest normal attack bonus when you make your attack of opportunity, even if you've already attacked during the round.\nAn attack of opportunity interrupts the normal flow of actions in the round. If an attack of opportunity is taken, immediately resolve that attack of opportunity, then continue with whatever was happening when the attack of opportunity was provoked.\n\nMultiple Attacks of Opportunity\nSome abilities allow you to make more than one attack of opportunity per round. Most such abilities, unless they say otherwise, don't let you make more than one attack for a given opportunity. If the same opponent provokes two attacks of opportunity from you, however, you could make two separate attacks of opportunity. Each provoking act represents a different opportunity. Multiple attacks of opportunity otherwise follow the rules for normal attacks of opportunity.",
+        "source": {
+          "file": "RC ATTACKS OF OPPORTUNITY.txt"
+        }
+      },
+      "bonuses": {
+        "id": "bonuses",
+        "name": "Bonuses",
+        "book": "RC",
+        "precedence": 2,
+        "text": "Bonuses\nMany racial abilities, class features, spells, and magic items offer bonuses on attack rolls, damage rolls, saving throws, Armor Class, ability scores, or skill checks.\n\nSTACKING\nBonuses of different types always stack. Bonuses that have identical types don't stack, except for dodge bonuses and some circumstance bonuses. Untyped bonuses stack unless the bonuses come from the same effect.\nPenalties aren't usually typed, but identical types of penalties don't stack. In this latter case, the worst penalty applies.\n\nBONUS TYPES\nBonuses are classified by type, as described here.\n\nAlchemical\nAn alchemical bonus represents the benefit from a chemical, usually one ingested prior to receiving the bonus.\n\nArmor\nThis is the bonus that nonmagical armor gives a creature. An effect that gives an armor bonus typically creates an invisible, tangible field of force.\n\nCircumstance\nThis is a bonus or penalty based on situational factors, which might apply either to a check or the DC for that check.\nCircumstance modifiers stack with each other, unless they arise from essentially the same circumstance.\n\nCompetence\nWhen a creature has a competence bonus, it actually becomes better at what it's doing.\n\nDeflection\nA deflection bonus increases a creature's AC by making attacks veer off.\n\nDodge\nA dodge bonus enhances a creature's ability to get out of the way quickly. Dodge bonuses stack with other dodge bonuses, but they don't apply whenever a creature is denied its Dexterity bonus to AC.\n\nEnhancement\nAn enhancement bonus represents an increase in an armor bonus, a natural armor bonus, or a shield bonus. It can also represent an increase in a weapon's effectiveness or a general bonus to an ability score.\n\nInherent\nAn inherent bonus is a bonus to an ability score that results from powerful magic. A creature is limited to a total inherent bonus of +5 to any ability score.\n\nInsight\nAn insight bonus makes a creature better at what it's doing by giving an almost precognitive knowledge of factors pertinent to the activity.\n\nLuck\nA luck bonus represents good fortune.\n\nMorale\nA morale bonus represents determination. Such bonuses come from mind-affecting effects.\n\nNatural Armor\nA natural armor bonus is the type of bonus that many creatures have because of their tough or scaly hides.\n\nProfane\nA profane bonus represents the power of evil.\n\nRacial\nCreatures gain racial bonuses—usually to skill checks—based on the kind of creature they are.\n\nResistance\nA resistance bonus is a general bonus against magic or harm.\nResistance bonuses almost always affect saving throws.\n\nSacred\nA sacred bonus relates to the power of good.\n\nShield\nMuch like an armor bonus, a shield bonus to AC represents the protection a nonmagical shield affords. An effect that gives a shield bonus usually represents an invisible, tangible shield of force that moves to protect a creature.\n\nSize\nWhen a creature changes size due to a magical effect, some of the changes can be size bonuses or size penalties. Such modifiers stack with those granted by natural size or changes in natural size, such as when a monster advances.",
+        "source": {
+          "file": "RC BONUSES.txt"
+        }
+      },
+      "breath-weapon": {
+        "id": "breath-weapon",
+        "name": "Breath Weapon",
+        "book": "RC",
+        "precedence": 2,
+        "text": "Breath Weapon\nDragon fire is the classic example, but a breath weapon can be a cloud of poisonous gas, a bolt of lightning, or a stream of acid. Breath weapons are usually supernatural abilities, and a creature needn't be able to breathe to use one.\n\nUSING A BREATH WEAPON\nWhen using a breath weapon, a creature is actually expelling something from its mouth rather than conjuring it by means of a spell or some other magical effect. Most creatures that have breath weapons are limited to a number of uses per day or by a minimum length of time that must pass between uses.\nEven if a creature has more than one type of breath weapon, the time between uses is a time during which it can't use any of its breath weapons.\nUsing a breath weapon is typically a standard action. No attack roll is necessary. The breath simply fills its stated area, which is usually defined like a spell's area—see Targeting, page 134. Any creature caught in the area must succeed on the appropriate saving throw or suffer the breath weapon's full effect.\n\nSAVES AGAINST BREATH WEAPONS\nBreath weapons that deal energy damage allow a Reflex save for half damage (DC 10 + 1/2 breathing creature's racial HD + its Con modifier; the exact DC is given in the creature's descriptive text). Some breath weapons allow a Fortitude save or a Will save instead of a Reflex save. In many cases, a creature that succeeds on its saving throw against such a breath weapon suffers a reduced effect.\nCreatures are immune to their own breath weapons.",
+        "source": {
+          "file": "RC BREATH WEAPON.txt"
+        }
       }
     }
   },
@@ -616561,6 +616591,21 @@
       "book": "RC",
       "tier": "extension"
     },
+    "RC ATTACKS OF OPPORTUNITY.txt": {
+      "file": "RC ATTACKS OF OPPORTUNITY.txt",
+      "book": "RC",
+      "tier": "extension"
+    },
+    "RC BONUSES.txt": {
+      "file": "RC BONUSES.txt",
+      "book": "RC",
+      "tier": "extension"
+    },
+    "RC BREATH WEAPON.txt": {
+      "file": "RC BREATH WEAPON.txt",
+      "book": "RC",
+      "tier": "extension"
+    },
     "REPUTATION.txt": {
       "file": "REPUTATION.txt",
       "book": "UA",
@@ -826483,6 +826528,24 @@
         "kind": "reference",
         "corePath": "/sources/RC ARMOR CLASS.txt",
         "sourcePath": "/sources/RC ARMOR CLASS.txt/file"
+      },
+      "canon/RC ATTACKS OF OPPORTUNITY.txt": {
+        "title": "RC ATTACKS OF OPPORTUNITY.txt",
+        "kind": "reference",
+        "corePath": "/sources/RC ATTACKS OF OPPORTUNITY.txt",
+        "sourcePath": "/sources/RC ATTACKS OF OPPORTUNITY.txt/file"
+      },
+      "canon/RC BONUSES.txt": {
+        "title": "RC BONUSES.txt",
+        "kind": "reference",
+        "corePath": "/sources/RC BONUSES.txt",
+        "sourcePath": "/sources/RC BONUSES.txt/file"
+      },
+      "canon/RC BREATH WEAPON.txt": {
+        "title": "RC BREATH WEAPON.txt",
+        "kind": "reference",
+        "corePath": "/sources/RC BREATH WEAPON.txt",
+        "sourcePath": "/sources/RC BREATH WEAPON.txt/file"
       },
       "canon/REPUTATION.txt": {
         "title": "REPUTATION.txt",

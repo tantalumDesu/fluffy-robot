@@ -10,7 +10,7 @@ SOURCES = CORE['sources']
 
 class SourceBookTest(unittest.TestCase):
     def test_every_canon_file_carries_its_book_and_tier(self):
-        self.assertEqual(len(SOURCES), 138)
+        self.assertEqual(len(SOURCES), 141)
         for name, record in SOURCES.items():
             self.assertEqual(record['file'], name)
             self.assertIsNotNone(record['book'], name)
@@ -76,7 +76,9 @@ class RulesDigestTest(unittest.TestCase):
         digest = CORE['rulesDigest']['entriesById']
         self.assertEqual(sorted(digest), ['ability-score-loss', 'action-types',
                                           'actions-in-combat', 'aid-another',
-                                          'appraise', 'armor-class'])
+                                          'appraise', 'armor-class',
+                                          'attacks-of-opportunity', 'bonuses',
+                                          'breath-weapon'])
         table = digest['actions-in-combat']['text']
         # The one paste-glued table cell was restored to its columns; the
         # printed footnote 1 typo ("indicates an that") stays verbatim.
@@ -142,6 +144,50 @@ class RulesDigestTest(unittest.TestCase):
         self.assertIn('Roll randomly to see which grappler you strike.', text)
         # The RC's own subject-verb quirk, confirmed against the printed page.
         self.assertIn('a number of magical effects provides such bonuses', text)
+
+    def test_attacks_of_opportunity_are_typed_with_the_provocation_rules(self):
+        entry = CORE['rulesDigest']['entriesById']['attacks-of-opportunity']
+        self.assertEqual(entry['name'], 'Attacks of Opportunity')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC ATTACKS OF OPPORTUNITY.txt'})
+        text = entry['text']
+        self.assertIn('Making an attack of opportunity isn\'t considered an action', text)
+        self.assertIn('you use your highest normal attack bonus', text)
+        self.assertIn('Moving out of more than one square threatened by the same'
+                      ' opponent in the same round doesn\'t count as more than one'
+                      ' opportunity', text)
+        # The two indented lines under the movement rule, kept as supplied.
+        self.assertIn('\t5-foot step and withdraw. See Movement, page 90.', text)
+        self.assertIn('\tMoving out of more than one square threatened', text)
+
+    def test_bonuses_are_typed_with_the_stacking_rules(self):
+        entry = CORE['rulesDigest']['entriesById']['bonuses']
+        self.assertEqual(entry['name'], 'Bonuses')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC BONUSES.txt'})
+        text = entry['text']
+        self.assertIn('Bonuses of different types always stack', text)
+        self.assertIn('Untyped bonuses stack unless the bonuses come from the'
+                      ' same effect', text)
+        self.assertIn('identical types of penalties don\'t stack', text)
+        self.assertIn('the worst penalty applies', text)
+        self.assertIn('A creature is limited to a total inherent bonus of +5', text)
+        self.assertIn('unless they arise from essentially the same circumstance', text)
+        for heading in ('Alchemical', 'Inherent', 'Morale', 'Profane', 'Sacred',
+                        'Size'):
+            self.assertIn(heading, text)
+
+    def test_breath_weapons_are_typed_with_their_save(self):
+        entry = CORE['rulesDigest']['entriesById']['breath-weapon']
+        self.assertEqual(entry['name'], 'Breath Weapon')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC BREATH WEAPON.txt'})
+        text = entry['text']
+        self.assertIn('a creature needn\'t be able to breathe to use one', text)
+        self.assertIn('Using a breath weapon is typically a standard action', text)
+        self.assertIn('DC 10 + 1/2 breathing creature\'s racial HD + its Con'
+                      ' modifier', text)
+        self.assertIn('Creatures are immune to their own breath weapons', text)
 
 
 class PsionicQuarantineTest(unittest.TestCase):
