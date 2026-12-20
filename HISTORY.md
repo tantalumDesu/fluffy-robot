@@ -8,6 +8,21 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-19 — Rules Compendium: Changing Forms completed
+
+- The owner's re-send completes the Changing Forms chapter (`changing-forms-2.txt` supersedes the
+  first paste, as with Actions in Combat): the shared part is byte-identical to what was ingested,
+  and the chapter now also carries REVISED SPELLS (animal shapes, baleful polymorph, shapechange —
+  the significantly reworked spell descriptions, including the polymorph-subschool pointer) and
+  DRUIDS (a thousand faces and the reworked wild shape: 1 hit point per Hit Die on use, the
+  elemental forms, and the size/creature-type progression). Interventions for adjudication: 36 curly
+  apostrophes straightened, four extraction line-wraps rejoined, the "fi re" ligature break restored
+  to "fire", and the asymmetric "creature— such as" spacing normalized to the book's own no-space
+  em-dash style. Kept verbatim and flagged: "Each time a druid uses use wild shape" (a doubled word
+  — every public rendering of the sentence reads "uses wild shape", but the RC prints real typos, so
+  it stays until the owner rules) and "for purpose of adjudicating effects" (verified as printed in
+  the source spell).
+
 ## 2026-12-19 — Rules Compendium: Bull Rush and Changing Forms
 
 - Two more topic files enter the digest: `RC BULL RUSH.txt` (the standard-action or charge

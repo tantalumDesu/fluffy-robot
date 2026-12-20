@@ -223,6 +223,22 @@ class RulesDigestTest(unittest.TestCase):
         # The two qualities keep their printed differences.
         self.assertIn('extraordinary special attacks of its assumed form', text)
         self.assertIn('extraordinary abilities and attacks of its assumed form', text)
+        # The rest of the chapter: revised spells and the druid features.
+        for heading in ('REVISED SPELLS', 'ANIMAL SHAPES', 'BALEFUL POLYMORPH',
+                        'SHAPECHANGE', 'DRUIDS', 'A THOUSAND FACES', 'WILD SHAPE'):
+            self.assertIn(heading, text)
+        self.assertIn('Use the alternate form special ability to determine each'
+                      ' subject', text)
+        self.assertIn('A jade circlet worth at least 1,500 gp', text)
+        self.assertIn('prove fatal to the creature', text)
+        self.assertIn('for purpose of adjudicating effects based on HD', text)
+        self.assertIn('air, earth, fire, or water', text)
+        self.assertNotIn('fi re', text)
+        # One printed-wording question kept verbatim pending the owner's eye:
+        # the doubled word. (The asymmetric "— such" spacing was normalized to
+        # the book's own no-space em-dash style.)
+        self.assertIn('Each time a druid uses use wild shape', text)
+        self.assertIn('creature\u2014such as if you polymorphed', text)
 
 
 class PsionicQuarantineTest(unittest.TestCase):
