@@ -8,6 +8,19 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-19 — The RC is copy-edited: grammar errors repaired
+
+- Owner ruling: the printed-quirks-stay-verbatim rule dates from editing SRD and core-rulebook
+  content and governs those transcriptions; the **Rules Compendium is authoritative and free of
+  grammar errors**. Six fixes applied across the digest: "indicates an that" to "indicates that"
+  (actions in combat, footnote 1), "a number of magical effects provides" to "provide" (armor
+  class), "uses use wild shape" to "uses wild shape" and "for purpose of adjudicating" to "for the
+  purpose of adjudicating" (changing forms), and "is lapsed into" to "has lapsed into" twice
+  (ability score loss). Wording choices that are not grammar errors stand: "comalike stupor",
+  "regardless of success", the no-space em-dashes. The grappler-row "+0 8" spacing rule stands (it
+  is parsing disambiguation, not editing). The convention register and the RC digest audit record
+  the reversal; the pin tests now assert the cleaned forms and reject the old ones.
+
 ## 2026-12-19 — Rules Compendium: Changing Forms completed
 
 - The owner's re-send completes the Changing Forms chapter (`changing-forms-2.txt` supersedes the

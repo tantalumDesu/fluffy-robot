@@ -71,6 +71,9 @@ class RulesDigestTest(unittest.TestCase):
         self.assertNotIn('longterm', entry['text'])
         self.assertIn('comalike stupor', entry['text'])
         self.assertIn('ABILITY DRAIN', entry['text'])
+        # The dubious passive is copy-edited under the 2026-12-19 ruling.
+        self.assertNotIn('is lapsed into', entry['text'])
+        self.assertIn('has lapsed into a deep sleep', entry['text'])
 
     def test_the_action_chapters_are_typed(self):
         digest = CORE['rulesDigest']['entriesById']
@@ -82,9 +85,11 @@ class RulesDigestTest(unittest.TestCase):
                                           'changing-forms'])
         table = digest['actions-in-combat']['text']
         # The one paste-glued table cell was restored to its columns; the
-        # printed footnote 1 typo ("indicates an that") stays verbatim.
+        # printed footnote 1 typo ("indicates an that") is copy-edited away
+        # under the 2026-12-19 ruling (the RC is authoritative and clean).
         self.assertIn('Administer potion to unconscious creature\tYes\t84', table)
-        self.assertIn('indicates an that', table)
+        self.assertNotIn('indicates an that', table)
+        self.assertIn('indicates that', table)
         self.assertIn('Long speeches aren\'t free actions.', table)
         self.assertNotIn('defi nes', table)
         types = digest['action-types']['text']
@@ -120,7 +125,7 @@ class RulesDigestTest(unittest.TestCase):
                     'Appraise in 1 round\t+5'):
             self.assertIn(row, text)
         self.assertIn('2d6+3 x 10% of actual value', text)
-        # The printed no-retry wording stays verbatim.
+        # Wording choice, not a grammar error — it stands.
         self.assertIn('regardless of success', text)
 
     def test_armor_class_is_typed_with_the_modifiers_table(self):
@@ -143,8 +148,9 @@ class RulesDigestTest(unittest.TestCase):
         self.assertIn('Grappling (but attacker isn\'t)1', text)
         self.assertIn('+0 8', text)
         self.assertIn('Roll randomly to see which grappler you strike.', text)
-        # The RC's own subject-verb quirk, confirmed against the printed page.
-        self.assertIn('a number of magical effects provides such bonuses', text)
+        # The RC's own subject-verb slip, copy-edited under the 2026-12-19 ruling.
+        self.assertNotIn('magical effects provides', text)
+        self.assertIn('a number of magical effects provide such bonuses', text)
 
     def test_attacks_of_opportunity_are_typed_with_the_provocation_rules(self):
         entry = CORE['rulesDigest']['entriesById']['attacks-of-opportunity']
@@ -231,13 +237,14 @@ class RulesDigestTest(unittest.TestCase):
                       ' subject', text)
         self.assertIn('A jade circlet worth at least 1,500 gp', text)
         self.assertIn('prove fatal to the creature', text)
-        self.assertIn('for purpose of adjudicating effects based on HD', text)
         self.assertIn('air, earth, fire, or water', text)
         self.assertNotIn('fi re', text)
-        # One printed-wording question kept verbatim pending the owner's eye:
-        # the doubled word. (The asymmetric "— such" spacing was normalized to
-        # the book's own no-space em-dash style.)
-        self.assertIn('Each time a druid uses use wild shape', text)
+        # Grammar slips are copy-edited under the 2026-12-19 ruling; the
+        # no-space em-dash style is the book's own and stands.
+        self.assertNotIn('uses use', text)
+        self.assertIn('Each time a druid uses wild shape', text)
+        self.assertNotIn('for purpose of', text)
+        self.assertIn('for the purpose of adjudicating effects based on HD', text)
         self.assertIn('creature\u2014such as if you polymorphed', text)
 
 

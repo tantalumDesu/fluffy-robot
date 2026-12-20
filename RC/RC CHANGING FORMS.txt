@@ -60,7 +60,7 @@ You force the subject to assume the form of a Small or smaller animal of no more
 • The target retains its alignment and personality, within the limits of the assumed form's ability scores.
 • If the target has the shapechanger subtype, it retains that subtype.
 • The target retains its hit points.
-• The target is treated as having its normal Hit Dice for purpose of adjudicating effects based on HD, such as the sleep spell, though it uses the assumed form's base attack bonus, base save bonuses, and all other statistics derived from Hit Dice.
+• The target is treated as having its normal Hit Dice for the purpose of adjudicating effects based on HD, such as the sleep spell, though it uses the assumed form's base attack bonus, base save bonuses, and all other statistics derived from Hit Dice.
 • The target retains the ability to understand but not to speak the languages it understood in its natural form.
 It can write in the languages it understands only if the assumed form is capable of writing in some manner, such as drawing in the dirt with a paw.
 With those exceptions, the game statistics of the assumed form replace the target's normal ones. The target loses all the special abilities it has in its natural form, including its class features.
@@ -93,7 +93,7 @@ At 13th level, a druid gains the supernatural ability to change her appearance a
 WILD SHAPE
 At 5th level, a druid gains the supernatural ability to assume the form of any Small or Medium animal and change back again to her natural form once per day. The druid's options for new forms include all creatures of the animal type (see Monster Manual).
 This ability functions like alternate form, except as noted here.
-Changing to an assumed form or back to natural form is a standard action that doesn't provoke attacks of opportunity. The effect lasts for 1 hour per druid level, or until she changes back. The form chosen must be that of an animal the druid has seen or could reasonably know about. The assumed form's Hit Dice can't exceed the character's druid level. Each time a druid uses use wild shape, she regains 1 hit point per Hit Die.
+Changing to an assumed form or back to natural form is a standard action that doesn't provoke attacks of opportunity. The effect lasts for 1 hour per druid level, or until she changes back. The form chosen must be that of an animal the druid has seen or could reasonably know about. The assumed form's Hit Dice can't exceed the character's druid level. Each time a druid uses wild shape, she regains 1 hit point per Hit Die.
 A druid loses her ability to speak while in animal form because she is limited to the sounds that a normal, untrained animal can make, but she can communicate normally with other animals of the same general grouping as her assumed form. For instance, the normal sound a wild parrot makes is a squawk, so changing to this form doesn't permit speech.
 Any gear worn or carried by the druid melds into the assumed form and becomes nonfunctional. When the druid reverts to her natural form, any objects previously melded into the assumed form reappear in the same location on her body that they previously occupied and are once again functional.
 Any new items worn in the assumed form fall off and land in the druid's space.

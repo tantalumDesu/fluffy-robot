@@ -21,13 +21,17 @@ the owner — RC ACTIONS IN COMBAT.txt, RC ACTION TYPES.txt, RC AID ANOTHER.txt,
 ARMOR CLASS.txt, RC ATTACKS OF OPPORTUNITY.txt, RC BONUSES.txt, RC BREATH WEAPON.txt, RC BULL
 RUSH.txt, and RC CHANGING FORMS.txt, each transcription checked against the printed page).
 Transcription convention: PDF extraction artifacts (broken "fi" ligatures, paste-glued table cells)
-are corrected to the printed reading; printed quirks stay verbatim — the Actions in Combat table's
-footnote 1 really does print "indicates an that", and it is kept. Two owner-evidenced rules sharpen
-this (2026-12-18): a footnote marker following a numeric table value keeps the owner's deliberate
+are corrected to the printed reading. The printed-quirks-stay-verbatim rule governs the **SRD and
+core-rulebook transcriptions** (owner ruling 2026-12-19: it dates from editing that content for the
+owner's own purposes). The **Rules Compendium is authoritative and copy-edited free of grammar
+errors** (owner ruling 2026-12-19): its typos and agreement slips are repaired in the transcription
+— so far "indicates an that" to "indicates that", "a number of magical effects provides" to
+"provide", "uses use wild shape" to "uses wild shape", "for purpose of adjudicating" to "for the
+purpose of adjudicating", and "is lapsed into" to "has lapsed into" — while wording choices that are
+not grammar errors stand ("comalike stupor", "regardless of success", the book's no-space
+em-dashes). A footnote marker following a numeric table value keeps the owner's deliberate
 separating space (the Armor Class table's grappler row reads "+0 8" so the marker can never parse as
-part of the value), while markers on row labels stay glued as printed; and the RC's own loose
-editing (for instance "a number of magical effects provides such bonuses") never gets polished — the
-text stands as printed, editing quality and all.
+part of the value), while markers on row labels stay glued as printed.
 
 ### What constitutes "core" rules — RESOLVED 2026-12-16
 
