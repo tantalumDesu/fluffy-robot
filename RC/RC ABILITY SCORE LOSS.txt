@@ -28,7 +28,7 @@ Keeping track of negative ability score points is never necessary. A creature's 
 • Dexterity 0 means that a creature can't move at all. It stands motionless, rigid, and helpless.
 • Constitution 0 means that a creature is dead.
 • Intelligence 0 means that a creature can't think and is unconscious in a comalike stupor, helpless.
-• Wisdom 0 means that a creature is lapsed into a deep sleep filled with nightmares, helpless.
-• Charisma 0 means that a creature is lapsed into a catatonic, comalike stupor, helpless.
+• Wisdom 0 means that a creature has lapsed into a deep sleep filled with nightmares, helpless.
+• Charisma 0 means that a creature has lapsed into a catatonic, comalike stupor, helpless.
 
 Having a score of 0 in an ability is different from having no ability score whatsoever. A creature that has no score in a certain ability treats that attribute as a nonability (see page 105).

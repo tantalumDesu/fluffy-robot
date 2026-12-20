@@ -22,7 +22,7 @@ Deflection Bonus
 Magical deflection effects ward off attacks, improving AC.
 
 Insight Bonus
-An uncanny knack to sense danger and react to it improves AC. Some creatures have insight bonuses to AC, and a number of magical effects provides such bonuses.
+An uncanny knack to sense danger and react to it improves AC. Some creatures have insight bonuses to AC, and a number of magical effects provide such bonuses.
 
 Natural Armor Bonus
 Natural armor represents an inborn or magical resistance to attacks that improves AC.
