@@ -1,0 +1,29 @@
+Changing Forms
+Some special abilities allow a creature to change its form or appearance. When a creature is using any ability described in this entry, a true seeing spell or ability reveals its natural form (the form it would always be in if it couldn't change forms at all). A creature using one of these abilities reverts to its natural form when killed, but separated body parts retain their shape. A creature can't use one of these abilities to take the form of a creature with a template.
+
+ALTERNATE FORM
+A creature that has this special quality has the ability to assume one or more specific alternate forms. Assuming an alternate form results in the following changes to the creature:
+
+• The creature retains the type and subtype of its natural form. It gains the size of its assumed form.
+• The creature loses the natural weapons, natural armor, and movement modes of its natural form, as well as any extraordinary special attacks of its natural form not derived from class levels.
+• The creature gains the natural weapons, natural armor, movement modes, and extraordinary special attacks of its assumed form.
+• The creature retains the special qualities of its natural form. It doesn't gain any special qualities of its assumed form.
+• The creature retains the spell-like abilities and supernatural attacks of its old form, except for breath weapons and gaze attacks. It doesn't gain the spell-like abilities or supernatural attacks of its assumed form.
+• The creature gains the physical ability scores (Strength, Dexterity, Constitution) of its assumed form. It retains the mental ability scores (Intelligence, Wisdom, Charisma) of its natural form.
+• The creature retains its Hit Dice, hit points, base attack bonus, and base save bonuses, although some of these numbers might change based on its new ability scores.
+• The creature retains any spellcasting ability it had in its natural form, although it must be able to speak intelligibly to cast spells that have verbal components, and it must have humanlike hands to cast spells that have somatic components.
+• The creature is effectively camouflaged as a creature of its assumed form, and it gains a +10 bonus on Disguise checks if it uses this ability to create a disguise.
+• Any gear worn or carried by the creature that can't be worn or carried in its assumed form instead falls to the ground in its space. If the creature changes size, any gear it wears or carries that can be worn or carried in its assumed form changes size to match the new size. (Non-humanoid-shaped creatures can't wear armor designed for humanoid-shaped creatures, and vice versa.) Gear returns to normal size if dropped.
+
+CHANGE SHAPE
+A creature that has this special quality can assume the appearance of a specific creature or type of creature (usually a humanoid), but retains most of its original physical qualities. Changing shape results in the following changes to the creature:
+
+• The creature retains the type and subtype of its natural form. It gains the size of its assumed form.
+• The creature loses the natural weapons and movement modes of its natural form, as well as any extraordinary special attacks of its natural form not derived from class levels.
+• The creature gains the natural weapons, movement modes, and extraordinary abilities and attacks of its assumed form.
+• The creature retains all other attacks and special qualities of its natural form, except for breath weapons and gaze attacks.
+• The creature retains the ability scores of its natural form.
+• Except as described elsewhere, the creature retains all other game statistics of its natural form, including but not necessarily limited to Hit Dice, hit points, skill ranks, feats, base attack bonus, and base save bonuses.
+• The creature retains any spellcasting ability it had in its natural form, although it must be able to speak intelligibly to cast spells with verbal components, and it must have humanlike hands to cast spells with somatic components.
+• The creature is effectively camouflaged as a creature of its assumed form, and it gains a +10 bonus on Disguise checks if it uses this ability to create a disguise.
+• Any gear worn or carried by the creature that can't be worn or carried in its assumed form instead falls to the ground in its space. If the creature changes size, any gear it wears or carries that can be worn or carried in its assumed form changes size to match the new size. (Non-humanoid-shaped creatures can't wear armor designed for humanoid-shaped creatures, and vice versa.) Gear returns to normal size if dropped.

@@ -265114,6 +265114,26 @@
         "source": {
           "file": "RC BREATH WEAPON.txt"
         }
+      },
+      "bull-rush": {
+        "id": "bull-rush",
+        "name": "Bull Rush",
+        "book": "RC",
+        "precedence": 2,
+        "text": "Bull Rush\nYou can make a bull rush as a standard action or as part of a charge. When you make a bull rush, you attempt to push an opponent straight back instead of damaging that foe. You can bull rush an opponent who is up to one size category larger than you, but not one larger than that.\n\nINITIATING A BULL RUSH\nYou move into the defender's space, provoking an attack of opportunity from that defender. You also provoke attacks of opportunity as normal for your movement. Attacks of opportunity made by anyone other than the defender against you during a bull rush have a 25% chance of accidentally targeting the defender instead, and attacks of opportunity by anyone other than you against the defender likewise have a 25% chance of accidentally targeting you. When someone makes an attack of opportunity, roll to see whether the attack went astray, then make the attack roll against the appropriate AC.\n\nRESOLVING A BULL RUSH\nYou and the defender make opposed Strength checks. A combatant receives a +4 bonus per size category it is larger than Medium or a –4 penalty per size category it is smaller than Medium.\nYou get a +2 bonus if you're charging. The defender gets a +4 bonus if it has more than two legs or is otherwise exceptionally stable.\n\nBULL RUSH RESULTS\nIf you beat the defender's Strength check result, you push the defender back 5 feet. If you wish to move with the defender, you can push it back an additional 5 feet for every 5 points by which your check result exceeds its result. You can't, however, exceed your normal movement limit.\nThe defender provokes attacks of opportunity if it is moved. So do you if you move with it. The two of you don't provoke attacks of opportunity from each other for this movement.\nIf you fail to beat the defender's Strength check result, you move 5 feet straight back to where you were before you moved into its space. If that space is occupied, you fall prone in that space.",
+        "source": {
+          "file": "RC BULL RUSH.txt"
+        }
+      },
+      "changing-forms": {
+        "id": "changing-forms",
+        "name": "Changing Forms",
+        "book": "RC",
+        "precedence": 2,
+        "text": "Changing Forms\nSome special abilities allow a creature to change its form or appearance. When a creature is using any ability described in this entry, a true seeing spell or ability reveals its natural form (the form it would always be in if it couldn't change forms at all). A creature using one of these abilities reverts to its natural form when killed, but separated body parts retain their shape. A creature can't use one of these abilities to take the form of a creature with a template.\n\nALTERNATE FORM\nA creature that has this special quality has the ability to assume one or more specific alternate forms. Assuming an alternate form results in the following changes to the creature:\n\n• The creature retains the type and subtype of its natural form. It gains the size of its assumed form.\n• The creature loses the natural weapons, natural armor, and movement modes of its natural form, as well as any extraordinary special attacks of its natural form not derived from class levels.\n• The creature gains the natural weapons, natural armor, movement modes, and extraordinary special attacks of its assumed form.\n• The creature retains the special qualities of its natural form. It doesn't gain any special qualities of its assumed form.\n• The creature retains the spell-like abilities and supernatural attacks of its old form, except for breath weapons and gaze attacks. It doesn't gain the spell-like abilities or supernatural attacks of its assumed form.\n• The creature gains the physical ability scores (Strength, Dexterity, Constitution) of its assumed form. It retains the mental ability scores (Intelligence, Wisdom, Charisma) of its natural form.\n• The creature retains its Hit Dice, hit points, base attack bonus, and base save bonuses, although some of these numbers might change based on its new ability scores.\n• The creature retains any spellcasting ability it had in its natural form, although it must be able to speak intelligibly to cast spells that have verbal components, and it must have humanlike hands to cast spells that have somatic components.\n• The creature is effectively camouflaged as a creature of its assumed form, and it gains a +10 bonus on Disguise checks if it uses this ability to create a disguise.\n• Any gear worn or carried by the creature that can't be worn or carried in its assumed form instead falls to the ground in its space. If the creature changes size, any gear it wears or carries that can be worn or carried in its assumed form changes size to match the new size. (Non-humanoid-shaped creatures can't wear armor designed for humanoid-shaped creatures, and vice versa.) Gear returns to normal size if dropped.\n\nCHANGE SHAPE\nA creature that has this special quality can assume the appearance of a specific creature or type of creature (usually a humanoid), but retains most of its original physical qualities. Changing shape results in the following changes to the creature:\n\n• The creature retains the type and subtype of its natural form. It gains the size of its assumed form.\n• The creature loses the natural weapons and movement modes of its natural form, as well as any extraordinary special attacks of its natural form not derived from class levels.\n• The creature gains the natural weapons, movement modes, and extraordinary abilities and attacks of its assumed form.\n• The creature retains all other attacks and special qualities of its natural form, except for breath weapons and gaze attacks.\n• The creature retains the ability scores of its natural form.\n• Except as described elsewhere, the creature retains all other game statistics of its natural form, including but not necessarily limited to Hit Dice, hit points, skill ranks, feats, base attack bonus, and base save bonuses.\n• The creature retains any spellcasting ability it had in its natural form, although it must be able to speak intelligibly to cast spells with verbal components, and it must have humanlike hands to cast spells with somatic components.\n• The creature is effectively camouflaged as a creature of its assumed form, and it gains a +10 bonus on Disguise checks if it uses this ability to create a disguise.\n• Any gear worn or carried by the creature that can't be worn or carried in its assumed form instead falls to the ground in its space. If the creature changes size, any gear it wears or carries that can be worn or carried in its assumed form changes size to match the new size. (Non-humanoid-shaped creatures can't wear armor designed for humanoid-shaped creatures, and vice versa.) Gear returns to normal size if dropped.",
+        "source": {
+          "file": "RC CHANGING FORMS.txt"
+        }
       }
     }
   },
@@ -616606,6 +616626,16 @@
       "book": "RC",
       "tier": "extension"
     },
+    "RC BULL RUSH.txt": {
+      "file": "RC BULL RUSH.txt",
+      "book": "RC",
+      "tier": "extension"
+    },
+    "RC CHANGING FORMS.txt": {
+      "file": "RC CHANGING FORMS.txt",
+      "book": "RC",
+      "tier": "extension"
+    },
     "REPUTATION.txt": {
       "file": "REPUTATION.txt",
       "book": "UA",
@@ -826546,6 +826576,18 @@
         "kind": "reference",
         "corePath": "/sources/RC BREATH WEAPON.txt",
         "sourcePath": "/sources/RC BREATH WEAPON.txt/file"
+      },
+      "canon/RC BULL RUSH.txt": {
+        "title": "RC BULL RUSH.txt",
+        "kind": "reference",
+        "corePath": "/sources/RC BULL RUSH.txt",
+        "sourcePath": "/sources/RC BULL RUSH.txt/file"
+      },
+      "canon/RC CHANGING FORMS.txt": {
+        "title": "RC CHANGING FORMS.txt",
+        "kind": "reference",
+        "corePath": "/sources/RC CHANGING FORMS.txt",
+        "sourcePath": "/sources/RC CHANGING FORMS.txt/file"
       },
       "canon/REPUTATION.txt": {
         "title": "REPUTATION.txt",

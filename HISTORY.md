@@ -8,6 +8,18 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-19 — Rules Compendium: Bull Rush and Changing Forms
+
+- Two more topic files enter the digest: `RC BULL RUSH.txt` (the standard-action or charge
+  initiation with its 25% astray chance on nearby attacks of opportunity, opposed Strength checks
+  with the size and stability modifiers, and the push results including the fail-back-and-fall
+  case), and `RC CHANGING FORMS.txt` (alternate form and change shape as full bullet-by-bullet
+  change sets, with their printed differences intact — "extraordinary special attacks" vs
+  "extraordinary abilities and attacks", and the true seeing, template, and gear rules). The
+  separated-body-parts detail is printed and kept. Interventions for adjudication: 14 curly
+  apostrophes straightened (6 + 8) and one extraction line-wrap rejoined (the spellcasting bullet's
+  "spells that have / somatic components"); nothing else changed.
+
 ## 2026-12-19 — Rules Compendium: Attacks of Opportunity, Bonuses, Breath Weapon
 
 - Three topic files enter the digest: `RC ATTACKS OF OPPORTUNITY.txt` (threatened squares and reach,

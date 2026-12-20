@@ -10,7 +10,7 @@ SOURCES = CORE['sources']
 
 class SourceBookTest(unittest.TestCase):
     def test_every_canon_file_carries_its_book_and_tier(self):
-        self.assertEqual(len(SOURCES), 141)
+        self.assertEqual(len(SOURCES), 143)
         for name, record in SOURCES.items():
             self.assertEqual(record['file'], name)
             self.assertIsNotNone(record['book'], name)
@@ -78,7 +78,8 @@ class RulesDigestTest(unittest.TestCase):
                                           'actions-in-combat', 'aid-another',
                                           'appraise', 'armor-class',
                                           'attacks-of-opportunity', 'bonuses',
-                                          'breath-weapon'])
+                                          'breath-weapon', 'bull-rush',
+                                          'changing-forms'])
         table = digest['actions-in-combat']['text']
         # The one paste-glued table cell was restored to its columns; the
         # printed footnote 1 typo ("indicates an that") stays verbatim.
@@ -188,6 +189,40 @@ class RulesDigestTest(unittest.TestCase):
         self.assertIn('DC 10 + 1/2 breathing creature\'s racial HD + its Con'
                       ' modifier', text)
         self.assertIn('Creatures are immune to their own breath weapons', text)
+
+    def test_bull_rush_is_typed_with_the_opposed_check(self):
+        entry = CORE['rulesDigest']['entriesById']['bull-rush']
+        self.assertEqual(entry['name'], 'Bull Rush')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC BULL RUSH.txt'})
+        text = entry['text']
+        self.assertIn('up to one size category larger than you, but not one'
+                      ' larger than that', text)
+        self.assertIn('+4 bonus per size category it is larger than Medium or a'
+                      ' –4 penalty per size category it is smaller', text)
+        self.assertIn('25% chance of accidentally targeting the defender', text)
+        self.assertIn('more than two legs or is otherwise exceptionally stable', text)
+        self.assertIn('you push the defender back 5 feet', text)
+        self.assertIn('you fall prone in that space', text)
+
+    def test_changing_forms_are_typed_with_their_two_qualities(self):
+        entry = CORE['rulesDigest']['entriesById']['changing-forms']
+        self.assertEqual(entry['name'], 'Changing Forms')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC CHANGING FORMS.txt'})
+        text = entry['text']
+        self.assertIn('a true seeing spell or ability reveals its natural form', text)
+        # Printed details, kept verbatim.
+        self.assertIn('but separated body parts retain their shape', text)
+        self.assertIn('take the form of a creature with a template', text)
+        self.assertIn('except for breath weapons and gaze attacks', text)
+        self.assertIn('+10 bonus on Disguise checks', text)
+        self.assertIn('humanlike hands to cast spells that have somatic'
+                      ' components', text)
+        self.assertIn('Gear returns to normal size if dropped.', text)
+        # The two qualities keep their printed differences.
+        self.assertIn('extraordinary special attacks of its assumed form', text)
+        self.assertIn('extraordinary abilities and attacks of its assumed form', text)
 
 
 class PsionicQuarantineTest(unittest.TestCase):

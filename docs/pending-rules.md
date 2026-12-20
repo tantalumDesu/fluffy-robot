@@ -18,16 +18,16 @@ every other book's 1; the RC's typed topic prose lives in `core['rulesDigest']`)
 adjudication and house material still outrank every book at the table. Topic files enter as
 `RC *.txt` (intakes 2026-12-18/19: RC ABILITY SCORE LOSS.txt — the "long-term" reading confirmed by
 the owner — RC ACTIONS IN COMBAT.txt, RC ACTION TYPES.txt, RC AID ANOTHER.txt, RC APPRAISE.txt, RC
-ARMOR CLASS.txt, RC ATTACKS OF OPPORTUNITY.txt, RC BONUSES.txt, and RC BREATH WEAPON.txt, each
-transcription checked against the printed page). Transcription convention: PDF extraction artifacts
-(broken "fi" ligatures, paste-glued table cells) are corrected to the printed reading; printed
-quirks stay verbatim — the Actions in Combat table's footnote 1 really does print "indicates an
-that", and it is kept. Two owner-evidenced rules sharpen this (2026-12-18): a footnote marker
-following a numeric table value keeps the owner's deliberate separating space (the Armor Class
-table's grappler row reads "+0 8" so the marker can never parse as part of the value), while markers
-on row labels stay glued as printed; and the RC's own loose editing (for instance "a number of
-magical effects provides such bonuses") never gets polished — the text stands as printed, editing
-quality and all.
+ARMOR CLASS.txt, RC ATTACKS OF OPPORTUNITY.txt, RC BONUSES.txt, RC BREATH WEAPON.txt, RC BULL
+RUSH.txt, and RC CHANGING FORMS.txt, each transcription checked against the printed page).
+Transcription convention: PDF extraction artifacts (broken "fi" ligatures, paste-glued table cells)
+are corrected to the printed reading; printed quirks stay verbatim — the Actions in Combat table's
+footnote 1 really does print "indicates an that", and it is kept. Two owner-evidenced rules sharpen
+this (2026-12-18): a footnote marker following a numeric table value keeps the owner's deliberate
+separating space (the Armor Class table's grappler row reads "+0 8" so the marker can never parse as
+part of the value), while markers on row labels stay glued as printed; and the RC's own loose
+editing (for instance "a number of magical effects provides such bonuses") never gets polished — the
+text stands as printed, editing quality and all.
 
 ### What constitutes "core" rules — RESOLVED 2026-12-16
 
