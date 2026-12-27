@@ -10,7 +10,7 @@ SOURCES = CORE['sources']
 
 class SourceBookTest(unittest.TestCase):
     def test_every_canon_file_carries_its_book_and_tier(self):
-        self.assertEqual(len(SOURCES), 138)
+        self.assertEqual(len(SOURCES), 143)
         for name, record in SOURCES.items():
             self.assertEqual(record['file'], name)
             self.assertIsNotNone(record['book'], name)
@@ -71,17 +71,25 @@ class RulesDigestTest(unittest.TestCase):
         self.assertNotIn('longterm', entry['text'])
         self.assertIn('comalike stupor', entry['text'])
         self.assertIn('ABILITY DRAIN', entry['text'])
+        # The dubious passive is copy-edited under the 2026-12-19 ruling.
+        self.assertNotIn('is lapsed into', entry['text'])
+        self.assertIn('has lapsed into a deep sleep', entry['text'])
 
     def test_the_action_chapters_are_typed(self):
         digest = CORE['rulesDigest']['entriesById']
         self.assertEqual(sorted(digest), ['ability-score-loss', 'action-types',
                                           'actions-in-combat', 'aid-another',
-                                          'appraise', 'armor-class'])
+                                          'appraise', 'armor-class',
+                                          'attacks-of-opportunity', 'bonuses',
+                                          'breath-weapon', 'bull-rush',
+                                          'changing-forms'])
         table = digest['actions-in-combat']['text']
         # The one paste-glued table cell was restored to its columns; the
-        # printed footnote 1 typo ("indicates an that") stays verbatim.
+        # printed footnote 1 typo ("indicates an that") is copy-edited away
+        # under the 2026-12-19 ruling (the RC is authoritative and clean).
         self.assertIn('Administer potion to unconscious creature\tYes\t84', table)
-        self.assertIn('indicates an that', table)
+        self.assertNotIn('indicates an that', table)
+        self.assertIn('indicates that', table)
         self.assertIn('Long speeches aren\'t free actions.', table)
         self.assertNotIn('defi nes', table)
         types = digest['action-types']['text']
@@ -117,7 +125,7 @@ class RulesDigestTest(unittest.TestCase):
                     'Appraise in 1 round\t+5'):
             self.assertIn(row, text)
         self.assertIn('2d6+3 x 10% of actual value', text)
-        # The printed no-retry wording stays verbatim.
+        # Wording choice, not a grammar error — it stands.
         self.assertIn('regardless of success', text)
 
     def test_armor_class_is_typed_with_the_modifiers_table(self):
@@ -140,8 +148,104 @@ class RulesDigestTest(unittest.TestCase):
         self.assertIn('Grappling (but attacker isn\'t)1', text)
         self.assertIn('+0 8', text)
         self.assertIn('Roll randomly to see which grappler you strike.', text)
-        # The RC's own subject-verb quirk, confirmed against the printed page.
-        self.assertIn('a number of magical effects provides such bonuses', text)
+        # The RC's own subject-verb slip, copy-edited under the 2026-12-19 ruling.
+        self.assertNotIn('magical effects provides', text)
+        self.assertIn('a number of magical effects provide such bonuses', text)
+
+    def test_attacks_of_opportunity_are_typed_with_the_provocation_rules(self):
+        entry = CORE['rulesDigest']['entriesById']['attacks-of-opportunity']
+        self.assertEqual(entry['name'], 'Attacks of Opportunity')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC ATTACKS OF OPPORTUNITY.txt'})
+        text = entry['text']
+        self.assertIn('Making an attack of opportunity isn\'t considered an action', text)
+        self.assertIn('you use your highest normal attack bonus', text)
+        self.assertIn('Moving out of more than one square threatened by the same'
+                      ' opponent in the same round doesn\'t count as more than one'
+                      ' opportunity', text)
+        # The two indented lines under the movement rule, kept as supplied.
+        self.assertIn('\t5-foot step and withdraw. See Movement, page 90.', text)
+        self.assertIn('\tMoving out of more than one square threatened', text)
+
+    def test_bonuses_are_typed_with_the_stacking_rules(self):
+        entry = CORE['rulesDigest']['entriesById']['bonuses']
+        self.assertEqual(entry['name'], 'Bonuses')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC BONUSES.txt'})
+        text = entry['text']
+        self.assertIn('Bonuses of different types always stack', text)
+        self.assertIn('Untyped bonuses stack unless the bonuses come from the'
+                      ' same effect', text)
+        self.assertIn('identical types of penalties don\'t stack', text)
+        self.assertIn('the worst penalty applies', text)
+        self.assertIn('A creature is limited to a total inherent bonus of +5', text)
+        self.assertIn('unless they arise from essentially the same circumstance', text)
+        for heading in ('Alchemical', 'Inherent', 'Morale', 'Profane', 'Sacred',
+                        'Size'):
+            self.assertIn(heading, text)
+
+    def test_breath_weapons_are_typed_with_their_save(self):
+        entry = CORE['rulesDigest']['entriesById']['breath-weapon']
+        self.assertEqual(entry['name'], 'Breath Weapon')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC BREATH WEAPON.txt'})
+        text = entry['text']
+        self.assertIn('a creature needn\'t be able to breathe to use one', text)
+        self.assertIn('Using a breath weapon is typically a standard action', text)
+        self.assertIn('DC 10 + 1/2 breathing creature\'s racial HD + its Con'
+                      ' modifier', text)
+        self.assertIn('Creatures are immune to their own breath weapons', text)
+
+    def test_bull_rush_is_typed_with_the_opposed_check(self):
+        entry = CORE['rulesDigest']['entriesById']['bull-rush']
+        self.assertEqual(entry['name'], 'Bull Rush')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC BULL RUSH.txt'})
+        text = entry['text']
+        self.assertIn('up to one size category larger than you, but not one'
+                      ' larger than that', text)
+        self.assertIn('+4 bonus per size category it is larger than Medium or a'
+                      ' –4 penalty per size category it is smaller', text)
+        self.assertIn('25% chance of accidentally targeting the defender', text)
+        self.assertIn('more than two legs or is otherwise exceptionally stable', text)
+        self.assertIn('you push the defender back 5 feet', text)
+        self.assertIn('you fall prone in that space', text)
+
+    def test_changing_forms_are_typed_with_their_two_qualities(self):
+        entry = CORE['rulesDigest']['entriesById']['changing-forms']
+        self.assertEqual(entry['name'], 'Changing Forms')
+        self.assertEqual(entry['precedence'], 2)
+        self.assertEqual(entry['source'], {'file': 'RC CHANGING FORMS.txt'})
+        text = entry['text']
+        self.assertIn('a true seeing spell or ability reveals its natural form', text)
+        # Printed details, kept verbatim.
+        self.assertIn('but separated body parts retain their shape', text)
+        self.assertIn('take the form of a creature with a template', text)
+        self.assertIn('except for breath weapons and gaze attacks', text)
+        self.assertIn('+10 bonus on Disguise checks', text)
+        self.assertIn('humanlike hands to cast spells that have somatic'
+                      ' components', text)
+        self.assertIn('Gear returns to normal size if dropped.', text)
+        # The two qualities keep their printed differences.
+        self.assertIn('extraordinary special attacks of its assumed form', text)
+        self.assertIn('extraordinary abilities and attacks of its assumed form', text)
+        # The rest of the chapter: revised spells and the druid features.
+        for heading in ('REVISED SPELLS', 'ANIMAL SHAPES', 'BALEFUL POLYMORPH',
+                        'SHAPECHANGE', 'DRUIDS', 'A THOUSAND FACES', 'WILD SHAPE'):
+            self.assertIn(heading, text)
+        self.assertIn('Use the alternate form special ability to determine each'
+                      ' subject', text)
+        self.assertIn('A jade circlet worth at least 1,500 gp', text)
+        self.assertIn('prove fatal to the creature', text)
+        self.assertIn('air, earth, fire, or water', text)
+        self.assertNotIn('fi re', text)
+        # Grammar slips are copy-edited under the 2026-12-19 ruling; the
+        # no-space em-dash style is the book's own and stands.
+        self.assertNotIn('uses use', text)
+        self.assertIn('Each time a druid uses wild shape', text)
+        self.assertNotIn('for purpose of', text)
+        self.assertIn('for the purpose of adjudicating effects based on HD', text)
+        self.assertIn('creature\u2014such as if you polymorphed', text)
 
 
 class PsionicQuarantineTest(unittest.TestCase):

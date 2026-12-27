@@ -134,7 +134,7 @@ Trip28	Yes*	145
 Use feat30	Maybe	—
 Use skill31	Maybe	—
 
-1 This column indicates whether an act provokes attacks of opportunity when it is performed in a threatened square. An asterisk (*) after a "Yes" or "Maybe" entry in this column indicates an that the action provokes an attack of opportunity only from the target of the action. Even if this column reads "No," you usually provoke an attack of opportunity if you move out of a threatened square. You usually provoke an attack of opportunity from an opponent when you enter that foe's space.
+1 This column indicates whether an act provokes attacks of opportunity when it is performed in a threatened square. An asterisk (*) after a "Yes" or "Maybe" entry in this column indicates that the action provokes an attack of opportunity only from the target of the action. Even if this column reads "No," you usually provoke an attack of opportunity if you move out of a threatened square. You usually provoke an attack of opportunity from an opponent when you enter that foe's space.
 2 Activating this sort of magic item takes the same amount of time as casting the spell the item's power duplicates. If the power doesn't duplicate a spell, activating the item is a standard action unless its description says otherwise. See note 16 for spells that have 1-round casting times.
 3 The item's description might dictate another type of action, in which case the description takes precedence.
 4 If you aid someone who is performing an action that would normally provoke attacks of opportunity, then aid another provokes attacks of opportunity.

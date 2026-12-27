@@ -60,12 +60,16 @@ question lands on the right text; none of them has been "fixed" in either direct
 - The dodge-bonus sentence ("Wearing armor doesn't limit these bonuses the way it limits a Dexterity
   bonus to AC.") is one printed unit in both books, confirming the wrap rejoin.
 
-## Owner-evidenced transcription rules (2026-12-18)
+## Owner-evidenced transcription rules (2026-12-18; revised 2026-12-19)
 
 Recorded in [pending-rules.md](../docs/pending-rules.md) and pinned in `test_source_books`: a
-footnote marker after a numeric value keeps the owner's separating space; the RC's own loose editing
-(for instance "a number of magical effects provides such bonuses", confirmed against the printed
-page) is never polished.
+footnote marker after a numeric value keeps the owner's separating space. The 2026-12-18 rule that
+the RC's loose editing is never polished is **superseded** (owner ruling 2026-12-19): the verbatim
+rule dates from editing SRD and core-rulebook content and governs those transcriptions, while the RC
+is authoritative **and copy-edited free of grammar errors**. Its typos and slips are repaired —
+"indicates an that", "effects provides", "uses use wild shape", "for purpose of adjudicating", and
+"is lapsed into" are all fixed — and wording choices that are not grammar errors ("comalike stupor",
+"regardless of success") stand.
 
 ## Documentation claims
 

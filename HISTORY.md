@@ -8,6 +8,60 @@ dispositions), and the [integration guide](docs/integration-guide.md) (callable 
 declarative about the present; when they point to "the dated slice record", it lives here. New work
 appends a dated section with its commit anchors; existing entries are not rewritten.
 
+## 2026-12-19 — The RC is copy-edited: grammar errors repaired
+
+- Owner ruling: the printed-quirks-stay-verbatim rule dates from editing SRD and core-rulebook
+  content and governs those transcriptions; the **Rules Compendium is authoritative and free of
+  grammar errors**. Six fixes applied across the digest: "indicates an that" to "indicates that"
+  (actions in combat, footnote 1), "a number of magical effects provides" to "provide" (armor
+  class), "uses use wild shape" to "uses wild shape" and "for purpose of adjudicating" to "for the
+  purpose of adjudicating" (changing forms), and "is lapsed into" to "has lapsed into" twice
+  (ability score loss). Wording choices that are not grammar errors stand: "comalike stupor",
+  "regardless of success", the no-space em-dashes. The grappler-row "+0 8" spacing rule stands (it
+  is parsing disambiguation, not editing). The convention register and the RC digest audit record
+  the reversal; the pin tests now assert the cleaned forms and reject the old ones.
+
+## 2026-12-19 — Rules Compendium: Changing Forms completed
+
+- The owner's re-send completes the Changing Forms chapter (`changing-forms-2.txt` supersedes the
+  first paste, as with Actions in Combat): the shared part is byte-identical to what was ingested,
+  and the chapter now also carries REVISED SPELLS (animal shapes, baleful polymorph, shapechange —
+  the significantly reworked spell descriptions, including the polymorph-subschool pointer) and
+  DRUIDS (a thousand faces and the reworked wild shape: 1 hit point per Hit Die on use, the
+  elemental forms, and the size/creature-type progression). Interventions for adjudication: 36 curly
+  apostrophes straightened, four extraction line-wraps rejoined, the "fi re" ligature break restored
+  to "fire", and the asymmetric "creature— such as" spacing normalized to the book's own no-space
+  em-dash style. Kept verbatim and flagged: "Each time a druid uses use wild shape" (a doubled word
+  — every public rendering of the sentence reads "uses wild shape", but the RC prints real typos, so
+  it stays until the owner rules) and "for purpose of adjudicating effects" (verified as printed in
+  the source spell).
+
+## 2026-12-19 — Rules Compendium: Bull Rush and Changing Forms
+
+- Two more topic files enter the digest: `RC BULL RUSH.txt` (the standard-action or charge
+  initiation with its 25% astray chance on nearby attacks of opportunity, opposed Strength checks
+  with the size and stability modifiers, and the push results including the fail-back-and-fall
+  case), and `RC CHANGING FORMS.txt` (alternate form and change shape as full bullet-by-bullet
+  change sets, with their printed differences intact — "extraordinary special attacks" vs
+  "extraordinary abilities and attacks", and the true seeing, template, and gear rules). The
+  separated-body-parts detail is printed and kept. Interventions for adjudication: 14 curly
+  apostrophes straightened (6 + 8) and one extraction line-wrap rejoined (the spellcasting bullet's
+  "spells that have / somatic components"); nothing else changed.
+
+## 2026-12-19 — Rules Compendium: Attacks of Opportunity, Bonuses, Breath Weapon
+
+- Three topic files enter the digest: `RC ATTACKS OF OPPORTUNITY.txt` (threatened squares and reach,
+  the provocation rules, the interrupt resolution, and one-per-round with the multiple-opportunity
+  rules), `RC BONUSES.txt` (the stacking rules — types stack, identical types don't except dodge and
+  some circumstance, untyped stacks unless same-effect, penalties take the worst — and all sixteen
+  bonus types), and `RC BREATH WEAPON.txt` (standard action, no attack roll, the breath save DC 10 +
+  1/2 racial HD + Con, and immunity to your own breath). Interventions for adjudication: 32 curly
+  apostrophes straightened to the corpus style (17 + 9 + 6) and nothing else — no wraps, no glue, no
+  ligature breaks. Kept as supplied and flagged: the Attacks of Opportunity file's two tab-indented
+  lines under "Two methods of movement" — the printed page sets "Moving out of more than one
+  square..." as its own paragraph after "See Movement, page 90", and the supplied indentation was
+  kept exactly.
+
 ## 2026-12-18 — The extraneous CSV: diagnostics are not deliverables
 
 - `MAGIC-CREATION-COSTS.csv` is removed from the repository and gitignored. Owner ruling: it seems
